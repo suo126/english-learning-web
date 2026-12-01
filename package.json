@@ -1,0 +1,15 @@
+{
+  "name": "vibe-coding-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-platform Vibe Coding workspace for websites, mini-programs, and app clients",
+  "packageManager": "pnpm@10.4.1",
+  "scripts": {
+    "dev:apps": "pnpm --filter \"./apps/*\" dev",
+    "dev:miniapps": "pnpm --filter \"./miniapps/*\" dev",
+    "dev:clients": "pnpm --filter \"./clients/*\" dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint"
+  }
+}

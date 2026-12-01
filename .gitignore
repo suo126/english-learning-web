@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+.astro/
+unpackage/
+dist-ssr/
+
+# Mini-program caches & artifacts
+miniapps/*/miniprogram_npm/
+miniapps/*/.tea/
+
+# Mobile & Desktop client builds
+clients/*/.expo/
+clients/*/android/app/build/
+clients/*/ios/build/
+clients/*/src-tauri/target/
+*.apk
+*.aab
+*.ipa
+*.exe
+*.dmg
+*.AppImage
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Logs & caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.turbo/
+.cache/
+.vite/
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
