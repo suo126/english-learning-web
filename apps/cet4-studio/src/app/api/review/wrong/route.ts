@@ -46,7 +46,14 @@ export async function PATCH(req: Request) {
     .where(eq(wrongQuestions.id, parsed.data.id))
     .limit(1);
 
-  return NextResponse.json({ item: updated[0] ?? null });
+  if (updated.length === 0) {
+    return NextResponse.json(
+      { error: "Wrong question not found" },
+      { status: 404 }
+    );
+  }
+
+  return NextResponse.json({ item: updated[0] });
 }
 
 export async function DELETE(req: Request) {

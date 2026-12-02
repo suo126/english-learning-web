@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const { paperId, unitId, questionId, userAnswer, forceRefresh } = parsed.data;
+  const { paperId, unitId, questionId, forceRefresh } = parsed.data;
   const paper = loadPaperById(paperId);
   if (!paper) {
     return NextResponse.json({ error: "Paper not found" }, { status: 404 });
@@ -94,14 +94,13 @@ export async function POST(req: Request) {
     kind: "explain",
     forceRefresh,
     systemPrompt:
-      "你是资深大学英语四级（CET-4）辅导老师。即使试卷仅包含 Core 英文原文（无预置中文翻译和定位句），也请用简洁清晰的中文输出：1) 原文出题定位句（引述关键英文片段并附准确中文翻译）；2) 正确答案依据与干扰项（尤其是学生误选项）排除原因；3) 核心高频词或句法考点。控制在 280 字以内。",
+      "你是资深大学英语四级（CET-4）辅导老师。即使试卷仅包含英文原文（无预置中文翻译和定位句），也请用简洁清晰的中文输出通用标准精讲：1) 原文出题定位句（引述关键英文片段并附准确中文翻译）；2) 正确答案依据与主要干扰项的逐一排除原因；3) 核心高频词或句法考点。控制在 280 字以内。",
     userPrompt: [
       `题型：${unit.sectionLabel} - ${unit.title}`,
       `题号：第 ${question.number} 题`,
       question.prompt ? `题干：${question.prompt}` : "",
       `选项：\n${optionsText}`,
       `标准答案：${question.answer}`,
-      userAnswer ? `学生选择：${userAnswer}` : "",
       `原文：\n${passageText}`,
     ]
       .filter(Boolean)

@@ -63,6 +63,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Paper not found" }, { status: 404 });
   }
 
+  const validUnitIds = new Set<string>([
+    ...(paper.parts.listening?.units.map((u) => u.id) ?? []),
+    ...(paper.parts.reading?.units.map((u) => u.id) ?? []),
+  ]);
+  const isValidScope =
+    scope === "full" ||
+    (scope === "listening" && (paper.parts.listening?.units.length ?? 0) > 0) ||
+    (scope === "reading" && (paper.parts.reading?.units.length ?? 0) > 0) ||
+    validUnitIds.has(scope);
+  if (!isValidScope) {
+    return NextResponse.json({ error: "Invalid scope" }, { status: 400 });
+  }
+
   const report = gradeObjectiveSubmission(paper, answers, scope);
   const now = new Date().toISOString();
   const attemptId = crypto.randomUUID();
