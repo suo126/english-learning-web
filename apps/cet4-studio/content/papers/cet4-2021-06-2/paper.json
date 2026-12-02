@@ -1,0 +1,2365 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2021-06-2",
+  "examType": "cet4",
+  "title": "2021年6月英语四级真题 · 第 2 套",
+  "year": 2021,
+  "month": 6,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2021年6月",
+    "第2套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "An 81-year-old man ended up in Germany by accident after trying to get from Newcastle, Great Britain, to Rome, Italy."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The old age pensioner was on a mission to see the Pope, who is head of the Catholic Church, and decided to make his way there by car."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "He was surprised when his GPS system told him he had arrived, although there were no signs of any of the famous buildings or architecture."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "The man parked but didn't put on the handbrake of his car properly."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "His car rolled backwards, and in a striking display of irony, hit a sign saying \"Rom\"—the small town in North Germany he had mistakenly plugged into the GPS system."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Police said that the car had come to a halt after hitting the sign, but did not appear to be seriously damaged, although an ambulance was called to check on the pensioner."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The man, who lives in the UK and is originally Italian, might have been confused by the fact that Rome is written \"Roma\" in Italian and \"Rom\" in German."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What did the old age pensioner plan to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "See the Pope."
+                },
+                {
+                  "key": "B",
+                  "text": "Go to Newcastle."
+                },
+                {
+                  "key": "C",
+                  "text": "Travel to Germany."
+                },
+                {
+                  "key": "D",
+                  "text": "Tour an Italian city."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What finally happened to the old man?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was taken to hospital in an ambulance."
+                },
+                {
+                  "key": "B",
+                  "text": "His car hit a sign and was badly damaged."
+                },
+                {
+                  "key": "C",
+                  "text": "His GPS system went out of order."
+                },
+                {
+                  "key": "D",
+                  "text": "He ended up in the wrong place."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Glasgow has pledged to become the first carbon neutral city in the UK."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "The city's council and ScottishPower have announced a range of strategies in an attempt to reduce carbon emissions ahead of the new national target of 2045."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "First Minister Nicola Sturgeon welcomed the pledge, and said: \"Today's announcement between ScottishPower and Glasgow City Council—to make Glasgow the UK's first net-zero city—is a very welcome step."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Reaching our goals will need exactly this kind of partnership approach—with government, business, local authorities and citizens all playing their part.\""
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "Speaking ahead of the All Energy Conference being held in Glasgow, ScottishPower chief executive Keith Anderson said: \"We have a large supply of renewable energy on our doorstep and one of the only two low emission zones in action across the UK."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Now, we need to invest in the technologies and programmes that transform the rest of Glasgow's economy and make us net zero before anyone else.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What do we learn from the news report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Scotland will reach the national target in carbon emissions reduction ahead of schedule."
+                },
+                {
+                  "key": "B",
+                  "text": "Glasgow City Council has made a deal with ScottishPower on carbon emissions."
+                },
+                {
+                  "key": "C",
+                  "text": "Glasgow has pledged to take the lead in reducing carbon emissions in the UK."
+                },
+                {
+                  "key": "D",
+                  "text": "First Minister Nicola Sturgeon urged ScottishPower to reduce carbon emissions."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did ScottishPower's chief executive say ahead of the All Energy Conference?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Glasgow needs to invest in new technologies to reach its goal."
+                },
+                {
+                  "key": "B",
+                  "text": "Glasgow is going to explore new sources of renewable energy."
+                },
+                {
+                  "key": "C",
+                  "text": "Stricter regulation is needed in transforming Glasgow's economy."
+                },
+                {
+                  "key": "D",
+                  "text": "It's necessary to create more low-emission zones as soon as possible."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A Japanese IT firm has officially introduced an \"office cat\" policy to combat the stressful environment of the workplace."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "A total of nine furry friends freely wander around in the office and do whatever their little hearts desire."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Hidenobu Fukuda, who heads the firm, introduced the pet policy, upon request from one of his employees, allowing staff to bring their own cats to work."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Employee Eri Ito is grateful for their animals' comforting ways."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "\"Cats are sleeping just beside us."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "It's healing.\" she said."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "Not only does Fukuda encourage bringing cats to the job, but he also encourages his employees to rescue cats from overpopulated shelters or streets."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "He gives 5,000 yen, about 45 US dollars a month to those who rescue a cat."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "While the positives are many, there are still some obstacles."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "\"Sometimes a cat will walk on a phone and cut off the call, or they shut down the computers by walking onto the off switch,\" Ito says."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "Still, cats in the workplace have been a tremendous success for the company."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "The policy has led to various other companies doing the same."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do we learn from the news report about the Japanese IT firm?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It donates money to overpopulated animal shelters."
+                },
+                {
+                  "key": "B",
+                  "text": "It permits employees to bring cats into their office."
+                },
+                {
+                  "key": "C",
+                  "text": "It gives 5,000 yen to employees who keep pet cats."
+                },
+                {
+                  "key": "D",
+                  "text": "It allows workers to do whatever their hearts desire."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What does Fukuda encourage his employees to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Keep cats off the street."
+                },
+                {
+                  "key": "B",
+                  "text": "Rescue homeless cats."
+                },
+                {
+                  "key": "C",
+                  "text": "Volunteer to help in animal shelters."
+                },
+                {
+                  "key": "D",
+                  "text": "Contribute to a fund for cat protection."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What does the news report say about the firm's policy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has contributed tremendously to the firm's fame."
+                },
+                {
+                  "key": "B",
+                  "text": "It has helped a lot to improve animals' well-being."
+                },
+                {
+                  "key": "C",
+                  "text": "It has led some other companies to follow suit."
+                },
+                {
+                  "key": "D",
+                  "text": "It has resulted in damage to office equipment."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Has Jimmy been coming in lately?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "No, I haven't seen him around.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Why?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Has he been causing any trouble?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Not that I know of.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "But I need to see him, because my friends and I lent him some money last month.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "We haven't heard from him since.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I heard he comes here a lot, so I thought I'd come in and check with you.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Well, that's funny.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Some other fellow came in asking for Jimmy just yesterday, a real nervous, pushy type of fellow, saying he needed Jimmy for some study project they were working on.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "But I can't quite remember what it was all about.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "Is this a lot of money we're talking about here?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "No, just 60 pounds between the three of us, but still a bit too much to just let go.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "He told us he'd got into an accident.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Nothing serious, mind you, but he damaged someone's car and wanted to get some money together to make up for the damage he'd caused.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Hmm, isn't that sort of thing usually covered by insurance?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "And then, if you still wanted to give money as some sort of apology or something, he probably shouldn't have to go around borrowing it from people.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "You think Jimmy's just making it all up?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "See, I did think it was a bit weird for him to be asking for money for that sort of thing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "And his story was a bit vague to begin with.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "But I thought maybe he doesn't want his parents to know about what happened.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "So he'd rather come to us and keep things quiet.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "Anyway, Jimmy is a good guy.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "So we didn't make a fuss about it.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the man want to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Find out where Jimmy is."
+                },
+                {
+                  "key": "B",
+                  "text": "Borrow money from Jimmy."
+                },
+                {
+                  "key": "C",
+                  "text": "Make friends with Jimmy."
+                },
+                {
+                  "key": "D",
+                  "text": "Ask Jimmy what is to be done."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What do we learn about the man who came to see the woman yesterday?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was unsure what kind of fellow Jimmy was."
+                },
+                {
+                  "key": "B",
+                  "text": "He was working on a study project with Jimmy."
+                },
+                {
+                  "key": "C",
+                  "text": "He wanted to make a sincere apology to Jimmy."
+                },
+                {
+                  "key": "D",
+                  "text": "He wanted to invite her to join in a study project."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What did Jimmy say happened to him one day?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He got a ticket for speeding."
+                },
+                {
+                  "key": "B",
+                  "text": "He got his car badly damaged."
+                },
+                {
+                  "key": "C",
+                  "text": "He was involved in a traffic accident."
+                },
+                {
+                  "key": "D",
+                  "text": "He had an operation for his injury."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "Why did Jimmy borrow money according to the man?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He needed to make some donations to charity."
+                },
+                {
+                  "key": "B",
+                  "text": "He found the 60 pounds in his pocket missing."
+                },
+                {
+                  "key": "C",
+                  "text": "He wanted to buy a gift for his mother's birthday."
+                },
+                {
+                  "key": "D",
+                  "text": "He wanted to conceal something from his parents."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Hi, Max.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "How are you?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Listen.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "I wanted to ask you about ordering shopping online.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "I've never done it before and I know that you've been doing it for ages.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "I love getting my shopping delivered.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "It makes life so much simpler—no carrying heavy shopping bags in the rain, or trying to park the car on those huge supermarket car parks then not being able to find it again after you come out of the shops.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "But there must be some problems.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "I mean, how do you know that you won't get bad fruit, or that the eggs won't be broken?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Oh, come on.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "The food is exactly the same as the stuff you buy in a conventional shop.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "They aren't going to deliver you food that is out of date.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "And if you get a broken egg, well, that could happen in a conventional shop, too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "If anything is really wrong, you can just take photographs of the damage, and they will give you the money back or replace the item.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "How about delivery fees?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Is it not more expensive to get everything delivered?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "I actually found that it was cheaper for me, as I live quite far away from my local supermarket.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "So with the deliveries, I'm actually saving on petrol.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "I've never thought of that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "If you aren't driving your own car, then you are saving on fuel.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "Right, you've convinced me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "I'm going to go on the computer now and give it a try.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "So, which supermarket do you think is the best to order from?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "Oh, no.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "That's definitely up to you.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "Otherwise, we'll be here all day.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What did the woman want to ask Max about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Shopping delivery."
+                },
+                {
+                  "key": "B",
+                  "text": "Shopping online."
+                },
+                {
+                  "key": "C",
+                  "text": "Where he goes shopping."
+                },
+                {
+                  "key": "D",
+                  "text": "How often he does shopping."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the man think is a problem with shopping in supermarkets?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Searching in the aisles."
+                },
+                {
+                  "key": "B",
+                  "text": "Dealing with the traffic."
+                },
+                {
+                  "key": "C",
+                  "text": "Driving too long a distance."
+                },
+                {
+                  "key": "D",
+                  "text": "Getting one's car parked."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What is the woman's concern about shopping online?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The after-sales service."
+                },
+                {
+                  "key": "B",
+                  "text": "The replacement policy."
+                },
+                {
+                  "key": "C",
+                  "text": "The quality of food products."
+                },
+                {
+                  "key": "D",
+                  "text": "The damage to the packaging."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the man find about shopping online?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It saves money."
+                },
+                {
+                  "key": "B",
+                  "text": "It offers more choice."
+                },
+                {
+                  "key": "C",
+                  "text": "It increases the joy of shopping."
+                },
+                {
+                  "key": "D",
+                  "text": "It is less time-consuming."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "A recent study found that 10 percent of British children suffer from math anxiety."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "This means they have overwhelming negative emotions towards the subject, ranging from rage to despair."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Other emotions triggered by math include feelings of \"tension and frustration\"."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Physical symptoms include a racing heart or struggling to catch breath."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "The phenomenon of math anxiety is characterized as a general sense of feeling that the subject is hard compared with other subjects leading to a subsequent lack or loss of confidence."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Researchers said they investigated individuals' attitudes towards mathematics because of what could be referred to as a mathematics crisis in the UK."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "There's a widespread misunderstanding that only low performing children suffer from math anxiety."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "People automatically assume children are anxious about math because they are poor achievers."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "In fact, more than three quarters of children with high levels of math anxiety are normal to high achievers."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Probably their math anxiety will go unnoticed because their performance is good."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "But in the long term their performance is negatively affected."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "So the real danger here is that children who will be completely able to do math at a normal level may keep away from it because they feel anxious."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "Math anxiety can severely disrupt students' performance in the subject in both primary and secondary school."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "But importantly—and surprisingly—this new study suggests that the majority of students experiencing math anxiety have normal to high math ability."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What did a recent study find about some British children?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They have little talent for learning math."
+                },
+                {
+                  "key": "B",
+                  "text": "They need medical help for math anxiety."
+                },
+                {
+                  "key": "C",
+                  "text": "They need extra help to catch up in the math class."
+                },
+                {
+                  "key": "D",
+                  "text": "They have strong negative emotions towards math."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What is the widespread misunderstanding about math anxiety?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will gradually pass away without teachers' help."
+                },
+                {
+                  "key": "B",
+                  "text": "It affects low performing children only."
+                },
+                {
+                  "key": "C",
+                  "text": "It is related to a child's low intelligence."
+                },
+                {
+                  "key": "D",
+                  "text": "It exists mostly among children from poor families."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the passage say about British students with math anxiety?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Most of them have average to strong math ability."
+                },
+                {
+                  "key": "B",
+                  "text": "Most of them get timely help from their teachers."
+                },
+                {
+                  "key": "C",
+                  "text": "They will regain confidence with counselling."
+                },
+                {
+                  "key": "D",
+                  "text": "They are mostly secondary school students."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "People spend a lot of time using phones and computers."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Much of that time is devoted to text messages and social media."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "But many people choose to spend their time playing computer games."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "For years, parents and teachers have worried that these games might be addictive."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "And now, the World Health Organization has recognized addiction to computer games as a disease."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "The organization explains that this decision reflects general agreement among experts around the world that some people have a problem with these games."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "They show a pattern of behavior characterized by a lack of control."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Such people make computer games a priority over their responsibilities."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "They may play games instead of attending school, or work, or socializing."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "According to the World Health Organization experts, people's use of computer games is different from their use of the Internet, social media and online shopping."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "These experts claim there is not sufficient data to indicate that people's reliance on those other activities is an addiction."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "But they argue that playing computer games to access is different."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "This behavior can become a disorder."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "To meet the new definition for addiction, the behavior must damage a person's relationships or performance at school or work, and this must last for at least a year."
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "Still not all behavior experts agree."
+                },
+                {
+                  "id": "l-sec-c-2-s16",
+                  "en": "Some argue that there's not enough research on the subject."
+                },
+                {
+                  "id": "l-sec-c-2-s17",
+                  "en": "Thus, they claim it is too early to call computer game addiction a disorder."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What conclusion has the World Health Organization come to recently?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Social media addiction is a threat to our health."
+                },
+                {
+                  "key": "B",
+                  "text": "Too many people are addicted to smartphones."
+                },
+                {
+                  "key": "C",
+                  "text": "Addiction to computer games is a disease."
+                },
+                {
+                  "key": "D",
+                  "text": "Computer games can be rather addictive."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What is said of people with addictive behavior?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They prioritize their favored activity over what they should do."
+                },
+                {
+                  "key": "B",
+                  "text": "They do their favored activity whenever and wherever possible."
+                },
+                {
+                  "key": "C",
+                  "text": "They are unaware of the damage their behavior is doing to them."
+                },
+                {
+                  "key": "D",
+                  "text": "They are unable to get rid of their addiction without professional help."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What do some behavior experts think of addiction to computer games?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may be less damaging than previously believed."
+                },
+                {
+                  "key": "B",
+                  "text": "There will never be agreement on its harm to people."
+                },
+                {
+                  "key": "C",
+                  "text": "It may prove to be beneficial to developing creativity."
+                },
+                {
+                  "key": "D",
+                  "text": "There is not enough evidence to classify it as a disease."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Maybe you carry the most powerful passport in the world, or perhaps the rarest passport."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "Whatever the case, your passport will likely be one of four colors: red, blue, green or black, although there are slight variations."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Switzerland's passport is dark red, for example, while most European countries prefer a shade of red."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "That's almost brown."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "There are no official rules regarding passport colors, but countries follow a certain set of norms when designing them."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "The International Civil Aviation Organization, which works to define the principles of air travel, suggests that countries use a suitable type, size and style for official documents like passports."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "There are also a few compulsory aspects of passports."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "They must be made from a material that bends."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "They should be able to be read by a machine at temperatures ranging from 10 degrees Celsius to 50 degrees Celsius, under the conditions where the air can be extremely dry or moist."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Despite these existing recommendations, there is nothing regarding the cover color."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Why?"
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Simply put, countries stick to darker and more conservative colors because they appear more official."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "And they can also hide dirt and wear."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "While there's little innovation when it comes to passport cover color, the same cannot be said for the pages."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "The passports of many countries can take images of their well-known geographical features and wildlife, which also function as security features as some are only visible under a special light."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do we learn about most European passports?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are relatively uniform in color and design."
+                },
+                {
+                  "key": "B",
+                  "text": "They appear more formal than other passports."
+                },
+                {
+                  "key": "C",
+                  "text": "They are a shade of red bordering on brown."
+                },
+                {
+                  "key": "D",
+                  "text": "They vary in color from country to country."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What does the passage say about the design of passports?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They must endure wear and tear."
+                },
+                {
+                  "key": "B",
+                  "text": "They must be of the same size."
+                },
+                {
+                  "key": "C",
+                  "text": "They must be made from a rare material."
+                },
+                {
+                  "key": "D",
+                  "text": "They must follow some common standards."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "Why are dark colors chosen for passport covers?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They look more traditional."
+                },
+                {
+                  "key": "B",
+                  "text": "They look more official."
+                },
+                {
+                  "key": "C",
+                  "text": "They are favored by airlines."
+                },
+                {
+                  "key": "D",
+                  "text": "They are easily identifiable."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What is one special function of the images inside many passports?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "For beauty."
+                },
+                {
+                  "key": "B",
+                  "text": "For variety."
+                },
+                {
+                  "key": "C",
+                  "text": "For visibility."
+                },
+                {
+                  "key": "D",
+                  "text": "For security."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "abruptly"
+            },
+            {
+              "key": "B",
+              "text": "appointments"
+            },
+            {
+              "key": "C",
+              "text": "consequences"
+            },
+            {
+              "key": "D",
+              "text": "debating"
+            },
+            {
+              "key": "E",
+              "text": "dimensions"
+            },
+            {
+              "key": "F",
+              "text": "friendly"
+            },
+            {
+              "key": "G",
+              "text": "hindered"
+            },
+            {
+              "key": "H",
+              "text": "idiom"
+            },
+            {
+              "key": "I",
+              "text": "implication"
+            },
+            {
+              "key": "J",
+              "text": "pushing"
+            },
+            {
+              "key": "K",
+              "text": "severely"
+            },
+            {
+              "key": "L",
+              "text": "sparked"
+            },
+            {
+              "key": "M",
+              "text": "splitting"
+            },
+            {
+              "key": "N",
+              "text": "survey"
+            },
+            {
+              "key": "O",
+              "text": "touches"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Social isolation poses more health risks than obesity or smoking 15 cigarettes a day, according to research published by Brigham Young University."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "The {{26}} is that loneliness is a huge, if silent, risk factor."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Loneliness affects physical health in two ways."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "First, it produces stress hormones that can lead to many health problems."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "Second, people who live alone are less likely to go to doctor {{27}} , to exercise or to eat a healthy diet."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Public health experts in many countries are {{28}} how to address widespread loneliness in our society."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Last year Britain even appointed a minister for loneliness."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "\"Loneliness {{29}} almost every one of us at some point,\" its minister for loneliness Baroness Barran said."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "\"It can lead to very serious health {{30}} for individuals who become isolated and disconnected.\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Barran started a \"Let's Talk Loneliness\" campaign that {{31}} difficult conversations across Britain."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "He is now supporting \" {{32}} benches,\" which are public seating areas where people are encouraged to go and chat with one another."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "The minister is also {{33}} to stop public transportation from being cut in ways that leave people isolated."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "More than one-fifth of adults in both the United States and Britain said in a 2018 {{34}} that they often or always feel lonely."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "More than half of American adults are unmarried, and researchers have found that even among those who are married, 30% of relationships are {{35}} strained."
+                },
+                {
+                  "id": "r-a-p5-s3",
+                  "en": "A quarter of Americans now live alone, and as the song says, one is the loneliest number."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "I"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "B"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "D"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "O"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "C"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "L"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "F"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "J"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "N"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "K"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "What happens when a language has no words for numbers?",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Numbers do not exist in all cultures."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "There are numberless hunter-gatherers in Amazonia, living along branches of the world's largest river tree."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Instead of using words for precise quantities, these people rely exclusively on terms similar to \"a few\" or \"some.\""
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "In contrast, our own lives are governed by numbers."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "As you read this, you are likely aware of what time it is, how old you are, your checking account balance, your weight and so on."
+                },
+                {
+                  "id": "r-b-pA-s6",
+                  "en": "The exact numbers we think with impact everything in our lives."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But, in a historical sense, number-conscious people like us are the unusual ones."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "For the bulk of our species' approximately 200,000-year lifespan, we had no means of precisely representing quantities."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "What's more, the 7,000 or so languages that exist today vary dramatically in how they utilize numbers."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Speakers of anumeric, or numberless, languages offer a window into how the invention of numbers reshaped the human experience."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Cultures without numbers, or with only one or two precise numbers, include the Munduruku and Piraha in Amazonia."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Researchers have also studied some adults in Nicaragua who were never taught number words."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "Without numbers, healthy human adults struggle to precisely distinguish and recall quantities as low as four."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "In an experiment, a researcher will place nuts into a can one at a time and then remove them one by one."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "The person watching is asked to signal when all the nuts have been removed."
+                },
+                {
+                  "id": "r-b-pC-s7",
+                  "en": "Responses suggest that anumeric people have some trouble keeping track of how many nuts remain in the can, even if there are only four or five in total."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "This and many other experiments have led to a simple conclusion: When people do not have number words, they struggle to make quantitative distinctions that probably seem natural to someone like you or me."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "While only a small portion of the world's languages are anumeric or nearly anumeric, they demonstrate that number words are not a human universal."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "It is worth stressing that these anumeric people are cognitively(在认知方面) normal, well-adapted to the surroundings they have dominated for centuries."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "As a child, I spent some time living with anumeric people, the Piraha who live along the banks of the black Maici River."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Like other outsiders, I was continually impressed by their superior understanding of the ecology we shared."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "Yet numberless people struggle with tasks that require precise discrimination between quantities."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "Perhaps this should be unsurprising."
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "After all, without counting, how can someone tell whether there are, say, seven or eight coconuts(椰子) in a tree?"
+                },
+                {
+                  "id": "r-b-pE-s7",
+                  "en": "Such seemingly straightforward distinctions become blurry through numberless eyes."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "This conclusion is echoed by work with anumeric children in industrialized societies."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Prior to being spoon-fed number words, children can only approximately discriminate quantities beyond three."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "We must be handed the cognitive tools of numbers before we can consistently and easily recognize higher quantities."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "In fact, acquiring the exact meaning of number words is a painstaking process that takes children years."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "Initially, kids learn numbers much like they learn letters."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "They recognize that numbers are organized sequentially, but have little awareness of what each individual number means."
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "With time, they start to understand that a given number represents a quantity greater by one than the number coming before it."
+                },
+                {
+                  "id": "r-b-pF-s8",
+                  "en": "This \"successor principle\" is part of the foundation of our numerical(数字的) cognition, but requires extensive practice to understand."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "None of us, then, is really a \"numbers person.\""
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "We are not born to handle quantitative distinctions skillfully."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "In the absence of the cultural traditions that fill our lives with numbers from infancy, we would all struggle with even basic quantitative distinctions."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "Number words and their written forms transform our quantitative reasoning as they are introduced into our cognitive experience by our parents, peers and school teachers."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "The process seems so normal that we sometimes think of it as a natural part of growing up, but it is not."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "Human brains come equipped with certain quantitative instincts that are refined with age, but these instincts are very limited."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Compared with other mammals, our numerical instincts are not as remarkable as many assume."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "We even share some basic instinctual quantitative reasoning with distant non-mammalian relatives like birds."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Indeed, work with some other species suggests they too can refine their quantitative thought if they are introduced to the cognitive power tools we call numbers."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "So, how did we ever invent \"unnatural\" numbers in the first place?"
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "The answer is, literally, at your fingertips."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "The bulk of the world's languages use base-10, base-20 or base-5 number systems."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "That is, these smaller numbers are the basis of larger numbers."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "English is a base-10 or decimal(十进制的) language, as evidenced by words like 14(\"four\" + \"10\") and 31 (\"three\" x \"10\" + \"one\")."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "We speak a decimal language because an ancestral tongue, proto-Indo-European, was decimally based."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "Proto-Indo-European was decimally oriented because, as in so many cultures, our ancestors' hands served as the gateway to the realization that \"five fingers on one hand is the same as five fingers on the other.\""
+                },
+                {
+                  "id": "r-b-pI-s8",
+                  "en": "Such momentary thoughts were represented in words and passed down across generations."
+                },
+                {
+                  "id": "r-b-pI-s9",
+                  "en": "This is why the word \"five\" in many languages is derived from the word for \"hand.\""
+                },
+                {
+                  "id": "r-b-pI-s10",
+                  "en": "Most number systems, then, are the by-product of two key factors: the human capacity for language and our inclination for focusing on our hands and fingers."
+                },
+                {
+                  "id": "r-b-pI-s11",
+                  "en": "This manual fixation—an indirect by-product of walking upright on two legs—has helped yield numbers in most cultures, but not all."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Cultures without numbers also offer insight into the cognitive influence of particular numeric traditions."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Consider what time it is."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "Your day is ruled by minutes and seconds, but these concepts are not real in any physical sense and are nonexistent to numberless people."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "Minutes and seconds are the verbal and written representations of an uncommon base-60 number system used in ancient Mesopotamia."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "They reside in our minds, numerical artifacts(人工制品) that not all humans inherit conceptually."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Research on the language of numbers shows, more and more, that one of our species' key characteristics is tremendous linguistic(语言的) and cognitive diversity."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "If we are to truly understand how much our cognitive lives differ cross-culturally, we must continually explore the depths of our species' linguistic diversity."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "It is difficult for anumeric people to keep track of the change in numbers even when the total is very small.",
+              "answer": "C"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Human numerical instincts are not so superior to those of other mammals as is generally believed.",
+              "answer": "H"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "The author emphasizes being anumeric does not affect one's cognitive ability.",
+              "answer": "E"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "In the long history of mankind, humans who use numbers are a very small minority.",
+              "answer": "B"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "An in-depth study of differences between human languages contributes to a true understanding of cognitive differences between cultures.",
+              "answer": "K"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "A conclusion has been drawn from many experiments that anumeric people have a hard time distinguishing quantities.",
+              "answer": "D"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Making quantitative distinctions is not an inborn skill.",
+              "answer": "G"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Every aspect of our lives is affected by numbers.",
+              "answer": "A"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Larger numbers are said to be built upon smaller numbers.",
+              "answer": "I"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "It takes great efforts for children to grasp the concept of number words.",
+              "answer": "F"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Sugar shocked."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "That describes the reaction of many Americans this week following revelations that, 50 years ago, the sugar industry paid Harvard scientists for research that shifted the focus away from sugar's role in heart disease—and put the spotlight(注意的中心) squarely on dietary fat."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "What might surprise consumers is just how many present-day nutrition studies are still funded by the food industry."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Nutrition scholar Marion Nestle of New York University spent a year informally tracking industry-funded studies on food."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "\"Roughly 90% of nearly 170 studies favored the sponsor's interest,\" Nestle tells us."
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "Other systematic reviews support her conclusions."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "For instance, studies funded by Welch Foods—the brand behind Welch's 100% Grape Juice—found that drinking Concord grape juice daily may boost brain function."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Another, funded by Quaker Oats, concluded, as a Daily Mail story put it, that \"hot oatmeal(燕麦粥) breakfast keeps you full for longer.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Last year, The New York Times revealed how Coca-Cola was funding well-known scientists and organizations promoting a message that, in the battle against weight gain, people should pay more attention to exercise and less to what they eat and drink."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Coca-Cola also released data detailing its funding of several medical institutions and associations between 2010 and 2015."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "\"It's certainly a problem that so much research in nutrition and health is funded by industry,\" says Bonnie Liebman, director of nutrition at the Center for Science in the Public Interest."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "\"When the food industry pays for research, it often gets what it pays for.\""
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "And what it pays for is often a pro-industry finding."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Given this environment, consumers should be skeptical(怀疑的) when reading the latest finding in nutrition science and ignore the latest study that pops up on your news feed."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "\"Rely on health experts who've reviewed all the evidence,\" Liebman says, pointing to the official government Dietary Guidelines, which are based on reviews of hundreds of studies."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "\"And that expert advice remains pretty simple,\" says Nestle."
+                },
+                {
+                  "id": "r-c1-p7-s2",
+                  "en": "\"We know what healthy diets are—lots of vegetables, not too much junk food, balanced calories."
+                },
+                {
+                  "id": "r-c1-p7-s3",
+                  "en": "Everything else is really difficult to do experimentally.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What did Harvard scientists do 50 years ago?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They raised public awareness of the possible causes of heart disease."
+                },
+                {
+                  "key": "B",
+                  "text": "They turned public attention away from the health risks of sugar to fat."
+                },
+                {
+                  "key": "C",
+                  "text": "They placed the sugar industry in the spotlight with their new findings."
+                },
+                {
+                  "key": "D",
+                  "text": "They conducted large-scale research on the role of sugar in people's health."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does Marion Nestle say about present-day nutrition studies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They took her a full year to track and analyze."
+                },
+                {
+                  "key": "B",
+                  "text": "Most of them are based on systematic reviews."
+                },
+                {
+                  "key": "C",
+                  "text": "They depend on funding from the food industries."
+                },
+                {
+                  "key": "D",
+                  "text": "Nearly all of them serve the purpose of the funders."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What did Coca-Cola-funded studies claim?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Exercise is more important to good health than diet."
+                },
+                {
+                  "key": "B",
+                  "text": "Choosing what to eat and drink is key to weight control."
+                },
+                {
+                  "key": "C",
+                  "text": "Drinking Coca-Cola does not contribute to weight gain."
+                },
+                {
+                  "key": "D",
+                  "text": "The food industry plays a major role in fighting obesity."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does Liebman say about industry-funded research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It simply focuses on nutrition and health."
+                },
+                {
+                  "key": "B",
+                  "text": "It causes confusion among consumers."
+                },
+                {
+                  "key": "C",
+                  "text": "It rarely results in objective findings."
+                },
+                {
+                  "key": "D",
+                  "text": "It runs counter to the public interest."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What is the author's advice to consumers?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Follow their intuition in deciding what to eat."
+                },
+                {
+                  "key": "B",
+                  "text": "Be doubtful of diet experts' recommendations."
+                },
+                {
+                  "key": "C",
+                  "text": "Ignore irrelevant information on their news feed."
+                },
+                {
+                  "key": "D",
+                  "text": "Think twice about new nutrition research findings."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Success was once defined as being able to stay at a company for a long time and move up the corporate ladder."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "The goal was to reach the top, accumulate wealth and retire to a life of ease."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "My father is a successful senior executive."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "In 35 years, he worked for only three companies."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "When I started my career, things were already different."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "If you weren't changing companies every three or four years, you simply weren't getting ahead in your career."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "But back then, if you were a consultant or freelancer(自由职业者), people would wonder what was wrong with you."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "They would assume you had problems getting a job."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Today, consulting or freelancing for five businesses at the same time is a badge of honor."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "It shows how valuable an individual is."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "Many companies now look to these \"ultimate professionals\" to solve problems their full-time teams can't."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Or they save money by hiring \"top-tier(顶尖的) experts\" only for particular projects."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Working at home or in cafes, starting businesses of their own, and even launching business ventures that eventually may fail, all indicate \"initiative,\" \"creativity,\" and \"adaptability,\" which are desirable qualities in today's workplace."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Most important, there is a growing recognition that people who balance work and play, and who work at what they are passionate about, are more focused and productive, delivering greater value to their clients."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Who are these people?"
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "They are artists, writers, programmers, providers of office services and career advice."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "What's needed now is a marketplace platform specifically designed to bring freelancers and clients together."
+                },
+                {
+                  "id": "r-c2-p5-s4",
+                  "en": "Such platforms then become a place to feature the most experienced, professional, and creative talent."
+                },
+                {
+                  "id": "r-c2-p5-s5",
+                  "en": "This is where they conduct business, where a sense of community reinforces the culture and values of the gig economy(零工经济), and where success is rewarded with good reviews that encourage more business."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "Slowly but surely, these platforms create a bridge between traditional enterprises and this emerging economy."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Perhaps more important, as the global economy continues to be disrupted by technology and other massive change, the gig economy will itself become an engine of economic and social transformation."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author use the example of his father to illustrate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "How long people took to reach the top of their career."
+                },
+                {
+                  "key": "B",
+                  "text": "How people accumulated wealth in his father's time."
+                },
+                {
+                  "key": "C",
+                  "text": "How people viewed success in his father's time."
+                },
+                {
+                  "key": "D",
+                  "text": "How long people usually stayed in a company."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "Why did people often change jobs when the author started his career?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was considered a fashion at that time."
+                },
+                {
+                  "key": "B",
+                  "text": "It was a way to advance in their career."
+                },
+                {
+                  "key": "C",
+                  "text": "It was a response to the changing job market."
+                },
+                {
+                  "key": "D",
+                  "text": "It was difficult to keep a job for long."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the author say about people now working for several businesses at the same time?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are often regarded as most treasured talents."
+                },
+                {
+                  "key": "B",
+                  "text": "They are able to bring their potential into fuller play."
+                },
+                {
+                  "key": "C",
+                  "text": "They have control over their life and work schedules."
+                },
+                {
+                  "key": "D",
+                  "text": "They feel proud of being outstanding problem solvers."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What have businesses come to recognize now?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Who is capable of solving problems with ease."
+                },
+                {
+                  "key": "B",
+                  "text": "How people can be more focused and productive."
+                },
+                {
+                  "key": "C",
+                  "text": "What kind of people can contribute more to them."
+                },
+                {
+                  "key": "D",
+                  "text": "Why some people are more passionate about work."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author say about the gig economy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may force companies to reform their business practice."
+                },
+                {
+                  "key": "B",
+                  "text": "It may soon replace the traditional economic model."
+                },
+                {
+                  "key": "C",
+                  "text": "It will drive technological progress on a global scale."
+                },
+                {
+                  "key": "D",
+                  "text": "It will bring about radical economic and social changes."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

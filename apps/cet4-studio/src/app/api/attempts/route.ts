@@ -1,0 +1,143 @@
+import crypto from "node:crypto";
+import { NextResponse } from "next/server";
+import { and, desc, eq } from "drizzle-orm";
+import { z } from "zod";
+import { ensureDbReady } from "@/lib/db";
+import { attempts, wrongQuestions } from "@/lib/db/schema";
+import { loadPaperById } from "@/lib/papers/loader";
+import { gradeObjectiveSubmission } from "@/lib/scoring/cet4";
+
+export const dynamic = "force-dynamic";
+
+const SubmitAttemptSchema = z.object({
+  paperId: z.string().min(1),
+  scope: z.string().default("full"),
+  mode: z.enum(["practice", "exam"]).default("practice"),
+  answers: z.record(z.string(), z.string()).default({}),
+  eliminated: z.record(z.string(), z.array(z.string())).default({}),
+  subjective: z
+    .object({
+      writingText: z.string().optional(),
+      translationText: z.string().optional(),
+    })
+    .optional(),
+  durationSec: z.number().int().nonnegative().default(0),
+});
+
+export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const paperId = url.searchParams.get("paperId");
+  const db = await ensureDbReady();
+
+  const rows = paperId
+    ? await db
+        .select()
+        .from(attempts)
+        .where(eq(attempts.paperId, paperId))
+        .orderBy(desc(attempts.submittedAt))
+        .limit(20)
+    : await db
+        .select()
+        .from(attempts)
+        .orderBy(desc(attempts.submittedAt))
+        .limit(30);
+
+  return NextResponse.json({ attempts: rows });
+}
+
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => null);
+  const parsed = SubmitAttemptSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Invalid submission payload", details: parsed.error.issues },
+      { status: 400 }
+    );
+  }
+
+  const { paperId, scope, mode, answers, eliminated, subjective, durationSec } =
+    parsed.data;
+
+  const paper = loadPaperById(paperId);
+  if (!paper) {
+    return NextResponse.json({ error: "Paper not found" }, { status: 404 });
+  }
+
+  const report = gradeObjectiveSubmission(paper, answers, scope);
+  const now = new Date().toISOString();
+  const attemptId = crypto.randomUUID();
+  const db = await ensureDbReady();
+
+  await db.insert(attempts).values({
+    id: attemptId,
+    paperId,
+    scope,
+    mode,
+    answersJson: JSON.stringify({ objective: answers, subjective: subjective ?? {} }),
+    eliminatedJson: JSON.stringify(eliminated),
+    objectiveCorrect: report.objectiveCorrect,
+    objectiveTotal: report.objectiveTotal,
+    estimatedScore: report.objectiveTotal > 0 ? report.projectedTotal710 : null,
+    durationSec,
+    submittedAt: now,
+  });
+
+  // Sync wrong questions: wrong -> upsert unresolved; previously wrong & now right -> resolved
+  for (const item of report.items) {
+    const existing = await db
+      .select()
+      .from(wrongQuestions)
+      .where(
+        and(
+          eq(wrongQuestions.paperId, paperId),
+          eq(wrongQuestions.questionId, item.questionId)
+        )
+      )
+      .limit(1);
+
+    if (!item.isCorrect) {
+      if (existing.length > 0) {
+        await db
+          .update(wrongQuestions)
+          .set({
+            userAnswer: item.userAnswer,
+            wrongCount: existing[0].wrongCount + 1,
+            status: "unresolved",
+            updatedAt: now,
+          })
+          .where(eq(wrongQuestions.id, existing[0].id));
+      } else {
+        await db.insert(wrongQuestions).values({
+          paperId,
+          paperTitle: paper.title,
+          unitId: item.unitId,
+          unitTitle: item.unitTitle,
+          partType: item.partType,
+          questionId: item.questionId,
+          questionNumber: item.questionNumber,
+          promptSnapshot: item.promptSnapshot,
+          userAnswer: item.userAnswer,
+          correctAnswer: item.correctAnswer,
+          wrongCount: 1,
+          status: "unresolved",
+          note: "",
+          updatedAt: now,
+        });
+      }
+    } else if (existing.length > 0 && existing[0].status !== "resolved") {
+      await db
+        .update(wrongQuestions)
+        .set({
+          status: "resolved",
+          updatedAt: now,
+        })
+        .where(eq(wrongQuestions.id, existing[0].id));
+    }
+  }
+
+  return NextResponse.json({
+    attemptId,
+    submittedAt: now,
+    report,
+  });
+}

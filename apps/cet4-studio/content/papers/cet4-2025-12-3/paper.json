@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2025-12-3",
+  "examType": "cet4",
+  "title": "2025年12月英语四级真题 · 第 3 套",
+  "year": 2025,
+  "month": 12,
+  "setNumber": 3,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2025年12月",
+    "第3套",
+    "阅读专练"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose your university is organizing a forum on how students can make the best use of on-campus resources for academic development. You are now to write an essay to express your view. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "concerns"
+            },
+            {
+              "key": "B",
+              "text": "expansion"
+            },
+            {
+              "key": "C",
+              "text": "forth"
+            },
+            {
+              "key": "D",
+              "text": "geography"
+            },
+            {
+              "key": "E",
+              "text": "importance"
+            },
+            {
+              "key": "F",
+              "text": "imposed"
+            },
+            {
+              "key": "G",
+              "text": "inspired"
+            },
+            {
+              "key": "H",
+              "text": "national"
+            },
+            {
+              "key": "I",
+              "text": "partners"
+            },
+            {
+              "key": "J",
+              "text": "potential"
+            },
+            {
+              "key": "K",
+              "text": "pursues"
+            },
+            {
+              "key": "L",
+              "text": "rescues"
+            },
+            {
+              "key": "M",
+              "text": "rest"
+            },
+            {
+              "key": "N",
+              "text": "strengthened"
+            },
+            {
+              "key": "O",
+              "text": "together"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Earth Day is an annual celebration that honors the achievements of the environmental movement and raises awareness of the need to protect Earth's natural resources for future generations."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Earth Day is celebrated on April 22 in the United States and on either April 22 or the day the spring equinox(春分) occurs throughout the {{26}} of the world."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Environmental activism during the 1960s {{27}} Wisconsin Senator Gaylord Nelson to create a {{28}} celebration uniting the environmental movement."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "With the help of Denis Hayes, a graduate student at Harvard University, Nelson organized the first Earth Day on April 22, 1970, educating participants in the {{29}} of environmental protection."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "Attended by 20 million people across the United States, the event {{30}} support for legislation such as the Clean Air Act and the Endangered Species Act."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "In 1990, Hayes organized a global Earth Day, with more than 200 million participants in 140 countries."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Earth Day now brings {{31}} citizens and activists from around the world to raise awareness and take action regarding such environmental {{32}} as global warming and renewable energy."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Today, the Earth Day Network, which rallies more than 20,000 {{33}} and organizations in 190 countries, supports the Earth Day mission year-round."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "This mission is founded on the proposition that all people, regardless of race, gender, income, or {{34}} , have a moral right to a healthy, sustainable environment."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "The Earth Day Network {{35}} this mission through education, public policy, and activism campaigns."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "M"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "G"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "H"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "E"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "N"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "O"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "A"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "I"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "D"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "K"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Looking for a job after 45",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Ageism and long-term unemployment are most damaging for those in the second half of their careers."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Changing careers is hard."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Getting back into work after you've been laid off is even harder."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "Those over 45 make up the bulk of the long-term unemployed, in America and elsewhere."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "Hiring managers admit they are reluctant to hire those over 40 or 45, arguing they probably won't be a good \"fit,\" their experience won't be relevant to the workplace, and they'll be unable or unwilling to learn new skills."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But the one thing that can really make a difference?"
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "More education and training."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "These are the results from a new study by Generation, a nonprofit founded by former McKinsey consultants."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "They've just published a global survey on midcareer employment, based on surveys of over 5,000 workers and managers in seven countries."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "\"Older midcareer workers … make up the bulk of the long-term unemployed in many countries,\" Generation's analysts write in their report."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Those over 45 comprise over 40% of the long-term unemployed, for example."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "And if you're out of work past the age of 45, there's nearly a two in three chance you'll be out of work for over a year, they find."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "\"Midcareer individuals are finding it harder to get jobs,\" they write."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "\"People age 45+ face persistent and rising pressure in the global job market."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "They are unemployed for much longer than the average, and their age is indeed one of the greatest barriers to their finding a job.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "A substantial part of this, they report, is \"widespread ageism\" on the part of hiring managers."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Although such managers admit that post-45 hires turn out on average to be just as good as or better than younger workers, they still don't want to hire them."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "\"Hiring managers have a strong perception bias against 45+ job candidates — they believe that members of this age group have poor skills and low adaptability,\" Generation's analysts report."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "The survey results are remarkable."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Hiring managers are three times as likely to rate job applicants age 35 – 44 as a better \"fit\" than those over 45."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "They rate the post-45 job seekers lower on average on all three measures — even experience — than those ages 18 to 34."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "This is true even though nearly nine managers in 10 also said their post-45 workers were as good as or better than younger employees in the same jobs."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Their biggest fears about hiring those over 45?"
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Managers said they worry that older hires will be reluctant to try new technologies, and will be unable to learn new skills."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Besides, the majority of hiring managers are under 45 — and seem reluctant to hire people older than themselves."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "But here's the good news."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "Older workers who've actively engaged in more education and training relevant to their jobs turn this pretty much on its head."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Three-quarters of hiring managers said they'd be more likely to hire an over-45 who had relevant education, training or credentials(文凭)."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "Among those over 45 who'd successfully switched careers, 74% said training helped them get their new job."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "\"Midcareer switchers overwhelmingly say that training enabled them to shift to a new career path,\" the analysts write."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "And when they asked over-45 candidates about their attitudes, they found that \"those who are excited by training are unemployed for less time, receive more job offers, and are more satisfied by the job offers they receive.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Hiring managers said training was three times more likely to get them to hire applicants over age 45 than, say, government subsidies(补贴)."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "What training are we talking about?"
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "Obviously it depends on the job."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "And, yes, managers are most likely to be impressed by industry qualifications you get in school."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "These things cost money, and time."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "But these aren't the only things helpful."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "Those who had successfully changed careers after 45 told Generation that education and training had been a big help — and that included in-person, on-the-job training, \"informal learning,\" and online courses — with or without certification."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "If they think we're too old to learn new skills after we're 45, just learning some new skills may have an effect on its own."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "There's a downside to this."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "The people least interested in retraining are more likely to come from historically disadvantaged communities, more likely to have low incomes, and are more likely to have the least schooling after getting their high-school diploma or earlier."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "On average, post-45 job switchers with higher incomes participate in 2.5 training programs each."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "Those with lower incomes: 0.9 programs on average."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Many years ago, I wrote about a study which found that employers are much more likely to hire a college graduate who has some work experience in the industry than a college graduate who took the \"right\" degree."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "A bank is more likely to hire a literature graduate who spent their summers working in their local bank than a finance or economics graduate who spent their summers surfing or traveling around Italy."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "They've learned through long experience."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "The person who worked in the bank is more likely ready, willing and able to be part of the team and do the job from day 1."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "We can rail against \"ageism\" all we like."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "It gets us nowhere."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "And it's easy to forget that employers, like everyone else, are under time pressure and are just trying to solve problems."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "Any and all \"training,\" including inexpensive and informal training, is going to help resolve their worries about hiring someone over 45."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "And it has never been easier or cheaper to gain instruction in new skills, thanks to the internet."
+                },
+                {
+                  "id": "r-b-pL-s6",
+                  "en": "Online schools like Udemy and Lynda.com offer sweet deals at sign-up."
+                },
+                {
+                  "id": "r-b-pL-s7",
+                  "en": "And courses on YouTube are free."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "Bottom line?"
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "Yes, it really can be difficult getting a new job after age 45, let alone changing careers."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "One of the best things we can do to help ourselves is to go online and learn new, relevant skills."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "Sadly, the people who most need the help are least likely to take it — which raises a challenge for society as a whole."
+                },
+                {
+                  "id": "r-b-pM-s5",
+                  "en": "Not only do we not want to see lives go to waste, but we all benefit if more people are working and fewer are unemployed."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Hiring managers believe unemployed workers over 45 lack good skills and are less adaptable.",
+              "answer": "D"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Switching to a new career is difficult and getting reemployed after a layoff is even tougher.",
+              "answer": "A"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "People from poor neighborhoods tend to have the least interest in retraining.",
+              "answer": "J"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Hiring managers who are not yet 45 years old seem unwilling to hire people their senior.",
+              "answer": "F"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Some analysts find age 45+ jobless workers are most likely to be unemployed for more than a year.",
+              "answer": "C"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "People who had succeeded in career change after 45 told a nonprofit organization they owed a great deal to the education and training they had received.",
+              "answer": "I"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Older workers who actively pursue more education and training have a good chance of being hired.",
+              "answer": "G"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "A new study finds that more education and training helps midcareer individuals find a new job.",
+              "answer": "B"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Owing to the internet, it is now more convenient than ever to receive training in new skills.",
+              "answer": "L"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "People over 45 stimulated by training suffer shorter periods of unemployment, get more job offers and have greater satisfaction in them.",
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "New York's Eleven Madison Park has become the first vegan(素食主义的) restaurant to be awarded three Michelin stars."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "The fine dining establishment received its first three-star Michelin rating in 2011 when the menu was famed for its fancy animal-based dishes."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "However, last year, the restaurant's co-owner and famous chef, Daniel Humm, made the bold decision to remove meat from the menu, citing our unsustainable food system."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "While cow milk is still served for tea and coffee, the menu is almost 100 percent vegan."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "At the time, Humm acknowledged the move was risky, admitting that \"it wasn't clear if guests would come\", but called the gamble \"a risk worth taking.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "\"In view of the climate crisis, I didn't want to open the same restaurant,\" Humm told the Financial Times in an interview."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "\"If we can show the possibilities of eating plant-based food in this setting, it can open a lot of doors\" for others to follow."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Now, this impressive new accomplishment validates Eleven Madison Park's decision to take meat off the menu and embrace plant-based foods, with Michelin's 2022 New York guide branding it 'a bold vision of luxury dining'."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "\"We took the jump to transform Eleven Madison Park into a plant-based fine dining restaurant knowing in our hearts this is what we believed in,\" stated Humm on Instagram."
+                },
+                {
+                  "id": "r-c1-p7-s2",
+                  "en": "\"Last night, we were honored to be awarded three Michelin stars for the 11th year in a row."
+                },
+                {
+                  "id": "r-c1-p7-s3",
+                  "en": "I am so grateful to the team members who contributed through its nearly 25-year history."
+                },
+                {
+                  "id": "r-c1-p7-s4",
+                  "en": "We are also grateful to our guests and partners who believed in our vision and encouraged us to push harder.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p8",
+              "sentences": [
+                {
+                  "id": "r-c1-p8-s1",
+                  "en": "Three Michelin stars is the highest award, given to chefs who are at the peak of their profession."
+                },
+                {
+                  "id": "r-c1-p8-s2",
+                  "en": "\"Their cooking is elevated to an art form and some of their dishes are destined to become classics,\" reads Michelin's website, in a clear nod to plant-based foods' growing significance in the culinary(烹饪的) world."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p9",
+              "sentences": [
+                {
+                  "id": "r-c1-p9-s1",
+                  "en": "\"I think luxury companies have a real role to play and a responsibility,\" says Humm."
+                },
+                {
+                  "id": "r-c1-p9-s2",
+                  "en": "\"The more creative we are, the more beautiful and delicious our future will be.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn about New York's Eleven Madison Park?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is the first vegan restaurant to receive the highest Michelin rating."
+                },
+                {
+                  "key": "B",
+                  "text": "It is the first restaurant in the city to remove meat from its menu."
+                },
+                {
+                  "key": "C",
+                  "text": "It was famed throughout the U.S. for its fancy regional dishes."
+                },
+                {
+                  "key": "D",
+                  "text": "It was established as a three-star Michelin restaurant in 2011."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "Why did Daniel Humm decide to remove meat from the menu of his restaurant?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To encourage more customers to be vegan."
+                },
+                {
+                  "key": "B",
+                  "text": "To contribute to a sustainable food system."
+                },
+                {
+                  "key": "C",
+                  "text": "To show the appeal of a plant-based menu."
+                },
+                {
+                  "key": "D",
+                  "text": "To strive for the three-star Michelin rating."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What did Daniel Humm think of his move to a meat-free menu?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was a worthwhile effort even though he was unsure of its success."
+                },
+                {
+                  "key": "B",
+                  "text": "It would set a model for many more restaurants to follow."
+                },
+                {
+                  "key": "C",
+                  "text": "It was a mad gamble few chefs in the fine dining world would risk taking."
+                },
+                {
+                  "key": "D",
+                  "text": "It would prove a right step to take in today's catering business."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does Michelin's 2022 New York guide say about Eleven Madison Park's decision?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It elevates the restaurant's cooking to an art form."
+                },
+                {
+                  "key": "B",
+                  "text": "It proves the validity of ratings awarded by Michelin."
+                },
+                {
+                  "key": "C",
+                  "text": "It shows a daring foresight regarding future fine dining."
+                },
+                {
+                  "key": "D",
+                  "text": "It is an effort to transform the restaurant into a luxury one."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the awarding of three Michelin stars to Eleven Madison Park indicate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "An optimistic vision of vegan foods becoming mainstream."
+                },
+                {
+                  "key": "B",
+                  "text": "A greater responsibility for the culinary world to undertake."
+                },
+                {
+                  "key": "C",
+                  "text": "A strong incentive for more restaurants to offer healthier foods to their customers."
+                },
+                {
+                  "key": "D",
+                  "text": "An explicit recognition of the rising importance of restaurants serving vegan foods."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "With genetic testing becoming increasingly popular, many people are left wondering exactly how accurate it is."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Whether you are taking a DNA test to build your extended DNA family tree, or want precise information on inborn(先天的) health conditions, it is important to understand how accurate genetic tests are, and what information we can rely upon."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "How accurate DNA tests are relies greatly upon the kind of test being taken, on the specific question you ask, and on how complex the genetics behind a trait(特征) is."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "For example, tests for traits that depend on a single gene provide much more reliable results, because you can see whether a disease-causing trait is present."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Ancestry tests claim to reveal our genetic identities."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "But saying you are 30 percent East Asian or American hardly reflects your real ancestry."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "What about using DNA tests to discover distant family members?"
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "There are tools to compare one's DNA with others' to find distant relatives based on their genetic identification."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "These kinds of applications are generally accurate."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "It's relatively easy to tell whether two DNA samples belong to close relatives."
+                },
+                {
+                  "id": "r-c2-p4-s5",
+                  "en": "With distant relatives, results become hazier."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Genetic health tests claim to be able to detect certain hereditary(遗传的) diseases, or other health conditions."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "While certain rare diseases can be easily identified, most potential health conditions cannot be identified by genetic testing alone."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "The large majority of our traits and diseases also depend upon non-genetic factors, such as lifestyle, the environment, and many others."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "Genetic tests for multi-factorial traits are often very tricky to interpret."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Height, for example, depends on hundreds of genes, each contributing a little to the outcome, together with a bunch of environmental factors."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "A test can look at many genes at once, but it's difficult to predict how they will play together."
+                },
+                {
+                  "id": "r-c2-p6-s4",
+                  "en": "Then you should also account for non-genetic factors that are not written in the DNA."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "Tests that offer to find your perfect romantic match and those claiming to predict personality or talents based on your DNA are pure nonsense."
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "At the moment, the scientific bases for these applications are non-existent or incredibly weak."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the passage say is of importance regarding genetic tests?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Knowing their accuracy."
+                },
+                {
+                  "key": "B",
+                  "text": "Evaluating their applicability."
+                },
+                {
+                  "key": "C",
+                  "text": "Utilizing the information they provide."
+                },
+                {
+                  "key": "D",
+                  "text": "Weighing the consequences they have."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What kind of genetic tests tend to be comparatively reliable?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Those complex enough to reveal the genetics behind a trait."
+                },
+                {
+                  "key": "B",
+                  "text": "Those looking for traits responsible for certain diseases."
+                },
+                {
+                  "key": "C",
+                  "text": "Those focusing on the specific questions being asked."
+                },
+                {
+                  "key": "D",
+                  "text": "Those looking for traits determined by a single gene."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do we learn about genetic health tests from the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are unable to identify certain hereditary diseases by themselves."
+                },
+                {
+                  "key": "B",
+                  "text": "They are generally unable to separate genetic and non-genetic factors."
+                },
+                {
+                  "key": "C",
+                  "text": "They cannot independently identify the majority of potential diseases."
+                },
+                {
+                  "key": "D",
+                  "text": "They cannot tell apart the impact of lifestyle and that of the environment."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What makes genetic tests for multi-factorial traits tricky to interpret?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The challenge in determining the role of each individual gene."
+                },
+                {
+                  "key": "B",
+                  "text": "The difficulty of foretelling how the various genes will interact."
+                },
+                {
+                  "key": "C",
+                  "text": "The difficulty of telling genetic factors from environmental ones."
+                },
+                {
+                  "key": "D",
+                  "text": "The enormous work to identify the hundreds of genes involved."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the passage say about DNA tests to predict personality or talents?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are solid scientific bases for application."
+                },
+                {
+                  "key": "B",
+                  "text": "They are helpful in finding a romantic match."
+                },
+                {
+                  "key": "C",
+                  "text": "They do not look promising at the moment."
+                },
+                {
+                  "key": "D",
+                  "text": "They do not make any sense at present."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "中国政府十分重视绿色经济的发展。通过加强森林资源保护、加大污染治理力度等一系列措施，许多地区的生态环境得到了显著改善。绿水青山(lucid waters and lush mountains)促进了当地的旅游、健康等产业的发展，创造了可观的经济效益。如今，生态环境与人类社会和谐共存的观念在中国已深入人心。绿色经济的推进不仅能为中国可持续发展做出贡献，也为全球环境保护提供了宝贵经验。"
+    }
+  }
+}

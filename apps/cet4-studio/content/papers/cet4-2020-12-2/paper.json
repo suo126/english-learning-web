@@ -1,0 +1,2419 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2020-12-2",
+  "examType": "cet4",
+  "title": "2020年12月英语四级真题 · 第 2 套",
+  "year": 2020,
+  "month": 12,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2020年12月",
+    "第2套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A waiter has returned a check worth nearly $424,000 to the retired social worker who lost it."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The waiter found a bank envelope while cleaning off a table last Saturday at a restaurant."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "He ran outside but the customer was gone."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "He opened the envelope and got a shock."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "After an unsuccessful search, the restaurant's owner called the Daily News for help."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "The \"relieved\" customer was reunited with her check on Wednesday."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "It contained money from her apartment sale, already planned for a down payment on a new home."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "The customer did not tip the waiter after her meal."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "She tried to give him money later on, but he graciously declined."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "The waiter, who's working his way through school, did accept the customer's apology and gratitude and said he was happy to have helped her."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What does the news report say about the waiter?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He wanted to buy a home."
+                },
+                {
+                  "key": "B",
+                  "text": "He suffered from a shock."
+                },
+                {
+                  "key": "C",
+                  "text": "He lost a huge sum of money."
+                },
+                {
+                  "key": "D",
+                  "text": "He did an unusual good deed."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the customer try to do when she got her check back?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Invite the waiter to a fancy dinner."
+                },
+                {
+                  "key": "B",
+                  "text": "Tell her story to the Daily News."
+                },
+                {
+                  "key": "C",
+                  "text": "Give some money to the waiter."
+                },
+                {
+                  "key": "D",
+                  "text": "Pay the waiter's school tuition."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "The village of Maref in Alaska voted on Tuesday to move to the state's mainland."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "The move is due to global warming and rising sea levels."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "Most of the village's 169 registered voters took part in the town hall meeting."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "They decided in a vote of 89 to 78 to move from their land on Sarichef Island, near the Arctic Circle."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "Maref Council Secretary Donna Barr said the vote was largely symbolic."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "It will be costly financially to the community."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "\"About 15 years ago, they estimated the cost at $180 million."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "I would figure it's much higher now,\" Barr said."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "\"We don't see the move happening in our lifetime because of the funding.\""
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "The village's roughly 650 residents have seen warming temperatures melt sea ice and permanently frozen land."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "This has resulted in houses falling into the water."
+                },
+                {
+                  "id": "l-sec-a-2-s12",
+                  "en": "At least 31 villages in Alaska face \"immediate threats\" due to climate change, the Government Accountability Office reported in 2009."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What is Maref's vote on Tuesday about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Whether or not to move to the state's mainland."
+                },
+                {
+                  "key": "B",
+                  "text": "How to keep the village from sinking into the sea."
+                },
+                {
+                  "key": "C",
+                  "text": "Where to get the funds for rebuilding their village."
+                },
+                {
+                  "key": "D",
+                  "text": "What to do about the rising level of the seawater."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "Why did Donna Barr say they wouldn't see the plan carried out any time soon?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It takes too long a time."
+                },
+                {
+                  "key": "B",
+                  "text": "It costs too much money."
+                },
+                {
+                  "key": "C",
+                  "text": "It has to wait for the state's final approval."
+                },
+                {
+                  "key": "D",
+                  "text": "It faces strong opposition from many villagers."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A man in Halifax, Canada, wanted to find out if people were thankful for someone holding the door open for them."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The social experiment showed that 99 out of 100 people expressed gratitude."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "\"I didn't think we were going to get 99."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "I don't know why, but I was pleasantly surprised because it went beyond just 'thank you.'"
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "People got into conversations with us,\" said Steve Foran, CEO of Gratitude at Work."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "\"What we know from research is that from grateful people come good things,\" he said."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "\"A simple way to induce gratitude in people is opening doors and so we went to six places and opened the doors for people.\""
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "For the experiment, Foran's team went to a shopping center, a mall, two office buildings, and a coffee shop."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "The door was held for 15 to 20 people at a time at each location."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "\"We did have one that didn't say thank you."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "We're not here to judge them because on any given day, that could be me or you."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "I suspect out of the 100 people, there were probably a bunch of them having a bad day, but grateful people make people grateful,\" said Foran."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What is the purpose of the social experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To investigate whether people are grateful for help."
+                },
+                {
+                  "key": "B",
+                  "text": "To see whether people hold doors open for strangers."
+                },
+                {
+                  "key": "C",
+                  "text": "To explore ways of inducing gratitude in people."
+                },
+                {
+                  "key": "D",
+                  "text": "To find out how people express gratitude."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did Steve Foran and his team do in the experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They induced strangers to talk with them."
+                },
+                {
+                  "key": "B",
+                  "text": "They helped 15 to 20 people in a bad mood."
+                },
+                {
+                  "key": "C",
+                  "text": "They held doors open for people at various places."
+                },
+                {
+                  "key": "D",
+                  "text": "They interviewed people who didn't say thank you."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What do we learn from the news report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People can be educated to be grateful."
+                },
+                {
+                  "key": "B",
+                  "text": "Most people express gratitude for help."
+                },
+                {
+                  "key": "C",
+                  "text": "Most people have bad days now and then."
+                },
+                {
+                  "key": "D",
+                  "text": "People are ungrateful when in a bad mood."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Rays Solar.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Lisa's speaking.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "How can I help?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Hi, my name is Winston.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "I wish to enquire about solar panel installations.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "Yes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "What would you like to know?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Well.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "My neighbor installed panels on his roof about a year ago in order to power his hot water.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "He tells me it has saved him over $500 thus far.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "Does that sound about right to you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "Well.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "I'm not familiar with your neighbor or his particular setup, but that amount is definitely possible.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "I can tell you that the average four-bedroom house may typically have a roof with 50 square meters of surface area.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Four panels on one side of that roof could save a family of four around $300 a year.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "OK.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "That sounds about right then.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "My house is about the size you described, but my neighbor's is bigger.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "I'm not sure how many panels he has up there, but he does have a large family of six.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Are you interested in installing some solar panels on your roof, sir?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Yes, I'm considering it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "If you wish to come into our office, we could show you the different solutions we offer.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "OK.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "I might do that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "But just quickly, if you don't mind, could you tell me approximately how much a typical installation costs, like, say, four panels?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "Prices do vary depending on different factors, but as a rough estimate, it's around $2,000.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "But you know a typical household will make back that initial investment in about five years.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "OK.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "I see.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "Thank you.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What is the man's purpose for calling the woman?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To order a solar panel installation."
+                },
+                {
+                  "key": "B",
+                  "text": "To report a serious leak in his roof."
+                },
+                {
+                  "key": "C",
+                  "text": "To enquire about solar panel installations."
+                },
+                {
+                  "key": "D",
+                  "text": "To complain about the faulty solar panels."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What do we learn about the man's neighbor from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He plans to install solar panels."
+                },
+                {
+                  "key": "B",
+                  "text": "He owns a four-bedroom house."
+                },
+                {
+                  "key": "C",
+                  "text": "He saves $300 a year."
+                },
+                {
+                  "key": "D",
+                  "text": "He has a large family."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What is one of the man's chief concerns?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The service of the solar panel company."
+                },
+                {
+                  "key": "B",
+                  "text": "The cost of a solar panel installation."
+                },
+                {
+                  "key": "C",
+                  "text": "The maintenance of the solar panels."
+                },
+                {
+                  "key": "D",
+                  "text": "The quality of the solar panels."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "How long will it take a typical household to make back the initial investment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "One year and a half."
+                },
+                {
+                  "key": "B",
+                  "text": "Less than four years."
+                },
+                {
+                  "key": "C",
+                  "text": "Roughly six years."
+                },
+                {
+                  "key": "D",
+                  "text": "About five years."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Good afternoon.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Sorry to have kept you waiting.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "How can I help you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Oh, no problem.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "I'm interested in booking a holiday to Australia and wonder if you could tell me what deals you have.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Are you only looking for flights or a package holiday with everything included?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "When you say \"everything,\" what do you mean?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Well, a package holiday would include your flights, hotels, meals, day trips to different places of interest and transport to and from the airport.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Yeah, that sounds pretty good.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "I'm going with my family, so it would be nice to have everything taken care of.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "So, what sort of deals do you have for package holidays then?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "All sorts, really.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "How long do you want to go for and what dates?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Two weeks around Christmas time would be great.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Okay, let me check that for you.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Here's one, 14 nights in southeastern Australia.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Five nights in Sydney and five nights in Melbourne, and then for the other four nights you can choose from a list of trips to other places nearby.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "You could visit Canberra, for example, or the Blue Mountains, or you could go for a drive down the Great Ocean Road.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "Also, if you're interested in wine, you could go on a tour of the places where they grow grapes and make wine.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "That sounds great.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "It's good we can choose some activities ourselves.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Where is the conversation taking place?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "At a travel agency."
+                },
+                {
+                  "key": "B",
+                  "text": "At an Australian airport."
+                },
+                {
+                  "key": "C",
+                  "text": "At an airline transfer service."
+                },
+                {
+                  "key": "D",
+                  "text": "At a local transportation authority."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "Why is the woman interested in package holidays?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She would be able to visit more scenic spots."
+                },
+                {
+                  "key": "B",
+                  "text": "She wanted to save as much money as possible."
+                },
+                {
+                  "key": "C",
+                  "text": "She would like to have everything taken care of."
+                },
+                {
+                  "key": "D",
+                  "text": "She wanted to spend more time with her family."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "How long does the woman want to go for the holiday?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Four days."
+                },
+                {
+                  "key": "B",
+                  "text": "Five days."
+                },
+                {
+                  "key": "C",
+                  "text": "One week."
+                },
+                {
+                  "key": "D",
+                  "text": "Two weeks."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman say she likes about the holiday package?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Choosing some activities herself."
+                },
+                {
+                  "key": "B",
+                  "text": "Spending Christmas with Australians."
+                },
+                {
+                  "key": "C",
+                  "text": "Driving along the Great Ocean Road."
+                },
+                {
+                  "key": "D",
+                  "text": "Learning more about wine making."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Tourists taking a holiday in the Indonesian island of Bali are facing a new $14-per-person tax when they arrive on the holiday island from next year."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "But this is a green tax, which Bali Governor Wayan Koster has been working on for months, and which is designed to help clean up the island's natural environment, and with good reason, too."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Indonesia is drowning in plastics."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Recycling is not one of the country's strong points."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "It's not uncommon to be offered many more plastic bags than one could ever need when visiting supermarkets and shopping malls."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "But, slowly, things are starting to change for the better."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Back in 2016, the medium-sized city of Banjarmasin banned single-use plastic bags."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "The city of Bogor followed suit in 2018."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "A few months ago, Koster announced a plan that would not only ban single-use plastic bags from supermarkets and convenience stores, but plastic bags and straws across the island."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "The regulation will come into full effect next month."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "\"We received a fast and quick response from the Balinese people."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Not only positive responses from the Balinese, we received good responses from the central government, other local governments and even from overseas.\""
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "Koster told the Sydney Morning Herald this week during an interview."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "The governor is a determined environmentalist and he has more laws planned to protect the island's waterways, in particular, and to support the introduction of electric vehicles too."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What would tourists have to do when they visit Indonesia's Bali Island?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Bring their own bags when shopping."
+                },
+                {
+                  "key": "B",
+                  "text": "Use public transport when traveling."
+                },
+                {
+                  "key": "C",
+                  "text": "Dispose of their trash properly."
+                },
+                {
+                  "key": "D",
+                  "text": "Pay a green tax upon arrival."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the passage say about Indonesia?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has not been doing a good job in recycling."
+                },
+                {
+                  "key": "B",
+                  "text": "It has witnessed a rise in accidental drowning."
+                },
+                {
+                  "key": "C",
+                  "text": "It has not attracted many tourists in recent years."
+                },
+                {
+                  "key": "D",
+                  "text": "It has experienced an overall decline in air quality."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What is the new plan Governor Koster recently announced?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To charge a small fee on plastic products in supermarkets."
+                },
+                {
+                  "key": "B",
+                  "text": "To ban single-use plastic bags and straws on Bali Island."
+                },
+                {
+                  "key": "C",
+                  "text": "To promote the use of paper bags for shopping."
+                },
+                {
+                  "key": "D",
+                  "text": "To impose a penalty on anyone caught littering."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "An endangered species of whale is experiencing a small-baby boom off the coast of America."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "The North Atlantic right whale is one of the rarest species of whale on the planet, numbering only about 411."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "But the Center for Coastal Studies said Friday that its aerial survey team spotted a mum with two babies in Cape Cod Bay a day earlier."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "That brings the number seen in nearby waters alone this year to three."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "That's big news because the whale population has been falling, and no baby whales were seen last year."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "In all, seven baby whales have been spotted so far this year."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "The whale population has become endangered due to commercial whaling activities in recent years."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "This is because they are sometimes hunted for their meat or their skin."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Over-hunting could lead to the disappearance of the whale population, possibly causing major problems to the global food chain."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "The whales give birth off the Southeast Coast of America in the winter and travel to feeding grounds off the Northeast Coast in the early spring."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "The Northeast Coast is a critically important source of food."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "The animals often feed close to shore."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "This provides watchers on land with \"unbeatable views of one of the rarest of marine mammals.\""
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "It's illegal to get within 1,500 feet of the animals without a federal research permit, so whale watchers are discouraged from attempting to get close to the whales."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What do we learn from the passage about the North Atlantic right whale?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It gives birth to several babies at a time."
+                },
+                {
+                  "key": "B",
+                  "text": "It is the least protected mammal species."
+                },
+                {
+                  "key": "C",
+                  "text": "It's breeding grounds are now better preserved."
+                },
+                {
+                  "key": "D",
+                  "text": "It's population is now showing signs of increase."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What has caused the decline of the whale population in recent years?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Global warming."
+                },
+                {
+                  "key": "B",
+                  "text": "Polluted seawaters."
+                },
+                {
+                  "key": "C",
+                  "text": "Commercial hunting."
+                },
+                {
+                  "key": "D",
+                  "text": "Decreasing birthrates."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "Why do the whales travel to the Northeast Coast of America in the early spring?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To mate."
+                },
+                {
+                  "key": "B",
+                  "text": "To look for food."
+                },
+                {
+                  "key": "C",
+                  "text": "To escape hunters."
+                },
+                {
+                  "key": "D",
+                  "text": "To seek breeding grounds."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "An average person consumes 144 pints of milk a year, but 40% of that is poured onto cereal."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "And 60% of those people are children."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "But what was once advertised as nutritious is becoming unpopular."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Americans drink 37% less milk than they did in the 1970s."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "And in the UK, dairy consumption overall has fallen by a third in the past 20 years."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Milk is increasingly being described in a negative light."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "A recent blog suggested maybe people are drinking less milk because it is poisonous to many of us."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "Lactose is the sugar found in milk and dairy products."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "It needs a series of complex proteins to break it down."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Without enough of these proteins, the lactose is broken down by bacteria in the human body."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "This can cause physical pain and produce gas in the stomach."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "However, after we have finished breast or formula feeding, most of us don't continue producing the complex proteins in our body, which are necessary to break down the lactose."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "Despite the problems in digesting milk, it does provide many benefits."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Milk is nutritious."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "It contains vitamins A and D, as well as protein and isn't full of calories."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "You can test yourself by drinking a large glass of milk."
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "If you get sick in your stomach within the next 24 hours, you are lacking in the proteins to digest milk."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What does the passage say about Americans?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They prefer to drink low-fat milk."
+                },
+                {
+                  "key": "B",
+                  "text": "They think milk is good for health."
+                },
+                {
+                  "key": "C",
+                  "text": "They consume less milk these days."
+                },
+                {
+                  "key": "D",
+                  "text": "They buy more milk than the British."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "How do Americans and British people think of milk nowadays?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is not as healthy as once thought."
+                },
+                {
+                  "key": "B",
+                  "text": "It is not easy to stay fresh for long."
+                },
+                {
+                  "key": "C",
+                  "text": "It benefits the elderly more."
+                },
+                {
+                  "key": "D",
+                  "text": "It tends to make people fat."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "Why does drinking milk cause pain in some people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They drink too many pints every day."
+                },
+                {
+                  "key": "B",
+                  "text": "They are sensitive to certain minerals."
+                },
+                {
+                  "key": "C",
+                  "text": "They lack the necessary proteins to digest it."
+                },
+                {
+                  "key": "D",
+                  "text": "They have eaten food incompatible with milk."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What does the passage say is a benefit of milk?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is easier for sick people to digest."
+                },
+                {
+                  "key": "B",
+                  "text": "It provides some necessary nutrients."
+                },
+                {
+                  "key": "C",
+                  "text": "It is healthier than other animal products."
+                },
+                {
+                  "key": "D",
+                  "text": "It supplies the body with enough calories."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "choose"
+            },
+            {
+              "key": "B",
+              "text": "constant"
+            },
+            {
+              "key": "C",
+              "text": "disappointing"
+            },
+            {
+              "key": "D",
+              "text": "distinguish"
+            },
+            {
+              "key": "E",
+              "text": "exhausting"
+            },
+            {
+              "key": "F",
+              "text": "experienced"
+            },
+            {
+              "key": "G",
+              "text": "negative"
+            },
+            {
+              "key": "H",
+              "text": "outcome"
+            },
+            {
+              "key": "I",
+              "text": "pattern"
+            },
+            {
+              "key": "J",
+              "text": "plural"
+            },
+            {
+              "key": "K",
+              "text": "repeatedly"
+            },
+            {
+              "key": "L",
+              "text": "rewarded"
+            },
+            {
+              "key": "M",
+              "text": "separately"
+            },
+            {
+              "key": "N",
+              "text": "simply"
+            },
+            {
+              "key": "O",
+              "text": "undertaken"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "When my son completes a task, I can't help but praise him."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "It's only natural to give praise where praise is due, right?"
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "But is there such a thing as too much praise?"
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "According to psychologist Katherine Phillip, children don't benefit from {{26}} praise as much as we'd like to think."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "\"Parents often praise, believing they are building their child's self-confidence."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "However, over-praising can have a {{27}} effect,\" says Phillip."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "\"When we use the same praise {{28}} , it may become empty and no longer valued by the child."
+                },
+                {
+                  "id": "r-a-p2-s5",
+                  "en": "It can also become an expectation that anything they do must be {{29}} with praise."
+                },
+                {
+                  "id": "r-a-p2-s6",
+                  "en": "This may lead to the child avoiding taking risks due to fear of {{30}} their parents.\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Does this mean we should do away with all the praise?"
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Phillip says no."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "\"The key to healthy praise is to focus on the process rather than the {{31}} ."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "It is the recognition of a child's attempt, or the process in which they achieved something, that is essential,\" she says."
+                },
+                {
+                  "id": "r-a-p3-s5",
+                  "en": "\"Parents should encourage their child to take the risks needed to learn and grow.\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "So how do we break the {{32}} of praise we're all so accustomed to?"
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "Phillip says it's important to {{33}} between \"person praise\" and \"process praise\"."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "\"Person praise is {{34}} saying how great someone is."
+                },
+                {
+                  "id": "r-a-p4-s4",
+                  "en": "It's a form of personal approval."
+                },
+                {
+                  "id": "r-a-p4-s5",
+                  "en": "Process praise is acknowledgement of the efforts the person has just {{35}} ."
+                },
+                {
+                  "id": "r-a-p4-s6",
+                  "en": "Children who receive person praise are more likely to feel shame after losing,\" says Phillip."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "B"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "G"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "K"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "L"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "C"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "H"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "I"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "D"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "N"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "O"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Poverty Is a Story About Us, Not Them",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Too often still, we think we know what poverty looks like."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "It's the way we've been taught, the images we've been force-fed for decades."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "The chronically homeless."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "The undocumented immigrant."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "The urban poor, usually personified as a woman of color, the \"welfare queen\" politicians still too often reference."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But as income inequality rises to record levels in the United States, even in the midst of a record economic expansion, those familiar images are outdated, hurtful, and counterproductive to focusing attention on solutions and building ladders of opportunity."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Today's faces of income inequality and lack of opportunity look like all of us."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "It's Anna Landre, a disabled Georgetown University student fighting to keep health benefits that allow her the freedom to live her life."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "It's Tiffanie Standard, a counselor for young women of color in Philadelphia who want to be tech entrepreneurs—but who must work multiple jobs to stay afloat."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "It's Ken Outlaw, a welder in rural North Carolina whose dream of going back to school at a local community college was dashed by Hurricane Florence—just one of the extreme weather events that have tipped the balance for struggling Americans across the nation."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "If these are the central characters of our story about poverty, what layers of perceptions, myths, and realities must we unearth to find meaningful solutions and support?"
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "In pursuit of revealing this complicated reality, Mothering Justice, led by women of color, went last year to the state capital in Lansing, Michigan, to lobby on issues that affect working mothers."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "One of the Mothering Justice organizers went to the office of a state representative to talk about the lack of affordable childcare—the vestiges(痕迹) of a system that expected mothers to stay home with their children while their husbands worked."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "A legislative staffer dismissed the activist's concerns, telling her \"my husband took care of that—I stayed home.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "That comment, says Mothering Justice director Danielle Atkinson, \"was meant to shame\" and relied on the familiar notion that a woman of color concerned about income inequality and programs that promote mobility must by definition be a single mom, probably with multiple kids."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "In this case, the Mothering Justice activist happened to be married."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "And in most cases in the America of 2019, the images that come to mind when we hear the words poverty or income inequality fail miserably in reflecting a complicated reality: poverty touches virtually all of us."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "The face of income inequality, for all but a very few of us, is the one we each see in the mirror."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "How many of us are poor in the U.S.?"
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "It depends on who you ask."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "According to the Census Bureau, 38 million people in the U.S. are living below the official poverty thresholds."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "Taking into account economic need beyond that absolute measure, the Institute for Policy Studies found that 140 million people are poor or low-income."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "That's almost half the U.S. population."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Whatever the measure, within that massive group, poverty is extremely diverse."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "We know that some people are more affected than others, like children, the elderly, people with disabilities, and people of color."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "But the fact that 4 in 10 Americans can't come up with $400 in an emergency is a commonly cited statistic for good reason: economic instability stretches across race, gender, and geography."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "It even reaches into the middle classes, as real wages have stagnated(不增长) for all but the very wealthy and temporary spells of financial instability are not uncommon."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Negative images remain of who is living in poverty as well as what is needed to move out of it."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "The big American myth is that you can pull yourself up by your own efforts and change a bad situation into a good one."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "The reality is that finding opportunity without help from families, friends, schools, and community is virtually impossible."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "And the playing field is nothing close to level."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "The FrameWorks Institute, a research group that focuses on public framing of issues, has studied what sustains stereotypes and narratives of poverty in the United Kingdom."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "\"People view economic success and wellbeing in life as a product of choice, willpower, and drive,\" says Nat Kendall-Taylor, CEO of FrameWorks."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "\"When we see people who are struggling,\" he says, those assumptions \"lead us to the perception that people in poverty are lazy, they don't care, and they haven't made the right decisions.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Does this sound familiar?"
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Similar ideas surround poverty in the U.S."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "And these assumptions give a false picture of reality."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "\"When people enter into that pattern of thinking,\" says Kendall-Taylor, \"it's cognitively comfortable to make sense of issues of poverty in that way."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "It creates a kind of cognitive blindness—all of the factors external to a person's drive and choices that they've made become invisible and fade from view.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Those external factors include the difficulties accompanying low-wage work or structural discrimination based on race, gender, or ability."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "Assumptions get worse when people who are poor use government benefits to help them survive."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "There is a great tension between \"the poor\" and those who are receiving what has become a dirty word: \"welfare.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "According to the General Social Survey, 71 percent of respondents believe the country is spending too little on \"assistance to the poor\"."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "On the other hand, 22 percent think we are spending too little on \"welfare\": 37 percent believe we are spending too much."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pN",
+              "label": "N",
+              "sentences": [
+                {
+                  "id": "r-b-pN-s1",
+                  "en": "\"Poverty has been interchangeable with people of color—specifically black women and black mothers,\" says Atkinson of Mothering Justice."
+                },
+                {
+                  "id": "r-b-pN-s2",
+                  "en": "It's true that black mothers are more affected by poverty than many other groups, yet they are disproportionately the face of poverty."
+                },
+                {
+                  "id": "r-b-pN-s3",
+                  "en": "For example, Americans routinely overestimate the share of black recipients of public assistance programs."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pO",
+              "label": "O",
+              "sentences": [
+                {
+                  "id": "r-b-pO-s1",
+                  "en": "In reality, most people will experience some form of financial hardship at some point in their lives."
+                },
+                {
+                  "id": "r-b-pO-s2",
+                  "en": "Indeed, people tend to dip in and out of poverty, perhaps due to unexpected obstacles like losing a job, or when hours of a low-wage job fluctuate."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pP",
+              "label": "P",
+              "sentences": [
+                {
+                  "id": "r-b-pP-s1",
+                  "en": "Something each of us can do is to treat each other with the dignity and sympathy that is deserved and to understand deeply that the issue of poverty touches all of us."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "One legislative staffer assumed that a woman of color who advocated affordable childcare must be a single mother.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "People from different races, genders and regions all suffer from a lack of financial security.",
+              "answer": "H"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "According to a survey, while the majority believe too little assistance is given to the poor, more than a third believe too much is spent on welfare.",
+              "answer": "M"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "A research group has found that Americans who are struggling are thought to be lazy and to have made the wrong decisions.",
+              "answer": "J"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Under the old system in America, a mother was supposed to stay home and take care of her children.",
+              "answer": "D"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "It was found that nearly 50% of Americans are poor or receive low pay.",
+              "answer": "F"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Americans usually overestimate the number of blacks receiving welfare benefits.",
+              "answer": "N"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "It is impossible for Americans to lift themselves out of poverty entirely on their own.",
+              "answer": "I"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Nowadays, it seems none of us can get away from income inequality.",
+              "answer": "C"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Assumptions about poor people become even more negative when they live on welfare.",
+              "answer": "L"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Boredom has, paradoxically, become quite interesting to academics lately."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "In early May, London's Boring Conference celebrated seven years of delighting in dullness."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "At this event, people flocked to talks about weather, traffic jams and vending-machine sounds, among other sleep-inducing topics."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "What, exactly, is everybody studying?"
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "One widely accepted psychological definition of boredom is \"the distasteful experience of wanting, but being unable, to engage in satisfying activity.\""
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "But how can you quantify a person's boredom level and compare it with someone else's?"
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "In 1986, psychologists introduced the Boredom Proneness Scale, designed to measure an individual's overall tendency to feel bored."
+                },
+                {
+                  "id": "r-c1-p2-s5",
+                  "en": "By contrast, the Multidimensional State Boredom Scale, developed in 2008, measures a person's feelings of boredom in a given situation."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Boredom has been linked to behavior issues including inattentive driving, mindless snacking, excessive drinking, and addictive gambling."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "In fact, many of us would choose pain over boredom."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "One team of psychologists discovered that two-thirds of men and a quarter of women would rather self-administer electric shocks than sit alone with their thoughts for 15 minutes."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "Researching this phenomenon, another team asked volunteers to watch boring, sad, or neutral films, during which they could self-administer electric shocks."
+                },
+                {
+                  "id": "r-c1-p3-s5",
+                  "en": "The bored volunteers shocked themselves more and harder than the sad or neutral ones did."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "But boredom isn't all bad."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "By encouraging self-reflection and daydreaming, it can spur creativity."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "An early study gave participants abundant time to complete problem-solving and word-association exercises."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "Once all the obvious answers were exhausted, participants gave more and more inventive answers to combat boredom."
+                },
+                {
+                  "id": "r-c1-p4-s5",
+                  "en": "A British study took these findings one step further, asking subjects to complete a creative challenge (coming up with a list of alternative uses for a household item)."
+                },
+                {
+                  "id": "r-c1-p4-s6",
+                  "en": "One group of subjects did a boring activity first, while the others went straight to the creative task."
+                },
+                {
+                  "id": "r-c1-p4-s7",
+                  "en": "Those whose boredom pumps had been primed were more productive."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "In our always-connected world, boredom may be a hard-to-define state, but it is a fertile one."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Watch paint dry or water boil, or at least put away your smartphone for a while, and you might unlock your next big idea."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "When are people likely to experience boredom, according to an accepted psychological definition?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "When they don't have the chance to do what they want."
+                },
+                {
+                  "key": "B",
+                  "text": "When they don't enjoy the materials they are studying."
+                },
+                {
+                  "key": "C",
+                  "text": "When they experience something unpleasant."
+                },
+                {
+                  "key": "D",
+                  "text": "When they engage in some routine activities."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does the author say boredom can lead to?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Determination."
+                },
+                {
+                  "key": "B",
+                  "text": "Concentration."
+                },
+                {
+                  "key": "C",
+                  "text": "Mental deterioration."
+                },
+                {
+                  "key": "D",
+                  "text": "Harmful conduct."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What is the finding of one team of psychologists in their experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Volunteers prefer watching a boring movie to sitting alone deliberating."
+                },
+                {
+                  "key": "B",
+                  "text": "Many volunteers choose to hurt themselves rather than endure boredom."
+                },
+                {
+                  "key": "C",
+                  "text": "Male volunteers are more immune to the effects of boredom than females."
+                },
+                {
+                  "key": "D",
+                  "text": "Many volunteers are unable to resist boredom longer than fifteen minutes."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "Why does the author say boredom isn't all bad?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It stimulates memorization."
+                },
+                {
+                  "key": "B",
+                  "text": "It allows time for relaxation."
+                },
+                {
+                  "key": "C",
+                  "text": "It may promote creative thinking."
+                },
+                {
+                  "key": "D",
+                  "text": "It may facilitate independent learning."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author suggest one do when faced with a challenging problem?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Stop idling and think big."
+                },
+                {
+                  "key": "B",
+                  "text": "Unlock one's smartphone."
+                },
+                {
+                  "key": "C",
+                  "text": "Look around oneself for stimulation."
+                },
+                {
+                  "key": "D",
+                  "text": "Allow oneself some time to be bored."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Forests in countries like Brazil and the Congo get a lot of attention from environmentalists, and it is easy to see why."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "South America and sub-Saharan Africa are experiencing deforestation on an enormous scale: every year almost 5 million hectares are lost."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "But forests are also changing in rich Western countries."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "They are growing larger, both in the sense that they occupy more land and that the trees in them are bigger."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "What is going on?"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Forests are spreading in almost all Western countries, with the fastest growth in places that historically had rather few trees."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "In 1990 28% of Spain was forested; now the proportion is 37%."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "In both Greece and Italy, the growth was from 26% to 32% over the same period."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "Forests are gradually taking more land in America and Australia."
+                },
+                {
+                  "id": "r-c2-p2-s5",
+                  "en": "Perhaps most astonishing is the trend in Ireland."
+                },
+                {
+                  "id": "r-c2-p2-s6",
+                  "en": "Roughly 1% of that country was forested when it became independent in 1922."
+                },
+                {
+                  "id": "r-c2-p2-s7",
+                  "en": "Now forests cover 11% of the land, and the government wants to push the proportion to 18% by the 2040s."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Two things are fertilising this growth."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "The first is the abandonment of farmland, especially in high, dry places where nothing grows terribly well."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "When farmers give up trying to earn a living from farming or herding, trees simply move in."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "The second is government policy and subsidy."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "Throughout history, governments have protected and promoted forests for diverse reasons, ranging from the need for wooden warships to a desire to promote suburban house-building."
+                },
+                {
+                  "id": "r-c2-p3-s6",
+                  "en": "Nowadays forests are increasingly welcome because they suck in carbon pollution from the air."
+                },
+                {
+                  "id": "r-c2-p3-s7",
+                  "en": "The justifications change, the desire for more trees remains constant."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "The greening of the West does not delight everyone."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Farmers complain that land is being taken out of use by generously subsidised tree plantations."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Parts of Spain and Portugal suffer from terrible forest fires."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "Others simply dislike the appearance of forests planted in neat rows."
+                },
+                {
+                  "id": "r-c2-p4-s5",
+                  "en": "They will have to get used to the trees, however."
+                },
+                {
+                  "id": "r-c2-p4-s6",
+                  "en": "The growth of Western forests seems almost as unstoppable as deforestation elsewhere."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What is catching environmentalists' attention nowadays?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Rich countries are stripping poor ones of their resources."
+                },
+                {
+                  "key": "B",
+                  "text": "Forests are fast shrinking in many developing countries."
+                },
+                {
+                  "key": "C",
+                  "text": "Forests are eating away the fertile farmland worldwide."
+                },
+                {
+                  "key": "D",
+                  "text": "Rich countries are doing little to address deforestation."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "Which countries have the fastest forest growth?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Those that have newly achieved independence."
+                },
+                {
+                  "key": "B",
+                  "text": "Those that have the greatest demand for timber."
+                },
+                {
+                  "key": "C",
+                  "text": "Those that used to have the lowest forest coverage."
+                },
+                {
+                  "key": "D",
+                  "text": "Those that provide enormous government subsidies."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What has encouraged forest growth historically?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The government's advocacy."
+                },
+                {
+                  "key": "B",
+                  "text": "The use of wood for fuel."
+                },
+                {
+                  "key": "C",
+                  "text": "The favourable climate."
+                },
+                {
+                  "key": "D",
+                  "text": "The green movement."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What accounts for our increasing desire for forests?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their unique scenic beauty."
+                },
+                {
+                  "key": "B",
+                  "text": "Their use as fruit plantations."
+                },
+                {
+                  "key": "C",
+                  "text": "Their capability of improving air quality."
+                },
+                {
+                  "key": "D",
+                  "text": "Their stable supply of building materials."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author conclude about the prospects of forestation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Deserts in sub-Saharan Africa will diminish gradually."
+                },
+                {
+                  "key": "B",
+                  "text": "It will play a more and more important role in people's lives."
+                },
+                {
+                  "key": "C",
+                  "text": "Forest destruction in the developing world will quickly slow down."
+                },
+                {
+                  "key": "D",
+                  "text": "Developed and developing countries are moving in opposite directions."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

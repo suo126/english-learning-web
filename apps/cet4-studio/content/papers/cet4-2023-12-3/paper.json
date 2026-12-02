@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-12-3",
+  "examType": "cet4",
+  "title": "2023年12月英语四级真题 · 第 3 套",
+  "year": 2023,
+  "month": 12,
+  "setNumber": 3,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年12月",
+    "第3套",
+    "阅读专练"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on what in their university impresses them most. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "base"
+            },
+            {
+              "key": "B",
+              "text": "eagerly"
+            },
+            {
+              "key": "C",
+              "text": "especially"
+            },
+            {
+              "key": "D",
+              "text": "focus"
+            },
+            {
+              "key": "E",
+              "text": "indicator"
+            },
+            {
+              "key": "F",
+              "text": "overall"
+            },
+            {
+              "key": "G",
+              "text": "preached"
+            },
+            {
+              "key": "H",
+              "text": "prior"
+            },
+            {
+              "key": "I",
+              "text": "prompt"
+            },
+            {
+              "key": "J",
+              "text": "puzzle"
+            },
+            {
+              "key": "K",
+              "text": "quantified"
+            },
+            {
+              "key": "L",
+              "text": "recovery"
+            },
+            {
+              "key": "M",
+              "text": "reflected"
+            },
+            {
+              "key": "N",
+              "text": "story"
+            },
+            {
+              "key": "O",
+              "text": "strongly"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "When people set out to improve their health, they usually take a familiar path: starting a healthy diet, getting better sleep, and doing regular exercise."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Each of these behaviors is important, of course, but they all {{26}} on physical health—and a growing body of research suggests that social health is just as, if not more, important to {{27}} well-being."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "One recent study published in the journal PLOS ONE, for example, found that the strength of a person's social circle was a better {{28}} of self-reported stress, happiness and well-being levels than fitness tracker data on physical activity, heart rate and sleep."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "That finding suggests that the \" {{29}} self\" represented by endless amounts of health data doesn't tell the whole {{30}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "There's also a qualified self, which is who I am, what are my activities, my social network, and all of these aspects are not {{31}} in any of these measurements."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "This idea is supported by plenty of {{32}} research."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "Studies have shown that social support—whether it comes from friends, family members or a spouse—is {{33}} associated with better mental and physical health."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "A rich social life, these studies suggest, can lower stress levels, improve mood, encourage positive health behaviors and discourage damaging ones, boost heart health and improve illness {{34}} rates."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Social isolation, meanwhile, is linked to higher rates of physical diseases and mental health conditions."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "It's a significant problem, {{35}} since loneliness is emerging as a widespread public health problem in many countries."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "D"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "F"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "E"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "K"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "N"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "M"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "H"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "O"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "L"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Teenagers and social networking",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "As a parent of two boys at primary school, I worry about the issues associated with teenagers and social media."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Newspapers are constantly filled with frightening accounts of drug addiction and aggressive behaviour supposedly caused by violent video games."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "But even when these accounts touch on real concerns, they do not really reflect the great mass of everyday teenage social behaviour: the online chat, the texting, the surfing, and the emergence of a new teenage sphere that is conducted digitally."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "New technologies always provoke generational panic, which usually has more to do with adult fears than with the lives of teenagers."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "In the 1930s, parents worried that radio was gaining \"an irresistible hold of their children\"."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "In the 80s, the great danger was the Sony Walkman(随身听)."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "When you look at today's digital activity, the facts are much more positive than you might expect."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Indeed, social scientists who study young people have found that their digital use can be inventive and even beneficial."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "This is true not just in terms of their social lives, but their education too."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "So if you use a ton of social media, do you become unable, or unwilling, to engage in face-to-face contact?"
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "The evidence suggests not."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "Research by Amanda Lenhart of the Pew Research Centre, a US think tank, found that the most passionate texters are also the kids most likely to spend time with friends in person."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "One form of socialising doesn't replace the other."
+                },
+                {
+                  "id": "r-b-pC-s7",
+                  "en": "It expands it."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "\"Kids still spend time face to face,\" Lenhart says."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Indeed, as they get older and are given more freedom, they often ease up on social networking."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "Early on, the web is their \"third space\", but by the late teens, it's replaced in reaction to greater independence."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "They have to be on Facebook, to know what's going on among friends and family, but they are ambivalent(有矛盾心理的) about it, says Rebecca Eynon, a research fellow at the Oxford Internet Institute, who has interviewed about 200 British teenagers over three years."
+                },
+                {
+                  "id": "r-b-pD-s5",
+                  "en": "As they gain experience with living online, they begin to adjust their behaviour, struggling with new communication skills, as they do in the real world."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Parents are wrong to worry that kids don't care about privacy."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "In fact, they spend hours changing Facebook settings or using quick-delete sharing tools, such as Snapchat, to minimise their traces."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Or they post a photograph on Instagram, have a pleasant conversation with friends and then delete it so that no traces remain."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "This is not to say that kids always use good judgment."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Like everyone else, they make mistakes—sometimes serious ones."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "But working out how to behave online is a new social skill."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "While there's plenty of drama and messiness online, it is not, for most teens, a cycle of non-stop abuse: a Pew study found only 15% of teens said someone had bullied them online in the last 12 months."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "But surely all this short-form writing is affecting literacy?"
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "Certainly, teachers worry."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "They say that kids use overly casual language and text-speak in writing, and don't have as much patience for long reading and complex arguments."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "Yet studies of first-year college papers suggest these anxieties may be partly based on misguided nostalgia(怀旧)."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "When Stanford University scholar Andrea Lunsford gathered data on the rates of errors in \"freshman composition\" papers going back to 1917, she found that they were virtually identical to today."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "But even as error rates stayed stable, student essays have blossomed in size and complexity."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "They are now six times longer and, unlike older \"what I did this summer\" essays, they offer arguments supported by evidence."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Why?"
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Computers have vastly increased the ability of students to gather information, sample different points of view and write more fluidly."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "When linguist Naomi Baron studied students, instant messaging even there she found surprisingly rare usage of short forms such as \"u\" for \"you\", and as students got older, they began to write in more grammatical sentences."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "That is because they want to appear more adult, and they know how adults are expected to write."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "Clearly, teaching teens formal writing is still crucial, but texting probably isn't destroying their ability to learn it."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "It is probably true that fewer kids are heavy readers compared with two generations ago, when cheap paperbacks boosted rates of reading."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "But even back then, a minority of people—perhaps 20%—were lifelong heavy readers, and it was cable TV not the internet, that struck a blow at that culture in the 1980s."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "Still, 15% or more of kids are found to be deeply bookish."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "In fact, the online world offers kids remarkable opportunities to become literate and creative because young people can now publish ideas not just to their friends, but to the world."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "And it turns out that when they write for strangers, their sense of \"authentic audience\" makes them work harder, push themselves further, and create powerful new communicative forms."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Few would deny that too much time online can be harmful."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Some of the dangers are emotional: hurting someone from a distance is not the same as hurting them face to face."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "If we're lucky, the legal environment will change to make teenagers' online lives less likely to haunt them later on."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "Just last week, California passed a law allowing minors to demand that internet firms erase their digital past and the EU has considered similar legislation."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Distraction is also a serious issue."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "When kids switch from chat to music to homework, they are indeed likely to have trouble doing each task well."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "And studies show that pupils don't fact-check information online—\"smart searching\" is a skill schools need to teach urgently."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "It's also true that too much social networking and game playing can cut into schoolwork and sleep."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "This is precisely why parents still need to set firm boundaries around it, as with any other distraction."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "So what's the best way to cope?"
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "The same boring old advice that applies to everything in parenting: moderation."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "Rebecca Eynon argues that it's key to model good behaviour."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "Parents who stare non-stop at their phones and don't read books are likely to breed kids who will do the same."
+                },
+                {
+                  "id": "r-b-pM-s5",
+                  "en": "As ever, we ought to be careful about our own behaviour."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Research has found the use of digital technology benefits not only teenagers' social lives but also their studies.",
+              "answer": "C"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "It is urgent that schools teach kids how to verify online information.",
+              "answer": "L"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Students now write longer and more complex essays than their counterparts in previous decades while the error rates remain unchanged.",
+              "answer": "H"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Newspaper reports of teenagers give a false picture of their behaviour.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Parents are advised to mind their own digital behaviour and set a good example for their kids.",
+              "answer": "M"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Contrary to parents' belief, kids try hard to leave as few traces as possible on the web.",
+              "answer": "E"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Students' ability to learn formal writing is unlikely to be affected by texting.",
+              "answer": "I"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Historically, new technologies have always caused great fears among parents.",
+              "answer": "B"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "The reading culture was seriously affected by cable television some four decades ago.",
+              "answer": "J"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Teachers say that kids' writing is too casual, using language characteristic of text messages.",
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "In the history of horse racing, few horses have captured the affection of the British public like Red Rum."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Today, three decades after his retirement, he is still one of the best-known and most beloved racehorses of all time."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Red Rum was passed around to several owners before being purchased for Noel Le Mar."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "The agent who made the purchase was the now-legendary horse trainer Donald \"Ginger\" McCain."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "It wasn't apparent at the time, but Red Rum had a serious bone disease in his foot."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "For many horses (and many trainers) this would mean the end of a racing career before it even began."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "For Ginger and Red Rum, though, it was just an obstacle to greatness that had to be overcome."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Red Rum's true talent came out in steeplechases(障碍赛马)."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "His power, speed and jumping ability carried him to his first Grand National title in 1973."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "The very next year, Red Rum returned to take his second title."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "He was the first horse to take successive firsts since Reynoldstown in 1935-1936."
+                },
+                {
+                  "id": "r-c1-p4-s5",
+                  "en": "Red Rum's spirit and grace had already begun to charm the leagues of Grand National fans."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "In the following two years, Red Rum lost out on the title, coming in second both times."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "When he returned in 1977 to try again, he was largely regarded as past his prime."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "He was 12 years old and not expected to place highly."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "He surprised sporting fans around the world when he came in a remarkable 25 lengths ahead of the nearest horse, taking his third Grand National win."
+                },
+                {
+                  "id": "r-c1-p5-s5",
+                  "en": "To this day, Red Rum's third win is known as one of the greatest moments in horse racing history."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Red Rum was headed for the Grand National once again in 1978 but suffered an injury in one of his heels shortly before the race."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "He was retired soon after, but his public life and fame by no means decreased with the end of his career."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "Red Rum traveled all over the country for various engagements."
+                },
+                {
+                  "id": "r-c1-p6-s4",
+                  "en": "He often led pre-race parades at Aintree Racecourse and was a popular guest at charity benefits and public events."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from the passage about Red Rum the racehorse?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He captured public affection long before he won national titles."
+                },
+                {
+                  "key": "B",
+                  "text": "He won enormous fame and love from British people."
+                },
+                {
+                  "key": "C",
+                  "text": "He became a myth three decades after his retirement."
+                },
+                {
+                  "key": "D",
+                  "text": "He owed his great success to several well-known horse trainers."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What did the serious bone disease in Red Rum's foot mean to himself and his trainer?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was simply a hindrance they had to get over to excel."
+                },
+                {
+                  "key": "B",
+                  "text": "It was surely a disadvantage though not considered fatal."
+                },
+                {
+                  "key": "C",
+                  "text": "It was actually the end of a racing career that had just begun."
+                },
+                {
+                  "key": "D",
+                  "text": "It was really a major obstacle hard to overcome on their own."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What does the author say Red Rum did with his power, speed and jumping ability?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He won his first Grand National title at 12."
+                },
+                {
+                  "key": "B",
+                  "text": "He took two firsts successively in 1935-1936."
+                },
+                {
+                  "key": "C",
+                  "text": "He surprised sporting fans worldwide in 1973."
+                },
+                {
+                  "key": "D",
+                  "text": "He took three Grand National wins in the 1970s."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What did people generally think of Red Rum when he returned to the racecourse in 1977?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He had already passed the peak of his racing life."
+                },
+                {
+                  "key": "B",
+                  "text": "He would have no rival in Grand National steeplechases."
+                },
+                {
+                  "key": "C",
+                  "text": "He had lost his charm with the leagues of Grand National fans."
+                },
+                {
+                  "key": "D",
+                  "text": "He could be expected to repeat his glory in the prime of his career."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What became of Red Rum after his career ended?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He suffered from severe pain in a heel."
+                },
+                {
+                  "key": "B",
+                  "text": "He spent almost all his time traveling."
+                },
+                {
+                  "key": "C",
+                  "text": "He lived on various charity benefits."
+                },
+                {
+                  "key": "D",
+                  "text": "He remained famous and popular."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "People in business often make decisions based on their own personal feelings or instincts."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "It is quite horrifying to see people being guided by some unknown force."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "But how wise is it, really, to let your instincts drive your decisions?"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "In the decision-making process, relying on instincts only makes sense when you have a vast experience to support you."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Simply \"feeling\" that something is right or should be done is highly subjective and can drown you."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "On the other hand, there is a more rational approach to making decisions."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Data and analysis have long been associated with informed decisions."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "These reduce the likelihood of errors and increase the chances of success."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Big, systematic data is mostly the foundation of most of our decisions, personal and business alike."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "But with its extreme usability comes a complication: what do you do if you strongly feel something should not be done, even if the data insists that it should?"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "This seemingly easy question is what drives the need to understand the relationship between instincts and data in the decision-making process."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Without making things complicated, the solution to this dilemma is using data and instincts in conjunction to arrive at the best possible decisions."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Instinctive decisions are always backed by previous experiences or information, which acknowledges that instinctive decisions have worked in the past."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Decisions are not about making the choice and braving the consequences because you want to blindly trust your instincts."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "They are about combining your inner wisdom with the knowledge of systematic data to make the best decisions."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "Sometimes, rational analysis and data are impractical to be employed in certain situations."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Absence of definitive criteria, and time and resource constraints, and novel situations are instances which limit the practicality of data."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "The only feasible option is to rely on what your instincts tell you."
+                },
+                {
+                  "id": "r-c2-p6-s4",
+                  "en": "In these situations, instincts can help you make effective and quick decisions."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "Combining instinctive and rational analysis produces well-rounded decisions."
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "It reduces the chances of making mistakes, and has increasingly become a favorite approach to decision-making among leaders of today."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author say businesspeople often do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Strive to make sense of some unknown forces."
+                },
+                {
+                  "key": "B",
+                  "text": "Avoid being driven by their own feeling."
+                },
+                {
+                  "key": "C",
+                  "text": "Draw on a vast wealth of past experience."
+                },
+                {
+                  "key": "D",
+                  "text": "Rely on instincts in decision-making."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What should we take into account in order to make informed decisions?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The likelihood of errors."
+                },
+                {
+                  "key": "B",
+                  "text": "Systematic data and analysis."
+                },
+                {
+                  "key": "C",
+                  "text": "The complexity of circumstances."
+                },
+                {
+                  "key": "D",
+                  "text": "Personal feelings and business strategies"
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What should people do in a decision-making process if instincts disagree with data?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Resolve the dilemma with previous experience."
+                },
+                {
+                  "key": "B",
+                  "text": "Figure out which of the two is more reliable."
+                },
+                {
+                  "key": "C",
+                  "text": "Combine the two together."
+                },
+                {
+                  "key": "D",
+                  "text": "Prioritize instincts over data."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What should we do when facing various factors that limit the practicality of data?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Make a rational and systematic analysis."
+                },
+                {
+                  "key": "B",
+                  "text": "Explore the most feasible options."
+                },
+                {
+                  "key": "C",
+                  "text": "Resort to our inner wisdom."
+                },
+                {
+                  "key": "D",
+                  "text": "Apply definitive criteria."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does it take for decisions to become the best according to the author?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Applying instincts and data in conjunction."
+                },
+                {
+                  "key": "B",
+                  "text": "Assessing all factors when making a choice."
+                },
+                {
+                  "key": "C",
+                  "text": "Recalling what has actually worked in the past."
+                },
+                {
+                  "key": "D",
+                  "text": "Refraining from trusting instincts arbitrarily."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "改革开放以来，中国人民生活水平不断提高，这在人们的饮食（diet）变化上得到充分体现。如今，人们不再满足于吃得饱，而是追求吃得更加安全、更加营养、更加健康，食物也愈来愈丰富多样，不再限于本地的农产品。物流业（logistics industry）的发展使人们很容易品尝到全国各地的特产。毫无疑问，食品质量与饮食结构的改善为增进人们健康提供了有力的保障。"
+    }
+  }
+}

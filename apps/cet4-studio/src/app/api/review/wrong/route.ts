@@ -1,0 +1,61 @@
+import { NextResponse } from "next/server";
+import { desc, eq } from "drizzle-orm";
+import { z } from "zod";
+import { ensureDbReady } from "@/lib/db";
+import { wrongQuestions } from "@/lib/db/schema";
+
+export const dynamic = "force-dynamic";
+
+const PatchWrongSchema = z.object({
+  id: z.number().int().positive(),
+  note: z.string().optional(),
+  status: z.enum(["unresolved", "resolved"]).optional(),
+});
+
+export async function GET() {
+  const db = await ensureDbReady();
+  const rows = await db
+    .select()
+    .from(wrongQuestions)
+    .orderBy(desc(wrongQuestions.updatedAt));
+  return NextResponse.json({ items: rows });
+}
+
+export async function PATCH(req: Request) {
+  const body = await req.json().catch(() => null);
+  const parsed = PatchWrongSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+  }
+
+  const db = await ensureDbReady();
+  const updates: Partial<typeof wrongQuestions.$inferInsert> = {
+    updatedAt: new Date().toISOString(),
+  };
+  if (parsed.data.note !== undefined) updates.note = parsed.data.note;
+  if (parsed.data.status !== undefined) updates.status = parsed.data.status;
+
+  await db
+    .update(wrongQuestions)
+    .set(updates)
+    .where(eq(wrongQuestions.id, parsed.data.id));
+
+  const updated = await db
+    .select()
+    .from(wrongQuestions)
+    .where(eq(wrongQuestions.id, parsed.data.id))
+    .limit(1);
+
+  return NextResponse.json({ item: updated[0] ?? null });
+}
+
+export async function DELETE(req: Request) {
+  const url = new URL(req.url);
+  const id = Number(url.searchParams.get("id"));
+  if (!Number.isInteger(id) || id <= 0) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
+  const db = await ensureDbReady();
+  await db.delete(wrongQuestions).where(eq(wrongQuestions.id, id));
+  return NextResponse.json({ ok: true });
+}

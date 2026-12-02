@@ -1,0 +1,1088 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2021-06-3",
+  "examType": "cet4",
+  "title": "2021年6月英语四级真题 · 第 3 套",
+  "year": 2021,
+  "month": 6,
+  "setNumber": 3,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2021年6月",
+    "第3套",
+    "阅读专练"
+  ],
+  "parts": {
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "announce"
+            },
+            {
+              "key": "B",
+              "text": "commonplace"
+            },
+            {
+              "key": "C",
+              "text": "confess"
+            },
+            {
+              "key": "D",
+              "text": "desperate"
+            },
+            {
+              "key": "E",
+              "text": "experience"
+            },
+            {
+              "key": "F",
+              "text": "fascinated"
+            },
+            {
+              "key": "G",
+              "text": "option"
+            },
+            {
+              "key": "H",
+              "text": "prompted"
+            },
+            {
+              "key": "I",
+              "text": "roughly"
+            },
+            {
+              "key": "J",
+              "text": "routinely"
+            },
+            {
+              "key": "K",
+              "text": "shining"
+            },
+            {
+              "key": "L",
+              "text": "showering"
+            },
+            {
+              "key": "M",
+              "text": "variety"
+            },
+            {
+              "key": "N",
+              "text": "voyage"
+            },
+            {
+              "key": "O",
+              "text": "wonder"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Nowadays you can't buy anything without being asked to provide a rating of a company's performance on a five-star scale."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "I've been asked to rate my \"store {{26}} \" on the EFTPOS terminal before I can pay."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Even the most {{27}} activities, such as calling Telstra or picking up a parcel from Australia Post, are followed by texts or emails with surveys asking, \"How did we do?\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Online purchases are {{28}} followed up by a customer satisfaction survey."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Companies are so {{29}} for a hit of stars that if you delete the survey the company sends you another one."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "We're {{30}} to rate our apps when we've barely had a chance to use them."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "One online course provider I use asks you what you think of the course after you've only completed {{31}} 2 per cent of it."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Economist Jason Murphy says that companies use customer satisfaction ratings because a {{32}} display of star feedback has become the nuclear power source of the modern economy."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p6",
+              "sentences": [
+                {
+                  "id": "r-a-p6-s1",
+                  "en": "However, you can't help but {{33}} if these companies are basing their business on fabrications(捏造的东西)."
+                },
+                {
+                  "id": "r-a-p6-s2",
+                  "en": "I {{34}} that with online surveys I just click the {{35}} that's closest to my mouse cursor(光标) to get the damn thing off my screen."
+                },
+                {
+                  "id": "r-a-p6-s3",
+                  "en": "Often the star rating I give has far more to do with the kind of day I'm having than the purchase I just made."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "E"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "B"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "J"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "D"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "H"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "I"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "K"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "O"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "C"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Science of setbacks: How failure can improve career prospects",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "How do early career setbacks affect our long-term success?"
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Failures can help us learn and overcome our fears."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "But disasters can still wound us."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "They can screw us up and set us back."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "Wouldn't it be nice if there was genuine, scientifically documented truth to the expression \"what doesn't kill you makes you stronger\"?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "One way social scientists have probed the effects of career setbacks is to look at scientists of very similar qualifications."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "These scientists, for reasons that are mostly arbitrary, either just missed getting a research grant or just barely made it."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "In social sciences, this is known as examining \"near misses\" and \"narrow wins\" in areas where merit is subjective."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "That allows researchers to measure only the effects of being chosen or not."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "Studies in this area have found conflicting results."
+                },
+                {
+                  "id": "r-b-pB-s6",
+                  "en": "In the competitive game of biomedical science, research has been done on scientists who narrowly lost or won grant money."
+                },
+                {
+                  "id": "r-b-pB-s7",
+                  "en": "It suggests that narrow winners become even bigger winners down the line."
+                },
+                {
+                  "id": "r-b-pB-s8",
+                  "en": "In other words, the rich get richer."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "A 2018 study published in the Proceedings of the National Academy of Sciences, for example, followed researchers in the Netherlands."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Researchers concluded that those who just barely qualified for a grant were able to get twice as much money within the next eight years as those who just missed out."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "And the narrow winners were 50 percent more likely to be given a professorship."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Others in the US have found similar effects with National Institutes of Health early-career fellowships launching narrow winners far ahead of close losers."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "The phenomenon is often referred to as the Matthew effect, inspired by the Bible's wisdom that to those who have, more will be given."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "There's a good explanation for the phenomenon in the book The Formula: The Universal Laws of Success by Albert Laszlo Barabasi."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "According to Barabasi, it's easier and less risky for those in positions of power to choose to hand awards and funding to those who've already been so recognized."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "This is bad news for the losers."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Small early career setbacks seem to have a disproportionate effect down the line."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "What didn't kill them made them weaker."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "But other studies using the same technique have shown there's sometimes no penalty to a near miss."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "Students who just miss getting into top high schools or universities do just as well later in life as those who just manage to get accepted."
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "In this case, what didn't kill them simply didn't matter."
+                },
+                {
+                  "id": "r-b-pE-s7",
+                  "en": "So is there any evidence that setbacks might actually improve our career prospects?"
+                },
+                {
+                  "id": "r-b-pE-s8",
+                  "en": "There is now."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "In a study published in Nature Communications, Northwestern University sociologist Dashun Wang tracked more than 1,100 scientists who were on the border between getting a grant and missing out between 1990 and 2005."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "He followed various measures of performance over the next decade."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "These included how many papers they authored and how influential those papers were, as measured by the number of subsequent citations."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "As expected, there was a much higher rate of attrition(减员) among scientists who didn't get grants."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "But among those who stayed on, the close losers performed even better than the narrow winners."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "To make sure this wasn't by chance, Wang conducted additional tests using different performance measures."
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "He examined how many times people were first authors on influential studies, and the like."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "One straightforward reason close losers might outperform narrow winners is that the two groups have comparable ability."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "In Wang's study, he selected the most determined, passionate scientists from the loser group and culled(剔除) what he deemed the weakest members of the winner group."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Yet the persevering losers still came out on top."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "He thinks that being a close loser might give people a psychological boost, or the proverbial kick in the pants."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Utrecht University sociologist Arnout van de Rijt was the lead author on the 2018 paper showing the rich get richer."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "He said the new finding is apparently reasonable and worth some attention."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "His own work showed that although the narrow winners did get much more money in the near future, the actual performance of the close losers was just as good."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "He said the people who should be paying regard to the Wang paper are the funding agents who distribute government grant money."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "After all, by continuing to pile riches on the narrow winners, the taxpayers are not getting the maximum bang for their buck if the close losers are performing just as well or even better."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "There's a huge amount of time and effort that goes into the process of selecting who gets grants, he said, and the latest research shows that the scientific establishment is not very good at distributing money."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "\"Maybe we should spend less money trying to figure out who is better than who,\" he said, suggesting that some more equal dividing up of money might be more productive and more efficient."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "Van de Rijt said he's not convinced that losing out gives people a psychological boost."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "It may yet be a selection effect."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "Even though Wang tried to account for this by culling the weakest winners, it's impossible to know which of the winners would have quit had they found themselves on the losing side."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "For his part, Wang said that in his own experience, losing did light a motivating fire."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "He recalled a recent paper he submitted to a journal, which accepted it only to request extensive editing, and then reversed course and rejected it."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "He submitted the unedited version to a more respected journal and got accepted."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "In sports and many areas of life, we think of failures as evidence of something we could have done better."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "We regard these disappointments as a fate we could have avoided with more careful preparation, different training, a better strategy, or more focus."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "And there it makes sense that failures show us the road to success."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "These papers deal with a kind of failure people have little control over—rejection."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Others determine who wins and who loses."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "But at the very least, the research is starting to show that early setbacks don't have to be fatal."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "They might even make us better at our jobs."
+                },
+                {
+                  "id": "r-b-pK-s8",
+                  "en": "Getting paid like a winner, though?"
+                },
+                {
+                  "id": "r-b-pK-s9",
+                  "en": "That's a different matter."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Being a close loser could greatly motivate one to persevere in their research.",
+              "answer": "G"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Grant awarders tend to favor researchers already recognized in their respective fields.",
+              "answer": "D"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Suffering early setbacks might help people improve their job performance.",
+              "answer": "K"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Research by social scientists on the effects of career setbacks has produced contradictory findings.",
+              "answer": "B"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "It is not in the best interest of taxpayers to keep giving money to narrow winners.",
+              "answer": "I"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Scientists who persisted in research without receiving a grant made greater achievements than those who got one with luck, as suggested in one study.",
+              "answer": "F"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "A research paper rejected by one journal may get accepted by another.",
+              "answer": "J"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "According to one recent study, narrow winners of research grants had better chances to be promoted to professors.",
+              "answer": "C"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "One researcher suggests it might be more fruitful to distribute grants on a relatively equal basis.",
+              "answer": "I"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Minor setbacks in their early career may have a strong negative effect on the career of close losers.",
+              "answer": "E"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Boredom has become trendy."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Studies point to how boredom is good for creativity and innovation, as well as mental health."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "It is found that people are more creative following the completion of a tedious task."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "When people are bored, they have an increase in \"associative thought\"—the process of making new connections between ideas, which is linked to innovative thinking."
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "These studies are impressive, but in reality, the benefits of boredom may be related to having time to clear your mind, be quiet, or daydream."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "In our stimulation-rich world, it seems unrealistic that boredom could occur at all."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Yet, there are valid reasons boredom may feel so painful."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "As it turns out, boredom might signal the fact that you have a need that isn't being met."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Our always-on world of social media may result in more connections, but they are superficial and can get in the way of building a real sense of belonging."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Feeling bored may signal the desire for a greater sense of community and the feeling that you fit in with others around you."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "So take the step of joining an organization to build face-to-face relationships."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "You'll find depth that you won't get from your screen no matter how many likes you get on your post."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Similar to the need for belonging, bored people often report that they feel a limited sense of meaning."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "It's a fundamental human need to have a larger purpose and to feel like we're part of something bigger than ourselves."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "When people are bored, they're more likely to feel less meaning in their lives."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "If you want to reduce boredom and increase your sense of meaning, seek work where you can make a unique contribution, or find a cause you can support with your time and talent."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "If your definition of boredom is being quiet, mindful, and reflective, keep it up."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "But if you're struggling with real boredom and the emptiness it provokes, consider whether you might seek new connections and more significant challenges."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "These are the things that will genuinely relieve boredom and make you more effective in the process."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What have studies found about boredom?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It facilitates innovative thinking."
+                },
+                {
+                  "key": "B",
+                  "text": "It is a result of doing boring tasks."
+                },
+                {
+                  "key": "C",
+                  "text": "It helps people connect with others."
+                },
+                {
+                  "key": "D",
+                  "text": "It does harm to one's mental health."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does the author say boredom might indicate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A need to be left alone."
+                },
+                {
+                  "key": "B",
+                  "text": "A desire to be fulfilled."
+                },
+                {
+                  "key": "C",
+                  "text": "A conflict to be resolved."
+                },
+                {
+                  "key": "D",
+                  "text": "A feeling to be validated."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What do we learn about social media from the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may be an obstacle to expanding one's connections."
+                },
+                {
+                  "key": "B",
+                  "text": "It may get in the way of enhancing one's social status."
+                },
+                {
+                  "key": "C",
+                  "text": "It may prevent people from developing a genuine sense of community."
+                },
+                {
+                  "key": "D",
+                  "text": "It may make people feel that they ought to fit in with the outside world."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does the author suggest people do to get rid of boredom?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Count the likes they get on their posts."
+                },
+                {
+                  "key": "B",
+                  "text": "Reflect on how they relate to others."
+                },
+                {
+                  "key": "C",
+                  "text": "Engage in real-life interactions."
+                },
+                {
+                  "key": "D",
+                  "text": "Participate in online discussions."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What should people do to enhance their sense of meaning?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Try to do something original."
+                },
+                {
+                  "key": "B",
+                  "text": "Confront significant challenges."
+                },
+                {
+                  "key": "C",
+                  "text": "Define boredom in their unique way."
+                },
+                {
+                  "key": "D",
+                  "text": "Devote themselves to a worthy cause."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Can you remember what you ate yesterday?"
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "If asked, most people will be able to give a vague description of their main meals: breakfast, lunch, dinner."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "But can you be sure you've noted every snack bar in your car, or every handful of nuts at your desk?"
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "Most people will have a feeling that they've missed something out."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "We originally had this suspicion back in 2016, puzzled by the fact that national statistics showed calorie consumption falling dramatically over past decades."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "We found reliable evidence that people were drastically under-reporting what they ate."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Now the Office for National Statistics has confirmed that we are consuming 50% more calories than our national statistics claim."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Why is this happening?"
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "We can point to at least three potential causes."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "One is the rise in obesity levels itself."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "Under-reporting rates are much higher for obese people, because they simply consume more food, and thus have more to remember."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Another cause is that the proportion of people who are trying to lose weight has been increasing over time."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "People who want to lose weight are more likely to under-report their eating—regardless of whether they are overweight or not."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "This may be driven partly by self-deception or \"wishful thinking\"."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "The final potential cause is an increase in snacking and eating out over recent decades—both in terms of how often they happen and how much they contribute to our overall energy intake."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Again, there is evidence that food consumed out of the home is one of the most poorly recorded categories in surveys."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "So, what's the message conveyed?"
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "For statistics, we should invest in more accurate measurement options."
+                },
+                {
+                  "id": "r-c2-p7-s3",
+                  "en": "For policy, we need to focus on options that make it easy for people to eat fewer calories."
+                },
+                {
+                  "id": "r-c2-p7-s4",
+                  "en": "If people do not know how much they are eating, it can be really hard for them to stick to a diet."
+                },
+                {
+                  "id": "r-c2-p7-s5",
+                  "en": "Also, we should be looking for new ways to ensure what people eat wouldn't have much impact on their waistlines."
+                },
+                {
+                  "id": "r-c2-p7-s6",
+                  "en": "If this works, it won't matter if they can't remember what they ate yesterday."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What did the author suspect back in 2016?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Calorie consumption had fallen drastically over the decades."
+                },
+                {
+                  "key": "B",
+                  "text": "Most people surveyed were reluctant to reveal what they ate."
+                },
+                {
+                  "key": "C",
+                  "text": "The national statistics did not reflect the actual calorie consumption."
+                },
+                {
+                  "key": "D",
+                  "text": "Most people did not include snacks when reporting their calorie intake."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What has the Office for National Statistics verified?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People's calorie intake was far from accurately reported."
+                },
+                {
+                  "key": "B",
+                  "text": "The missing out of main meals leads to the habit of snacking."
+                },
+                {
+                  "key": "C",
+                  "text": "The nation's obesity level has much to do with calorie intake."
+                },
+                {
+                  "key": "D",
+                  "text": "Calorie consumption is linked to the amount of snacks one eats."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do we learn about obese people from the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They usually keep their eating habits a secret."
+                },
+                {
+                  "key": "B",
+                  "text": "They overlook the potential causes of obesity."
+                },
+                {
+                  "key": "C",
+                  "text": "They cannot help eating more than they should."
+                },
+                {
+                  "key": "D",
+                  "text": "They have difficulty recalling what they have eaten."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What often goes unnoticed in surveys on food consumption?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The growing trend of eating out."
+                },
+                {
+                  "key": "B",
+                  "text": "The potential causes of snacking."
+                },
+                {
+                  "key": "C",
+                  "text": "People's home energy consumption."
+                },
+                {
+                  "key": "D",
+                  "text": "People's changing diet over the years."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author suggest policymakers do about obesity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Remind people to cut down on snacking."
+                },
+                {
+                  "key": "B",
+                  "text": "Make sure people eat non-fattening food."
+                },
+                {
+                  "key": "C",
+                  "text": "Ensure people don't miss their main meals."
+                },
+                {
+                  "key": "D",
+                  "text": "See that people don't stick to the same diet."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

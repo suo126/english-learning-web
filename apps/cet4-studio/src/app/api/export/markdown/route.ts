@@ -1,0 +1,88 @@
+import { NextResponse } from "next/server";
+import { desc } from "drizzle-orm";
+import { ensureDbReady } from "@/lib/db";
+import { vocabEntries, wrongQuestions } from "@/lib/db/schema";
+
+export const dynamic = "force-dynamic";
+
+function escapePipe(text: string): string {
+  return text.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+}
+
+export async function GET() {
+  const db = await ensureDbReady();
+  const [wrongs, vocabs] = await Promise.all([
+    db.select().from(wrongQuestions).orderBy(desc(wrongQuestions.updatedAt)),
+    db.select().from(vocabEntries).orderBy(desc(vocabEntries.updatedAt)),
+  ]);
+
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const lines: string[] = [];
+
+  lines.push(`# CET-4 Studio 复盘导出 (${dateStr})`);
+  lines.push("");
+  lines.push(
+    `> 导出统计：错题 **${wrongs.length}** 道（未攻克 ${wrongs.filter((w) => w.status === "unresolved").length} 道） · 生词 **${vocabs.length}** 个（已掌握 ${vocabs.filter((v) => v.mastered === 1).length} 个）`
+  );
+  lines.push("");
+
+  // Section 1: Wrong Questions
+  lines.push("## 一、错题复盘本");
+  lines.push("");
+  if (wrongs.length === 0) {
+    lines.push("_暂无错题记录。_");
+    lines.push("");
+  } else {
+    const grouped = new Map<string, typeof wrongs>();
+    for (const item of wrongs) {
+      const key = `${item.paperTitle} (${item.paperId})`;
+      const list = grouped.get(key) ?? [];
+      list.push(item);
+      grouped.set(key, list);
+    }
+
+    for (const [paperLabel, items] of grouped.entries()) {
+      lines.push(`### ${paperLabel}`);
+      lines.push("");
+      for (const w of items) {
+        const badge = w.status === "resolved" ? "✅ 已改对" : "❗ 待攻克";
+        lines.push(`- **第 ${w.questionNumber} 题** [${badge}] · ${w.unitTitle}`);
+        lines.push(`  - 题干：${w.promptSnapshot}`);
+        lines.push(
+          `  - 作答对比：我的答案 \`${w.userAnswer}\` → 正确答案 \`${w.correctAnswer}\`（累计错 ${w.wrongCount} 次）`
+        );
+        if (w.note.trim()) {
+          lines.push(`  - 个人笔记：${w.note.trim()}`);
+        }
+      }
+      lines.push("");
+    }
+  }
+
+  // Section 2: Vocabulary Book
+  lines.push("## 二、生词本");
+  lines.push("");
+  if (vocabs.length === 0) {
+    lines.push("_暂无生词记录。_");
+    lines.push("");
+  } else {
+    lines.push("| 单词 | 音标 | 释义 | 原文例句 | 笔记 | 状态 |");
+    lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
+    for (const v of vocabs) {
+      lines.push(
+        `| **${escapePipe(v.word)}** | ${escapePipe(v.phonetic || "-")} | ${escapePipe(v.meaning)} | ${escapePipe(v.contextSentence || "-")} | ${escapePipe(v.note || "-")} | ${v.mastered ? "已掌握" : "复习中"} |`
+      );
+    }
+    lines.push("");
+  }
+
+  const markdown = lines.join("\n");
+
+  return new NextResponse(markdown, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Content-Disposition": `attachment; filename="cet4-review-${dateStr}.md"`,
+    },
+  });
+}

@@ -1,0 +1,2289 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2020-12-1",
+  "examType": "cet4",
+  "title": "2020年12月英语四级真题 · 第 1 套",
+  "year": 2020,
+  "month": 12,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2020年12月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A poisonous fish which has a sting strong enough to kill a human is invading the Mediterranean, warn scientists."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The International Union for Conservation of Nature has raised concerns after the poisonous fish was spotted in the waters around Turkey, Cyprus, and the eastern Mediterranean."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "Native to the South Pacific and Indian Ocean, the potentially deadly fish has poisonous hooks and a painful sting capable of killing people."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Although fatalities are rare, the stings can cause extreme pain and stop people breathing."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "The fish, often known as Devil Firefish, is a highly invasive species, and environmentalists fear its arrival could endanger other types of marine life."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "After being spotted in the Mediterranean, a marine scientist says, \"The fish is spreading, and that's a cause for concern.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What is reported in the news?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Many people have been attacked by Devil Firefish."
+                },
+                {
+                  "key": "B",
+                  "text": "The Mediterranean is a natural habitat of Devil Firefish."
+                },
+                {
+                  "key": "C",
+                  "text": "Invasive species are driving away certain native species."
+                },
+                {
+                  "key": "D",
+                  "text": "A deadly fish has been spotted in the Mediterranean waters."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What is the environmentalist concerned about the spread of Devil Firefish in the Mediterranean?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It could badly pollute the surrounding waters."
+                },
+                {
+                  "key": "B",
+                  "text": "It could pose a threat to other marine species."
+                },
+                {
+                  "key": "C",
+                  "text": "It could disrupt the food chains there."
+                },
+                {
+                  "key": "D",
+                  "text": "It could add to greenhouse emissions."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Almost half the center of Paris will be accessible only by foot or bicycle this Sunday to mark World Car-Free Day."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "This is in response to rising air pollution that made Paris the most polluted city in the world for a brief time."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "Mayor Anne Hidalgo promoted the first World Car-Free Day last year."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Hidalgo also has supported a \"Paris Breathes\" day."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "On the first Sunday of every month, Paris clears traffic from eight lanes of the main road."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "About 400 miles of streets will be closed to cars."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "It is expected to bring significant reduction in pollution levels."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Last year's car-free day showed a 40 percent drop in pollution levels in some parts of the city, according to an independent air pollution monitor, reports The Guardian—and sound levels dropped by 50 percent in the city's center."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What will happen on World Car-Free Day in Paris?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cars will not be allowed to enter the city."
+                },
+                {
+                  "key": "B",
+                  "text": "Pedestrians will have free access to the city."
+                },
+                {
+                  "key": "C",
+                  "text": "About half of its city center will be closed to cars."
+                },
+                {
+                  "key": "D",
+                  "text": "Buses will be the only vehicles allowed on its streets."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What motivated the mayor of Paris to promote the first World Car-Free Day in her city?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The unbearable traffic noise."
+                },
+                {
+                  "key": "B",
+                  "text": "The worsening global warming."
+                },
+                {
+                  "key": "C",
+                  "text": "The ever-growing cost of petrol."
+                },
+                {
+                  "key": "D",
+                  "text": "The rising air pollution in Paris."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A Philippine fisherman was feeling down on his luck when a house fire forced him to clear out his possessions and change locations."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "Then a good luck charm that he had kept under his bed changed his life."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "The unidentified man had fished out a giant pearl from the ocean when his anchor got stuck on the rock while sailing off the coastal island in the Philippines ten years ago."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "When he was forced to sell it, the shocked tourist agent at Puerto Princesa told him that the 77-pound giant pearl that he'd kept hidden in his run-down wooden house was the biggest pearl in the world, which was valued at 76 million pounds."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "The pearl of Allah, which is currently on display in a New York museum only weighs 14 pounds."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "That is 5 times smaller than the pearl that the fisherman just handed in."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The monstrous pearl measured at one foot wide and 2.2 feet long is going to be verified by local experts and international authorities before hopefully going on display to attract more tourists in the little town."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What happened to the Philippine fisherman one day?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "His house was burnt down in a fire."
+                },
+                {
+                  "key": "B",
+                  "text": "Many of his possessions were stolen."
+                },
+                {
+                  "key": "C",
+                  "text": "His good luck charm sank into the sea."
+                },
+                {
+                  "key": "D",
+                  "text": "His fishing boat got wrecked on a rock."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What was the fisherman forced to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Change his fishing locations."
+                },
+                {
+                  "key": "B",
+                  "text": "Find a job in a travel agency."
+                },
+                {
+                  "key": "C",
+                  "text": "Sell the pearl he had kept for years."
+                },
+                {
+                  "key": "D",
+                  "text": "Spend a few nights on a small island."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What did the fisherman learn from the tourist agent?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "His pearl could be displayed in a museum."
+                },
+                {
+                  "key": "B",
+                  "text": "His monstrous pearl was extremely valuable."
+                },
+                {
+                  "key": "C",
+                  "text": "The largest pearl in the world weighs 14 pounds."
+                },
+                {
+                  "key": "D",
+                  "text": "A New York museum has the world's biggest pearl."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Mr.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Smith, it's a pleasure meeting you.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Nice to meet you, too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "What can I do for you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Well, I'm here to show you what our firm can do for you.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "Astra Consultants has branches in over 50 countries, offering different business services.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "We are a global company with 75 years of history, and our clients include some of the world's largest companies.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Thank you, Mrs.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Houston.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "I know Astra Consultants is a famous company.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "But you said you would show me what you could do for me.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "Well, what exactly can your firm do for my company?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "We advise businesses on all matters, from market analysis to legal issues, anything a business like yours could need.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "Our firm offers expert advice.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Could I ask you, Mr.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Smith, to tell me a little about your company and the challenges you face?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "That way I could better respond as to how we can help you.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "Okay, sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "This is a family business started by my grandfather in 1950.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "We employ just over 100 people.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "We manufacture and export stone for buildings and other constructions.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "Our clients usually want a special kind of stone cut in a special design.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "And that's what we do in our factory.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "Our main challenge is that our national currency is rising, and we're losing competitive advantage to stone producers in India.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "I see.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "That's very interesting.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "I would suggest that you let us first conduct a financial analysis of your company, together with an analysis of your competitors in India.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "That way we could offer the best advice on different ways forward for you.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What do we learn about the woman's company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It boasts a fairly long history."
+                },
+                {
+                  "key": "B",
+                  "text": "It has over 50 business partners."
+                },
+                {
+                  "key": "C",
+                  "text": "It has 75 offices around the world."
+                },
+                {
+                  "key": "D",
+                  "text": "It produces construction materials."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the man say about his own company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was started by his father."
+                },
+                {
+                  "key": "B",
+                  "text": "It has about 50 employees."
+                },
+                {
+                  "key": "C",
+                  "text": "It is over 100 years old."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a family business."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What is the main problem with the man's company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Outdated product design."
+                },
+                {
+                  "key": "B",
+                  "text": "Loss of competitive edge."
+                },
+                {
+                  "key": "C",
+                  "text": "Shortage of raw material supply."
+                },
+                {
+                  "key": "D",
+                  "text": "Legal disputes in many countries."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the woman suggest doing to help the man's company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Introducing innovative marketing strategies."
+                },
+                {
+                  "key": "B",
+                  "text": "Seeking new ways to increase its exports."
+                },
+                {
+                  "key": "C",
+                  "text": "Providing training for its staff members."
+                },
+                {
+                  "key": "D",
+                  "text": "Conducting a financial analysis for it."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Wow, congratulations, Simon!",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "The place looks absolutely amazing!",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Really?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "You think so?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Of course.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "I love it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "It looks like you had a professional interior designer.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "But you didn't, did you?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "No.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "I did it all by myself with a little help from my brother Greg.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "He's actually in the construction business, which was really helpful.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "I honestly am impressed.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "I know I could probably repaint the walls in my house over a weekend or something, but not a full renovation.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Where did you get your ideas?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "I wouldn't know where to start.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Well, for a while now, I've been regularly buying home design magazines.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Every now and then, I'd save a picture I liked.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Believe it or not, I had a full notebook of magazine pages.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "Since my overall style was quite minimal, I thought and hoped a whole renovation wouldn't be too difficult.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "And sure enough, with Greg's help, it was very achievable.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "Was it very expensive?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "I've imagined a project like this could be.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "Actually it was surprisingly affordable.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "I managed to sell a lot of my old furniture and put that extra money towards the new material.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "Greg was also able to get some discount materials from a recent project he was working on as well.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "Great.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "If you don't mind, I'd like to pick your brains a bit more.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "Jonathan and I are thinking of renovating our sitting room, not the whole house, not yet anyway.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "And we'd love to get some inspiration from your experience.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "Are you free to come over for a coffee early next week?",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What do we learn about the woman from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She is a real expert at house decorations."
+                },
+                {
+                  "key": "B",
+                  "text": "She is really impressed by the man's house."
+                },
+                {
+                  "key": "C",
+                  "text": "She is well informed about the design business."
+                },
+                {
+                  "key": "D",
+                  "text": "She is attracted by the color of the sitting room."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "Where did the man get his ideas for the project?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "From a construction businessman."
+                },
+                {
+                  "key": "B",
+                  "text": "From his younger brother Greg."
+                },
+                {
+                  "key": "C",
+                  "text": "From home design magazines."
+                },
+                {
+                  "key": "D",
+                  "text": "From a professional interior designer."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What did the man say about the project he recently completed?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The cost was affordable."
+                },
+                {
+                  "key": "B",
+                  "text": "The style was fashionable."
+                },
+                {
+                  "key": "C",
+                  "text": "The effort was worthwhile."
+                },
+                {
+                  "key": "D",
+                  "text": "The effect was unexpected."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "Why does the woman invite the man to her house next week?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She'd like him to talk with Jonathan about a new project."
+                },
+                {
+                  "key": "B",
+                  "text": "She'd like to show him around her newly-renovated house."
+                },
+                {
+                  "key": "C",
+                  "text": "She wants to discuss the house decoration budget with him."
+                },
+                {
+                  "key": "D",
+                  "text": "She wants him to share his renovation experience with her."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Removing foreign objects from ears and noses costs England almost three million pounds a year, a study suggests."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "Children were responsible for the vast majority of cases—95% of objects removed from noses and 85% from ears."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Every year an average of 1,218 nose and 2,479 ear removals took place between 2010 and 2016."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "According to England's Hospital Episode Statistics, children aged one to four were the most likely to need help from doctors for a foreign object in their nose."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "Five- to nine-year-olds come to the hospital with something in their ears the most."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Jewellery items accounted for up to 40% of cases in both the ears and noses of children."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Paper and plastic toys were the items removed next most from noses."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Cotton buds and pencils were also found in ears."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "According to the study, the occurrence of foreign objects in children is generally attributed to curiosity."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Children have an impulse to explore their noses and ears."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "This resulted in the accidental entry of foreign objects."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Any ear, nose and throat surgeon has many weird stories about wonderful objects found in the noses and ears of children and adults."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "Batteries can pose a particular danger."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "In all cases prevention is better than cure."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "This is why many toys contain warnings about small parts."
+                },
+                {
+                  "id": "l-sec-c-1-s16",
+                  "en": "Recognizing problems early and seeking medical attention is important."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What does England spend an annual three million pounds on?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Paying hospital bills for emergency cases."
+                },
+                {
+                  "key": "B",
+                  "text": "Doing research on ear, nose and throat diseases."
+                },
+                {
+                  "key": "C",
+                  "text": "Removing objects from patients' noses and ears."
+                },
+                {
+                  "key": "D",
+                  "text": "Providing routine care for small children."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What do we learn from England's Hospital Episode Statistics?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Children aged one to four are often more curious than older children."
+                },
+                {
+                  "key": "B",
+                  "text": "Five- to nine-year-olds are the most likely to put things in their ears."
+                },
+                {
+                  "key": "C",
+                  "text": "Many children like to put foreign objects in their mouths."
+                },
+                {
+                  "key": "D",
+                  "text": "Many children like to smell things they find or play with."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What is generally believed to account for children putting things in their ears or noses?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They want to attract attention."
+                },
+                {
+                  "key": "B",
+                  "text": "They tend to act out of impulse."
+                },
+                {
+                  "key": "C",
+                  "text": "They are unaware of the potential risks."
+                },
+                {
+                  "key": "D",
+                  "text": "They are curious about these body parts."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Good morning."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Today, I would like to talk to you about my charity ReBicycle."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "But before that, let me introduce someone."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "This is Leila Rahimi."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "She was so scared when she first moved to New Zealand that she struggled to leave the house and would spend days working up the courage to walk to the supermarket for basic supplies."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "After a few months of being quite down and unhappy, she was invited to join a local bike club."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "At this time, ReBicycle got involved and gave Leila a second-hand bicycle."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Within weeks, her depression had begun to ease as she cycled."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "The bicycle totally changed her life, giving her hope and a true feeling of freedom."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "To date, ReBicycle has donated more than 200 bikes to those in need, and is now expanding bike-riding lessons as demand soars."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "With a bike, newcomers here can travel farther but for almost no cost."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "The three hours a day, they used to spend walking to and from English language lessons, have been reduced to just one hour."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "Our bike-riding lessons are so successful that we are urgently looking for more volunteers."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "Learning to ride a bike is almost always more difficult for an adult, and this can take days and weeks, rather than hours."
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "So if any of you have some free time during the weekend, please come join us at ReBicycle and make a difference in someone's life."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What did ReBicycle do to help Leila Rahimi?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It gave her a used bicycle."
+                },
+                {
+                  "key": "B",
+                  "text": "It paid for her English lessons."
+                },
+                {
+                  "key": "C",
+                  "text": "It delivered her daily necessities."
+                },
+                {
+                  "key": "D",
+                  "text": "It provided her with physical therapy."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What is ReBicycle doing to help those in need?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Expanding bike-riding lessons."
+                },
+                {
+                  "key": "B",
+                  "text": "Providing free public transport."
+                },
+                {
+                  "key": "C",
+                  "text": "Offering walking tours to visitors."
+                },
+                {
+                  "key": "D",
+                  "text": "Asking local people for donations."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What do we learn from the passage about ReBicycle?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is a sports club."
+                },
+                {
+                  "key": "B",
+                  "text": "It is a language school."
+                },
+                {
+                  "key": "C",
+                  "text": "It is a counseling center."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a charity organization."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Thanks to the International Space Station, we know quite a bit about the effects of low gravity on the human body, but NASA scientists want to learn more."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "To that end, they have been studying how other species deal with low gravity, specifically focusing on mice."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "The results are both interesting and humorous."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "The scientists first sent some mice in a specially designed cage to the International Space Station."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "The cage allowed them to study the behavior of the mice remotely from Earth via video."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "As you'll notice in the video, the mice definitely seem uncomfortable at the beginning of the experiment."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "They move around clumsily, drifting within the small confines of the cage, and do their best to figure out which way is up, but without success."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "However, it's not long before the mice begin to catch on."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "They adapt remarkably well to their new environment and even use the lack of gravity to their advantage as they push themselves around the cage."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "That's when things really get wild."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "The eleventh day of the experiment shows the mice are not just dealing with the gravity change but actually seem to be enjoying it."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Several of the mice are observed running around the cage walls."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "The scientists wanted to see whether the mice would continue doing the same kinds of activities they were observed doing on Earth."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "The study showed that the mice kept much of their routines intact, including cleaning themselves and eating when hungry."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do NASA scientists want to learn about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "How animals deal with lack of gravity."
+                },
+                {
+                  "key": "B",
+                  "text": "How mice interact in a new environment."
+                },
+                {
+                  "key": "C",
+                  "text": "How low gravity affects the human body."
+                },
+                {
+                  "key": "D",
+                  "text": "How mice imitate human behavior in space."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What does the passage say about the mice at the beginning of the experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They found the space in the cage too small to stay in."
+                },
+                {
+                  "key": "B",
+                  "text": "They found it difficult to figure out where they were."
+                },
+                {
+                  "key": "C",
+                  "text": "They were not used to the low-gravity environment."
+                },
+                {
+                  "key": "D",
+                  "text": "They were not sensitive to the changed environment."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What was observed about the mice on the eleventh day of the experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They continued to behave as they did in the beginning."
+                },
+                {
+                  "key": "B",
+                  "text": "They already felt at home in the new environment."
+                },
+                {
+                  "key": "C",
+                  "text": "They had found a lot more activities to engage in."
+                },
+                {
+                  "key": "D",
+                  "text": "They tried everything possible to escape from the cage."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What did the scientists find about the mice from the experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They changed their routines in space."
+                },
+                {
+                  "key": "B",
+                  "text": "They began to eat less after some time."
+                },
+                {
+                  "key": "C",
+                  "text": "They behaved as if they were on Earth."
+                },
+                {
+                  "key": "D",
+                  "text": "They repeated their activities every day."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "constantly"
+            },
+            {
+              "key": "B",
+              "text": "credible"
+            },
+            {
+              "key": "C",
+              "text": "essential"
+            },
+            {
+              "key": "D",
+              "text": "exploring"
+            },
+            {
+              "key": "E",
+              "text": "gather"
+            },
+            {
+              "key": "F",
+              "text": "load"
+            },
+            {
+              "key": "G",
+              "text": "miserable"
+            },
+            {
+              "key": "H",
+              "text": "pressure"
+            },
+            {
+              "key": "I",
+              "text": "properly"
+            },
+            {
+              "key": "J",
+              "text": "records"
+            },
+            {
+              "key": "K",
+              "text": "removed"
+            },
+            {
+              "key": "L",
+              "text": "stacks"
+            },
+            {
+              "key": "M",
+              "text": "suspicion"
+            },
+            {
+              "key": "N",
+              "text": "tracked"
+            },
+            {
+              "key": "O",
+              "text": "watching"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Trust is fundamental to life."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "If you can't trust anything, life becomes intolerable."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "You can't have relationships without trust, let alone good ones."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "In the workplace, too, trust is {{26}} ."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "An organization without trust will be full of fear and {{27}} ."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "If you work for a boss who doesn't trust their employees to do things right, you'll have a {{28}} time."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "They'll be checking up on you all the time, correcting \"mistakes\" and {{29}} reminding you to do this or that."
+                },
+                {
+                  "id": "r-a-p2-s5",
+                  "en": "Colleagues who don't trust one another will need to spend more time {{30}} their backs than doing any useful work."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Organizations are always trying to cut costs."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Think of all the additional tasks caused by lack of trust."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Audit(审计) departments only exist because of it."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "Companies keep large volumes of {{31}} because they don't trust their suppliers, their contractors or their customers."
+                },
+                {
+                  "id": "r-a-p3-s5",
+                  "en": "Probably more than half of all administrative work is only there because of an ever-existing sense that \"you can't trust anyone these days.\""
+                },
+                {
+                  "id": "r-a-p3-s6",
+                  "en": "If even a small part of such valueless work could be {{32}} , the savings would run into millions of dollars."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "All this is extra work we {{33}} onto ourselves because we don't trust people—the checking, following through, doing things ourselves because we don't believe others will do them {{34}} —or at all."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "If we took all that away, how much extra time would we suddenly find in our life?"
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "How much of our work {{35}} would disappear?"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "C"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "M"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "G"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "A"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "O"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "J"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "K"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "F"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "I"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "The Place Where the Poor Once Thrived",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "This is the land of opportunity."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "If that weren't already implied by the landscape—rolling green hills, palm trees, sun-kissed flowers—then it's evident in the many stories of people who grew up poor in these sleepy neighborhoods and rose to enormous success."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "People like Tri Tran, who fled Vietnam on a boat in 1986, showed up in San Jose with nothing, made it to MIT, and then founded the food-delivery start-up Munchery, which is valued at $300 million."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Indeed, data suggests that this is one of the best places to grow up poor in America."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "A child born in the early 1980s into a low-income family in San Jose had a 12.9 percent chance of becoming a high earner as an adult, according to a landmark study released in 2014 by the economist Raj Chetty and his colleagues from Harvard and Berkeley."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "That number—12.9 percent—may not seem remarkable, but it was: Kids in San Jose whose families fell in the bottom quintile(五分位数) of income nationally had the best shot in the country at reaching the top quintile."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "By contrast, just 4.4 percent of poor kids in Charlotte moved up to the top; in Detroit the figure was 5.5 percent."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "San Jose had social mobility comparable to Denmark's and Canada's and higher than other progressive cities such as Boston and Minneapolis."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "The reasons kids in San Jose performed so well might seem obvious."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Some of the world's most innovative companies are located here, providing opportunities such as the one seized by a 12-year-old Mountain View resident named Steve Jobs when he called William Hewlett to ask for spare parts and subsequently received a summer job."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "This is a city of immigrants—38 percent of the city's population today is foreign-born—and immigrants and their children have historically experienced significant upward mobility in America."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "The city has long had a large foreign-born population (26.5 percent in 1990), leading to broader diversity, which, the Harvard and Berkeley economists say, is a good predictor of mobility."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Indeed, the streets of San Jose seem, in some ways, to embody the best of America."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "It's possible to drive in a matter of minutes from sleek(光亮的) office towers near the airport where people pitch ideas to investors, to single-family homes with orange trees in their yards, or to a Vietnamese mall."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "The libraries here offer programs in 17 languages, and there are areas filled with small businesses owned by Vietnamese immigrants, Mexican immigrants, Korean immigrants, and Filipino immigrants, to name a few."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "But researchers aren't sure exactly why poor kids in San Jose did so well."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "The city has a low prevalence of children growing up in single-parent families, and a low level of concentrated poverty, both factors that usually mean a city allows for good intergenerational mobility."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "But San Jose also performs poorly on some of the measures correlated with good mobility."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "It is one of the most unequal places out of the 741 that the researchers measured, and it has high degrees of racial and economic segregation(隔离)."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "Its schools underperform based on how much money there is in the area, said Ben Scuderi, a predoctoral fellow at the Equality of Opportunity Project at Harvard, which uses big data to study how to improve economic opportunities for low-income children."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "\"There's a lot going on here which we don't totally understand,\" he said."
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "\"It's interesting, because it kind of defies our expectations.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "The Chetty data shows that neighborhoods and places mattered for children born in the San Jose area of the 1980s."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "Whether the city still allows for upward mobility of poor kids today, though, is up for debate."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Some of the indicators such as income inequality, measured by the Equality of Opportunity Project for the year 2000, have only worsened in the past 16 years."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Some San Jose residents say that as inequality has grown in recent years, upward mobility has become much more difficult to achieve."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "As Silicon Valley has become home to more successful companies, the flood of people to the area has caused housing prices to skyrocket."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "By most measures, San Jose is no longer a place where low-income, or even middle-income families, can afford to live."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Rents in San Jose grew 42.6 percent between 2006 and 2014, which was the largest increase in the country during that time period."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "The city has a growing homelessness problem, which it tried to address by shutting down \"The Jungle,\" one of the largest homeless encampments(临时住地) in the nation, in 2014."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "Inequality is extreme."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "The Human Development Index—a measure of life expectancy, education and per capita(人均的) income—gives East San Jose a score of 4.85 out of 10, while nearby Cupertino, where Apple's headquarters sits, receives a 9.26."
+                },
+                {
+                  "id": "r-b-pH-s8",
+                  "en": "San Jose used to have a happy mix of factors—cheap housing, closeness to a rapidly developing industry, tightly-knit immigrant communities—that together opened up the possibility of prosperity for even its poorest residents."
+                },
+                {
+                  "id": "r-b-pH-s9",
+                  "en": "But in recent years, housing prices have skyrocketed, the region's rich and poor have segregated, and middle-class jobs have disappeared."
+                },
+                {
+                  "id": "r-b-pH-s10",
+                  "en": "Given this, the future for the region's poor doesn't look nearly as bright as it once did."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Leaders in San Jose are determined to make sure that the city regains its status as a place where even poor kids can access the resources to succeed."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "With Silicon Valley in its backyard, it certainly has the chance to do so."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "\"I think there is a broad consciousness in the Valley that we can do better than to leave thousands of our neighbors behind through a period of extraordinary success,\" San Jose Mayor Sam Liccardo said."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "But in today's America—a land of rising inequality, increasing segregation, and stagnating(不增长的) middle-class wages—can the San Jose region really once again become a place of opportunity?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "The idea that those at the bottom can rise to the top is central to America's ideas about itself."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "That such mobility has become more difficult in San Jose raises questions about the endurance of that foundational belief."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "After all, if the one-time land of opportunity can't be fixed, what does that say for the rest of America?"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "According to some people living in San Jose, it has become much harder for the poor to get ahead due to the increased inequality.",
+              "answer": "H"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "In American history, immigrants used to have a good chance to move upward in society.",
+              "answer": "D"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "If the problems of San Jose can't be solved, one of America's fundamental beliefs about itself can be shaken.",
+              "answer": "K"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "San Jose was among the best cities in America for poor kids to move up the social ladder.",
+              "answer": "B"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Whether poor kids in San Jose today still have the chance to move upward is questionable.",
+              "answer": "G"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "San Jose's officials are resolved to give poor kids access to the resources necessary for success in life.",
+              "answer": "I"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "San Jose appears to manifest some of the best features of America.",
+              "answer": "E"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "As far as social mobility is concerned, San Jose beat many other progressive cities in America.",
+              "answer": "C"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Due to some changes like increases in housing prices in San Jose, the prospects for its poor people have dimmed.",
+              "answer": "H"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Researchers do not have a clear idea why poor children in San Jose achieved such great success several decades ago.",
+              "answer": "F"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Three children in every classroom have a diagnosable mental health condition."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Half of these are behavioural disorders, while one third are emotional disorders such as stress, anxiety and depression, which often become outwardly apparent through self-harm."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "There was an astonishing 52 percent jump in hospital admissions for children and young people who had harmed themselves between 2009 and 2015."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Schools and teachers have consistently reported the scale of the problem since 2009."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Last year, over half of teachers reported that more of their pupils experience mental health problems than in the past."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "But teachers also consistently report how ill-equipped they feel to meet pupils' mental health needs, and often cite a lack of training, expertise and support from the National Health Service(英国国家医疗服务体系)."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Part of the reason for the increased pressure on schools is that there are now fewer 'early intervention(干预)' and low-level mental health services based in the community."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Cuts to local authority budgets since 2010 have resulted in a significant decline of these services, despite strong evidence of their effectiveness in preventing crises further down the line."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "The only way to break the pressures on both mental health services and schools is to reinvest in early intervention services inside schools."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "There are strong arguments for why schools are best placed to provide mental health services."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Schools see young people more than any other service, which gives them a unique ability to get to hard-to-reach children and young people and build meaningful relationships with them over time."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Recent studies have shown that children and young people largely prefer to see a counsellor in school rather than in an outside environment."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "Young people have reported that for low-level conditions such as stress and anxiety, a clinical setting can sometimes be daunting(令人却步的)."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "There are already examples of innovative schools which combine mental health and wellbeing provision with a strong academic curriculum."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "This will, though, require a huge cultural shift."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "Politicians, policymakers, commissioners and school leaders must be brave enough to make the leap towards reimagining schools as providers of health as well as education services."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What are teachers complaining about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There are too many students requiring special attention."
+                },
+                {
+                  "key": "B",
+                  "text": "They are under too much stress counselling needy students."
+                },
+                {
+                  "key": "C",
+                  "text": "Schools are inadequately equipped to implement any intervention."
+                },
+                {
+                  "key": "D",
+                  "text": "They lack the necessary resources to address pupils' mental problems."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What do we learn from the passage about community health services in Britain?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They have deteriorated due to budget cuts."
+                },
+                {
+                  "key": "B",
+                  "text": "They facilitate local residents' everyday lives."
+                },
+                {
+                  "key": "C",
+                  "text": "They prove ineffective in helping mental patients."
+                },
+                {
+                  "key": "D",
+                  "text": "They cover preventative care for the local resident."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "Where does the author suggest mental health services be placed?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "At home."
+                },
+                {
+                  "key": "B",
+                  "text": "At school."
+                },
+                {
+                  "key": "C",
+                  "text": "In hospitals."
+                },
+                {
+                  "key": "D",
+                  "text": "In communities."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What do we learn from the recent studies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Students prefer to rely on peers to relieve stress and anxiety."
+                },
+                {
+                  "key": "B",
+                  "text": "Young people are keen on building meaningful relationships."
+                },
+                {
+                  "key": "C",
+                  "text": "Students are more comfortable seeking counselling in school."
+                },
+                {
+                  "key": "D",
+                  "text": "Young people benefit from various kinds of outdoor activities."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author mean by a cultural shift (Line 2, Para. 6)?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Simplification of schools' academic curriculums."
+                },
+                {
+                  "key": "B",
+                  "text": "Parents' involvement in schools' policy-making."
+                },
+                {
+                  "key": "C",
+                  "text": "A change in teachers' attitudes to mental health."
+                },
+                {
+                  "key": "D",
+                  "text": "A change in the conception of what schools are."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Picture this: You're at a movie theater food stand loading up on snacks."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "You have a choice of a small, medium or large soda."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "The small is $3.50 and the large is $5.50."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "It's a tough decision: The small size may not last you through the whole movie, but $5.50 for some sugary drink seems ridiculous."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "But there's a third option, a medium soda for $5.25."
+                },
+                {
+                  "id": "r-c2-p1-s6",
+                  "en": "Medium may be the perfect amount of soda for you, but the large is only a quarter more."
+                },
+                {
+                  "id": "r-c2-p1-s7",
+                  "en": "If you're like most people, you end up buying the large (and taking a bathroom break midshow)."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "If you're wondering who would buy the medium soda, the answer is almost no one."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "In fact, there's a good chance the marketing department purposely priced the medium soda as a decoy(诱饵), making you more likely to buy the large soda rather than the small."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "I have written about this peculiarity in human nature before with my friend Dan Ariely, who studied this phenomenon extensively after noticing pricing for subscriptions(订阅) to The Economist."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "The digital subscription was $59, the print subscription was $125, and the print plus digital subscription was also $125."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "No one in their right mind would buy the print subscription when you could get digital as well for the same price, so why was it even an option?"
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Ariely ran an experiment and found that when only the two \"real\" choices were offered, more people chose the less-expensive digital subscription."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "But the addition of the bad option made people much more likely to choose the more expensive print plus digital option."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Brain scientists call this effect \"asymmetric dominance\" and it means that people gravitate toward the choice nearest a clearly inferior option."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Marketing professors call it the decoy effect, which is certainly easier to remember."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Lucky for consumers, almost no one in the business community understands it."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "The decoy effect works because of the way our brains assign value when making choices."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Value is almost never absolute; rather, we decide an object's value relative to our other choices."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "If more options are introduced, the value equation changes."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "Why does the author ask us to imagine buying food in the movie theater?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To illustrate people's peculiar shopping behavior."
+                },
+                {
+                  "key": "B",
+                  "text": "To illustrate the increasing variety of snacks there."
+                },
+                {
+                  "key": "C",
+                  "text": "To show how hard it can be to choose a drink there."
+                },
+                {
+                  "key": "D",
+                  "text": "To show how popular snacks are among movie fans."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "Why is the medium soda priced the way it is?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To attract more customers to buy it."
+                },
+                {
+                  "key": "B",
+                  "text": "To show the price matches the amount."
+                },
+                {
+                  "key": "C",
+                  "text": "To ensure customers drink the right amount of soda."
+                },
+                {
+                  "key": "D",
+                  "text": "To make customers believe they are getting a bargain."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do we learn from Dan Ariely's experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Lower-priced goods attract more customers."
+                },
+                {
+                  "key": "B",
+                  "text": "The Economist's promotional strategy works."
+                },
+                {
+                  "key": "C",
+                  "text": "The Economist's print edition turns out to sell the best."
+                },
+                {
+                  "key": "D",
+                  "text": "More readers choose the digital over the print edition."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "For what purpose is \"the bad option\" (Line 7, Para. 3) added?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To cater to the peculiar needs of some customers."
+                },
+                {
+                  "key": "B",
+                  "text": "To help customers to make more rational choices."
+                },
+                {
+                  "key": "C",
+                  "text": "To trap customers into buying the more pricey item."
+                },
+                {
+                  "key": "D",
+                  "text": "To provide customers with a greater variety of goods."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "How do we assess the value of a commodity, according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By considering its usefulness."
+                },
+                {
+                  "key": "B",
+                  "text": "By comparing it with other choices."
+                },
+                {
+                  "key": "C",
+                  "text": "By taking its quality into account."
+                },
+                {
+                  "key": "D",
+                  "text": "By examining its value equation."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1036 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2022-06-2",
+  "examType": "cet4",
+  "title": "2022年6月英语四级真题 · 第 2 套",
+  "year": 2022,
+  "month": 6,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2022年6月",
+    "第2套",
+    "阅读专练"
+  ],
+  "parts": {
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "acknowledge"
+            },
+            {
+              "key": "B",
+              "text": "chance"
+            },
+            {
+              "key": "C",
+              "text": "contains"
+            },
+            {
+              "key": "D",
+              "text": "counterparts"
+            },
+            {
+              "key": "E",
+              "text": "defined"
+            },
+            {
+              "key": "F",
+              "text": "differ"
+            },
+            {
+              "key": "G",
+              "text": "especially"
+            },
+            {
+              "key": "H",
+              "text": "extracted"
+            },
+            {
+              "key": "I",
+              "text": "implies"
+            },
+            {
+              "key": "J",
+              "text": "necessarily"
+            },
+            {
+              "key": "K",
+              "text": "particular"
+            },
+            {
+              "key": "L",
+              "text": "perceive"
+            },
+            {
+              "key": "M",
+              "text": "second"
+            },
+            {
+              "key": "N",
+              "text": "sources"
+            },
+            {
+              "key": "O",
+              "text": "strange"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "If you've ever looked at the ingredients list while grocery shopping, chances are you've seen the term \"natural flavors\"."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "But have you taken a {{26}} to consider what these natural flavors actually are?"
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Most of us might think that \"natural flavors\" are, well, naturally good for us."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "A recent study in the journal Appetite found that when the word \"natural\" appears on packaging, people {{27}} that the food within is indeed healthier."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "In truth, natural flavors do not {{28}} much, at least chemically speaking, from their flavor-boosting {{29}} : artificial flavors."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "Both can be made in a lab by trained flavorists, but artificial flavors use chemicals to give a product a {{30}} smell or taste."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Natural flavors come from plant or animal {{31}} , like fruit, vegetable, meat, fish or milk that is then processed or refined in some way."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "In short, natural flavors are {{32}} from plants and animals to create specific flavors for processed foods."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "But that does not {{33}} make it easier to tell what is really in your food."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "Because the Food and Drug Administration (FDA) has not {{34}} the term, companies can use it to refer to pretty much anything derived from a plant or animal."
+                },
+                {
+                  "id": "r-a-p3-s5",
+                  "en": "And natural flavors can also include a variety of chemical additives, such as preservatives."
+                },
+                {
+                  "id": "r-a-p3-s6",
+                  "en": "The FDA doesn't require companies to reveal what additional chemicals a specific item {{35}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "So if you want to know for certain what you're getting with your groceries, you might want to stick to the farmer's market."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "M"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "L"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "F"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "D"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "K"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "N"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "H"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "J"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "E"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Fake holiday villa websites prompt warning",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "During the British winter, the thought of two weeks in a coastal villa(别墅) with soul-stirring views of the sea and a huge pool to enjoy is enough to offset(抵消) the labor until the holidays start."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "For a growing number of people, however, their yearly break is turning into a nightmare as they find that the property they have paid thousands for does not exist and the website through which they booked it has disappeared."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Consumers have been warned to be aware of the potential for deception in this market, which is far from uncommon."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "In 2017 there were 1,632 cases of reported \"villa fraud(诈骗)\", with victims losing an average of £2,052, according to Action Fraud, the national center for reporting such frauds."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "\"Millions of pounds are lost each year by defrauded holidaymakers,\" says Sean Tipton of the Association of British Travel Agents (ABTA)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "The problem has ballooned in the last 10 years, with frauds becoming more and more sophisticated."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "The fake websites have authentic-sounding names involving a mix of keywords, typically including the place name, \"summer\", \"villas\" or \"rentals\"."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Details of legitimate(合法的) villas are often stolen from other sites."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "\"When the fraudsters first started it was unsophisticated—the websites looked amateur and there wasn't a lot of effort,\" says Tipton."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "\"Now they are clever."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "They extensively rip off legitimate websites and use a different website name."
+                },
+                {
+                  "id": "r-b-pC-s7",
+                  "en": "They'll have pictures of a sales team and it might be a poor actor in New York that is down as their head of sales.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Fraudsters target popular seaside destinations for British tourists visiting Spain where prices can soar if demand exceeds supply."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Prices are kept within reasonable ranges to avoid arousing suspicion."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "\"A villa might cost £5,000 elsewhere and they will offer it at say £3,500."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "But a bit of a giveaway is that the villa will be cheaper than on other websites and there's unlimited availability,\" says Tipton."
+                },
+                {
+                  "id": "r-b-pD-s5",
+                  "en": "Fraudsters also invest in pay-per-click advertising to feature at the top of search engines when people type in phrases such as \"Spanish seaside villas\"."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "With such a degree of professionalism, how can consumers find out if the website they're looking to book with is trustworthy?"
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "\"When people book holiday villas they are doing so through rose-colored glasses,\" says Tony Neate, chief executive of Get Safe Online, \"They should be Googling the property, and looking on websites like Google Maps and StreetView to see if it's there."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Also, speak to the person you're booking the villa with on a landline phone, as fraudsters tend to only use mobiles.\""
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "He also suggests asking someone not going on the holiday to have a look at the website."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "\"They might spot problems you don't spot.\""
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "Another potential red flag is being asked to pay by bank transfer."
+                },
+                {
+                  "id": "r-b-pE-s7",
+                  "en": "\"The problem is that when the money leaves your account it's in theirs straightaway and it's very hard to track it,\" says Barclays Bank head of digital safety, Jodie Gilbert."
+                },
+                {
+                  "id": "r-b-pE-s8",
+                  "en": "\"We generally recommend other forms of payment, like credit card.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Little seems to be known about these fraudsters, \"There is no way to definitely know who they are,\" says Neate."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "\"It could be anyone."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "It could be your next-door neighbor or organized crime in Russia.\""
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "Action Fraud says people should ensure the company renting the villa is a member of a recognized trade body such as ABTA."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "\"By working with industry partners such as ABTA and Get Safe Online, we are able to issue alerts about the latest threats they should be aware of."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "If you believe you have fallen victim to fraud or cyber-crime, please report it to Action Fraud,\" it adds."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "ABTA says it is trying to combat the issue by running public awareness campaigns."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "\"It's a growing problem and people can't stop fraudsters being dishonest,\" says Tipton."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "\"They're still going to do it."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "It's not impossible to stop but as it's internet-based it's harder to pursue.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Nick Cooper, the founder and co-owner of villa booking company Villa Plus, estimates his company has uncovered more than 200 fake villa websites over the past two years, and doesn't believe enough is being done."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "\"It is hopeless to report fake villa websites to the internet giants who host them,\" he says."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "\"I found it impossible to speak to anyone."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Also, once one bank account gets reported, they simply use another.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "For now the only way to stop fraudsters appears ultimately to lie in the hands of the consumer."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "\"When people book their holidays they get so emotionally involved, and when they find that villa at a good price with availability in peak season, they are an easy target,\" says Cooper."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "\"The public has to learn to be far more aware they are a target for these sort of frauds.\""
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "But it's not just the financial cost."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "\"A family will turn up at a villa and find out it doesn't exist or the owner doesn't know who you are,\" says Tipton."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "\"The problem then is you have to find accommodation at short notice."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "It can be incredibly expensive but it's the emotional cost, too.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Carla O'Shaughnessy from Sydenham was searching last year for a good deal to book a villa in Majorca for a summer break for the family."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "\"I was comparing prices online and found one that came in a bit cheaper than others,\" says O'Shaughnessy."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "She emailed the company via its website, asking how far the villa was from the airport and about local restaurants."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "\"They came back with believable answers; it was all very friendly and professional,\" she says."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "Happy with the responses, O'Shaughnessy paid the full amount of £ 3,000 via bank transfer into the travel agent's account and then forgot about it until a month before the booking."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "\"I tried logging on to the website and couldn't,\" she recalls."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "\"I Googled the agent's name and there were lots of complaints about him being a fraudster."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "If only I'd Googled before but I never thought of it.\""
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "Although she found another villa in time for their holiday, she admits she was much more cautious."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "\"I paid through a secure third-party site and had phone conversations with the agent."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "But I wasn't able to relax until we turned up and I had the keys.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Fraudsters often steal villa-booking information from authentic holiday websites.",
+              "answer": "C"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Fraudsters keep changing their bank accounts to avoid being tracked.",
+              "answer": "H"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "It is suggested that people not going on the holiday might help detect website frauds.",
+              "answer": "E"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "More and more British holidaymakers find the seaside villas they booked online actually nonexistent.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "By checking an agent's name online before booking a villa, holidaymakers can avoid falling into traps.",
+              "answer": "K"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Fraudsters are difficult to identify, according to an online safety expert.",
+              "answer": "F"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Holidaymakers have been alerted to the frequent occurrence of online villa-booking frauds.",
+              "answer": "B"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "It is holidaymakers that can protect themselves from falling victim to frauds.",
+              "answer": "I"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Holidaymakers are advised not to make payments by bank transfer.",
+              "answer": "E"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Fraudsters advertise their villas at reasonable prices so as not to be suspected.",
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Social media can be a powerful communication tool for employees, helping them to collaborate, share ideas and solve problems."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Research has shown that 82% of employees think social media can improve work relationships and 60% believe it can support decision-making processes."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "These beliefs contribute to a majority of workers connecting with colleagues on social media, even during work hours."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Employers typically worry that social media is a productivity killer; more than half of U.S. employers reportedly block access to social media at work."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "In my research with 277 employees of a healthcare organization I found these concerns to be misguided."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "Social media doesn't reduce productivity nearly as much as it kills employee retention."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "In the first part of the study I surveyed the employees about why and how they used platforms like Facebook, Twitter, or LinkedIn."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Respondents were then asked about their work behaviors, including whether they felt motivated in their jobs and showed initiative at work."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "I found employees who engage in online social interactions with co-workers through social media blogs tend to be more motivated and come up with innovative ideas."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "But when employees interact with individuals outside the organization, they are less motivated and show less initiative."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "In the second part of the study I found 76% of employees using social media for work took an interest in other organizations they found on social media."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "When I examined how respondents expressed openness to new careers and employers, I found that they engaged in some key activities including researching new organizations and making new work connections."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "These findings present a dilemma for managers: employees using social media at work are more engaged and more productive, but they are also more likely to leave your company."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Managers should implement solutions that neutralize the retention risk caused by social media."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "They can create social media groups in which employees will be more likely to collaborate and less likely to share withdrawal intentions or discussions about external job opportunities."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "Managers can also use social media to directly reduce turnover(跳槽) intentions, by recognizing employees' accomplishments and giving visibility to employees' success stories."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does previous research about social media reveal?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Most employees think positively of it."
+                },
+                {
+                  "key": "B",
+                  "text": "It improves employees' work efficiency."
+                },
+                {
+                  "key": "C",
+                  "text": "It enables employees to form connections."
+                },
+                {
+                  "key": "D",
+                  "text": "Employees spend much of their work time on it."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What did the author's own research find about social media?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It influences employees' work negatively."
+                },
+                {
+                  "key": "B",
+                  "text": "It does much harm to employee loyalty."
+                },
+                {
+                  "key": "C",
+                  "text": "It kills employees' motivation for work"
+                },
+                {
+                  "key": "D",
+                  "text": "It affects employers' decision-making."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What did the author find in his study about the effect of online social interactions?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It differs from employee to employee."
+                },
+                {
+                  "key": "B",
+                  "text": "It tends to vary with the platform used."
+                },
+                {
+                  "key": "C",
+                  "text": "It has much to do with whom employees interact with."
+                },
+                {
+                  "key": "D",
+                  "text": "It is hard to measure when employees interact with outsiders."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What problem was found with employees using social media for work?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They seldom expressed their inner thoughts."
+                },
+                {
+                  "key": "B",
+                  "text": "Most of them explored new job opportunities."
+                },
+                {
+                  "key": "C",
+                  "text": "They were reluctant to collaborate with others."
+                },
+                {
+                  "key": "D",
+                  "text": "Many of them ended with lower productivity."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author suggest managers do to neutralize the retention risk?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Give promotions to employees for their accomplishments."
+                },
+                {
+                  "key": "B",
+                  "text": "Create opportunities for employees to share success stories."
+                },
+                {
+                  "key": "C",
+                  "text": "Acknowledge employees' achievements through social media."
+                },
+                {
+                  "key": "D",
+                  "text": "Encourage employees to increase their visibility on social media."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "In the coming era of budget cuts to education, distance learning could become the norm."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "The temptation for those in charge of education budgets to trade teachers for technology could be so strong that they ignore the disadvantages of distance learning."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "School facilities are expensive to build and maintain, and teachers are expensive to employ."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Online classes do not require buildings and each class can host hundreds of people simultaneously, resulting in greater savings, thus increasing the temptation of distance education for those concerned more about budgets than learning."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "But moving away from a traditional classroom in which a living, breathing human being teaches and interacts with students daily would be a disaster."
+                },
+                {
+                  "id": "r-c2-p2-s5",
+                  "en": "Physically attending school has hidden benefits: getting up every morning, interacting with peers, and building relationships with teachers are essential skills to cultivate in young people."
+                },
+                {
+                  "id": "r-c2-p2-s6",
+                  "en": "Moreover, schools should be more than simple institutions of traditional learning."
+                },
+                {
+                  "id": "r-c2-p2-s7",
+                  "en": "They are now places that provide meals."
+                },
+                {
+                  "id": "r-c2-p2-s8",
+                  "en": "They are places where students receive counseling and other support."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Those policy-makers are often fascinated by the latest technology in education and its potential to \"transform\" education overnight."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "But online education does not allow a teacher to keep a struggling student after class and offer help."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "Educational videos may deliver academic content, but they are unable to make eye contact or assess a student's level of engagement."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Distance education will never match the personal teaching in a traditional classroom."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "In their first 18 years of life, American children spend only 9% of their time in school."
+                },
+                {
+                  "id": "r-c2-p3-s6",
+                  "en": "Yet teachers are expected to prepare them to be responsible citizens, cultivate their social skills, encourage successful time management, and enhance their capacity to flourish in an increasingly harsh labor market."
+                },
+                {
+                  "id": "r-c2-p3-s7",
+                  "en": "Given these expectations, schools should not become permanently \"remote\"."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "The power of the classroom is rooted in the humanity of the people gathered in the same place, at the same time."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Personal teaching is about teachers showing students a higher path, and about young people going through the process together."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Technology, no matter how advanced, should simply be a tool of a good teacher."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What mainly accounts for the possibility that distance learning could become the norm?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Advances in education technology."
+                },
+                {
+                  "key": "B",
+                  "text": "Shrinking financial resources."
+                },
+                {
+                  "key": "C",
+                  "text": "Shortage of school facilities."
+                },
+                {
+                  "key": "D",
+                  "text": "Lack of qualified teachers."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What does the author say is one possible benefit of students attending school physically?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Developing the habit of getting up early."
+                },
+                {
+                  "key": "B",
+                  "text": "Eating nutritionally well-balanced meals."
+                },
+                {
+                  "key": "C",
+                  "text": "Growing into living and breathing human beings."
+                },
+                {
+                  "key": "D",
+                  "text": "Cultivating relationships with peers and teachers."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the author think of the latest technology in education?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may have potential disadvantages."
+                },
+                {
+                  "key": "B",
+                  "text": "It may render many teachers jobless."
+                },
+                {
+                  "key": "C",
+                  "text": "It may add to students' financial burden."
+                },
+                {
+                  "key": "D",
+                  "text": "It may revolutionize classroom teaching"
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What does the author say teachers are expected to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Enhance students' leadership capacity."
+                },
+                {
+                  "key": "B",
+                  "text": "Elevate students to managerial positions."
+                },
+                {
+                  "key": "C",
+                  "text": "Enable students to adapt to the changes in life."
+                },
+                {
+                  "key": "D",
+                  "text": "Prepare students to be competitive in the future."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "Why couldn't technology replace a good teacher?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It lacks humanity."
+                },
+                {
+                  "key": "B",
+                  "text": "It is still immature."
+                },
+                {
+                  "key": "C",
+                  "text": "It cannot track students' growth."
+                },
+                {
+                  "key": "D",
+                  "text": "It cannot cater to personal needs."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

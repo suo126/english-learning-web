@@ -1,0 +1,1037 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2020-09-2",
+  "examType": "cet4",
+  "title": "2020年9月英语四级真题 · 第 2 套",
+  "year": 2020,
+  "month": 9,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2020年9月",
+    "第2套",
+    "阅读专练"
+  ],
+  "parts": {
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "associated"
+            },
+            {
+              "key": "B",
+              "text": "coincidence"
+            },
+            {
+              "key": "C",
+              "text": "determined"
+            },
+            {
+              "key": "D",
+              "text": "drastically"
+            },
+            {
+              "key": "E",
+              "text": "enormous"
+            },
+            {
+              "key": "F",
+              "text": "imitate"
+            },
+            {
+              "key": "G",
+              "text": "indication"
+            },
+            {
+              "key": "H",
+              "text": "integrate"
+            },
+            {
+              "key": "I",
+              "text": "maximizes"
+            },
+            {
+              "key": "J",
+              "text": "natural"
+            },
+            {
+              "key": "K",
+              "text": "principal"
+            },
+            {
+              "key": "L",
+              "text": "recognizable"
+            },
+            {
+              "key": "M",
+              "text": "simply"
+            },
+            {
+              "key": "N",
+              "text": "stressful"
+            },
+            {
+              "key": "O",
+              "text": "symbolizes"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "It can be seen from the cheapest budget airlines to the world's largest carriers: Airlines across the globe {{26}} various shades of blue in their cabin seats, and it is no {{27}} ."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "There does appear to be some psychology behind it."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "Blue is {{28}} with the positive qualities of trust, efficiency, quietness, coolness, reflection and calm."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Nigel Goode is a leading aviation designer who works at a company which has been delivering aircraft interiors for airlines for 30 years."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "\"Our job as designers is to reinforce the airline's brand and make it more {{29}} ,\" he says."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "\"But our primary concern is to deliver an interior that {{30}} comfort to create a pleasant environment.\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "\"It's all about making the traveling experience less {{31}} and blue is said to induce a feeling of calm."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "While some of the budget airlines might use brighter, bolder shades, most others go with softened tones."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "The {{32}} aim is to create a home-like relaxing feel, so airlines tend to use soft colors that feel domestic, {{33}} and earthy for that reason.\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "It's also a trend that emerged decades ago and has {{34}} stuck."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "\"Blue became the color of choice because it's a conservative, agreeable, corporate shade that {{35}} being trustworthy and safe."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "That's why you see it used in all of the older airlines like British Airways,\" Nigel Goode added."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "H"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "B"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "A"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "L"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "I"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "N"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "K"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "J"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "M"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "O"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Why Are Asian Americans Missing From Our Textbooks?",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "I still remember my fourth-grade social studies project."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Our class was studying the Gold Rush, something all California fourth-graders learned."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "I was excited because I had asked to research Chinese immigrants during that era."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "Growing up in the San Francisco Bay Area, I had always known that \"San Francisco\" translated to \"Gold Mountain\" in Chinese."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "The name had stuck ever since Chinese immigrants arrived on the shores of Northern California in the 1850s, eager to try their luck in the gold mines."
+                },
+                {
+                  "id": "r-b-pA-s6",
+                  "en": "Now I'd have the chance to learn about them."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "My excitement was short-lived."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "I remember heading to the library with my class and asking for help."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "I remember the librarian's hesitation."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "She finally led me past row after row of books, to a corner of the library where she pulled an oversized book off the shelf."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "She checked the index and turned over to a page about early Chinese immigrants in California."
+                },
+                {
+                  "id": "r-b-pB-s6",
+                  "en": "That was all there was in my entire school library in San Francisco, home of the nation's first Chinatown."
+                },
+                {
+                  "id": "r-b-pB-s7",
+                  "en": "That was it."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "I finally had the opportunity to learn about Asian Americans like myself, and how we became part of the fabric of the United States when I took an introductory class on Asian-American history in college."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "The class was a revelation."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "I realized how much had been missing in my textbooks as I grew up."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "My identity had been shaped by years of never reading, seeing, hearing, or learning about people who had a similar background as me."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "Why, I wondered, weren't the stories, histories, and contributions of Asian Americans taught in K-12 schools, especially in the elementary schools?"
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "Why are they still not taught?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Our students—Asian, Latino, African American, Native American, and, yes, white—stand to gain from a multicultural curriculum."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Students of color are more engaged and earn better grades when they see themselves in their studies."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "Research has also found that white students benefit by being challenged and exposed to new perspectives."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "For decades, activists have called for schools to offer anti-racism or multicultural curricula."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Yet a traditional American K-12 curriculum continues to be taught from a Eurocentric point of view."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Being multicultural often falls back on weaving children of color into photographs, or creating a few supporting characters that happen to be ethnic—an improvement, but superficial nonetheless."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "Elementary school classrooms celebrate cultural holidays—Lunar New Year!"
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "Red envelopes!"
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "Lion dancers!—but they're quick to gloss over(掩饰) the challenges and injustices that Asian Americans have faced."
+                },
+                {
+                  "id": "r-b-pE-s7",
+                  "en": "Most students don't, for example, learn about the laws that for years excluded Asians from immigrating to the U.S."
+                },
+                {
+                  "id": "r-b-pE-s8",
+                  "en": "They don't hear the narratives of how and why Southeast Asian refugees(难民) had to rebuild their lives here."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Research into what students learn in school has found just how much is missing in their studies."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "In an analysis, Christine Sleeter, a professor in the College of Professional Studies at California State University, Monterey Bay, reviewed California's history and social studies framework, the curriculum determined by state educators that influences what is taught in K-12 classrooms."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Of the nearly 100 Americans recommended to be studied, 77% were white, 18% were African American, 4% were Native American, and 1% were Latino."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "None were Asian American."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Worse, when Asian Americans do make an appearance in lesson books, it is often laced with problems."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "\"There hasn't been much progress,\" says Nicholas Hartlep, an assistant professor at Metropolitan State University."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "His 2016 study of K-12 social studies textbooks and teacher manuals found that Asian Americans were poorly represented at best, and subjected to racist caricatures(拙劣的模仿) at worst."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "The wide diversity of Asian Americans was overlooked; there was very little mention of South Asians or Pacific Islanders, for example."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "And chances were, in the images, Asian Americans appeared in stereotypical(模式化的) roles, such as engineers."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Teachers with a multicultural background or training could perhaps overcome such curriculum challenges, but they're few and far between."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "In California, 65% of K-12 teachers are white, compared with a student population that is 75% students of color."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Nationwide, the gap is even greater."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "It isn't a requirement that teachers share the same racial or ethnic background as their students, but the imbalance poses challenges, from the potential for unconscious bias to a lack of knowledge or comfort in discussing race and culture."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "How race and ethnicity is taught is crucial, says Allyson Tintiangco-Cubales, an Asian-American studies professor at San Francisco State University."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "She added that it's not so much about the teacher's background, but about training."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "\"You can have a great curriculum but if you don't have teachers dedicated(专注于) to teaching it well,\" she says, \"it won't work as well as you want it to.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Some teachers are finding ways to expose students to Asian-American issues — if not during school hours, then outside of them."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "This summer, Wilson Wong will lead a class of rising fifth-graders at a day camp dedicated to Chinese culture and the Chinese-American community in Oakland, California."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "His students, for instance, will learn about how Chinese immigrants built the railroads in California, and even have a chance to \"experience\" it themselves: They will race each other to build a railroad model on the playground, with some students being forced to \"work\" longer and faster and at cheaper wages."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "Wong, a middle school teacher during the school year, hopes he's exposing the students to how Chinese Americans contributed to the U.S., something that he didn't get as a student growing up in the San Francisco Bay Area."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "\"I planted the seeds early,\" he says."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "\"That's what I'm hoping for.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "And, despite setbacks, the tide may finally be turning."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "California legislators passed a bill last year that will bring ethnic studies to all its public high schools."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "Some school districts, including San Francisco and Los Angeles, already offer ethnic studies at their high schools."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "High schools in Portland, Chicago, and elsewhere have either implemented or will soon introduce ethnic studies classes."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "And, as more high schools begin teaching it, the door could crack open for middle schools, and, perhaps inevitably, elementary schools, to incorporate a truly more multicultural curriculum."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "Doing so will send an important message to the nation's youngest citizens: Whatever your race or ethnicity, you matter."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "Your history matters."
+                },
+                {
+                  "id": "r-b-pK-s8",
+                  "en": "Your story matters."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "While cultural holidays are celebrated, the injustices experienced by Asian Americans are not exposed in elementary school classrooms.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Little information can be found about Chinese immigrants in the author's school library.",
+              "answer": "B"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "A middle school teacher is making a great effort to help students learn about the contributions made by Chinese immigrants to America.",
+              "answer": "J"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "No Asian Americans were included in the list of historical figures recommended for study in K-12 classrooms.",
+              "answer": "F"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "There is an obvious lack of teachers with a multicultural perspective to meet the curriculum challenges in America.",
+              "answer": "H"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Students of ethnic backgrounds learn better from a multicultural curriculum.",
+              "answer": "D"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Now more and more high schools in America are including ethnic studies in their curriculums.",
+              "answer": "K"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "A study of some K-12 textbooks and teacher manuals showed that Asian Americans were inadequately and improperly represented in them.",
+              "answer": "G"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "When taking a class in college, the author realized that a lot of information about Asian Americans was left out of the textbooks he studied.",
+              "answer": "C"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "An Asian-American studies professor placed greater emphasis on teacher training than on teachers' background.",
+              "answer": "I"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "When was cleaning a crime?"
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "When you're doing it to create art, obviously."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "A number of street artists around the world have started expressing themselves through a practice known as reverse graffiti(涂鸦)."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "They find dirty surfaces and paint them with images or messages using cleaning brushes or pressure hoses(高压水管)."
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "Either way, it's the same principle: the image is made by cleaning away the dirt."
+                },
+                {
+                  "id": "r-c1-p1-s6",
+                  "en": "Each artist has their own individual style but all artists share a common aim: to draw attention to the pollution in our cities."
+                },
+                {
+                  "id": "r-c1-p1-s7",
+                  "en": "The UK's Paul Curtis, better known as Moose, operates around Leeds and London and has been commissioned by a number of companies to make reverse graffiti advertisements."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Brazilian artist, Alexandre Orion, turned one of Sao Paulo's transport tunnels into an amazing wall painting in 2006 by getting rid of the dirt."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Made up of a series of white skulls(颅骨), the painting reminds drivers of the effect their pollution is having on the planet."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "\"Every motorist sits in the comfort of their car, but they don't give any consideration to the price their comfort has for the environment and consequently for themselves,\" says Orion."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "The anti-pollution message of the reverse graffiti artists confuses city authorities since the main argument against graffiti is that it spoils the appearance of both types of property: public and private."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "This was what Leeds City Council said about Moose's work: \"Leeds residents want to live in clean and attractive neighbourhoods."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "We view this kind of advertising as environmental damage and will take strong action against it.\""
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "Moose was ordered to \"clean up his act.\""
+                },
+                {
+                  "id": "r-c1-p3-s5",
+                  "en": "How was he supposed to do this: by making all property he had cleaned dirty again?"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "As for the Brazilian artist's work, the authorities were annoyed but could find nothing to charge him with."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "They had no other option but to clean the tunnel—but only the parts Alexandre had already cleaned."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "The artist merely continued his campaign on the other side."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "The city officials then decided to take drastic action."
+                },
+                {
+                  "id": "r-c1-p4-s5",
+                  "en": "They not only cleaned the whole tunnel but every tunnel in Sao Paulo."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from the passage about reverse graffiti?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It uses paint to create anti-pollution images."
+                },
+                {
+                  "key": "B",
+                  "text": "It creates a lot of trouble for local residents."
+                },
+                {
+                  "key": "C",
+                  "text": "It causes lots of distraction to drivers."
+                },
+                {
+                  "key": "D",
+                  "text": "It turns dirty walls into artistic works."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What do reverse graffiti artists try to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Publicise their artistic pursuit."
+                },
+                {
+                  "key": "B",
+                  "text": "Beautify the city environment."
+                },
+                {
+                  "key": "C",
+                  "text": "Raise public awareness of environmental pollution."
+                },
+                {
+                  "key": "D",
+                  "text": "Express their dissatisfaction with local governments."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What do we learn about Brazilian artist Alexandre Orion?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was good at painting white skulls."
+                },
+                {
+                  "key": "B",
+                  "text": "He chose tunnels to do his graffiti art."
+                },
+                {
+                  "key": "C",
+                  "text": "He suggested banning all polluting cars."
+                },
+                {
+                  "key": "D",
+                  "text": "He was fond of doing creative artworks."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does the author imply about Leeds City Council's decision?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is simply absurd."
+                },
+                {
+                  "key": "B",
+                  "text": "It is well-informed."
+                },
+                {
+                  "key": "C",
+                  "text": "It is rather unexpected."
+                },
+                {
+                  "key": "D",
+                  "text": "It is quite sensible."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "How did Sao Paulo city officials handle Alexandre Orion's reverse graffiti?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They made him clean all the tunnels in Sao Paulo."
+                },
+                {
+                  "key": "B",
+                  "text": "They took drastic action to ban all reverse graffiti."
+                },
+                {
+                  "key": "C",
+                  "text": "They charged him with polluting tunnels in the city."
+                },
+                {
+                  "key": "D",
+                  "text": "They made it impossible for him to practice his art."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "The practice of paying children an allowance became popular in America about 100 years ago."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Nowadays, American kids on average receive about $800 per year in allowance."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "But the vast majority of American parents who pay allowance tie it to the completion of housework."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "Although many parents believe that paying an allowance for completing chores benefits their children, a range of experts expressed concern that tying allowance very closely to chores may not be ideal."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "In fact, the way chores work in many households worldwide points to another way."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Suniya Luthar, a psychologist, is against paying kids for chores."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Luthar is not opposed to giving allowances, but she thinks it's important to establish that chores are done not because they will lead to payment, but because they keep the household running."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Luthar's suggested approach to allowance is compatible with that of writer Ron Lieber, who advises that allowances be used as a means of showing children how to save, give, and spend on things they care about."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "Kids should do chores, he writes, \"for the same reason adults do, because the chores need to be done, and not with the expectation of compensation.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "This argument has its critics, but considering the way chores are undertaken around the world may change people's thinking."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Professor David Lancy of Utah State University has studied how families around the world handle chores."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "At about 18 months of age, Lancy says, most children become eager to help their parents, and in many cultures, they begin helping with housework at that age."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "They begin with very simple tasks, but their responsibilities gradually increase."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "And they do these tasks without payment."
+                },
+                {
+                  "id": "r-c2-p3-s6",
+                  "en": "Lancy contrasts this with what happens in America."
+                },
+                {
+                  "id": "r-c2-p3-s7",
+                  "en": "\"We deny our children's bids to help until they are 6 or 7 years old,\" Lancy says, \"when many have lost the desire to help and then try to motivate them with payment."
+                },
+                {
+                  "id": "r-c2-p3-s8",
+                  "en": "The solution to this problem is not to try to use money as an incentive to do housework, but to get children involved in housework much earlier, when they actually want to do it.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do some experts think about paying children for doing chores?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may benefit children in more ways than one."
+                },
+                {
+                  "key": "B",
+                  "text": "It may help children learn the worth of labor."
+                },
+                {
+                  "key": "C",
+                  "text": "It may not turn out to be the best thing to do."
+                },
+                {
+                  "key": "D",
+                  "text": "It may not be accepted by low-income parents."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "According to Suniya Luthar, doing chores will help children learn to ____.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "share family responsibilities"
+                },
+                {
+                  "key": "B",
+                  "text": "appreciate the value of work"
+                },
+                {
+                  "key": "C",
+                  "text": "cultivate the spirit of independence"
+                },
+                {
+                  "key": "D",
+                  "text": "manage domestic affairs themselves"
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does Ron Lieber think should be the goal of giving children allowances?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To help to strengthen family ties."
+                },
+                {
+                  "key": "B",
+                  "text": "To teach them how to manage money."
+                },
+                {
+                  "key": "C",
+                  "text": "To motivate them to do more housework."
+                },
+                {
+                  "key": "D",
+                  "text": "To show parents' appreciation of their help."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What does David Lancy say about 18-month-olds?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They have a natural instinct to help around the house."
+                },
+                {
+                  "key": "B",
+                  "text": "They are too young to request money for what they do."
+                },
+                {
+                  "key": "C",
+                  "text": "They should learn to understand family responsibilities."
+                },
+                {
+                  "key": "D",
+                  "text": "They need a little incentive to get involved in housework."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does David Lancy advise American parents to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Set a good example for children in doing housework."
+                },
+                {
+                  "key": "B",
+                  "text": "Make children do housework without compensation."
+                },
+                {
+                  "key": "C",
+                  "text": "Teach children how to do housework."
+                },
+                {
+                  "key": "D",
+                  "text": "Accept children's early bids to help."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

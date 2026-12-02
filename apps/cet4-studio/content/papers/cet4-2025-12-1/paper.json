@@ -1,0 +1,2276 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2025-12-1",
+  "examType": "cet4",
+  "title": "2025年12月英语四级真题 · 第 1 套",
+  "year": 2025,
+  "month": 12,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2025年12月",
+    "第1套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the student union of your university is collecting opinions on improving its work for the coming year. You are now to write a response by suggesting how it can better enrich student life. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A terrified cat has survived a five-mile round trip under the engine cover of a car on a school run."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The black cat was found curled up under the engine cover of David King's car when he decided to do an oil check after dropping his grandson off at school in Kent."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "Mr King's wife said her husband had come \"running in\" and was \"shouting for me to come have a look\"."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "\"We weren't even sure it was alive, so I gently pushed it with a stick to check it was breathing and saw it was a terrified little cat."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "It reversed even further into the engine and was stuck."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "I tried to reach it, but it was too far down and there wasn't any way I could get it out.\""
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "Following a rescue by UK charity Cats Protection, the four-year-old cat was later reunited with its owner, Mr King's neighbour."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "Where was the black cat found?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Outside the office of a charity foundation."
+                },
+                {
+                  "key": "B",
+                  "text": "Inside the car of David King's neighbour."
+                },
+                {
+                  "key": "C",
+                  "text": "Under the engine cover of a man's car."
+                },
+                {
+                  "key": "D",
+                  "text": "At the gate of a grade school in Kent."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What do we learn about the cat at the end of the news report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It got reunited with its owner."
+                },
+                {
+                  "key": "B",
+                  "text": "It was injured during the rescue."
+                },
+                {
+                  "key": "C",
+                  "text": "It became a pet of Mr King's grandson."
+                },
+                {
+                  "key": "D",
+                  "text": "It was placed in the care of a UK charity."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "In less than a month, the Special Olympics Spring Games will make a return to Fayetteville."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "The Games are coming back for the first time in five years."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The event will take place at Methodist University."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Event organizer Benjamin Kowalczyk says he's excited that athletes will get a chance to come back and demonstrate their abilities."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "Organizers expect about 100 athletes will come out to compete in Fayetteville."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "They will have a variety of events to choose from, including running, throwing, and jumping."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "There will also be a fun tent for children."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Kowalczyk said it's rewarding to see athletes with special needs triumph in the Games."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "For anyone who wants to help make this year's Games a massive success, there are still opportunities to volunteer for Fayetteville's Special Olympics."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "Organizers encourage them to visit the Games' website to sign up."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What will Fayetteville witness in less than a month?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The 100th anniversary celebration of Methodist University."
+                },
+                {
+                  "key": "B",
+                  "text": "The first important political event in the next five years."
+                },
+                {
+                  "key": "C",
+                  "text": "The opening of the Special Olympics Spring Games."
+                },
+                {
+                  "key": "D",
+                  "text": "The reunion of this year's Olympic gold medalists."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did Benjamin Kowalczyk say is rewarding to see?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Volunteers visit the Games' website to sign up."
+                },
+                {
+                  "key": "B",
+                  "text": "Athletes with special needs triumph in the Games."
+                },
+                {
+                  "key": "C",
+                  "text": "Organizers devote their time and energy to the Games."
+                },
+                {
+                  "key": "D",
+                  "text": "Children play in a fun tent and enjoy themselves fully."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A German supermarket has been ordered to destroy its chocolate rabbits after it lost a court battle with a Swiss chocolate manufacturer."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The Swiss firm had argued its gold-wrapped chocolate rabbit deserved copyright protection from a similar product sold by the budget supermarket."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Switzerland's highest court agreed and overturned a ruling last year by the country's commercial court that had sided with the supermarket."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "It ordered that all the imitation rabbits be destroyed, but suggested the chocolate needn't be wasted."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "It could be melted for use in other products."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "It said even though there are some differences between the two products, there was still the possibility of confusion for consumers."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The Swiss manufacturer's rabbit has a red bow and bell, while the German supermarket's has a green bow and bell."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "The colour of the wrapper is similar, as are the illustrations of the features."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "The chocolate company has been to court before to protect its popular chocolate treat."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "Last year, a German federal court said the shade of the gold wrapping was also protected."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What has the German supermarket been ordered to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Destroy its imitation chocolate rabbits."
+                },
+                {
+                  "key": "B",
+                  "text": "Change the wrapping of its commodities."
+                },
+                {
+                  "key": "C",
+                  "text": "Compensate for the Swiss manufacturer's loss."
+                },
+                {
+                  "key": "D",
+                  "text": "Defend itself in the country's commercial court."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did Switzerland's highest court suggest about the chocolate in question?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It could be rewrapped and sold by the budget supermarket."
+                },
+                {
+                  "key": "B",
+                  "text": "It could be reshaped into animals other than rabbits."
+                },
+                {
+                  "key": "C",
+                  "text": "It could be resold cheaper to avoid waste."
+                },
+                {
+                  "key": "D",
+                  "text": "It could be reused in other products."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "Why did Switzerland's highest court overturn the commercial court's ruling?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To be fair to the German supermarkets."
+                },
+                {
+                  "key": "B",
+                  "text": "To protect chocolate retailers' interests."
+                },
+                {
+                  "key": "C",
+                  "text": "To boost the growth of the chocolate industry."
+                },
+                {
+                  "key": "D",
+                  "text": "To prevent consumers' possible confusion."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Can you please hand me that book over there?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "It has instructions for making a winter bean salad.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "My sister's boyfriend is coming over for dinner.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "He's vegetarian, so I need to make a lot of vegetable dishes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "He only eats vegetables, no meat?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "That doesn't sound like a very balanced diet.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "How can he get enough protein?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "What does he do to strengthen his muscles and all that?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Apparently that's no problem.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "He's explained this to me when we first met.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "He eats a variety of different vegetables and nuts, especially those with high amounts of protein.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "It sounds a bit difficult, but he's done his research I suppose.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "What's his reasoning for being vegetarian?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "Is it his religion, health condition, or lifestyle?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "He's an animal activist.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "He's always been very sensitive and sympathizes with animals.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "He's even written to his state senator about the torture of dolphins in sea parks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "He says that keeping animals in zoos and parks causes them great distress.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "That's a little gloomy, but I can understand that to a point.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Not all zoos and animal parks have the most favorable conditions, but without them it just wouldn't be feasible to learn about animals and their environments.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Besides, I don't think I could ever give up a good hot dog at a baseball game.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "Honestly, I agree, but just don't let him hear you say that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "He's the spokesperson for his local animal rights group.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the man request the woman to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Return the handbook to him."
+                },
+                {
+                  "key": "B",
+                  "text": "Make a vegetable dish."
+                },
+                {
+                  "key": "C",
+                  "text": "Pass a book to him."
+                },
+                {
+                  "key": "D",
+                  "text": "Meet his sister's boyfriend."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the woman say about eating vegetables only?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It doesn't seem to be a balanced diet."
+                },
+                {
+                  "key": "B",
+                  "text": "It would reduce one's protein intake."
+                },
+                {
+                  "key": "C",
+                  "text": "It would do harm to one's muscles."
+                },
+                {
+                  "key": "D",
+                  "text": "It doesn't sound practical for her."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "Why does the boyfriend of the man's sister choose to be a vegetarian?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To improve his health."
+                },
+                {
+                  "key": "B",
+                  "text": "To protect animal rights."
+                },
+                {
+                  "key": "C",
+                  "text": "To follow a trendy lifestyle."
+                },
+                {
+                  "key": "D",
+                  "text": "To stick to his religious belief."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "On what point does the man agree with the woman at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The torture and distress dolphins suffer in parks."
+                },
+                {
+                  "key": "B",
+                  "text": "The necessity of having zoos and eating meat."
+                },
+                {
+                  "key": "C",
+                  "text": "The gloomy environments animals are kept in."
+                },
+                {
+                  "key": "D",
+                  "text": "The urgency of joining an animal rights group."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Did you see that television program on air travel last night?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Yes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "The part about overcoming jetlag was interesting.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "I was surprised that the expert recommended not eating for the entire journey and avoiding sleeping on the plane.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "I was too, as I read an article on the subject in the past that suggested the opposite.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "It claimed that it was important not to miss meals and that taking a nap on the plane was the best way to adjust to a new time zone.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Well, the expert on the show did cite research supporting her recommendations, so I guess I'll give it a try next time I fly a long distance.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Jetlag is a big problem for me and has been for the last few years, even though I never suffered from it before.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Well, she did say that jetlag often becomes more of a problem after 40, so I guess I'm lucky that I can still adjust to different time zones well.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "My problem is I'm afraid to fly.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Oh, I didn't know that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Actually, my mother is terrified of airplanes to the point where she can't even fly, so our family vacations were always by car or train.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "I'm not as bad as that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "I just get anxious before I fly and feel nervous the whole time we're in the air, which is why I was hoping the television program would cover that topic more than it did.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Yeah.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "That segment was too brief, especially as so many people have that problem.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "She said 20% of people are afraid to fly.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Actually, it was a quarter of people, so the problem really is widespread and deserves attention.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What part of the TV program does the man say was interesting?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The part about getting over jetlag."
+                },
+                {
+                  "key": "B",
+                  "text": "The part about air travel in the past."
+                },
+                {
+                  "key": "C",
+                  "text": "The part about not eating on board the plane."
+                },
+                {
+                  "key": "D",
+                  "text": "The part about avoiding sleeping on the plane."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the man say he will do next time he flies a long distance?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Take a nap to adjust to a new time zone."
+                },
+                {
+                  "key": "B",
+                  "text": "Have meals as usual to stay away from hunger."
+                },
+                {
+                  "key": "C",
+                  "text": "Concentrate on reading articles recommended by experts."
+                },
+                {
+                  "key": "D",
+                  "text": "Try following the advice given by the expert on the show."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "Why does the woman think she is lucky?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She does not have any problem flying."
+                },
+                {
+                  "key": "B",
+                  "text": "She can spend a lot of time vacationing."
+                },
+                {
+                  "key": "C",
+                  "text": "She does not have to worry about jetlag."
+                },
+                {
+                  "key": "D",
+                  "text": "She has been well treated when traveling."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "Why does the woman think the problem of being afraid to fly deserves attention?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has caused heavy losses to many airlines."
+                },
+                {
+                  "key": "B",
+                  "text": "It impacts female travelers more seriously."
+                },
+                {
+                  "key": "C",
+                  "text": "It has long been ignored by many experts."
+                },
+                {
+                  "key": "D",
+                  "text": "It affects twenty-five percent of people."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "The most common question I'm asked always centers around how to get started in user experience design, to which my response is always that nothing can substitute real-world experience."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "Building the skills required of a user experience designer takes time, patience, and commitment."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Higher education is a great way to equip yourself with some core skills, but it will not prepare you for actual challenges you'll face with clients' work."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "In other words, being proficient with a design tool and a few methods doesn't make you a user experience designer."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "There simply isn't a one-size-fits-all process."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Being effective requires adaptability — something you don't really learn in school, much less in a 6-month training camp."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "It's gained through experience on the job and learning what's appropriate given the needs of the project."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "I found my way to user experience through graphic design and slowly over many different roles and experiences."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "That led me to become a user experience designer."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "It took time and commitment to continue to pursue roles within teams that I knew could teach and challenge me."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "That's not to say that I think my path is the only one."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "But once again, nothing can substitute real-world experience."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "You can start anywhere as long as you know your end goal and you commit to actively pursuing opportunities to learn and grow along the way."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What does the speaker think is the best way to get started in user experience design?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Learning from skilled designers."
+                },
+                {
+                  "key": "B",
+                  "text": "Obtaining real-world experience."
+                },
+                {
+                  "key": "C",
+                  "text": "Joining a 6-month training camp."
+                },
+                {
+                  "key": "D",
+                  "text": "Anticipating actual challenges."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the speaker say being effective requires?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Core skills."
+                },
+                {
+                  "key": "B",
+                  "text": "Higher education."
+                },
+                {
+                  "key": "C",
+                  "text": "Adaptability."
+                },
+                {
+                  "key": "D",
+                  "text": "Capability."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What can people do as long as they know their end goal and strive for it?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Start anywhere."
+                },
+                {
+                  "key": "B",
+                  "text": "Face challenges."
+                },
+                {
+                  "key": "C",
+                  "text": "Pursue roles in teams."
+                },
+                {
+                  "key": "D",
+                  "text": "Follow their own path."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "When planning for this year, our principal asked what needed to change to engage students more in their learning."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "I responded in a whisper \"flexible seating\", thinking about our then-current classroom."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "It had rows of desks with blue chairs and nameplates reminding each student where they should be sitting."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "This began a journey to transform our practice and challenge the ways of learning for a group of Year 6 students used to sitting in desks and rows for years."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Flexible seating has been defined as movable furniture to create an engaging learning environment."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "It is a shift in practice from being teacher-focused to student-focused learning."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "For us, flexible seating has meant removing most of the traditional chairs and desks and introducing a variety of different seating options to promote student engagement."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "The use of rows and their minimal adaptations to \"U\" shape were traditionally intended to maximize on-task behavior and reduce distraction from the teacher."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Teachers tend to still use this format because of either the need to control students or the belief that the teacher is the most important person in the room."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "Now our students have a range of different seating options, including a floor desk, couches, stools, bean bags, and the traditional desk-and-chair."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "From our experience so far, flexible seating enhances student ownership of space and engagement in learning, while reducing rates of student disengagement and disciplinary actions."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "It is a win for all concerned."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "Why did the school principal ask what needed to change?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To respond actively to students' requests."
+                },
+                {
+                  "key": "B",
+                  "text": "To engage students more in their learning."
+                },
+                {
+                  "key": "C",
+                  "text": "To enable teachers to interact more with their students."
+                },
+                {
+                  "key": "D",
+                  "text": "To allow students more freedom in their academic work."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What has flexible seating meant at the speaker's school?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Using new furniture to create a comfortable environment."
+                },
+                {
+                  "key": "B",
+                  "text": "Shifting from traditional teaching to task-based learning."
+                },
+                {
+                  "key": "C",
+                  "text": "Adopting a variety of different seating options."
+                },
+                {
+                  "key": "D",
+                  "text": "Rearranging most traditional chairs and desks."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What has flexible seating brought about at the speaker's school?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A win for all people involved."
+                },
+                {
+                  "key": "B",
+                  "text": "A strengthened effect of its discipline."
+                },
+                {
+                  "key": "C",
+                  "text": "A harmonious relationship among its students."
+                },
+                {
+                  "key": "D",
+                  "text": "A change to teachers' opinion of their students."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Dozens of British students arriving for their first day of school on Tuesday were sent home over their shoes."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "About 30 students were turned away from Taverham High School in Norfolk, England."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Headteacher, Dr Roger Harris, confirmed that this was due to a change in the school's uniform policy."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Harris, who became headteacher this year, said he notified parents of the updated rules in an email in June."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "The price of school uniforms can spark panic among families struggling with the high cost of living."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Nearly all British schools have uniforms."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "They cost parents an average of £337 per year for each secondary school child."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "According to the new rules, students of Taverham are required to wear smart black shoes appropriate for the workplace, Harris held that strengthened rules around school uniforms improved student outcomes and behavior."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "But for some parents, the school's restrictions are an unnecessary burden."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "As annual inflation climbs over 10%, many households are on tight budgets."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Private rental prices in Britain rose 3.2% over the 12 months to July 2022, the largest jump since 2016."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Soaring energy bills have made things worse."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "Lucinda May, mum of a Taverham student, said that she had to ask her parents for £65 to buy her child the correct pair of shoes."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "May said that the school's uniform policy showed the lack of regard for parents dealing with the high cost of living."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "Why were dozens of British students sent home on Tuesday?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They weren't informed of the school's updated rules."
+                },
+                {
+                  "key": "B",
+                  "text": "They arrived late for their first day of school."
+                },
+                {
+                  "key": "C",
+                  "text": "They answered their headteacher's email in an impolite way."
+                },
+                {
+                  "key": "D",
+                  "text": "They didn't wear the shoes required by the school's new policy."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What can the price of school uniforms spark among families in financial difficulty?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Riots."
+                },
+                {
+                  "key": "B",
+                  "text": "Anger."
+                },
+                {
+                  "key": "C",
+                  "text": "Disputes."
+                },
+                {
+                  "key": "D",
+                  "text": "Panic."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What did the headteacher think of the school's new uniform rules?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They strengthened the school's discipline and order."
+                },
+                {
+                  "key": "B",
+                  "text": "They improved student behavior and performance."
+                },
+                {
+                  "key": "C",
+                  "text": "They enhanced the positive image of the school."
+                },
+                {
+                  "key": "D",
+                  "text": "They rendered the school unique in the district."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What did Lucinda May have to do to buy her child the correct pair of shoes?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Turn to her parents for help."
+                },
+                {
+                  "key": "B",
+                  "text": "Tighten her monthly budget."
+                },
+                {
+                  "key": "C",
+                  "text": "Borrow £65 from her friend."
+                },
+                {
+                  "key": "D",
+                  "text": "Postpone paying her other bills."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "approximately"
+            },
+            {
+              "key": "B",
+              "text": "case"
+            },
+            {
+              "key": "C",
+              "text": "chance"
+            },
+            {
+              "key": "D",
+              "text": "confused"
+            },
+            {
+              "key": "E",
+              "text": "crucial"
+            },
+            {
+              "key": "F",
+              "text": "deposited"
+            },
+            {
+              "key": "G",
+              "text": "enter"
+            },
+            {
+              "key": "H",
+              "text": "invest"
+            },
+            {
+              "key": "I",
+              "text": "matter"
+            },
+            {
+              "key": "J",
+              "text": "presented"
+            },
+            {
+              "key": "K",
+              "text": "range"
+            },
+            {
+              "key": "L",
+              "text": "regular"
+            },
+            {
+              "key": "M",
+              "text": "seize"
+            },
+            {
+              "key": "N",
+              "text": "selection"
+            },
+            {
+              "key": "O",
+              "text": "ultimately"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "People tend to want as many choices as possible."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "They believe this will maximize their {{26}} of making the best decision."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "But research shows that, when it comes to actually making a {{27}} from all of these choices, people can become {{28}} and avoid making a decision altogether."
+                },
+                {
+                  "id": "r-a-p1-s4",
+                  "en": "Even worse, when people finally do decide, they are generally less satisfied with their decision and feel more regretful over whatever choice they made."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Why does this happen?"
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Research shows that when people choose from many options, they {{29}} more in the decision, but feel less confident in their ability to decide well."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "In other words, when we are {{30}} with more choices, making the \"right\" or \"correct\" decision begins to feel more {{31}} and, at the same time, more difficult to do."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "This may contribute to the deep fear that we will make the wrong decision."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "How can we solve this problem?"
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "I believe this fear could be tempered by putting decisions into perspective."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "It might help to remember that many of the choices you make, such as what to have for lunch, will not {{32}} much in the future and that, even more important choices, like accepting a new job, can {{33}} be changed."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "It could also help to {{34}} these situations with clear guidelines and ideas of what you want from the {{35}} of options, which can narrow the possible choices, and also make you more confident about your ability to make the right decision."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "C"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "N"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "D"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "H"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "J"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "E"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "I"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "O"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "G"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "K"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "The battle over bike lanes needs a mindset shift",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Five years ago, the city of Queens, New York, announced that it would be putting bike lanes onto a stretch of Skillman Ave — and removing 116 parking spots."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Cyclists loved the plan, but local business owners got very angry."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Taking out those parking spots, as they argued at protests and in letters to the city council, would ruin stores and restaurants along Skillman."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "\"Parking here is already a nightmare,\" one shouted at a protest rally."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But the bike lanes were a done deal, and soon they were in place."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Early this year, Jesse Coburn — an investigative writer with Streetsblog New York — wondered whether those predictions of economic collapse came true."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "So he asked the city's Department of Finance to give him a few years' worth of sales figures for that stretch of Skillman Ave."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "How had the businesses on that street fared?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Quite well, it turns out."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "In the year after the bike lanes arrived, businesses on Skillman saw sales rise by 12 percent, compared to 3 percent for Queens in general."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "What's more, that section of road saw new businesses open, while Queens overall had a net loss."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "The thing is, the actual merchants along Skillman?"
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "They didn't believe it."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "When Coburn spoke to them and described what he'd found, only a few store owners admitted the lanes had helped."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "Many still insisted the lanes were killing their part of the city."
+                },
+                {
+                  "id": "r-b-pD-s5",
+                  "en": "And emotions ran hot: Someone scattered tacks(大头钉) on the bike lane."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "This little story turns out to be a fascinating glimpse at the challenges cities face as they try to update their urban infrastructure — to clean up the air, reduce greenhouse emissions, and speed up travel by making towns more bike-friendly."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "There's a rising amount of data showing that installing bike lanes and making streets more pedestrian-friendly boosts the economic fortunes of a place."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Removing cars and parking spots works."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "But the folks who run local businesses simply aren't convinced, even when their own street performs."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "Given that sort of mess, can political fights over bike lanes ever end?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "In 2013, researchers at New York City's Department of Transportation studied seven stretches of road that had installed bike lanes or created pedestrian-friendly areas."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "The city analyzed the data for businesses along those routes and found that by the third year, sales grew faster on five of the streets than in the district overall, on average — up to five times faster, in fact."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Beyond New York, a survey of research from 23 cities found that bike lanes and pedestrian-friendly design didn't hurt local retail and food stores."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "(\"Fears of disastrous consequences for local businesses are unfounded,\" the researchers concluded.) More recent work has shown roughly the same."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "The truth is that in fairly dense areas, bikes are more efficient at moving people around."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "You might lose one car driver's business — but you gain shoppers who now can arrive more easily on bikes."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "\"Cyclists and pedestrians are consumers too,\" notes Professor Susan Handy."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Plus, streets redesigned for bikes and pedestrians tend to become more pleasant places to hang around, so \"in a lot of cases, that's created much nicer environments that are really good for those businesses.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Mom-and-pop shops are usually pretty quick at recognizing situations that will help their bottom lines."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "So why the blind spot here?"
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "Perhaps it's that attention focuses on horror stories — and some merchants do get hit when bike lanes come in."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "I spoke to Cindy Hughes, a hairdresser(理发师) in Cambridge, Massachusetts."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "She said business fell by at least 40 percent when the city removed nearby parking to put in a bike lane."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "The majority of her customers drive, with many coming from nearby towns."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "Only a very few have shifted to cycling, and even those almost certainly won't cycle in Boston's snowy winters."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "So while Hughes supports bike lanes — \"cyclists deserve to be safe\" — she sees the parking loss as an existential risk."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "\"Look, 90 percent of my customers drive,\" she told me."
+                },
+                {
+                  "id": "r-b-pJ-s7",
+                  "en": "\"For our business, the bike lanes are way worse than Covid was.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "For others, the pushback is cultural, says Henry Grabar, a writer for the Slate Magazine."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Small business owners are frequently drivers who commute from other parts of the city by car, Grabar points out."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "They're also often longtime locals."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "\"They tend to be people with deep roots in the city, who have hung around since before the neighborhood became what it is today,\" he adds."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Driving around town in a car is so normal to them that cycling seems weird and unusual — despite its boost from Covid, when bike sales exploded by 75 percent."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Psychology beats all!"
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "Who knew, right?"
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "The fierce divide between store owners and bike-lane advocates seems similar to our larger culture wars over climate change."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "If we've learned anything about culture wars, it's that data isn't much good at changing minds."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "When Janette Sadik-Khan was the head of New York City's Transportation Department back in the early 2000s, she oversaw a rollout(推出) of bike lanes — and got angry blowback from residents and business owners who claimed there weren't enough cyclists to justify installing lanes."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "Now, she notes ironically, the lanes are so full of activity that opponents have turned to claiming the problem is the opposite: There are too many cyclists getting in the way of cars."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pN",
+              "label": "N",
+              "sentences": [
+                {
+                  "id": "r-b-pN-s1",
+                  "en": "Maybe bike lanes will always be charged with emotion, until enough of the public is finally concerned about climate change — and it seems reckless(鲁莽的) to not have them."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pO",
+              "label": "O",
+              "sentences": [
+                {
+                  "id": "r-b-pO-s1",
+                  "en": "Crises, after all, have a way of opening people's eyes to possibilities."
+                },
+                {
+                  "id": "r-b-pO-s2",
+                  "en": "During Covid, restaurants and cafés lost so much business that cities nationwide began allowing them to build curbside seating areas where people could sit, safely, in the open air."
+                },
+                {
+                  "id": "r-b-pO-s3",
+                  "en": "It greatly reduced parking — but because, well, shop owners didn't see any way around it."
+                },
+                {
+                  "id": "r-b-pO-s4",
+                  "en": "Customers loved the outdoor seating so much that cities are making it permanent: A New York City study of several streets closed during Covid found storeowners making more than before, and diners enjoying the outdoor lifestyle."
+                },
+                {
+                  "id": "r-b-pO-s5",
+                  "en": "If data won't change minds, customers might."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "An increasing amount of data indicates that installing bike lanes raises local business revenues.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "According to a magazine writer, some small business owners' resistance to bike lanes arises from cultural factors.",
+              "answer": "K"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "A stretch of Skillman Ave witnessed not only a big increase in sales but also the opening of new businesses.",
+              "answer": "C"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "When people have no way out in crises, they are more likely to embrace changes.",
+              "answer": "O"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "According to one survey, city design with bike lanes and pedestrian space did not negatively impact local businesses.",
+              "answer": "G"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Despite increased business activity on Skillman Ave, many store owners insisted the bike lanes were destroying their area.",
+              "answer": "D"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "In a war of culture, data does not help much in changing people's minds.",
+              "answer": "L"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "A businesswoman said her business dropped sharply when parking space gave way to a bike lane, because most of her customers came by car.",
+              "answer": "J"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Local business owners on Skillman Ave argued that their businesses would be ruined when parking spots were replaced by bike lanes.",
+              "answer": "A"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "People may find it more pleasant to wander around streets redesigned for cycling and walking.",
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "All living organisms on Earth are exposed to a 24-hour day-night cycle."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "This cycle is the reason why people rest at night and are active during the day."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "Consequently, all human body functions also follow this daily rhythm, and the timing of behaviors like exercise or food intake can significantly influence your health."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "For example, eating at night can lead to weight gain over time because food intake at night leads to increased fat storage."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Many drug targets in the body follow a 24-hour cycle, too."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "This means that the specific proteins a drug is designed to modify can react differently to the medicine over the course of a 24-hour time period."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "Because how the body responds to a drug can differ depending on the time it is taken, it logically follows that taking medicines at specific times could help increase their effectiveness and reduce unwanted side effects."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "When doctors prescribe medicine for people, they rarely consider the best time to take it."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "There are two main reasons for that oversight."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "First, many physicians are not aware that some drugs work better during a specific time of the day."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "And second, most drugs have not been studied for possible different effects during a 24-hour cycle."
+                },
+                {
+                  "id": "r-c1-p3-s5",
+                  "en": "Therefore, patients are directed to take most drugs during the morning or evening primarily to ensure compliance."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Over 50 years ago, researchers found that the cholesterol drug simvastatin is more effective at lowering cholesterol levels when taken at night rather than during the day."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "This is because the liver enzyme(酶) these drugs target is more active at night."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "Taking medicine at the wrong time can even cause harm."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "My colleagues and I wondered whether midazolam, the most common sedative(镇静剂) used in surgical procedures worldwide, might interfere with the internal clock that protects the heart at night."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Currently, there are no guidelines regarding when midazolam should be administered."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "More research is needed to determine the best times to administer treatments for different diseases."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "I believe taking drug timing into account could help make treatments more effective and help more people worldwide."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from the passage about the timing of our behaviors?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has a considerable impact on our health."
+                },
+                {
+                  "key": "B",
+                  "text": "It confines us to a 24-hour day-night cycle."
+                },
+                {
+                  "key": "C",
+                  "text": "It requires us to follow a particular rhythm."
+                },
+                {
+                  "key": "D",
+                  "text": "It holds the key to all human body functions."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does the author say about the proteins in our body?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They can modify the effects of medicines in different ways."
+                },
+                {
+                  "key": "B",
+                  "text": "They can reduce unwanted side effects of certain medicines."
+                },
+                {
+                  "key": "C",
+                  "text": "Their reaction to medicines changes during the day-night cycle."
+                },
+                {
+                  "key": "D",
+                  "text": "Their design determines how differently they react to medicines."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What do doctors do when prescribing medicine for people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They give little thought to the time of taking it for maximum effect."
+                },
+                {
+                  "key": "B",
+                  "text": "They rarely consider which medicine works better for which patient."
+                },
+                {
+                  "key": "C",
+                  "text": "They tell patients its possible side effects during a period of 24 hours."
+                },
+                {
+                  "key": "D",
+                  "text": "They tell patients to comply with the directions of drug manufacturers."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "Why do doctors advise patients to take most drugs in the morning or in the evening?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To discourage them from making complaints."
+                },
+                {
+                  "key": "B",
+                  "text": "To ensure they take the drugs as instructed."
+                },
+                {
+                  "key": "C",
+                  "text": "To comply with new research findings strictly."
+                },
+                {
+                  "key": "D",
+                  "text": "To guarantee the maximum effect of the drugs."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author suggest near the end of the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Considering drug-taking timing when prescribing drugs for patients."
+                },
+                {
+                  "key": "B",
+                  "text": "Making treatments less complex by taking drug timing into account."
+                },
+                {
+                  "key": "C",
+                  "text": "Conducting more studies to find out the best timing for treating different diseases."
+                },
+                {
+                  "key": "D",
+                  "text": "Finding out the most effective drugs for treating diseases through further research."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Katharine Abraham, an economics professor, was chatting with her hairdresser(理发师) about retirement plans."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "The economist said she plans to continue working because she wants to."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "The hairdresser agreed but for a different reason: She needs the money."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Both scenarios(情况) are contributing to a big increase in the number of people in the U.S. working into their 70s."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Over the past 20 years, the share of Americans working in their 70s has risen from less than 10% to nearly 15%."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "In addition to people being healthier and living much longer, economists say that a combination of financial considerations such as years of slow rise in real wages and a shift away from traditional pensions in the private sector are some of the reasons people delay retirement."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "The decline of manufacturing and the increase in the number of people working in less labor-intensive occupations also has contributed to the trend, says Abraham, who researches work and retirement decisions of older Americans."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "\"Which matters more depends on what your history up until that point has been in the type of work you're doing,\" Abraham says."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "The overall trend is hitting Americans of all different levels of educational attainment, although the percentages vary by category."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "The share of Americans with bachelor's degrees who were working into their 70s reached nearly 20% in 2018."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "For those with a high school degree or less, the proportion of those working in their 70s had risen to around 10%, while those with some college education were in the middle at around 15%."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "Martin Neil Baily, an economist who is leading a research project on retirement security, notes that quitting a career can lead to feelings of isolation and loneliness, particularly for men."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "He suggests that many college-educated workers are choosing to stay in the labor force more for social benefits than for financial reasons."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "They're also more likely to be in professional occupations where they tend to enjoy their work more."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "Workers in more physical jobs, meanwhile, may be more likely to look forward to retiring, Baily says, suggesting those who stay on are more likely doing so for financial reasons."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do we learn from the passage about the economics professor and her hairdresser?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They differ in their reasons for continuing to work."
+                },
+                {
+                  "key": "B",
+                  "text": "They are both committed to working into their 70s."
+                },
+                {
+                  "key": "C",
+                  "text": "They are happy about their current financial situation."
+                },
+                {
+                  "key": "D",
+                  "text": "They hold different views about postponing retirement."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What is one of the reasons for people to delay retirement?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "More and more people have switched to less intellectually challenging jobs."
+                },
+                {
+                  "key": "B",
+                  "text": "The number of jobs suitable for older people has increased in the private sector."
+                },
+                {
+                  "key": "C",
+                  "text": "The rate of wage increase in terms of purchasing power has slowed down for years."
+                },
+                {
+                  "key": "D",
+                  "text": "More and more people in the workplace find it hard to rely on traditional pensions."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What is the general trend in people delaying retirement?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The higher their earnings, the more likely they are tempted to delay retirement."
+                },
+                {
+                  "key": "B",
+                  "text": "Those who have more job satisfaction tend to retire later than those who have less."
+                },
+                {
+                  "key": "C",
+                  "text": "More men than women are likely to stay in the labor force until their late seventies."
+                },
+                {
+                  "key": "D",
+                  "text": "The higher their educational level, the more likely they are to delay retirement."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What is the chief reason for college-educated workers delaying retirement according to an economist?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Enjoying financial security."
+                },
+                {
+                  "key": "B",
+                  "text": "Staying connected socially."
+                },
+                {
+                  "key": "C",
+                  "text": "Contributing more professionally."
+                },
+                {
+                  "key": "D",
+                  "text": "Increasing social security payments."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the passage say about people doing manual work?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are eager to enjoy life after retiring."
+                },
+                {
+                  "key": "B",
+                  "text": "They are likely to have financial troubles."
+                },
+                {
+                  "key": "C",
+                  "text": "They generally don't enjoy doing it."
+                },
+                {
+                  "key": "D",
+                  "text": "They tend to anticipate retirement."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "近年来，中国政府高度重视民营经济(private economy)的发展，出台了一系列政策支持民营企业。截至2025 年3 月底，全国民营企业数量超过5700 万家，占企业总量的92.3%。民营企业不仅数量稳步增长，质量和结构也在不断提升。民营企业的研发投入不断增加，在新一代信息技术、人工智能等领域发展迅速。民营企业核心竞争力的增强为中国经济的高质量发展提供了有力支撑。"
+    }
+  }
+}

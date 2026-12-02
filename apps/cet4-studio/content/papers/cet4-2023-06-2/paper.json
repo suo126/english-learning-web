@@ -1,0 +1,2437 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-06-2",
+  "examType": "cet4",
+  "title": "2023年6月英语四级真题 · 第 2 套",
+  "year": 2023,
+  "month": 6,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年6月",
+    "第2套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the student union of your university is organizing an online discussion on interpersonal relationships. You are to write an essay on ways to maintain a warm and friendly relationship with your classmates and on the benefits of such a relationship. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Police have reported a man being bitten by a 4-foot snake when he lifted his toilet seat on Sunday morning."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The snake was not poisonous, so the man did not have to go to the hospital, but his arm was medically treated at the scene."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "The police officer interviewed told news reporters the snake didn't belong to the man and it was unclear how it got into the apartment."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "The snake was eventually captured by the local animal handlers and taken to an animal hospital afterward."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "It was being treated for an outer skin infection."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "It was unclear who the owner was."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The snake may be taken to a local zoo for care if the owner does not come forward."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "Over the years, other creatures like frogs and fish have found their way into toilets."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "But this was the first instance of a snake in recent years."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What do we learn from the police report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A man was bitten by a snake."
+                },
+                {
+                  "key": "B",
+                  "text": "A man was taken to a hospital."
+                },
+                {
+                  "key": "C",
+                  "text": "A man kept a 4-foot snake as a pet."
+                },
+                {
+                  "key": "D",
+                  "text": "A man fell off his toilet seat."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What does the report say was still unclear?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Where the snake had been taken."
+                },
+                {
+                  "key": "B",
+                  "text": "Whether the snake was infected."
+                },
+                {
+                  "key": "C",
+                  "text": "How the snake was captured."
+                },
+                {
+                  "key": "D",
+                  "text": "Who owned the snake."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Every week since last April, Andrea Belcher has been doing something slightly unusual and amusing when she takes out her trash."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "It all started off when a movie star shared a photo of herself putting her trash bins out in a ball gown."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "This inspired Andrea to get dressed up to take out the trash."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "She was too embarrassed to do it during the day."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "So one dark evening, she put on her black off-the-shoulder gown and put her trash bin out."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Her daughter filmed it and the whole family laughed, but it seemed to go down well."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "The following weeks, she found other outfits in her dressing-up box, and dressed up as different characters and famous people, sharing her exploits on social media."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Before long, people started offering up their own fancy dresses for her to wear."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "And before she knew it, she had done 20 weeks."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "Explaining why she has kept up the videos, Andrea explained how nice it was to have a little bit of fun and craziness that made people smile."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "Besides, it also helps to remind people in the community to put out their trash bins each week."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What has Andrea Belcher been doing since last April?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Taking her trash out in fancy dresses."
+                },
+                {
+                  "key": "B",
+                  "text": "Amusing herself by going to ball parties."
+                },
+                {
+                  "key": "C",
+                  "text": "Sharing her photos with famous movie stars."
+                },
+                {
+                  "key": "D",
+                  "text": "Posting her daughter's photos on social media."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "Why has Andrea Belcher kept up her videos?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To make herself popular."
+                },
+                {
+                  "key": "B",
+                  "text": "To amuse people."
+                },
+                {
+                  "key": "C",
+                  "text": "To please her daughter."
+                },
+                {
+                  "key": "D",
+                  "text": "To record her achievements."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "No money but still hungry?"
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "No problem!"
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Welcome to Frank's restaurant where customers are paying for meals and leaving receipts on a board."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Anyone who is hungry and wants something to eat can take one, no questions asked and hand it to the staff for some food."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "The idea for the board of free meals started after a donor came in with $100 for each member of its staff."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "After two staffers returned to their share, there was $700 leftover according to Tarah Morris, the owner of the restaurant, so they decided to do something more by creating the board."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The board of free meals inside the restaurant shows a host of potential meals already paid for by customers, each costing about $10."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "The board has messages of kindness like, \"If you want more kindness in the world, put it here.\""
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "The drive has been going on for two weeks and Morris said just under 50 customers have picked up a free meal."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "There have been no reports of anyone taking advantage of the situation."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "In fact, there are a lot more people giving tickets than receiving."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "It seems people want to help and are driven by helping others."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What can people do at Frank's restaurant?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Eat as much as they want for $10."
+                },
+                {
+                  "key": "B",
+                  "text": "Have a chance of winning a $100 prize."
+                },
+                {
+                  "key": "C",
+                  "text": "Have a meal even if they have no money."
+                },
+                {
+                  "key": "D",
+                  "text": "Get a free meal after answering some questions."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What does the owner of the restaurant say about the idea for the board of free meals?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was brought up by two staffers."
+                },
+                {
+                  "key": "B",
+                  "text": "It helped to popularize her restaurant."
+                },
+                {
+                  "key": "C",
+                  "text": "It originated from a donation to her staff."
+                },
+                {
+                  "key": "D",
+                  "text": "It was suggested by some of her customers."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What has happened at Frank's restaurant since the board of free meals was created?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Fifty customers have offered donations."
+                },
+                {
+                  "key": "B",
+                  "text": "More people have been giving than taking."
+                },
+                {
+                  "key": "C",
+                  "text": "Many people have come to eat at the restaurant."
+                },
+                {
+                  "key": "D",
+                  "text": "Most staffers have received messages of kindness."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Welcome to our program, Friends and Relationships.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Our guest today is psychologist Steve Pinker from McGill University.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Glad to be here, Jane.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Hi, Steve.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Our question today is why friends suddenly disappear.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "They may block us on their social media accounts and stop responding to our emails.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "They simply vanish without a trace.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "The answer may lie in childhood, the way the person related to their mom and dad.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "It's related to their attachment styles.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Attachment styles?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "Yeah.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "There are two different attachment styles: an anxious attachment style and an avoidant attachment style.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "When there is a relationship breakdown with their parents, children with an anxious attachment style scream and cry to get their parents to come back.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "But other children simply shut down and try to deal with their emotions by ignoring the situation.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "And these attachment styles carry on into adulthood.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Does avoidance reduce their stress levels?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "Not really.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "Their stress levels are actually the same as those experienced by the children who yell and scream.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "And I assume both might be termed insecure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Exactly.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "And it's a very insecure attachment.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "How does an insecure attachment affect relationships between friends, co-workers and romantic relationships?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "It's the same as conflicts.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "So if you have a disagreement with a securely attached person, they're not going to panic.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "They're able to hear what the other person is saying and express their own feelings and thoughts effectively.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "However, an insecurely attached person won't.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "They might either attack you, get defensive, or just disappear from your life.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "To them, a difference, no matter how small in your eyes, signals the end of the relationship.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "That explains why they suddenly disappear.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What do we learn about the man?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is a psychologist."
+                },
+                {
+                  "key": "B",
+                  "text": "He is a famous writer."
+                },
+                {
+                  "key": "C",
+                  "text": "He is a host for a TV program."
+                },
+                {
+                  "key": "D",
+                  "text": "He is a primary school teacher."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What are the speakers mainly talking about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Why social media accounts vanish without a trace."
+                },
+                {
+                  "key": "B",
+                  "text": "Why parents raise their children in different ways."
+                },
+                {
+                  "key": "C",
+                  "text": "Why people fail to respond to emails promptly."
+                },
+                {
+                  "key": "D",
+                  "text": "Why friends break off contact all of a sudden."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "How do children with an anxious attachment style react to a breakdown in their relationship with parents?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They simply shut themselves down."
+                },
+                {
+                  "key": "B",
+                  "text": "They avoid showing their emotions."
+                },
+                {
+                  "key": "C",
+                  "text": "They scream to get their parents back."
+                },
+                {
+                  "key": "D",
+                  "text": "They attempt to ignore the whole situation."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the man say about insecurely attached people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They may regard any difference as the end of a relationship."
+                },
+                {
+                  "key": "B",
+                  "text": "They are on better terms with friends and romantic partners."
+                },
+                {
+                  "key": "C",
+                  "text": "They try to express their feelings and thoughts effectively."
+                },
+                {
+                  "key": "D",
+                  "text": "They attach more value to their relationships with others."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "I hear you're going to Japan soon.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Yes, that's right.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Could I ask you a favor?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Sure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "What is it?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "I was wondering if you could get me some jeans while you're there.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "I'll pay you back, of course.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "A pair of jeans?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Okay.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "I don't see why not.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "But what's wrong with jeans here?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Well, I just love good jeans and Japan happens to make the best in the world.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "My friend brought me a pair from there five years ago, and they still look new.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Really?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "I had no idea Japan made jeans.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "I would have thought America made the best jeans because it's a typical American garment.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Yeah, I thought so too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "But it turns out Japan still has some very old mills with the traditional weaving tools used to make jeans the original way.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "It's a slower process of making clothing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "But the end result is surely superior.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "Also, the fabric they use is of a higher quality and the dyes are natural.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "They have a denser weave, and are more durable than any other jeans in the world.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "That sounds cool.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "What size do you want and how much are they?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "I have a 34 waist and size 30 or 32 in length.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "Either is fine.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "They should be around $500.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "But make double certain they are made in Japan.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "$500?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "Boy, that's expensive.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s31",
+                  "en": "Do you typically spend that much on a pair of casual trousers?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s32",
+                  "en": "They are a little pricey, yes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s33",
+                  "en": "But they are very special.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s34",
+                  "en": "Bear in mind, they will last me several years and they're very fashionable too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s35",
+                  "en": "I think they're totally worth it.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What makes the man choose to buy jeans made in Japan?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their price."
+                },
+                {
+                  "key": "B",
+                  "text": "Their color."
+                },
+                {
+                  "key": "C",
+                  "text": "Their quality."
+                },
+                {
+                  "key": "D",
+                  "text": "Their design."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "Why is the woman puzzled by the man's request?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Jeans are a typical American garment."
+                },
+                {
+                  "key": "B",
+                  "text": "America makes the best-known brands of jeans."
+                },
+                {
+                  "key": "C",
+                  "text": "America has the best weaving tools in the world."
+                },
+                {
+                  "key": "D",
+                  "text": "Jeans are available in a greater variety in America."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man say about the dyes of Japanese jeans?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are artificial."
+                },
+                {
+                  "key": "B",
+                  "text": "They are natural."
+                },
+                {
+                  "key": "C",
+                  "text": "They are unique."
+                },
+                {
+                  "key": "D",
+                  "text": "They are special."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the man say about Japanese jeans at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are for casual wearing."
+                },
+                {
+                  "key": "B",
+                  "text": "They are popular with boys."
+                },
+                {
+                  "key": "C",
+                  "text": "They are much too pricey."
+                },
+                {
+                  "key": "D",
+                  "text": "They are worth the price."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Every time I walk out of a superhero movie, I feel the same way."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "I experience a sense of longing, realizing that there should be more in life."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "The desire for adventure is a human one."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Superhero films capture this desire perfectly."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "The plot of each superhero film has become relatively predictable: the world is in peril, the world needs a hero, the hero is in peril, the hero resolves the peril, the hero saves the world."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Each film has an attractive lead, several expensive explosions, a few jokes to lighten the mood, and numerous punches that land unrealistically well."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Even though we basically know what will happen, we keep coming back for more."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "The elites of our society have rejected superhero films."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "They say the films lack any form of artistry."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "These movies are criticized as being too simple."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "But they give the fans what they want—entertainment."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "No matter the form in which they reveal themselves, hero stories will always be present in life."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "It's not just about being entertained, but also being inspired."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "One author has mentioned that women desire to play an irreplaceable role in a great adventure."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "\"Most young women want to be a part of something grand, something important.\""
+                },
+                {
+                  "id": "l-sec-c-1-s16",
+                  "en": "It seems clear that this principle applies to men, as well."
+                },
+                {
+                  "id": "l-sec-c-1-s17",
+                  "en": "So next time you see your favorite superhero film, be entertained, but also be inspired."
+                },
+                {
+                  "id": "l-sec-c-1-s18",
+                  "en": "Let that small longing you feel motivate you to make a difference."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "How does the speaker feel every time he walks out of a superhero movie?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He desires more in life."
+                },
+                {
+                  "key": "B",
+                  "text": "He wants to see it again."
+                },
+                {
+                  "key": "C",
+                  "text": "He feels as inspired as other audience members."
+                },
+                {
+                  "key": "D",
+                  "text": "He longs to become a superstar himself."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the passage say about the plot of all superhero movies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is rather unrealistic."
+                },
+                {
+                  "key": "B",
+                  "text": "It is extremely artistic."
+                },
+                {
+                  "key": "C",
+                  "text": "It is somewhat complicated."
+                },
+                {
+                  "key": "D",
+                  "text": "It is relatively predictable."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What do the elites of American society think of superhero movies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are biased against women."
+                },
+                {
+                  "key": "B",
+                  "text": "They are basically misleading."
+                },
+                {
+                  "key": "C",
+                  "text": "They are full of shootings."
+                },
+                {
+                  "key": "D",
+                  "text": "They are too simple."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Telling stories is one of the most powerful means leaders have to influence, teach and inspire."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Storytelling forges connections among people."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "When it comes to our countries, our communities, and our families, we understand instinctively that the stories we hold in common are an important part of the ties that bind."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "This understanding also holds true in the business world, where an organization's stories, and the stories its leaders tell, help solidify relationships in a way that factual statements don't."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Good stories do more than create a sense of connection."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "They build familiarity and trust."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "They allow the listener to enter the story, making them more open to learning."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Good stories can contain multiple meanings, so they're surprisingly economical in conveying complex ideas in graspable ways."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "And stories are more engaging than the recital of data points or a discussion of abstract ideas."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "Stories about professional mistakes and what leaders learned from them are another great avenue for learning."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "Because people identify so closely with stories, they can imagine how they would have acted in similar circumstances."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "They're able to work through situations in a way that's risk-free."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "There are extra benefits for leaders: with a simple personal story, they can convey fundamental values."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "They can offer insight into the evolution of their own experience and knowledge, presenting themselves as more approachable and then they are more likely to inspire others to want to know more."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What does the passage say about storytelling?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can highlight leadership."
+                },
+                {
+                  "key": "B",
+                  "text": "It can help connect people."
+                },
+                {
+                  "key": "C",
+                  "text": "It is a means to inspire creative thinking."
+                },
+                {
+                  "key": "D",
+                  "text": "It is an intuitive way to solidify friendship."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What can good stories do to listeners according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Allow them to recite data points."
+                },
+                {
+                  "key": "B",
+                  "text": "Make them more open to learning."
+                },
+                {
+                  "key": "C",
+                  "text": "Enable them to remember the main idea."
+                },
+                {
+                  "key": "D",
+                  "text": "Stimulate them to engage in discussions."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What can leaders do with a simple personal story?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Inspire listeners' imagination."
+                },
+                {
+                  "key": "B",
+                  "text": "Convey fundamental values."
+                },
+                {
+                  "key": "C",
+                  "text": "Enrich their own experience."
+                },
+                {
+                  "key": "D",
+                  "text": "Explain insightful ideas."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "The U.S. was founded by successive waves of immigrants, and immigrants are still contributing to America today—statistics prove it."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "On two key measures of financial performance, immigrants outperform native-born Americans."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "First, they are more likely to be entrepreneurs."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "From 1996 to 2016, the pace at which immigrants started businesses was double that of U.S.-born individuals."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Immigrants aren't just becoming entrepreneurs more frequently."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "They're often succeeding."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "Over 40% of Fortune 500 companies had a founder who was either an immigrant or the child of one."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "Another key measure of financial strength is debt level."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "Immigrants do better in this area too."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Immigrants use credit less often for purchasing cars, homes or starting businesses."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "This results in significantly lower levels of debt than native-born Americans."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "For example, 34% of Americans born in Latin America report no credit card or installment loan debt."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "This can be compared to just 19% of the general population."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Why are immigrants doing so well?"
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "The values and habits they bring from their own homelands help explain some of the success."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "Unemployment tends to be higher in developing countries."
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "That means more people must become entrepreneurs."
+                },
+                {
+                  "id": "l-sec-c-3-s18",
+                  "en": "Credit is also scarcer in most developing countries."
+                },
+                {
+                  "id": "l-sec-c-3-s19",
+                  "en": "This means individuals must save more in order to achieve their goals, or they borrow money from friends and family rather than a bank."
+                },
+                {
+                  "id": "l-sec-c-3-s20",
+                  "en": "That means less debt and potentially better credit outcomes when they reach the U.S."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What does the passage say statistics prove?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Immigrants outnumber U.S.-born Americans."
+                },
+                {
+                  "key": "B",
+                  "text": "Immigrants have been contributing to the U.S."
+                },
+                {
+                  "key": "C",
+                  "text": "Another wave of immigrants is hitting the U.S."
+                },
+                {
+                  "key": "D",
+                  "text": "The number of immigrants to the U.S. is declining."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What do we learn about immigrants in the U.S., compared with native-born Americans?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "More of them expect their children to succeed in business."
+                },
+                {
+                  "key": "B",
+                  "text": "They have fewer chances to be hired by U.S. companies."
+                },
+                {
+                  "key": "C",
+                  "text": "They have founded most Fortune 500 companies."
+                },
+                {
+                  "key": "D",
+                  "text": "More of them are successful business people."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What does the passage say about immigrants in the U.S., in terms of financial strength?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They have higher installment loan debt than native-born Americans."
+                },
+                {
+                  "key": "B",
+                  "text": "Nineteen percent of them borrow money from friends and family."
+                },
+                {
+                  "key": "C",
+                  "text": "Their level of debt is lower than that of native-born Americans."
+                },
+                {
+                  "key": "D",
+                  "text": "Thirty-four percent of them use credit for their daily purchases."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What do immigrants do to achieve their goals in the U.S.?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Keep their traditional values and old habits."
+                },
+                {
+                  "key": "B",
+                  "text": "Find employment in competitive businesses."
+                },
+                {
+                  "key": "C",
+                  "text": "Borrow money from financial institutions."
+                },
+                {
+                  "key": "D",
+                  "text": "Collaborate with native-born Americans."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "affordable"
+            },
+            {
+              "key": "B",
+              "text": "ancestor"
+            },
+            {
+              "key": "C",
+              "text": "crucial"
+            },
+            {
+              "key": "D",
+              "text": "depend"
+            },
+            {
+              "key": "E",
+              "text": "initial"
+            },
+            {
+              "key": "F",
+              "text": "insist"
+            },
+            {
+              "key": "G",
+              "text": "just"
+            },
+            {
+              "key": "H",
+              "text": "located"
+            },
+            {
+              "key": "I",
+              "text": "mostly"
+            },
+            {
+              "key": "J",
+              "text": "operating"
+            },
+            {
+              "key": "K",
+              "text": "perhaps"
+            },
+            {
+              "key": "L",
+              "text": "pioneer"
+            },
+            {
+              "key": "M",
+              "text": "potential"
+            },
+            {
+              "key": "N",
+              "text": "rising"
+            },
+            {
+              "key": "O",
+              "text": "scheduled"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Morocco is responding to increasing energy demands by setting up one of the largest solar plants in the world."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "The Noor solar power station is {{26}} in the city of Ouarzazate and, once completed, will generate 580 million watts of electricity."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "The World Bank estimates it will serve 1.1 million people."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "It's {{27}} to be completed soon."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Morocco's current energy comes {{28}} from imports."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "The nation hopes to get 50 percent of its energy from renewable sources by 2030."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "With demand for energy {{29}} at an annual rate of 7 percent, the new solar plant could be a {{30}} part of that goal."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "\"This makes Morocco a big {{31}} in the field of solar energy in the Arab region and the African continent."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "It could also be a forerunner for many other countries in the world that {{32}} on foreign imports of energy,\" said Ali Hajji, a solar energy specialist and engineering professor."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Experts believe that the Middle East and North Africa have huge {{33}} for solar energy projects."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "This is partly because of adequate sunlight and partly because technology has become more {{34}} in the region."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p6",
+              "sentences": [
+                {
+                  "id": "r-a-p6-s1",
+                  "en": "\"The last few years have seen a realization of {{35}} how competitive solar technologies can be,\" said Michael Taylor, a senior analyst at the International Renewable Energy Agency."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "H"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "O"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "I"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "N"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "C"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "L"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "D"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "M"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "A"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "New Formula One Chief Hopes to Grab Americans' Attention",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "For the past four decades, the leader of Formula One car racing, one of the biggest annual sporting series in the world, was Bernie Ecclestone, a former motorcycle parts dealer who built it into an international presence essentially on his own."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "A skilled backroom operator who speaks without a filter, Ecclestone said often that in his opinion, the sport was at its best when he was allowed to act as \"a dictator.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Yet now the dictator is gone."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "After an American company, Liberty Media, acquired the Formula One competition recently, Chase Carey—a former executive with Fox Broadcasting Company and DirecTV who by his own admission is not a fierce racing fan—was named to replace Ecclestone and to try to renovate the organization's management, reach and ambition."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Among the goals, Carey said in an interview on Tuesday, is one that just about every global sport seems interested in chasing: increasing interest in the United States."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "\"People have said we're going to 'Americanize' it,\" Carey said."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "\"And we're not going to do that totally."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "But realistically, there are some elements of Americanization that the sport could use.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "While Formula One commands enormous audiences throughout much of the world, many American sports fans know it as that other motorsport, the one that is not Nascar(纳斯卡车赛)."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Formula One teams race far more technologically advanced vehicles around tracks all over the world—in magnificent events in places like Malaysia, Monaco, Singapore and the United Arab Emirates, and on tradition-rich tracks like Silverstone in England and Monza in Italy too."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "The series has an annual race in Austin, Texas."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "But within \"a few years,\" Carey said, he plans to bring another to a destination American city, like New York, Los Angeles, Miami or Las Vegas."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Carey's ambitious plan is two-fold: first, change the business model of Formula One, which he said was a \"one-man show\" under Ecclestone that had a largely narrow vision when it came to negotiating partnership deals; and second, alter the way fans experience the sport, both in person and remotely, so that connections between the audience and people within the series are easier to make."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Increased digital access for fans, a more behind-the-scenes experience for broadcast viewers and innovation in areas like virtual reality—what is it like to speed around a track inside a Ferrari?—are among the possibilities."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "\"The sport has clearly been underserved,\" Carey said."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "\"It doesn't do anything digitally."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "There's no marketing."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "It doesn't tell any stories."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "The goal in this is to make the fans connect to the live experience as much as possible, and the tools you have to do that, we're not using at all.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "The larger question, though, is a familiar one: Is there room for Formula One in the ever-crowded sports landscape of the United States?"
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Opinions vary, particularly because viewing habits among consumers continue to evolve."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "John Bloom, a professor at Shippensburg University who has studied American sports history, said the biggest challenge for any sport trying to increase its presence in the United States was framing itself in a way that had lasting appeal."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "\"Sports generally become popular in some way because they establish a narrative,\" Bloom said."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "\"When I think of motorsports in the U.S., what we all think of is Nascar, and the narrative of Nascar is sort of rural, white, working-class Americans, mostly in the South, connecting with the atmosphere of those races."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "That's the narrative."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "When I think of the narrative of Formula One, it's a very different kind of audience.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "That difference, Carey said, is significant."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "While some might immediately link Formula One to Nascar in terms of American growth, Carey said Formula One's brand research had indicated there was very little crossover; rather, Formula One fans generally cite other so-called elite events, like Wimbledon or the Ryder Cup, as competitions they enjoy."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "\"Other than they're both cars, the Nascar fan base is a very different fan base,\" Carey said."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "\"It's a very regional fan base."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "Formula One is a global, famous brand of stars."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "These are machines that shock and awe you.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Carey's background is in deal making and innovation."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "At Fox Broadcasting Company, he was a top advisor for years, known for his skill in helping to lead the launch of the company into sports, as well as the start of Fox News Channel."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "After going to DirecTV, he positioned the satellite provider as a mainstream option in millions of households."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Now, after Liberty Media paid $4.4 billion to acquire Formula One, he is charged with making the investment pay off."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "\"I think they can build Formula One in the U.S.,\" said Patrick Crakes, an executive at InVivo Media Group who spent 25 years at Fox Broadcasting Company before leaving in 2016 as a senior manager at Fox Sports."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "\"People don't work on their cars anymore."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "They don't want that connection anymore."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "It's about technology and pushing the limits."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "It's about speed, danger and risk."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "And Formula One has that more than any other racing series.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "That is what hooked Carey, and he said he thought his experience was not unusual."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "He recalled attending Formula One's Monaco race last year and being overwhelmed by the ceremony leading up to the event, the way the race charmed the city for days ahead of the start."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "In his mind, it felt like a Super Bowl(超级碗橄榄球赛)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "Then, on race day, he watched as the cars rocketed out of a tunnel and went screaming toward a tight turn with the city's harbor and the Mediterranean Sea in the background framing the scene."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "He was fascinated."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "\"You can't help but be awed,\" he said, \"and I think that feeling can be translated to the viewer.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pN",
+              "label": "N",
+              "sentences": [
+                {
+                  "id": "r-b-pN-s1",
+                  "en": "He added: \"The broader sport is a little too inward-looking, and we need to be more open."
+                },
+                {
+                  "id": "r-b-pN-s2",
+                  "en": "In some ways, I'm glad to be coming from the outside."
+                },
+                {
+                  "id": "r-b-pN-s3",
+                  "en": "The guys who are in the sport forever are sitting there saying: 'We can't do that."
+                },
+                {
+                  "id": "r-b-pN-s4",
+                  "en": "We can't do that because it's never been done that way.'\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Chase Carey believes greater use should be made of digital technology to make Formula One more accessible to its fans.",
+              "answer": "G"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Chase Carey was deeply impressed by the ceremony preceding last year's Monaco race.",
+              "answer": "L"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "One of Chase Carey's goals is to make Formula One more appealing to Americans.",
+              "answer": "D"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "A former motorbike parts dealer led Formula One for the past forty years.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Chase Carey thought the audience of Formula One could be made to share his feeling about the race.",
+              "answer": "M"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Chase Carey used to serve as a top advisor for a major broadcasting company.",
+              "answer": "J"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Chase Carey intends to make connections easier between the audience and the Formula One racers.",
+              "answer": "F"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "The new leader of Formula One admitted he was not super interested in car racing.",
+              "answer": "C"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "People's opinions differ as to whether Formula One can be promoted in the U.S.",
+              "answer": "H"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Compared with other racing series, Formula One focuses more on speed and involves more danger.",
+              "answer": "K"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Supermarkets have long been suffering as one of the thinnest-margined businesses in existence and one of the least-looked-forward-to places to work or visit."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "For more than a decade, they have been under attack from e-commerce giants, blamed for making Americans fat, and accused of contributing to climate change."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Supermarkets can technically be defined as giants housing 15,000 to 60,000 different products."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "The revolutionary idea of a self-service grocery, where people could hunt and gather food from aisles rather than asking a clerk to fetch items from behind a counter, first came about in America."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "There is some debate about which was the very first, but over the years a consensus has built around King Kullen Supermarket, founded in New York in 1930."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "For some 300 years, Americans had fed themselves from small stores and public markets."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Shopping for food involved mud, noisy chickens, clouds of flies, nasty smells, bargaining, and getting short-changed."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "The supermarket imitated the Fordist factory, with its emphasis on efficiency and standardization, and reimagined it as a place to buy food."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "Supermarkets may not feel cutting-edge now, but they were a revolution in distribution at the time."
+                },
+                {
+                  "id": "r-c1-p3-s5",
+                  "en": "They were such strange marvels that, on her first official state visit to the United States in 1957, Queen Elizabeth II insisted on an impromptu(即兴的) tour of a suburban-Maryland Giant Food."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "The typical supermarket layout has barely changed over the past 90 years."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Most stores open with flowers, fruit and vegetables at the front as a breath of freshness to arouse our appetite."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "Meanwhile, they keep the milk, eggs, and other daily basics all the way back so you'll travel through as much of the store as possible, and be tempted along the way."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "In the early days, as the supermarket multiplied, so did our suspicion of it."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "We have long feared that this \"revolution in distribution\" uses corporate black magic on our appetite."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "The book The Hidden Persuaders, published in 1957, warned that supermarkets were putting women in a \"hypnoidal trance(催眠恍惚状态),\" causing them to wander aisles bumping into boxes and \"picking things off shelves at random.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What problem have supermarkets been facing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are actually on the way to bankruptcy."
+                },
+                {
+                  "key": "B",
+                  "text": "They have been losing customers and profits."
+                },
+                {
+                  "key": "C",
+                  "text": "They are forced to use e-commerce strategies."
+                },
+                {
+                  "key": "D",
+                  "text": "They have difficulty adapting to climate change."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does the passage say about the idea of a self-service grocery?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was put forward by King Kullen."
+                },
+                {
+                  "key": "B",
+                  "text": "It originated in the United States."
+                },
+                {
+                  "key": "C",
+                  "text": "It has been under constant debate."
+                },
+                {
+                  "key": "D",
+                  "text": "It proves revolutionary even today."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What did supermarkets do by adopting the Fordist factory approach?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They modernized traditional groceries in many ways."
+                },
+                {
+                  "key": "B",
+                  "text": "They introduced cutting-edge layout of their stores."
+                },
+                {
+                  "key": "C",
+                  "text": "They improved the quality of the food they sold."
+                },
+                {
+                  "key": "D",
+                  "text": "They revolutionized the distribution of goods."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What is the typical supermarket layout intended to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Arouse customers' appetite to buy flowers, fruit and vegetables."
+                },
+                {
+                  "key": "B",
+                  "text": "Provide customers easy access to items they want to buy."
+                },
+                {
+                  "key": "C",
+                  "text": "Induce customers to make more unplanned purchases."
+                },
+                {
+                  "key": "D",
+                  "text": "Enable customers to have a more enjoyable shopping experience."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What have people long feared about supermarkets?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They use tricky strategies to promote their business."
+                },
+                {
+                  "key": "B",
+                  "text": "They are going to replace the local groceries entirely."
+                },
+                {
+                  "key": "C",
+                  "text": "They apply corporate black magic to the goods on display."
+                },
+                {
+                  "key": "D",
+                  "text": "They take advantage of the weaknesses of women shoppers."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "The traditional school year, with three months of vacation every summer, was first implemented when America was an agricultural society and the summer months were needed for farm work."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Since then, we've completely changed as a nation."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "Students no longer spend summers farming, but they aren't in school, either."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "The average American student receives 13 weeks off from school each calendar year-with about 11 of those during the summer."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "Few other countries have more than seven weeks off in a school calendar."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "With the U.S. lagging behind other countries in academics, it's time to consider year-round schooling."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "One benefit of this change is that students will not fall victim to the \"summer slide,\" or the well-documented phenomenon where students forget some of the knowledge they have acquired when too much time is taken off from school."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Decades of research shows that it can take from 8 to 13 weeks at the beginning of every school year for students to get back to where they were before the summer holiday."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "But year-round schooling isn't just about academics."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Teachers and students experience a closer relationship in year-round schools than they do in traditional schools and, in the absence of any long-term break, students do not feel detached from the school environment."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "These closer bonds and greater attachment pay off."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Research shows that students in year-round schools are more self-confident and feel more positive about their schooling experience."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "But don't kids need time to relax?"
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Some childhood development experts believe that time off from school is vital to healthy development as kids are not designed to spend so much of their time inside classrooms and the summer break provides a perfect opportunity to get outside."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "The problem with this argument is that most children aren't playing outside or even spending time with other kids."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "While some children visit summer camps, most stay at home, watching TV or playing games on electronic devices, which hardly benefits them."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "The U.S. has changed from a farming economy to a knowledge- and innovation-based economy, so it makes sense for the school year to change as well."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "Why did America's traditional school year have a three-month summer vacation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Students needed to help with farm work."
+                },
+                {
+                  "key": "B",
+                  "text": "Students needed time to learn necessary farming skills."
+                },
+                {
+                  "key": "C",
+                  "text": "The agricultural society then attached less importance to academics."
+                },
+                {
+                  "key": "D",
+                  "text": "America lagged behind other countries in making a scientific school calendar."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What benefit will year-round schooling bring students in addition to improving their learning?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will help them get back to where their lessons started."
+                },
+                {
+                  "key": "B",
+                  "text": "It will enable them to absorb what they have learned."
+                },
+                {
+                  "key": "C",
+                  "text": "It will familiarize them with the school environment."
+                },
+                {
+                  "key": "D",
+                  "text": "It will strengthen their relationship with teachers."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do some childhood development experts believe about the long summer vacation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It meets students' need to study on their own."
+                },
+                {
+                  "key": "B",
+                  "text": "It enables students to learn about the outside world."
+                },
+                {
+                  "key": "C",
+                  "text": "It satisfies students' desire to stay longer at home."
+                },
+                {
+                  "key": "D",
+                  "text": "It contributes to students' healthy growth."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What is the argument against the experts' idea of a long summer vacation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It does little good to most students."
+                },
+                {
+                  "key": "B",
+                  "text": "It benefits few students playing outside."
+                },
+                {
+                  "key": "C",
+                  "text": "It leads students to neglect their studies."
+                },
+                {
+                  "key": "D",
+                  "text": "It makes students addicted to computer games."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author think of the traditional school year in the U.S. today?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Well-grounded."
+                },
+                {
+                  "key": "B",
+                  "text": "Culture-bound."
+                },
+                {
+                  "key": "C",
+                  "text": "Outdated."
+                },
+                {
+                  "key": "D",
+                  "text": "Welcomed."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "改革开放 40 多年以来，中国政府对高等教育越来越重视，高等教育已经进入稳步发展阶段。高校学生总数已接近 4,700 万人，位居世界第一。随着我国经济的快速发展，人民生活水平不断提高，越来越多的人渴望接受高等教育。我国高校的数量和学科专业持续增加，招生人数逐年上升，教学质量也在不断改进，为更多年轻人创造了接受高等教育的机会。"
+    }
+  }
+}

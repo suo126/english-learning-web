@@ -1,0 +1,2353 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2022-09-1",
+  "examType": "cet4",
+  "title": "2022年9月英语四级真题 · 第 1 套",
+  "year": 2022,
+  "month": 9,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2022年9月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "White meat, such as chicken, may raise blood cholesterol levels as much as red meat does."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "This finding surprised researchers, who admitted they didn't expect that eating white meat would lead to higher blood cholesterol levels."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "In the study, researchers looked at 113 healthy people."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "The participants ate three different diets."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "These were a red meat diet which is primarily beef, a white meat diet which is mostly chicken and turkey, and a vegetarian protein diet."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Each diet period was four weeks."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "Between the diet periods, participants had a break, during which they ate their regular foods."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "In addition, participants had blood tests at the start and finish of each new diet."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "The results showed that white and red meat diets had the same effects on blood cholesterol levels."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "Further, both diets increased blood cholesterol levels compared with the diet built on vegetarian protein sources."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "The team acknowledged that it is possible that white meat is better for our health than red meat despite their findings."
+                },
+                {
+                  "id": "l-sec-a-1-s12",
+                  "en": "This is because other effects of red meat consumption could contribute to heart disease independent of cholesterol."
+                },
+                {
+                  "id": "l-sec-a-1-s13",
+                  "en": "Their main recommendations are that people eat less of both kinds of meat and more vegetarian protein."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What do we learn from the news report about the study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It examines the effect of cholesterol on people's health."
+                },
+                {
+                  "key": "B",
+                  "text": "Its participants all had high blood cholesterol levels."
+                },
+                {
+                  "key": "C",
+                  "text": "It questions the benefits of a vegetarian protein diet."
+                },
+                {
+                  "key": "D",
+                  "text": "Its finding came as a surprise to the researchers."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the researchers acknowledge?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They do not know all the effects of eating meat."
+                },
+                {
+                  "key": "B",
+                  "text": "Red meat itself does not cause heart diseases."
+                },
+                {
+                  "key": "C",
+                  "text": "White meat may be healthier than red meat."
+                },
+                {
+                  "key": "D",
+                  "text": "Vegetarian protein may be easier to absorb."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "At around half past nine this morning, a trailer attached to a lorry turned over at the crossing of High Street in Milton."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "Hundreds of frozen turkeys were spilled all over the road."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "It is reported that nobody was hurt in the incident, but police said it may affect traffic and Christmas dinners."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "With just one week to go before Christmas, there are worries that local supermarket supplies of this holiday favorite may be affected."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "A police spokeswoman said that officers were currently in attendance at the scene."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "She stated that the driver of the lorry had been arrested on suspicion of dangerous driving."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "The crossing on High Street is a well-known accident blackspot."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "This year alone, there have been seven traffic accidents at this location."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "Thankfully, none of these accidents have resulted in serious injury."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What does the news report say about the accident at the crossing of High Street in Milton?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may have been due to the lorry driver's drunk driving."
+                },
+                {
+                  "key": "B",
+                  "text": "It may affect the local supply of turkeys for Christmas."
+                },
+                {
+                  "key": "C",
+                  "text": "It interrupted traffic for several hours running."
+                },
+                {
+                  "key": "D",
+                  "text": "It was caused by a lorry running into a trailer."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What do we learn about the crossing on High Street?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has been the scene of several fatal accidents recently."
+                },
+                {
+                  "key": "B",
+                  "text": "It is the spot that causes the local police a lot of worry."
+                },
+                {
+                  "key": "C",
+                  "text": "It has witnessed several traffic accidents this year."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a location frequented by local traffic police."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "India launched its helicopter taxi service on Monday, promising to ferry customers the 40 miles between Bangalore's Electronic City tech hub and the International Airport terminal in 15 minutes."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "Customers can book their helicopter ride through a mobile app."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "The service, which claims to be the first of its kind in India, offers only one route, but Bangalore airport will add more once it gets approval."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Helicopter taxi is not an affordable option for many travelers."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "A car ride for the same journey costs less than half as much."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "But Bangalore airport says it is a competitive alternative to a car ride for tech executives in a hurry."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "\"A large number of high-class travelers, including CEOs, have to spend more than three hours by road to get there and that is a loss of time,\" a Bangalore airport spokesperson said."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "\"This is not a low cost option, but it is an option,\" she added."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "The helicopters ferried around eight customers to the airport on their first day."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "The company that owns and operates the service is called Thumby Aviation."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "It previously specialized in private charter flights for government officials."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What is Bangalore airport trying to do about the helicopter taxi service?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Get approval to add more routes."
+                },
+                {
+                  "key": "B",
+                  "text": "Attract more international tourists."
+                },
+                {
+                  "key": "C",
+                  "text": "Advertise it through a mobile app."
+                },
+                {
+                  "key": "D",
+                  "text": "Make it affordable to common folk."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What do we learn from the news report about the helicopter taxi ride?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It costs more than twice as much as a car ride."
+                },
+                {
+                  "key": "B",
+                  "text": "It is gaining popularity among ordinary Indians."
+                },
+                {
+                  "key": "C",
+                  "text": "It symbolizes India's advancement in high-tech."
+                },
+                {
+                  "key": "D",
+                  "text": "It can get anywhere in the city within 15 minutes."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "Who are the targeted customers of the helicopter taxi service?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "International tourists."
+                },
+                {
+                  "key": "B",
+                  "text": "High-class travelers."
+                },
+                {
+                  "key": "C",
+                  "text": "Prominent superstars."
+                },
+                {
+                  "key": "D",
+                  "text": "Customers in a hurry."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Hi, I wish to buy some cheese for a barbecue this weekend.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "What kind would you like?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Sorry, I don't know much about cheese.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "What type do you think would be suitable for a barbecue?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "That's easy!",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "For a barbecue, you could have any cheese you want.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "I imagine there will be different foods and people will just help themselves and eat at their own pace, right?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Yes, exactly.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "It will be very casual.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "We will just be a small group of friends gathering together at Washington Park.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "There will be around 20 of us, including children.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "Great!",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "So you could have different types of cheese.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "How much would you like to spend?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Not very much.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Let's say $30.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "I would suggest having at least one soft cheese and one hard cheese.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "That will offer you a good variety to suit different people's tastes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "That sounds good.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "What's the difference between a soft cheese and a hard cheese?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Well, it depends.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "But generally speaking, soft cheeses are creamy and go well with sweet things like honey and jam.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "I would suggest something like this Spanish goat cheese.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "It's only $15, a very good price.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "You can spread it on bread with a knife, and then add a tiny bit of honey on top.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "It's delicious.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "Children love it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "Okay, great.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "What about a hard cheese?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "Yes, for hard cheese, I would recommend this Italian one here.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s31",
+                  "en": "It has a very strong smell and a dry flavor.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s32",
+                  "en": "You can cut it into thin slices and eat it on its own.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s33",
+                  "en": "It's $16.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s34",
+                  "en": "Okay, I'll take both.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s35",
+                  "en": "Thank you for your help.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the woman plan to do for the weekend?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Treat her friends in a bar."
+                },
+                {
+                  "key": "B",
+                  "text": "Take a trip to Washington."
+                },
+                {
+                  "key": "C",
+                  "text": "Make some cheese."
+                },
+                {
+                  "key": "D",
+                  "text": "Throw a party."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the man suggest the woman do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Spend no more than 30 dollars."
+                },
+                {
+                  "key": "B",
+                  "text": "Buy different kinds of cheese."
+                },
+                {
+                  "key": "C",
+                  "text": "Help him prepare the barbecue."
+                },
+                {
+                  "key": "D",
+                  "text": "Find out different people's tastes."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the man say about Spanish goat cheese?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is the best kind of hard cheese."
+                },
+                {
+                  "key": "B",
+                  "text": "It is the most popular in Spain."
+                },
+                {
+                  "key": "C",
+                  "text": "It is more delicious than honey."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a good choice for children."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What is the woman going to do at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Buy what the man recommended."
+                },
+                {
+                  "key": "B",
+                  "text": "Have a taste of both of the cheeses."
+                },
+                {
+                  "key": "C",
+                  "text": "Choose one of the two types of cheese."
+                },
+                {
+                  "key": "D",
+                  "text": "Ask the man to cut the cheese into slices."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Our school is replacing printed textbooks with e-textbooks next semester.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I can't wait.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Really?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "What about the cost, not only buying all those tablets, but the software and electronic infrastructure that goes with it, not to mention retraining all the teachers and administration staff?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Sure, the initial expenditure will be high, but much lower afterwards.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Besides that, tablet prices continue to drop and are becoming increasingly affordable.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Anyway, tablets help students learn up to 80% faster.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Not necessarily.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Tablets have too many distractions.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Students may pay attention to apps, games and websites instead of their teachers.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "In fact, research suggests that people who read printed text comprehend more, remember more and learn 30% more than those who read digital text.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Yes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "But tablets contain many technological features that are not found in printed textbooks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Think about it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Students are able to highlight and edit text, write notes and search for information much more quickly than they can with printed textbooks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "And what about all those trees that are cut down to make printed books?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Actually, manufacturing tablets is environmentally destructive and dangerous to human health.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "The health impacts from making one electronic reader are 70 times greater than those from making a single printed book.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "A lot of minerals are extracted from the earth to make electronic readers.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "It does far more damage to the environment.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "Yes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "But the software for electronic readers can be updated instantly without the need for buying a whole lot of new books.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "That's better for the environment.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "But the core curriculum doesn't change that much.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "Printed textbooks that are not brand new, still contain the basic relevant information of core subjects.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "Well, I'm looking forward to the change.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "I'll stick with my printed books.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What does the woman say about using e-textbooks?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "New teachers and staff have to be recruited."
+                },
+                {
+                  "key": "B",
+                  "text": "It might take some time for students to adapt."
+                },
+                {
+                  "key": "C",
+                  "text": "It involves buying lots of tablets and software."
+                },
+                {
+                  "key": "D",
+                  "text": "The software has to be constantly upgraded."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "According to the man, how can the use of tablets benefit students?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can greatly improve their learning efficiency."
+                },
+                {
+                  "key": "B",
+                  "text": "It can help them to interact more with teachers."
+                },
+                {
+                  "key": "C",
+                  "text": "It can save their trouble of carrying printed books."
+                },
+                {
+                  "key": "D",
+                  "text": "It can develop their skills in using electronic devices."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the woman say about students using tablets?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They may have trouble comprehending texts."
+                },
+                {
+                  "key": "B",
+                  "text": "They may encounter technological problems."
+                },
+                {
+                  "key": "C",
+                  "text": "They may pay less respect to teachers."
+                },
+                {
+                  "key": "D",
+                  "text": "They may get distracted more easily."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman say about making electronic readers?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It generates a great deal of electronic garbage."
+                },
+                {
+                  "key": "B",
+                  "text": "It does a lot of damage to the environment."
+                },
+                {
+                  "key": "C",
+                  "text": "It emits huge amounts of harmful radiation."
+                },
+                {
+                  "key": "D",
+                  "text": "It accelerates the exhaustion of rare minerals."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "In social psychology, the term \"person perception\" refers to the mental processes that we use to form impressions of other people."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "It includes not just how we form these impressions, but the conclusions we make about other people based on our impressions."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Consider how often you make this kind of judgment every day."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "When you meet with a new coworker, you immediately begin to develop an initial impression of this person."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "When you visit the grocery store, you might draw conclusions about the cashier who checks you out."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Obviously, person perception is a very subjective process that can be affected by a number of variables, including the characteristics of the person you are observing, the context of the situation, your own personal traits, and your past experiences."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "One of the techniques we use in person perception is social categorization."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "In this process, we mentally categorize people into different groups based on common characteristics."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Problems with this technique include the fact that it can lead to errors and prejudice."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Imagine that you are getting on a bus."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "There are only two seats available."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "One is next to a small, elderly woman; the other is next to a muscular, fierce-looking man."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "You sit next to the elderly woman, who unfortunately turns out to be quite skilled at picking pockets."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "Because of social categorization, you immediately judge the woman as harmless, and the man as threatening, leading to the loss of your wallet."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What does the passage say we tend to do every day?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Communicate with our coworkers."
+                },
+                {
+                  "key": "B",
+                  "text": "Encounter people in different places."
+                },
+                {
+                  "key": "C",
+                  "text": "Judge people based on our first impressions."
+                },
+                {
+                  "key": "D",
+                  "text": "Engage in a variety of psychological activities."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What do we learn about person perception from this passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is an objective evaluation of a person's character."
+                },
+                {
+                  "key": "B",
+                  "text": "It is a mental process influenced by many factors."
+                },
+                {
+                  "key": "C",
+                  "text": "It contributes to the formation of personal traits."
+                },
+                {
+                  "key": "D",
+                  "text": "It varies greatly among different social groups."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What is the problem with using social categorization in person perception?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can lead to incorrect judgments."
+                },
+                {
+                  "key": "B",
+                  "text": "It can cause mistrust among people."
+                },
+                {
+                  "key": "C",
+                  "text": "It can result in instant losses."
+                },
+                {
+                  "key": "D",
+                  "text": "It can give rise to gender bias."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Despite smartphones and social media, young people today are as socially competent as those from the previous generation."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "At least this is what a new study suggests."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "For the study, researchers compared teacher and parent evaluations of American children who started kindergarten in 1998, with those who began school in 2010."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "The former group entered kindergarten when mobile phones were luxuries."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "The latter group started school when mobile devices were widespread."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Results showed both groups of children were rated similarly on important social skills."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "These included their ability to form and maintain friendships and get along with people who are different."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "They were also rated similarly on self-control, such as the ability to regulate their temper."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "In virtually every comparison made, ratings of social skills either remain constant or improved for the children born later."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "There was one exception: Social skills were slightly lower for children who accessed online games and social networking sites many times a day."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "Adults are worried when technological change starts to undermine traditional relationships, particularly the parent-child relationship."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "The introduction of telephones, automobiles and radio all led to moral panic among adults of the time, because the technology allowed children to enjoy more freedom."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "Fears over screen-based technology represent the most recent panic in response to technological change."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "But overall, the study found little evidence that time spent on screens was hurting social skills for most children."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What does the new study suggest about young people today and those from the previous generation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Both groups spend a lot of time on mobile devices."
+                },
+                {
+                  "key": "B",
+                  "text": "Both groups attach importance to social connections."
+                },
+                {
+                  "key": "C",
+                  "text": "They are equally competent in using new technology."
+                },
+                {
+                  "key": "D",
+                  "text": "They are similar in terms of social skills."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What did the study find about children who accessed social networking sites many times a day?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their social skills were negatively affected."
+                },
+                {
+                  "key": "B",
+                  "text": "Their school performance was slightly lower."
+                },
+                {
+                  "key": "C",
+                  "text": "Their emotions were much harder to regulate."
+                },
+                {
+                  "key": "D",
+                  "text": "Their relations with peers were badly strained."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What is adults' worry about technological change?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may pose a threat to their children's safety."
+                },
+                {
+                  "key": "B",
+                  "text": "It may affect society's traditional values."
+                },
+                {
+                  "key": "C",
+                  "text": "It may hurt their relations with children."
+                },
+                {
+                  "key": "D",
+                  "text": "It may change their children's ethical values."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "It's easy to spend all day searching for inspiration."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "You can find incredible videos, articles and news stories about the success of others."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "The problem is that consuming the success and ideas of others is passive inspiration."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Every time you read an article or listen to an interview, you're practicing passive inspiration."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "You might learn something, but you don't actually have to do anything."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Hearing about other people's success isn't the same as creating your own."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "Instead, it is through the process of active inspiration—the act of creating things, applying new ideas to our goals, and making mistakes that we discover who we are and what is important to us."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "Furthermore, active inspiration is what results in long-term passion and enthusiasm."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "Watching someone else's success might leave you feeling excited for a few minutes."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "However, taking action and applying a new idea to your life will inspire you more than anything someone else can say."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Learning and listening can help you think about things in a different way."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "But creating, producing, and experimenting is what drives you forward."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "Passive inspiration can give you ideas, but active inspiration will give you power."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Too often we spend our lives consuming the world around us instead of creating it."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "And what matters is the power your actions have to inspire you."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "The best inspiration comes from the application of ideas, not the consumption of them."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What does the speaker say about inspiration from consuming others' ideas and success stories?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is motivating."
+                },
+                {
+                  "key": "B",
+                  "text": "It is passive."
+                },
+                {
+                  "key": "C",
+                  "text": "It is incredible."
+                },
+                {
+                  "key": "D",
+                  "text": "It is impracticable."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What do we learn from the passage about active inspiration?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It results in short-term excitement."
+                },
+                {
+                  "key": "B",
+                  "text": "It helps us avoid making mistakes."
+                },
+                {
+                  "key": "C",
+                  "text": "It breeds long-term passion and enthusiasm."
+                },
+                {
+                  "key": "D",
+                  "text": "It is bound to help us achieve greater success."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What does the passage say passive inspiration can do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Drive us forward."
+                },
+                {
+                  "key": "B",
+                  "text": "Bring us power."
+                },
+                {
+                  "key": "C",
+                  "text": "Spur us to action."
+                },
+                {
+                  "key": "D",
+                  "text": "Give us ideas."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "Where does the best inspiration come from according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Listening to success stories."
+                },
+                {
+                  "key": "B",
+                  "text": "Applying ideas to one's life."
+                },
+                {
+                  "key": "C",
+                  "text": "Following the advice of experts."
+                },
+                {
+                  "key": "D",
+                  "text": "Consuming the world around us."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "accommodate"
+            },
+            {
+              "key": "B",
+              "text": "accordingly"
+            },
+            {
+              "key": "C",
+              "text": "acquiring"
+            },
+            {
+              "key": "D",
+              "text": "bothered"
+            },
+            {
+              "key": "E",
+              "text": "fortune"
+            },
+            {
+              "key": "F",
+              "text": "fulfilling"
+            },
+            {
+              "key": "G",
+              "text": "identify"
+            },
+            {
+              "key": "H",
+              "text": "literally"
+            },
+            {
+              "key": "I",
+              "text": "opposite"
+            },
+            {
+              "key": "J",
+              "text": "profession"
+            },
+            {
+              "key": "K",
+              "text": "purpose"
+            },
+            {
+              "key": "L",
+              "text": "ranked"
+            },
+            {
+              "key": "M",
+              "text": "released"
+            },
+            {
+              "key": "N",
+              "text": "similarly"
+            },
+            {
+              "key": "O",
+              "text": "wrong"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Public perception of success in the U.S. might be totally misguided."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "While 92% of people believe others care most about fame and {{26}} , fewer than 10% factor those qualities into their own success."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "This is according to the newly {{27}} study by Harvard Graduate School of Education professor Todd Smith."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "Smith says he was {{28}} by how past studies on success \"assumed what people will care about.\""
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "In this study, his team \"went the {{29}} direction\" by spending years carrying out individual interviews and group surveys to see what people really talk about when they talk about success."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "As a scientist, Smith {{30}} studied individuality for a living, and even he was surprised to find younger respondents cared more about having a {{31}} in life."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Those between the ages of 18 and 34 prioritized it most, and that prioritization dropped off as respondents' ages went up."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Perhaps this is because older people had fewer options when they were starting their careers, at a time when values focused more on stable incomes than {{32}} personal missions."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Other trends included an emphasis on the importance of parenting."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "Being a parent {{33}} very high across the priorities of all study participants."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "Ultimately, Smith hopes institutions will take note of these insights {{34}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Higher education institutions tend to focus on preparing students for high-paying jobs."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "For such institutions, from universities to workplaces, to better {{35}} people in the U.S., they'll need to understand \"what the American public highly prioritizes,\" Smith says."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "E"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "M"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "D"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "I"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "H"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "K"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "F"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "L"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "B"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "How a rabbit study and an ex-student boost my hopes for a future of 'love and dignity'",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "At whatever grade level teachers find themselves, from kindergarten to the final class at medical or law school, few moments stir the emotions as deeply as when former students reappear years and often decades later with an update on where their journey has taken them and what resiliencies(韧性) have been the pavement on which they've traveled."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "So it was when a recent letter came from Kelli Harding, a student 21 years ago in my Peace Studies summer course in Washington."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "The weekly tuition-free class, in a roomy space that Ralph Nader and his Public Citizen nonprofit group provided, was discussion-based and required no useless homework or exams."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "Just come in and figure out how to increase peace and decrease violence."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "And do it today, tomorrow is too late."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "The course attracted mostly congressional interns(实习生), with a few exceptions like Kelli who was in Washington as an AmeriCorps volunteer."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Her year-long service included comforting AIDS patients at a free health clinic and delivering meals to the homebound."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "It was a world apart from her undergraduate days at the University of California-Berkeley majoring in political science."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "The Washington experience, which Kelli would later call \"transformative\", was the fuel that carried her into medicine to earn a master's degree in public health from Columbia University and a medical degree from the University of Rochester, and almost two decades of practice as an emergency-room psychiatrist(精神科医生) at New York-Presbyterian Hospital and a clinical professor of psychiatry at Columbia University Irving Medical Center."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Kelli's letter, a literate update on both her personal and professional life, touched my heart, and especially so when saying that two decades later she still has the course text, \"Solutions to Violence,\" and that \"it remains one of my favorite possessions.\""
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "She lives in Lower Manhattan with her husband, Padraic, whom she met on a flight to London, and their three boys."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "If Kelli stands out, it's because she is also a gifted writer."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Last month, Atria Books published her book The Rabbit Effect: Live Longer, Happier, and Healthier with the Groundbreaking Science of Kindness."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "With a blending of free-flowing confessional prose and scholarly research found in 461 notes, Kelli met my expectations that her ideas and ideals would be sound and singular."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "\"Despite our scientific progress,\" she writes, \"Americans are remarkably unhealthy."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "In 2016, the United States ranked forty-third in the world for life expectancy."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "It is also by far the world's most expensive place to get sick.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Enter the rabbits—not those running around in our woodlands but ones serving in two month-long medical experiments to test the effects of eating a high-fat diet and the connections between cholesterol and heart disease."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "With similar diets, the expectations were that all the rabbits would have similar cloggings of their arteries(动脉堵塞)."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Yet one group had 60% fewer of them."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "The reason?"
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Instead of receiving the standard care given to lab animals, the 60% group was watched over by a newcomer to the lab who, Kelli writes, \"handled the animals differently."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "When she fed her rabbits she talked to them and petted them."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "She didn't just pass out food, she gave them love."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "The studies indicate something is missing in the traditional biomedical model."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "It wasn't diet or genetics that made a difference in which rabbits got sick and which stayed healthy."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "It was kindness.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Amid the political noise about Obamacare, Medicare, Medicaid, health insurance and thieving pharmaceutical(医药的) companies, Kelli Harding stands apart from the crowd calling for quick fixes, the simpler the better."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "She has walked too many miles in the halls of hospitals visiting too many far-gone patients and seeing too many medical mistakes to go along with conventional thinking."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "\"The rabbit effect,\" she explains, means that \"when it comes to our health, we've been missing some crucial pieces: hidden factors behind what really makes us healthy."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Factors like love, friendship, and dignity."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "The designs of our neighborhoods, schools, and workplaces."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "There's a social dimension to health that we've completely overlooked in our efforts to find the best and most cutting-edge medical care … Ultimately, what affects our health in the most meaningful ways has more to do with how we treat one another, how we live, and how we think about what it means to be human than with anything that happens in the doctor's office.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "In more than a few passages, she relates the stories of men and women who came up against assembly-line medicine where patients were treated mostly as pieces of flesh."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "\"Clinically,\" she writes, \"it's common to see two patients with the same condition, such as recovering from a heart attack, have two very different courses based on seemingly irrelevant factors, such as their family relationships or their educational levels."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "In my practice, the sickest people I see often share similar backgrounds: loneliness, abuse, poverty, or discrimination."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "For them, the medical model isn't enough."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "It's like fixing up an airplane engine and ignoring that the pilot is on his third drink at the bar and a massive storm is overhead … To properly care for patients, we also need to care about the lives of the people getting the care.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Kelli wastes no time taking potshots at(随意批评) the medical establishment and its body-centered biomedicine methods."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "Instead, she remains positive, holding up for praise one of her medical school professors, George Engel, \"who always noticed not just a patient's physical condition but little details about her life, such as if she had family pictures up in her hospital room or flowers delivered."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "He was the kind of trusted doctor you'd feel relieved to see and welcome into the room with a sick family member."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "He'd sit down to talk with the patient not just about medical problems, but about her life and priorities."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "He built a large consultation service to address the holistic(整体的) needs of hospitalized patients, including psychological and social factors.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "It's a guess how many George Engels in their white jackets are at work these days and another speculation on the number of Kelli Hardings the nation is blessed with."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "May the totals be large and getting larger."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Kelli Harding also distinguishes herself by her literary talent.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Kelli Harding doesn't think America's medical model is sufficient for patients who need help most.",
+              "answer": "K"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Kelli Harding differs from those seeking quick and simple solutions to America's medical problems.",
+              "answer": "I"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Kelli Harding was a participant in a summer course the author taught.",
+              "answer": "B"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "According to Kelli Harding, scientific advances have not made Americans healthier, nor prolonged their life.",
+              "answer": "F"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "The author was deeply moved by what Kelli Harding wrote about her current life.",
+              "answer": "D"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "George Engel, in treating his patients, not only looks into their symptoms but also into things like the emotional support they receive.",
+              "answer": "L"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "According to Kelli Harding, rabbits' health had more to do with humans' kindness to them than their diet or genetics.",
+              "answer": "H"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "What Kelli Harding went through in Washington changed her life.",
+              "answer": "C"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "A social aspect to health has not been taken into account in trying to provide the best medical care.",
+              "answer": "J"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Academic dishonesty is nothing new."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "As long as there have been homework assignments and tests, there have been cheaters."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "The way that cheating looks has changed over time, though, particularly now that technology has made it easier than ever."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "A study by the Josephson Institute of Ethics interviewed 23,000 high school students and asked them a variety of questions about academic ethics."
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "Of the teens surveyed, 51 percent said that they had knowingly cheated at some point on an exam but that they did not feel uneasy about the behavior."
+                },
+                {
+                  "id": "r-c1-p1-s6",
+                  "en": "A Common Sense Media survey found that 35 percent of students had cheated via smartphone, though the parents surveyed in that particular study did not believe their kids had ever cheated."
+                },
+                {
+                  "id": "r-c1-p1-s7",
+                  "en": "In many cases, students did not realize that strategies like looking up answers on a smartphone were actually cheating at all."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "In today's classrooms, students who cheat are rarely caught."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "There are no formulas written on the insides of hands or students looking across the aisle, or whispering answers to their classmates."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "Today's students use smartphones, tablets or even in-class computers to aid their cheating attempts and leave no trace of their crimes."
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "Since cheating through technology is not listed specifically as being against the rules in many school policies, students do not view the actions as unethical."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "The technology is being adopted so quickly that school districts cannot adequately keep up with cheating policies, or even awareness campaigns that alert students to the problem with using technology to find answers in a certain way."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "From a young age, students learn that answers exist conveniently at their fingertips through search engines and expert websites."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Schools must develop anti-cheating policies that include technology and these policies must be updated consistently."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Teachers must stay on guard when it comes to what their students are doing in classrooms and how technology could be playing a negative role in the learning process."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "Parents must also talk to their kids about the appropriate ways to find academic answers and alert them to unethical behaviours that may seem innocent in their own eyes."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from the study by the Josephson Institute of Ethics?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Over half of the students interviewed were unaware they were cheating."
+                },
+                {
+                  "key": "B",
+                  "text": "Cheating was becoming a way of life for a majority of high school teens."
+                },
+                {
+                  "key": "C",
+                  "text": "More than half of the interviewees felt no sense of guilt over cheating."
+                },
+                {
+                  "key": "D",
+                  "text": "Cheating was getting more and more difficult for high school students."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What did the Common Sense Media survey reveal?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Most parents tended to overprotect their children."
+                },
+                {
+                  "key": "B",
+                  "text": "Many students committed cheating unknowingly."
+                },
+                {
+                  "key": "C",
+                  "text": "Students were in urgent need of ethical education."
+                },
+                {
+                  "key": "D",
+                  "text": "Parents and kids had conflicting ideas over cheating."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "Why do students rarely get caught cheating nowadays?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They copy formulas on their palms."
+                },
+                {
+                  "key": "B",
+                  "text": "They help each other to cover up their acts."
+                },
+                {
+                  "key": "C",
+                  "text": "They keep changing their ways of cheating."
+                },
+                {
+                  "key": "D",
+                  "text": "They make use of modern technology."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does the author think schools should do to tackle cheating?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Bring policies against cheating up to date."
+                },
+                {
+                  "key": "B",
+                  "text": "Reform their exam methods constantly."
+                },
+                {
+                  "key": "C",
+                  "text": "Take advantage of the latest technologies."
+                },
+                {
+                  "key": "D",
+                  "text": "Alert parents to their children's behaviour."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author suggest teachers do in the classroom?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Prevent students from overusing electronic devices."
+                },
+                {
+                  "key": "B",
+                  "text": "Develop more effective anti-cheating strategies."
+                },
+                {
+                  "key": "C",
+                  "text": "Find more ways to curb students' unethical acts."
+                },
+                {
+                  "key": "D",
+                  "text": "Guard against students' misuse of technology."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Remote work is about more than just working from home—it means working differently."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Organizations should reconsider the appropriateness of their performance evaluation procedures in light of the shift to remote work."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "This requires a fundamental rethinking of what organizations expect from employees and what companies would look for in a model employee in a remote work context."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "It is likely that the \"first to arrive and last to leave\" mentality is no longer relevant, but should be replaced by a regard for the quality of an employee's contribution to the organization."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "This means that work should be measured in terms of the quality of the work, not just the quality of the process."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "As remote work is largely unobservable to supervisors, employers need to think about how they can objectively measure the quality of work in a way that is consistent for employees of similar rank."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Focusing on output alone can have unintended consequences."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Employers should think instead about the values and soft skills they want to emphasize in a remote work environment."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "Qualities like flexibility and the ability to work under minimal supervision might become critical."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Much has been written about the importance of timely feedback."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "In the context of a global pandemic(大流行病), firms may want to provide additional support to employees by providing more frequent communication."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "This allows managers to both keep an eye on struggling employees and provide ongoing feedback on how employees are adapting to their new work environment."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Compensation also needs to be revisited."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "The purpose of performance evaluation is ultimately to determine how to reward employees for their work."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "This means that pay structures need to adapt to the reality of working from home."
+                },
+                {
+                  "id": "r-c2-p5-s4",
+                  "en": "However, organizations also need to be honest with employees about the financial impact of COVID-19."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "For organizations that have struggled to keep the lights on due to the pandemic, this might mean thinking of non-financial ways to reward employees, like unpaid time off or flexible work schedules."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Employers can also consider how to bundle different types of compensation to help employees cope with their unique situations."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author say companies should do in the context of remote work?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Reform performance evaluation."
+                },
+                {
+                  "key": "B",
+                  "text": "Rethink the organizational fundamentals."
+                },
+                {
+                  "key": "C",
+                  "text": "Reexamine its effects on employees' behaviors."
+                },
+                {
+                  "key": "D",
+                  "text": "Reflect on its differences from working in the office."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What should be prioritized in assessing employees' remote work?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The quantity of their output."
+                },
+                {
+                  "key": "B",
+                  "text": "The length of their work time."
+                },
+                {
+                  "key": "C",
+                  "text": "The quality of their contribution."
+                },
+                {
+                  "key": "D",
+                  "text": "The flexibility of their work schedules."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What quality in the employees would be of great importance in a remote work context?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The ability to produce quality work."
+                },
+                {
+                  "key": "B",
+                  "text": "The ability to maximize work efficiency."
+                },
+                {
+                  "key": "C",
+                  "text": "The ability to finish tasks in a timely manner."
+                },
+                {
+                  "key": "D",
+                  "text": "The ability to work with the least supervision."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "Why is it important for firms to provide timely feedback during the pandemic?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To evaluate their employees of similar rank in a consistent way."
+                },
+                {
+                  "key": "B",
+                  "text": "To keep a watchful eye on those employees who perform poorly."
+                },
+                {
+                  "key": "C",
+                  "text": "To help employees in need adapt to the new work environment."
+                },
+                {
+                  "key": "D",
+                  "text": "To maintain connections with their employees away from office."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What is the author's suggestion to employers who experience the financial impact of the pandemic?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Urging their employees to adapt to the new situation."
+                },
+                {
+                  "key": "B",
+                  "text": "Rewarding their employees in unconventional ways."
+                },
+                {
+                  "key": "C",
+                  "text": "Identifying employees who make little contribution."
+                },
+                {
+                  "key": "D",
+                  "text": "Allowing their employees to look for part-time jobs."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

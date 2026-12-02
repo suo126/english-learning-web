@@ -1,0 +1,2334 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-12-2",
+  "examType": "cet4",
+  "title": "2023年12月英语四级真题 · 第 2 套",
+  "year": 2023,
+  "month": 12,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年12月",
+    "第2套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on the recent development in their hometown. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A police officer in the U.S. stopped a large SUV car that was going very slowly and drifting across lanes on a highway."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "He expected to find a driver who was either very drunk or having a medical emergency."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "Instead, the officer discovered a five-year-old boy sat on the edge of the driver's seat."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "His feet could barely reach the brake, and his head was only just high enough to see out of the windows."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "The child had taken the keys to the family car while his teenage sister was napping."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "He then drove three kilometers across town before getting on the highway."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The boy later told confused officers that he was planning to travel to California and buy a Lamborghini sports car."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "Although he only had three dollars in his wallet, at least he was driving in the right direction."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "Why did the police officer stop the SUV car?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He noticed the driver was too young to drive."
+                },
+                {
+                  "key": "B",
+                  "text": "He found there was no one sitting at the wheel."
+                },
+                {
+                  "key": "C",
+                  "text": "He thought something must be wrong with the driver."
+                },
+                {
+                  "key": "D",
+                  "text": "He saw the driver changing lanes much too frequently."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the boy tell the police officers he was planning to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Buy a sports car."
+                },
+                {
+                  "key": "B",
+                  "text": "Drive across town."
+                },
+                {
+                  "key": "C",
+                  "text": "Leave California."
+                },
+                {
+                  "key": "D",
+                  "text": "Visit his sister."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Mobile phones have changed the way we live, how we read, work, communicate, and shop."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "But we already know this."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "What we have not yet understood is the way the tiny machines in front of us are changing our skeletons, possibly altering not just the way we behave but even the very shape of our bodies."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "New scientific research at the University of the Sunshine Coast in Queensland, Australia, suggests that young people are developing extra pieces of bone at the backs of their heads."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "These pieces of bone are caused by the way people bend their heads when they use the phone."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "This shifts weight onto the muscles at the back of the head and causes the bone to grow in a way that is not normal."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "This process can be compared to the way the skin hardens in response to constant rubbing or pressure."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "The result is a piece of bone like a horn that sticks out from the head by the neck."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What does the report say we have not yet understood about mobile phones?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "How they change the way we shop."
+                },
+                {
+                  "key": "B",
+                  "text": "How they alter human skeletons."
+                },
+                {
+                  "key": "C",
+                  "text": "How they cause increased headaches."
+                },
+                {
+                  "key": "D",
+                  "text": "How they affect our communication."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What happens to the skin when rubbed or pressed constantly?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It loosens."
+                },
+                {
+                  "key": "B",
+                  "text": "It brightens."
+                },
+                {
+                  "key": "C",
+                  "text": "It hardens."
+                },
+                {
+                  "key": "D",
+                  "text": "It softens."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A village is going to throw a birthday party for an orange cat named Wilbur, who has become famous for making a regular appearance at local shops."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "Wilbur has his own Internet pages as he approaches his 10th birthday on July 7."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Wilbur is both bold and friendly."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "He spends most of his time in shops and businesses around the village."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "He'll just take himself into any shop, anywhere."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "There was one time when the doctor's receptionist came back and he was sitting on her chair."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "Among his favorite haunts are a local hairdresser, two pubs, and the Nottingham Primary School."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "Lesley Harper, who runs one of the pubs, said the cat has been a big hit with their customers."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "\"He's been a regular visitor for most of this year,\" she told the Press Association."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "\"He's a very relaxed cat, happy for customers and villagers young and old to come in and say hello.\""
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "She also said he is a cat of expensive tastes who likes his high priced cat food."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "Sarah Godfrey, who is organizing Wilbur's party, told the local newspaper, \"Wilbur is part of our lives, as he is for everyone who lives in the village.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What does the report say the village is going to do for the cat Wilbur?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Create Internet pages for him."
+                },
+                {
+                  "key": "B",
+                  "text": "Ask a local pet shop to adopt him."
+                },
+                {
+                  "key": "C",
+                  "text": "Name an orange tree after him."
+                },
+                {
+                  "key": "D",
+                  "text": "Hold a birthday party for him."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What do we learn from the report about the cat?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is a bold and aggressive pet."
+                },
+                {
+                  "key": "B",
+                  "text": "He pays regular visits to village shops."
+                },
+                {
+                  "key": "C",
+                  "text": "He once bit a doctor's receptionist."
+                },
+                {
+                  "key": "D",
+                  "text": "He likes to sit on the hairdresser's chair."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What does the pub owner, Lesley Harper, say about the cat?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is fond of luxury cat food."
+                },
+                {
+                  "key": "B",
+                  "text": "He likes to stay in villagers' houses."
+                },
+                {
+                  "key": "C",
+                  "text": "He knows everybody in the village."
+                },
+                {
+                  "key": "D",
+                  "text": "He often seeks food around her pub."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "So, where do you want to go for lunch?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "I don't know.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Do you have anything in mind?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "What about the Sandwich Place on Camden Street?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Hmm… No, sorry.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "I don't feel like sandwiches today.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "It's a great place, but I think we go there too often.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "That's true.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Remember that's where we saw Brigette Clark, the famous movie star.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Of course.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "How could I ever forget?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "There were crowds of people around her asking for a photo with her.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "What about hamburgers, then?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "There's that American style diner on the way to the mall.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "I like that place.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Their chips are great, but their service takes a long time.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "And I need to get back by 2:30 for a conference call.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "How about trying something new?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "We could try Mario's, the new Italian restaurant on the corner.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "It looks all right.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Have you been there?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "No, I haven't, but I've noticed that it has great reviews on the Internet.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "It's supposed to be one of the best Italians in town.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "I think Jeremy has been there and said it was amazing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "I'm up for that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "Cool.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "Have you asked Jeremy if he would like to come with us?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "I already have.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "He says he can't.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "He has brought his own lunch today, so he will stay in.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s31",
+                  "en": "I think his wife made him soup.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s32",
+                  "en": "Poor Jeremy.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s33",
+                  "en": "His wife is a terrible cook.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s34",
+                  "en": "He should throw that soup in the bin and join us.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What are the speakers talking about in this conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Who to order the food."
+                },
+                {
+                  "key": "B",
+                  "text": "Whether to have sandwiches."
+                },
+                {
+                  "key": "C",
+                  "text": "When to go for their meal."
+                },
+                {
+                  "key": "D",
+                  "text": "Where to have their lunch."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "Where did the speakers see Brigette Clark, the famous movie star?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "In the shopping center nearby."
+                },
+                {
+                  "key": "B",
+                  "text": "In the expensive Italian style diner."
+                },
+                {
+                  "key": "C",
+                  "text": "At the Sandwich Place on Camden Street."
+                },
+                {
+                  "key": "D",
+                  "text": "At the American restaurant they frequent."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "Why does the woman say she needs to get back by 2:30?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There is to be a conference call."
+                },
+                {
+                  "key": "B",
+                  "text": "She has to meet with her boss then."
+                },
+                {
+                  "key": "C",
+                  "text": "There will be crowds of people waiting for her."
+                },
+                {
+                  "key": "D",
+                  "text": "She will have a photo taken with Brigette Clark."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "Why does the woman say Jeremy should throw his soup in the bin?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She doesn't deem homemade soup tasty."
+                },
+                {
+                  "key": "B",
+                  "text": "She doesn't think his wife cooks well."
+                },
+                {
+                  "key": "C",
+                  "text": "She feels Jeremy would rather dine out."
+                },
+                {
+                  "key": "D",
+                  "text": "She has found the soup smells terrible."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Hi, there.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "How are you today?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Do you have a reservation with us already?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Good afternoon.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Yes, we reserved our rooms yesterday morning on your website for three nights.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "The name's Patterson.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Okay.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Let me have a look.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Yes, we have it here.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "You brought the whole family with you, I see.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Yes, the two kids, my wife and I, and her parents too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Great.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "So we have a family room for you and your wife and the kids, and another double room for your parents-in-law.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "They are right next to each other on the ground floor, since you mentioned in your message that they have trouble with stairs.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "That's wonderful.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "My father-in-law has had terrible problems getting up and down stairs since his knee operation last April.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "I'm sorry to hear that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "And if you need any help to find transportation for the whole family, we can definitely recommend someone for you.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "We were thinking of renting a car, but we will explore all the options available for sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "So, yes, that would be very helpful in comparing prices.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "We're also wondering what tours and day trips are available.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "We have bunches of brochures here.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "I would recommend getting out on a boat trip.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "The kids will love it and there are so many islands nearby to explore.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "There's also a great night market further into town that has all kinds of food and cool little shops selling souvenirs and local jewelry and clothing made by hand.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "That all sounds marvelous.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "Now, all I need is to photocopy your passports and then I can get you all checked in and show you to your rooms.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Who is the man talking to in the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A landlady."
+                },
+                {
+                  "key": "B",
+                  "text": "A waitress."
+                },
+                {
+                  "key": "C",
+                  "text": "A receptionist."
+                },
+                {
+                  "key": "D",
+                  "text": "A saleswoman."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What do we learn about the man's father-in-law from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was involved in a terrible car accident last April."
+                },
+                {
+                  "key": "B",
+                  "text": "He has much difficulty getting up and down stairs."
+                },
+                {
+                  "key": "C",
+                  "text": "He is expected to undergo a knee operation."
+                },
+                {
+                  "key": "D",
+                  "text": "He prefers to stay next door to the children."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "Why does the man say they will explore all the options available?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To please his parents-in-law."
+                },
+                {
+                  "key": "B",
+                  "text": "To find the best trip for his kids."
+                },
+                {
+                  "key": "C",
+                  "text": "To satisfy his curiosity."
+                },
+                {
+                  "key": "D",
+                  "text": "To compare prices."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman suggest the man and his family do close to the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Visit a local art gallery."
+                },
+                {
+                  "key": "B",
+                  "text": "Go on a boat trip."
+                },
+                {
+                  "key": "C",
+                  "text": "Take some photos of the islands."
+                },
+                {
+                  "key": "D",
+                  "text": "Try her hand-made clothing."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Artificial intelligence agents play ever more influential roles in our lives."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "They do everything from suggesting new friends to recommending purchases."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "They're even beginning to drive our cars."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Another role that they are expected to take over is negotiating on our behalf in commercial transactions or legal disputes."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "So, it's important to know whether using an artificial intelligence agent might affect how we negotiate."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Research indicates that it does."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "In a new study, participants were told to imagine that they were negotiating for something important to them, like a house."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Next they were told either that they would negotiate for themselves, or they would program an artificial intelligence agent to negotiate for them."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Participants then completed a survey indicating how tough, deceptive and pleasant or otherwise they wanted to be, or wanted their agent to be, in the negotiations."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "For example, participants could choose to be tough by making an opening demand far greater than what they'd be willing to accept."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "They could also choose to express sympathy with their opponent to appear pleasant."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "But they could also indicate that they—or their agent—would strategically express anger toward the opponent to gain advantage, or they could opt to convey dissatisfaction with the encounter so that the other party would think they were losing interest."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "These are both examples of deceptive strategies."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "Participants were more willing to employ deceptive strategies when assigned an agent to negotiate on their behalf."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What does the passage say about artificial intelligence agents?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are more intelligent than many of us."
+                },
+                {
+                  "key": "B",
+                  "text": "They have already become our new friends."
+                },
+                {
+                  "key": "C",
+                  "text": "They have begun to affect our social behavior."
+                },
+                {
+                  "key": "D",
+                  "text": "They play increasingly more important roles."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the new study want to find out about using an artificial intelligence agent?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Whether it might have any effect on the way we negotiate."
+                },
+                {
+                  "key": "B",
+                  "text": "Whether it might actually outperform human negotiators."
+                },
+                {
+                  "key": "C",
+                  "text": "Whether it can facilitate business transactions."
+                },
+                {
+                  "key": "D",
+                  "text": "Whether it can speed up legal procedures."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What did participants tend to do when assigned an AI agent to negotiate on their behalf?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Choose to be tough."
+                },
+                {
+                  "key": "B",
+                  "text": "Sympathize with their opponent."
+                },
+                {
+                  "key": "C",
+                  "text": "Use deceptive strategies."
+                },
+                {
+                  "key": "D",
+                  "text": "Appear to be pleasant."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "New research has studied the effects of a seven-week healthy cooking course."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Academics measured the program's effect on cooking confidence and self-perceived mental health."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "Researchers also measured participants' overall satisfaction around cooking and diet-related behaviors."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "What were the findings?"
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Course participants saw significant improvements in general health."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "They also reported improved mental health and subjective vitality immediately after the program."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "These benefits remained six months after the completion of the course."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "What caused these improvements?"
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Researchers have previously found a link between eating more fruits and vegetables, and improved longer term mental health."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "This would imply that the participants in the current study may have felt better due to improved diet."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "However, the study showed participants' mental health improved even if their reported diet did not change after completing the program."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "Also, the mental health benefits were equal among participants who were overweight or obese and those in a healthy weight range."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "This suggests a link between cooking confidence and satisfaction around cooking, and mental health benefits."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "Who benefits most from learning to cook?"
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "Gender plays a part."
+                },
+                {
+                  "id": "l-sec-c-2-s16",
+                  "en": "At the start of the program, 77 per cent of female participants were confident about cooking, but just 23 per cent of males were confident."
+                },
+                {
+                  "id": "l-sec-c-2-s17",
+                  "en": "At the end of the program, cooking confidence and skills were equal across both counterparts."
+                },
+                {
+                  "id": "l-sec-c-2-s18",
+                  "en": "This change in confidence could lead to a gender balance in home cooking."
+                },
+                {
+                  "id": "l-sec-c-2-s19",
+                  "en": "This in turn could reduce consumption of unhealthy, high-calorie processed meals."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What do we learn about the benefits the participants gained from the healthy cooking course?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They were perceived differently by some academics."
+                },
+                {
+                  "key": "B",
+                  "text": "They still existed six months after the course ended."
+                },
+                {
+                  "key": "C",
+                  "text": "They varied greatly among the course participants."
+                },
+                {
+                  "key": "D",
+                  "text": "They were only measurable within seven weeks."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What do the new research findings suggest about mental health benefits?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They can be easily seen among participants in a healthy weight range."
+                },
+                {
+                  "key": "B",
+                  "text": "They should be attributed to participants' change in diet behaviors."
+                },
+                {
+                  "key": "C",
+                  "text": "They are linked to cooking confidence and cooking satisfaction."
+                },
+                {
+                  "key": "D",
+                  "text": "They actually result from eating more fruits and vegetables."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What plays a role in determining who benefits most from learning to cook?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Gender."
+                },
+                {
+                  "key": "B",
+                  "text": "Confidence."
+                },
+                {
+                  "key": "C",
+                  "text": "Health."
+                },
+                {
+                  "key": "D",
+                  "text": "Practice."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "What is personal space?"
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "We often think of it as an invisible bubble of space surrounding us that others can't enter, without causing discomfort."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Research shows, however, that we actually have bubbles of different sizes."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Each of these bubbles applies to a different set of people."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "The smallest zone, called \"intimate space\", extends outward from our bodies 18 inches in every direction."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Only family, pets and one's closest friends may enter it."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "A mere acquaintance entering our intimate space makes us uncomfortable."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "Next is the bubble called \"personal space\", extending from 1.5 feet to 4 feet away."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "Friends and acquaintances can comfortably occupy this zone, especially during informal conversations, but strangers are forbidden."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Extending from 4 to 12 feet away from us is \"social space\"."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Here people feel comfortable conducting routine social interactions with new acquaintances or total strangers."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Those are the average sizes of American's personal bubbles, anyway."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "It is important to keep in mind that personal space varies depending on culture and context."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Furthermore, there are significant individual differences."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "As we all know, cultural or individual differences in personal bubble diameters are all too often the cause of discomfort."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "How did these personal bubbles arise?"
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "According to research, we begin to develop our individual sense of personal space around age 3 or 4."
+                },
+                {
+                  "id": "l-sec-c-3-s18",
+                  "en": "The sizes of our bubbles are fixed by our teens."
+                },
+                {
+                  "id": "l-sec-c-3-s19",
+                  "en": "These bubbles are constructed and monitored by the brain region involved in fear."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What does research show about our personal space?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It keeps others away."
+                },
+                {
+                  "key": "B",
+                  "text": "It causes discomfort."
+                },
+                {
+                  "key": "C",
+                  "text": "It remains visible."
+                },
+                {
+                  "key": "D",
+                  "text": "It varies in size."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What happens if a mere acquaintance enters our intimate space?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It makes us feel uncomfortable."
+                },
+                {
+                  "key": "B",
+                  "text": "It renders the acquaintance a stranger."
+                },
+                {
+                  "key": "C",
+                  "text": "It brings the acquaintance closer to us."
+                },
+                {
+                  "key": "D",
+                  "text": "It causes the bubble around us to vanish."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "Where do people feel comfortable interacting with new acquaintances or strangers?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "In personal space."
+                },
+                {
+                  "key": "B",
+                  "text": "In social space."
+                },
+                {
+                  "key": "C",
+                  "text": "Within a distance of 18 inches."
+                },
+                {
+                  "key": "D",
+                  "text": "Over 2 feet away from one another."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "When are the sizes of our bubbles fixed?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "When we begin to feel fear."
+                },
+                {
+                  "key": "B",
+                  "text": "When we develop a sense of space."
+                },
+                {
+                  "key": "C",
+                  "text": "When we are 3 or 4 years old."
+                },
+                {
+                  "key": "D",
+                  "text": "When we enter our teens."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "boost"
+            },
+            {
+              "key": "B",
+              "text": "case"
+            },
+            {
+              "key": "C",
+              "text": "casually"
+            },
+            {
+              "key": "D",
+              "text": "efficiency"
+            },
+            {
+              "key": "E",
+              "text": "estate"
+            },
+            {
+              "key": "F",
+              "text": "exhausted"
+            },
+            {
+              "key": "G",
+              "text": "faculty"
+            },
+            {
+              "key": "H",
+              "text": "interfere"
+            },
+            {
+              "key": "I",
+              "text": "normal"
+            },
+            {
+              "key": "J",
+              "text": "prevalent"
+            },
+            {
+              "key": "K",
+              "text": "relative"
+            },
+            {
+              "key": "L",
+              "text": "removed"
+            },
+            {
+              "key": "M",
+              "text": "scratch"
+            },
+            {
+              "key": "N",
+              "text": "shaped"
+            },
+            {
+              "key": "O",
+              "text": "surprisingly"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "A number of studies have looked at how family life can affect productivity and satisfaction in the workplace."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "However, there has been {{26}} little research on the influence of leisure activities."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "So Ciara Kelly and colleagues recruited 129 hobbyists to look at how the time spent on their hobbies {{27}} their work life."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "The researchers found that when participants spent longer than {{28}} on their leisure activity, their belief in their ability to perform their job was strengthened."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "But this was only the {{29}} when they had a serious hobby that was dissimilar to their job, or when their hobby was similar to their work but they only did it {{30}} ."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "When their hobby was both serious and similar to their job, then spending more time on it actually decreased their work {{31}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Why might that be?"
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "To maintain a serious hobby, people need to invest significant psychological resources, say the authors—so if the activity has the same kinds of demands as their work, they may be left {{32}} and unable to perform well at their job."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "But if their hobby is quite different from their career, it may not {{33}} in the same way but instead help them develop other knowledge and skills that can {{34}} their confidence at work."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "\"Consider a scientist who is a keen rock climber,\" says Kelly."
+                },
+                {
+                  "id": "r-a-p3-s5",
+                  "en": "\"Since climbing is so far {{35}} from their day-to-day work activities, they can still recover from the demands of their job with plenty of resources.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "O"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "N"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "I"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "B"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "C"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "D"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "F"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "H"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "A"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "L"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "More fathers are taking paternity leave, but mothers are still doing all the work",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Attitudes towards paternity leave(陪产假) have drastically changed in America in the last five years as more fathers feel comfortable taking extended time off, but gender bias persists when it comes to career prospects and the home, according to a new study of working parents."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Research by the Boston College Center for Work & Family, which surveyed new parents at four large US companies who were qualified for taking at least six weeks paid parental leave, found that 81% of the 1,240 employees surveyed said the notion of fathers taking leave has become more acceptable."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Of those surveyed, 62% of fathers took the maximum amount of time off compared to 93% of mothers, and around three-quarters of workers said their employer was equally supportive of mothers and fathers taking parental leave and over half said leave policies had made workplace culture better."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "The US is one of only three countries in the world not to offer statutory(法定的) paid leave, but increasingly states and companies are starting to take up the issue."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "So far, eight states and the District of Columbia have their own paid family leave laws."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Brad Harrington, executive director of the center and lead author of the study, estimates only 20% to 30% of companies in the US offer paid parental leave."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "He feels the research findings reflect an obvious change in corporate attitudes to new fathers taking time off."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "\"We did a study on paternity leave five years ago."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Compared with those findings, these numbers were shocking to me."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "I did not expect 80% of people to say the organisation finds dads taking this leave acceptable and three-quarters to say it's equally supportive of women and men taking leave,\" Harrington said."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "The previous study found that nearly three-quarters of fathers saw two to four weeks as an appropriate duration for paternity leave and 76% said they would prefer not to take all their time off at once."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Since then, there have been a number of legal cases against companies involving paternity leave—including cases against JPMorgan Chase and Estee Lauder—which have helped put pressure on companies to make their parental leave policies gender neutral."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "However, the study also shows how traditional gender roles endure both at work, where more women than men reported changes in their perceived career potential, and at home—even among workers who claim to have a strong desire for equality."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "The vast majority of men, 97%, said one of the top reasons to take leave was to share caregiving with their partner."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "But when they were asked about how caregiving and household tasks were divided, their answers painted a different picture."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "While about 75% of employees said both genders should give the same amount of care, the majority of men and nearly half of women admitted that in reality the female actually did most of it."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "A tiny fraction, 2%, of men said they did more of the childcare."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Men and women's experiences of the return to work following parental leave were also considerably different."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Of the women surveyed, 32% reported a downturn in their job satisfaction, while 14% said it increased."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "In comparison, 17% of men said their job satisfaction went down and 20% said it went up."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "Meanwhile, more women reported an increase in their responsibilities and manager expectations after childbirth."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Half of the women said they used flexible work arrangements after becoming a parent, while just 27% of men did."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "Similar percentages of men and women said they enjoyed their careers and that it gave them a sense of achievement, while around half of women and 44% of men said it was a key part of their identity."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "On the subject of career advancement, 59% of women and 49% of men said leave could be limiting and both genders said they feared it would have an impact on their progress long-term."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "But on opportunity for promotion, more than double the number of women, 30% compared with 15% of men, believed their chances to be lower after becoming a parent."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "Despite progress, the struggle for women to reach the highest positions of power is demonstrated in this year's Fortune 500 list, which featured a record 33 female CEOs, but this still represents a tiny fraction of the total."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "Harrington said culture change depends on companies putting more focus on men and their responsibilities."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "\"By that I mean companies need to give men paternity leave and encourage men to take time off to be with their kids early on in the kids' life."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "They also need to recognise that men have to make significant adjustments when they become parents."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "Companies cannot do all these things to enhance women's advancement and then turn around and say, 'Oh, but we don't expect the men to take over for the women at home.'\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pN",
+              "label": "N",
+              "sentences": [
+                {
+                  "id": "r-b-pN-s1",
+                  "en": "In May, the American Civil Liberties Union (ACLU) and Outten & Golden LLP announced a historic class-action $5m settlement with JPMorgan Chase on behalf of male employees who claim they were illegally denied access to paid parental leave."
+                },
+                {
+                  "id": "r-b-pN-s2",
+                  "en": "Derek Rotondo, 35, filed the discrimination charge against his company after he was allegedly told by his HR department that mothers were considered primary caregivers."
+                },
+                {
+                  "id": "r-b-pN-s3",
+                  "en": "Thus, they were allowed to take 16 weeks of paid parental leave."
+                },
+                {
+                  "id": "r-b-pN-s4",
+                  "en": "Fathers, however, could take just two weeks."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pO",
+              "label": "O",
+              "sentences": [
+                {
+                  "id": "r-b-pO-s1",
+                  "en": "The father of two from Columbus, Ohio, who still works at the company as an associate and investigator, said he has witnessed a \"domino effect(多米诺效应)\" across companies since the settlement, but that there is still substantial progress to be made towards changing attitudes towards paternity leave."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pP",
+              "label": "P",
+              "sentences": [
+                {
+                  "id": "r-b-pP-s1",
+                  "en": "\"I do think there's still some way to go…there's still going to be sort of the unstated expectation for new dads to essentially come right back to work, but I think the research is showing that's starting to change.\""
+                },
+                {
+                  "id": "r-b-pP-s2",
+                  "en": "He said equal parental leave is an essential component to creating gender equality in the workplace."
+                },
+                {
+                  "id": "r-b-pP-s3",
+                  "en": "\"The old standard of women staying home, having babies and cooking doesn't apply and hasn't applied for a long time.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "In the absence of Federal legislation, some states in the US have passed laws concerning paid family leave.",
+              "answer": "D"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Most fathers admitted that even during their paternity leave they actually did much less childcare than the mother.",
+              "answer": "J"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "According to one father, equal parental leave is indispensable to achieving gender equality in the workplace.",
+              "answer": "P"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "One survey indicated there is now less objection to paternity leave.",
+              "answer": "B"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Compared to five years ago, according to one researcher, many more people said their organisation gave the same support to men and women taking parental leave.",
+              "answer": "F"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "One study finds that even workers who claim to desire gender equality stick to traditional gender roles both at work and at home.",
+              "answer": "I"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "The majority of workers surveyed said parental leave policies had improved workplace culture.",
+              "answer": "C"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "In spite of progress, the number of women in top positions of big companies remains extremely small.",
+              "answer": "L"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "According to one estimate, less than one third of companies in the US provide paid parental leave.",
+              "answer": "E"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "A number of lawsuits have pressured companies to formulate gender neutral policies on parental leave.",
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Having a rival can keep you committed to achieving your goals and enhance your overall performance."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "But before you go out and find an entrepreneur to outcompete, it's important to understand and avoid the traps that often come with rivalry."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "After all, competitive rivalry can also hinder effective decision-making and increase your willingness to take risks, behaviors that can ultimately hurt your venture's success."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Finding someone you're committed to outcompeting can be a great way to stay focused on your goals and push your venture to the next level."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "But when you're intently focused on outperforming your rivals, you may begin to develop a \"win-at-all-costs\" mentality that causes you to ignore how you achieve success."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "One group of researchers, for example, examined the link between rivalry and unethical behavior."
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "They found that when people compete against their rivals, they are more willing to behave unethically to win."
+                },
+                {
+                  "id": "r-c1-p2-s5",
+                  "en": "But such behavior may stain your reputation and strain relationships important to your success."
+                },
+                {
+                  "id": "r-c1-p2-s6",
+                  "en": "One way to avoid this trap is to stop and reflect on what's important."
+                },
+                {
+                  "id": "r-c1-p2-s7",
+                  "en": "While outperforming your rivals may provide short-term benefits, the loss of your integrity will have long-term consequences."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "One reason having a rival can enhance your venture's performance is that it creates a level of excitement that drives you to work harder."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "But this eagerness to win may also hurt your venture's success, particularly when it causes you to make impulsive, insensible decisions."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "But it's possible to avoid such costly mistakes by making a habit of engaging in critical thinking, such as considering opposing viewpoints and conducting cost-benefit analyses, especially for those decisions that are complex and can determine the future of your venture."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "The sense of eagerness that comes with having a rival can not only cause you to make poorer decisions, but it can also lead you to take greater risks that put your venture in peril."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "One way you can overcome the risk-inducing effects of rivalry that stand to endanger your venture's success is to remain attentive to your emotional state and actively monitor how such feelings are affecting your decision-making."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "How can competitive rivalry benefit entrepreneurs according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By enabling them to outcompete other entrepreneurs."
+                },
+                {
+                  "key": "B",
+                  "text": "By enabling them to make their venture a success."
+                },
+                {
+                  "key": "C",
+                  "text": "By helping them to reach long-term goals."
+                },
+                {
+                  "key": "D",
+                  "text": "By helping them to stay goal-oriented."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What is one of the traps entrepreneurs may often fall into when competing with rivals?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They may adopt strategies that are bound to ruin their venture."
+                },
+                {
+                  "key": "B",
+                  "text": "They may resort to unethical means to outperform their rivals."
+                },
+                {
+                  "key": "C",
+                  "text": "They may be too eager to succeed while ignoring the huge labor cost."
+                },
+                {
+                  "key": "D",
+                  "text": "They may be intently focused on winning at the current market level."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What are entrepreneurs advised to do to avoid traps that often accompany rivalry?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Deliberate on what really matters."
+                },
+                {
+                  "key": "B",
+                  "text": "Prioritize reaping immediate benefits."
+                },
+                {
+                  "key": "C",
+                  "text": "Estimate the long-term consequences."
+                },
+                {
+                  "key": "D",
+                  "text": "Reflect on what successes are achievable."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "How can entrepreneurs avoid making impulsive and insensible decisions?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By engaging themselves in critical reasoning."
+                },
+                {
+                  "key": "B",
+                  "text": "By developing a habit of keeping their integrity."
+                },
+                {
+                  "key": "C",
+                  "text": "By criticizing themselves for previous poor performances."
+                },
+                {
+                  "key": "D",
+                  "text": "By refraining from being too excited about their successes."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "How can entrepreneurs overcome the risk-inducing effects of rivalry?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By paying close attention to their current performance."
+                },
+                {
+                  "key": "B",
+                  "text": "By taking steps that stand to endanger their rivals' success."
+                },
+                {
+                  "key": "C",
+                  "text": "By monitoring how their decision-making impacts their mentality."
+                },
+                {
+                  "key": "D",
+                  "text": "By keeping their emotions in check to avoid making poor decisions."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "A multitasker is one who can perform two or more tasks effectively at the same time, which—apart from the obvious differences—is similar to what a computer does."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "The concept does indeed come from the realms of technology, where it is used to refer to an operating system that can execute multiple tasks at the same time."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "However, the question is: can a person really be a multitasker?"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "For most scientists, the answer is no."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "So much so that, according to experts in neuroscience(神经系统科学), our brains do not handle multitasking situations well."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "As soon as two tasks require our attention, productivity suffers."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "What we call multitasking, therefore, is in reality the ability to move more or less quickly from one task to another."
+                },
+                {
+                  "id": "r-c2-p2-s5",
+                  "en": "This requires two essential conditions: that one of the tasks needs to be automatic, like walking or eating, and that they both need different mental processes."
+                },
+                {
+                  "id": "r-c2-p2-s6",
+                  "en": "Answering the phone and writing at the same time, for example."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "However, on the other side of the coin there are people who maintain that it is possible to be, or at least seem to be, multitasking."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "A recent study concluded that regardless of whether people are actually handling several tasks or not, the mere fact that they perceive this activity as multitasking has a positive effect on their performance."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "The business perspective offers a different view: multitasking is understood as the ability to adapt to all types of environment within a company and effectively undertake different activities within a set time frame."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Indeed, many companies look for people who are skilled in multitasking to improve their productivity."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "From this different perspective, you can not only be multitasking but this ability can also be taught: something that is easier in fluid organisations, which favour flexibility in their working practices."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "The benefits of multitasking are clear."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Being quicker and more efficient increases our performance and the number of tasks completed."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "But having to pay attention to several things at once means that the powers of concentration are reduced and that can lead to more mistakes."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does a \"multitasker\" originally refer to?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "An operating system capable of doing several tasks at once."
+                },
+                {
+                  "key": "B",
+                  "text": "A skilled worker executing more than one task at the same time."
+                },
+                {
+                  "key": "C",
+                  "text": "A sophisticated technology doing several tasks effectively at once."
+                },
+                {
+                  "key": "D",
+                  "text": "An efficient person able to perform multiple tasks at the same time."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "Why can't people really be multitaskers according to neuroscientists?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are not sufficiently exposed to multitasking situations."
+                },
+                {
+                  "key": "B",
+                  "text": "They are not comparable to mechanical operating systems."
+                },
+                {
+                  "key": "C",
+                  "text": "Their brains do not allow them to multitask."
+                },
+                {
+                  "key": "D",
+                  "text": "Their attention span cannot be expanded."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do we learn from the conclusion of a recent study on multitasking?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People make greater achievements by maintaining whatever they are doing is multitasking."
+                },
+                {
+                  "key": "B",
+                  "text": "People's performance benefits from the perception of what they are doing as multitasking."
+                },
+                {
+                  "key": "C",
+                  "text": "People's active mental processes exert a positive effect on their multitasking."
+                },
+                {
+                  "key": "D",
+                  "text": "People can improve their capabilities by handling multitasking situations."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "How does the business world view multitasking?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is a rare skill often found in fluid organisations."
+                },
+                {
+                  "key": "B",
+                  "text": "It is an adaptable capability required of all workers."
+                },
+                {
+                  "key": "C",
+                  "text": "It is an essential quality many employees lack."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a desirable ability that can be developed."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author imply we should do if we have to focus on some task and do it well?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Work in a flexible way."
+                },
+                {
+                  "key": "B",
+                  "text": "Learn from mistakes."
+                },
+                {
+                  "key": "C",
+                  "text": "Avoid multitasking."
+                },
+                {
+                  "key": "D",
+                  "text": "Increase efficiency"
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "改革开放以来，中国人的饮食（diet）发生了显著变化。过去由于经济落后，食品种类有限、数量不足，人们仅仅满足于吃得饱。如今中国经济快速发展，食品不仅更加丰富多样，质量也大幅提高。随着生活水平不断提升，人们对饮食的要求越来越高，更加注重吃得营养健康。因此，目前市场上推出的低脂、低糖、有机食品受到人们的普遍欢迎。"
+    }
+  }
+}

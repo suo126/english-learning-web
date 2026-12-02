@@ -1,0 +1,2356 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2022-12-1",
+  "examType": "cet4",
+  "title": "2022年12月英语四级真题 · 第 1 套",
+  "year": 2022,
+  "month": 12,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2022年12月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Operations at one of Australia's largest gold mines had to be temporarily suspended on Friday after a partial wall collapse at one of the mine's dams."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The wall collapse at the Cadia mine came just a few days after two earthquakes hit the area."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "The damage to the dam wall was noticed in the late afternoon on Friday when workers found a section of the northern dam wall had collapsed into the southern dam."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "The dams contain waste products of mining and can contain materials which are harmful to the environment and human health."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "The dams are generally constructed using earth-fill and are gradually raised over time."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "The company was unable to confirm whether the recent earthquakes had contributed to the dam's wall collapse, but said it was conducting a thorough investigation."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "A company spokesperson said the operations at the site had been halted while the investigation is ongoing and that the break had posed no safety threat to workers."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What happened at one of Australia's largest gold mines?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Part of its dam wall collapsed."
+                },
+                {
+                  "key": "B",
+                  "text": "It released a lot of harmful gases."
+                },
+                {
+                  "key": "C",
+                  "text": "It was destroyed by an earthquake."
+                },
+                {
+                  "key": "D",
+                  "text": "Some miners were trapped underground."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the spokesperson say about the incident?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It posed a safety threat to the miners."
+                },
+                {
+                  "key": "B",
+                  "text": "It caused damage too heavy to assess."
+                },
+                {
+                  "key": "C",
+                  "text": "It brought the mine's operations to a halt."
+                },
+                {
+                  "key": "D",
+                  "text": "It was followed by two more earthquakes."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Two boys and four girls were born on Monday to the surprise of a young couple and doctors who had expected five babies."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "This was the first record of six babies being born at the same time in that region."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The doctors prepared from early in the morning to help deliver five tiny citizens."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "They were in the operating room with five teams of doctors, one for each baby."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "The first five babies were delivered successfully, and all baby beds were occupied."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "And then all of a sudden, it turned out there was another waiting to come out."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "The doctor said the babies were in healthy condition, but could not go home immediately."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "They needed to stay in the hospital for two to three months for medical supervision."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "The mother who is in stable condition could return home a day later if all physical tests came back normal."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "The babies' mother commented that they had already prepared room for five babies at home, so they will have to rearrange things for their happy surprise."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "The new parents have yet to name the sixth baby but are considering either Lily or Rose."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What did the hospital do for the delivery of the babies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It prepared beds for all the six new citizens."
+                },
+                {
+                  "key": "B",
+                  "text": "It assigned a team of doctors for each expected baby."
+                },
+                {
+                  "key": "C",
+                  "text": "It made ample preparations for various possibilities."
+                },
+                {
+                  "key": "D",
+                  "text": "It brought in the most advanced instruments."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did the doctor say about the newborns?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They had to undergo 2-3 physical checkups."
+                },
+                {
+                  "key": "B",
+                  "text": "They were all of normal size except the sixth."
+                },
+                {
+                  "key": "C",
+                  "text": "They could go home together with their mother a day later."
+                },
+                {
+                  "key": "D",
+                  "text": "They needed to stay in the hospital for a couple of months."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A Spanish island called Palmador has been bought by a family from Europe for 18 million euros."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The island is often described as heaven on earth by holidaymakers."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "For decades tourists have been flocking to Palmador, which is located off the southeast coast of Spain."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "They come to enjoy its unspoiled beaches and crystal clear waters."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "Its natural beauty is protected as it lies inside a natural park."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "Although Palmador is one of the most famous private islands in the world, its seafront is public land and is a favorite destination for famous people."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "When the island was put up for sale, it was offered to the local government but proved too expensive for the local authorities."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "It is unclear whether the new owners have the power to ban tourists from the island."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "But with their newfound luxury comes the responsibility for its protection and maintenance."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "The island is less than two miles long and half a mile wide."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "It is said to have a remarkable location that few other private islands of this size can match, according to estate agents."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "Palmador is the perfect place to retreat to, somewhere to get away from the city noise and relax in beautiful surroundings with zero stress."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do we learn from the news report about the Spanish island Palmador?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is owned by the local government."
+                },
+                {
+                  "key": "B",
+                  "text": "It has been turned into a public park."
+                },
+                {
+                  "key": "C",
+                  "text": "It has been bought by an American."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a perfect tourist destination."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What do holidaymakers come to Palmador to enjoy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Its seafood."
+                },
+                {
+                  "key": "B",
+                  "text": "Its unusual coastline."
+                },
+                {
+                  "key": "C",
+                  "text": "Its unspoiled beaches."
+                },
+                {
+                  "key": "D",
+                  "text": "Its architecture."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What do estate agents say about Palmador?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has an unmatched location."
+                },
+                {
+                  "key": "B",
+                  "text": "It is worth over 18 million euros."
+                },
+                {
+                  "key": "C",
+                  "text": "It has beautiful weather all year round."
+                },
+                {
+                  "key": "D",
+                  "text": "It is an ideal place to meet famous stars."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Hi, Christie's Gym Center.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "How can I help you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Hi, I'm calling to ask about the newly scheduled gym classes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "I'm just wondering if I can get a discount on them.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Are you already a member?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "Yes, I signed up two months ago, but I haven't been to any of the group classes yet.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "Can I take your name please?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Yes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "My name is Carol Friedman.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Carol Friedman.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "That's right.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "And you signed up two months ago.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "Currently we are offering existing members discounts off two of our brand new classes, hot yoga, and advanced spinning, but the discount doesn't apply to any of our regular classes I'm afraid.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "I'm only interested in the new classes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "So how much of a discount is there on these two new classes?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "The same discount of 20% is being offered to everyone at the door on a \"first come, first served\" basis for the first month.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "It's a shame you missed out on the general discount.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "I see.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "But you can get 25% off if you sign up in advance.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Which of the two classes are you thinking about?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Well, I guess I am only really interested in hot yoga.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "Can you sign me up for the 10-week course on Thursday evenings?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "Sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "Would you prefer to pay in advance?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "No, I don't like giving my card details over the phone anyway.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "Okay, then.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "As you are already a member, the fee of the class will just be added to your monthly bill.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "That's perfect.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "Thanks for your help.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "See you Thursday.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What do we learn about the woman from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She has been attending some group classes."
+                },
+                {
+                  "key": "B",
+                  "text": "She has registered for two new gym classes."
+                },
+                {
+                  "key": "C",
+                  "text": "She became a member of the gym two months ago."
+                },
+                {
+                  "key": "D",
+                  "text": "She is entitled to a discount on all the gym exercises."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What is the gym center doing right now?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Considering the promotion of its regular classes."
+                },
+                {
+                  "key": "B",
+                  "text": "Taking measures to expand its exercise programs."
+                },
+                {
+                  "key": "C",
+                  "text": "Recruiting coaches for hot yoga and advanced spinning."
+                },
+                {
+                  "key": "D",
+                  "text": "Offering existing members a discount off two new classes."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the man say is a pity for the woman?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She missed the deadline for the 10-week course."
+                },
+                {
+                  "key": "B",
+                  "text": "She missed out on the gym's general discount."
+                },
+                {
+                  "key": "C",
+                  "text": "She didn't sign up for membership in time."
+                },
+                {
+                  "key": "D",
+                  "text": "She wasn't so much interested in hot yoga."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "Why is the woman unwilling to pay in advance?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She doesn't want to reveal her card details over the phone."
+                },
+                {
+                  "key": "B",
+                  "text": "She doesn't think it wise to pay before attending any class."
+                },
+                {
+                  "key": "C",
+                  "text": "She might have to cancel her registration any minute."
+                },
+                {
+                  "key": "D",
+                  "text": "She prefers to have the fee added to her monthly bill."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Well, I think that was quite a successful trip in the end.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Don't you think, Jenny?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Absolutely.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "There are lots of great potential markets here in China.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "So I'm sure that the head office in London will be pleased once we get back and present our research.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Okay.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "We've got a bit of spare time now.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Can we discuss the return trip to the head office?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Sure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "I've checked the availability of flights from Beijing to London on the 22nd and you have a choice.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "There's a flight arriving the following morning, with a two-hour stopover in Dubai, or a flight arriving at 11:30 in the evening, with a five-hour stopover in Amsterdam.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Right.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "Well, that's obvious then, isn't it?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "okay, so that's Dubai.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "I've booked a room in a hotel about a mile from the office.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "The nearest metro station is Earl's Court.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Great.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Can you find a map that shows where the hotel is and send it to me online?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "I've never been to the head office, you know.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "I want to see if I can get one of those rental bicycles and ride to the office just for fun.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "For the presentation, I'll bring my own laptop and hook it up to their projector.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "Do you remember the capacity of their meeting room?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "No, but I'll check.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "Just one more thing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "I'll pay everything with my own card, right?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "And I'll submit my claims form afterwards.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "No problem.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "Just remember to keep all your receipts.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "You remember the trouble you had last time.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "Oh, don't remind me.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Why are the speakers in China?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To make investments."
+                },
+                {
+                  "key": "B",
+                  "text": "To sign a business contract."
+                },
+                {
+                  "key": "C",
+                  "text": "To research new markets."
+                },
+                {
+                  "key": "D",
+                  "text": "To open a new office."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "Where will the man stop over on his way to London?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Dubai."
+                },
+                {
+                  "key": "B",
+                  "text": "Beijing."
+                },
+                {
+                  "key": "C",
+                  "text": "Amsterdam."
+                },
+                {
+                  "key": "D",
+                  "text": "Earl's Court."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man ask the woman to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Rent a bike for him to get around the town."
+                },
+                {
+                  "key": "B",
+                  "text": "Reserve a meeting room in the head office."
+                },
+                {
+                  "key": "C",
+                  "text": "Help him prepare his presentation."
+                },
+                {
+                  "key": "D",
+                  "text": "Send him a map of the hotel area."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What did the woman remind the man to do at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Bring his projector."
+                },
+                {
+                  "key": "B",
+                  "text": "Keep all his receipts."
+                },
+                {
+                  "key": "C",
+                  "text": "Submit his claims form."
+                },
+                {
+                  "key": "D",
+                  "text": "Pay with his credit card."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "A new study has demonstrated the importance of women's rights."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "The researchers behind the study state that many parts of the world have made good economic progress, but women's rights are often overlooked."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Thus, they wanted to determine if there was a link between protection of women's rights and public health."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "The researchers analyzed databases which held information from 162 countries for the period 2004 to 2010."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "Countries were classified according to the respect they gave to women's economic and social rights."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "There were three categories."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "They were high, moderate, and poor."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Analysis of the data showed that countries with strong women's rights had better health than those where women's rights were not as respected."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "The health indicators studied included disease prevention, reproductive health, death rates, and life expectancy."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Furthermore, in countries where women's rights were most respected, but where access to hospitals and doctors was below average, health outcomes were still better than in countries rated as moderate or poor."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "This confirms that even with a lack of resources, if a country has strong women's rights, the health outcomes are better."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Thus, the researchers argued that gender equality is not just a women's rights issue."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "It is also a development issue."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "This is because better health aids economic development."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "They note that the value of women's rights has often been questioned from an economic standpoint."
+                },
+                {
+                  "id": "l-sec-c-1-s16",
+                  "en": "Some have argued that ensuring those rights would limit progress, but this study indicates the opposite."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What did the researchers of the new study try to determine?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Whether a country's educational level is linked to women's rights."
+                },
+                {
+                  "key": "B",
+                  "text": "Whether women's rights are making good progress around the world."
+                },
+                {
+                  "key": "C",
+                  "text": "Whether a country's protection of women's rights is related to its public health."
+                },
+                {
+                  "key": "D",
+                  "text": "Whether women's rights are more often overlooked in less-developed countries."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the passage say about countries lacking in medical resources?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their people still have better health if women's rights are respected."
+                },
+                {
+                  "key": "B",
+                  "text": "They must make efforts to increase women's access to health care."
+                },
+                {
+                  "key": "C",
+                  "text": "Their people tend to attach importance to women's rights."
+                },
+                {
+                  "key": "D",
+                  "text": "They need to invest more in hospital staff and facilities."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What has often been questioned regarding women's rights?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their link with a country's public health."
+                },
+                {
+                  "key": "B",
+                  "text": "Their potential impact on social progress."
+                },
+                {
+                  "key": "C",
+                  "text": "Their value to a country's international image."
+                },
+                {
+                  "key": "D",
+                  "text": "Their positive effect on economic development."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Sunshine and high temperatures can mean picnics and parks and trips to beaches, but they can make your body react in some strange ways."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "First, sunshine can actually affect your breath."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "You may think that summer is the perfect time to go on a date or chat with an attractive boy or girl."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "But excessive heat can cause you to lose water, which has been proven to have a pretty unattractive side effect—bad breath."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "When you are lacking water, your mouth becomes dry."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Bacteria accumulate because there isn't enough water in your mouth to wash it away, Sunshine can stop you from sweating, too."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "The body's normal temperature is 36 to 37 degrees centigrade."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "But if it heats up to 40 to 41 degrees, you may find yourself getting heatstroke."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "At that point, your heat regulatory system can essentially quit, which stops you from sweating as your body tries to keep water around your vital organs."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "However, the sun can have a positive influence on your body by raising your energy levels."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "You might feel like the sun is giving you extra energy for your day, which is actually happening."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "And vitamin D from sunshine can help your body to absorb certain minerals, which are linked to building stronger bones."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "Therefore, I suggest you spend more time in the park with your friends, but make sure you apply lots of skin protection and fill up those water bottles, too."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What does the passage say about hot sunshine?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It creates a wonderful setting for dating."
+                },
+                {
+                  "key": "B",
+                  "text": "It may cause strange physical reactions."
+                },
+                {
+                  "key": "C",
+                  "text": "It turns parks into picnic sites."
+                },
+                {
+                  "key": "D",
+                  "text": "It may result in a crowded beach."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What does the passage say is a negative side effect of water loss?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Breathing difficulty."
+                },
+                {
+                  "key": "B",
+                  "text": "Bad breath."
+                },
+                {
+                  "key": "C",
+                  "text": "Excessive sweating."
+                },
+                {
+                  "key": "D",
+                  "text": "High blood pressure."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What is said to be a positive effect of sunshine?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It protects people against bacteria."
+                },
+                {
+                  "key": "B",
+                  "text": "It enables people to build up endurance."
+                },
+                {
+                  "key": "C",
+                  "text": "It accelerates people's blood circulation."
+                },
+                {
+                  "key": "D",
+                  "text": "It provides people with extra energy."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Left-handed people can find it inconvenient to do certain things, writing in a notebook for example, but there are a number of advantages of being left-handed."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "Research found that they were overrepresented among fighters in combat sports."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Left-handed fighters also had higher chances to win."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "This confirms the fighter theory."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Left-handers may also be better at remembering events."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "The explanation is that the two brain spheres of left-handers are more strongly connected."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "Being left-handed might be a factor in mathematical ability."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "An Italian study found that for simple arithmetic there was little difference between right- and left-handed performance, but for more difficult problem-solving, left-handers won out."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "No one understands the reason for this."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Left-handed people may think differently."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "In one study, researchers showed the participants columns of abstract illustrations and asked them which ones they would prefer."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Left-handed people were more likely to prefer the images on the left."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "Right-handed people preferred the ones on the right."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Both groups disliked stuff on their opposite side."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "Left-handers are also overrepresented in professional, interactive sports."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "Researchers have looked at the influence of being left-handed on performance and interactive sports."
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "Those that require the fastest reaction give left-handers the biggest advantage."
+                },
+                {
+                  "id": "l-sec-c-3-s18",
+                  "en": "So if you have a left-handed child, you should encourage them to play table tennis, baseball and tennis."
+                },
+                {
+                  "id": "l-sec-c-3-s19",
+                  "en": "Being left-handed maximizes their chances of success in these sports."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What does the passage say about left-handed people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are more likely to win in combat sports."
+                },
+                {
+                  "key": "B",
+                  "text": "They are in the minority among the population."
+                },
+                {
+                  "key": "C",
+                  "text": "They have a higher chance of joining sports teams."
+                },
+                {
+                  "key": "D",
+                  "text": "They have more disadvantages in getting ahead."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What is said to be special about left-handed people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their brain is more powerful than that of right-handed people."
+                },
+                {
+                  "key": "B",
+                  "text": "The left side of their brain is more powerful than its right side."
+                },
+                {
+                  "key": "C",
+                  "text": "They tend to be a lot more aggressive than right-handed people."
+                },
+                {
+                  "key": "D",
+                  "text": "Their brain has a stronger connection between its two sides."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "Why are left-handed people better at solving more difficult problems?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They have a larger brain."
+                },
+                {
+                  "key": "B",
+                  "text": "It still remains unknown."
+                },
+                {
+                  "key": "C",
+                  "text": "It is related to their genes."
+                },
+                {
+                  "key": "D",
+                  "text": "They are better at reasoning."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What should parents do about a left-handed child?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Teach them how to perform tasks with their right hand."
+                },
+                {
+                  "key": "B",
+                  "text": "Help them fully develop their mathematical abilities."
+                },
+                {
+                  "key": "C",
+                  "text": "Encourage them to play fast-paced interactive sports."
+                },
+                {
+                  "key": "D",
+                  "text": "Advise them to choose jobs that require quick reactions."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "acknowledge"
+            },
+            {
+              "key": "B",
+              "text": "certificates"
+            },
+            {
+              "key": "C",
+              "text": "connected"
+            },
+            {
+              "key": "D",
+              "text": "demonstrates"
+            },
+            {
+              "key": "E",
+              "text": "differences"
+            },
+            {
+              "key": "F",
+              "text": "establish"
+            },
+            {
+              "key": "G",
+              "text": "formats"
+            },
+            {
+              "key": "H",
+              "text": "measured"
+            },
+            {
+              "key": "I",
+              "text": "narrow"
+            },
+            {
+              "key": "J",
+              "text": "permanent"
+            },
+            {
+              "key": "K",
+              "text": "produces"
+            },
+            {
+              "key": "L",
+              "text": "ranging"
+            },
+            {
+              "key": "M",
+              "text": "relative"
+            },
+            {
+              "key": "N",
+              "text": "submitting"
+            },
+            {
+              "key": "O",
+              "text": "targeting"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Researchers, writing in the journal Heart, pooled data from 23 studies and found that social isolation or feelings of loneliness were tied to an increased risk of coronary heart disease(冠心病) and strokes."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "The studies included data from 181,006 men and women ages 18 and over."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "There were 4,628 coronary events and 3,002 strokes in follow-up periods {{26}} from three to 21 years."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "Three of the papers {{27}} loneliness, 18 looked at social isolation and two included both."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "Social isolation and loneliness were determined with questionnaires; the researchers depended on medical records and death {{28}} for determining coronary events and strokes."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "The scientists found that loneliness and social isolation increased the {{29}} risk of having a heart attack or a death from heart disease by 29 percent, and the risk of stroke by 32 percent."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "There were no {{30}} between men and women."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "\"People have tended to focus from a policy point of view on {{31}} lonely people to make them more {{32}} ,\" said the lead author, Nicole K."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "Valtorta, a research fellow at the University of York in England."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "\"Our study {{33}} that if this is a risk factor, then we should be trying to prevent the risk factor in the first place.\""
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "The authors {{34}} that this was a review of observational studies and did not {{35}} cause and effect."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "L"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "H"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "B"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "M"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "E"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "O"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "C"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "D"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "A"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "F"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "The hidden costs colleges don't want you to know about",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "This fall, thousands of college students from across the country will begin their undergraduate studies at colleges around the nation."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "They will inevitably pack too much to fit in their tiny dorm rooms."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "They will also carry with them a huge student loan debt, in addition to countless \"hidden\" out-of-pocket costs paid for by their bank accounts and the bank accounts of their families."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "At my well-respected, private, four-year university in Washington, D.C., which boasts a yearly tuition of $44,046 not including room and board, I receive over $57,000 yearly in financial aid."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "As a student from a family that is struggling to make ends meet, my financial aid package is a combination of federal grants and federal work study, university merit scholarships and financial aid awards, and about $8,000 yearly in federally subsidized(有补贴的) and unsubsidized loans."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "On paper, my expenses and my financial aid just about even out."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "Off paper, they don't."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Universities today are in the business of making money, and mine is no exception."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "They hit me right out of the gate with a $160 fee to attend my freshman orientation, a price which does not include the cost of travel to and from the District."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Almost every class has an associated fee not included in the cost of tuition, most between $40 and $100."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "Fees for lab science classes are the highest, and all students at my university are required to take at least one lab before they graduate."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "Buying a laptop proved a necessity and, thankfully, a relative bought me one as a gift."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "Renting a mini-fridge for my dorm room costs my roommates and me about $140 a year."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Schools will charge you whatever they can."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "The costs of any damage to the dorm, including elevators, bathrooms, and common areas, are billed to every person on a dorm floor, or even the entire building if they do not know who caused the damage."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "After I fell out of my bed twice during my freshman year, the university installed a railing—for $20, billed to my student account."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "My financial aid did not anticipate any of these costs, and so it did not cover them."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "An Internet search of \"hidden costs\" of college turns up a host of articles on parent-centered websites on the college application process."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "These articles are almost always geared towards upper- and middle-class families."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "For students already struggling to pay tuition, these costs may be the least of their worries."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "So what hidden costs should low-income students really be paying attention to?"
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "My college experience offers a few examples."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "If you are a low-income student who will be attending school out-of-state, make sure you know if you can use your state benefits, such as the Supplemental Nutrition Assistance Program, or SNAP."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "It wasn't until after I had accepted admission to an out-of-state school that I learned that I could not use my Ohio Medicaid on campus for anything other than emergency care."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "My benefits became invalid the second I moved out of Ohio."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "After my freshman year, I had to opt for the school's insurance plan, which costs around $2,000 a year."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "Even if your school offers a flat-rate fee for a doctor's appointment at the student health center (mine is $20 a visit), these fees often do not include extra fees for lab tests or prescription medications(药物)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "If you plan on paying off bills in your student account with a credit card, be aware of any additional costs."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "My school charges an additional fee for the use of a credit card to settle outstanding charges, which can add upwards of 3% of the balance to your bill."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "There is another depressing reality hidden within even the largest financial aid packages: Colleges often offer the most generous packages during freshman year as a way to attract new students."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "My family was careful to ask about the chances of financial aid being taken away after my freshman year."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "We were assured that, except for low grades or a raise in family income, no money would be taken away."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "We did not know to ask—and the school did not readily point out—that even if tuition rises, my financial aid package will stay the same."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "So when my university voted to raise tuition costs 3% at the end of my freshman year, my financial aid package remained the same and I was suddenly responsible for an additional $1,200 for the next year."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "The university administration will likely vote to raise costs at least once more before my graduation."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Yes, I chose to attend an expensive university far from my hometown."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Yes, there were cheaper options."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "But there are promising students from struggling families across the nation who should not rule out their dream schools entirely."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "All things considered, I am paying significantly less than the ticket price of my university, and having an educational experience in Washington, D.C., that I would not have had anywhere else."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "As a low-income student from a down-and-out Rust Belt community, these educational experiences have enormous potential to brighten my future—and my family's future."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "The key is to make sure that students and their families understand that hidden costs exist, and that they may prove problematic."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Fill out a more comprehensive checklist, and be wary of listed prices that seem too low."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "Understand just how complicated the financial aid process is."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Students and families must also understand their ability to self-advocate."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "They should not pay student bills or excess fees blindly."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "If something does not look right, ask about it."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "If it still doesn't look right, negotiate it."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "In cases where parents are working multiple jobs, are less knowledgeable about college bureaucracies, have limited English language skills, or are not contributing financially to their child's education, the burden of self-advocacy will fall on the student."
+                },
+                {
+                  "id": "r-b-pL-s6",
+                  "en": "I understand the difficulty, and the embarrassment."
+                },
+                {
+                  "id": "r-b-pL-s7",
+                  "en": "But it is necessary."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "In the grand scheme of things, however, colleges also must come to understand that the hidden fees they ask for may prove unmanageable for the very kinds of low-income or first-generation students they are trying desperately to attract."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Students' financial aid remains unchanged even when tuition rises.",
+              "answer": "I"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Students may not be able to enjoy their state benefits when they go to college out of the state.",
+              "answer": "G"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "The financial aid the author receives is supposed to cover all her college expenses.",
+              "answer": "B"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "When the person who damages dorm facilities is not identified, students are required to share the cost.",
+              "answer": "D"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Though it is difficult and embarrassing, students should make inquiries about what fees they have to pay and why.",
+              "answer": "L"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Today, many Americans have to go to college on student loans.",
+              "answer": "A"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Receiving education in a private university in the nation's capital may change the author's future life and that of her family's.",
+              "answer": "J"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Students may no longer be qualified for financial aid if they perform poorly in school or if their family income has increased.",
+              "answer": "I"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "In addition to tuition, college students have to pay extra fees for the courses they take.",
+              "answer": "C"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Some schools charge students a fee to their student accounts for using credit cards to pay bills.",
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "To write his 2010 book, The 5-Factor World Diet, nutritionist Harley Pasternak traveled to the healthiest countries around the world to learn more about what made their meals extra nourishing."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "He noted that Japanese people ate a wonderful variety of seaweeds, and that Chinese people tried to include at least five different colors in every meal."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Pasternak also came away with some valuable observations about how different the North American way of life was, compared with many other countries."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "For starters, Americans eat much bigger portions than people in other countries."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "\"We don't prioritize eating seasonally or locally, and we also add lots of salt, sugar and thickening agents to our foods,\" explained Pasternak."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "Contrast that to the healthy Mediterranean, Nordic and Okinawan diets listed in Pasternak's book."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "They all seem to stick to the ethos(特质) of regional, seasonal produce."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "For example, a traditional Mediterranean diet includes fruits, vegetables, whole grains, nuts and olive oil as the main components of nutritional intake."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Fish, chicken and red wine make moderate appearances, while red meat, salt and sugar are used much less often."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "The benefits of a traditional Mediterranean diet have been studied since the 1970s, and researchers have found that living that olive oil life can help people lose weight, lower their heart disease risk and reverse diabetes."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "Most other healthy eating cultures also make meals an event—say, multiple courses around the family table, or a glass or two of red wine at a long lunch—as opposed to hastily wolfing down handfuls of cereal above the kitchen sink and calling it dinner."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Each of the healthy eating cultures has its own unique feature."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "But Pasternak did take note of one unifying factor in all of the healthy societies he observed."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "\"The only overlapping feature in most of these healthy countries is that they all walk way more than the average American,\" said Pasternak, \"So really, regardless of what you're eating, if someone's walking four miles more than you each day, they're going to be a lot thinner and live a lot longer than you.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What characterizes Japanese and Chinese foods?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Variety."
+                },
+                {
+                  "key": "B",
+                  "text": "Flavor."
+                },
+                {
+                  "key": "C",
+                  "text": "Color."
+                },
+                {
+                  "key": "D",
+                  "text": "Naturalness."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What is typical of Americans in the way of eating?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They emphasize nutrition."
+                },
+                {
+                  "key": "B",
+                  "text": "They tend to eat quite a lot."
+                },
+                {
+                  "key": "C",
+                  "text": "They prioritize convenience."
+                },
+                {
+                  "key": "D",
+                  "text": "They care about flavors."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What features are in Mediterranean, Nordic and Okinawan diets?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Fruits and vegetables."
+                },
+                {
+                  "key": "B",
+                  "text": "Olive oil and red wine."
+                },
+                {
+                  "key": "C",
+                  "text": "Seasonal local produce."
+                },
+                {
+                  "key": "D",
+                  "text": "Unprocessed ingredients."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What do people in most healthy eating cultures have in common?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They get the whole family to eat at a table."
+                },
+                {
+                  "key": "B",
+                  "text": "They eat their meals regularly and punctually."
+                },
+                {
+                  "key": "C",
+                  "text": "They consume plenty of cereal for breakfast."
+                },
+                {
+                  "key": "D",
+                  "text": "They attach great importance to their meals."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "Compared with the average American, people in healthy societies ___________.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "walk at least 4 miles a day"
+                },
+                {
+                  "key": "B",
+                  "text": "do considerably more walking"
+                },
+                {
+                  "key": "C",
+                  "text": "pay more attention to body shape"
+                },
+                {
+                  "key": "D",
+                  "text": "consume a lot more organic food"
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Recognizing when a friend or colleague feels sad, angry or surprised is key to getting along with others."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "But a new study suggests that being sensitive to people's feelings may sometimes come with an extra dose of stress."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "This and other research challenge the prevailing view that emotional intelligence is uniformly beneficial to its bearer."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "In a study, psychologist Myriam Bechtoldt of the Frankfurt School of Finance and Management in Germany asked 166 male university students a series of questions to measure their emotional intelligence."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "For example, they showed the students photographs of people's faces and asked them to what extent feelings such as happiness or disgust were being expressed."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "The students then had to give job talks in front of judges who displayed serious facial expressions."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "The scientists measured concentrations of stress hormones in the students' saliva(唾液) before and after the talk."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "In students who were rated more emotionally intelligent, the stress measures increased more during the experiment and took longer to go back to baseline."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "The findings suggest that some people may be too emotionally clever for their own good, says Bechtoldt."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "\"Sometimes you can be so good at something that it causes trouble,\" she notes."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Indeed, the study adds to previous research hinting at a dark side of emotional intelligence."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "A study published in 2002 in Personality and Individual Differences suggested that emotionally perceptive people might be particularly influenced by feelings of depression and hopelessness."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Furthermore, several studies have implied that emotional intelligence can be used to manipulate others for personal gains."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "More research is needed to see how exactly the relation between emotional intelligence and stress would play out in women and in people of different ages and education levels."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Nevertheless, emotional intelligence is a useful skill to have, as long as you learn to also properly cope with emotions—both others' and your own, says Bechtoldt."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "For example, some sensitive individuals may assume responsibility for other people's sadness or anger, which ultimately stresses them out."
+                },
+                {
+                  "id": "r-c2-p5-s4",
+                  "en": "Remember, as Bechtoldt says, \"you are not responsible for how other people feel.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What is the finding of the new study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Emotional intelligence helps people get along with others."
+                },
+                {
+                  "key": "B",
+                  "text": "Emotional intelligence is generally beneficial to its bearer."
+                },
+                {
+                  "key": "C",
+                  "text": "People who are aware of others' feelings may experience more stress."
+                },
+                {
+                  "key": "D",
+                  "text": "People who are emotionally stressed may have trouble making friends."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What was the purpose of psychologist Myriam Bechtoldt's experiment?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To define different types of human feelings."
+                },
+                {
+                  "key": "B",
+                  "text": "To assess the impacts of being emotionally clever."
+                },
+                {
+                  "key": "C",
+                  "text": "To demonstrate how to distinguish different feelings."
+                },
+                {
+                  "key": "D",
+                  "text": "To identify gender differences in emotional intelligence."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the finding of Myriam Bechtoldt's study indicate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Greater emotional cleverness means less trouble in one's life."
+                },
+                {
+                  "key": "B",
+                  "text": "Emotional intelligence helps people succeed in job interviews."
+                },
+                {
+                  "key": "C",
+                  "text": "People's psychological wellbeing is related to various factors."
+                },
+                {
+                  "key": "D",
+                  "text": "People may suffer from having a high emotional intelligence"
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What do we learn about emotional intelligence from a number of studies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People suffering from depression are emotionally immature."
+                },
+                {
+                  "key": "B",
+                  "text": "People who look at the dark side of life often feel depressed."
+                },
+                {
+                  "key": "C",
+                  "text": "Some people may take advantage of it and benefit themselves."
+                },
+                {
+                  "key": "D",
+                  "text": "Some people may lack it and are easily manipulated by others."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author suggest sensitive individuals do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Avoid burdening themselves with others' feelings."
+                },
+                {
+                  "key": "B",
+                  "text": "Rid themselves of worries over worldly affairs."
+                },
+                {
+                  "key": "C",
+                  "text": "Learn to cope with people's negative feelings."
+                },
+                {
+                  "key": "D",
+                  "text": "Help people to deal with their troubles in life."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

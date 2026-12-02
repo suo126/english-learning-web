@@ -1,0 +1,184 @@
+"use client";
+
+import { useState } from "react";
+import { Languages, PenTool, Sparkles } from "lucide-react";
+import type { WritingSection } from "@/lib/schema/paper";
+import { TokenizedText } from "./TokenizedText";
+
+interface WritingViewProps {
+  section: WritingSection;
+  isReview: boolean;
+  value: string;
+  onChange: (text: string) => void;
+  onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
+}
+
+function countEnglishWords(text: string): number {
+  const tokens = text.trim().match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g);
+  return tokens ? tokens.length : 0;
+}
+
+export function WritingView({
+  section,
+  isReview,
+  value,
+  onChange,
+  onWordClick,
+}: WritingViewProps) {
+  const [showZh, setShowZh] = useState(false);
+  const words = countEnglishWords(value);
+  const inRange = words >= section.minWords && words <= section.maxWords;
+  const outlinePoints = section.outlinePoints ?? [];
+  const modelEssay = section.modelEssay ?? [];
+  const hasEssayZh = modelEssay.some((p) =>
+    p.sentences.some((s) => Boolean(s.zh))
+  );
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-12">
+      {/* Left: Prompt + Writing Editor */}
+      <section className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-7 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-border)] pb-3">
+          <div>
+            <div className="text-xs font-semibold text-[var(--accent)]">
+              {section.title} {section.topicType ? `· ${section.topicType}` : ""}
+            </div>
+            <h2 className="mt-0.5 text-lg font-bold text-[var(--ink)]">
+              在线写作区（建议 {section.minWords}–{section.maxWords} 词）
+            </h2>
+          </div>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              words === 0
+                ? "bg-[var(--paper-subtle)] text-[var(--ink-muted)]"
+                : inRange
+                  ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                  : "bg-amber-50 text-amber-800"
+            }`}
+          >
+            当前 {words} 词
+          </span>
+        </div>
+
+        <div className="rounded-xl bg-[var(--paper-subtle)]/70 p-4 font-reading text-sm leading-relaxed text-[var(--ink)]">
+          <TokenizedText
+            text={section.directions}
+            allowWordLookup={true}
+            onWordClick={onWordClick}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="writing-editor"
+            className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+          >
+            <PenTool className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>你的作文草稿（自动保存，交卷时随作答记录归档）</span>
+          </label>
+          <textarea
+            id="writing-editor"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            rows={13}
+            placeholder="Write your CET-4 essay here..."
+            className="font-reading w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-relaxed text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+          />
+        </div>
+      </section>
+
+      {/* Right: Outline & Model Essay (Review) */}
+      <section className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-5 sm:p-6">
+        <div className="flex items-center justify-between border-b border-[var(--paper-border)] pb-3">
+          <h3 className="text-sm font-bold text-[var(--ink)]">
+            审题思路与参考范文
+          </h3>
+          {isReview && hasEssayZh && (
+            <button
+              type="button"
+              onClick={() => setShowZh((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] px-2.5 py-1 text-xs text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            >
+              <Languages className="h-3.5 w-3.5" />
+              <span>{showZh ? "隐藏译文" : "范文双语"}</span>
+            </button>
+          )}
+        </div>
+
+        {!isReview ? (
+          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-6 text-center text-xs text-[var(--ink-muted)]">
+            完成写作并点击底部「交卷并判分」或切换至「复盘态」后，可查看审题立意要点与参考范文。
+          </div>
+        ) : (
+          <div className="space-y-5">
+            {outlinePoints.length === 0 && modelEssay.length === 0 && (
+              <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                当前试卷为 Core 层入库数据，未预置审题要点与参考范文；你可以在上方完成写作草稿，后续接入 AI 批改即可按需生成讲评并缓存。
+              </div>
+            )}
+
+            {outlinePoints.length > 0 && (
+              <div>
+                <div className="mb-2 text-xs font-semibold text-[var(--accent)]">
+                  审题与立意要点
+                </div>
+                <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  {outlinePoints.map((pt, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-[var(--paper-bg)] px-3 py-2"
+                    >
+                      {idx + 1}. {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {modelEssay.length > 0 && (
+              <div className="space-y-3">
+                <div className="text-xs font-semibold text-[var(--accent)]">
+                  参考范文（支持点词查词）
+                </div>
+                {modelEssay.map((para, pIdx) => (
+                  <div
+                    key={para.id}
+                    className="space-y-1.5 rounded-xl bg-[var(--paper-bg)] p-3.5"
+                  >
+                    <div className="text-[11px] font-semibold text-[var(--ink-muted)]">
+                      第 {pIdx + 1} 段
+                    </div>
+                    <p className="font-reading text-sm leading-relaxed text-[var(--ink)]">
+                      {para.sentences.map((s, sIdx) => (
+                        <span key={s.id}>
+                          <TokenizedText
+                            text={s.en}
+                            allowWordLookup={true}
+                            onWordClick={onWordClick}
+                          />
+                          {sIdx < para.sentences.length - 1 ? " " : ""}
+                        </span>
+                      ))}
+                    </p>
+                    {showZh && (
+                      <p className="border-t border-[var(--paper-border)] pt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+                        {para.sentences.map((s) => s.zh).filter(Boolean).join("")}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
+              <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                二期规划：将在此接入四级 15 分制分档 AI 批改与逐句润色（带 SQLite `ai_cache` 缓存）。
+              </span>
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

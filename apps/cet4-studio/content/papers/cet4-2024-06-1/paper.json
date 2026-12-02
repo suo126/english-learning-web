@@ -1,0 +1,2281 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2024-06-1",
+  "examType": "cet4",
+  "title": "2024年6月英语四级真题 · 第 1 套",
+  "year": 2024,
+  "month": 6,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2024年6月",
+    "第1套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose your university is seeking students' opinions on whether university libraries should be open to the public. You are now to write an essay to express your view. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Six people had to move away from their home to another place after a fire broke out in a building on Main Street Saturday, officials said."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "Firefighters responded to the three-story building shortly after 1 p.m. for a reported structure fire, according to Norwalk Deputy Fire Chief Adam Markowitz."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "Markowitz said crews encountered heavy smoke coming from the second floor when they arrived."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "A team of about 25 firefighters then spent about 25 minutes extinguishing the flames."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "Officials described the structure as a mixed-use building that features commercial businesses on the first floor and residential on the second and third floors."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Town records list four apartments in the building."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "Due to smoke and heat damage, the four apartments were declared uninhabitable, and the six residents had to move to another place, officials said."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "No injuries were reported in connection with the fire."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "The Norwalk Fire Marshal is investigating the cause and origin of the fire."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "Why did the six residents have to find another place to stay?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Due to a fire alarm in their apartments."
+                },
+                {
+                  "key": "B",
+                  "text": "Because of the smoke and heat damage."
+                },
+                {
+                  "key": "C",
+                  "text": "Due to the water used to extinguish the flames."
+                },
+                {
+                  "key": "D",
+                  "text": "Because of the collapse of the three-story building."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What does the news report say the Norwalk Fire Marshal is doing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Investigating the cause of the incident."
+                },
+                {
+                  "key": "B",
+                  "text": "Helping search for the suspect of the crime."
+                },
+                {
+                  "key": "C",
+                  "text": "Rescuing the businessmen trapped in the building."
+                },
+                {
+                  "key": "D",
+                  "text": "Checking town records for the property developer."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "A new study has cast doubt on historic research suggesting that the season or month of someone's birth is associated with an increased risk of certain mental health conditions."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "The study looks at symptoms of anxiety and depression among more than 70,000 older adults in Europe."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "A number of past studies have found the link between season of birth and mental health diagnoses."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Researchers have suggested that such links could arise from various things."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "These include nutrient intake, sun exposure, climate, and disease exposure varying across the course of the year."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "However, evidence has been mixed."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "More recent studies have suggested that factors such as social class or economic background have more to do with these diagnoses than month of birth."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Overall, the new study found no significant relationship between participants' month of birth and symptoms of depression or anxiety."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "There was some variability in some countries."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "In Poland, depressive symptoms fluctuated a little depending on birth month."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "In the Czech Republic, the same was true of anxiety symptoms."
+                },
+                {
+                  "id": "l-sec-a-2-s12",
+                  "en": "But on the whole, there was no systematic pattern."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What have a number of past studies found about season of birth?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It plays a less important role in one's health than nutrient intake."
+                },
+                {
+                  "key": "B",
+                  "text": "It impacts people's health to a lesser degree than sun exposure."
+                },
+                {
+                  "key": "C",
+                  "text": "It is associated with people's mental health conditions."
+                },
+                {
+                  "key": "D",
+                  "text": "It is linked with older adults' symptoms of depression."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did the new study find about the relationship between participants' month of birth and symptoms of depression?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was indefinite."
+                },
+                {
+                  "key": "B",
+                  "text": "It was systematic."
+                },
+                {
+                  "key": "C",
+                  "text": "It was straightforward."
+                },
+                {
+                  "key": "D",
+                  "text": "It was insignificant."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Genetic researchers in China have made a clone of a star police dog."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The clone was born in a laboratory in Beijing in December."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Tests show that the clone and her mother are almost identical genetically."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "The mother dog helped solve multiple murders and many other crimes."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "The clone has already performed better than traditionally bred dogs on several tests."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "If the clone continues to perform as well as expected, it could mean a huge reduction in the training time for police dogs, which usually takes about five years."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The ultimate goal of scientists is to produce clones of talented police dogs that can be trained in months instead of years."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "However, this goal is not yet possible due to the current costs of the technology."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "This is not the first time a clone has been made of a star police dog."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "In South Korea, six clones began working with the police in 2008."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do the researchers' tests show about the cloned dog?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has helped solve several murder cases."
+                },
+                {
+                  "key": "B",
+                  "text": "It has become a star office dog in Beijing."
+                },
+                {
+                  "key": "C",
+                  "text": "It has surpassed its mother in performance."
+                },
+                {
+                  "key": "D",
+                  "text": "It has done better than naturally born dogs."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What is the scientists' purpose in cloning police dogs?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To speed up investigation into criminal cases."
+                },
+                {
+                  "key": "B",
+                  "text": "To test the feasibility of cloning technology."
+                },
+                {
+                  "key": "C",
+                  "text": "To cut down training expenses."
+                },
+                {
+                  "key": "D",
+                  "text": "To reduce their training time."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "Why does the news report say the scientists' goal is not yet possible?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cloning is too complicated a process."
+                },
+                {
+                  "key": "B",
+                  "text": "The technology is yet to be accepted."
+                },
+                {
+                  "key": "C",
+                  "text": "Cloning is ethically controversial."
+                },
+                {
+                  "key": "D",
+                  "text": "The technology is too expensive."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Tom, did you see the article online about the new TV series based on the book The Three Body Problem?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "A colleague mentioned the book, but I've been so busy writing my thesis that I haven't been able to read for pleasure in months.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Well, sounds like if you're going to read anything for fun, this is the book.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "It's written by a Chinese science fiction writer.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "I can't remember his name, but he's written three books in all, and The Three Body Problem is the first in the series.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "I don't want to say too much and spoil it for you, but it's definitely got some amazing technological and sociological concepts in it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "It does sound like it would suit my taste, but if they are making a TV series based on it now, I don't know if I should read the book or watch the show first.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I think it's better to read the book first.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "It's rare for the show or movie to be better than the book.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "And then, you just end up ruining the book for yourself, if the show isn't very good.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "When is the show supposed to start?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "I'm a bit overwhelmed with the amount of data I still need to collect to finish my thesis.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "But I still need to relax sometimes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "I can't remember exactly.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "It's pretty soon, and it's going to be quite long.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "There are 24 episodes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "Well, maybe you could download an electronic copy of the book and try to read it before the show starts.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "That's a good idea.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "And then, maybe we can watch the series together.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Thanks for the tip, Alice.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "No problem.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "How did the man get to know about the book The Three Body Problem?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He read it somewhere online."
+                },
+                {
+                  "key": "B",
+                  "text": "He heard about it from a coworker."
+                },
+                {
+                  "key": "C",
+                  "text": "He read an article reviewing it."
+                },
+                {
+                  "key": "D",
+                  "text": "He watched a TV series based on it."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the woman say she can't remember about the book's author?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "His publications."
+                },
+                {
+                  "key": "B",
+                  "text": "His first book."
+                },
+                {
+                  "key": "C",
+                  "text": "His address."
+                },
+                {
+                  "key": "D",
+                  "text": "His name."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the man have to do to finish his thesis?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Collect a lot more data."
+                },
+                {
+                  "key": "B",
+                  "text": "Relax a bit less often."
+                },
+                {
+                  "key": "C",
+                  "text": "Clarify many new concepts."
+                },
+                {
+                  "key": "D",
+                  "text": "Read more reference books."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What will the man most probably do first after the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Find out the show's most interesting episodes."
+                },
+                {
+                  "key": "B",
+                  "text": "Watch the series together with the woman."
+                },
+                {
+                  "key": "C",
+                  "text": "Get an e-copy of the book to read."
+                },
+                {
+                  "key": "D",
+                  "text": "Check to see when the show starts."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Hello, good afternoon.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I have an inquiry to make.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "It's about the vegetarian food festival you are holding on the 19th of August at the Newcastle City Hall.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Yes, of course.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "My name's Philip.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "How can I help you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "It says on your website that you are still looking for vendors, and I grow organic vegetables on my farm, as well as doing my own home baking.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Would I be able to sell both the vegetables and items baked from them at the festival?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "That's exactly the type of thing we are looking for.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "We're getting close to the deadline, however.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Do you prefer to fill out an application on the web, or to print it out and fill it in by hand and then post it back to us?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Remember that you will have to have all your certificates to hand when you are filling out the forms, as the standards are high and they'll be carefully checked before anyone will be able to sell their produce at the event.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "I should be fine with doing it on your website, and I already have all my certificates, as we run a small farm shop too.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "But can you give me your details anyway?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Please address it to the Organic Organization, Vendor Applications, 112 Queens Road, Newcastle, Northumbria.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "The postcode is NU 29 3LJ.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Remember that the closing date is next Tuesday, the 28th of June.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "That's absolutely wonderful.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "Thank you so much for your help.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "Goodbye.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Why does the woman call the man?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To check the prices of his farm produce."
+                },
+                {
+                  "key": "B",
+                  "text": "To ask the way to the Newcastle City Hall."
+                },
+                {
+                  "key": "C",
+                  "text": "To inquire about the vegetarian food festival."
+                },
+                {
+                  "key": "D",
+                  "text": "To seek the man's help with her work on the farm."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What is the man still looking for?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Bakers."
+                },
+                {
+                  "key": "B",
+                  "text": "Vendors."
+                },
+                {
+                  "key": "C",
+                  "text": "Vegetarians."
+                },
+                {
+                  "key": "D",
+                  "text": "Organisers."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man say they are getting close to?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The issuing of certificates to vendors."
+                },
+                {
+                  "key": "B",
+                  "text": "The completion of the baking task."
+                },
+                {
+                  "key": "C",
+                  "text": "The festival they are organising."
+                },
+                {
+                  "key": "D",
+                  "text": "The deadline for application."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the man finally ask the woman to remember?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The closing date of submission."
+                },
+                {
+                  "key": "B",
+                  "text": "The website of his company."
+                },
+                {
+                  "key": "C",
+                  "text": "The details of the ceremony."
+                },
+                {
+                  "key": "D",
+                  "text": "The organiser's address."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Supporters call it \"wild camping\"; opponents call it \"illegal camping\"."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "What both sides accept is that there has been a boom in the past few months, with increasing numbers of visitors pitching their tents on any bit of land they fancy in the UK."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "In part, this reflects the fact that official campsites have been wholly or partially closed, or are overflowing in a summer when fewer people are going abroad."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "It is also cheap, at a time when many are worried about what the economic future holds."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "But it may also be an expression of a desire for going outdoors—a response to the months of lockdown."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Most of the coverage of the boom in wild camping has been negative."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Camping in public parks has now been banned for August and the early part of September because campers dump litter, human waste, and even their tents on the grassland."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Similar action has been taken even in Scotland, where camping is usually permitted on most of its open land."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Clearly there have to be rules."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "It would make sense that wild campers need to ask for permission to camp from landowners, especially outside Scotland, where the law is far more restrictive."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "It would be common sense for people to use small tents and leave no trace of their visit."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "They have been attracted by a patch of land this close to wilderness, and it is their responsibility to keep it that way."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "Why has wild camping become popular in the UK?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Most scenic sites have been closed."
+                },
+                {
+                  "key": "B",
+                  "text": "Access to official campsites is limited."
+                },
+                {
+                  "key": "C",
+                  "text": "Health experts advise going outdoors."
+                },
+                {
+                  "key": "D",
+                  "text": "People have more time during the summer."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "Why is camping banned for part of the summer in public parks?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is strongly opposed by nearby residents."
+                },
+                {
+                  "key": "B",
+                  "text": "It leads to much waste of public money."
+                },
+                {
+                  "key": "C",
+                  "text": "It has caused environmental concerns."
+                },
+                {
+                  "key": "D",
+                  "text": "It has created conflicts among campers."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the speaker suggest campers do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Look for open land in Scotland."
+                },
+                {
+                  "key": "B",
+                  "text": "Leave no trace of their camping."
+                },
+                {
+                  "key": "C",
+                  "text": "Avoid getting close to wilderness."
+                },
+                {
+                  "key": "D",
+                  "text": "Ask for permission from authorities."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Imagine boating down the Amazon River, minding your own business—calmly keeping an eye out for alarmingly large snakes—and a curious pink dolphin appears to swim alongside."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "While this may seem like a mythical creature, pink dolphins do exist in the Amazon region."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "The Amazon river dolphin is a giant among its species."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "It can measure up to 2 meters long and weigh around 204 kilograms."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Size isn't the only thing that sets the Amazon river dolphin apart."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Thriving in South American rivers and temporary lakes caused by seasonal flooding, this freshwater dolphin is sometimes shockingly pink."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "Although born gray, males of the species are easily identified as they enter adulthood by a decisive pink shade."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Their unusual coloring is believed to be the result of scar tissue from dolphin fights—whether playful fighting or a serious bid for a mate."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "The deeper the pink, the more attractive the males are believed to be, and the older the male, the more pink it will have."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "There's also a theory that this color helps the dolphins more readily blend in with their surroundings."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "During heavy rains, rivers along the Amazon rainforest turn a pink shade, and with it male dolphins are harder to detect."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "The Amazon wetland system, fed by the Amazon River, is a crucial place for pink dolphins to breed, and since 2018 has been granted internationally protected status."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What does the passage say about pink dolphins?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They outcompete mythical creatures."
+                },
+                {
+                  "key": "B",
+                  "text": "They usually mind their own business."
+                },
+                {
+                  "key": "C",
+                  "text": "They truly exist in the Amazon region."
+                },
+                {
+                  "key": "D",
+                  "text": "They resemble alarmingly large snakes."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What is the unusual coloring of pink dolphins believed to originate in?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Scar tissue from dolphins' fighting."
+                },
+                {
+                  "key": "B",
+                  "text": "Skin infection from water pollution."
+                },
+                {
+                  "key": "C",
+                  "text": "Unhealed wounds from snake bites."
+                },
+                {
+                  "key": "D",
+                  "text": "Swimming along in seasonal floods."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What has become of the Amazon wetland system since 2018?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has been shrinking at an astonishing pace."
+                },
+                {
+                  "key": "B",
+                  "text": "It has been placed under international protection."
+                },
+                {
+                  "key": "C",
+                  "text": "It has been appealing to both freshwater and sea dolphins."
+                },
+                {
+                  "key": "D",
+                  "text": "It has been abandoned as a battleground for male dolphins."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "In a new Merrill Lynch/Age Wave survey, a full 70% of the early adults said they received financial support from their parents in the past year and 58% said they couldn't afford their current lifestyles without it."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "The most common types of financial support include cell phone plans, food, school costs and car expenses."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Parental financial support of early adults, said Ken Dychtwald, CEO of Age Wave, is \"the new normal\"."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "But 64% of the young adults surveyed said parents' financial support to children age 25 to 34 is \"a bad thing\", because it makes those kids dependent."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "By contrast, only 29% thought supporting men and women age 18 to 24 is bad; the remaining 71% think that assistance \"helps the adult children get ahead\"."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Dychtwald believes the young women and men surveyed were saying that by 25, younger adults ought to be financially independent."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "In fact, the respondents said, financial independence defines adulthood."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "\"Financial independence is something they were struggling with and challenged by."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "And it scared them a bit,\" Dychtwald said."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "One big reason they're struggling is attributed to college loans, of which the average amounts to $37,000."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Many of the parents have taken on college loans for the kids, too, sometimes at the expense of their own finances."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "In the survey, 60% of early adults define financial success as being debt-free."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "Whether that's likely, or even possible, anytime soon is anyone's guess."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do we learn from a new survey by Merrill Lynch/Age Wave?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "About 58% of young adults call parental support the new normal."
+                },
+                {
+                  "key": "B",
+                  "text": "Most adult children enjoy increasing sources of financial support."
+                },
+                {
+                  "key": "C",
+                  "text": "A full 70% of the young adults cannot afford to buy a car by themselves."
+                },
+                {
+                  "key": "D",
+                  "text": "Most early adults cannot sustain their lifestyles without parental support."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "Why did most young adults in the survey say financial support to children aged 25 to 34 is a bad thing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It renders them dependent."
+                },
+                {
+                  "key": "B",
+                  "text": "It causes them to lose dignity."
+                },
+                {
+                  "key": "C",
+                  "text": "It makes them mentally immature."
+                },
+                {
+                  "key": "D",
+                  "text": "It hinders them from getting ahead."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What did the respondents in the survey say regarding financial independence?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It challenges one's willpower."
+                },
+                {
+                  "key": "B",
+                  "text": "It results from education."
+                },
+                {
+                  "key": "C",
+                  "text": "It calls for due assistance."
+                },
+                {
+                  "key": "D",
+                  "text": "It defines adulthood."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What is one big reason young adults are struggling?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Current lifestyles."
+                },
+                {
+                  "key": "B",
+                  "text": "Poor budgeting."
+                },
+                {
+                  "key": "C",
+                  "text": "College loans."
+                },
+                {
+                  "key": "D",
+                  "text": "Emergency expenses."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "constitutes"
+            },
+            {
+              "key": "B",
+              "text": "contradictory"
+            },
+            {
+              "key": "C",
+              "text": "decision"
+            },
+            {
+              "key": "D",
+              "text": "detailed"
+            },
+            {
+              "key": "E",
+              "text": "difference"
+            },
+            {
+              "key": "F",
+              "text": "dipping"
+            },
+            {
+              "key": "G",
+              "text": "distinction"
+            },
+            {
+              "key": "H",
+              "text": "falling"
+            },
+            {
+              "key": "I",
+              "text": "involves"
+            },
+            {
+              "key": "J",
+              "text": "moderate"
+            },
+            {
+              "key": "K",
+              "text": "notified"
+            },
+            {
+              "key": "L",
+              "text": "partly"
+            },
+            {
+              "key": "M",
+              "text": "required"
+            },
+            {
+              "key": "N",
+              "text": "traditionally"
+            },
+            {
+              "key": "O",
+              "text": "vigorous"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "It's well known that physical exercise is beneficial not just to physical health but also to mental health."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Yet whereas most countries have {{26}} , evidence-backed guidelines on the type and intensity of exercise {{27}} for various physical health benefits, such guidelines do not yet exist for exercise and mood."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "This is {{28}} due to a lack of necessary evidence."
+                },
+                {
+                  "id": "r-a-p1-s4",
+                  "en": "However, a new systematic review brings us usefully up to-date on the current findings in this area."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Before {{29}} into some of the key take-aways, an important {{30}} made in the review is between aerobic exercise and anaerobic."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "The former {{31}} such things as walking, jogging and cycling and means exercising in such a way that your body is able to use oxygen to burn fat for energy."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "In contrast, anaerobic exercise—such as lifting heavy weights—is of such {{32}} intensity that your body does not have time to use oxygen to create energy and so instead it breaks down glucose(葡萄糖) in your blood or muscles."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Beginning first with the influence of exercise intensity on the mood benefits of aerobic exercise, the researchers, led by John Chan at Shenzhen University, found {{33}} results from 19 relevant studies."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Some favoured higher intensity, others low, while seven studies found that intensity made no {{34}} to mood benefits."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "In relation to the intensity of anaerobic exercise, however, the results were far clearer—the optimum(最佳选择) for improving mood is {{35}} intensity, perhaps because low intensity is too dull while high intensity is too unpleasant."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "D"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "M"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "L"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "F"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "G"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "I"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "O"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "B"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "E"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "J"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Why Do Americans Work So Much?",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "How will we all keep busy when we only have to work 15 hours a week?"
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "That was the question that worried the British economist John Maynard Keynes when he wrote his short essay \"Economic Possibilities for Our Grandchildren\" in 1930."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Over the next century, he predicted, the economy would become so productive that people would barely need to work at all."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "For a while, it looked like Keynes was right."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "In 1930 the average working week was 47 hours in the United States."
+                },
+                {
+                  "id": "r-b-pA-s6",
+                  "en": "But by 1970, the number of hours Americans worked on average had fallen to slightly less than 39."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But then something changed."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Instead of continuing to decline, the duration of the working week remained stable."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "It has stayed at just below 40 hours for nearly five decades."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "So what happened?"
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "Why are people working just as much today as in 1970?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "There would be no mystery in this if Keynes had been wrong about the power of technology to increase the economy's productivity, which he thought would lead to a standard of living \"between four and eight times as high as it is today.\""
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "But Keynes got that right: Technology has made the economy massively more productive."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "According to Benjamin M.Friedman, an economist at Harvard, the U.S. economy is right on track to reach Keynes's eight-fold(八倍) multiple by 2029."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "That is a century after the last data Keynes would have had access to."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "In a new paper, Friedman tries to figure out why that increased productivity has not translated into increased leisure time."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Perhaps people just never feel materially satisfied, always wanting more money to buy the next new thing."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "This is a theory that appeals to many economists."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "\"This argument is, at best, far from sufficient,\" he writes."
+                },
+                {
+                  "id": "r-b-pD-s5",
+                  "en": "If that were the case, why did the duration of the working week decline in the first place?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Another theory Friedman considers is that, in an era of ever fewer settings that provide effective opportunities for personal connections and relationships, people may place more value on the socializing that happens at work."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "There is support for this theory."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Many people today consider colleagues as friends."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "But Friedman argues that the evidence for this theory is far from conclusive."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "Many workers report that they would like to spend more time with family, rather than at work."
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "Furthermore, this theory cannot explain the change in trend in the U.S. working week in the 1970s."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "A third possibility proves more convincing for Friedman."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "That is: American inequality means that the gains of increasing productivity are not widely shared by everyone."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "In other words, most Americans are too poor to work less."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "Unlike the other two explanations Friedman considers, this one fits chronologically(按年代)."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "Inequality declined in America during the period following World War II, along with the duration of the working week."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "But since the early 1970s it has risen dramatically."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Keynes's prediction of a shorter working week rests on the idea that the standard of living would continue rising for everyone."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "But Friedman says that this is not what has happened."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Although Keynes's eight-fold figure holds up for the economy as a whole, it is not at all the case for the median(中位数的) American worker."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "For them, output by 2029 is likely to be around 3.5 times what it was when Keynes was writing."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "This is a bit below his four-to eight-fold predicted range."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "This can be seen in the median worker's income over this time period, complete with a shift in 1973 that fits in precisely with when the working week stopped shrinking."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "According to Friedman, between 1947 and 1973 the average hourly wage for normal workers (those who were not in management roles) in private industries other than agriculture nearly doubled in terms of what their money could buy."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "But by 2013 the average hourly wage for ordinary workers had fallen 5 percent from the 1973 level in terms of actual purchasing power."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Thus, though American incomes may have gone up since 1973, the amount that American workers can actually buy with their money has gone down."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "For most Americans, then, the magic of increasing productivity stopped working around 1973."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "Thus, they had to keep working just as much in order to maintain their standard of living."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "What Keynes predicted was a very optimistic version of what economists call technological unemployment."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "This is the idea that less labor will be necessary because machines can do so much."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "In Keynes's vision, the resulting unemployment would be distributed more or less evenly across society in the form of increased leisure."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "But Friedman says that, for Americans, reality is much darker."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "Americans now have a labor market in which millions of people—those with fewer skills and less education—are seeking whatever poorly paid work they can get."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "This is confirmed by a recent poll that found that, for half of hourly workers, their top concern is not that they work too much but that they work too little."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "This is most likely not because they like their jobs so much."
+                },
+                {
+                  "id": "r-b-pI-s8",
+                  "en": "Rather, we can assume it is because they need the money."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "This explanation leaves an important question."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "If the very rich—the workers who have reaped above-average gains from the increased productivity since Keynes's time—can afford to work less, why do they continue to work so much?"
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "(Indeed, research has shown that the highest earners in America tend to work the most.) Friedman believes that for many top earners, work is a labor of love."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "They are doing work they care about and are interested in, and doing more of it is not necessarily a burden."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "For them, it may even be a pleasure."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "These top earners derive meaning from their jobs and work is an important part of how they think of themselves."
+                },
+                {
+                  "id": "r-b-pJ-s7",
+                  "en": "And, of course, they are compensated for it at a level that makes it worth their while."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Friedman concludes that the prosperity(繁荣) Keynes predicted is here."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "After all, the economy as a whole has grown even more brilliantly than he expected."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "But for most Americans, that prosperity is nowhere to be seen."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "And, as a result, neither are those shorter working weeks."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Some people view socializing at the workplace as a chance to develop personal relationships.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "As ordinary American workers' average hourly pay had decreased despite increasing productivity, they had to work just as many hours as before to keep their living standards.",
+              "answer": "H"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "American workers' average weekly working time has not changed for nearly half a century.",
+              "answer": "B"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Friedman believes inequality in the U.S. largely explains why increasing productivity has not resulted in reduced working hours.",
+              "answer": "F"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Many economists assume people's thirst for material things has prevented them from enjoying more leisure time.",
+              "answer": "D"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "An economist's prediction about a shorter average working week seemed to be correct for a time in the 20th century.",
+              "answer": "A"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "In the U.S. labor market, the primary concern of people with less schooling and fewer skills is to secure any employment even if it is low-paid.",
+              "answer": "I"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Keynes was right in predicting that technology would make the economy much more productive.",
+              "answer": "C"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Many of the highest earners have a keen interest in and love for what they are doing.",
+              "answer": "J"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "According to Keynes, there would be a shorter working week with everyone's standard of living continuing to rise.",
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Lao Zi once said, \"Care about what other people think and you will always be their prisoner.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "People-pleasing, or seeking self-worth through others' approval, is unproductive and an exhausting way to go through life."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Why do we allow what others think of us to have so much power over how we feel about ourselves?"
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "If it's true that you can't please all people all of the time, wouldn't it make sense to stop trying?"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Unfortunately, sense often isn't driving our behavior."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "For social beings who desire love and belonging, wanting to be liked, and caring about the effect we have on others, is healthy and allows us to make connections."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "However, where we get into trouble is when our self-worth is dependent upon whether we win someone's approval or not."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "This need to be liked can be traced back to when we were children and were completely dependent on others to take care of us: Small children are not just learning how to walk and communicate, they are also trying to learn how the world works."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "We learn about who we are and what is expected of us based on interactions with others, so, to a four-year-old, if Mommy or Daddy doesn't like him or her, there is the danger that they will abandon them."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "We need to understand that when we desperately want someone to approve of us, it's being driven by that little kid part of us that is still terrified of abandonment."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "As you become more capable of providing yourself with the approval you seek, your need for external validation will start to vanish, leaving you stronger, more confident, and yes, happier in your life."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Imagine how much time we lose each moment we restrain our authentic selves in an effort to be liked."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "If we base our worth on the opinions of others, we cheat ourselves of the power to shape our experiences and embrace life not only for others but also for ourselves, because ultimately, there is no difference."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "So embrace the cliché(老话) and love yourself as it's highly doubtful that you'll regret it."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What can we conclude from Lao Zi's quotation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "We should see through other people's attempt to make a prisoner of us."
+                },
+                {
+                  "key": "B",
+                  "text": "We can never really please other people even if we try as hard as we can."
+                },
+                {
+                  "key": "C",
+                  "text": "We can never be truly free if taking to heart others' opinion of us."
+                },
+                {
+                  "key": "D",
+                  "text": "We should care about other people's view as much as they care about our own."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What will happen if we base our self-worth on other people's approval?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Our desire to be loved will be fulfilled."
+                },
+                {
+                  "key": "B",
+                  "text": "Our life will be unfruitful and exhausting."
+                },
+                {
+                  "key": "C",
+                  "text": "Our identity as social beings will be affected."
+                },
+                {
+                  "key": "D",
+                  "text": "Our sense of self will be sharpened and enhanced."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What may account for our need to be liked or approved of?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Our desperate longing for interactions with others."
+                },
+                {
+                  "key": "B",
+                  "text": "Our understanding of the workings of the world."
+                },
+                {
+                  "key": "C",
+                  "text": "Our knowledge about the pain of abandonment."
+                },
+                {
+                  "key": "D",
+                  "text": "Our early childhood fear of being deserted."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What can we do when we become better able to provide ourselves with the desired approval?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Enjoy a happier life."
+                },
+                {
+                  "key": "B",
+                  "text": "Exercise self-restraint."
+                },
+                {
+                  "key": "C",
+                  "text": "Receive more external validation."
+                },
+                {
+                  "key": "D",
+                  "text": "Strengthen our power of imagination."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author advise us to do in the last paragraph?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Embrace life for ourselves and for others."
+                },
+                {
+                  "key": "B",
+                  "text": "Base our worth on others' opinions."
+                },
+                {
+                  "key": "C",
+                  "text": "See our experiences as assets."
+                },
+                {
+                  "key": "D",
+                  "text": "Love ourselves as we are."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Some people have said aging is more a slide into forgetfulness than a journey towards wisdom."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "However, a growing body of research suggests that late-in-life learning is possible."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "In reality, education does an aging brain good."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Throughout life, people's brains constantly renovate themselves."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "In the late 1960s, British brain scientist Geoffrey Raisman spied growth in damaged brain regions of rats through an electron microscope; their brains were forging new connections."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "This meant brains may change every time a person learns something new."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Of course, that doesn't mean the brain isn't affected by the effects of time."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Just as height usually declines over the years, so does brain volume: Humans lose about 4 percent every decade starting in their 40s."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "But that reduction doesn't necessarily make people think slower; as long as we are alive and functioning, we can alter our brains with new information and experiences."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "In fact, scientists now suspect accumulating novel experiences, facts, and skills can keep people's minds more flexible."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "New pathways can strengthen our ever-changing mental structure, even as the brain shrinks."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Conventional fixes like word puzzles and brain-training apps can contribute to mental durability."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Even something as simple as taking a different route to the grocery store or going somewhere new on vacation can keep the brain healthy."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "A desire for new life challenges can further boost brainpower."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Research about aging adults who take on new enterprises shows improved function and memory as well as a reduced risk of mental disease."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "Openness—a characteristic defined by curiosity and a desire for knowledge—may also help folks pass brain tests."
+                },
+                {
+                  "id": "r-c2-p6-s4",
+                  "en": "Some folks are born with this take-in-the-world attitude, but those who aren't as genetically gifted aren't necessarily out of luck."
+                },
+                {
+                  "id": "r-c2-p6-s5",
+                  "en": "While genes can encourage an interest in doing new things, a 2012 study in the journal Psychology and Aging found completing reasoning tasks like puzzles and number games can enhance that desire for novel experiences, which can, in turn, refresh the brain."
+                },
+                {
+                  "id": "r-c2-p6-s6",
+                  "en": "That's why brain scientist Richard Kennedy says \"It's not that old dogs can't learn new tricks."
+                },
+                {
+                  "id": "r-c2-p6-s7",
+                  "en": "It's that maybe old dogs don't realize why they should.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do some people think of aging adults?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their wisdom grows as time goes by."
+                },
+                {
+                  "key": "B",
+                  "text": "Their memory gradually deteriorates."
+                },
+                {
+                  "key": "C",
+                  "text": "They can benefit from late-in-life learning."
+                },
+                {
+                  "key": "D",
+                  "text": "They are likely to have mental health issues."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What can we conclude from Geoffrey Raisman's finding?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Brain damage seriously hinders one's learning."
+                },
+                {
+                  "key": "B",
+                  "text": "Brain power weakens slower than we imagine."
+                },
+                {
+                  "key": "C",
+                  "text": "Brains can refresh and improve with learning."
+                },
+                {
+                  "key": "D",
+                  "text": "Brains forge connections under new conditions."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What is one thing that helps maintain the health of our brain even as it shrinks?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Doing daily routines by conventional means."
+                },
+                {
+                  "key": "B",
+                  "text": "Avoiding worrying about our mental durability."
+                },
+                {
+                  "key": "C",
+                  "text": "Imitating old dogs' way of learning new tricks."
+                },
+                {
+                  "key": "D",
+                  "text": "Approaching everyday tasks in novel ways."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What does the author say can contribute to the improvement of brain function?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Being curious and desiring knowledge."
+                },
+                {
+                  "key": "B",
+                  "text": "Being eager to pass brain tests at an old age."
+                },
+                {
+                  "key": "C",
+                  "text": "Rising to life's challenges and avoiding risks."
+                },
+                {
+                  "key": "D",
+                  "text": "Boosting immunity to serious mental diseases."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What is the finding of the 2012 study in the journal Psychology and Aging?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Wishing to solve puzzles enhances one's reasoning power."
+                },
+                {
+                  "key": "B",
+                  "text": "Playing number games unexpectedly stimulates one's memory."
+                },
+                {
+                  "key": "C",
+                  "text": "Desiring new experiences can help to renovate the brain."
+                },
+                {
+                  "key": "D",
+                  "text": "Learning new tricks should not be confined to old dogs only."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "四合院(Siheyuan)是中国一种传统的住宅建筑，其特点是房屋建造在一个院子的四周，将院子合围在中间。四合院通常冬暖夏凉，环境舒适，尤其适合大家庭居住。四合院在中国各地有多种类型，其中以北京的四合院最为典型。如今，随着现代城市的发展，传统的四合院已逐渐减少，但因其独特的建筑风格，四合院对中国文化的传承和中国历史的研究具有重要意义。"
+    }
+  }
+}
