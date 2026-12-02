@@ -116,7 +116,10 @@
                   "text": "A man fell off his toilet seat."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -140,7 +143,10 @@
                   "text": "Who owned the snake."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s6"
+              ]
             }
           ],
           "audioStartMs": 33180,
@@ -246,7 +252,10 @@
                   "text": "Posting her daughter's photos on social media."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -270,7 +279,10 @@
                   "text": "To record her achievements."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s10"
+              ]
             }
           ],
           "audioStartMs": 130720,
@@ -382,7 +394,10 @@
                   "text": "Get a free meal after answering some questions."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             },
             {
               "id": "q6",
@@ -406,7 +421,10 @@
                   "text": "It was suggested by some of her customers."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -430,7 +448,10 @@
                   "text": "Most staffers have received messages of kindness."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 250650,
@@ -665,7 +686,10 @@
                   "text": "He is a primary school teacher."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s2"
+              ]
             },
             {
               "id": "q9",
@@ -689,7 +713,10 @@
                   "text": "Why friends break off contact all of a sudden."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             },
             {
               "id": "q10",
@@ -713,7 +740,10 @@
                   "text": "They attempt to ignore the whole situation."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s13"
+              ]
             },
             {
               "id": "q11",
@@ -737,7 +767,10 @@
                   "text": "They attach more value to their relationships with others."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s28"
+              ]
             }
           ],
           "audioStartMs": 425820,
@@ -1016,7 +1049,10 @@
                   "text": "Their design."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s15"
+              ]
             },
             {
               "id": "q13",
@@ -1040,7 +1076,10 @@
                   "text": "Jeans are available in a greater variety in America."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             },
             {
               "id": "q14",
@@ -1064,7 +1103,10 @@
                   "text": "They are special."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s21"
+              ]
             },
             {
               "id": "q15",
@@ -1088,7 +1130,10 @@
                   "text": "They are worth the price."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s35"
+              ]
             }
           ],
           "audioStartMs": 633420,
@@ -1238,7 +1283,10 @@
                   "text": "He longs to become a superstar himself."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1262,7 +1310,10 @@
                   "text": "It is relatively predictable."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s5"
+              ]
             },
             {
               "id": "q18",
@@ -1286,7 +1337,10 @@
                   "text": "They are too simple."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s10"
+              ]
             }
           ],
           "audioStartMs": 858110,
@@ -1412,7 +1466,10 @@
                   "text": "It is an intuitive way to solidify friendship."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             },
             {
               "id": "q20",
@@ -1436,7 +1493,10 @@
                   "text": "Stimulate them to engage in discussions."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             },
             {
               "id": "q21",
@@ -1460,7 +1520,10 @@
                   "text": "Explain insightful ideas."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s13"
+              ]
             }
           ],
           "audioStartMs": 1036620,
@@ -1622,7 +1685,10 @@
                   "text": "The number of immigrants to the U.S. is declining."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1646,7 +1712,10 @@
                   "text": "More of them are successful business people."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q24",
@@ -1670,7 +1739,10 @@
                   "text": "Thirty-four percent of them use credit for their daily purchases."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s11"
+              ]
             },
             {
               "id": "q25",
@@ -1694,7 +1766,10 @@
                   "text": "Collaborate with native-born Americans."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s19"
+              ]
             }
           ],
           "audioStartMs": 1215370,
@@ -1858,52 +1933,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p6-s1"
+              ]
             }
           ]
         },
@@ -2212,61 +2317,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Chase Carey believes greater use should be made of digital technology to make Formula One more accessible to its fans.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s6"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Chase Carey was deeply impressed by the ceremony preceding last year's Monaco race.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "One of Chase Carey's goals is to make Formula One more appealing to Americans.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "A former motorbike parts dealer led Formula One for the past forty years.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Chase Carey thought the audience of Formula One could be made to share his feeling about the race.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Chase Carey used to serve as a top advisor for a major broadcasting company.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Chase Carey intends to make connections easier between the audience and the Formula One racers.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "The new leader of Formula One admitted he was not super interested in car racing.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "People's opinions differ as to whether Formula One can be promoted in the U.S.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Compared with other racing series, Formula One focuses more on speed and involves more danger.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s7"
+              ]
             }
           ]
         },
@@ -2390,7 +2525,10 @@
                   "text": "They have difficulty adapting to climate change."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2414,7 +2552,10 @@
                   "text": "It proves revolutionary even today."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s2"
+              ]
             },
             {
               "id": "q48",
@@ -2438,7 +2579,10 @@
                   "text": "They revolutionized the distribution of goods."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q49",
@@ -2462,7 +2606,10 @@
                   "text": "Enable customers to have a more enjoyable shopping experience."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2486,7 +2633,10 @@
                   "text": "They take advantage of the weaknesses of women shoppers."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s2"
+              ]
             }
           ]
         },
@@ -2614,7 +2764,10 @@
                   "text": "America lagged behind other countries in making a scientific school calendar."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2638,7 +2791,10 @@
                   "text": "It will strengthen their relationship with teachers."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q53",
@@ -2662,7 +2818,10 @@
                   "text": "It contributes to students' healthy growth."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q54",
@@ -2686,7 +2845,10 @@
                   "text": "It makes students addicted to computer games."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s3"
+              ]
             },
             {
               "id": "q55",
@@ -2710,7 +2872,10 @@
                   "text": "Welcomed."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             }
           ]
         }

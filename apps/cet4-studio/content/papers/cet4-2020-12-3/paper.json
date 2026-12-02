@@ -167,52 +167,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p1-s4"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s6"
+              ]
             }
           ]
         },
@@ -561,61 +591,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Lunch containers were not necessary for school kids in cities.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Putting TV characters on lunch boxes proved an effective marketing strategy.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Smaller lunch boxes are preferred because they fit easily into backpacks.",
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-b-pO-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Lunch boxes have evolved along with the transformation of schools.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Around the beginning of the nineteen fifties, some school kids started to use metal meal containers.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "School kids are eager to get a new lunch box every year to stay in fashion.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Rural kids used to walk a long way to school in the old days.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "The author was proud of using a lunch box in her childhood.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "The most probable reason for the popularity of plastic lunch boxes is that they are less expensive.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "The durability of metal meal containers benefited consumers.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s2"
+              ]
             }
           ]
         },
@@ -769,7 +829,10 @@
                   "text": "Their widespread use is attributable to people's environmental awareness."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q47",
@@ -793,7 +856,10 @@
                   "text": "The rising costs for making electric cars."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q48",
@@ -817,7 +883,10 @@
                   "text": "It will make a difference in people's daily lives."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s2"
+              ]
             },
             {
               "id": "q49",
@@ -841,7 +910,10 @@
                   "text": "His focus on selling costly mountain bikes."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q50",
@@ -865,7 +937,10 @@
                   "text": "The younger generation's pursuit of comfortable riding."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             }
           ]
         },
@@ -1012,7 +1087,10 @@
                   "text": "To assure the public of the safety of existing industries."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -1036,7 +1114,10 @@
                   "text": "it is much closer to reality"
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q53",
@@ -1060,7 +1141,10 @@
                   "text": "Deliberate choice of words."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1084,7 +1168,10 @@
                   "text": "To avoid debate."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s1"
+              ]
             },
             {
               "id": "q55",
@@ -1108,7 +1195,10 @@
                   "text": "Politics interferes with serious scientific debate."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             }
           ]
         }

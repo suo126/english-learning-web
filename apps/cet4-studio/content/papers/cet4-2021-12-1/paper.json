@@ -126,7 +126,10 @@
                   "text": "It had two of its domestic flights mixed up."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s6"
+              ]
             },
             {
               "id": "q2",
@@ -150,7 +153,10 @@
                   "text": "Send another plane to continue the flight."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s12"
+              ]
             }
           ],
           "audioStartMs": 40490,
@@ -268,7 +274,10 @@
                   "text": "She has a big family of six."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s4"
+              ]
             },
             {
               "id": "q4",
@@ -292,7 +301,10 @@
                   "text": "It was monitored by Dr. Sue Tygielski."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s13"
+              ]
             }
           ],
           "audioStartMs": 171130,
@@ -406,7 +418,10 @@
                   "text": "It was built above the sea-water."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s2"
+              ]
             },
             {
               "id": "q6",
@@ -430,7 +445,10 @@
                   "text": "Celebrate his silver wedding anniversary."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -454,7 +472,10 @@
                   "text": "She returned it to its owner right away."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s6"
+              ]
             }
           ],
           "audioStartMs": 281850,
@@ -641,7 +662,10 @@
                   "text": "Duck hunting remains legal in many parts of the world."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s1"
+              ]
             },
             {
               "id": "q9",
@@ -665,7 +689,10 @@
                   "text": "Hunting."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s6"
+              ]
             },
             {
               "id": "q10",
@@ -689,7 +716,10 @@
                   "text": "It is not considered cost-effective."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s16"
+              ]
             },
             {
               "id": "q11",
@@ -713,7 +743,10 @@
                   "text": "They poisoned wild ducks in large numbers."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             }
           ],
           "audioStartMs": 448430,
@@ -965,7 +998,10 @@
                   "text": "Calculate the cost of the paint job."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s21"
+              ]
             },
             {
               "id": "q13",
@@ -989,7 +1025,10 @@
                   "text": "How many workers are needed."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s19"
+              ]
             },
             {
               "id": "q14",
@@ -1013,7 +1052,10 @@
                   "text": "Oversee the work herself."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s4"
+              ]
             },
             {
               "id": "q15",
@@ -1037,7 +1079,10 @@
                   "text": "Moving her furniture is harder than the paint job."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s26"
+              ]
             }
           ],
           "audioStartMs": 650660,
@@ -1157,7 +1202,10 @@
                   "text": "To stimulate interest in learning."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s2"
+              ]
             },
             {
               "id": "q17",
@@ -1181,7 +1229,10 @@
                   "text": "Check their homework promptly."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s5"
+              ]
             },
             {
               "id": "q18",
@@ -1205,7 +1256,10 @@
                   "text": "Focus on the most important ones."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s10"
+              ]
             }
           ],
           "audioStartMs": 881940,
@@ -1325,7 +1379,10 @@
                   "text": "Workers who are in the top 10% of the slimmest."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1349,7 +1406,10 @@
                   "text": "Unfair."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q21",
@@ -1373,7 +1433,10 @@
                   "text": "Provide free lunch and snacks."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s9"
+              ]
             }
           ],
           "audioStartMs": 1053600,
@@ -1493,7 +1556,10 @@
                   "text": "It has ignored campaigns on behalf of the left-handed."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1517,7 +1583,10 @@
                   "text": "They tend to have more difficulties in learning."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s5"
+              ]
             },
             {
               "id": "q24",
@@ -1541,7 +1610,10 @@
                   "text": "Keep track of left-handed children's school performance."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s8"
+              ]
             },
             {
               "id": "q25",
@@ -1565,7 +1637,10 @@
                   "text": "If their percentage keeps increasing."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s12"
+              ]
             }
           ],
           "audioStartMs": 1223390,
@@ -1726,52 +1801,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s7"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             }
           ]
         },
@@ -2104,61 +2209,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Some career women who aim high tend to feel guilty if they fail to achieve their goals.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s6"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "The unpaid housework done by women is triple that done by men.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "It is reported that women consistently suffer more from severe stress than men.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Women are advised to identify the specific causes of their stress so that steps can be taken to deal with it.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s3"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "One study showed that women managers often expressed positive emotions that they didn't really feel.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Women tend to mistake signs of heart attacks for symptoms of stress.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s7"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "For a time an app developer in America was so busy attending to work and family that she suffered from sleeplessness.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s4"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "The emotional labor women do is noticed only when it is not done.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Dr. Joyce suggests that apart from self-care, women should seek professional support if they experience severe stress.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s6"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Some people believe that there may not exist a stress gap between men and women.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             }
           ]
         },
@@ -2310,7 +2445,10 @@
                   "text": "It will force cities to transform their infrastructure."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q47",
@@ -2334,7 +2472,10 @@
                   "text": "It negatively impacts productivity."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q48",
@@ -2358,7 +2499,10 @@
                   "text": "To exemplify how remote working affects the economy."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s2"
+              ]
             },
             {
               "id": "q49",
@@ -2382,7 +2526,10 @@
                   "text": "Effective measures should be taken to motivate employees to set up offices at home."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p9-s2"
+              ]
             },
             {
               "id": "q50",
@@ -2406,7 +2553,10 @@
                   "text": "It may affect employees' corporate loyalty."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             }
           ]
         },
@@ -2561,7 +2711,10 @@
                   "text": "It is often the major cause for human failures."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2585,7 +2738,10 @@
                   "text": "It underlies all human behaviors."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2609,7 +2765,10 @@
                   "text": "They work in conjunction with the environment."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s3"
+              ]
             },
             {
               "id": "q54",
@@ -2633,7 +2792,10 @@
                   "text": "They show non-human animal behaviors."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2657,7 +2819,10 @@
                   "text": "The importance of learning from past failures."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p8-s2"
+              ]
             }
           ]
         }

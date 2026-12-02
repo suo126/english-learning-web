@@ -159,52 +159,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             }
           ]
         },
@@ -521,61 +551,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "The lion dancers perform from door to door to bring New Year wishes to business people.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "The New York dance club also serves as a place for entertainment where youngsters can enjoy themselves safely.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Lion dancers need to have a little imagination to perform well.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "There are a number of different versions about the origin of the lion dance.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Some 50% of the members of a New York lion dance club are teenagers.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "One club member says he feels proud of his cultural tradition.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s3"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Two dancers coordinate their movements, one manipulating the lion's head and the other its body.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s4"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "One lion dancer compares their New York dance club to a family.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Lion dance should be handed down to future generations as part of Chinese culture.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s8"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "One lion dancer learned how to perform from his elders.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s6"
+              ]
             }
           ]
         },
@@ -726,7 +786,10 @@
                   "text": "They find these exercises too demanding."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -750,7 +813,10 @@
                   "text": "They reintroduced some cohesive activities."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -774,7 +840,10 @@
                   "text": "They were regarded as an intrusion into employees' private lives."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q49",
@@ -798,7 +867,10 @@
                   "text": "By guiding employees through a series of steps in team building."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p7-s1"
+              ]
             },
             {
               "id": "q50",
@@ -822,7 +894,10 @@
                   "text": "They have to be applied cautiously to be effective."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p8-s2"
+              ]
             }
           ]
         },
@@ -954,7 +1029,10 @@
                   "text": "To narrow the gap between the rich and the poor."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s4"
+              ]
             },
             {
               "id": "q52",
@@ -978,7 +1056,10 @@
                   "text": "They account for the majority of drug addicts."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q53",
@@ -1002,7 +1083,10 @@
                   "text": "The society fails to forgive them for their mistakes."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1026,7 +1110,10 @@
                   "text": "Los Angeles' homeless condition is deteriorating faster than many people predict."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q55",
@@ -1050,7 +1137,10 @@
                   "text": "They no longer find it shocking."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             }
           ]
         }

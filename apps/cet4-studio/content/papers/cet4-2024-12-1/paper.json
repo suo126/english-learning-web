@@ -116,7 +116,10 @@
                   "text": "She is the longest-serving bus driver in Fayetteville."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s3"
+              ]
             },
             {
               "id": "q2",
@@ -140,7 +143,10 @@
                   "text": "The significance of the event to take place March 18."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 36320,
@@ -254,7 +260,10 @@
                   "text": "Kept raising funds for at least 8 budget cycles."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -278,7 +287,10 @@
                   "text": "Closing down of some less competitive schools."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s12"
+              ]
             }
           ],
           "audioStartMs": 144000,
@@ -398,7 +410,10 @@
                   "text": "Their loud claps can be confused with explosions."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             },
             {
               "id": "q6",
@@ -422,7 +437,10 @@
                   "text": "They set off to inspect the site of the plane crash."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s8"
+              ]
             },
             {
               "id": "q7",
@@ -446,7 +464,10 @@
                   "text": "Use rail service."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s10"
+              ]
             }
           ],
           "audioStartMs": 274430,
@@ -551,7 +572,10 @@
                   "text": "Why the man is so fond of using his credit card."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s4"
+              ]
             },
             {
               "id": "q9",
@@ -575,7 +599,10 @@
                   "text": "It lacks functions office work requires."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             },
             {
               "id": "q10",
@@ -599,7 +626,10 @@
                   "text": "It allows him to borrow money without paying interest for six months."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s7"
+              ]
             },
             {
               "id": "q11",
@@ -623,7 +653,10 @@
                   "text": "She regrets ignoring the woman's advice."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s8"
+              ]
             }
           ],
           "audioStartMs": 448760,
@@ -761,7 +794,10 @@
                   "text": "Home ownership and environmental protection."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -785,7 +821,10 @@
                   "text": "Only suitable for renting to the poor."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s5"
+              ]
             },
             {
               "id": "q14",
@@ -809,7 +848,10 @@
                   "text": "It doesn't appeal to average families."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s7"
+              ]
             },
             {
               "id": "q15",
@@ -833,7 +875,10 @@
                   "text": "They are vital to reducing waste worldwide."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             }
           ],
           "audioStartMs": 625550,
@@ -947,7 +992,10 @@
                   "text": "Grow up strong and healthy."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q17",
@@ -971,7 +1019,10 @@
                   "text": "Prevent them from feeling lonely."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s6"
+              ]
             },
             {
               "id": "q18",
@@ -995,7 +1046,10 @@
                   "text": "It lies in nature experiences."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s9"
+              ]
             }
           ],
           "audioStartMs": 863800,
@@ -1085,7 +1139,10 @@
                   "text": "When they find job postings visually attractive."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1109,7 +1166,10 @@
                   "text": "Various aspects of a company's workforce."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s5"
+              ]
             },
             {
               "id": "q21",
@@ -1133,7 +1193,10 @@
                   "text": "Information about diversity."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             }
           ],
           "audioStartMs": 1058990,
@@ -1235,7 +1298,10 @@
                   "text": "Surprising."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1259,7 +1325,10 @@
                   "text": "Dogs can help kids in many ways."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q24",
@@ -1283,7 +1352,10 @@
                   "text": "Kids need to be aware of the risks in playing with dogs."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s5"
+              ]
             },
             {
               "id": "q25",
@@ -1307,7 +1379,10 @@
                   "text": "Associating with dogs."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s10"
+              ]
             }
           ],
           "audioStartMs": 1216970,
@@ -1459,52 +1534,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p1-s4"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p1-s6"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p1-s7"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p1-s8"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s6"
+              ]
             }
           ]
         },
@@ -1789,61 +1894,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "According to a management expert, work-life balance is not as simple as giving equal amounts of time to work and personal life.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Research found that those who are given greater flexibility at work are less stressed and more likely to stay in their jobs.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Workers who rejected working long hours tended to make regular adjustments in order to achieve work-life balance.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Talking about work-life balance is said to be a privilege reserved for the better-off, not for those who barely make a living.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s5"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Knowing one's emotional state is of utmost importance in deciding what changes to make for a better work-life balance.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "More female professionals reported being reluctant to work overtime than their male counterparts.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Without organisational support, any personal effort to maintain work-life balance will be unsuccessful.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s4"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "The question of how to achieve work-life balance has long been the main subject of discussion among workers.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "You may not actually experience emotional wellbeing at home if you remain occupied with what happened at work.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s4"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Some researchers suggest that work-life balance is not a goal to achieve, but a process for life to be adjusted promptly.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             }
           ]
         },
@@ -1967,7 +2102,10 @@
                   "text": "It is harmful to mankind to use human-made materials."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -1991,7 +2129,10 @@
                   "text": "It is still impacted by the hit songs of the 1950s."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2015,7 +2156,10 @@
                   "text": "Cover public spaces with fruit trees and vegetable plants."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2039,7 +2183,10 @@
                   "text": "It has been popularised worldwide with the increasing influence of social media."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2063,7 +2210,10 @@
                   "text": "Enhance people's community spirit."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             }
           ]
         },
@@ -2239,7 +2389,10 @@
                   "text": "It boasted the largest number of engineering majors in 2000."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2263,7 +2416,10 @@
                   "text": "Not to lose self-confidence though constantly discouraged or unfairly treated."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2287,7 +2443,10 @@
                   "text": "Looked down upon by male colleagues."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2311,7 +2470,10 @@
                   "text": "The increase in their number."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p8-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2335,7 +2497,10 @@
                   "text": "They have proved capable of doing almost anything."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p9-s1"
+              ]
             }
           ]
         }

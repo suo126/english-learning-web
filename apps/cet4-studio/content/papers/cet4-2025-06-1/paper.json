@@ -128,7 +128,10 @@
                   "text": "By cooking it in vegetable oil."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -152,7 +155,10 @@
                   "text": "To exhibit their corn at the state's Corn Palace."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 40410,
@@ -236,7 +242,10 @@
                   "text": "Broke a number of postal collection boxes."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s4"
+              ]
             },
             {
               "id": "q4",
@@ -260,7 +269,10 @@
                   "text": "Up to fifteen years in prison."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s4"
+              ]
             }
           ],
           "audioStartMs": 160140,
@@ -350,7 +362,10 @@
                   "text": "It produces clothes affordable only to a tiny minority."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s4"
+              ]
             },
             {
               "id": "q6",
@@ -374,7 +389,10 @@
                   "text": "To urge manufacturers and consumers to reduce waste."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s6"
+              ]
             },
             {
               "id": "q7",
@@ -398,7 +416,10 @@
                   "text": "Establishing powerful regulatory bodies."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 269720,
@@ -651,7 +672,10 @@
                   "text": "The city is too big to move around easily."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s3"
+              ]
             },
             {
               "id": "q9",
@@ -675,7 +699,10 @@
                   "text": "Learning from other big cities."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s11"
+              ]
             },
             {
               "id": "q10",
@@ -699,7 +726,10 @@
                   "text": "He is going to move closer to his office."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s22"
+              ]
             },
             {
               "id": "q11",
@@ -723,7 +753,10 @@
                   "text": "Make sure the agent finds something good for her."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s26"
+              ]
             }
           ],
           "audioStartMs": 462190,
@@ -1012,7 +1045,10 @@
                   "text": "He had some plastic surgery done."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s5"
+              ]
             },
             {
               "id": "q13",
@@ -1036,7 +1072,10 @@
                   "text": "The man's good memory of his childhood."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s13"
+              ]
             },
             {
               "id": "q14",
@@ -1060,7 +1099,10 @@
                   "text": "It seemed to make up for his physical defects."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s24"
+              ]
             },
             {
               "id": "q15",
@@ -1084,7 +1126,10 @@
                   "text": "Critical."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s34"
+              ]
             }
           ],
           "audioStartMs": 650770,
@@ -1216,7 +1261,10 @@
                   "text": "Through collaboration."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s4"
+              ]
             },
             {
               "id": "q17",
@@ -1240,7 +1288,10 @@
                   "text": "With people trying to string sounds together."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             },
             {
               "id": "q18",
@@ -1264,7 +1315,10 @@
                   "text": "Making sounds helps one communicate with people they can't see."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s15"
+              ]
             }
           ],
           "audioStartMs": 863220,
@@ -1384,7 +1438,10 @@
                   "text": "Highly intelligent."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s4"
+              ]
             },
             {
               "id": "q20",
@@ -1408,7 +1465,10 @@
                   "text": "When they were seeking someone to help them."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             },
             {
               "id": "q21",
@@ -1432,7 +1492,10 @@
                   "text": "Consider the consequences."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             }
           ],
           "audioStartMs": 1038960,
@@ -1576,7 +1639,10 @@
                   "text": "Little proof of human fascination with animals."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q23",
@@ -1600,7 +1666,10 @@
                   "text": "They were hardly injured."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s4"
+              ]
             },
             {
               "id": "q24",
@@ -1624,7 +1693,10 @@
                   "text": "To show off her riches and power."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s10"
+              ]
             },
             {
               "id": "q25",
@@ -1648,7 +1720,10 @@
                   "text": "It was the first public exhibit of animals."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s14"
+              ]
             }
           ],
           "audioStartMs": 1214060,
@@ -1802,52 +1877,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             }
           ]
         },
@@ -2134,61 +2239,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "During the course of preparing for Design Ventura, teachers receive training and support while students get tutoring from designers.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s6"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "A visit to the Design Museum shop in London can reduce the designers' fears about the future supply of talents educated in Britain.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "One of Design Ventura's judges says the competition adds vigour to the standard curriculum in schools.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Enrollment in Design and Technology decreased by nearly ten percent last year in the UK.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Participation of ninth graders in Design Ventura can motivate them to choose design technology as their subject.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Design Ventura is welcomed by teachers because it helps to prove the worth of design as a school subject.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "The schools don't have to pay anything to take part in the Design Ventura competition.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Participants in Design Ventura are challenged to create sustainable and marketable products.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Students benefit from Design Ventura because they can learn about budgeting and marketing in addition to game design.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "According to an officer of the Creative Industries Federation, there is difficulty now in recruiting engineers in the UK.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             }
           ]
         },
@@ -2328,7 +2463,10 @@
                   "text": "They may cease to exist as a result of enjoying too good a life."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2352,7 +2490,10 @@
                   "text": "The increased panda population is attributed to the fragmentation of their habitat."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2376,7 +2517,10 @@
                   "text": "Their environment for survival has been continuously worsening."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2400,7 +2544,10 @@
                   "text": "It can be used to locate the right spot for pandas."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2424,7 +2571,10 @@
                   "text": "Show the complexity of interactions between humans and animals."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p7-s1"
+              ]
             }
           ]
         },
@@ -2576,7 +2726,10 @@
                   "text": "They are bound to excel effortlessly."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2600,7 +2753,10 @@
                   "text": "It is a guarantee for real success in life."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2624,7 +2780,10 @@
                   "text": "They will find themselves lacking in all the skills they need."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s3"
+              ]
             },
             {
               "id": "q54",
@@ -2648,7 +2807,10 @@
                   "text": "It lets us reconsider the goals to achieve."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             },
             {
               "id": "q55",
@@ -2672,7 +2834,10 @@
                   "text": "We can never expect to reach our goals without passion."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s6"
+              ]
             }
           ]
         }

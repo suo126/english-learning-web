@@ -116,7 +116,10 @@
                   "text": "Because of the collapse of the three-story building."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s7"
+              ]
             },
             {
               "id": "q2",
@@ -140,7 +143,10 @@
                   "text": "Checking town records for the property developer."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 37550,
@@ -254,7 +260,10 @@
                   "text": "It is linked with older adults' symptoms of depression."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s3"
+              ]
             },
             {
               "id": "q4",
@@ -278,7 +287,10 @@
                   "text": "It was insignificant."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s8"
+              ]
             }
           ],
           "audioStartMs": 159240,
@@ -380,7 +392,10 @@
                   "text": "It has done better than naturally born dogs."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             },
             {
               "id": "q6",
@@ -404,7 +419,10 @@
                   "text": "To reduce their training time."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s6"
+              ]
             },
             {
               "id": "q7",
@@ -428,7 +446,10 @@
                   "text": "The technology is too expensive."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s8"
+              ]
             }
           ],
           "audioStartMs": 276550,
@@ -615,7 +636,10 @@
                   "text": "He watched a TV series based on it."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             },
             {
               "id": "q9",
@@ -639,7 +663,10 @@
                   "text": "His name."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             },
             {
               "id": "q10",
@@ -663,7 +690,10 @@
                   "text": "Read more reference books."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s12"
+              ]
             },
             {
               "id": "q11",
@@ -687,7 +717,10 @@
                   "text": "Check to see when the show starts."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s17"
+              ]
             }
           ],
           "audioStartMs": 459170,
@@ -870,7 +903,10 @@
                   "text": "To seek the man's help with her work on the farm."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -894,7 +930,10 @@
                   "text": "Organisers."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s7"
+              ]
             },
             {
               "id": "q14",
@@ -918,7 +957,10 @@
                   "text": "The deadline for application."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s10"
+              ]
             },
             {
               "id": "q15",
@@ -942,7 +984,10 @@
                   "text": "The organiser's address."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s18"
+              ]
             }
           ],
           "audioStartMs": 644660,
@@ -1056,7 +1101,10 @@
                   "text": "People have more time during the summer."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q17",
@@ -1080,7 +1128,10 @@
                   "text": "It has created conflicts among campers."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             },
             {
               "id": "q18",
@@ -1104,7 +1155,10 @@
                   "text": "Ask for permission from authorities."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s11"
+              ]
             }
           ],
           "audioStartMs": 853920,
@@ -1218,7 +1272,10 @@
                   "text": "They resemble alarmingly large snakes."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             },
             {
               "id": "q20",
@@ -1242,7 +1299,10 @@
                   "text": "Swimming along in seasonal floods."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s8"
+              ]
             },
             {
               "id": "q21",
@@ -1266,7 +1326,10 @@
                   "text": "It has been abandoned as a battleground for male dolphins."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s12"
+              ]
             }
           ],
           "audioStartMs": 1017560,
@@ -1386,7 +1449,10 @@
                   "text": "Most early adults cannot sustain their lifestyles without parental support."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1410,7 +1476,10 @@
                   "text": "It hinders them from getting ahead."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s4"
+              ]
             },
             {
               "id": "q24",
@@ -1434,7 +1503,10 @@
                   "text": "It defines adulthood."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q25",
@@ -1458,7 +1530,10 @@
                   "text": "Emergency expenses."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s10"
+              ]
             }
           ],
           "audioStartMs": 1193540,
@@ -1604,52 +1679,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             }
           ]
         },
@@ -1980,61 +2085,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Some people view socializing at the workplace as a chance to develop personal relationships.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "As ordinary American workers' average hourly pay had decreased despite increasing productivity, they had to work just as many hours as before to keep their living standards.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s5"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "American workers' average weekly working time has not changed for nearly half a century.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s2"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Friedman believes inequality in the U.S. largely explains why increasing productivity has not resulted in reduced working hours.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Many economists assume people's thirst for material things has prevented them from enjoying more leisure time.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "An economist's prediction about a shorter average working week seemed to be correct for a time in the 20th century.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s5"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "In the U.S. labor market, the primary concern of people with less schooling and fewer skills is to secure any employment even if it is low-paid.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s5"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Keynes was right in predicting that technology would make the economy much more productive.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Many of the highest earners have a keen interest in and love for what they are doing.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "According to Keynes, there would be a shorter working week with everyone's standard of living continuing to rise.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             }
           ]
         },
@@ -2155,7 +2290,10 @@
                   "text": "We should care about other people's view as much as they care about our own."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2179,7 +2317,10 @@
                   "text": "Our sense of self will be sharpened and enhanced."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2203,7 +2344,10 @@
                   "text": "Our early childhood fear of being deserted."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2227,7 +2371,10 @@
                   "text": "Strengthen our power of imagination."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2251,7 +2398,10 @@
                   "text": "Love ourselves as we are."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s2"
+              ]
             }
           ]
         },
@@ -2396,7 +2546,10 @@
                   "text": "They are likely to have mental health issues."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s2"
+              ]
             },
             {
               "id": "q52",
@@ -2420,7 +2573,10 @@
                   "text": "Brains forge connections under new conditions."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q53",
@@ -2444,7 +2600,10 @@
                   "text": "Approaching everyday tasks in novel ways."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q54",
@@ -2468,7 +2627,10 @@
                   "text": "Boosting immunity to serious mental diseases."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s3"
+              ]
             },
             {
               "id": "q55",
@@ -2492,7 +2654,10 @@
                   "text": "Learning new tricks should not be confined to old dogs only."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s5"
+              ]
             }
           ]
         }

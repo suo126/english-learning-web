@@ -164,52 +164,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p3-s6"
+              ]
             }
           ]
         },
@@ -520,61 +550,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Fraudsters often steal villa-booking information from authentic holiday websites.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Fraudsters keep changing their bank accounts to avoid being tracked.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "It is suggested that people not going on the holiday might help detect website frauds.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s4"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "More and more British holidaymakers find the seaside villas they booked online actually nonexistent.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "By checking an agent's name online before booking a villa, holidaymakers can avoid falling into traps.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Fraudsters are difficult to identify, according to an online safety expert.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Holidaymakers have been alerted to the frequent occurrence of online villa-booking frauds.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "It is holidaymakers that can protect themselves from falling victim to frauds.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Holidaymakers are advised not to make payments by bank transfer.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s6"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Fraudsters advertise their villas at reasonable prices so as not to be suspected.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             }
           ]
         },
@@ -703,7 +763,10 @@
                   "text": "Employees spend much of their work time on it."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q47",
@@ -727,7 +790,10 @@
                   "text": "It affects employers' decision-making."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s3"
+              ]
             },
             {
               "id": "q48",
@@ -751,7 +817,10 @@
                   "text": "It is hard to measure when employees interact with outsiders."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q49",
@@ -775,7 +844,10 @@
                   "text": "Many of them ended with lower productivity."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q50",
@@ -799,7 +871,10 @@
                   "text": "Encourage employees to increase their visibility on social media."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s2"
+              ]
             }
           ]
         },
@@ -930,7 +1005,10 @@
                   "text": "Lack of qualified teachers."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -954,7 +1032,10 @@
                   "text": "Cultivating relationships with peers and teachers."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s5"
+              ]
             },
             {
               "id": "q53",
@@ -978,7 +1059,10 @@
                   "text": "It may revolutionize classroom teaching"
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1002,7 +1086,10 @@
                   "text": "Prepare students to be competitive in the future."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s6"
+              ]
             },
             {
               "id": "q55",
@@ -1026,7 +1113,10 @@
                   "text": "It cannot cater to personal needs."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             }
           ]
         }

@@ -163,52 +163,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p3-s5"
+              ]
             }
           ]
         },
@@ -457,61 +487,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "The age-long mystery has now been resolved as to how phantom traffic jams are caused.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "It is possible to nearly double the hourly throughput per lane by adopting bilateral control.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "According to Horn, drivers making constant adjustments for equal spacing between cars in a flow of traffic can help reduce phantom traffic jams.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Before systems for bilateral control are installed, drivers should not follow the car in front too closely so as to reduce phantom traffic jams.",
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-b-pN-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Horn said with some simple modifications to the existing equipment in new vehicles, their spacing bilateral control could be accomplished.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Drivers caught up in phantom traffic jams are likely to think an accident has happened or some construction is going on.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Two sets of sensors would be used to help drivers determine the distances between cars.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Solving the problem of phantom jams could save America billions of dollars every year.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "In a phantom traffic jam, the cars in the same lane slow down one after another, creating a wave-like effect.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Horn has found that certain creatures use strategies similar to bilateral control to avoid hitting each other while moving in dense crowds.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s1"
+              ]
             }
           ]
         },
@@ -657,7 +717,10 @@
                   "text": "It expects every individual to look their very best."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q47",
@@ -681,7 +744,10 @@
                   "text": "They feel much of their precious time, energy and resources is wasted."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s2"
+              ]
             },
             {
               "id": "q48",
@@ -705,7 +771,10 @@
                   "text": "It may do as much harm as good."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q49",
@@ -729,7 +798,10 @@
                   "text": "Frequent interaction."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q50",
@@ -753,7 +825,10 @@
                   "text": "We will be discouraged from revealing our true selves."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p7-s1"
+              ]
             }
           ]
         },
@@ -895,7 +970,10 @@
                   "text": "A noticeable surge in their varieties."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q52",
@@ -919,7 +997,10 @@
                   "text": "Most of them eat meatless meat to protect the environment."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s3"
+              ]
             },
             {
               "id": "q53",
@@ -943,7 +1024,10 @@
                   "text": "Most of them are sold as true fake meat."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q54",
@@ -967,7 +1051,10 @@
                   "text": "It reduces various health risks posed by meat consumption."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q55",
@@ -991,7 +1078,10 @@
                   "text": "New generations of alternate meat."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s3"
+              ]
             }
           ]
         }

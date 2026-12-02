@@ -120,7 +120,10 @@
                   "text": "An important initiative to permit tourists to visit Africa without a visa."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s7"
+              ]
             },
             {
               "id": "q2",
@@ -144,7 +147,10 @@
                   "text": "It will allow Africans to play a bigger role in world trade."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s11"
+              ]
             }
           ],
           "audioStartMs": 37260,
@@ -246,7 +252,10 @@
                   "text": "Pumping carbon dioxide underground to form stone."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -270,7 +279,10 @@
                   "text": "Enormous cost of energy."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s9"
+              ]
             }
           ],
           "audioStartMs": 154850,
@@ -360,7 +372,10 @@
                   "text": "It is ninety grams daily on average."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s2"
+              ]
             },
             {
               "id": "q6",
@@ -384,7 +399,10 @@
                   "text": "They favor diets lower in calories."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s4"
+              ]
             },
             {
               "id": "q7",
@@ -408,7 +426,10 @@
                   "text": "They put jam instead of butter on bread."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 282970,
@@ -655,7 +676,10 @@
                   "text": "Around lunch time."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             },
             {
               "id": "q9",
@@ -679,7 +703,10 @@
                   "text": "One seat near the exit."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s16"
+              ]
             },
             {
               "id": "q10",
@@ -703,7 +730,10 @@
                   "text": "In the waiting room."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s26"
+              ]
             },
             {
               "id": "q11",
@@ -727,7 +757,10 @@
                   "text": "Give the ticket to the train guard."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s27"
+              ]
             }
           ],
           "audioStartMs": 465520,
@@ -965,7 +998,10 @@
                   "text": "They have adapted to meet fashion changes."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             },
             {
               "id": "q13",
@@ -989,7 +1025,10 @@
                   "text": "It is located next to a hat factory."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s18"
+              ]
             },
             {
               "id": "q14",
@@ -1013,7 +1052,10 @@
                   "text": "They don't go to movie theatres often."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s20"
+              ]
             },
             {
               "id": "q15",
@@ -1037,7 +1079,10 @@
                   "text": "They have an English translation on the screen."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s25"
+              ]
             }
           ],
           "audioStartMs": 640220,
@@ -1169,7 +1214,10 @@
                   "text": "She regards smartphones as a distraction."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s4"
+              ]
             },
             {
               "id": "q17",
@@ -1193,7 +1241,10 @@
                   "text": "To cultivate children's good study habits."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s8"
+              ]
             },
             {
               "id": "q18",
@@ -1217,7 +1268,10 @@
                   "text": "Learn to use the internet for research."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s12"
+              ]
             }
           ],
           "audioStartMs": 853200,
@@ -1325,7 +1379,10 @@
                   "text": "By helping her brother wash windows."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1349,7 +1406,10 @@
                   "text": "She ordered a more expensive doll instead."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             },
             {
               "id": "q21",
@@ -1373,7 +1433,10 @@
                   "text": "They discussed where to keep them."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             }
           ],
           "audioStartMs": 1022420,
@@ -1505,7 +1568,10 @@
                   "text": "The relationship with classmates."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             },
             {
               "id": "q23",
@@ -1529,7 +1595,10 @@
                   "text": "To offer constructive suggestions for making educational policies."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q24",
@@ -1553,7 +1622,10 @@
                   "text": "High-school students."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s11"
+              ]
             },
             {
               "id": "q25",
@@ -1577,7 +1649,10 @@
                   "text": "Self-confidence."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s15"
+              ]
             }
           ],
           "audioStartMs": 1181980,
@@ -1773,52 +1848,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p7-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p8-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p8-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p8-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p9-s2"
+              ]
             }
           ]
         },
@@ -2115,61 +2220,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Many people today still find name hyphenation upon marriage unacceptable.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "As a compromise, a bride will in most cases adopt a name that combines the couple's last names.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "The bride should consider adopting her groom's last name whether he feels strongly about it or not.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Making preparations for marriage causes a lot of stress.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s4"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Hyphenating the last names could be a win-win solution should arguments arise about what name to adopt upon marriage.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s6"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "It used to be considered socially unacceptable for a bride to retain her maiden name.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "The bride who adopts a hyphenated last name after marriage can maintain connections with their past achievements.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s6"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Hyphenating names allows the bride to preserve her own identity while respecting tradition.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s4"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "No matter what name the bride adopts, it is most important that the newlyweds truly love each other.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Legally speaking, the bride is free to choose whatever name she prefers.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s2"
+              ]
             }
           ]
         },
@@ -2314,7 +2449,10 @@
                   "text": "They can differ in their personalities."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s4"
+              ]
             },
             {
               "id": "q47",
@@ -2338,7 +2476,10 @@
                   "text": "Too much concern about their work"
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s2"
+              ]
             },
             {
               "id": "q48",
@@ -2362,7 +2503,10 @@
                   "text": "They may get offended."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             },
             {
               "id": "q49",
@@ -2386,7 +2530,10 @@
                   "text": "They may experience a lot of emotional stress."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2410,7 +2557,10 @@
                   "text": "They take less time to get things done."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             }
           ]
         },
@@ -2542,7 +2692,10 @@
                   "text": "To help them to meet new employment standards."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s4"
+              ]
             },
             {
               "id": "q52",
@@ -2566,7 +2719,10 @@
                   "text": "It supplies refugees with a great variety of job opportunities."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q53",
@@ -2590,7 +2746,10 @@
                   "text": "Refugees find it more difficult to get a job."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2614,7 +2773,10 @@
                   "text": "Difference in teaching platforms."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s4"
+              ]
             },
             {
               "id": "q55",
@@ -2638,7 +2800,10 @@
                   "text": "They provided the most needed vocational skills."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             }
           ]
         }

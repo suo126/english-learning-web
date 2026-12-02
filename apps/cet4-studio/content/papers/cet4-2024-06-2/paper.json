@@ -98,7 +98,10 @@
                   "text": "Its captain got slightly injured during the forced landing."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -122,7 +125,10 @@
                   "text": "Contented."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s5"
+              ]
             }
           ],
           "audioStartMs": 39060,
@@ -212,7 +218,10 @@
                   "text": "He finally disappeared six days ago."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -236,7 +245,10 @@
                   "text": "Frustrated."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s5"
+              ]
             }
           ],
           "audioStartMs": 147530,
@@ -338,7 +350,10 @@
                   "text": "It is giving rise to safety concerns."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             },
             {
               "id": "q6",
@@ -362,7 +377,10 @@
                   "text": "Give way to automobiles at all times."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -386,7 +404,10 @@
                   "text": "To reduce the city's air pollution."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 262780,
@@ -566,7 +587,10 @@
                   "text": "Talk about it openly."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s2"
+              ]
             },
             {
               "id": "q9",
@@ -590,7 +614,10 @@
                   "text": "By visiting discount stores."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s6"
+              ]
             },
             {
               "id": "q10",
@@ -614,7 +641,10 @@
                   "text": "Urging kids to deposit some of their gift money."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s8"
+              ]
             },
             {
               "id": "q11",
@@ -638,7 +668,10 @@
                   "text": "The necessity of saving into a pension."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s17"
+              ]
             }
           ],
           "audioStartMs": 442780,
@@ -839,7 +872,10 @@
                   "text": "He has worked in several banks."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s2"
+              ]
             },
             {
               "id": "q13",
@@ -863,7 +899,10 @@
                   "text": "The man's proposals to solve economic problems."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s9"
+              ]
             },
             {
               "id": "q14",
@@ -887,7 +926,10 @@
                   "text": "To provide remedies for students' poor performance."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s11"
+              ]
             },
             {
               "id": "q15",
@@ -911,7 +953,10 @@
                   "text": "Raising taxes."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             }
           ],
           "audioStartMs": 633740,
@@ -1067,7 +1112,10 @@
                   "text": "To help busy people to sort out their priorities."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s10"
+              ]
             },
             {
               "id": "q17",
@@ -1091,7 +1139,10 @@
                   "text": "Respond as most busy people do."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s17"
+              ]
             },
             {
               "id": "q18",
@@ -1115,7 +1166,10 @@
                   "text": "To tell others a complete lie about their inability."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s18"
+              ]
             }
           ],
           "audioStartMs": 868280,
@@ -1247,7 +1301,10 @@
                   "text": "They should cover so many different types."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s4"
+              ]
             },
             {
               "id": "q20",
@@ -1271,7 +1328,10 @@
                   "text": "To enjoy the sports to the full."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             },
             {
               "id": "q21",
@@ -1295,7 +1355,10 @@
                   "text": "By enabling us to get an all-over workout."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             }
           ],
           "audioStartMs": 1032150,
@@ -1415,7 +1478,10 @@
                   "text": "It is vital."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q23",
@@ -1439,7 +1505,10 @@
                   "text": "To maintain workplace harmony."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q24",
@@ -1463,7 +1532,10 @@
                   "text": "It facilitates policy-making."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s9"
+              ]
             },
             {
               "id": "q25",
@@ -1487,7 +1559,10 @@
                   "text": "A healthy mentality."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s11"
+              ]
             }
           ],
           "audioStartMs": 1208540,
@@ -1640,52 +1715,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p3-s5"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s5"
+              ]
             }
           ]
         },
@@ -1964,61 +2069,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Our brains are genetically determined to satisfy immediate desires.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s3"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Taken in a practical way, saving for post-work years is like giving money away to others.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Research found that, as regards achievement of one's goals, it is important to focus more on enjoying the process than the long-term benefits.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Regarding our future selves as still being ourselves will help us make better long-term decisions.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s3"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Savings rates in America have dropped in recent decades even though people's life expectancy has increased.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s4"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Researchers found that enjoyment rather than importance enabled people to persist in their goals.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s5"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "When making decisions, we give priority to our current frame of mind without thinking much of the consequences.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s5"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "People ate more of a healthy food when they focused on its good taste instead of its long-term benefits.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "As was expected, when people thought of their present selves, their brains were observed to become more active.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Researchers found that participants who saw the images of their aged selves would save more for their later years than those who didn't.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s4"
+              ]
             }
           ]
         },
@@ -2163,7 +2298,10 @@
                   "text": "Aim at success determinedly."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2187,7 +2325,10 @@
                   "text": "By self-discipline."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q48",
@@ -2211,7 +2352,10 @@
                   "text": "Foreseeing the desired outcome it will yield."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             },
             {
               "id": "q49",
@@ -2235,7 +2379,10 @@
                   "text": "By allowing us to avoid taking risks."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2259,7 +2406,10 @@
                   "text": "Self-control only brings about small benefits."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             }
           ]
         },
@@ -2414,7 +2564,10 @@
                   "text": "Its funding."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s4"
+              ]
             },
             {
               "id": "q52",
@@ -2438,7 +2591,10 @@
                   "text": "They have no means for large-scale research."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s8"
+              ]
             },
             {
               "id": "q53",
@@ -2462,7 +2618,10 @@
                   "text": "They would be strictly supervised"
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2486,7 +2645,10 @@
                   "text": "They reap the most benefits from scientific research."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2510,7 +2672,10 @@
                   "text": "Its hidden biases should be identified independently."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s7"
+              ]
             }
           ]
         }

@@ -54,6 +54,10 @@ export const vocabEntries = sqliteTable("vocab_entries", {
   unitId: text("unit_id"),
   note: text("note").notNull().default(""),
   mastered: integer("mastered").notNull().default(0),
+  reviewCount: integer("review_count").notNull().default(0),
+  easeFactor: real("ease_factor").notNull().default(2.5),
+  intervalDays: integer("interval_days").notNull().default(0),
+  nextReviewAt: text("next_review_at"),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });

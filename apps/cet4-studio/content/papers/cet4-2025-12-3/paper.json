@@ -160,52 +160,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             }
           ]
         },
@@ -536,61 +566,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Hiring managers believe unemployed workers over 45 lack good skills and are less adaptable.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Switching to a new career is difficult and getting reemployed after a layoff is even tougher.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "People from poor neighborhoods tend to have the least interest in retraining.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Hiring managers who are not yet 45 years old seem unwilling to hire people their senior.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s3"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Some analysts find age 45+ jobless workers are most likely to be unemployed for more than a year.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "People who had succeeded in career change after 45 told a nonprofit organization they owed a great deal to the education and training they had received.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s7"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Older workers who actively pursue more education and training have a good chance of being hired.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "A new study finds that more education and training helps midcareer individuals find a new job.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Owing to the internet, it is now more convenient than ever to receive training in new skills.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s5"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "People over 45 stimulated by training suffer shorter periods of unemployment, get more job offers and have greater satisfaction in them.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             }
           ]
         },
@@ -734,7 +794,10 @@
                   "text": "It was established as a three-star Michelin restaurant in 2011."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -758,7 +821,10 @@
                   "text": "To strive for the three-star Michelin rating."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -782,7 +848,10 @@
                   "text": "It would prove a right step to take in today's catering business."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q49",
@@ -806,7 +875,10 @@
                   "text": "It is an effort to transform the restaurant into a luxury one."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q50",
@@ -830,7 +902,10 @@
                   "text": "An explicit recognition of the rising importance of restaurants serving vegan foods."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             }
           ]
         },
@@ -980,7 +1055,10 @@
                   "text": "Weighing the consequences they have."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -1004,7 +1082,10 @@
                   "text": "Those looking for traits determined by a single gene."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q53",
@@ -1028,7 +1109,10 @@
                   "text": "They cannot tell apart the impact of lifestyle and that of the environment."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1052,7 +1136,10 @@
                   "text": "The enormous work to identify the hundreds of genes involved."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s1"
+              ]
             },
             {
               "id": "q55",
@@ -1076,7 +1163,10 @@
                   "text": "They do not make any sense at present."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s1"
+              ]
             }
           ]
         }

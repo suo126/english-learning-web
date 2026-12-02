@@ -166,52 +166,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p6-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p6-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p6-s2"
+              ]
             }
           ]
         },
@@ -538,61 +568,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Being a close loser could greatly motivate one to persevere in their research.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Grant awarders tend to favor researchers already recognized in their respective fields.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Suffering early setbacks might help people improve their job performance.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s6"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Research by social scientists on the effects of career setbacks has produced contradictory findings.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "It is not in the best interest of taxpayers to keep giving money to narrow winners.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Scientists who persisted in research without receiving a grant made greater achievements than those who got one with luck, as suggested in one study.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "A research paper rejected by one journal may get accepted by another.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "According to one recent study, narrow winners of research grants had better chances to be promoted to professors.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "One researcher suggests it might be more fruitful to distribute grants on a relatively equal basis.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s4"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Minor setbacks in their early career may have a strong negative effect on the career of close losers.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s2"
+              ]
             }
           ]
         },
@@ -728,7 +788,10 @@
                   "text": "It does harm to one's mental health."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s4"
+              ]
             },
             {
               "id": "q47",
@@ -752,7 +815,10 @@
                   "text": "A feeling to be validated."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q48",
@@ -776,7 +842,10 @@
                   "text": "It may make people feel that they ought to fit in with the outside world."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q49",
@@ -800,7 +869,10 @@
                   "text": "Participate in online discussions."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q50",
@@ -824,7 +896,10 @@
                   "text": "Devote themselves to a worthy cause."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             }
           ]
         },
@@ -982,7 +1057,10 @@
                   "text": "Most people did not include snacks when reporting their calorie intake."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q52",
@@ -1006,7 +1084,10 @@
                   "text": "Calorie consumption is linked to the amount of snacks one eats."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q53",
@@ -1030,7 +1111,10 @@
                   "text": "They have difficulty recalling what they have eaten."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s4"
+              ]
             },
             {
               "id": "q54",
@@ -1054,7 +1138,10 @@
                   "text": "People's changing diet over the years."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s2"
+              ]
             },
             {
               "id": "q55",
@@ -1078,7 +1165,10 @@
                   "text": "See that people don't stick to the same diet."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s3"
+              ]
             }
           ]
         }

@@ -160,52 +160,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             }
           ]
         },
@@ -552,61 +582,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "A behavior that does not conform to social norms may be described as being deviant.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Various experiments found that participants who cheated in the initial task performed better in the creativity test.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s1"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "People may be simply considered evil if their behaviors are morally unacceptable to us.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s4"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "The research published by two scientists was intended to examine the relationship between dishonesty and creativity.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "The author's lectures sparked lively discussions in his class.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "The researchers tested the participants' creativity by asking them to play a word game.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "It is time we realized that deviance may be capable of doing both good and harm to individuals and society.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s8"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "The reasons for people's evil behaviors can be explained in more ways than one.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s6"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "The math task in one experiment was designed to test participants' tendency to cheat.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Some creative ideas have turned out to do harm to human society.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s4"
+              ]
             }
           ]
         },
@@ -754,7 +814,10 @@
                   "text": "Shifting people's perspective on aging."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q47",
@@ -778,7 +841,10 @@
                   "text": "He felt disappointed working in the environment."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -802,7 +868,10 @@
                   "text": "He acted in violation of the state law."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q49",
@@ -826,7 +895,10 @@
                   "text": "Residences for seniors should be run independently."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s3"
+              ]
             },
             {
               "id": "q50",
@@ -850,7 +922,10 @@
                   "text": "It is winning approval from the government."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             }
           ]
         },
@@ -1014,7 +1089,10 @@
                   "text": "There is no consensus on what high-quality diets are."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -1038,7 +1116,10 @@
                   "text": "Designing education programs and initiatives on public health."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q53",
@@ -1062,7 +1143,10 @@
                   "text": "They do not lack food knowledge or budgeting skills."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1086,7 +1170,10 @@
                   "text": "Taking more effective measures to increase food supplies."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             },
             {
               "id": "q55",
@@ -1110,7 +1197,10 @@
                   "text": "Change their eating habits and consumption patterns."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p8-s2"
+              ]
             }
           ]
         }

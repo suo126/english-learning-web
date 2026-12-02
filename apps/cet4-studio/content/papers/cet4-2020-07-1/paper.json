@@ -118,7 +118,10 @@
                   "text": "Prepare enough food and drink."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s4"
+              ]
             },
             {
               "id": "q2",
@@ -142,7 +145,10 @@
                   "text": "Take a train home."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 36200,
@@ -226,7 +232,10 @@
                   "text": "There are 200 species of birds in Romania's wetlands."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -250,7 +259,10 @@
                   "text": "Prohibit fishing in the next 10 years."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s7"
+              ]
             }
           ],
           "audioStartMs": 173450,
@@ -394,7 +406,10 @@
                   "text": "He gave a performance in the auditorium."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s6"
+              ]
             },
             {
               "id": "q6",
@@ -418,7 +433,10 @@
                   "text": "Where he was."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             },
             {
               "id": "q7",
@@ -442,7 +460,10 @@
                   "text": "His parents wore caps and gowns."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s16"
+              ]
             }
           ],
           "audioStartMs": 288580,
@@ -631,7 +652,10 @@
                   "text": "Longer working hours."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s2"
+              ]
             },
             {
               "id": "q9",
@@ -655,7 +679,10 @@
                   "text": "It lacks the materials he needs."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s9"
+              ]
             },
             {
               "id": "q10",
@@ -679,7 +706,10 @@
                   "text": "The comfortable working conditions."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s12"
+              ]
             },
             {
               "id": "q11",
@@ -703,7 +733,10 @@
                   "text": "People of two occupy a table for six."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s15"
+              ]
             }
           ],
           "audioStartMs": 481740,
@@ -885,7 +918,10 @@
                   "text": "She's received a job offer from another company."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -909,7 +945,10 @@
                   "text": "They will be given hiring priority."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             },
             {
               "id": "q14",
@@ -933,7 +972,10 @@
                   "text": "She might not gain more experience."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             },
             {
               "id": "q15",
@@ -957,7 +999,10 @@
                   "text": "Opportunity."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s17"
+              ]
             }
           ],
           "audioStartMs": 678520,
@@ -1083,7 +1128,10 @@
                   "text": "It's the most comfortable state."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             },
             {
               "id": "q17",
@@ -1107,7 +1155,10 @@
                   "text": "To seek advice from others."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s8"
+              ]
             },
             {
               "id": "q18",
@@ -1131,7 +1182,10 @@
                   "text": "It helps us take care of problems more efficiently."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s12"
+              ]
             }
           ],
           "audioStartMs": 895950,
@@ -1311,7 +1365,10 @@
                   "text": "He usually works very late."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1335,7 +1392,10 @@
                   "text": "His parents would move into his new house."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             },
             {
               "id": "q21",
@@ -1359,7 +1419,10 @@
                   "text": "He was required to work on Friday night."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s17"
+              ]
             }
           ],
           "audioStartMs": 1059600,
@@ -1449,7 +1512,10 @@
                   "text": "By scanning people's brains."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q23",
@@ -1473,7 +1539,10 @@
                   "text": "Surfing the Internet."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s4"
+              ]
             },
             {
               "id": "q24",
@@ -1497,7 +1566,10 @@
                   "text": "Television watching is beneficial to Alzheimer's patients."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s6"
+              ]
             },
             {
               "id": "q25",
@@ -1521,7 +1593,10 @@
                   "text": "Take more physical exercise."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             }
           ],
           "audioStartMs": 1240990,
@@ -1685,52 +1760,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p5-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p6-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p6-s2"
+              ]
             }
           ]
         },
@@ -2075,61 +2180,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Cooking benefits people in many ways and enables them to connect with one another.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Abundant information about cooking is available either online or on TV.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Young people do less cooking at home than the elderly these days.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Cooking skills can be improved with practice.",
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-b-pO-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "In the mid-20th century, most families ate dinner at home instead of eating out.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Even those short of time or money should be encouraged to cook for themselves and their family.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s3"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Eating food not cooked by ourselves can cause serious consequences.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "To eat well and still save money, people should buy fresh food and cook it themselves.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "We get a fairly large portion of calories from fast food and snacks.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "The popularity of TV led to the popularity of frozen food.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             }
           ]
         },
@@ -2267,7 +2402,10 @@
                   "text": "It is changing in style."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2291,7 +2429,10 @@
                   "text": "Via cash register."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s6"
+              ]
             },
             {
               "id": "q48",
@@ -2315,7 +2456,10 @@
                   "text": "Spending money is so fast and easy."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s4"
+              ]
             },
             {
               "id": "q49",
@@ -2339,7 +2483,10 @@
                   "text": "It is the concern of contemporary economists."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q50",
@@ -2363,7 +2510,10 @@
                   "text": "He feels insecure in the ever-changing modern world."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s6"
+              ]
             }
           ]
         },
@@ -2483,7 +2633,10 @@
                   "text": "Dreaming about things being learned disturbs one's sleep."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q52",
@@ -2507,7 +2660,10 @@
                   "text": "The brain once again experiences the learning activities of the day."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2531,7 +2687,10 @@
                   "text": "It classifies information and places it in different files."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2555,7 +2714,10 @@
                   "text": "Thinking about the odds of dreaming about the material."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2579,7 +2741,10 @@
                   "text": "Taking a nap after learning can help you find the way through the maze."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s3"
+              ]
             }
           ]
         }

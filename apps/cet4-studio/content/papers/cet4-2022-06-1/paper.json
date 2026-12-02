@@ -150,7 +150,10 @@
                   "text": "It ran for as long as some thirty years."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -174,7 +177,10 @@
                   "text": "Forming the habit of exercising regularly."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s13"
+              ]
             }
           ],
           "audioStartMs": 39360,
@@ -270,7 +276,10 @@
                   "text": "He found two 17th-century oil paintings."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -294,7 +303,10 @@
                   "text": "They came from the same artist."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s4"
+              ]
             }
           ],
           "audioStartMs": 177310,
@@ -408,7 +420,10 @@
                   "text": "Flee from the threat of bears."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -432,7 +447,10 @@
                   "text": "She works in childcare services."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -456,7 +474,10 @@
                   "text": "She was finally rescued by her relatives."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s11"
+              ]
             }
           ],
           "audioStartMs": 292210,
@@ -720,7 +741,10 @@
                   "text": "She has a truly amazing appearance."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s8"
+              ]
             },
             {
               "id": "q9",
@@ -744,7 +768,10 @@
                   "text": "It was named by European settlers."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s13"
+              ]
             },
             {
               "id": "q10",
@@ -768,7 +795,10 @@
                   "text": "She speaks several languages."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             },
             {
               "id": "q11",
@@ -792,7 +822,10 @@
                   "text": "It is more popular than football."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s21"
+              ]
             }
           ],
           "audioStartMs": 486200,
@@ -1003,7 +1036,10 @@
                   "text": "Take stress-relief sessions."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s4"
+              ]
             },
             {
               "id": "q13",
@@ -1027,7 +1063,10 @@
                   "text": "He has difficulty taking notes quickly."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s8"
+              ]
             },
             {
               "id": "q14",
@@ -1051,7 +1090,10 @@
                   "text": "A logical learner."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s13"
+              ]
             },
             {
               "id": "q15",
@@ -1075,7 +1117,10 @@
                   "text": "Organize them into a well-connected story."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s21"
+              ]
             }
           ],
           "audioStartMs": 683820,
@@ -1177,7 +1222,10 @@
                   "text": "It is a moral principle to guide people's behavior."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1201,7 +1249,10 @@
                   "text": "It fails to consider the complexity of human relationships."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s6"
+              ]
             },
             {
               "id": "q18",
@@ -1225,7 +1276,10 @@
                   "text": "Observing the golden rule is the first step to becoming a responsible citizen."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             }
           ],
           "audioStartMs": 937460,
@@ -1355,7 +1409,10 @@
                   "text": "They have not quite grasped the concept of diversity."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1379,7 +1436,10 @@
                   "text": "Innovative ideas and solutions resulting from diversity."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s4"
+              ]
             },
             {
               "id": "q21",
@@ -1403,7 +1463,10 @@
                   "text": "Doubts about the practicability of diversity are gradually disappearing."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             }
           ],
           "audioStartMs": 1115450,
@@ -1517,7 +1580,10 @@
                   "text": "Using different forms of communication appropriately."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             },
             {
               "id": "q23",
@@ -1541,7 +1607,10 @@
                   "text": "They are to be confirmed in written form."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s5"
+              ]
             },
             {
               "id": "q24",
@@ -1565,7 +1634,10 @@
                   "text": "It has seen a decline in verbal agreements."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q25",
@@ -1589,7 +1661,10 @@
                   "text": "Its terms may not be strictly binding."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s8"
+              ]
             }
           ],
           "audioStartMs": 1312320,
@@ -1730,52 +1805,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p1-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             }
           ]
         },
@@ -2122,61 +2227,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Clues about the culture of a company can be found on its website.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s4"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "It can be difficult to know the real situation in a company until you become part of it.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "It is impossible for a job applicant to have every expectation met.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Simply by reading its description, the author found the job offered ideal.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Job applicants are advised to make a written list of their likes and dislikes in their previous employment.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "At the end of an interview, a job applicant should seize the opportunity to get answers to their urgent questions.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "To begin with, job applicants should be clear what they expect from their future employer.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Job applicants should read with a critical eye what is written about a company on the website.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Job satisfaction has a lot to do with company culture.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "A chat with an insider of a company can give job applicants very useful information when they prepare for an interview.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             }
           ]
         },
@@ -2323,7 +2458,10 @@
                   "text": "They rarely fulfil the course requirements."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2347,7 +2485,10 @@
                   "text": "They are given to accommodate students' needs."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2371,7 +2512,10 @@
                   "text": "They provide little chance for students to build relationships with each other"
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s5"
+              ]
             },
             {
               "id": "q49",
@@ -2395,7 +2539,10 @@
                   "text": "Schools with limited resources will be at a disadvantage."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p8-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2419,7 +2566,10 @@
                   "text": "Cultivation of analytical thinking ability."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p8-s2"
+              ]
             }
           ]
         },
@@ -2542,7 +2692,10 @@
                   "text": "Prevent information from being used incorrectly by the public."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s4"
+              ]
             },
             {
               "id": "q52",
@@ -2566,7 +2719,10 @@
                   "text": "It might prevent medical scientists reaching consensus."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2590,7 +2746,10 @@
                   "text": "Scientists can voice their opinions whatever way they like."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2614,7 +2773,10 @@
                   "text": "Restrain it to a rational degree."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2638,7 +2800,10 @@
                   "text": "It is a collection of facts and established rules."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             }
           ]
         }

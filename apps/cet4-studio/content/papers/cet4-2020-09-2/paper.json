@@ -160,52 +160,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p1-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p1-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             }
           ]
         },
@@ -524,61 +554,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "While cultural holidays are celebrated, the injustices experienced by Asian Americans are not exposed in elementary school classrooms.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s4"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Little information can be found about Chinese immigrants in the author's school library.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s5"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "A middle school teacher is making a great effort to help students learn about the contributions made by Chinese immigrants to America.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s4"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "No Asian Americans were included in the list of historical figures recommended for study in K-12 classrooms.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s4"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "There is an obvious lack of teachers with a multicultural perspective to meet the curriculum challenges in America.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Students of ethnic backgrounds learn better from a multicultural curriculum.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Now more and more high schools in America are including ethnic studies in their curriculums.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "A study of some K-12 textbooks and teacher manuals showed that Asian Americans were inadequately and improperly represented in them.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "When taking a class in college, the author realized that a lot of information about Asian Americans was left out of the textbooks he studied.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "An Asian-American studies professor placed greater emphasis on teacher training than on teachers' background.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             }
           ]
         },
@@ -713,7 +773,10 @@
                   "text": "It turns dirty walls into artistic works."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s3"
+              ]
             },
             {
               "id": "q47",
@@ -737,7 +800,10 @@
                   "text": "Express their dissatisfaction with local governments."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -761,7 +827,10 @@
                   "text": "He was fond of doing creative artworks."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q49",
@@ -785,7 +854,10 @@
                   "text": "It is quite sensible."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q50",
@@ -809,7 +881,10 @@
                   "text": "They made it impossible for him to practice his art."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             }
           ]
         },
@@ -927,7 +1002,10 @@
                   "text": "It may not be accepted by low-income parents."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -951,7 +1029,10 @@
                   "text": "manage domestic affairs themselves"
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -975,7 +1056,10 @@
                   "text": "To show parents' appreciation of their help."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s3"
+              ]
             },
             {
               "id": "q54",
@@ -999,7 +1083,10 @@
                   "text": "They need a little incentive to get involved in housework."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q55",
@@ -1023,7 +1110,10 @@
                   "text": "Accept children's early bids to help."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s7"
+              ]
             }
           ]
         }

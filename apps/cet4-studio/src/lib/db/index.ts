@@ -73,6 +73,10 @@ const INIT_STATEMENTS = [
     unit_id TEXT,
     note TEXT NOT NULL DEFAULT '',
     mastered INTEGER NOT NULL DEFAULT 0,
+    review_count INTEGER NOT NULL DEFAULT 0,
+    ease_factor REAL NOT NULL DEFAULT 2.5,
+    interval_days INTEGER NOT NULL DEFAULT 0,
+    next_review_at TEXT,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   );`,
@@ -94,12 +98,41 @@ const INIT_STATEMENTS = [
   );`,
 ];
 
+const VOCAB_SM2_MIGRATIONS: Array<{ col: string; sql: string }> = [
+  {
+    col: "review_count",
+    sql: "ALTER TABLE vocab_entries ADD COLUMN review_count INTEGER NOT NULL DEFAULT 0;",
+  },
+  {
+    col: "ease_factor",
+    sql: "ALTER TABLE vocab_entries ADD COLUMN ease_factor REAL NOT NULL DEFAULT 2.5;",
+  },
+  {
+    col: "interval_days",
+    sql: "ALTER TABLE vocab_entries ADD COLUMN interval_days INTEGER NOT NULL DEFAULT 0;",
+  },
+  {
+    col: "next_review_at",
+    sql: "ALTER TABLE vocab_entries ADD COLUMN next_review_at TEXT;",
+  },
+];
+
 export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
   const client = getClient();
   if (!globalForDb.__cet4ReadyPromise) {
     globalForDb.__cet4ReadyPromise = (async () => {
       for (const sql of INIT_STATEMENTS) {
         await client.execute(sql);
+      }
+      // Idempotent column migration for existing studio.db files
+      const info = await client.execute("PRAGMA table_info(vocab_entries);");
+      const existingCols = new Set(
+        info.rows.map((r) => String(r.name ?? r[1] ?? ""))
+      );
+      for (const mig of VOCAB_SM2_MIGRATIONS) {
+        if (!existingCols.has(mig.col)) {
+          await client.execute(mig.sql);
+        }
       }
     })().catch((err) => {
       globalForDb.__cet4ReadyPromise = undefined;

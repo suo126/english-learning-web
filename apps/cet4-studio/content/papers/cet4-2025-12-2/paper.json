@@ -146,7 +146,10 @@
                   "text": "It has been consumers' concern."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s2"
+              ]
             },
             {
               "id": "q2",
@@ -170,7 +173,10 @@
                   "text": "They don't declare their eggs during the inspection."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s10"
+              ]
             }
           ],
           "audioStartMs": 39000,
@@ -278,7 +284,10 @@
                   "text": "It has implemented a decision to expand business."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -302,7 +311,10 @@
                   "text": "It should announce its decisions online."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s11"
+              ]
             }
           ],
           "audioStartMs": 181380,
@@ -410,7 +422,10 @@
                   "text": "A snake specialist."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -434,7 +449,10 @@
                   "text": "At a construction site."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s2"
+              ]
             },
             {
               "id": "q7",
@@ -458,7 +476,10 @@
                   "text": "Determining how to catch it safely."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s10"
+              ]
             }
           ],
           "audioStartMs": 290740,
@@ -738,7 +759,10 @@
                   "text": "The man doesn't consider her to be trustworthy."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s10"
+              ]
             },
             {
               "id": "q9",
@@ -762,7 +786,10 @@
                   "text": "She has been robbed of 5 million Euros."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             },
             {
               "id": "q10",
@@ -786,7 +813,10 @@
                   "text": "Happiness."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s17"
+              ]
             },
             {
               "id": "q11",
@@ -810,7 +840,10 @@
                   "text": "Let the best thing happen to them."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s34"
+              ]
             }
           ],
           "audioStartMs": 469620,
@@ -964,7 +997,10 @@
                   "text": "He does not like Westwood Elementary School."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s5"
+              ]
             },
             {
               "id": "q13",
@@ -988,7 +1024,10 @@
                   "text": "It has too few first-class teachers."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s6"
+              ]
             },
             {
               "id": "q14",
@@ -1012,7 +1051,10 @@
                   "text": "It is helpful to Jake's breathing problems."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             },
             {
               "id": "q15",
@@ -1036,7 +1078,10 @@
                   "text": "Sending Jake to the school near the home of the man's mother."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             }
           ],
           "audioStartMs": 660500,
@@ -1174,7 +1219,10 @@
                   "text": "It dulls a leader's sense of urgency."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s4"
+              ]
             },
             {
               "id": "q17",
@@ -1198,7 +1246,10 @@
                   "text": "Lay emphasis on thinking flexibly."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s11"
+              ]
             },
             {
               "id": "q18",
@@ -1222,7 +1273,10 @@
                   "text": "Perfecting promotional strategies."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s13"
+              ]
             }
           ],
           "audioStartMs": 867630,
@@ -1372,7 +1426,10 @@
                   "text": "She is the world's oldest individual."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s3"
+              ]
             },
             {
               "id": "q20",
@@ -1396,7 +1453,10 @@
                   "text": "Following a specific diet every day."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             },
             {
               "id": "q21",
@@ -1420,7 +1480,10 @@
                   "text": "Knowing how to remember major events in one's life."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             }
           ],
           "audioStartMs": 1048390,
@@ -1564,7 +1627,10 @@
                   "text": "Where they sit in the classroom."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s5"
+              ]
             },
             {
               "id": "q23",
@@ -1588,7 +1654,10 @@
                   "text": "They scored higher than students sitting behind them."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s12"
+              ]
             },
             {
               "id": "q24",
@@ -1612,7 +1681,10 @@
                   "text": "A more favorable atmosphere for effective classroom learning."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s16"
+              ]
             },
             {
               "id": "q25",
@@ -1636,7 +1708,10 @@
                   "text": "They may feel helpless when called on by the instructor."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s18"
+              ]
             }
           ],
           "audioStartMs": 1219840,
@@ -1791,52 +1866,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             }
           ]
         },
@@ -2145,61 +2250,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Certain gaming skills meet the requirements of the armed forces in Britain.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s4"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "One veteran player has applied his gaming skills to his real-world business and owes his success partly to a game company.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "According to a researcher, bad reputation about games will probably limit a gamer's chances of landing a job.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s4"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Businesses are beginning to realise gaming skills are applicable to their employees' work.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s3"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "A physicist admits gaming has contributed to his computer knowledge and skills of solving problems.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s10"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Game Academy proposes to help gamers develop their skills using critical thinking.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "One who enjoys playing games that require management skills to win might possess more qualities of a manager.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "In more conventional views, gaming is a time-wasting activity pursued by young boys.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s1"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "It is suggested that gaming skills be included in a résumé if they enhance a job applicant's appeal.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Many gamers know their passion for playing games has shaped their identity.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             }
           ]
         },
@@ -2339,7 +2474,10 @@
                   "text": "They claim that lack of exercise is to blame for the increasing obesity rates."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q47",
@@ -2363,7 +2501,10 @@
                   "text": "It has largely failed to turn teens away from junk food."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s3"
+              ]
             },
             {
               "id": "q48",
@@ -2387,7 +2528,10 @@
                   "text": "They were incapable of appealing to teens' instinct for rebelliousness."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2411,7 +2555,10 @@
                   "text": "It promises immediate rather than future benefits."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q50",
@@ -2435,7 +2582,10 @@
                   "text": "An innovative way to beat obesity is to expose food companies' manipulative and deceptive practices."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s2"
+              ]
             }
           ]
         },
@@ -2601,7 +2751,10 @@
                   "text": "It performs a different function in babies than in adults."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2625,7 +2778,10 @@
                   "text": "They appear in the sleep of both adults and infants."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q53",
@@ -2649,7 +2805,10 @@
                   "text": "To confirm the general consensus on when kids dream."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s5"
+              ]
             },
             {
               "id": "q54",
@@ -2673,7 +2832,10 @@
                   "text": "They reflect kids' waking life."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2697,7 +2859,10 @@
                   "text": "They have been affected by something other than dreaming."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s1"
+              ]
             }
           ]
         }
