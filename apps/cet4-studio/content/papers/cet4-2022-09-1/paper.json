@@ -30,47 +30,69 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "White meat, such as chicken, may raise blood cholesterol levels as much as red meat does."
+                  "en": "White meat, such as chicken, may raise blood cholesterol levels as much as red meat does.",
+                  "startMs": 38550,
+                  "endMs": 46380
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "This finding surprised researchers, who admitted they didn't expect that eating white meat would lead to higher blood cholesterol levels."
+                  "en": "This finding surprised researchers, who admitted they didn't expect that eating white meat would lead to higher blood cholesterol levels.",
+                  "startMs": 46780,
+                  "endMs": 54720
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "In the study, researchers looked at 113 healthy people."
+                  "en": "In the study, researchers looked at 113 healthy people.",
+                  "startMs": 55300,
+                  "endMs": 59740
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "The participants ate three different diets."
+                  "en": "The participants ate three different diets.",
+                  "startMs": 60260,
+                  "endMs": 62360
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "These were a red meat diet which is primarily beef, a white meat diet which is mostly chicken and turkey, and a vegetarian protein diet."
+                  "en": "These were a red meat diet which is primarily beef, a white meat diet which is mostly chicken and turkey, and a vegetarian protein diet.",
+                  "startMs": 62960,
+                  "endMs": 72060
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "Each diet period was four weeks."
+                  "en": "Each diet period was four weeks.",
+                  "startMs": 72750,
+                  "endMs": 75090
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "Between the diet periods, participants had a break, during which they ate their regular foods."
+                  "en": "Between the diet periods, participants had a break, during which they ate their regular foods.",
+                  "startMs": 75790,
+                  "endMs": 81910
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "In addition, participants had blood tests at the start and finish of each new diet."
+                  "en": "In addition, participants had blood tests at the start and finish of each new diet.",
+                  "startMs": 82470,
+                  "endMs": 88290
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "The results showed that white and red meat diets had the same effects on blood cholesterol levels."
+                  "en": "The results showed that white and red meat diets had the same effects on blood cholesterol levels.",
+                  "startMs": 88830,
+                  "endMs": 95010
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "Further, both diets increased blood cholesterol levels compared with the diet built on vegetarian protein sources."
+                  "en": "Further, both diets increased blood cholesterol levels compared with the diet built on vegetarian protein sources.",
+                  "startMs": 95930,
+                  "endMs": 103110
                 },
                 {
                   "id": "l-sec-a-1-s11",
-                  "en": "The team acknowledged that it is possible that white meat is better for our health than red meat despite their findings."
+                  "en": "The team acknowledged that it is possible that white meat is better for our health than red meat despite their findings.",
+                  "startMs": 103650,
+                  "endMs": 113730
                 },
                 {
                   "id": "l-sec-a-1-s12",
@@ -78,7 +100,9 @@
                 },
                 {
                   "id": "l-sec-a-1-s13",
-                  "en": "Their main recommendations are that people eat less of both kinds of meat and more vegetarian protein."
+                  "en": "Their main recommendations are that people eat less of both kinds of meat and more vegetarian protein.",
+                  "startMs": 118170,
+                  "endMs": 127010
                 }
               ]
             }
@@ -132,7 +156,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 37050,
+          "audioEndMs": 169910
         },
         {
           "id": "l-sec-a-2",
@@ -146,39 +172,57 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "At around half past nine this morning, a trailer attached to a lorry turned over at the crossing of High Street in Milton."
+                  "en": "At around half past nine this morning, a trailer attached to a lorry turned over at the crossing of High Street in Milton.",
+                  "startMs": 171910,
+                  "endMs": 182240
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "Hundreds of frozen turkeys were spilled all over the road."
+                  "en": "Hundreds of frozen turkeys were spilled all over the road.",
+                  "startMs": 183180,
+                  "endMs": 186980
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "It is reported that nobody was hurt in the incident, but police said it may affect traffic and Christmas dinners."
+                  "en": "It is reported that nobody was hurt in the incident, but police said it may affect traffic and Christmas dinners.",
+                  "startMs": 188140,
+                  "endMs": 196020
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "With just one week to go before Christmas, there are worries that local supermarket supplies of this holiday favorite may be affected."
+                  "en": "With just one week to go before Christmas, there are worries that local supermarket supplies of this holiday favorite may be affected.",
+                  "startMs": 196820,
+                  "endMs": 205860
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "A police spokeswoman said that officers were currently in attendance at the scene."
+                  "en": "A police spokeswoman said that officers were currently in attendance at the scene.",
+                  "startMs": 206820,
+                  "endMs": 212020
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "She stated that the driver of the lorry had been arrested on suspicion of dangerous driving."
+                  "en": "She stated that the driver of the lorry had been arrested on suspicion of dangerous driving.",
+                  "startMs": 212720,
+                  "endMs": 217720
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "The crossing on High Street is a well-known accident blackspot."
+                  "en": "The crossing on High Street is a well-known accident blackspot.",
+                  "startMs": 217680,
+                  "endMs": 222480
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "This year alone, there have been seven traffic accidents at this location."
+                  "en": "This year alone, there have been seven traffic accidents at this location.",
+                  "startMs": 222480,
+                  "endMs": 229320
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "Thankfully, none of these accidents have resulted in serious injury."
+                  "en": "Thankfully, none of these accidents have resulted in serious injury.",
+                  "startMs": 230270,
+                  "endMs": 234890
                 }
               ]
             }
@@ -232,7 +276,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 170410,
+          "audioEndMs": 280820
         },
         {
           "id": "l-sec-a-3",
@@ -246,47 +292,69 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "India launched its helicopter taxi service on Monday, promising to ferry customers the 40 miles between Bangalore's Electronic City tech hub and the International Airport terminal in 15 minutes."
+                  "en": "India launched its helicopter taxi service on Monday, promising to ferry customers the 40 miles between Bangalore's Electronic City tech hub and the International Airport terminal in 15 minutes.",
+                  "startMs": 282820,
+                  "endMs": 299820
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "Customers can book their helicopter ride through a mobile app."
+                  "en": "Customers can book their helicopter ride through a mobile app.",
+                  "startMs": 300820,
+                  "endMs": 304680
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "The service, which claims to be the first of its kind in India, offers only one route, but Bangalore airport will add more once it gets approval."
+                  "en": "The service, which claims to be the first of its kind in India, offers only one route, but Bangalore airport will add more once it gets approval.",
+                  "startMs": 304770,
+                  "endMs": 315410
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "Helicopter taxi is not an affordable option for many travelers."
+                  "en": "Helicopter taxi is not an affordable option for many travelers.",
+                  "startMs": 316300,
+                  "endMs": 320300
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "A car ride for the same journey costs less than half as much."
+                  "en": "A car ride for the same journey costs less than half as much.",
+                  "startMs": 321160,
+                  "endMs": 325300
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "But Bangalore airport says it is a competitive alternative to a car ride for tech executives in a hurry."
+                  "en": "But Bangalore airport says it is a competitive alternative to a car ride for tech executives in a hurry.",
+                  "startMs": 325860,
+                  "endMs": 333440
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "\"A large number of high-class travelers, including CEOs, have to spend more than three hours by road to get there and that is a loss of time,\" a Bangalore airport spokesperson said."
+                  "en": "\"A large number of high-class travelers, including CEOs, have to spend more than three hours by road to get there and that is a loss of time,\" a Bangalore airport spokesperson said.",
+                  "startMs": 333540,
+                  "endMs": 348100
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "\"This is not a low cost option, but it is an option,\" she added."
+                  "en": "\"This is not a low cost option, but it is an option,\" she added.",
+                  "startMs": 348780,
+                  "endMs": 353200
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "The helicopters ferried around eight customers to the airport on their first day."
+                  "en": "The helicopters ferried around eight customers to the airport on their first day.",
+                  "startMs": 354010,
+                  "endMs": 358710
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "The company that owns and operates the service is called Thumby Aviation."
+                  "en": "The company that owns and operates the service is called Thumby Aviation.",
+                  "startMs": 358710,
+                  "endMs": 364190
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "It previously specialized in private charter flights for government officials."
+                  "en": "It previously specialized in private charter flights for government officials.",
+                  "startMs": 365070,
+                  "endMs": 369450
                 }
               ]
             }
@@ -364,7 +432,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 281320,
+          "audioEndMs": 470520
         },
         {
           "id": "l-sec-b-1",
@@ -379,37 +449,51 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Hi, I wish to buy some cheese for a barbecue this weekend.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 472520,
+                  "endMs": 476680
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "What kind would you like?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 476680,
+                  "endMs": 478440
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Sorry, I don't know much about cheese.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 479040,
+                  "endMs": 481280
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "What type do you think would be suitable for a barbecue?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 481820,
+                  "endMs": 484700
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "That's easy!",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 485520,
+                  "endMs": 486520
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "For a barbecue, you could have any cheese you want.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 486980,
+                  "endMs": 490460
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "I imagine there will be different foods and people will just help themselves and eat at their own pace, right?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 491160,
+                  "endMs": 497560
                 },
                 {
                   "id": "l-sec-b-1-s8",
@@ -419,17 +503,23 @@
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "It will be very casual.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 498960,
+                  "endMs": 501280
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "We will just be a small group of friends gathering together at Washington Park.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 501280,
+                  "endMs": 506360
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "There will be around 20 of us, including children.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 507340,
+                  "endMs": 510480
                 },
                 {
                   "id": "l-sec-b-1-s12",
@@ -439,77 +529,107 @@
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "So you could have different types of cheese.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 511920,
+                  "endMs": 514220
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "How much would you like to spend?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 514740,
+                  "endMs": 516440
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "Not very much.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 516980,
+                  "endMs": 518240
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "Let's say $30.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 518560,
+                  "endMs": 520100
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "I would suggest having at least one soft cheese and one hard cheese.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 521160,
+                  "endMs": 525980
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "That will offer you a good variety to suit different people's tastes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 526320,
+                  "endMs": 530600
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "That sounds good.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 530560,
+                  "endMs": 532240
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "What's the difference between a soft cheese and a hard cheese?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 532520,
+                  "endMs": 536660
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Well, it depends.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 537520,
+                  "endMs": 538340
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "But generally speaking, soft cheeses are creamy and go well with sweet things like honey and jam.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 538840,
+                  "endMs": 546340
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "I would suggest something like this Spanish goat cheese.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 547040,
+                  "endMs": 550180
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "It's only $15, a very good price.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 550800,
+                  "endMs": 554080
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "You can spread it on bread with a knife, and then add a tiny bit of honey on top.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 554700,
+                  "endMs": 560720
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "It's delicious.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 561320,
+                  "endMs": 561980
                 },
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "Children love it.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 562720,
+                  "endMs": 564060
                 },
                 {
                   "id": "l-sec-b-1-s28",
@@ -519,37 +639,51 @@
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "What about a hard cheese?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 564410,
+                  "endMs": 567350
                 },
                 {
                   "id": "l-sec-b-1-s30",
                   "en": "Yes, for hard cheese, I would recommend this Italian one here.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 567770,
+                  "endMs": 572710
                 },
                 {
                   "id": "l-sec-b-1-s31",
                   "en": "It has a very strong smell and a dry flavor.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 573130,
+                  "endMs": 576310
                 },
                 {
                   "id": "l-sec-b-1-s32",
                   "en": "You can cut it into thin slices and eat it on its own.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 576910,
+                  "endMs": 580730
                 },
                 {
                   "id": "l-sec-b-1-s33",
                   "en": "It's $16.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 581150,
+                  "endMs": 582130
                 },
                 {
                   "id": "l-sec-b-1-s34",
                   "en": "Okay, I'll take both.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 582910,
+                  "endMs": 584790
                 },
                 {
                   "id": "l-sec-b-1-s35",
                   "en": "Thank you for your help.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 585110,
+                  "endMs": 586430
                 }
               ]
             }
@@ -651,7 +785,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 471020,
+          "audioEndMs": 668220
         },
         {
           "id": "l-sec-b-2",
@@ -666,12 +802,16 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Our school is replacing printed textbooks with e-textbooks next semester.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 670220,
+                  "endMs": 677210
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "I can't wait.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 677990,
+                  "endMs": 679010
                 },
                 {
                   "id": "l-sec-b-2-s3",
@@ -681,22 +821,30 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "What about the cost, not only buying all those tablets, but the software and electronic infrastructure that goes with it, not to mention retraining all the teachers and administration staff?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 679770,
+                  "endMs": 693170
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "Sure, the initial expenditure will be high, but much lower afterwards.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 693630,
+                  "endMs": 698910
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "Besides that, tablet prices continue to drop and are becoming increasingly affordable.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 698910,
+                  "endMs": 705030
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "Anyway, tablets help students learn up to 80% faster.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 706230,
+                  "endMs": 709690
                 },
                 {
                   "id": "l-sec-b-2-s8",
@@ -706,17 +854,23 @@
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "Tablets have too many distractions.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 710370,
+                  "endMs": 714150
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "Students may pay attention to apps, games and websites instead of their teachers.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 714970,
+                  "endMs": 720950
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "In fact, research suggests that people who read printed text comprehend more, remember more and learn 30% more than those who read digital text.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 721530,
+                  "endMs": 733050
                 },
                 {
                   "id": "l-sec-b-2-s12",
@@ -726,42 +880,58 @@
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "But tablets contain many technological features that are not found in printed textbooks.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 733410,
+                  "endMs": 740410
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "Think about it.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 741350,
+                  "endMs": 742270
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "Students are able to highlight and edit text, write notes and search for information much more quickly than they can with printed textbooks.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 742690,
+                  "endMs": 752250
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "And what about all those trees that are cut down to make printed books?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 752830,
+                  "endMs": 757570
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "Actually, manufacturing tablets is environmentally destructive and dangerous to human health.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 757570,
+                  "endMs": 765290
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "The health impacts from making one electronic reader are 70 times greater than those from making a single printed book.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 765610,
+                  "endMs": 774790
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "A lot of minerals are extracted from the earth to make electronic readers.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 775430,
+                  "endMs": 779790
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "It does far more damage to the environment.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 780150,
+                  "endMs": 783170
                 },
                 {
                   "id": "l-sec-b-2-s21",
@@ -771,32 +941,44 @@
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "But the software for electronic readers can be updated instantly without the need for buying a whole lot of new books.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 784530,
+                  "endMs": 792670
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "That's better for the environment.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 793250,
+                  "endMs": 794890
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "But the core curriculum doesn't change that much.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 795590,
+                  "endMs": 799010
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "Printed textbooks that are not brand new, still contain the basic relevant information of core subjects.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 799750,
+                  "endMs": 806730
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "Well, I'm looking forward to the change.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 807450,
+                  "endMs": 809910
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "I'll stick with my printed books.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 809910,
+                  "endMs": 812830
                 }
               ]
             }
@@ -898,7 +1080,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 668720,
+          "audioEndMs": 928110
         },
         {
           "id": "l-sec-c-1",
@@ -912,59 +1096,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "In social psychology, the term \"person perception\" refers to the mental processes that we use to form impressions of other people."
+                  "en": "In social psychology, the term \"person perception\" refers to the mental processes that we use to form impressions of other people.",
+                  "startMs": 932190,
+                  "endMs": 943280
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "It includes not just how we form these impressions, but the conclusions we make about other people based on our impressions."
+                  "en": "It includes not just how we form these impressions, but the conclusions we make about other people based on our impressions.",
+                  "startMs": 943840,
+                  "endMs": 952220
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Consider how often you make this kind of judgment every day."
+                  "en": "Consider how often you make this kind of judgment every day.",
+                  "startMs": 952990,
+                  "endMs": 957690
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "When you meet with a new coworker, you immediately begin to develop an initial impression of this person."
+                  "en": "When you meet with a new coworker, you immediately begin to develop an initial impression of this person.",
+                  "startMs": 958090,
+                  "endMs": 964170
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "When you visit the grocery store, you might draw conclusions about the cashier who checks you out."
+                  "en": "When you visit the grocery store, you might draw conclusions about the cashier who checks you out.",
+                  "startMs": 964710,
+                  "endMs": 970670
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Obviously, person perception is a very subjective process that can be affected by a number of variables, including the characteristics of the person you are observing, the context of the situation, your own personal traits, and your past experiences."
+                  "en": "Obviously, person perception is a very subjective process that can be affected by a number of variables, including the characteristics of the person you are observing, the context of the situation, your own personal traits, and your past experiences.",
+                  "startMs": 971530,
+                  "endMs": 988650
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "One of the techniques we use in person perception is social categorization."
+                  "en": "One of the techniques we use in person perception is social categorization.",
+                  "startMs": 989550,
+                  "endMs": 994230
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "In this process, we mentally categorize people into different groups based on common characteristics."
+                  "en": "In this process, we mentally categorize people into different groups based on common characteristics.",
+                  "startMs": 994870,
+                  "endMs": 1001490
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Problems with this technique include the fact that it can lead to errors and prejudice."
+                  "en": "Problems with this technique include the fact that it can lead to errors and prejudice.",
+                  "startMs": 1002960,
+                  "endMs": 1007840
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "Imagine that you are getting on a bus."
+                  "en": "Imagine that you are getting on a bus.",
+                  "startMs": 1008560,
+                  "endMs": 1010440
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "There are only two seats available."
+                  "en": "There are only two seats available.",
+                  "startMs": 1010980,
+                  "endMs": 1012560
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "One is next to a small, elderly woman; the other is next to a muscular, fierce-looking man."
+                  "en": "One is next to a small, elderly woman; the other is next to a muscular, fierce-looking man.",
+                  "startMs": 1013240,
+                  "endMs": 1019700
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "You sit next to the elderly woman, who unfortunately turns out to be quite skilled at picking pockets."
+                  "en": "You sit next to the elderly woman, who unfortunately turns out to be quite skilled at picking pockets.",
+                  "startMs": 1020220,
+                  "endMs": 1026740
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "Because of social categorization, you immediately judge the woman as harmless, and the man as threatening, leading to the loss of your wallet."
+                  "en": "Because of social categorization, you immediately judge the woman as harmless, and the man as threatening, leading to the loss of your wallet.",
+                  "startMs": 1027820,
+                  "endMs": 1037320
                 }
               ]
             }
@@ -1042,7 +1254,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 928610,
+          "audioEndMs": 1103430
         },
         {
           "id": "l-sec-c-2",
@@ -1056,59 +1270,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "Despite smartphones and social media, young people today are as socially competent as those from the previous generation."
+                  "en": "Despite smartphones and social media, young people today are as socially competent as those from the previous generation.",
+                  "startMs": 1105430,
+                  "endMs": 1116240
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "At least this is what a new study suggests."
+                  "en": "At least this is what a new study suggests.",
+                  "startMs": 1116940,
+                  "endMs": 1119540
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "For the study, researchers compared teacher and parent evaluations of American children who started kindergarten in 1998, with those who began school in 2010."
+                  "en": "For the study, researchers compared teacher and parent evaluations of American children who started kindergarten in 1998, with those who began school in 2010.",
+                  "startMs": 1120200,
+                  "endMs": 1131980
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "The former group entered kindergarten when mobile phones were luxuries."
+                  "en": "The former group entered kindergarten when mobile phones were luxuries.",
+                  "startMs": 1131980,
+                  "endMs": 1136900
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "The latter group started school when mobile devices were widespread."
+                  "en": "The latter group started school when mobile devices were widespread.",
+                  "startMs": 1137400,
+                  "endMs": 1141660
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "Results showed both groups of children were rated similarly on important social skills."
+                  "en": "Results showed both groups of children were rated similarly on important social skills.",
+                  "startMs": 1142800,
+                  "endMs": 1148500
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "These included their ability to form and maintain friendships and get along with people who are different."
+                  "en": "These included their ability to form and maintain friendships and get along with people who are different.",
+                  "startMs": 1149000,
+                  "endMs": 1154800
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "They were also rated similarly on self-control, such as the ability to regulate their temper."
+                  "en": "They were also rated similarly on self-control, such as the ability to regulate their temper.",
+                  "startMs": 1155300,
+                  "endMs": 1161440
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "In virtually every comparison made, ratings of social skills either remain constant or improved for the children born later."
+                  "en": "In virtually every comparison made, ratings of social skills either remain constant or improved for the children born later.",
+                  "startMs": 1161440,
+                  "endMs": 1170980
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "There was one exception: Social skills were slightly lower for children who accessed online games and social networking sites many times a day."
+                  "en": "There was one exception: Social skills were slightly lower for children who accessed online games and social networking sites many times a day.",
+                  "startMs": 1171760,
+                  "endMs": 1181960
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "Adults are worried when technological change starts to undermine traditional relationships, particularly the parent-child relationship."
+                  "en": "Adults are worried when technological change starts to undermine traditional relationships, particularly the parent-child relationship.",
+                  "startMs": 1182500,
+                  "endMs": 1191200
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "The introduction of telephones, automobiles and radio all led to moral panic among adults of the time, because the technology allowed children to enjoy more freedom."
+                  "en": "The introduction of telephones, automobiles and radio all led to moral panic among adults of the time, because the technology allowed children to enjoy more freedom.",
+                  "startMs": 1191760,
+                  "endMs": 1203760
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Fears over screen-based technology represent the most recent panic in response to technological change."
+                  "en": "Fears over screen-based technology represent the most recent panic in response to technological change.",
+                  "startMs": 1204440,
+                  "endMs": 1211640
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "But overall, the study found little evidence that time spent on screens was hurting social skills for most children."
+                  "en": "But overall, the study found little evidence that time spent on screens was hurting social skills for most children.",
+                  "startMs": 1212220,
+                  "endMs": 1220760
                 }
               ]
             }
@@ -1186,7 +1428,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 1103930,
+          "audioEndMs": 1294860
         },
         {
           "id": "l-sec-c-3",
@@ -1200,67 +1444,99 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "It's easy to spend all day searching for inspiration."
+                  "en": "It's easy to spend all day searching for inspiration.",
+                  "startMs": 1296860,
+                  "endMs": 1300280
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "You can find incredible videos, articles and news stories about the success of others."
+                  "en": "You can find incredible videos, articles and news stories about the success of others.",
+                  "startMs": 1301000,
+                  "endMs": 1307200
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "The problem is that consuming the success and ideas of others is passive inspiration."
+                  "en": "The problem is that consuming the success and ideas of others is passive inspiration.",
+                  "startMs": 1308120,
+                  "endMs": 1313680
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "Every time you read an article or listen to an interview, you're practicing passive inspiration."
+                  "en": "Every time you read an article or listen to an interview, you're practicing passive inspiration.",
+                  "startMs": 1314380,
+                  "endMs": 1320060
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "You might learn something, but you don't actually have to do anything."
+                  "en": "You might learn something, but you don't actually have to do anything.",
+                  "startMs": 1320740,
+                  "endMs": 1324520
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "Hearing about other people's success isn't the same as creating your own."
+                  "en": "Hearing about other people's success isn't the same as creating your own.",
+                  "startMs": 1325160,
+                  "endMs": 1329720
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "Instead, it is through the process of active inspiration—the act of creating things, applying new ideas to our goals, and making mistakes that we discover who we are and what is important to us."
+                  "en": "Instead, it is through the process of active inspiration—the act of creating things, applying new ideas to our goals, and making mistakes that we discover who we are and what is important to us.",
+                  "startMs": 1330620,
+                  "endMs": 1344520
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "Furthermore, active inspiration is what results in long-term passion and enthusiasm."
+                  "en": "Furthermore, active inspiration is what results in long-term passion and enthusiasm.",
+                  "startMs": 1345490,
+                  "endMs": 1351170
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Watching someone else's success might leave you feeling excited for a few minutes."
+                  "en": "Watching someone else's success might leave you feeling excited for a few minutes.",
+                  "startMs": 1352050,
+                  "endMs": 1357250
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "However, taking action and applying a new idea to your life will inspire you more than anything someone else can say."
+                  "en": "However, taking action and applying a new idea to your life will inspire you more than anything someone else can say.",
+                  "startMs": 1358030,
+                  "endMs": 1366210
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "Learning and listening can help you think about things in a different way."
+                  "en": "Learning and listening can help you think about things in a different way.",
+                  "startMs": 1366470,
+                  "endMs": 1371310
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "But creating, producing, and experimenting is what drives you forward."
+                  "en": "But creating, producing, and experimenting is what drives you forward.",
+                  "startMs": 1371830,
+                  "endMs": 1377250
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "Passive inspiration can give you ideas, but active inspiration will give you power."
+                  "en": "Passive inspiration can give you ideas, but active inspiration will give you power.",
+                  "startMs": 1378270,
+                  "endMs": 1384250
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "Too often we spend our lives consuming the world around us instead of creating it."
+                  "en": "Too often we spend our lives consuming the world around us instead of creating it.",
+                  "startMs": 1385010,
+                  "endMs": 1390830
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "And what matters is the power your actions have to inspire you."
+                  "en": "And what matters is the power your actions have to inspire you.",
+                  "startMs": 1391170,
+                  "endMs": 1395250
                 },
                 {
                   "id": "l-sec-c-3-s16",
-                  "en": "The best inspiration comes from the application of ideas, not the consumption of them."
+                  "en": "The best inspiration comes from the application of ideas, not the consumption of them.",
+                  "startMs": 1395250,
+                  "endMs": 1401890
                 }
               ]
             }
@@ -1362,7 +1638,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 1295360,
+          "audioEndMs": 1436890
         }
       ]
     },

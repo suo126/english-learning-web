@@ -38,43 +38,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "Have you noticed how similar you are to your friends?"
+                  "en": "Have you noticed how similar you are to your friends?",
+                  "startMs": 43900,
+                  "endMs": 46600
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "It may be because your brains operate in harmony with each other."
+                  "en": "It may be because your brains operate in harmony with each other.",
+                  "startMs": 47200,
+                  "endMs": 51100
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "We know that friends are more likely to be the same age, gender and ethnic background as each other."
+                  "en": "We know that friends are more likely to be the same age, gender and ethnic background as each other.",
+                  "startMs": 51870,
+                  "endMs": 58850
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "Now it seems their brains are alike, too."
+                  "en": "Now it seems their brains are alike, too.",
+                  "startMs": 59350,
+                  "endMs": 62310
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "Researchers at the University of California scanned the brains of 42 classmates while they watched videos intended to provoke varying responses."
+                  "en": "Researchers at the University of California scanned the brains of 42 classmates while they watched videos intended to provoke varying responses.",
+                  "startMs": 63620,
+                  "endMs": 72900
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "Some people might find a romantic scene touching, for instance, while others would feel it was embarrassing."
+                  "en": "Some people might find a romantic scene touching, for instance, while others would feel it was embarrassing.",
+                  "startMs": 74160,
+                  "endMs": 80160
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "The activity of friends' brains was more similar than that of people who didn't know each other, particularly in regions involved in attention, emotion and language."
+                  "en": "The activity of friends' brains was more similar than that of people who didn't know each other, particularly in regions involved in attention, emotion and language.",
+                  "startMs": 81280,
+                  "endMs": 93080
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "This similarity was strong enough that it could be used to predict whether two people were already friends or not."
+                  "en": "This similarity was strong enough that it could be used to predict whether two people were already friends or not.",
+                  "startMs": 93960,
+                  "endMs": 101120
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "The relationship probably goes two ways."
+                  "en": "The relationship probably goes two ways.",
+                  "startMs": 102090,
+                  "endMs": 104730
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "We are drawn to people who think like us; we then influence their thoughts over time, which may push their brain activity into more closely resembling our own."
+                  "en": "We are drawn to people who think like us; we then influence their thoughts over time, which may push their brain activity into more closely resembling our own.",
+                  "startMs": 105350,
+                  "endMs": 117590
                 }
               ]
             }
@@ -128,7 +148,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 42400,
+          "audioEndMs": 168970
         },
         {
           "id": "l-sec-a-2",
@@ -142,35 +164,51 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Two men who have been best friends for 60 years have just realized they are actually brothers."
+                  "en": "Two men who have been best friends for 60 years have just realized they are actually brothers.",
+                  "startMs": 170970,
+                  "endMs": 177430
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "It's reported that Alan Robinson and Walter MacDonald met in the 6th grade at a school in Hawaii."
+                  "en": "It's reported that Alan Robinson and Walter MacDonald met in the 6th grade at a school in Hawaii.",
+                  "startMs": 178390,
+                  "endMs": 185530
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "They have been best friends ever since."
+                  "en": "They have been best friends ever since.",
+                  "startMs": 186210,
+                  "endMs": 188530
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "Alan was given away for adoption soon after he was born, and Walter never knew his father."
+                  "en": "Alan was given away for adoption soon after he was born, and Walter never knew his father.",
+                  "startMs": 189590,
+                  "endMs": 196190
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "So recently, they made separate attempts on DNA matching websites to discover more about their ancestry."
+                  "en": "So recently, they made separate attempts on DNA matching websites to discover more about their ancestry.",
+                  "startMs": 196190,
+                  "endMs": 204150
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Walter was astonished to find that he matched with website user Robi 737."
+                  "en": "Walter was astonished to find that he matched with website user Robi 737.",
+                  "startMs": 204850,
+                  "endMs": 210170
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "He knew immediately that this was his best friend Alan, whose friends call him Robi and flew 737 airplanes when he was a pilot."
+                  "en": "He knew immediately that this was his best friend Alan, whose friends call him Robi and flew 737 airplanes when he was a pilot.",
+                  "startMs": 211190,
+                  "endMs": 220150
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "The pair were born to the same mother 15 months apart."
+                  "en": "The pair were born to the same mother 15 months apart.",
+                  "startMs": 221010,
+                  "endMs": 224930
                 }
               ]
             }
@@ -224,7 +262,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 169470,
+          "audioEndMs": 275820
         },
         {
           "id": "l-sec-a-3",
@@ -238,43 +278,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "Amid all the election drama, air pollution problems and disease outbreaks, five tourists' good work is being spread online."
+                  "en": "Amid all the election drama, air pollution problems and disease outbreaks, five tourists' good work is being spread online.",
+                  "startMs": 277820,
+                  "endMs": 287990
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "Yesterday two male and three female tourists were spotted walking the kilometer-long beach, picking up trash."
+                  "en": "Yesterday two male and three female tourists were spotted walking the kilometer-long beach, picking up trash.",
+                  "startMs": 288940,
+                  "endMs": 296040
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "One of the male tourists from Australia commented that although there was a lot of trash, nobody was doing anything."
+                  "en": "One of the male tourists from Australia commented that although there was a lot of trash, nobody was doing anything.",
+                  "startMs": 296820,
+                  "endMs": 303300
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "The beach was not as nice or beautiful as it should be."
+                  "en": "The beach was not as nice or beautiful as it should be.",
+                  "startMs": 304150,
+                  "endMs": 307450
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "He felt so sad to see such a gorgeous place littered with so much trash."
+                  "en": "He felt so sad to see such a gorgeous place littered with so much trash.",
+                  "startMs": 307730,
+                  "endMs": 312010
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "Thus, he and his friends decided to grab a few trash bags and clean it all up."
+                  "en": "Thus, he and his friends decided to grab a few trash bags and clean it all up.",
+                  "startMs": 312880,
+                  "endMs": 318120
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "A man passing by decided to video their good deed and put it on the internet."
+                  "en": "A man passing by decided to video their good deed and put it on the internet.",
+                  "startMs": 318800,
+                  "endMs": 323300
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "It was unclear where the rest of the group was from, but they were most likely traveling together."
+                  "en": "It was unclear where the rest of the group was from, but they were most likely traveling together.",
+                  "startMs": 324180,
+                  "endMs": 329440
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "One local woman commented on being embarrassed that tourists were cleaning up their beach."
+                  "en": "One local woman commented on being embarrassed that tourists were cleaning up their beach.",
+                  "startMs": 330400,
+                  "endMs": 335320
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "Another mentioned that it was actually the natives who brought food and drinks then left trash all along the island."
+                  "en": "Another mentioned that it was actually the natives who brought food and drinks then left trash all along the island.",
+                  "startMs": 335900,
+                  "endMs": 342400
                 }
               ]
             }
@@ -352,7 +412,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 276320,
+          "audioEndMs": 439170
         },
         {
           "id": "l-sec-b-1",
@@ -367,47 +429,65 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Hello Benjamin, Dan and I will be going for a run along the canal Saturday morning.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 441170,
+                  "endMs": 448380
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "Would you like to join us?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 448700,
+                  "endMs": 450180
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "I'd love to, but I hurt my ankle last weekend playing football with work colleagues.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 450720,
+                  "endMs": 455080
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "Oh dear, is it serious?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 455620,
+                  "endMs": 457260
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "No, not at all.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 458000,
+                  "endMs": 458940
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "I landed badly during a fall and twisted it a little, but it's no big deal.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 459180,
+                  "endMs": 463580
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "It's just a little swollen and I should be fine for next Saturday if you still want to go for a jog then.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 463580,
+                  "endMs": 469500
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "I won't be here next Saturday.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 469980,
+                  "endMs": 471340
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "I'm going to the zoo.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 471720,
+                  "endMs": 472880
                 },
                 {
                   "id": "l-sec-b-1-s10",
@@ -422,77 +502,107 @@
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "My little nephew turns six, and he loves the zoo, so the whole family is going.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 473320,
+                  "endMs": 479860
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "Oh, okay then.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 480260,
+                  "endMs": 481300
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "I haven't been to a zoo since I was a kid.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 481780,
+                  "endMs": 483760
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "They are nowhere near as popular as they used to be when we were children.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 484480,
+                  "endMs": 488260
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "I personally feel sorry for the poor animals stuck in cages, but there's no denying they are fun and educational for children.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 488780,
+                  "endMs": 497740
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "Do you know if Dan will be around next Saturday?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 498100,
+                  "endMs": 500300
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "Yeah, I think he will.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 500880,
+                  "endMs": 502300
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "Just send him a text message.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 502560,
+                  "endMs": 503960
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "He's always keen on physical activities.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 504440,
+                  "endMs": 506840
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "That's true.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 507500,
+                  "endMs": 508200
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "Dan is extremely fit and healthy.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 508580,
+                  "endMs": 510420
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "He goes to the gym most days, plus tennis two or three times a week.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 510860,
+                  "endMs": 515060
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "So, what have you been doing to stay busy while you've had that swollen ankle?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 515720,
+                  "endMs": 519800
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "I've been catching up on some reading.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 519800,
+                  "endMs": 522140
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "I was given three books over Christmas, and I'm only now getting around to reading them.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 522640,
+                  "endMs": 527020
                 }
               ]
             }
@@ -594,7 +704,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 439670,
+          "audioEndMs": 612340
         },
         {
           "id": "l-sec-b-2",
@@ -609,22 +721,30 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Our guest on today's Book Talk is John Black, the author of the new bestseller, Retire Early.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 614340,
+                  "endMs": 623700
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "Thanks for having me on the show, Lisa.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 623960,
+                  "endMs": 625820
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "John, your book is getting a lot of attention, partly because you write that most people can retire by 40.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 626560,
+                  "endMs": 633720
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Is that realistic?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 634120,
+                  "endMs": 635080
                 },
                 {
                   "id": "l-sec-b-2-s5",
@@ -634,87 +754,121 @@
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "When researching this book, I interviewed hundreds of people who retired by 40.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 635080,
+                  "endMs": 641460
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "Okay, but how much money does a person need to retire?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 642160,
+                  "endMs": 645720
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "I've read articles recommending one million dollars as a good figure for retirement.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 646400,
+                  "endMs": 651460
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "While most financial planners do give numbers, I don't think that's useful, as people are living in different areas with different costs of living, and have different needs and wants, which is why I suggest that people aim for financial independence.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 652320,
+                  "endMs": 666480
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "What do you mean by financial independence?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 667100,
+                  "endMs": 669190
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "Having investment income that's greater than monthly expenses.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 670180,
+                  "endMs": 673310
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "That sounds risky to me.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 674700,
+                  "endMs": 676140
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "What if an accident happens or you get ill and need medical treatment?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 676400,
+                  "endMs": 680900
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "Shouldn't people have extra cash for emergencies?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 681620,
+                  "endMs": 684400
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "Too many people spend their lives working on jobs they hate because they're afraid, so I counsel people to take risks.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 685640,
+                  "endMs": 692700
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "Retirement doesn't have to be permanent, and if people need to, they can go back to work.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 693380,
+                  "endMs": 698600
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "But it's not always easy to get back into the workforce after an extended absence.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 699100,
+                  "endMs": 704060
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "True, but if you keep current with your skills, you will be attracted to employers.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 704700,
+                  "endMs": 709280
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "Maybe, but how can anyone save enough to retire by 40 when most people can't retire at 60?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 709860,
+                  "endMs": 716020
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "Simple, by cutting housing, food, and transport expenses, and investing half your monthly income.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 716020,
+                  "endMs": 722920
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "That sounds impossible.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 723540,
+                  "endMs": 724740
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "I admit it's difficult, but it has worked for thousands.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 725340,
+                  "endMs": 728720
                 }
               ]
             }
@@ -816,7 +970,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 612840,
+          "audioEndMs": 844270
         },
         {
           "id": "l-sec-c-1",
@@ -830,59 +986,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "New research from America studies the role that the presence of individuals from different social or racial groups has in influencing consumers' food choices."
+                  "en": "New research from America studies the role that the presence of individuals from different social or racial groups has in influencing consumers' food choices.",
+                  "startMs": 848660,
+                  "endMs": 860700
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "This research found college students were more likely to choose healthy food in the presence of an observer of a different race, as opposed to an observer from their own race."
+                  "en": "This research found college students were more likely to choose healthy food in the presence of an observer of a different race, as opposed to an observer from their own race.",
+                  "startMs": 861600,
+                  "endMs": 873000
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "The same was true when they were with someone from a different university, compared to someone from their own."
+                  "en": "The same was true when they were with someone from a different university, compared to someone from their own.",
+                  "startMs": 873500,
+                  "endMs": 879480
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Researchers say this was because participants anticipated more negative judgment from an outsider group."
+                  "en": "Researchers say this was because participants anticipated more negative judgment from an outsider group.",
+                  "startMs": 879480,
+                  "endMs": 886560
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "In contrast, they felt less judged by members of their own group."
+                  "en": "In contrast, they felt less judged by members of their own group.",
+                  "startMs": 887510,
+                  "endMs": 891990
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "In one experiment, participants were offered the choice between candy and fruit as a snack."
+                  "en": "In one experiment, participants were offered the choice between candy and fruit as a snack.",
+                  "startMs": 892660,
+                  "endMs": 898300
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "When in the presence of an unknown student from their own university, only 12 percent of students selected the healthier option."
+                  "en": "When in the presence of an unknown student from their own university, only 12 percent of students selected the healthier option.",
+                  "startMs": 899200,
+                  "endMs": 906740
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "However, this number was 31 percent when in the presence of an unknown student from another university."
+                  "en": "However, this number was 31 percent when in the presence of an unknown student from another university.",
+                  "startMs": 906740,
+                  "endMs": 914000
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Other experiments showed similar results based on racial group."
+                  "en": "Other experiments showed similar results based on racial group.",
+                  "startMs": 914840,
+                  "endMs": 918780
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "What's the reason for this pattern?"
+                  "en": "What's the reason for this pattern?",
+                  "startMs": 919400,
+                  "endMs": 921100
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "The study found that people feel judged to a larger extent by members of other groups."
+                  "en": "The study found that people feel judged to a larger extent by members of other groups.",
+                  "startMs": 922020,
+                  "endMs": 927380
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "Because of this, they strategically use healthy food choices to make a positive impression."
+                  "en": "Because of this, they strategically use healthy food choices to make a positive impression.",
+                  "startMs": 928360,
+                  "endMs": 933720
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "There have been many attempts to help consumers make healthier choices, but consumers often struggle to maintain a healthy diet."
+                  "en": "There have been many attempts to help consumers make healthier choices, but consumers often struggle to maintain a healthy diet.",
+                  "startMs": 934330,
+                  "endMs": 943510
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "This research finds that one way to promote a healthy diet could be to advertise the social benefits of healthy choices."
+                  "en": "This research finds that one way to promote a healthy diet could be to advertise the social benefits of healthy choices.",
+                  "startMs": 944250,
+                  "endMs": 952610
                 }
               ]
             }
@@ -960,7 +1144,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 844770,
+          "audioEndMs": 1025480
         },
         {
           "id": "l-sec-c-2",
@@ -974,63 +1160,93 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "For college students under pressure, a dog may be the best stress fighter around, according to the finding of a recent study."
+                  "en": "For college students under pressure, a dog may be the best stress fighter around, according to the finding of a recent study.",
+                  "startMs": 1027480,
+                  "endMs": 1036770
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "\"It's a really powerful finding,\" said Patricia Pendry, who led the study."
+                  "en": "\"It's a really powerful finding,\" said Patricia Pendry, who led the study.",
+                  "startMs": 1037620,
+                  "endMs": 1042100
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "\"Universities are doing a lot of great work trying to help students succeed academically, especially those who may be at risk due to a history of mental health issues or academic and learning issues."
+                  "en": "\"Universities are doing a lot of great work trying to help students succeed academically, especially those who may be at risk due to a history of mental health issues or academic and learning issues.",
+                  "startMs": 1042660,
+                  "endMs": 1055880
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "This study shows that traditional stress management approaches aren't as effective for this population compared with programs that focus on providing opportunities to interact with therapy dogs.\""
+                  "en": "This study shows that traditional stress management approaches aren't as effective for this population compared with programs that focus on providing opportunities to interact with therapy dogs.\"",
+                  "startMs": 1056010,
+                  "endMs": 1069190
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "The researchers measured executive functioning in the students involved in the study."
+                  "en": "The researchers measured executive functioning in the students involved in the study.",
+                  "startMs": 1070200,
+                  "endMs": 1075060
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "Executive function is a term for the skills one needs to plan, organize, motivate, concentrate and memorize."
+                  "en": "Executive function is a term for the skills one needs to plan, organize, motivate, concentrate and memorize.",
+                  "startMs": 1075900,
+                  "endMs": 1083720
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "These are skills students need to succeed in college."
+                  "en": "These are skills students need to succeed in college.",
+                  "startMs": 1083720,
+                  "endMs": 1087680
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "The researchers found that students who were most at risk had the most improvements in executive functioning after interacting with therapy dogs."
+                  "en": "The researchers found that students who were most at risk had the most improvements in executive functioning after interacting with therapy dogs.",
+                  "startMs": 1089170,
+                  "endMs": 1098490
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "These results remained when researchers followed up six weeks later."
+                  "en": "These results remained when researchers followed up six weeks later.",
+                  "startMs": 1099280,
+                  "endMs": 1103820
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "Many universities provide academic stress management programs and workshops."
+                  "en": "Many universities provide academic stress management programs and workshops.",
+                  "startMs": 1104950,
+                  "endMs": 1109570
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "These are traditionally very similar to college classes."
+                  "en": "These are traditionally very similar to college classes.",
+                  "startMs": 1110330,
+                  "endMs": 1113250
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "They often talk about ways to get more sleep, set goals, or manage stress or anxiety."
+                  "en": "They often talk about ways to get more sleep, set goals, or manage stress or anxiety.",
+                  "startMs": 1113250,
+                  "endMs": 1120290
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Pendry acknowledges that these are really important topics and these workshops help typical students succeed."
+                  "en": "Pendry acknowledges that these are really important topics and these workshops help typical students succeed.",
+                  "startMs": 1121480,
+                  "endMs": 1128160
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "But they're less helpful for struggling students."
+                  "en": "But they're less helpful for struggling students.",
+                  "startMs": 1128740,
+                  "endMs": 1131320
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "Pendry believes those students may experience the programs as another lecture and feel even more stressed."
+                  "en": "Pendry believes those students may experience the programs as another lecture and feel even more stressed.",
+                  "startMs": 1132020,
+                  "endMs": 1138540
                 }
               ]
             }
@@ -1108,7 +1324,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 1025980,
+          "audioEndMs": 1207940
         },
         {
           "id": "l-sec-c-3",
@@ -1122,63 +1340,93 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Taking risks in business does not mean going into business blindly and then expecting great results."
+                  "en": "Taking risks in business does not mean going into business blindly and then expecting great results.",
+                  "startMs": 1209940,
+                  "endMs": 1219250
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "On the contrary, taking risks in entrepreneurship involves careful planning and hard work."
+                  "en": "On the contrary, taking risks in entrepreneurship involves careful planning and hard work.",
+                  "startMs": 1220460,
+                  "endMs": 1227100
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Nobody can really be sure if risks will be met with success, no matter how calculated they may be."
+                  "en": "Nobody can really be sure if risks will be met with success, no matter how calculated they may be.",
+                  "startMs": 1228190,
+                  "endMs": 1234930
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "But this should not stop you from taking risks, as risks are necessary if you want your business to succeed."
+                  "en": "But this should not stop you from taking risks, as risks are necessary if you want your business to succeed.",
+                  "startMs": 1235150,
+                  "endMs": 1242230
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "Some risks may not work out, but an optimistic risk-taker will always look at failure as an opportunity to learn."
+                  "en": "Some risks may not work out, but an optimistic risk-taker will always look at failure as an opportunity to learn.",
+                  "startMs": 1243560,
+                  "endMs": 1251580
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "The willingness to experiment with new ideas is key to business growth."
+                  "en": "The willingness to experiment with new ideas is key to business growth.",
+                  "startMs": 1252780,
+                  "endMs": 1257340
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "As the old saying goes, \"Nothing ventured, nothing gained.\""
+                  "en": "As the old saying goes, \"Nothing ventured, nothing gained.\"",
+                  "startMs": 1258450,
+                  "endMs": 1262510
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "Failure will teach you how to think and plan strategically."
+                  "en": "Failure will teach you how to think and plan strategically.",
+                  "startMs": 1263180,
+                  "endMs": 1267740
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "But just remember that not all risks are good ones, and when you fail, learn from it and move forward."
+                  "en": "But just remember that not all risks are good ones, and when you fail, learn from it and move forward.",
+                  "startMs": 1268910,
+                  "endMs": 1276190
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Since most people tend to avoid risk, businesses that are brave enough to take risks already have a competitive advantage."
+                  "en": "Since most people tend to avoid risk, businesses that are brave enough to take risks already have a competitive advantage.",
+                  "startMs": 1277480,
+                  "endMs": 1285140
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "They are the ones setting the standard with new ideas, fresh offers and bold inventions."
+                  "en": "They are the ones setting the standard with new ideas, fresh offers and bold inventions.",
+                  "startMs": 1286310,
+                  "endMs": 1291870
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Risk-takers are best at adapting in difficult times."
+                  "en": "Risk-takers are best at adapting in difficult times.",
+                  "startMs": 1292580,
+                  "endMs": 1296680
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "Simply put, when most individuals stay away from risk, it means less competition for risk-takers."
+                  "en": "Simply put, when most individuals stay away from risk, it means less competition for risk-takers.",
+                  "startMs": 1298120,
+                  "endMs": 1304480
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "We don't know if you'll achieve what these risk-takers have achieved."
+                  "en": "We don't know if you'll achieve what these risk-takers have achieved.",
+                  "startMs": 1305850,
+                  "endMs": 1309170
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "But for as long as you want to stay safe, and for as long as you are content with where your business is right now, you will never find out."
+                  "en": "But for as long as you want to stay safe, and for as long as you are content with where your business is right now, you will never find out.",
+                  "startMs": 1309630,
+                  "endMs": 1317710
                 }
               ]
             }
@@ -1280,7 +1528,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1208440,
+          "audioEndMs": 1352710
         }
       ]
     },

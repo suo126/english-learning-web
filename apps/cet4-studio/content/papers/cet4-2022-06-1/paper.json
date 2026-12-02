@@ -30,67 +30,99 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A new study finds that beverages containing added sugar might be harmful."
+                  "en": "A new study finds that beverages containing added sugar might be harmful.",
+                  "startMs": 40860,
+                  "endMs": 46320
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "In the study, researchers analyzed information from over 80,000 women and 37,000 men."
+                  "en": "In the study, researchers analyzed information from over 80,000 women and 37,000 men.",
+                  "startMs": 47160,
+                  "endMs": 54560
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "Participants worked in the health profession."
+                  "en": "Participants worked in the health profession.",
+                  "startMs": 55360,
+                  "endMs": 57180
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "They were followed for approximately three decades."
+                  "en": "They were followed for approximately three decades.",
+                  "startMs": 57860,
+                  "endMs": 60700
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "They completed surveys about their diet every four years."
+                  "en": "They completed surveys about their diet every four years.",
+                  "startMs": 60700,
+                  "endMs": 65440
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "They also answered questions about sleep and exercise and health every two years."
+                  "en": "They also answered questions about sleep and exercise and health every two years.",
+                  "startMs": 65960,
+                  "endMs": 72140
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "The more beverages containing added sugar that people drank, the greater their risk of death was during the study period."
+                  "en": "The more beverages containing added sugar that people drank, the greater their risk of death was during the study period.",
+                  "startMs": 72900,
+                  "endMs": 80140
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "These beverages included soda, energy drinks and sports drinks."
+                  "en": "These beverages included soda, energy drinks and sports drinks.",
+                  "startMs": 80800,
+                  "endMs": 85720
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "Beverages like pure fruit juice which are sweet but do not contain added sugar were not part of the study."
+                  "en": "Beverages like pure fruit juice which are sweet but do not contain added sugar were not part of the study.",
+                  "startMs": 85720,
+                  "endMs": 93620
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "The findings held even after the researchers considered other factors that could affect people's health."
+                  "en": "The findings held even after the researchers considered other factors that could affect people's health.",
+                  "startMs": 94560,
+                  "endMs": 101000
                 },
                 {
                   "id": "l-sec-a-1-s11",
-                  "en": "These factors included lack of exercise and not eating enough vegetables."
+                  "en": "These factors included lack of exercise and not eating enough vegetables.",
+                  "startMs": 101420,
+                  "endMs": 106420
                 },
                 {
                   "id": "l-sec-a-1-s12",
-                  "en": "They also included consuming too much meat."
+                  "en": "They also included consuming too much meat.",
+                  "startMs": 107200,
+                  "endMs": 110520
                 },
                 {
                   "id": "l-sec-a-1-s13",
-                  "en": "The scientists say that their results support limiting beverages with added sugar."
+                  "en": "The scientists say that their results support limiting beverages with added sugar.",
+                  "startMs": 110870,
+                  "endMs": 116530
                 },
                 {
                   "id": "l-sec-a-1-s14",
-                  "en": "They argue we should replace them with other drinks, with water being the best choice."
+                  "en": "They argue we should replace them with other drinks, with water being the best choice.",
+                  "startMs": 117210,
+                  "endMs": 122610
                 },
                 {
                   "id": "l-sec-a-1-s15",
-                  "en": "However, the researchers admit this is simply their recommendation."
+                  "en": "However, the researchers admit this is simply their recommendation.",
+                  "startMs": 123610,
+                  "endMs": 127050
                 },
                 {
                   "id": "l-sec-a-1-s16",
-                  "en": "The study found only an association: It did not prove that drinks with added sugar cause early death."
+                  "en": "The study found only an association: It did not prove that drinks with added sugar cause early death.",
+                  "startMs": 127810,
+                  "endMs": 135110
                 }
               ]
             }
@@ -144,7 +176,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 39360,
+          "audioEndMs": 176810
         },
         {
           "id": "l-sec-a-2",
@@ -158,39 +192,57 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "German police appealed Friday for information about the possible owners of two 17th-century oil paintings."
+                  "en": "German police appealed Friday for information about the possible owners of two 17th-century oil paintings.",
+                  "startMs": 178810,
+                  "endMs": 188470
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "Police said a 64-year-old man found the paintings in a garbage pile at a highway rest stop last month."
+                  "en": "Police said a 64-year-old man found the paintings in a garbage pile at a highway rest stop last month.",
+                  "startMs": 189240,
+                  "endMs": 197940
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "He later handed them in to the Cologne police."
+                  "en": "He later handed them in to the Cologne police.",
+                  "startMs": 198490,
+                  "endMs": 201310
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "An initial assessment by an art expert concluded the two framed paintings were originals, police said."
+                  "en": "An initial assessment by an art expert concluded the two framed paintings were originals, police said.",
+                  "startMs": 202090,
+                  "endMs": 209010
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "One is a landscape painted by the Italian artist Pietro Bellotti dating to 1665."
+                  "en": "One is a landscape painted by the Italian artist Pietro Bellotti dating to 1665.",
+                  "startMs": 209970,
+                  "endMs": 216110
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "The other is a painting of a boy by the 17th-century Dutch artist Samuel van Hoogstraten, date unknown."
+                  "en": "The other is a painting of a boy by the 17th-century Dutch artist Samuel van Hoogstraten, date unknown.",
+                  "startMs": 216590,
+                  "endMs": 224970
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "Their combined worth is estimated to be around one million euros."
+                  "en": "Their combined worth is estimated to be around one million euros.",
+                  "startMs": 225990,
+                  "endMs": 229770
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "Authorities have not yet confirmed what will happen if the rightful owner is not found."
+                  "en": "Authorities have not yet confirmed what will happen if the rightful owner is not found.",
+                  "startMs": 230810,
+                  "endMs": 235350
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "Nevertheless, it is speculated that they could either be handed over to the National Art Museum of Cologne or sold to the public by the local government."
+                  "en": "Nevertheless, it is speculated that they could either be handed over to the National Art Museum of Cologne or sold to the public by the local government.",
+                  "startMs": 236270,
+                  "endMs": 245410
                 }
               ]
             }
@@ -244,7 +296,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 177310,
+          "audioEndMs": 291710
         },
         {
           "id": "l-sec-a-3",
@@ -258,51 +312,75 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "A four-year-old girl has walked eight kilometers through a snowy forest to seek help for her sick grandmother who later died of a heart attack."
+                  "en": "A four-year-old girl has walked eight kilometers through a snowy forest to seek help for her sick grandmother who later died of a heart attack.",
+                  "startMs": 293710,
+                  "endMs": 305630
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "The young girl braved the threat of bears, wolves and temperatures far below freezing."
+                  "en": "The young girl braved the threat of bears, wolves and temperatures far below freezing.",
+                  "startMs": 306330,
+                  "endMs": 312110
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "She made the journey through a remote region in Siberia after waking up to find her grandmother motionless."
+                  "en": "She made the journey through a remote region in Siberia after waking up to find her grandmother motionless.",
+                  "startMs": 312850,
+                  "endMs": 319990
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "Named locally as Karla, she lives alone with her elderly grandmother and her blind grandfather."
+                  "en": "Named locally as Karla, she lives alone with her elderly grandmother and her blind grandfather.",
+                  "startMs": 320020,
+                  "endMs": 328060
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "As a result, the girl's mother is facing a criminal case."
+                  "en": "As a result, the girl's mother is facing a criminal case.",
+                  "startMs": 328900,
+                  "endMs": 332880
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "She stands accused of leaving a minor in danger in the care of the elderly."
+                  "en": "She stands accused of leaving a minor in danger in the care of the elderly.",
+                  "startMs": 333380,
+                  "endMs": 338560
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "She also faces investigation from childcare services, who will also be asking why Karla was left alone with her vulnerable relatives."
+                  "en": "She also faces investigation from childcare services, who will also be asking why Karla was left alone with her vulnerable relatives.",
+                  "startMs": 339520,
+                  "endMs": 349080
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "The journey took place in February when temperatures average negative 26 degrees Celsius."
+                  "en": "The journey took place in February when temperatures average negative 26 degrees Celsius.",
+                  "startMs": 349170,
+                  "endMs": 356570
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "Russian reports on social media suggest the forest may have been as cold as negative 34 degrees Celsius."
+                  "en": "Russian reports on social media suggest the forest may have been as cold as negative 34 degrees Celsius.",
+                  "startMs": 357270,
+                  "endMs": 365030
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "The journey was only recently confirmed by authorities."
+                  "en": "The journey was only recently confirmed by authorities.",
+                  "startMs": 365690,
+                  "endMs": 368830
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "But though she was suffering from the effects of extreme cold, the child reportedly suffered no life-threatening effects."
+                  "en": "But though she was suffering from the effects of extreme cold, the child reportedly suffered no life-threatening effects.",
+                  "startMs": 369590,
+                  "endMs": 377170
                 },
                 {
                   "id": "l-sec-a-3-s12",
-                  "en": "Last year, a three-year-old boy survived alone for three days in a remote forest in the same region."
+                  "en": "Last year, a three-year-old boy survived alone for three days in a remote forest in the same region.",
+                  "startMs": 377170,
+                  "endMs": 385270
                 }
               ]
             }
@@ -380,7 +458,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 292210,
+          "audioEndMs": 485700
         },
         {
           "id": "l-sec-b-1",
@@ -395,117 +475,163 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "I've made a new friend recently.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 487700,
+                  "endMs": 489500
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "Her name is Susan and she's from South Africa.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 489880,
+                  "endMs": 492860
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "How did you meet her?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 493740,
+                  "endMs": 495060
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "We met over WeChat.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 495280,
+                  "endMs": 496780
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "She has very cool photos on her social media.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 496780,
+                  "endMs": 500360
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "The photos of her hometown look amazing.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 500920,
+                  "endMs": 503680
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "What's her hometown called?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 504680,
+                  "endMs": 506140
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "It's called Cape Town.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 506820,
+                  "endMs": 508300
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "It's in the southwest of South Africa.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 509040,
+                  "endMs": 511680
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "She says it's very green and windy.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 512340,
+                  "endMs": 515010
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "The city was built by European settlers.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 515700,
+                  "endMs": 518440
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "And there's a big mountain that overlooks the city.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 519000,
+                  "endMs": 522260
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "The mountain is called Table Mountain because it's flat at the top.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 522260,
+                  "endMs": 528680
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "That sounds interesting.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 529160,
+                  "endMs": 530340
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "What are the people there like?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 530860,
+                  "endMs": 532560
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "Well, Susan says South Africa is very mixed.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 533260,
+                  "endMs": 537120
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "There are black people and white people and Indian people.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 537800,
+                  "endMs": 542440
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "Susan is white.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 542960,
+                  "endMs": 543920
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "She says her ancestors were from Britain.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 544200,
+                  "endMs": 546900
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "Many languages are spoken in South Africa, but she only speaks English.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 546900,
+                  "endMs": 553040
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Didn't South Africa host the Football World Cup a few years ago?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 553440,
+                  "endMs": 557280
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "They must play football a lot then, right?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 557680,
+                  "endMs": 560400
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "I think they play football, but it's not as popular as rugby.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 560820,
+                  "endMs": 564960
                 },
                 {
                   "id": "l-sec-b-1-s24",
@@ -515,42 +641,58 @@
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "What's rugby?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 566380,
+                  "endMs": 567080
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "Rugby is a sport with two teams and the players carry the ball in their arms and throw it at each other.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 567940,
+                  "endMs": 575000
                 },
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "The ball is not round and the players push each other.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 575000,
+                  "endMs": 579220
                 },
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "I don't really understand the rules.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 579780,
+                  "endMs": 581780
                 },
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "I think it's very complicated.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 582280,
+                  "endMs": 584920
                 },
                 {
                   "id": "l-sec-b-1-s30",
                   "en": "That sounds like a very strange sport indeed.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 584920,
+                  "endMs": 587900
                 },
                 {
                   "id": "l-sec-b-1-s31",
                   "en": "Is it only South Africa that plays it?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 588420,
+                  "endMs": 591080
                 },
                 {
                   "id": "l-sec-b-1-s32",
                   "en": "No, it's also popular in Britain and in other former British colonies like Australia and New Zealand.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 591420,
+                  "endMs": 599160
                 }
               ]
             }
@@ -652,7 +794,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 486200,
+          "audioEndMs": 683320
         },
         {
           "id": "l-sec-b-2",
@@ -672,42 +816,58 @@
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "I'm really struggling with this semester's workload.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 689290,
+                  "endMs": 692410
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "Do you have any advice?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 693110,
+                  "endMs": 694590
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Have you considered making a study guide?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 695500,
+                  "endMs": 698080
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "It's a tool you can make yourself to take the stress out of studying.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 698620,
+                  "endMs": 702960
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "I've been using one since the start of last semester, and it has really helped relieve a lot of study pressure.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 703620,
+                  "endMs": 711900
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "Sounds like just what I need.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 712720,
+                  "endMs": 714580
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "My main problem is that my study folder is full of notes and worksheets, and is badly disorganized.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 715300,
+                  "endMs": 723000
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "I don't know where to start.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 723780,
+                  "endMs": 725400
                 },
                 {
                   "id": "l-sec-b-2-s10",
@@ -717,37 +877,51 @@
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "Well, the main thing is to have everything in the right place.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 725980,
+                  "endMs": 731960
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "Whatever you're reviewing, it's important that it's arranged for your particular needs of that subject, and in the most user-friendly way you can.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 732500,
+                  "endMs": 741980
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "What kind of learner are you?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 742640,
+                  "endMs": 744960
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "Um, I'm not sure.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 746180,
+                  "endMs": 747440
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "Well, visual learners prefer using images, pictures, colors, and maps to organize information.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 748680,
+                  "endMs": 755940
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "Logical learners have a linear mind and would rather use logic, reasoning and systems.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 757040,
+                  "endMs": 763640
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "I'm an emotional learner, which means I need to connect to information emotionally to understand it.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 763700,
+                  "endMs": 771000
                 },
                 {
                   "id": "l-sec-b-2-s18",
@@ -757,37 +931,51 @@
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "I'm very much dependent on vision as a way of taking in information.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 772540,
+                  "endMs": 777200
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "Well, I suggest reorganizing your notes using color-coded sections in your study guides, or using idea mapping to lay out the information and make it more quickly accessible.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 778260,
+                  "endMs": 791520
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "So you think I should arrange my notes using color and pictures in place of text.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 791610,
+                  "endMs": 798350
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "Yes, you'll probably start to grasp information a lot quicker that way.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 799100,
+                  "endMs": 804260
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "As an emotional learner, I organize my notes into a story that I can connect to and recite to myself.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 804800,
+                  "endMs": 812120
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "That's amazing.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 812960,
+                  "endMs": 813960
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "I didn't know there were so many different ways to learn.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 814540,
+                  "endMs": 817920
                 }
               ]
             }
@@ -889,7 +1077,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 683820,
+          "audioEndMs": 936960
         },
         {
           "id": "l-sec-c-1",
@@ -903,43 +1093,63 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "The golden rule is a moral principle which states that you should treat others the way you want to be treated yourself."
+                  "en": "The golden rule is a moral principle which states that you should treat others the way you want to be treated yourself.",
+                  "startMs": 941550,
+                  "endMs": 951980
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "For example, if you want people to treat you with respect, you should treat them with respect."
+                  "en": "For example, if you want people to treat you with respect, you should treat them with respect.",
+                  "startMs": 952180,
+                  "endMs": 960440
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Different people tend to be exposed to different forms of the golden rule, based on factors such as the religion in their society."
+                  "en": "Different people tend to be exposed to different forms of the golden rule, based on factors such as the religion in their society.",
+                  "startMs": 961320,
+                  "endMs": 970600
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "However, all forms of the golden rule revolve around the same concept."
+                  "en": "However, all forms of the golden rule revolve around the same concept.",
+                  "startMs": 971480,
+                  "endMs": 976820
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "Namely, they help you treat others better, by using the way you yourself would want to be treated as a guide of how to behave."
+                  "en": "Namely, they help you treat others better, by using the way you yourself would want to be treated as a guide of how to behave.",
+                  "startMs": 976950,
+                  "endMs": 986630
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "A notable criticism of the golden rule is that its application can lead to undesirable outcomes, when it conflicts with laws and ethical principles."
+                  "en": "A notable criticism of the golden rule is that its application can lead to undesirable outcomes, when it conflicts with laws and ethical principles.",
+                  "startMs": 987610,
+                  "endMs": 998530
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "For example, if someone breaks the law, the golden rule would suggest that we should let them go, because we would not want to be punished ourselves."
+                  "en": "For example, if someone breaks the law, the golden rule would suggest that we should let them go, because we would not want to be punished ourselves.",
+                  "startMs": 999540,
+                  "endMs": 1010080
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "However, this issue with the golden rule can be dealt with in a general manner, by viewing this principle as one of several principles that we use to guide our behavior as individuals and as a society."
+                  "en": "However, this issue with the golden rule can be dealt with in a general manner, by viewing this principle as one of several principles that we use to guide our behavior as individuals and as a society.",
+                  "startMs": 1011110,
+                  "endMs": 1026190
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Specifically, in the example described above, most individuals and societies choose to place laws and ethical principles above the golden rule."
+                  "en": "Specifically, in the example described above, most individuals and societies choose to place laws and ethical principles above the golden rule.",
+                  "startMs": 1027320,
+                  "endMs": 1038300
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "This means that they strive to implement the golden rule whenever possible, as long as it doesn't clash with a more important concept."
+                  "en": "This means that they strive to implement the golden rule whenever possible, as long as it doesn't clash with a more important concept.",
+                  "startMs": 1039150,
+                  "endMs": 1048410
                 }
               ]
             }
@@ -1017,7 +1227,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 937460,
+          "audioEndMs": 1114950
         },
         {
           "id": "l-sec-c-2",
@@ -1031,11 +1243,15 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "Today, many large corporations stress the importance of diversity on their websites, but current statistics show that the typical manager in America still tends to be white and male."
+                  "en": "Today, many large corporations stress the importance of diversity on their websites, but current statistics show that the typical manager in America still tends to be white and male.",
+                  "startMs": 1116950,
+                  "endMs": 1134180
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Obviously, the desire to bring about diversity has not translated into corporate reality."
+                  "en": "Obviously, the desire to bring about diversity has not translated into corporate reality.",
+                  "startMs": 1134960,
+                  "endMs": 1141800
                 },
                 {
                   "id": "l-sec-c-2-s3",
@@ -1043,51 +1259,75 @@
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "A team of researchers from the University of Basel published their new study about people's attitudes towards diversity at work."
+                  "en": "A team of researchers from the University of Basel published their new study about people's attitudes towards diversity at work.",
+                  "startMs": 1143360,
+                  "endMs": 1154660
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "They found that people have a wide range of opinions concerning diversity."
+                  "en": "They found that people have a wide range of opinions concerning diversity.",
+                  "startMs": 1155540,
+                  "endMs": 1160960
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "On the one hand, many see value in diversity, which can contribute a variety of perspectives, encourage new ideas, and generate innovative solutions."
+                  "en": "On the one hand, many see value in diversity, which can contribute a variety of perspectives, encourage new ideas, and generate innovative solutions.",
+                  "startMs": 1161800,
+                  "endMs": 1174200
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "On the other hand, they assume that it might be difficult to work with someone who has completely different views, speaks a different language, or has a different style of work."
+                  "en": "On the other hand, they assume that it might be difficult to work with someone who has completely different views, speaks a different language, or has a different style of work.",
+                  "startMs": 1174200,
+                  "endMs": 1189120
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "The actual value they attribute to diversity depends on the decision-making perspective."
+                  "en": "The actual value they attribute to diversity depends on the decision-making perspective.",
+                  "startMs": 1189930,
+                  "endMs": 1196390
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "Doubts about the practicability of diversity have a greater weight if a person is directly affected."
+                  "en": "Doubts about the practicability of diversity have a greater weight if a person is directly affected.",
+                  "startMs": 1197170,
+                  "endMs": 1205230
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "In other words, when a person's own work group is involved, they tend to prefer team members who are similar to themselves."
+                  "en": "In other words, when a person's own work group is involved, they tend to prefer team members who are similar to themselves.",
+                  "startMs": 1206010,
+                  "endMs": 1214370
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "But when people make decisions for others, they typically put together a more diverse team."
+                  "en": "But when people make decisions for others, they typically put together a more diverse team.",
+                  "startMs": 1215210,
+                  "endMs": 1221550
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "These findings could help organizations become more diverse."
+                  "en": "These findings could help organizations become more diverse.",
+                  "startMs": 1222200,
+                  "endMs": 1226580
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Companies need to pay attention to who makes hiring and team decisions."
+                  "en": "Companies need to pay attention to who makes hiring and team decisions.",
+                  "startMs": 1227400,
+                  "endMs": 1232440
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "These decisions should not only be made by those directly affected."
+                  "en": "These decisions should not only be made by those directly affected.",
+                  "startMs": 1233210,
+                  "endMs": 1238290
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "People who are not directly involved in the group's daily work should also take part."
+                  "en": "People who are not directly involved in the group's daily work should also take part.",
+                  "startMs": 1239220,
+                  "endMs": 1245260
                 }
               ]
             }
@@ -1165,7 +1405,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 1115450,
+          "audioEndMs": 1311820
         },
         {
           "id": "l-sec-c-3",
@@ -1179,51 +1421,75 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Communication can essentially be divided into two categories: the written and the spoken."
+                  "en": "Communication can essentially be divided into two categories: the written and the spoken.",
+                  "startMs": 1313820,
+                  "endMs": 1323240
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "How the balance is struck between these two forms of communication—the point at which one needs to be exchanged for another—really depends on individual cultures."
+                  "en": "How the balance is struck between these two forms of communication—the point at which one needs to be exchanged for another—really depends on individual cultures.",
+                  "startMs": 1324310,
+                  "endMs": 1335350
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Understanding when it's appropriate to exchange one form for another can be a major key to success in international business."
+                  "en": "Understanding when it's appropriate to exchange one form for another can be a major key to success in international business.",
+                  "startMs": 1336470,
+                  "endMs": 1346570
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "Many cultures place a much greater value on the spoken word than the American working culture does."
+                  "en": "Many cultures place a much greater value on the spoken word than the American working culture does.",
+                  "startMs": 1347660,
+                  "endMs": 1355820
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "In parts of the Middle East, you'll find spoken word agreements are seen as seriously binding."
+                  "en": "In parts of the Middle East, you'll find spoken word agreements are seen as seriously binding.",
+                  "startMs": 1356520,
+                  "endMs": 1363340
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "A person's word is linked to their honor, so verbal agreements are seen as important, whereas written contracts are taken as memos of understanding."
+                  "en": "A person's word is linked to their honor, so verbal agreements are seen as important, whereas written contracts are taken as memos of understanding.",
+                  "startMs": 1364300,
+                  "endMs": 1376460
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "Western working culture tends to place a high value on the written word, and this reaches its highest level of intensity when it comes to contracts."
+                  "en": "Western working culture tends to place a high value on the written word, and this reaches its highest level of intensity when it comes to contracts.",
+                  "startMs": 1377280,
+                  "endMs": 1388060
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "In the US, France and Germany, written contracts tend to be seen as something that must be strictly carried out."
+                  "en": "In the US, France and Germany, written contracts tend to be seen as something that must be strictly carried out.",
+                  "startMs": 1389100,
+                  "endMs": 1398260
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "By contrast, other cultures may not see written contracts as quite so binding."
+                  "en": "By contrast, other cultures may not see written contracts as quite so binding.",
+                  "startMs": 1399020,
+                  "endMs": 1404860
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "It can prove a challenge to Western businesses if your business partner wants to renegotiate terms that you thought were already agreed on."
+                  "en": "It can prove a challenge to Western businesses if your business partner wants to renegotiate terms that you thought were already agreed on.",
+                  "startMs": 1405880,
+                  "endMs": 1415940
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "For example, a Japanese firm may have signed a contract, but they may not feel bound by every detail of it—particularly if circumstances later change."
+                  "en": "For example, a Japanese firm may have signed a contract, but they may not feel bound by every detail of it—particularly if circumstances later change.",
+                  "startMs": 1416360,
+                  "endMs": 1429660
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Such differences in value that different working cultures place on the written word tend to cause many problems when it comes to business relationships."
+                  "en": "Such differences in value that different working cultures place on the written word tend to cause many problems when it comes to business relationships.",
+                  "startMs": 1430440,
+                  "endMs": 1441260
                 }
               ]
             }
@@ -1325,7 +1591,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1312320,
+          "audioEndMs": 1476260
         }
       ]
     },

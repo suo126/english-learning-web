@@ -38,59 +38,87 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "Customs and Border Protection officials are seeing a rise in people illegally bringing eggs from Mexico into border states, such as Texas."
+                  "en": "Customs and Border Protection officials are seeing a rise in people illegally bringing eggs from Mexico into border states, such as Texas.",
+                  "startMs": 40540,
+                  "endMs": 52090
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The U.S. average price for a dozen large eggs last month hit $4.25."
+                  "en": "The U.S. average price for a dozen large eggs last month hit $4.25.",
+                  "startMs": 52410,
+                  "endMs": 59350
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "That's more than double their $1.78 price in December, 2023."
+                  "en": "That's more than double their $1.78 price in December, 2023.",
+                  "startMs": 60350,
+                  "endMs": 66590
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "Meanwhile, 30 eggs in Mexico sell for just $3.4."
+                  "en": "Meanwhile, 30 eggs in Mexico sell for just $3.4.",
+                  "startMs": 67810,
+                  "endMs": 71870
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "Those bringing eggs into the U.S. risk fines of up to $10,000."
+                  "en": "Those bringing eggs into the U.S. risk fines of up to $10,000.",
+                  "startMs": 71870,
+                  "endMs": 78580
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "But officials say they usually seize and destroy the eggs."
+                  "en": "But officials say they usually seize and destroy the eggs.",
+                  "startMs": 78580,
+                  "endMs": 83260
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "They also impose a $300 penalty."
+                  "en": "They also impose a $300 penalty.",
+                  "startMs": 84070,
+                  "endMs": 87170
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "The Department of Agriculture banned eggs from Mexico in 2012."
+                  "en": "The Department of Agriculture banned eggs from Mexico in 2012.",
+                  "startMs": 88310,
+                  "endMs": 92430
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "This was due to the risk of bird flu."
+                  "en": "This was due to the risk of bird flu.",
+                  "startMs": 93290,
+                  "endMs": 95770
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "Officials said most people arriving at international borders with eggs are truthful about their purchases."
+                  "en": "Officials said most people arriving at international borders with eggs are truthful about their purchases.",
+                  "startMs": 97060,
+                  "endMs": 103320
                 },
                 {
                   "id": "l-sec-a-1-s11",
-                  "en": "They simply don't know bringing eggs is not allowed."
+                  "en": "They simply don't know bringing eggs is not allowed.",
+                  "startMs": 104280,
+                  "endMs": 107660
                 },
                 {
                   "id": "l-sec-a-1-s12",
-                  "en": "\"Generally, the items are declared during the first inspection."
+                  "en": "\"Generally, the items are declared during the first inspection.",
+                  "startMs": 108010,
+                  "endMs": 112150
                 },
                 {
                   "id": "l-sec-a-1-s13",
-                  "en": "Then the person can abandon the eggs without consequence,\" a Customs and Border Protection spokesperson said."
+                  "en": "Then the person can abandon the eggs without consequence,\" a Customs and Border Protection spokesperson said.",
+                  "startMs": 112790,
+                  "endMs": 119610
                 },
                 {
                   "id": "l-sec-a-1-s14",
-                  "en": "Even so, there have been a very small number of cases recently when authorities discovered eggs during further inspections."
+                  "en": "Even so, there have been a very small number of cases recently when authorities discovered eggs during further inspections.",
+                  "startMs": 120690,
+                  "endMs": 128910
                 }
               ]
             }
@@ -144,7 +172,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 39000,
+          "audioEndMs": 180880
         },
         {
           "id": "l-sec-a-2",
@@ -158,47 +188,69 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Nettie's House, a restaurant in America, has been hit with criticism after announcing on the website that children under the age of 10 are no longer welcome."
+                  "en": "Nettie's House, a restaurant in America, has been hit with criticism after announcing on the website that children under the age of 10 are no longer welcome.",
+                  "startMs": 182880,
+                  "endMs": 192760
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "Among the reasons given for the decision, the restaurant cited \"noise levels, lack of space for high chairs, cleaning up crazy messes, and the liability of kids running around the restaurant\"."
+                  "en": "Among the reasons given for the decision, the restaurant cited \"noise levels, lack of space for high chairs, cleaning up crazy messes, and the liability of kids running around the restaurant\".",
+                  "startMs": 193530,
+                  "endMs": 205410
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "They decided that it was time to take control."
+                  "en": "They decided that it was time to take control.",
+                  "startMs": 206420,
+                  "endMs": 209140
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "The decision wasn't made lightly, but some recent events pushed them to implement this new policy."
+                  "en": "The decision wasn't made lightly, but some recent events pushed them to implement this new policy.",
+                  "startMs": 209940,
+                  "endMs": 215360
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "Responding to the post, one person commented that \"It is messed up beyond another level."
+                  "en": "Responding to the post, one person commented that \"It is messed up beyond another level.",
+                  "startMs": 216500,
+                  "endMs": 221700
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Children are children."
+                  "en": "Children are children.",
+                  "startMs": 221700,
+                  "endMs": 223660
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "Mums are tired and don't have time to cook."
+                  "en": "Mums are tired and don't have time to cook.",
+                  "startMs": 224080,
+                  "endMs": 226680
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "Not welcoming children under 10 is a complete slap in the face to families.\""
+                  "en": "Not welcoming children under 10 is a complete slap in the face to families.\"",
+                  "startMs": 227380,
+                  "endMs": 231900
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "He felt so disappointed in the establishment."
+                  "en": "He felt so disappointed in the establishment.",
+                  "startMs": 232520,
+                  "endMs": 234760
                 },
                 {
                   "id": "l-sec-a-2-s10",
-                  "en": "There are others, however, who showed support for the restaurant's decision."
+                  "en": "There are others, however, who showed support for the restaurant's decision.",
+                  "startMs": 235820,
+                  "endMs": 239360
                 },
                 {
                   "id": "l-sec-a-2-s11",
-                  "en": "They said it has the right to implement any rules it wants."
+                  "en": "They said it has the right to implement any rules it wants.",
+                  "startMs": 239920,
+                  "endMs": 242600
                 }
               ]
             }
@@ -252,7 +304,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 181380,
+          "audioEndMs": 290240
         },
         {
           "id": "l-sec-a-3",
@@ -266,47 +320,69 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "Security officers were searching a suburb in Australia where an adult snake was believed to be wandering after the discovery of a huge, \"freshly shed\" snake skin."
+                  "en": "Security officers were searching a suburb in Australia where an adult snake was believed to be wandering after the discovery of a huge, \"freshly shed\" snake skin.",
+                  "startMs": 292240,
+                  "endMs": 305180
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "The skin was found at a construction site, and the government wrote to residents to warn them."
+                  "en": "The skin was found at a construction site, and the government wrote to residents to warn them.",
+                  "startMs": 305300,
+                  "endMs": 312080
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "They were told to observe and, if possible, photograph the animal."
+                  "en": "They were told to observe and, if possible, photograph the animal.",
+                  "startMs": 312440,
+                  "endMs": 316180
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "If it was moving, watch where it went."
+                  "en": "If it was moving, watch where it went.",
+                  "startMs": 316880,
+                  "endMs": 319080
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "It was recommended not to make contact with the animal."
+                  "en": "It was recommended not to make contact with the animal.",
+                  "startMs": 319680,
+                  "endMs": 322960
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "The type of snake was determined to be one of the world's largest snake species."
+                  "en": "The type of snake was determined to be one of the world's largest snake species.",
+                  "startMs": 324240,
+                  "endMs": 329000
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "It is not poisonous, but can still attack and kill its victims."
+                  "en": "It is not poisonous, but can still attack and kill its victims.",
+                  "startMs": 329880,
+                  "endMs": 333580
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "This type of snake is classified as a threat to humans, especially small children, as well as pets."
+                  "en": "This type of snake is classified as a threat to humans, especially small children, as well as pets.",
+                  "startMs": 334500,
+                  "endMs": 341480
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "They may carry viruses that are fatal to native snakes, which do not have resistance."
+                  "en": "They may carry viruses that are fatal to native snakes, which do not have resistance.",
+                  "startMs": 342300,
+                  "endMs": 347100
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "If officers found the snake, they would employ a licensed snake catcher to catch it and transport it to a specialist animal doctor, the government said."
+                  "en": "If officers found the snake, they would employ a licensed snake catcher to catch it and transport it to a specialist animal doctor, the government said.",
+                  "startMs": 348120,
+                  "endMs": 357460
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "If caught, the snake would be examined to determine where it came from, how long it had been in the area, what it had been eating, whether it was carrying any diseases of concern and whether it had produced babies."
+                  "en": "If caught, the snake would be examined to determine where it came from, how long it had been in the area, what it had been eating, whether it was carrying any diseases of concern and whether it had produced babies.",
+                  "startMs": 357620,
+                  "endMs": 372700
                 }
               ]
             }
@@ -384,7 +460,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 290740,
+          "audioEndMs": 469120
         },
         {
           "id": "l-sec-b-1",
@@ -414,12 +492,16 @@
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "Didn't you hear?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 474920,
+                  "endMs": 476940
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "She won a TV competition and became a millionaire overnight.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 477260,
+                  "endMs": 481160
                 },
                 {
                   "id": "l-sec-b-1-s6",
@@ -429,27 +511,37 @@
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "That's incredible.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 481760,
+                  "endMs": 483560
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "Are you kidding?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 483520,
+                  "endMs": 484680
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "No, I'm serious.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 485440,
+                  "endMs": 486220
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "I swear it.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 486540,
+                  "endMs": 487600
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "She went on a TV show where they quiz on general knowledge, and she won first prize.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 487760,
+                  "endMs": 493180
                 },
                 {
                   "id": "l-sec-b-1-s12",
@@ -459,37 +551,51 @@
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "That's so lucky of her.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 493580,
+                  "endMs": 495820
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "How much did she win?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 495920,
+                  "endMs": 496920
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "I'm not sure of the exact figure, but it's a few million Euros, maybe five million Euros after tax.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 497140,
+                  "endMs": 504560
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "I can't believe it.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 505160,
+                  "endMs": 506540
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "You're really not joking, are you?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 506880,
+                  "endMs": 508420
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "Honestly, look at my face.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 508620,
+                  "endMs": 510240
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "Our friend Hannah won a ton of money.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 510680,
+                  "endMs": 512620
                 },
                 {
                   "id": "l-sec-b-1-s20",
@@ -499,32 +605,44 @@
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Then why were you saying \"poor Hannah\"?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 513960,
+                  "endMs": 517120
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "Well, it turns out that she's spent it all already.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 517640,
+                  "endMs": 521200
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "Five million Euros?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 521440,
+                  "endMs": 522860
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "How is that even possible?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 523320,
+                  "endMs": 524680
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "She bought a house for herself and her husband, a house for her parents, and then a house for each of her four brothers and sisters.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 524980,
+                  "endMs": 532620
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "And then she bought her husband a ridiculously expensive sports car.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 533460,
+                  "endMs": 537860
                 },
                 {
                   "id": "l-sec-b-1-s27",
@@ -534,47 +652,65 @@
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "Are they all happy?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 538340,
+                  "endMs": 540460
                 },
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "Because that's what matters, isn't it?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 541020,
+                  "endMs": 542660
                 },
                 {
                   "id": "l-sec-b-1-s30",
                   "en": "I know for a fact Hannah isn't.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 542660,
+                  "endMs": 545240
                 },
                 {
                   "id": "l-sec-b-1-s31",
                   "en": "You see, she was planning to quit the job she hates and retire early.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 545640,
+                  "endMs": 549800
                 },
                 {
                   "id": "l-sec-b-1-s32",
                   "en": "But now that she ran out of money, she can't.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 550380,
+                  "endMs": 553140
                 },
                 {
                   "id": "l-sec-b-1-s33",
                   "en": "Basically, she miscalculated how fast she was burning through the money, and she's now full of regret.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 553660,
+                  "endMs": 560340
                 },
                 {
                   "id": "l-sec-b-1-s34",
                   "en": "Why don't they sell that flashy new car?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 560980,
+                  "endMs": 563260
                 },
                 {
                   "id": "l-sec-b-1-s35",
                   "en": "She wants to, but her husband refuses to get rid of it.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 563680,
+                  "endMs": 567100
                 },
                 {
                   "id": "l-sec-b-1-s36",
                   "en": "He says the car is the best thing that has ever happened to him, and if she sells it, he will divorce her.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 567360,
+                  "endMs": 573540
                 }
               ]
             }
@@ -676,7 +812,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 469620,
+          "audioEndMs": 660000
         },
         {
           "id": "l-sec-b-2",
@@ -691,82 +829,114 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "If you have time right now, I think we need to sit down and discuss what exactly we are going to do for Jake's education next year.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 662000,
+                  "endMs": 669800
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "I've been thinking it over, and I'd like to send him to Westwood Elementary.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 670300,
+                  "endMs": 674280
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "You mean that boarding school?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 675200,
+                  "endMs": 676680
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "I thought we agreed that we would not be sending him away at such a young age.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 677060,
+                  "endMs": 680720
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "I admit that their academic record is very strong with many outstanding awards for achievements in Science and Math, but he is just not mature enough to live on his own at this point.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 681160,
+                  "endMs": 691100
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "What about enrolling him in Lakeview School?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 691700,
+                  "endMs": 694360
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "They do have a great outdoor campus where he could finally learn all those outdoor sports you have been wanting him to try.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 694980,
+                  "endMs": 701980
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "With so much greenery and fresh air, I think his current breathing problems would probably disappear.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 702640,
+                  "endMs": 708620
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "They did just open, though, so I don't think I feel comfortable having our son in the first class of a brand-new school.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 709540,
+                  "endMs": 716720
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "Yeah, the classrooms would probably smell like paint, making the air in the school all stuffy.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 716720,
+                  "endMs": 723260
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "What about our local school then?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 723600,
+                  "endMs": 725420
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "They have a wonderful arts program that would really challenge Jake in terms of creativity and imagination.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 725640,
+                  "endMs": 731400
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Being practically next door, one of us could take him to school every day before going to work.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 732220,
+                  "endMs": 737560
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "I don't know.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 738060,
+                  "endMs": 738900
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "They have a reputation of being overly strict with the students, not to mention the overwhelming amount of homework they assign, which would lead to a lot of pressure for Jake and me.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 739000,
+                  "endMs": 750120
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "What if we send him to the place near your mother's house?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 750680,
+                  "endMs": 753480
                 }
               ]
             }
@@ -868,7 +1038,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 660500,
+          "audioEndMs": 867130
         },
         {
           "id": "l-sec-c-1",
@@ -882,67 +1054,99 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "Analytical decision-making is a decision-making approach where a manager makes important business decisions only with solid data."
+                  "en": "Analytical decision-making is a decision-making approach where a manager makes important business decisions only with solid data.",
+                  "startMs": 869130,
+                  "endMs": 879640
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "This style contrasts with more instinctive leadership styles where managers make many decisions using instinct or opinion."
+                  "en": "This style contrasts with more instinctive leadership styles where managers make many decisions using instinct or opinion.",
+                  "startMs": 880300,
+                  "endMs": 888160
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "While analytical decision-makers benefit from a deliberate, thoughtful approach, this style also has some shortcomings."
+                  "en": "While analytical decision-makers benefit from a deliberate, thoughtful approach, this style also has some shortcomings.",
+                  "startMs": 889130,
+                  "endMs": 896210
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "A key flaw with analytical decision-making is that it takes time."
+                  "en": "A key flaw with analytical decision-making is that it takes time.",
+                  "startMs": 897930,
+                  "endMs": 902350
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "While this approach is beneficial when you have the time and the decision is important, it is problematic when time is crucial."
+                  "en": "While this approach is beneficial when you have the time and the decision is important, it is problematic when time is crucial.",
+                  "startMs": 902870,
+                  "endMs": 910510
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Analytical decision-makers struggle with deadlines and a sense of urgency with decisions."
+                  "en": "Analytical decision-makers struggle with deadlines and a sense of urgency with decisions.",
+                  "startMs": 911500,
+                  "endMs": 916760
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "In situations where you need more timely action, decisions based on some information and instinct may work better."
+                  "en": "In situations where you need more timely action, decisions based on some information and instinct may work better.",
+                  "startMs": 917360,
+                  "endMs": 924940
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "The desire to be right is a major driver of analytical decision-making."
+                  "en": "The desire to be right is a major driver of analytical decision-making.",
+                  "startMs": 926310,
+                  "endMs": 930630
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Leaders who use this style don't want to make mistakes."
+                  "en": "Leaders who use this style don't want to make mistakes.",
+                  "startMs": 931450,
+                  "endMs": 934410
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "This commitment, one right way of thinking or doing things, hinders the manager's flexibility."
+                  "en": "This commitment, one right way of thinking or doing things, hinders the manager's flexibility.",
+                  "startMs": 935290,
+                  "endMs": 940650
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "Inflexibility causes you to ignore or avoid listening to the thoughts and ideas of others."
+                  "en": "Inflexibility causes you to ignore or avoid listening to the thoughts and ideas of others.",
+                  "startMs": 941910,
+                  "endMs": 947690
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "You only want to utilize hard data or facts."
+                  "en": "You only want to utilize hard data or facts.",
+                  "startMs": 948150,
+                  "endMs": 951670
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "Despite its restrictions, analytical decision-making does have several key strengths."
+                  "en": "Despite its restrictions, analytical decision-making does have several key strengths.",
+                  "startMs": 951960,
+                  "endMs": 957640
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "By relying on facts and data, you minimize your potential for a wrong decision."
+                  "en": "By relying on facts and data, you minimize your potential for a wrong decision.",
+                  "startMs": 958140,
+                  "endMs": 962700
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "You also get away from the habit of making guesses or following instincts."
+                  "en": "You also get away from the habit of making guesses or following instincts.",
+                  "startMs": 963320,
+                  "endMs": 967560
                 },
                 {
                   "id": "l-sec-c-1-s16",
-                  "en": "Database technology enables business leaders to look to hard evidence in analyzing target markets and promotional strategies, rather than making assumptions or guesses on what works."
+                  "en": "Database technology enables business leaders to look to hard evidence in analyzing target markets and promotional strategies, rather than making assumptions or guesses on what works.",
+                  "startMs": 968540,
+                  "endMs": 980000
                 }
               ]
             }
@@ -1020,7 +1224,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 867630,
+          "audioEndMs": 1047890
         },
         {
           "id": "l-sec-c-2",
@@ -1034,75 +1240,111 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "What is the secret to living past 100?"
+                  "en": "What is the secret to living past 100?",
+                  "startMs": 1049890,
+                  "endMs": 1054510
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Playing the piano is among the things the world's oldest person believes has contributed to her long life."
+                  "en": "Playing the piano is among the things the world's oldest person believes has contributed to her long life.",
+                  "startMs": 1055290,
+                  "endMs": 1061930
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "Branyas Morera is now 115 years and 320 days old."
+                  "en": "Branyas Morera is now 115 years and 320 days old.",
+                  "startMs": 1062880,
+                  "endMs": 1068820
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "That means she's been alive longer than any other living individual."
+                  "en": "That means she's been alive longer than any other living individual.",
+                  "startMs": 1069400,
+                  "endMs": 1073360
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "Branyas was born in the United States on April 4th, 1907."
+                  "en": "Branyas was born in the United States on April 4th, 1907.",
+                  "startMs": 1074560,
+                  "endMs": 1079060
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "But her family moved to Spain, where they were originally from, when she was a young child."
+                  "en": "But her family moved to Spain, where they were originally from, when she was a young child.",
+                  "startMs": 1079060,
+                  "endMs": 1085560
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "She has lived there ever since."
+                  "en": "She has lived there ever since.",
+                  "startMs": 1086390,
+                  "endMs": 1088110
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "The 115-year-old is active on social media, regularly sharing aspects of her life."
+                  "en": "The 115-year-old is active on social media, regularly sharing aspects of her life.",
+                  "startMs": 1088870,
+                  "endMs": 1095530
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "She also shares some of her secrets to living so long."
+                  "en": "She also shares some of her secrets to living so long.",
+                  "startMs": 1096460,
+                  "endMs": 1099700
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "These include playing the piano from a young age."
+                  "en": "These include playing the piano from a young age.",
+                  "startMs": 1100640,
+                  "endMs": 1103380
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "Unfortunately, she had to give up the practice seven years ago at 108."
+                  "en": "Unfortunately, she had to give up the practice seven years ago at 108.",
+                  "startMs": 1103380,
+                  "endMs": 1109020
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "Her other secrets for living a long life?"
+                  "en": "Her other secrets for living a long life?",
+                  "startMs": 1110380,
+                  "endMs": 1112800
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "She led an active lifestyle until her later years, but has never followed a specific diet."
+                  "en": "She led an active lifestyle until her later years, but has never followed a specific diet.",
+                  "startMs": 1113320,
+                  "endMs": 1119080
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "\"Many people ask me what diet I follow to live so many years,\" Branyas wrote."
+                  "en": "\"Many people ask me what diet I follow to live so many years,\" Branyas wrote.",
+                  "startMs": 1120060,
+                  "endMs": 1125200
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "\"I have always eaten little, but everything, and I have never followed any plan.\""
+                  "en": "\"I have always eaten little, but everything, and I have never followed any plan.\"",
+                  "startMs": 1125640,
+                  "endMs": 1131040
                 },
                 {
                   "id": "l-sec-c-2-s16",
-                  "en": "But she does eat yogurt every day, which she said has \"an infinite number of positive properties\" for the body."
+                  "en": "But she does eat yogurt every day, which she said has \"an infinite number of positive properties\" for the body.",
+                  "startMs": 1131260,
+                  "endMs": 1138680
                 },
                 {
                   "id": "l-sec-c-2-s17",
-                  "en": "She has also said that the secret to a long life is \"knowing how to choose\" what to forget."
+                  "en": "She has also said that the secret to a long life is \"knowing how to choose\" what to forget.",
+                  "startMs": 1139740,
+                  "endMs": 1144760
                 },
                 {
                   "id": "l-sec-c-2-s18",
-                  "en": "\"Life would be impossible if we remembered everything,\" she said."
+                  "en": "\"Life would be impossible if we remembered everything,\" she said.",
+                  "startMs": 1145740,
+                  "endMs": 1149360
                 }
               ]
             }
@@ -1180,7 +1422,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 1048390,
+          "audioEndMs": 1219340
         },
         {
           "id": "l-sec-c-3",
@@ -1194,15 +1438,21 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "It's the first day of school, and your teacher tells you to find a seat in the classroom."
+                  "en": "It's the first day of school, and your teacher tells you to find a seat in the classroom.",
+                  "startMs": 1221340,
+                  "endMs": 1225500
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "Where do you sit?"
+                  "en": "Where do you sit?",
+                  "startMs": 1226160,
+                  "endMs": 1226980
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Does it matter?"
+                  "en": "Does it matter?",
+                  "startMs": 1227480,
+                  "endMs": 1228120
                 },
                 {
                   "id": "l-sec-c-3-s4",
@@ -1210,15 +1460,21 @@
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "It does matter where you sit in your classroom, so choose and choose carefully."
+                  "en": "It does matter where you sit in your classroom, so choose and choose carefully.",
+                  "startMs": 1228700,
+                  "endMs": 1234220
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "Studies report that where you sit in the classroom can impact your ability to learn and the way your teacher perceives you."
+                  "en": "Studies report that where you sit in the classroom can impact your ability to learn and the way your teacher perceives you.",
+                  "startMs": 1235000,
+                  "endMs": 1242140
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "Guess what else?"
+                  "en": "Guess what else?",
+                  "startMs": 1242580,
+                  "endMs": 1243260
                 },
                 {
                   "id": "l-sec-c-3-s8",
@@ -1226,11 +1482,15 @@
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Then what is the best seat in the classroom?"
+                  "en": "Then what is the best seat in the classroom?",
+                  "startMs": 1243580,
+                  "endMs": 1247220
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "In one study, students who sat in the front and center of the classroom received a higher grade average and scored higher on tests than those sitting towards the back of the classroom."
+                  "en": "In one study, students who sat in the front and center of the classroom received a higher grade average and scored higher on tests than those sitting towards the back of the classroom.",
+                  "startMs": 1248000,
+                  "endMs": 1259240
                 },
                 {
                   "id": "l-sec-c-3-s11",
@@ -1238,31 +1498,45 @@
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Students sitting in the middle of the classroom also outscored students sitting behind them."
+                  "en": "Students sitting in the middle of the classroom also outscored students sitting behind them.",
+                  "startMs": 1259970,
+                  "endMs": 1266710
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "This study gathered that students had a clearer vision of the blackboard and were able to focus more attention on the instructor."
+                  "en": "This study gathered that students had a clearer vision of the blackboard and were able to focus more attention on the instructor.",
+                  "startMs": 1267170,
+                  "endMs": 1273790
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "By sitting front and center, students were able to hear better too."
+                  "en": "By sitting front and center, students were able to hear better too.",
+                  "startMs": 1274660,
+                  "endMs": 1278800
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "The instructors said that they also formed a better connection with the students who sat in front."
+                  "en": "The instructors said that they also formed a better connection with the students who sat in front.",
+                  "startMs": 1279440,
+                  "endMs": 1284600
                 },
                 {
                   "id": "l-sec-c-3-s16",
-                  "en": "Perhaps the connection is made because of eye contact and visibility and more interaction."
+                  "en": "Perhaps the connection is made because of eye contact and visibility and more interaction.",
+                  "startMs": 1285240,
+                  "endMs": 1291660
                 },
                 {
                   "id": "l-sec-c-3-s17",
-                  "en": "But when you sit in the front row, you may be called on more by your teacher, mainly due to the fact that you are easier to see."
+                  "en": "But when you sit in the front row, you may be called on more by your teacher, mainly due to the fact that you are easier to see.",
+                  "startMs": 1292470,
+                  "endMs": 1300190
                 },
                 {
                   "id": "l-sec-c-3-s18",
-                  "en": "So for students who are not prepared and for those who are extremely shy, the attention could cause some unwanted stress."
+                  "en": "So for students who are not prepared and for those who are extremely shy, the attention could cause some unwanted stress.",
+                  "startMs": 1300790,
+                  "endMs": 1308730
                 }
               ]
             }
@@ -1364,7 +1638,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 1219840,
+          "audioEndMs": 1343730
         }
       ]
     },

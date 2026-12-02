@@ -38,27 +38,39 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A JetBlue Airlines flight from West Palm Beach to New York City was forced to turn around and land Sunday morning after the plane struck a bird."
+                  "en": "A JetBlue Airlines flight from West Palm Beach to New York City was forced to turn around and land Sunday morning after the plane struck a bird.",
+                  "startMs": 40560,
+                  "endMs": 52100
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The flight from Palm Beach International Airport to LaGuardia Airport turned around just minutes after takeoff following the strike."
+                  "en": "The flight from Palm Beach International Airport to LaGuardia Airport turned around just minutes after takeoff following the strike.",
+                  "startMs": 52190,
+                  "endMs": 61850
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "No injuries were reported on the plane, and the flight took off once again 7.5 hours after the first attempt."
+                  "en": "No injuries were reported on the plane, and the flight took off once again 7.5 hours after the first attempt.",
+                  "startMs": 62980,
+                  "endMs": 71100
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "\"It was like a split second of panic…that resulted in this nervous reaction on the plane,\" said passenger Brian Healy."
+                  "en": "\"It was like a split second of panic…that resulted in this nervous reaction on the plane,\" said passenger Brian Healy.",
+                  "startMs": 72250,
+                  "endMs": 80550
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "\"There was total quiet, and then there was relief when the plane came to a stop.\""
+                  "en": "\"There was total quiet, and then there was relief when the plane came to a stop.\"",
+                  "startMs": 80740,
+                  "endMs": 86980
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "An email from JetBlue read, \"Our team is working to accommodate customers on later flights.\""
+                  "en": "An email from JetBlue read, \"Our team is working to accommodate customers on later flights.\"",
+                  "startMs": 88440,
+                  "endMs": 95360
                 }
               ]
             }
@@ -112,7 +124,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 39060,
+          "audioEndMs": 147030
         },
         {
           "id": "l-sec-a-2",
@@ -126,35 +140,51 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "A deadly snake, which had finally been tracked down after escaping a zoo, has slipped away for the second time."
+                  "en": "A deadly snake, which had finally been tracked down after escaping a zoo, has slipped away for the second time.",
+                  "startMs": 149030,
+                  "endMs": 158050
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "The poisonous snake forced the closure of the attraction last week when staff noticed the disappearance."
+                  "en": "The poisonous snake forced the closure of the attraction last week when staff noticed the disappearance.",
+                  "startMs": 159060,
+                  "endMs": 165840
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "After six days of desperate searching, he was eventually found and placed in a supposedly secure area."
+                  "en": "After six days of desperate searching, he was eventually found and placed in a supposedly secure area.",
+                  "startMs": 166960,
+                  "endMs": 173900
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "But it seems the animal is no fan of the zoo, because yet again he is out on the loose."
+                  "en": "But it seems the animal is no fan of the zoo, because yet again he is out on the loose.",
+                  "startMs": 174760,
+                  "endMs": 181340
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "The snake is a relative newcomer to the zoo but has already been frustrating its staff."
+                  "en": "The snake is a relative newcomer to the zoo but has already been frustrating its staff.",
+                  "startMs": 182190,
+                  "endMs": 187970
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "The staff believe he squeezed himself out of a gap located around new energy-saving bulbs installed inside the snake house."
+                  "en": "The staff believe he squeezed himself out of a gap located around new energy-saving bulbs installed inside the snake house.",
+                  "startMs": 189190,
+                  "endMs": 197810
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "He was only found the first time around because staff brought in a special machine to trace him inside a wall opening."
+                  "en": "He was only found the first time around because staff brought in a special machine to trace him inside a wall opening.",
+                  "startMs": 198600,
+                  "endMs": 206800
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "This kind of snake is one of the most deadly and poisonous in the wild, and they can range from 3 to 5 meters in length."
+                  "en": "This kind of snake is one of the most deadly and poisonous in the wild, and they can range from 3 to 5 meters in length.",
+                  "startMs": 207970,
+                  "endMs": 216230
                 }
               ]
             }
@@ -208,7 +238,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 147530,
+          "audioEndMs": 262280
         },
         {
           "id": "l-sec-a-3",
@@ -222,43 +254,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "Electric bikes have been the craze in downtown Jacksonville since they were first introduced earlier this month as a one-year pilot program."
+                  "en": "Electric bikes have been the craze in downtown Jacksonville since they were first introduced earlier this month as a one-year pilot program.",
+                  "startMs": 264280,
+                  "endMs": 275810
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "But they're leading to safety concerns, mainly at night when some riders don't follow the rules of the road."
+                  "en": "But they're leading to safety concerns, mainly at night when some riders don't follow the rules of the road.",
+                  "startMs": 276720,
+                  "endMs": 283720
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "As the night goes on, groups of riders are often seen traveling in just about every direction in the streets and on pedestrian paths."
+                  "en": "As the night goes on, groups of riders are often seen traveling in just about every direction in the streets and on pedestrian paths.",
+                  "startMs": 285000,
+                  "endMs": 293760
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "That is increasing the probability of dangerous accidents."
+                  "en": "That is increasing the probability of dangerous accidents.",
+                  "startMs": 294680,
+                  "endMs": 297860
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "Electric bike riders have to follow all the same rules as you would if you were in an automobile."
+                  "en": "Electric bike riders have to follow all the same rules as you would if you were in an automobile.",
+                  "startMs": 299140,
+                  "endMs": 304520
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "That means no running red lights or traveling in the opposite direction of traffic on one-way streets."
+                  "en": "That means no running red lights or traveling in the opposite direction of traffic on one-way streets.",
+                  "startMs": 305590,
+                  "endMs": 311970
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "City Council Member Anna Cumber was instrumental in introducing the electric bikes to Jacksonville as a way to bring new life into downtown."
+                  "en": "City Council Member Anna Cumber was instrumental in introducing the electric bikes to Jacksonville as a way to bring new life into downtown.",
+                  "startMs": 312200,
+                  "endMs": 322200
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "And she's aware of the concerns."
+                  "en": "And she's aware of the concerns.",
+                  "startMs": 323140,
+                  "endMs": 324700
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "Cumber said, \"People can have fun, but both drivers and riders are responsible for paying attention while on the road."
+                  "en": "Cumber said, \"People can have fun, but both drivers and riders are responsible for paying attention while on the road.",
+                  "startMs": 325960,
+                  "endMs": 333020
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "And never assume the driver is going to stop or see you.\""
+                  "en": "And never assume the driver is going to stop or see you.\"",
+                  "startMs": 333720,
+                  "endMs": 337720
                 }
               ]
             }
@@ -336,7 +388,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 262780,
+          "audioEndMs": 442280
         },
         {
           "id": "l-sec-b-1",
@@ -351,22 +405,30 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "What's the best way to teach children how to save and spend their money?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 444280,
+                  "endMs": 450720
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "You should make money a regular topic of discussion.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 451620,
+                  "endMs": 454440
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "It's best to start young, so it's instinctive rather than a scary subject.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 455360,
+                  "endMs": 460560
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "In our family, we talk openly about things like the budget for holidays, how taxes reduce your income, and how to shop around for the best deals.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 460660,
+                  "endMs": 470180
                 },
                 {
                   "id": "l-sec-b-1-s5",
@@ -376,77 +438,107 @@
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "It's also essential to make money real for children through practical examples.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 471380,
+                  "endMs": 476720
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "Working out how much we save using discount pizza coupons, for example, is much more relevant than abstract sums.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 477700,
+                  "endMs": 485260
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "We also give our kids pocket money, and the amount they get is linked to chores, such as putting the bins out and emptying the dishwasher.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 485260,
+                  "endMs": 493780
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "We do that too, and it's paid according to their age.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 494100,
+                  "endMs": 497220
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "Two pounds for each year so they can see some progression.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 497660,
+                  "endMs": 500860
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "Teaching them to save is important.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 501790,
+                  "endMs": 503430
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "We opened a savings account when they were young.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 504070,
+                  "endMs": 506150
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "After birthdays and Christmas, they would go to the branch and deposit their gift money.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 506670,
+                  "endMs": 511490
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "Oh, I hadn't considered doing that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 511850,
+                  "endMs": 514050
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "In our house, we have transparent money boxes for them to put small change in, so they can see their savings grow.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 514050,
+                  "endMs": 521210
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "When the time is right, I'll start talking to our children about investing and show them how the money saved for their further education has grown.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 521970,
+                  "endMs": 529930
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "I am always talking to my elder daughter about the importance of saving into a pension.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 530570,
+                  "endMs": 535210
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "She's just started a part-time job and was thinking of not contributing to her pension.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 535810,
+                  "endMs": 541290
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "Luckily, I managed to persuade her otherwise.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 541290,
+                  "endMs": 544270
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "Yes, it's such an important lesson to learn.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 545030,
+                  "endMs": 547970
                 }
               ]
             }
@@ -548,7 +640,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 442780,
+          "audioEndMs": 633240
         },
         {
           "id": "l-sec-b-2",
@@ -563,47 +657,65 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Welcome to Books in Review.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 635240,
+                  "endMs": 639100
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "Our guest today is John Banks, the author of the best selling new book, Rewarding Success.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 639420,
+                  "endMs": 645440
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "Glad to be here, Jane.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 645720,
+                  "endMs": 646960
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Your book has sold 2 million copies, but before we discuss why it's getting so much attention, let's talk about your background.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 647640,
+                  "endMs": 655520
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "You're an economist and spent two decades teaching at universities?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 655590,
+                  "endMs": 660070
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "I spent 25 years as a professor, actually.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 661100,
+                  "endMs": 664060
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "And then, for the last 10 years, I've worked as a political consultant, advising politicians at the national level about problems in our country.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 664320,
+                  "endMs": 673060
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "You discuss three of those problems in the book, improving public education, reducing our nation's healthcare burden, and increasing personal savings.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 673500,
+                  "endMs": 683120
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "But your ideas about education are the most controversial.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 683120,
+                  "endMs": 687300
                 },
                 {
                   "id": "l-sec-b-2-s10",
@@ -613,67 +725,93 @@
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "A lot of people think I'm trying to punish students who aren't doing well, when actually my goal is to give all students more incentive to succeed.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 689530,
+                  "endMs": 698030
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "I'm not sure I agree with you.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 698470,
+                  "endMs": 700470
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Your proposal to pay cash rewards to students who get good grades is a particular problem.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 700710,
+                  "endMs": 706430
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "What about students who don't get good grades?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 707150,
+                  "endMs": 709410
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "It seems like you're blaming them for not succeeding, when poor performance in school isn't a child's fault.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 709410,
+                  "endMs": 716530
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "But my proposal is not just to reward students with good grades, but also students who show improvements.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 717470,
+                  "endMs": 723550
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "Okay, another criticism of the plan is the cash rewards themselves.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 723550,
+                  "endMs": 729290
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "Where will the money come from?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 729890,
+                  "endMs": 731330
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "If students do better, we'll spend less on schooling.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 731950,
+                  "endMs": 735350
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "So, in the end, the rewards will pay for themselves.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 735770,
+                  "endMs": 738590
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "What about now?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 738590,
+                  "endMs": 740390
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "How will we fund the rewards in the meantime?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 740390,
+                  "endMs": 742830
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "Well, by increasing taxes or moving money from other areas of the budget into education.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 743850,
+                  "endMs": 749850
                 }
               ]
             }
@@ -775,7 +913,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 633740,
+          "audioEndMs": 867780
         },
         {
           "id": "l-sec-c-1",
@@ -789,79 +929,117 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "I met three different people today, and each time, when I asked, \"How are you?\""
+                  "en": "I met three different people today, and each time, when I asked, \"How are you?\"",
+                  "startMs": 869780,
+                  "endMs": 874740
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "The reply was exactly the same."
+                  "en": "The reply was exactly the same.",
+                  "startMs": 874800,
+                  "endMs": 876540
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "\"I'm busy\"."
+                  "en": "\"I'm busy\".",
+                  "startMs": 876800,
+                  "endMs": 877520
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Honestly, I hear the same answer from the vast majority of people I meet."
+                  "en": "Honestly, I hear the same answer from the vast majority of people I meet.",
+                  "startMs": 878040,
+                  "endMs": 882640
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "So I started to think: \"Guess what?"
+                  "en": "So I started to think: \"Guess what?",
+                  "startMs": 883260,
+                  "endMs": 885740
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Everybody's busy!\""
+                  "en": "Everybody's busy!\"",
+                  "startMs": 886100,
+                  "endMs": 886960
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "I'm busy, you're busy, everybody's busy."
+                  "en": "I'm busy, you're busy, everybody's busy.",
+                  "startMs": 887600,
+                  "endMs": 890760
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "So you being busy doesn't make me sympathetic at all."
+                  "en": "So you being busy doesn't make me sympathetic at all.",
+                  "startMs": 891720,
+                  "endMs": 895380
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Because \"busy\" is the state of the world."
+                  "en": "Because \"busy\" is the state of the world.",
+                  "startMs": 895620,
+                  "endMs": 897980
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "So I'm launching a campaign to stop people complaining about being \"busy.\""
+                  "en": "So I'm launching a campaign to stop people complaining about being \"busy.\"",
+                  "startMs": 898920,
+                  "endMs": 903360
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "It may sound harsh, but the truth is, nobody cares."
+                  "en": "It may sound harsh, but the truth is, nobody cares.",
+                  "startMs": 904080,
+                  "endMs": 907460
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "In a busy world, \"being busy\" doesn't stand out, nor does it mean productive, creative, accomplished, or professional."
+                  "en": "In a busy world, \"being busy\" doesn't stand out, nor does it mean productive, creative, accomplished, or professional.",
+                  "startMs": 907880,
+                  "endMs": 916180
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "Steve Maraboli once said, \"When someone tells you they are too 'busy', it's not a reflection of their schedule; it's a reflection of YOUR spot on their schedule.\""
+                  "en": "Steve Maraboli once said, \"When someone tells you they are too 'busy', it's not a reflection of their schedule; it's a reflection of YOUR spot on their schedule.\"",
+                  "startMs": 917260,
+                  "endMs": 927160
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "Donna Lynn Hope has also remarked, \"Busy doesn't mean better."
+                  "en": "Donna Lynn Hope has also remarked, \"Busy doesn't mean better.",
+                  "startMs": 928000,
+                  "endMs": 931900
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "I've never envied a busy person—the one who likes to point out their busy lives to others.\""
+                  "en": "I've never envied a busy person—the one who likes to point out their busy lives to others.\"",
+                  "startMs": 932500,
+                  "endMs": 938200
                 },
                 {
                   "id": "l-sec-c-1-s16",
-                  "en": "The reality is, nobody is too busy—it's just about priorities."
+                  "en": "The reality is, nobody is too busy—it's just about priorities.",
+                  "startMs": 938200,
+                  "endMs": 943460
                 },
                 {
                   "id": "l-sec-c-1-s17",
-                  "en": "So the next time someone asks you how you are, maybe respond differently."
+                  "en": "So the next time someone asks you how you are, maybe respond differently.",
+                  "startMs": 944340,
+                  "endMs": 948660
                 },
                 {
                   "id": "l-sec-c-1-s18",
-                  "en": "In my experience, the \"I'm busy\" response is really covering up the fact that they're not actually accomplishing their real purpose."
+                  "en": "In my experience, the \"I'm busy\" response is really covering up the fact that they're not actually accomplishing their real purpose.",
+                  "startMs": 949240,
+                  "endMs": 957260
                 },
                 {
                   "id": "l-sec-c-1-s19",
-                  "en": "And \"being busy\" is the lie they tell themselves about why they can't achieve it."
+                  "en": "And \"being busy\" is the lie they tell themselves about why they can't achieve it.",
+                  "startMs": 957740,
+                  "endMs": 962980
                 }
               ]
             }
@@ -939,7 +1117,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 868280,
+          "audioEndMs": 1031650
         },
         {
           "id": "l-sec-c-2",
@@ -953,63 +1133,93 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "More and more people are taking up extreme sports, like snowboarding, skateboarding, mountain biking, and many more."
+                  "en": "More and more people are taking up extreme sports, like snowboarding, skateboarding, mountain biking, and many more.",
+                  "startMs": 1033650,
+                  "endMs": 1043480
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Why are these sports becoming so popular?"
+                  "en": "Why are these sports becoming so popular?",
+                  "startMs": 1043940,
+                  "endMs": 1046240
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "One thing that extreme sports do better than perhaps anything else is to help you stop being afraid."
+                  "en": "One thing that extreme sports do better than perhaps anything else is to help you stop being afraid.",
+                  "startMs": 1047420,
+                  "endMs": 1053660
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "It may sound strange to say that their main function is to reduce fear."
+                  "en": "It may sound strange to say that their main function is to reduce fear.",
+                  "startMs": 1054760,
+                  "endMs": 1059040
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "But after a time, your fear response to other things in life will be dramatically reduced."
+                  "en": "But after a time, your fear response to other things in life will be dramatically reduced.",
+                  "startMs": 1059040,
+                  "endMs": 1065200
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "After all, if you can jump out of a plane or off a bridge, then you can face anything else easily."
+                  "en": "After all, if you can jump out of a plane or off a bridge, then you can face anything else easily.",
+                  "startMs": 1066340,
+                  "endMs": 1072060
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "When doing extreme sports, you have to become more focused."
+                  "en": "When doing extreme sports, you have to become more focused.",
+                  "startMs": 1073450,
+                  "endMs": 1076990
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "You'll be pushed to your limits, and if you aren't focused you'll make dangerous mistakes."
+                  "en": "You'll be pushed to your limits, and if you aren't focused you'll make dangerous mistakes.",
+                  "startMs": 1077710,
+                  "endMs": 1082270
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "Learning to be this focused when enjoying extreme sports will help you to be focused at work, keeping you more productive and ultimately more successful."
+                  "en": "Learning to be this focused when enjoying extreme sports will help you to be focused at work, keeping you more productive and ultimately more successful.",
+                  "startMs": 1083430,
+                  "endMs": 1092510
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "It's great to stay fit and healthy, but standard exercise routines and sports only work the same muscles repeatedly."
+                  "en": "It's great to stay fit and healthy, but standard exercise routines and sports only work the same muscles repeatedly.",
+                  "startMs": 1094100,
+                  "endMs": 1101440
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "With extreme sports, you'll be working entirely different muscles, and that means you get an all-over workout."
+                  "en": "With extreme sports, you'll be working entirely different muscles, and that means you get an all-over workout.",
+                  "startMs": 1102440,
+                  "endMs": 1109060
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "Extreme sports also burn a lot more calories than other sports."
+                  "en": "Extreme sports also burn a lot more calories than other sports.",
+                  "startMs": 1110400,
+                  "endMs": 1114680
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Skateboarding, for example, can burn as many as 500 calories per hour."
+                  "en": "Skateboarding, for example, can burn as many as 500 calories per hour.",
+                  "startMs": 1114880,
+                  "endMs": 1120820
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "Basketball burns around 300 in the same time."
+                  "en": "Basketball burns around 300 in the same time.",
+                  "startMs": 1121580,
+                  "endMs": 1124760
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "When you find that you can overcome the physical or mental challenges involved in extreme sports, you'll feel superhuman and your self-confidence will be at an all-time high."
+                  "en": "When you find that you can overcome the physical or mental challenges involved in extreme sports, you'll feel superhuman and your self-confidence will be at an all-time high.",
+                  "startMs": 1125870,
+                  "endMs": 1137330
                 }
               ]
             }
@@ -1087,7 +1297,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1032150,
+          "audioEndMs": 1208040
         },
         {
           "id": "l-sec-c-3",
@@ -1101,55 +1313,81 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Most of us have been in teams or organizations where we've had conflict with the people that we're working with around the ideas or decisions that we're discussing."
+                  "en": "Most of us have been in teams or organizations where we've had conflict with the people that we're working with around the ideas or decisions that we're discussing.",
+                  "startMs": 1210040,
+                  "endMs": 1221690
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "Conflict is natural."
+                  "en": "Conflict is natural.",
+                  "startMs": 1222380,
+                  "endMs": 1223640
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "We all bring different life and work experiences to the table."
+                  "en": "We all bring different life and work experiences to the table.",
+                  "startMs": 1224360,
+                  "endMs": 1228020
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "We all have different personality preferences and tendencies."
+                  "en": "We all have different personality preferences and tendencies.",
+                  "startMs": 1228800,
+                  "endMs": 1232400
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "We're not all going to have the same ideas on how to approach policies, programs or problems."
+                  "en": "We're not all going to have the same ideas on how to approach policies, programs or problems.",
+                  "startMs": 1233240,
+                  "endMs": 1239380
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "But too often we get caught in this place where conflict is perceived to be negative—something we want to avoid so that we can maintain the harmony of our workplace."
+                  "en": "But too often we get caught in this place where conflict is perceived to be negative—something we want to avoid so that we can maintain the harmony of our workplace.",
+                  "startMs": 1240340,
+                  "endMs": 1250480
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "This could be because some people want to avoid conflict at all costs, after all they still have to work together."
+                  "en": "This could be because some people want to avoid conflict at all costs, after all they still have to work together.",
+                  "startMs": 1251280,
+                  "endMs": 1257920
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "But this kind of artificial harmony isn't the answer."
+                  "en": "But this kind of artificial harmony isn't the answer.",
+                  "startMs": 1258650,
+                  "endMs": 1261770
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Productive conflict is a vital part of teams and organizations that want to push forward and do more."
+                  "en": "Productive conflict is a vital part of teams and organizations that want to push forward and do more.",
+                  "startMs": 1262720,
+                  "endMs": 1269400
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Without conflict, we're often stuck in this artificial harmony where people don't express potentially innovative ideas for fear that they may start conflict with others."
+                  "en": "Without conflict, we're often stuck in this artificial harmony where people don't express potentially innovative ideas for fear that they may start conflict with others.",
+                  "startMs": 1269800,
+                  "endMs": 1281100
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "But if you're in a place where you have a basis of trust, conflict can be extremely productive."
+                  "en": "But if you're in a place where you have a basis of trust, conflict can be extremely productive.",
+                  "startMs": 1282060,
+                  "endMs": 1287700
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "It can lead to increased innovation and greater trust on teams."
+                  "en": "It can lead to increased innovation and greater trust on teams.",
+                  "startMs": 1288420,
+                  "endMs": 1293060
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "It may be an uncomfortable process, but good leaders and healthy teams recognize that productive and healthy conflict is an important part of how they function."
+                  "en": "It may be an uncomfortable process, but good leaders and healthy teams recognize that productive and healthy conflict is an important part of how they function.",
+                  "startMs": 1293760,
+                  "endMs": 1305320
                 }
               ]
             }
@@ -1251,7 +1489,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 1208540,
+          "audioEndMs": 1340320
         }
       ]
     },

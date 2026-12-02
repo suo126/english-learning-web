@@ -30,43 +30,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A NASA satellite orbiting over Portugal took photographs that reveal the effects of pollution from ships."
+                  "en": "A NASA satellite orbiting over Portugal took photographs that reveal the effects of pollution from ships.",
+                  "startMs": 37480,
+                  "endMs": 46240
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "One of the photos shows a thin film of clouds above the brilliant blue of the North Atlantic, cut by white lines of thicker clouds that look like scars."
+                  "en": "One of the photos shows a thin film of clouds above the brilliant blue of the North Atlantic, cut by white lines of thicker clouds that look like scars.",
+                  "startMs": 47020,
+                  "endMs": 57470
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "NASA officials explained those thicker clouds are signs of ship traffic below."
+                  "en": "NASA officials explained those thicker clouds are signs of ship traffic below.",
+                  "startMs": 57880,
+                  "endMs": 64280
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "When ships power their way through the ocean, they pump exhaust into the atmosphere, just as cars do."
+                  "en": "When ships power their way through the ocean, they pump exhaust into the atmosphere, just as cars do.",
+                  "startMs": 65160,
+                  "endMs": 71900
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "And those massive amounts of particles can cause clouds to form."
+                  "en": "And those massive amounts of particles can cause clouds to form.",
+                  "startMs": 72770,
+                  "endMs": 76850
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "Get enough of those particles in one place, as from the exhaust of a ship, and they can lead to the creation of new clouds easily visible from space."
+                  "en": "Get enough of those particles in one place, as from the exhaust of a ship, and they can lead to the creation of new clouds easily visible from space.",
+                  "startMs": 77730,
+                  "endMs": 87310
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "\"These clouds can be huge."
+                  "en": "\"These clouds can be huge.",
+                  "startMs": 87380,
+                  "endMs": 89940
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "Some of them stretch hundreds of kilometres from end to end,\" NASA officials said."
+                  "en": "Some of them stretch hundreds of kilometres from end to end,\" NASA officials said.",
+                  "startMs": 90660,
+                  "endMs": 96280
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "It's likely that these sorts of clouds are having some effect on the global climate, according to NASA officials."
+                  "en": "It's likely that these sorts of clouds are having some effect on the global climate, according to NASA officials.",
+                  "startMs": 96930,
+                  "endMs": 103050
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "But scientists aren't yet sure what effect it has."
+                  "en": "But scientists aren't yet sure what effect it has.",
+                  "startMs": 103830,
+                  "endMs": 107370
                 }
               ]
             }
@@ -120,7 +140,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 35980,
+          "audioEndMs": 154350
         },
         {
           "id": "l-sec-a-2",
@@ -134,39 +156,57 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Staff at a suburban supermarket in Melbourne say they feel unsafe at work after security guards were removed."
+                  "en": "Staff at a suburban supermarket in Melbourne say they feel unsafe at work after security guards were removed.",
+                  "startMs": 156350,
+                  "endMs": 165950
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "This came after a series of physical attacks and verbal abuse by customers."
+                  "en": "This came after a series of physical attacks and verbal abuse by customers.",
+                  "startMs": 166530,
+                  "endMs": 171510
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "More than 50 workers at the store have signed a letter calling for a permanent security guard following a series of incidents, including a customer threatening to attack a supervisor with a knife."
+                  "en": "More than 50 workers at the store have signed a letter calling for a permanent security guard following a series of incidents, including a customer threatening to attack a supervisor with a knife.",
+                  "startMs": 172540,
+                  "endMs": 185580
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "A security worker had guarded the store each night from 7 p.m. until 12 a.m., but that had stopped suddenly on Monday, employees said."
+                  "en": "A security worker had guarded the store each night from 7 p.m. until 12 a.m., but that had stopped suddenly on Monday, employees said.",
+                  "startMs": 186860,
+                  "endMs": 197260
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "One worker said an angry customer had thrown a chicken at his head after complaining about how long she had waited to be served."
+                  "en": "One worker said an angry customer had thrown a chicken at his head after complaining about how long she had waited to be served.",
+                  "startMs": 197390,
+                  "endMs": 206070
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Another worker said the lack of protection at the store made her feel uncomfortable at work."
+                  "en": "Another worker said the lack of protection at the store made her feel uncomfortable at work.",
+                  "startMs": 206910,
+                  "endMs": 212530
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "However, the spokesman of the supermarket said the store had taken strong action in response to incidents."
+                  "en": "However, the spokesman of the supermarket said the store had taken strong action in response to incidents.",
+                  "startMs": 213150,
+                  "endMs": 220030
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "\"We have found very few instances of bad customer behavior at our store in the past year."
+                  "en": "\"We have found very few instances of bad customer behavior at our store in the past year.",
+                  "startMs": 221030,
+                  "endMs": 226790
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "In the rare cases we have seen bad behavior, we have taken strong action in response, including banning a customer from the store.\""
+                  "en": "In the rare cases we have seen bad behavior, we have taken strong action in response, including banning a customer from the store.\"",
+                  "startMs": 227270,
+                  "endMs": 235770
                 }
               ]
             }
@@ -220,7 +260,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 154850,
+          "audioEndMs": 283710
         },
         {
           "id": "l-sec-a-3",
@@ -234,39 +276,57 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "Drivers on their way to the Polish capital of Warsaw on Wednesday morning found the road blocked by an unusual obstacle: tons of liquid chocolate that spilled onto the motorway."
+                  "en": "Drivers on their way to the Polish capital of Warsaw on Wednesday morning found the road blocked by an unusual obstacle: tons of liquid chocolate that spilled onto the motorway.",
+                  "startMs": 285710,
+                  "endMs": 301280
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "A truck carrying the sweet load hit a road barrier and overturned, blocking two lanes."
+                  "en": "A truck carrying the sweet load hit a road barrier and overturned, blocking two lanes.",
+                  "startMs": 301900,
+                  "endMs": 308100
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "The cracked tank spilled a pool of rapidly-hardening chocolate, which quickly covered the width of the road."
+                  "en": "The cracked tank spilled a pool of rapidly-hardening chocolate, which quickly covered the width of the road.",
+                  "startMs": 308170,
+                  "endMs": 316030
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "While the driver was taken to hospital with a broken arm, firefighters struggled to remove a reported twelve tons of solid chocolate from the road."
+                  "en": "While the driver was taken to hospital with a broken arm, firefighters struggled to remove a reported twelve tons of solid chocolate from the road.",
+                  "startMs": 317130,
+                  "endMs": 326390
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "A representative for the firefighters told the local TV that removing the chocolate was worse than dealing with snow."
+                  "en": "A representative for the firefighters told the local TV that removing the chocolate was worse than dealing with snow.",
+                  "startMs": 327280,
+                  "endMs": 334340
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "After contacting the chocolate manufacturer, the firefighters resorted to spraying hot, pressurized water to get rid of the sticky substance."
+                  "en": "After contacting the chocolate manufacturer, the firefighters resorted to spraying hot, pressurized water to get rid of the sticky substance.",
+                  "startMs": 334440,
+                  "endMs": 344160
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "The local TV also noted that the cleanup spanned more than a mile, because drivers simply drove through the chocolate after the crash, leaving a long chocolate trail."
+                  "en": "The local TV also noted that the cleanup spanned more than a mile, because drivers simply drove through the chocolate after the crash, leaving a long chocolate trail.",
+                  "startMs": 345220,
+                  "endMs": 356300
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "But despite the sticky situation, firefighters and police attending to the cleanup were reportedly cheerful about the long task ahead."
+                  "en": "But despite the sticky situation, firefighters and police attending to the cleanup were reportedly cheerful about the long task ahead.",
+                  "startMs": 357130,
+                  "endMs": 365610
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "After all, who could be mad about twelve tons of chocolate?"
+                  "en": "After all, who could be mad about twelve tons of chocolate?",
+                  "startMs": 366640,
+                  "endMs": 370880
                 }
               ]
             }
@@ -344,7 +404,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 284210,
+          "audioEndMs": 468360
         },
         {
           "id": "l-sec-b-1",
@@ -359,22 +421,30 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Lisa, why did you pay for your meal with cash instead of the payment apps on your phone?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 470360,
+                  "endMs": 477750
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "Well, I've gone back to cash.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 478230,
+                  "endMs": 480330
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "I'm only using payment apps if that's the only option.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 480810,
+                  "endMs": 483790
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "I'm trying to save money for a new phone, and I find that using cash rather than payment apps helps me to save.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 484430,
+                  "endMs": 491250
                 },
                 {
                   "id": "l-sec-b-1-s5",
@@ -384,87 +454,121 @@
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "Money is money, isn't it?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 491250,
+                  "endMs": 494530
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "I don't think it matters whether you take it out to the bank and put it in your wallet or simply transfer from your bank account to the seller's bank account using an app.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 494930,
+                  "endMs": 504090
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "No, I believe it does matter.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 504370,
+                  "endMs": 506330
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "It's a psychological phenomenon.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 506830,
+                  "endMs": 508390
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "I believe we have less connection with the value of our money when we just tap the \"Approve\" buttons on our phones.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 509150,
+                  "endMs": 516010
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "You might have a point.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 516010,
+                  "endMs": 518050
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "Since I stopped carrying cash around and started using my phone apps to pay, I may have developed a tendency to buy more small or non-essential items.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 518050,
+                  "endMs": 527850
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "That's highly possible.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 528430,
+                  "endMs": 529670
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "Think about the amount of time we spend with our phones in our hands, and all the things we do with our phones.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 530210,
+                  "endMs": 536210
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "It sometimes seems that our phone is buying the product for us, not ourselves.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 536850,
+                  "endMs": 541530
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "So cashless payment affects our ability to budget?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 541530,
+                  "endMs": 545450
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "I believe so.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 546150,
+                  "endMs": 547470
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "If we spend a hundred yuan in cash, we realize that we don't have that hundred yuan to spend on something else.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 547510,
+                  "endMs": 554350
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "But if we're spending electronically, we are less likely to make that mental calculation.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 554710,
+                  "endMs": 559530
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "I stopped using my credit card because I found I was spending excessively.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 560310,
+                  "endMs": 564310
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Perhaps I should take the same approach of paying using my phone.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 565250,
+                  "endMs": 568370
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "It's worth considering.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 568610,
+                  "endMs": 569810
                 }
               ]
             }
@@ -566,7 +670,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 468860,
+          "audioEndMs": 653770
         },
         {
           "id": "l-sec-b-2",
@@ -581,67 +687,93 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Hello, Mr. Brown.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 655770,
+                  "endMs": 658830
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "I was expecting your call.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 659090,
+                  "endMs": 660490
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "My secretary told me you were having some problems with the wooden table.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 661090,
+                  "endMs": 665050
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "Is that right?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 665330,
+                  "endMs": 666390
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "No, no. The table is fine.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 666880,
+                  "endMs": 668960
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "The problem is the chairs.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 669500,
+                  "endMs": 671080
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "Oh, the chairs.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 671980,
+                  "endMs": 673180
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "So what exactly is the issue?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 673780,
+                  "endMs": 675840
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "Well, put simply, these are not the chairs my wife and I selected in your store last week.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 676640,
+                  "endMs": 682900
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "There must be some confusion with our order.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 683540,
+                  "endMs": 686260
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Oh, I see.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 686760,
+                  "endMs": 687780
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "I'm looking through my files now, and I see that the delivery was this morning.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 688000,
+                  "endMs": 692680
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "Is that correct?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 693000,
+                  "endMs": 693820
                 },
                 {
                   "id": "l-sec-b-2-s16",
@@ -651,7 +783,9 @@
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "Do you mind describing the chairs that were delivered to your apartment, Mr. Brown?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 695540,
+                  "endMs": 699500
                 },
                 {
                   "id": "l-sec-b-2-s19",
@@ -661,42 +795,58 @@
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "These have a flat back with a rounded top and are very heavy.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 700250,
+                  "endMs": 705630
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "They are light brown and look kind of cheap.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 706210,
+                  "endMs": 709030
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "The ones we ordered were dark brown to match the table.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 709680,
+                  "endMs": 713940
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "Right, of course.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 714480,
+                  "endMs": 715760
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "It says here you purchased the Arlington table and four Milano chairs.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 716020,
+                  "endMs": 720480
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "As you said, there must have been some confusion with the order.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 721040,
+                  "endMs": 724100
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "I'm terribly sorry.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 724540,
+                  "endMs": 725720
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "We will send a van to collect those four and replace them with the Milano you purchased.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 726320,
+                  "endMs": 731240
                 },
                 {
                   "id": "l-sec-b-2-s28",
@@ -706,7 +856,9 @@
                 {
                   "id": "l-sec-b-2-s30",
                   "en": "Yes, that would be great.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 734400,
+                  "endMs": 737080
                 },
                 {
                   "id": "l-sec-b-2-s31",
@@ -721,37 +873,51 @@
                 {
                   "id": "l-sec-b-2-s33",
                   "en": "Did everything else you ordered from us arrive okay?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 737660,
+                  "endMs": 741860
                 },
                 {
                   "id": "l-sec-b-2-s34",
                   "en": "Yes, I think so.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 742600,
+                  "endMs": 743620
                 },
                 {
                   "id": "l-sec-b-2-s35",
                   "en": "Let me check.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 743940,
+                  "endMs": 744820
                 },
                 {
                   "id": "l-sec-b-2-s36",
                   "en": "The mirror and two paintings are here.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 745700,
+                  "endMs": 748140
                 },
                 {
                   "id": "l-sec-b-2-s37",
                   "en": "The two coffee tables are also here.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 748540,
+                  "endMs": 750880
                 },
                 {
                   "id": "l-sec-b-2-s38",
                   "en": "And the sofa… Yes, we haven't noticed anything else wrong or missing.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 750880,
+                  "endMs": 755080
                 },
                 {
                   "id": "l-sec-b-2-s39",
                   "en": "But if we do, we will certainly let you know.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 755480,
+                  "endMs": 757980
                 },
                 {
                   "id": "l-sec-b-2-s40",
@@ -761,7 +927,9 @@
                 {
                   "id": "l-sec-b-2-s41",
                   "en": "Once again, I'm sorry for the confusion and trouble caused.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 758320,
+                  "endMs": 762720
                 }
               ]
             }
@@ -863,7 +1031,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 654270,
+          "audioEndMs": 881750
         },
         {
           "id": "l-sec-c-1",
@@ -877,63 +1047,93 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "Do you have too much stuff?"
+                  "en": "Do you have too much stuff?",
+                  "startMs": 883750,
+                  "endMs": 885490
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "Are you, dare we say it \"untidy\"?"
+                  "en": "Are you, dare we say it \"untidy\"?",
+                  "startMs": 886210,
+                  "endMs": 887850
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Say hello to a TV show called \"Tidying Up with Marie Kondo\", a home improvement show based on her wildly popular book The Life-Changing Magic of Tidying Up."
+                  "en": "Say hello to a TV show called \"Tidying Up with Marie Kondo\", a home improvement show based on her wildly popular book The Life-Changing Magic of Tidying Up.",
+                  "startMs": 887850,
+                  "endMs": 902820
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "In the show, Marie Kondo acts as a tiny garbage fairy for messy people, visiting their houses to share the wisdom of the \"KonMari\" method."
+                  "en": "In the show, Marie Kondo acts as a tiny garbage fairy for messy people, visiting their houses to share the wisdom of the \"KonMari\" method.",
+                  "startMs": 903110,
+                  "endMs": 914270
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "This method is simple in theory but can be endlessly complex in practice."
+                  "en": "This method is simple in theory but can be endlessly complex in practice.",
+                  "startMs": 915540,
+                  "endMs": 920460
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "You divide all the stuff in your house—all of it—into several categories, and then examine each item—all of them—to see if it sparks joy."
+                  "en": "You divide all the stuff in your house—all of it—into several categories, and then examine each item—all of them—to see if it sparks joy.",
+                  "startMs": 921650,
+                  "endMs": 931810
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "If it does, you keep it."
+                  "en": "If it does, you keep it.",
+                  "startMs": 932040,
+                  "endMs": 935160
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "If it doesn't, you thank it and neatly discard it."
+                  "en": "If it doesn't, you thank it and neatly discard it.",
+                  "startMs": 935400,
+                  "endMs": 939580
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "So, is the TV show inspiring people to tidy up?"
+                  "en": "So, is the TV show inspiring people to tidy up?",
+                  "startMs": 940310,
+                  "endMs": 944370
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "Firsthand accounts seem to indicate a small wave of people bringing piles of donation bags to used goods stores."
+                  "en": "Firsthand accounts seem to indicate a small wave of people bringing piles of donation bags to used goods stores.",
+                  "startMs": 944800,
+                  "endMs": 952400
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "One store received thousands of bags of used possessions in one day."
+                  "en": "One store received thousands of bags of used possessions in one day.",
+                  "startMs": 953400,
+                  "endMs": 957980
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "January is usually the stores' slow season for donations because it's cold and people don't want to bother, but not this January."
+                  "en": "January is usually the stores' slow season for donations because it's cold and people don't want to bother, but not this January.",
+                  "startMs": 958050,
+                  "endMs": 967490
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "People seemed determined to clean up their homes."
+                  "en": "People seemed determined to clean up their homes.",
+                  "startMs": 968440,
+                  "endMs": 971420
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "One used bookstore received a month's worth of books in donations in a week when a man gave over fifty boxes of books from his home."
+                  "en": "One used bookstore received a month's worth of books in donations in a week when a man gave over fifty boxes of books from his home.",
+                  "startMs": 972220,
+                  "endMs": 981300
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "It seems Marie's TV show is having a big impact after all."
+                  "en": "It seems Marie's TV show is having a big impact after all.",
+                  "startMs": 981840,
+                  "endMs": 986540
                 }
               ]
             }
@@ -1011,7 +1211,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 882250,
+          "audioEndMs": 1053900
         },
         {
           "id": "l-sec-c-2",
@@ -1025,43 +1227,63 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "At just 12 years old, Mike Hannon is making a difference in his community one lunch at a time."
+                  "en": "At just 12 years old, Mike Hannon is making a difference in his community one lunch at a time.",
+                  "startMs": 1055900,
+                  "endMs": 1065530
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "\"Mike's Lunches of Love\" has fed more than 2,000 of the town's most vulnerable residents."
+                  "en": "\"Mike's Lunches of Love\" has fed more than 2,000 of the town's most vulnerable residents.",
+                  "startMs": 1066310,
+                  "endMs": 1072690
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "Mike delivers meals to the homeless."
+                  "en": "Mike delivers meals to the homeless.",
+                  "startMs": 1074010,
+                  "endMs": 1075870
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "\"It's like a way to give people joy, maybe spark something in them that can change them,\" Mike told WBZ-TV."
+                  "en": "\"It's like a way to give people joy, maybe spark something in them that can change them,\" Mike told WBZ-TV.",
+                  "startMs": 1076830,
+                  "endMs": 1083230
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "The mayor of Mike's town feels that Mike is a great community leader, especially in such times of so much negative news."
+                  "en": "The mayor of Mike's town feels that Mike is a great community leader, especially in such times of so much negative news.",
+                  "startMs": 1083230,
+                  "endMs": 1094420
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "While his father commented on how proud he was of his son, yet, Mike isn't looking for praise, but kindness in return."
+                  "en": "While his father commented on how proud he was of his son, yet, Mike isn't looking for praise, but kindness in return.",
+                  "startMs": 1095140,
+                  "endMs": 1104440
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "He hopes his acts of charity will influence others to spread positive actions in their own towns."
+                  "en": "He hopes his acts of charity will influence others to spread positive actions in their own towns.",
+                  "startMs": 1105280,
+                  "endMs": 1110640
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "Mike includes a handwritten message of joy on each bag."
+                  "en": "Mike includes a handwritten message of joy on each bag.",
+                  "startMs": 1110640,
+                  "endMs": 1116330
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "His message and star power have spread all over the country."
+                  "en": "His message and star power have spread all over the country.",
+                  "startMs": 1117230,
+                  "endMs": 1121210
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "To date, his online page to raise funds has brought in more than $44,000 and counting, raising more than $17,000 in just one day, with the help of many famous actors and others."
+                  "en": "To date, his online page to raise funds has brought in more than $44,000 and counting, raising more than $17,000 in just one day, with the help of many famous actors and others.",
+                  "startMs": 1122400,
+                  "endMs": 1142180
                 },
                 {
                   "id": "l-sec-c-2-s11",
@@ -1069,11 +1291,15 @@
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "Many are hoping the simple act of kindness spreads."
+                  "en": "Many are hoping the simple act of kindness spreads.",
+                  "startMs": 1146660,
+                  "endMs": 1151700
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Mike is seen as hope for the future of the town, the country and the world."
+                  "en": "Mike is seen as hope for the future of the town, the country and the world.",
+                  "startMs": 1152700,
+                  "endMs": 1158200
                 }
               ]
             }
@@ -1151,7 +1377,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1054400,
+          "audioEndMs": 1223690
         },
         {
           "id": "l-sec-c-3",
@@ -1165,51 +1393,75 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "In a recent study carried out by psychologists on the disruptive effects of smartphones, two groups of college students were given word search puzzles."
+                  "en": "In a recent study carried out by psychologists on the disruptive effects of smartphones, two groups of college students were given word search puzzles.",
+                  "startMs": 1225690,
+                  "endMs": 1236510
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "The first group was told to complete the puzzles with its participants' smartphones in their line of sight."
+                  "en": "The first group was told to complete the puzzles with its participants' smartphones in their line of sight.",
+                  "startMs": 1237310,
+                  "endMs": 1243890
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "The second group, however, was told that the phones would interfere with the equipment in the experiment, and would need to be moved away from the testing area."
+                  "en": "The second group, however, was told that the phones would interfere with the equipment in the experiment, and would need to be moved away from the testing area.",
+                  "startMs": 1243890,
+                  "endMs": 1254190
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "Midway through the second group's solving of the puzzles, the experimenter called one of the phones and let it ring for a while before hanging up."
+                  "en": "Midway through the second group's solving of the puzzles, the experimenter called one of the phones and let it ring for a while before hanging up.",
+                  "startMs": 1255000,
+                  "endMs": 1263820
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "Many of the students in that group were unable to focus from then on, becoming anxious and performing more poorly than the first group."
+                  "en": "Many of the students in that group were unable to focus from then on, becoming anxious and performing more poorly than the first group.",
+                  "startMs": 1264440,
+                  "endMs": 1273760
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "Use of electronics has also been known to lead to a decline in human interactions."
+                  "en": "Use of electronics has also been known to lead to a decline in human interactions.",
+                  "startMs": 1274560,
+                  "endMs": 1280140
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "Rather than having real-life conversations, many express emotions and engage in deep conversations through social media sites."
+                  "en": "Rather than having real-life conversations, many express emotions and engage in deep conversations through social media sites.",
+                  "startMs": 1281200,
+                  "endMs": 1290680
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "Many students use their phones and computers during class for non-academic activities, which leads to poor grades."
+                  "en": "Many students use their phones and computers during class for non-academic activities, which leads to poor grades.",
+                  "startMs": 1291480,
+                  "endMs": 1299900
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Perhaps the most dramatic impact is the reduction in the amount of sleep, which leads to poor health and weight gain."
+                  "en": "Perhaps the most dramatic impact is the reduction in the amount of sleep, which leads to poor health and weight gain.",
+                  "startMs": 1300920,
+                  "endMs": 1307960
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Technology is a great tool; however, it's important to recognize its downsides."
+                  "en": "Technology is a great tool; however, it's important to recognize its downsides.",
+                  "startMs": 1308850,
+                  "endMs": 1315410
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "Lack of sleep, reduction of productivity and weight gain are only a few."
+                  "en": "Lack of sleep, reduction of productivity and weight gain are only a few.",
+                  "startMs": 1316240,
+                  "endMs": 1321600
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "If we're not careful about all these minor problems right now, the effect on the future generation is going to be much bigger."
+                  "en": "If we're not careful about all these minor problems right now, the effect on the future generation is going to be much bigger.",
+                  "startMs": 1322320,
+                  "endMs": 1331160
                 }
               ]
             }
@@ -1311,7 +1563,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 1224190,
+          "audioEndMs": 1366160
         }
       ]
     },

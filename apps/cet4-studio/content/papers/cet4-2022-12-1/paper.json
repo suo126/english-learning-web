@@ -30,31 +30,45 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "Operations at one of Australia's largest gold mines had to be temporarily suspended on Friday after a partial wall collapse at one of the mine's dams."
+                  "en": "Operations at one of Australia's largest gold mines had to be temporarily suspended on Friday after a partial wall collapse at one of the mine's dams.",
+                  "startMs": 39040,
+                  "endMs": 50980
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The wall collapse at the Cadia mine came just a few days after two earthquakes hit the area."
+                  "en": "The wall collapse at the Cadia mine came just a few days after two earthquakes hit the area.",
+                  "startMs": 52180,
+                  "endMs": 58560
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "The damage to the dam wall was noticed in the late afternoon on Friday when workers found a section of the northern dam wall had collapsed into the southern dam."
+                  "en": "The damage to the dam wall was noticed in the late afternoon on Friday when workers found a section of the northern dam wall had collapsed into the southern dam.",
+                  "startMs": 59040,
+                  "endMs": 70280
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "The dams contain waste products of mining and can contain materials which are harmful to the environment and human health."
+                  "en": "The dams contain waste products of mining and can contain materials which are harmful to the environment and human health.",
+                  "startMs": 71190,
+                  "endMs": 79010
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "The dams are generally constructed using earth-fill and are gradually raised over time."
+                  "en": "The dams are generally constructed using earth-fill and are gradually raised over time.",
+                  "startMs": 79900,
+                  "endMs": 85800
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "The company was unable to confirm whether the recent earthquakes had contributed to the dam's wall collapse, but said it was conducting a thorough investigation."
+                  "en": "The company was unable to confirm whether the recent earthquakes had contributed to the dam's wall collapse, but said it was conducting a thorough investigation.",
+                  "startMs": 86160,
+                  "endMs": 97140
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "A company spokesperson said the operations at the site had been halted while the investigation is ongoing and that the break had posed no safety threat to workers."
+                  "en": "A company spokesperson said the operations at the site had been halted while the investigation is ongoing and that the break had posed no safety threat to workers.",
+                  "startMs": 98800,
+                  "endMs": 109240
                 }
               ]
             }
@@ -108,7 +122,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 37540,
+          "audioEndMs": 154900
         },
         {
           "id": "l-sec-a-2",
@@ -122,47 +138,69 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Two boys and four girls were born on Monday to the surprise of a young couple and doctors who had expected five babies."
+                  "en": "Two boys and four girls were born on Monday to the surprise of a young couple and doctors who had expected five babies.",
+                  "startMs": 156900,
+                  "endMs": 166550
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "This was the first record of six babies being born at the same time in that region."
+                  "en": "This was the first record of six babies being born at the same time in that region.",
+                  "startMs": 167410,
+                  "endMs": 172710
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "The doctors prepared from early in the morning to help deliver five tiny citizens."
+                  "en": "The doctors prepared from early in the morning to help deliver five tiny citizens.",
+                  "startMs": 173030,
+                  "endMs": 179230
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "They were in the operating room with five teams of doctors, one for each baby."
+                  "en": "They were in the operating room with five teams of doctors, one for each baby.",
+                  "startMs": 180210,
+                  "endMs": 185050
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "The first five babies were delivered successfully, and all baby beds were occupied."
+                  "en": "The first five babies were delivered successfully, and all baby beds were occupied.",
+                  "startMs": 186060,
+                  "endMs": 191700
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "And then all of a sudden, it turned out there was another waiting to come out."
+                  "en": "And then all of a sudden, it turned out there was another waiting to come out.",
+                  "startMs": 192640,
+                  "endMs": 197700
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "The doctor said the babies were in healthy condition, but could not go home immediately."
+                  "en": "The doctor said the babies were in healthy condition, but could not go home immediately.",
+                  "startMs": 198210,
+                  "endMs": 203910
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "They needed to stay in the hospital for two to three months for medical supervision."
+                  "en": "They needed to stay in the hospital for two to three months for medical supervision.",
+                  "startMs": 205020,
+                  "endMs": 209900
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "The mother who is in stable condition could return home a day later if all physical tests came back normal."
+                  "en": "The mother who is in stable condition could return home a day later if all physical tests came back normal.",
+                  "startMs": 211300,
+                  "endMs": 218840
                 },
                 {
                   "id": "l-sec-a-2-s10",
-                  "en": "The babies' mother commented that they had already prepared room for five babies at home, so they will have to rearrange things for their happy surprise."
+                  "en": "The babies' mother commented that they had already prepared room for five babies at home, so they will have to rearrange things for their happy surprise.",
+                  "startMs": 219780,
+                  "endMs": 229360
                 },
                 {
                   "id": "l-sec-a-2-s11",
-                  "en": "The new parents have yet to name the sixth baby but are considering either Lily or Rose."
+                  "en": "The new parents have yet to name the sixth baby but are considering either Lily or Rose.",
+                  "startMs": 230500,
+                  "endMs": 236460
                 }
               ]
             }
@@ -216,7 +254,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 155400,
+          "audioEndMs": 279680
         },
         {
           "id": "l-sec-a-3",
@@ -230,51 +270,75 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "A Spanish island called Palmador has been bought by a family from Europe for 18 million euros."
+                  "en": "A Spanish island called Palmador has been bought by a family from Europe for 18 million euros.",
+                  "startMs": 281680,
+                  "endMs": 290290
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "The island is often described as heaven on earth by holidaymakers."
+                  "en": "The island is often described as heaven on earth by holidaymakers.",
+                  "startMs": 290970,
+                  "endMs": 294290
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "For decades tourists have been flocking to Palmador, which is located off the southeast coast of Spain."
+                  "en": "For decades tourists have been flocking to Palmador, which is located off the southeast coast of Spain.",
+                  "startMs": 294550,
+                  "endMs": 302480
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "They come to enjoy its unspoiled beaches and crystal clear waters."
+                  "en": "They come to enjoy its unspoiled beaches and crystal clear waters.",
+                  "startMs": 303710,
+                  "endMs": 307910
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "Its natural beauty is protected as it lies inside a natural park."
+                  "en": "Its natural beauty is protected as it lies inside a natural park.",
+                  "startMs": 308930,
+                  "endMs": 313210
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "Although Palmador is one of the most famous private islands in the world, its seafront is public land and is a favorite destination for famous people."
+                  "en": "Although Palmador is one of the most famous private islands in the world, its seafront is public land and is a favorite destination for famous people.",
+                  "startMs": 313470,
+                  "endMs": 323710
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "When the island was put up for sale, it was offered to the local government but proved too expensive for the local authorities."
+                  "en": "When the island was put up for sale, it was offered to the local government but proved too expensive for the local authorities.",
+                  "startMs": 324410,
+                  "endMs": 331450
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "It is unclear whether the new owners have the power to ban tourists from the island."
+                  "en": "It is unclear whether the new owners have the power to ban tourists from the island.",
+                  "startMs": 332660,
+                  "endMs": 337140
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "But with their newfound luxury comes the responsibility for its protection and maintenance."
+                  "en": "But with their newfound luxury comes the responsibility for its protection and maintenance.",
+                  "startMs": 337210,
+                  "endMs": 343730
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "The island is less than two miles long and half a mile wide."
+                  "en": "The island is less than two miles long and half a mile wide.",
+                  "startMs": 344960,
+                  "endMs": 348720
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "It is said to have a remarkable location that few other private islands of this size can match, according to estate agents."
+                  "en": "It is said to have a remarkable location that few other private islands of this size can match, according to estate agents.",
+                  "startMs": 349520,
+                  "endMs": 357240
                 },
                 {
                   "id": "l-sec-a-3-s12",
-                  "en": "Palmador is the perfect place to retreat to, somewhere to get away from the city noise and relax in beautiful surroundings with zero stress."
+                  "en": "Palmador is the perfect place to retreat to, somewhere to get away from the city noise and relax in beautiful surroundings with zero stress.",
+                  "startMs": 359060,
+                  "endMs": 368740
                 }
               ]
             }
@@ -352,7 +416,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 280180,
+          "audioEndMs": 463430
         },
         {
           "id": "l-sec-b-1",
@@ -367,37 +433,51 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Hi, Christie's Gym Center.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 467430,
+                  "endMs": 470870
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "How can I help you?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 471110,
+                  "endMs": 472310
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Hi, I'm calling to ask about the newly scheduled gym classes.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 472610,
+                  "endMs": 476450
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "I'm just wondering if I can get a discount on them.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 476890,
+                  "endMs": 479570
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Are you already a member?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 479710,
+                  "endMs": 481090
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "Yes, I signed up two months ago, but I haven't been to any of the group classes yet.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 481530,
+                  "endMs": 486830
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "Can I take your name please?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 487030,
+                  "endMs": 488410
                 },
                 {
                   "id": "l-sec-b-1-s8",
@@ -407,7 +487,9 @@
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "My name is Carol Friedman.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 488390,
+                  "endMs": 490590
                 },
                 {
                   "id": "l-sec-b-1-s10",
@@ -417,37 +499,51 @@
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "That's right.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 491790,
+                  "endMs": 493550
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "And you signed up two months ago.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 493550,
+                  "endMs": 495530
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "Currently we are offering existing members discounts off two of our brand new classes, hot yoga, and advanced spinning, but the discount doesn't apply to any of our regular classes I'm afraid.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 496310,
+                  "endMs": 508890
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "I'm only interested in the new classes.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 509450,
+                  "endMs": 511850
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "So how much of a discount is there on these two new classes?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 512370,
+                  "endMs": 516410
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "The same discount of 20% is being offered to everyone at the door on a \"first come, first served\" basis for the first month.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 516410,
+                  "endMs": 525570
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "It's a shame you missed out on the general discount.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 526170,
+                  "endMs": 528490
                 },
                 {
                   "id": "l-sec-b-1-s18",
@@ -457,22 +553,30 @@
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "But you can get 25% off if you sign up in advance.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 530110,
+                  "endMs": 534110
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "Which of the two classes are you thinking about?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 534970,
+                  "endMs": 537190
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Well, I guess I am only really interested in hot yoga.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 537490,
+                  "endMs": 541070
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "Can you sign me up for the 10-week course on Thursday evenings?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 541450,
+                  "endMs": 545010
                 },
                 {
                   "id": "l-sec-b-1-s23",
@@ -482,12 +586,16 @@
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "Would you prefer to pay in advance?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 545530,
+                  "endMs": 548010
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "No, I don't like giving my card details over the phone anyway.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 548810,
+                  "endMs": 552110
                 },
                 {
                   "id": "l-sec-b-1-s26",
@@ -497,22 +605,30 @@
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "As you are already a member, the fee of the class will just be added to your monthly bill.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 553970,
+                  "endMs": 558750
                 },
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "That's perfect.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 558930,
+                  "endMs": 559670
                 },
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "Thanks for your help.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 560070,
+                  "endMs": 561010
                 },
                 {
                   "id": "l-sec-b-1-s30",
                   "en": "See you Thursday.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 561270,
+                  "endMs": 561930
                 }
               ]
             }
@@ -614,7 +730,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 463930,
+          "audioEndMs": 629780
         },
         {
           "id": "l-sec-b-2",
@@ -629,12 +747,16 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Well, I think that was quite a successful trip in the end.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 648600,
+                  "endMs": 653280
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "Don't you think, Jenny?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 653500,
+                  "endMs": 654380
                 },
                 {
                   "id": "l-sec-b-2-s3",
@@ -644,12 +766,16 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "There are lots of great potential markets here in China.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 654940,
+                  "endMs": 659120
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "So I'm sure that the head office in London will be pleased once we get back and present our research.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 659120,
+                  "endMs": 665760
                 },
                 {
                   "id": "l-sec-b-2-s6",
@@ -659,12 +785,16 @@
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "We've got a bit of spare time now.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 666980,
+                  "endMs": 669000
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "Can we discuss the return trip to the head office?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 669120,
+                  "endMs": 671540
                 },
                 {
                   "id": "l-sec-b-2-s9",
@@ -674,12 +804,16 @@
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "I've checked the availability of flights from Beijing to London on the 22nd and you have a choice.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 672760,
+                  "endMs": 678720
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "There's a flight arriving the following morning, with a two-hour stopover in Dubai, or a flight arriving at 11:30 in the evening, with a five-hour stopover in Amsterdam.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 679200,
+                  "endMs": 690420
                 },
                 {
                   "id": "l-sec-b-2-s12",
@@ -689,22 +823,30 @@
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Well, that's obvious then, isn't it?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 691340,
+                  "endMs": 694280
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "okay, so that's Dubai.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 694300,
+                  "endMs": 695760
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "I've booked a room in a hotel about a mile from the office.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 696520,
+                  "endMs": 699420
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "The nearest metro station is Earl's Court.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 699840,
+                  "endMs": 702560
                 },
                 {
                   "id": "l-sec-b-2-s17",
@@ -714,47 +856,65 @@
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "Can you find a map that shows where the hotel is and send it to me online?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 704730,
+                  "endMs": 708970
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "I've never been to the head office, you know.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 709600,
+                  "endMs": 711880
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "I want to see if I can get one of those rental bicycles and ride to the office just for fun.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 711880,
+                  "endMs": 717700
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "For the presentation, I'll bring my own laptop and hook it up to their projector.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 718550,
+                  "endMs": 723130
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "Do you remember the capacity of their meeting room?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 723730,
+                  "endMs": 726410
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "No, but I'll check.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 726610,
+                  "endMs": 727990
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "Just one more thing.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 728530,
+                  "endMs": 729850
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "I'll pay everything with my own card, right?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 730290,
+                  "endMs": 733250
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "And I'll submit my claims form afterwards.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 733490,
+                  "endMs": 735750
                 },
                 {
                   "id": "l-sec-b-2-s27",
@@ -764,17 +924,23 @@
                 {
                   "id": "l-sec-b-2-s28",
                   "en": "Just remember to keep all your receipts.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 736270,
+                  "endMs": 738950
                 },
                 {
                   "id": "l-sec-b-2-s29",
                   "en": "You remember the trouble you had last time.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 738950,
+                  "endMs": 742110
                 },
                 {
                   "id": "l-sec-b-2-s30",
                   "en": "Oh, don't remind me.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 742370,
+                  "endMs": 743950
                 }
               ]
             }
@@ -876,7 +1042,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 630280,
+          "audioEndMs": 856950
         },
         {
           "id": "l-sec-c-1",
@@ -890,67 +1058,99 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "A new study has demonstrated the importance of women's rights."
+                  "en": "A new study has demonstrated the importance of women's rights.",
+                  "startMs": 862850,
+                  "endMs": 866650
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "The researchers behind the study state that many parts of the world have made good economic progress, but women's rights are often overlooked."
+                  "en": "The researchers behind the study state that many parts of the world have made good economic progress, but women's rights are often overlooked.",
+                  "startMs": 867250,
+                  "endMs": 876170
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Thus, they wanted to determine if there was a link between protection of women's rights and public health."
+                  "en": "Thus, they wanted to determine if there was a link between protection of women's rights and public health.",
+                  "startMs": 877240,
+                  "endMs": 883340
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "The researchers analyzed databases which held information from 162 countries for the period 2004 to 2010."
+                  "en": "The researchers analyzed databases which held information from 162 countries for the period 2004 to 2010.",
+                  "startMs": 883410,
+                  "endMs": 893970
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "Countries were classified according to the respect they gave to women's economic and social rights."
+                  "en": "Countries were classified according to the respect they gave to women's economic and social rights.",
+                  "startMs": 895630,
+                  "endMs": 901210
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "There were three categories."
+                  "en": "There were three categories.",
+                  "startMs": 901910,
+                  "endMs": 903010
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "They were high, moderate, and poor."
+                  "en": "They were high, moderate, and poor.",
+                  "startMs": 904140,
+                  "endMs": 906640
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "Analysis of the data showed that countries with strong women's rights had better health than those where women's rights were not as respected."
+                  "en": "Analysis of the data showed that countries with strong women's rights had better health than those where women's rights were not as respected.",
+                  "startMs": 906800,
+                  "endMs": 916060
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "The health indicators studied included disease prevention, reproductive health, death rates, and life expectancy."
+                  "en": "The health indicators studied included disease prevention, reproductive health, death rates, and life expectancy.",
+                  "startMs": 917150,
+                  "endMs": 925350
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "Furthermore, in countries where women's rights were most respected, but where access to hospitals and doctors was below average, health outcomes were still better than in countries rated as moderate or poor."
+                  "en": "Furthermore, in countries where women's rights were most respected, but where access to hospitals and doctors was below average, health outcomes were still better than in countries rated as moderate or poor.",
+                  "startMs": 926900,
+                  "endMs": 939820
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "This confirms that even with a lack of resources, if a country has strong women's rights, the health outcomes are better."
+                  "en": "This confirms that even with a lack of resources, if a country has strong women's rights, the health outcomes are better.",
+                  "startMs": 940520,
+                  "endMs": 948460
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "Thus, the researchers argued that gender equality is not just a women's rights issue."
+                  "en": "Thus, the researchers argued that gender equality is not just a women's rights issue.",
+                  "startMs": 949290,
+                  "endMs": 954250
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "It is also a development issue."
+                  "en": "It is also a development issue.",
+                  "startMs": 954750,
+                  "endMs": 956510
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "This is because better health aids economic development."
+                  "en": "This is because better health aids economic development.",
+                  "startMs": 957560,
+                  "endMs": 960520
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "They note that the value of women's rights has often been questioned from an economic standpoint."
+                  "en": "They note that the value of women's rights has often been questioned from an economic standpoint.",
+                  "startMs": 960520,
+                  "endMs": 966820
                 },
                 {
                   "id": "l-sec-c-1-s16",
-                  "en": "Some have argued that ensuring those rights would limit progress, but this study indicates the opposite."
+                  "en": "Some have argued that ensuring those rights would limit progress, but this study indicates the opposite.",
+                  "startMs": 967560,
+                  "endMs": 973800
                 }
               ]
             }
@@ -1028,7 +1228,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 857450,
+          "audioEndMs": 1040470
         },
         {
           "id": "l-sec-c-2",
@@ -1042,55 +1244,81 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "Sunshine and high temperatures can mean picnics and parks and trips to beaches, but they can make your body react in some strange ways."
+                  "en": "Sunshine and high temperatures can mean picnics and parks and trips to beaches, but they can make your body react in some strange ways.",
+                  "startMs": 1042470,
+                  "endMs": 1053890
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "First, sunshine can actually affect your breath."
+                  "en": "First, sunshine can actually affect your breath.",
+                  "startMs": 1054680,
+                  "endMs": 1058280
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "You may think that summer is the perfect time to go on a date or chat with an attractive boy or girl."
+                  "en": "You may think that summer is the perfect time to go on a date or chat with an attractive boy or girl.",
+                  "startMs": 1059160,
+                  "endMs": 1065100
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "But excessive heat can cause you to lose water, which has been proven to have a pretty unattractive side effect—bad breath."
+                  "en": "But excessive heat can cause you to lose water, which has been proven to have a pretty unattractive side effect—bad breath.",
+                  "startMs": 1065660,
+                  "endMs": 1074250
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "When you are lacking water, your mouth becomes dry."
+                  "en": "When you are lacking water, your mouth becomes dry.",
+                  "startMs": 1075270,
+                  "endMs": 1078310
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "Bacteria accumulate because there isn't enough water in your mouth to wash it away, Sunshine can stop you from sweating, too."
+                  "en": "Bacteria accumulate because there isn't enough water in your mouth to wash it away, Sunshine can stop you from sweating, too.",
+                  "startMs": 1079070,
+                  "endMs": 1087560
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "The body's normal temperature is 36 to 37 degrees centigrade."
+                  "en": "The body's normal temperature is 36 to 37 degrees centigrade.",
+                  "startMs": 1088400,
+                  "endMs": 1093160
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "But if it heats up to 40 to 41 degrees, you may find yourself getting heatstroke."
+                  "en": "But if it heats up to 40 to 41 degrees, you may find yourself getting heatstroke.",
+                  "startMs": 1093600,
+                  "endMs": 1099140
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "At that point, your heat regulatory system can essentially quit, which stops you from sweating as your body tries to keep water around your vital organs."
+                  "en": "At that point, your heat regulatory system can essentially quit, which stops you from sweating as your body tries to keep water around your vital organs.",
+                  "startMs": 1099140,
+                  "endMs": 1111610
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "However, the sun can have a positive influence on your body by raising your energy levels."
+                  "en": "However, the sun can have a positive influence on your body by raising your energy levels.",
+                  "startMs": 1112700,
+                  "endMs": 1118000
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "You might feel like the sun is giving you extra energy for your day, which is actually happening."
+                  "en": "You might feel like the sun is giving you extra energy for your day, which is actually happening.",
+                  "startMs": 1118000,
+                  "endMs": 1124000
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "And vitamin D from sunshine can help your body to absorb certain minerals, which are linked to building stronger bones."
+                  "en": "And vitamin D from sunshine can help your body to absorb certain minerals, which are linked to building stronger bones.",
+                  "startMs": 1124950,
+                  "endMs": 1132070
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Therefore, I suggest you spend more time in the park with your friends, but make sure you apply lots of skin protection and fill up those water bottles, too."
+                  "en": "Therefore, I suggest you spend more time in the park with your friends, but make sure you apply lots of skin protection and fill up those water bottles, too.",
+                  "startMs": 1133000,
+                  "endMs": 1143040
                 }
               ]
             }
@@ -1168,7 +1396,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1040970,
+          "audioEndMs": 1209300
         },
         {
           "id": "l-sec-c-3",
@@ -1182,79 +1412,117 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Left-handed people can find it inconvenient to do certain things, writing in a notebook for example, but there are a number of advantages of being left-handed."
+                  "en": "Left-handed people can find it inconvenient to do certain things, writing in a notebook for example, but there are a number of advantages of being left-handed.",
+                  "startMs": 1211300,
+                  "endMs": 1223330
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "Research found that they were overrepresented among fighters in combat sports."
+                  "en": "Research found that they were overrepresented among fighters in combat sports.",
+                  "startMs": 1224150,
+                  "endMs": 1228970
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Left-handed fighters also had higher chances to win."
+                  "en": "Left-handed fighters also had higher chances to win.",
+                  "startMs": 1230370,
+                  "endMs": 1233330
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "This confirms the fighter theory."
+                  "en": "This confirms the fighter theory.",
+                  "startMs": 1234100,
+                  "endMs": 1236160
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "Left-handers may also be better at remembering events."
+                  "en": "Left-handers may also be better at remembering events.",
+                  "startMs": 1237290,
+                  "endMs": 1240190
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "The explanation is that the two brain spheres of left-handers are more strongly connected."
+                  "en": "The explanation is that the two brain spheres of left-handers are more strongly connected.",
+                  "startMs": 1240190,
+                  "endMs": 1246690
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "Being left-handed might be a factor in mathematical ability."
+                  "en": "Being left-handed might be a factor in mathematical ability.",
+                  "startMs": 1247910,
+                  "endMs": 1251410
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "An Italian study found that for simple arithmetic there was little difference between right- and left-handed performance, but for more difficult problem-solving, left-handers won out."
+                  "en": "An Italian study found that for simple arithmetic there was little difference between right- and left-handed performance, but for more difficult problem-solving, left-handers won out.",
+                  "startMs": 1252190,
+                  "endMs": 1263840
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "No one understands the reason for this."
+                  "en": "No one understands the reason for this.",
+                  "startMs": 1264590,
+                  "endMs": 1266790
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Left-handed people may think differently."
+                  "en": "Left-handed people may think differently.",
+                  "startMs": 1267930,
+                  "endMs": 1269790
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "In one study, researchers showed the participants columns of abstract illustrations and asked them which ones they would prefer."
+                  "en": "In one study, researchers showed the participants columns of abstract illustrations and asked them which ones they would prefer.",
+                  "startMs": 1269820,
+                  "endMs": 1278760
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Left-handed people were more likely to prefer the images on the left."
+                  "en": "Left-handed people were more likely to prefer the images on the left.",
+                  "startMs": 1279670,
+                  "endMs": 1283590
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "Right-handed people preferred the ones on the right."
+                  "en": "Right-handed people preferred the ones on the right.",
+                  "startMs": 1284790,
+                  "endMs": 1287110
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "Both groups disliked stuff on their opposite side."
+                  "en": "Both groups disliked stuff on their opposite side.",
+                  "startMs": 1287970,
+                  "endMs": 1291510
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "Left-handers are also overrepresented in professional, interactive sports."
+                  "en": "Left-handers are also overrepresented in professional, interactive sports.",
+                  "startMs": 1292370,
+                  "endMs": 1296950
                 },
                 {
                   "id": "l-sec-c-3-s16",
-                  "en": "Researchers have looked at the influence of being left-handed on performance and interactive sports."
+                  "en": "Researchers have looked at the influence of being left-handed on performance and interactive sports.",
+                  "startMs": 1296950,
+                  "endMs": 1302890
                 },
                 {
                   "id": "l-sec-c-3-s17",
-                  "en": "Those that require the fastest reaction give left-handers the biggest advantage."
+                  "en": "Those that require the fastest reaction give left-handers the biggest advantage.",
+                  "startMs": 1303630,
+                  "endMs": 1307950
                 },
                 {
                   "id": "l-sec-c-3-s18",
-                  "en": "So if you have a left-handed child, you should encourage them to play table tennis, baseball and tennis."
+                  "en": "So if you have a left-handed child, you should encourage them to play table tennis, baseball and tennis.",
+                  "startMs": 1309320,
+                  "endMs": 1315900
                 },
                 {
                   "id": "l-sec-c-3-s19",
-                  "en": "Being left-handed maximizes their chances of success in these sports."
+                  "en": "Being left-handed maximizes their chances of success in these sports.",
+                  "startMs": 1316720,
+                  "endMs": 1320880
                 }
               ]
             }
@@ -1356,7 +1624,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 1209800,
+          "audioEndMs": 1355880
         }
       ]
     },

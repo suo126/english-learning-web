@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  BarChart3,
   BookMarked,
   Check,
   CheckCircle2,
@@ -22,20 +23,26 @@ import {
   X,
 } from "lucide-react";
 import type { VocabEntryRow, WrongQuestionRow } from "@/lib/db/schema";
+import type { StudyStatsSummary } from "@/lib/scoring/stats";
+import { StatsDashboard } from "./StatsDashboard";
 
 interface ReviewClientProps {
   initialWrongs: WrongQuestionRow[];
   initialVocab: VocabEntryRow[];
+  initialStats: StudyStatsSummary;
 }
 
 export function ReviewClient({
   initialWrongs,
   initialVocab,
+  initialStats,
 }: ReviewClientProps) {
   const searchParams = useSearchParams();
-  const initialTab = searchParams.get("tab") === "vocab" ? "vocab" : "wrong";
+  const tabParam = searchParams.get("tab");
+  const initialTab: "wrong" | "vocab" | "stats" =
+    tabParam === "vocab" ? "vocab" : tabParam === "stats" ? "stats" : "wrong";
 
-  const [tab, setTab] = useState<"wrong" | "vocab">(initialTab);
+  const [tab, setTab] = useState<"wrong" | "vocab" | "stats">(initialTab);
   const [wrongs, setWrongs] = useState<WrongQuestionRow[]>(initialWrongs);
   const [vocabs, setVocabs] = useState<VocabEntryRow[]>(initialVocab);
 
@@ -292,7 +299,7 @@ export function ReviewClient({
           <button
             type="button"
             onClick={() => setTab("vocab")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition sm:px-4 ${
               tab === "vocab"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -300,6 +307,18 @@ export function ReviewClient({
           >
             <BookMarked className="h-3.5 w-3.5" />
             <span>生词本 ({vocabs.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("stats")}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition sm:px-4 ${
+              tab === "stats"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+            <span>学习诊断</span>
           </button>
         </div>
 
@@ -343,7 +362,7 @@ export function ReviewClient({
               </button>
             )}
           </div>
-        ) : (
+        ) : tab === "vocab" ? (
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <button
               type="button"
@@ -396,8 +415,11 @@ export function ReviewClient({
               </button>
             ))}
           </div>
-        )}
+        ) : null}
       </div>
+
+      {/* Study Stats & Weakest-Section Dashboard Tab */}
+      {tab === "stats" && <StatsDashboard stats={initialStats} />}
 
       {/* Wrong Questions Tab */}
       {tab === "wrong" && (
