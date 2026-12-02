@@ -38,47 +38,69 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "Everything changed for 7-year-old Tariq when he slapped some butter on an ear of corn."
+                  "en": "Everything changed for 7-year-old Tariq when he slapped some butter on an ear of corn.",
+                  "startMs": 41910,
+                  "endMs": 48960
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "He knew it tasted good, but butter made it better."
+                  "en": "He knew it tasted good, but butter made it better.",
+                  "startMs": 49720,
+                  "endMs": 53180
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "His passion for produce got him a position as South Dakota's official Corn Ambassador."
+                  "en": "His passion for produce got him a position as South Dakota's official Corn Ambassador.",
+                  "startMs": 54270,
+                  "endMs": 60570
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "Tariq's profession of love for his favorite vegetable earned him the name \"the Corn Kid\"."
+                  "en": "Tariq's profession of love for his favorite vegetable earned him the name \"the Corn Kid\".",
+                  "startMs": 62120,
+                  "endMs": 67860
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "This was after his online interview attracted millions of views and was made into a song."
+                  "en": "This was after his online interview attracted millions of views and was made into a song.",
+                  "startMs": 68800,
+                  "endMs": 75080
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "South Dakota is one of the top corn producers in America."
+                  "en": "South Dakota is one of the top corn producers in America.",
+                  "startMs": 76270,
+                  "endMs": 79990
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "The corn provides nourishment across the globe."
+                  "en": "The corn provides nourishment across the globe.",
+                  "startMs": 80020,
+                  "endMs": 83960
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "Tariq said, \"Not everyone has to like corn, but everyone should definitely try it, especially with butter.\""
+                  "en": "Tariq said, \"Not everyone has to like corn, but everyone should definitely try it, especially with butter.\"",
+                  "startMs": 84930,
+                  "endMs": 92870
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "Tariq and his family were invited to South Dakota to attend the honorary ceremony at the state's Corn Palace."
+                  "en": "Tariq and his family were invited to South Dakota to attend the honorary ceremony at the state's Corn Palace.",
+                  "startMs": 94030,
+                  "endMs": 101710
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "Officials wanted to highlight South Dakota's two largest industries: tourism and agriculture."
+                  "en": "Officials wanted to highlight South Dakota's two largest industries: tourism and agriculture.",
+                  "startMs": 103300,
+                  "endMs": 109480
                 },
                 {
                   "id": "l-sec-a-1-s11",
-                  "en": "Tariq couldn't believe his eyes when he saw the palace made of corn."
+                  "en": "Tariq couldn't believe his eyes when he saw the palace made of corn.",
+                  "startMs": 109480,
+                  "endMs": 115350
                 }
               ]
             }
@@ -132,7 +154,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 40410,
+          "audioEndMs": 159640
         },
         {
           "id": "l-sec-a-2",
@@ -146,31 +170,45 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Two arrests were announced Thursday."
+                  "en": "Two arrests were announced Thursday.",
+                  "startMs": 161640,
+                  "endMs": 165670
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "The arrests were in connection with a string of mail thefts from U.S. Postal Service's collection boxes in Marion County and for the possession of a stolen postal key, according to the Department of Justice."
+                  "en": "The arrests were in connection with a string of mail thefts from U.S. Postal Service's collection boxes in Marion County and for the possession of a stolen postal key, according to the Department of Justice.",
+                  "startMs": 165670,
+                  "endMs": 179390
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "Jordan Jax and Tarod Goodman, both 23, were arrested after evidence gathered in an investigation showed the pair stole mail on multiple occasions using a postal key, according to a news release."
+                  "en": "Jordan Jax and Tarod Goodman, both 23, were arrested after evidence gathered in an investigation showed the pair stole mail on multiple occasions using a postal key, according to a news release.",
+                  "startMs": 180280,
+                  "endMs": 194260
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "Jax and Goodman stole mail for around four months."
+                  "en": "Jax and Goodman stole mail for around four months.",
+                  "startMs": 195000,
+                  "endMs": 198900
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Investigators reviewed videos of the collection boxes; the video showed the two men loading the stolen mail into Jax's vehicle."
+                  "en": "Investigators reviewed videos of the collection boxes; the video showed the two men loading the stolen mail into Jax's vehicle.",
+                  "startMs": 199620,
+                  "endMs": 207860
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "Investigators were also able to recover the key that was used to open the collection boxes."
+                  "en": "Investigators were also able to recover the key that was used to open the collection boxes.",
+                  "startMs": 208760,
+                  "endMs": 215000
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "Jax and Goodman each face up to five years in federal prison in the mail thefts and up to ten years for possession of the postal key."
+                  "en": "Jax and Goodman each face up to five years in federal prison in the mail thefts and up to ten years for possession of the postal key.",
+                  "startMs": 215000,
+                  "endMs": 224900
                 }
               ]
             }
@@ -224,7 +262,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 160140,
+          "audioEndMs": 269220
         },
         {
           "id": "l-sec-a-3",
@@ -238,35 +278,51 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "Can fast-fashion be sustainable?"
+                  "en": "Can fast-fashion be sustainable?",
+                  "startMs": 271220,
+                  "endMs": 274890
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "Researchers think yes."
+                  "en": "Researchers think yes.",
+                  "startMs": 276440,
+                  "endMs": 277960
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "Identifying why the fast-fashion business model creates waste and determining whether regulators can establish incentives for consumers and manufacturers are steps to reduce waste."
+                  "en": "Identifying why the fast-fashion business model creates waste and determining whether regulators can establish incentives for consumers and manufacturers are steps to reduce waste.",
+                  "startMs": 278810,
+                  "endMs": 291450
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "Recently, the clothing industry has come under attack for creating a waste problem with serious environmental consequences."
+                  "en": "Recently, the clothing industry has come under attack for creating a waste problem with serious environmental consequences.",
+                  "startMs": 292830,
+                  "endMs": 300630
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "In the absence of environmentally and economically feasible recycling options, fast-fashion manufacturers pump out low-quality clothes produced in high volumes that are worn only a few times and then discarded."
+                  "en": "In the absence of environmentally and economically feasible recycling options, fast-fashion manufacturers pump out low-quality clothes produced in high volumes that are worn only a few times and then discarded.",
+                  "startMs": 301790,
+                  "endMs": 316730
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "The researchers put forth policy contributions, ranging from sustainable disposal of leftover stock to production tax to incentivize both manufacturers and consumers to be more waste conscious."
+                  "en": "The researchers put forth policy contributions, ranging from sustainable disposal of leftover stock to production tax to incentivize both manufacturers and consumers to be more waste conscious.",
+                  "startMs": 317590,
+                  "endMs": 332270
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "In order to devise effective policies to curb the environmental impact of the clothing industry, it is important to identify the source of the problem in the supply chain."
+                  "en": "In order to devise effective policies to curb the environmental impact of the clothing industry, it is important to identify the source of the problem in the supply chain.",
+                  "startMs": 333030,
+                  "endMs": 344290
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "Manufacturers, consumers, and regulatory bodies can then take an informed approach to recognize the environmental impact of fast-fashion and to design an ecosystem to reduce waste, incentivize innovation, and create new business models to manage waste."
+                  "en": "Manufacturers, consumers, and regulatory bodies can then take an informed approach to recognize the environmental impact of fast-fashion and to design an ecosystem to reduce waste, incentivize innovation, and create new business models to manage waste.",
+                  "startMs": 345380,
+                  "endMs": 365110
                 }
               ]
             }
@@ -344,7 +400,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 269720,
+          "audioEndMs": 461690
         },
         {
           "id": "l-sec-b-1",
@@ -359,7 +417,9 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Hey Mary, you seem to be very much annoyed.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 463690,
+                  "endMs": 467950
                 },
                 {
                   "id": "l-sec-b-1-s2",
@@ -369,7 +429,9 @@
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Rush hour in this city is killing me.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 468390,
+                  "endMs": 472370
                 },
                 {
                   "id": "l-sec-b-1-s4",
@@ -379,127 +441,177 @@
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Rush hour is terrible, especially in the morning between 8 and 9.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 472370,
+                  "endMs": 478010
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "But what else can you expect in a city this big?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 478510,
+                  "endMs": 481210
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "Well, I think the local government could help improve things.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 481510,
+                  "endMs": 485130
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "I mean, getting rid of rush hour may be impossible, but it could be made more tolerable, don't you think?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 485490,
+                  "endMs": 492610
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "Um… but I'm not sure how.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 494660,
+                  "endMs": 496220
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "Well, for example, the subway system could have air conditioning.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 496700,
+                  "endMs": 500860
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "I know many cities in the world have air conditioning in their subway, so why can't we?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 500860,
+                  "endMs": 507660
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "It gets so hot in the summer.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 508240,
+                  "endMs": 510040
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "I can hardly breathe down there.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 510420,
+                  "endMs": 512160
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "And add to that the rush-hour crowds with strangers packed close together in the subway carriages, the whole thing is just horrible.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 512820,
+                  "endMs": 521900
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "Ah, yes, you are completely right.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 522700,
+                  "endMs": 525180
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "The trains here are too old.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 525600,
+                  "endMs": 527020
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "The government should definitely invest in new ones with air conditioning.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 527020,
+                  "endMs": 531300
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "I guess I'm fortunate I take the bus instead.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 531960,
+                  "endMs": 534740
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "Oh, that's much better.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 535280,
+                  "endMs": 536420
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "Yeah, it's more convenient.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 536720,
+                  "endMs": 538380
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Bus No. 36 goes straight from my house to the office.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 539040,
+                  "endMs": 542300
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "It's a 30-minute ride and I don't have to make any changes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 542780,
+                  "endMs": 546100
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "That sounds nice.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 546460,
+                  "endMs": 547620
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "I tell you, my current commute is killing me.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 548140,
+                  "endMs": 551520
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "Maybe I should move closer to the office.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 551860,
+                  "endMs": 553880
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "Well, I know a great housing agent.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 553880,
+                  "endMs": 556940
                 },
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "I found the flat I'm living in now through him.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 557320,
+                  "endMs": 559760
                 },
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "And I love it.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 559800,
+                  "endMs": 560720
                 },
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "Hmm, could you send me his number, please?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 561300,
+                  "endMs": 563440
                 },
                 {
                   "id": "l-sec-b-1-s30",
@@ -509,7 +621,9 @@
                 {
                   "id": "l-sec-b-1-s31",
                   "en": "Just tell him exactly what you are looking for and I'm sure he will find something good.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 563880,
+                  "endMs": 569400
                 }
               ]
             }
@@ -611,7 +725,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 462190,
+          "audioEndMs": 650270
         },
         {
           "id": "l-sec-b-2",
@@ -626,7 +742,9 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Did you hear about Johnny?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 652270,
+                  "endMs": 653430
                 },
                 {
                   "id": "l-sec-b-2-s2",
@@ -636,12 +754,16 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Is he okay?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 654930,
+                  "endMs": 655970
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "He had some plastic surgery done.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 656250,
+                  "endMs": 658130
                 },
                 {
                   "id": "l-sec-b-2-s6",
@@ -656,27 +778,37 @@
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "Do you remember he had a scar on his face?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 659990,
+                  "endMs": 662630
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "Yes, of course.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 662630,
+                  "endMs": 664030
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "He always had that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 664210,
+                  "endMs": 665410
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "I've known him since primary school, and I always remember him having that on his cheek.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 665710,
+                  "endMs": 670710
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "Well, he had it fixed.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 671530,
+                  "endMs": 673130
                 },
                 {
                   "id": "l-sec-b-2-s13",
@@ -686,42 +818,58 @@
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "What do you mean?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 674130,
+                  "endMs": 675190
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "You can't fix a scar.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 675430,
+                  "endMs": 677190
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "You know what I mean?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 677830,
+                  "endMs": 678890
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "He had an operation done on it, plastic surgery, in order to cover it and make it less noticeable.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 679350,
+                  "endMs": 685210
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "Oh, well, that's ridiculous, isn't it?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 686170,
+                  "endMs": 688970
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "It was noticeable, sure.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 689070,
+                  "endMs": 690670
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "But it wasn't an ugly scar.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 690890,
+                  "endMs": 692710
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "It never occurred to me that he should have it taken care of like that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 692710,
+                  "endMs": 697370
                 },
                 {
                   "id": "l-sec-b-2-s22",
@@ -731,47 +879,65 @@
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "I can understand some scars and physical defects can be ugly and distracting, but not Johnny's.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 697710,
+                  "endMs": 704890
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "In fact, I thought it added character… like it gave him a certain uniqueness.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 704990,
+                  "endMs": 710090
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "He must have felt differently though.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 710870,
+                  "endMs": 713110
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "He must have felt self-conscious and insecure, perhaps.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 713250,
+                  "endMs": 717330
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "No, no, that's not the reason.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 717570,
+                  "endMs": 719450
                 },
                 {
                   "id": "l-sec-b-2-s28",
                   "en": "He was totally fine with his scar.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 719990,
+                  "endMs": 721830
                 },
                 {
                   "id": "l-sec-b-2-s29",
                   "en": "As you said, he had had it for most of his life.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 721830,
+                  "endMs": 725530
                 },
                 {
                   "id": "l-sec-b-2-s30",
                   "en": "Then why did he have the operation?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 725690,
+                  "endMs": 727610
                 },
                 {
                   "id": "l-sec-b-2-s31",
                   "en": "Because his girlfriend wanted him to.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 728290,
+                  "endMs": 730230
                 },
                 {
                   "id": "l-sec-b-2-s32",
@@ -781,32 +947,44 @@
                 {
                   "id": "l-sec-b-2-s33",
                   "en": "That's so superficial and selfish of her.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 730550,
+                  "endMs": 734390
                 },
                 {
                   "id": "l-sec-b-2-s34",
                   "en": "If Johnny's girlfriend doesn't like him for who he is, then she does not deserve to be his girlfriend.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 734630,
+                  "endMs": 740570
                 },
                 {
                   "id": "l-sec-b-2-s35",
                   "en": "You are right.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 741010,
+                  "endMs": 741590
                 },
                 {
                   "id": "l-sec-b-2-s36",
                   "en": "So he is insane to give in to her like that.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 742110,
+                  "endMs": 744910
                 },
                 {
                   "id": "l-sec-b-2-s37",
                   "en": "But when I told him, he said he loves her and would just do what she wants him to.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 745070,
+                  "endMs": 749990
                 },
                 {
                   "id": "l-sec-b-2-s38",
                   "en": "What a fool he is.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 750050,
+                  "endMs": 752370
                 }
               ]
             }
@@ -908,7 +1086,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 650770,
+          "audioEndMs": 862720
         },
         {
           "id": "l-sec-c-1",
@@ -922,63 +1102,93 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "Talking is unique to humans."
+                  "en": "Talking is unique to humans.",
+                  "startMs": 864720,
+                  "endMs": 868010
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "An animal might make 10 different sounds, but an adult human knows more than 20,000 words."
+                  "en": "An animal might make 10 different sounds, but an adult human knows more than 20,000 words.",
+                  "startMs": 868650,
+                  "endMs": 874730
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Additionally, we're the only animal that expresses thoughts in full sentences."
+                  "en": "Additionally, we're the only animal that expresses thoughts in full sentences.",
+                  "startMs": 875190,
+                  "endMs": 879670
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Researchers don't think language was invented; instead, they think it evolved."
+                  "en": "Researchers don't think language was invented; instead, they think it evolved.",
+                  "startMs": 880550,
+                  "endMs": 885490
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "How did talking evolve?"
+                  "en": "How did talking evolve?",
+                  "startMs": 885520,
+                  "endMs": 887520
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "There are two main theories."
+                  "en": "There are two main theories.",
+                  "startMs": 888220,
+                  "endMs": 889860
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "The first theory is that language started with people making different sounds, mostly imitating the things around them, like animal calls, nature sounds, and the sounds of tools."
+                  "en": "The first theory is that language started with people making different sounds, mostly imitating the things around them, like animal calls, nature sounds, and the sounds of tools.",
+                  "startMs": 890540,
+                  "endMs": 902000
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "Perhaps they made the sound of wind to comment on the weather or imitated the sound of a bird to tell a friend that there was a bird nearby."
+                  "en": "Perhaps they made the sound of wind to comment on the weather or imitated the sound of a bird to tell a friend that there was a bird nearby.",
+                  "startMs": 902740,
+                  "endMs": 910880
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Then over hundreds of thousands of years, those sounds turned into words that people began to learn as part of their language."
+                  "en": "Then over hundreds of thousands of years, those sounds turned into words that people began to learn as part of their language.",
+                  "startMs": 910880,
+                  "endMs": 919740
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "At some point, people started stringing the words together to form sentences."
+                  "en": "At some point, people started stringing the words together to form sentences.",
+                  "startMs": 920400,
+                  "endMs": 925420
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "The other main theory, which is more recent, is that people started off by gesturing—pointing at things with their hands and imitating actions using their bodies."
+                  "en": "The other main theory, which is more recent, is that people started off by gesturing—pointing at things with their hands and imitating actions using their bodies.",
+                  "startMs": 926480,
+                  "endMs": 937300
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "Eventually these gestures turned into a full sign language."
+                  "en": "Eventually these gestures turned into a full sign language.",
+                  "startMs": 938600,
+                  "endMs": 942040
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "This theory guesses that after developing sign languages, people eventually started making sounds along with their gestures."
+                  "en": "This theory guesses that after developing sign languages, people eventually started making sounds along with their gestures.",
+                  "startMs": 942820,
+                  "endMs": 951040
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "At some point, they switched to mostly making sounds that became words instead of just using their bodies."
+                  "en": "At some point, they switched to mostly making sounds that became words instead of just using their bodies.",
+                  "startMs": 951720,
+                  "endMs": 958740
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "The reason they switched to making sounds, the theory goes, is that talking out loud lets you communicate with someone even when you can't see them."
+                  "en": "The reason they switched to making sounds, the theory goes, is that talking out loud lets you communicate with someone even when you can't see them.",
+                  "startMs": 959480,
+                  "endMs": 969200
                 }
               ]
             }
@@ -1056,7 +1266,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 863220,
+          "audioEndMs": 1038460
         },
         {
           "id": "l-sec-c-2",
@@ -1070,55 +1282,81 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "Is it a good idea to display luxury brands and other signals of status?"
+                  "en": "Is it a good idea to display luxury brands and other signals of status?",
+                  "startMs": 1040460,
+                  "endMs": 1045360
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "It depends on the situation."
+                  "en": "It depends on the situation.",
+                  "startMs": 1046040,
+                  "endMs": 1047580
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "Studies have shown that people who appear to be wealthy tend to be considered more intelligent, disciplined, and competent than those who do not."
+                  "en": "Studies have shown that people who appear to be wealthy tend to be considered more intelligent, disciplined, and competent than those who do not.",
+                  "startMs": 1048710,
+                  "endMs": 1058070
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "But new research found that people believe someone who shows off their social status cares more about benefiting themselves than helping others."
+                  "en": "But new research found that people believe someone who shows off their social status cares more about benefiting themselves than helping others.",
+                  "startMs": 1058970,
+                  "endMs": 1068430
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "This means people are less willing to collaborate with them."
+                  "en": "This means people are less willing to collaborate with them.",
+                  "startMs": 1069530,
+                  "endMs": 1073050
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "Modesty may be key when cooperation is essential, but the researchers also found that in some cases, status signaling has advantages."
+                  "en": "Modesty may be key when cooperation is essential, but the researchers also found that in some cases, status signaling has advantages.",
+                  "startMs": 1073960,
+                  "endMs": 1083560
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "Experiments showed that participants were less likely to choose someone who signals their wealth or status to join a group seeking cooperative members."
+                  "en": "Experiments showed that participants were less likely to choose someone who signals their wealth or status to join a group seeking cooperative members.",
+                  "startMs": 1084660,
+                  "endMs": 1093720
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "But participants were more likely to choose that person when they're looking for a competitive team member."
+                  "en": "But participants were more likely to choose that person when they're looking for a competitive team member.",
+                  "startMs": 1093720,
+                  "endMs": 1100580
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "These findings suggest that people should change how they present themselves depending on their social goal."
+                  "en": "These findings suggest that people should change how they present themselves depending on their social goal.",
+                  "startMs": 1101580,
+                  "endMs": 1107840
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "This is the era of social media."
+                  "en": "This is the era of social media.",
+                  "startMs": 1108620,
+                  "endMs": 1110500
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "People can easily share their wealth and status to large audiences, but they need to consider the consequences."
+                  "en": "People can easily share their wealth and status to large audiences, but they need to consider the consequences.",
+                  "startMs": 1111340,
+                  "endMs": 1117900
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "Posting about luxury purchases and expensive vacations online may help you to persuade others and frighten competitors, but it could also signal to potential friends or future employers that you are unlikely to think about the needs of others."
+                  "en": "Posting about luxury purchases and expensive vacations online may help you to persuade others and frighten competitors, but it could also signal to potential friends or future employers that you are unlikely to think about the needs of others.",
+                  "startMs": 1119030,
+                  "endMs": 1135920
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "This makes things tricky for people who may want to impress others while also demonstrating that they are a team player."
+                  "en": "This makes things tricky for people who may want to impress others while also demonstrating that they are a team player.",
+                  "startMs": 1136970,
+                  "endMs": 1146170
                 }
               ]
             }
@@ -1196,7 +1434,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1038960,
+          "audioEndMs": 1213560
         },
         {
           "id": "l-sec-c-3",
@@ -1210,71 +1450,105 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Human fascination with animals goes back as far as humans do."
+                  "en": "Human fascination with animals goes back as far as humans do.",
+                  "startMs": 1215560,
+                  "endMs": 1222360
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "Of the oldest cave paintings discovered, some are up to 40,000 years old, and there are more images of animals than humans."
+                  "en": "Of the oldest cave paintings discovered, some are up to 40,000 years old, and there are more images of animals than humans.",
+                  "startMs": 1222880,
+                  "endMs": 1232160
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "At some point, humans began to capture and hold animals."
+                  "en": "At some point, humans began to capture and hold animals.",
+                  "startMs": 1233130,
+                  "endMs": 1237250
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "The first-known collections were held by royalty and were not open to the public."
+                  "en": "The first-known collections were held by royalty and were not open to the public.",
+                  "startMs": 1237970,
+                  "endMs": 1243150
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "In Egypt, researchers have found buildings from around 3500 B.C., containing the remains of animals, including elephants, which were not native to Egypt."
+                  "en": "In Egypt, researchers have found buildings from around 3500 B.C., containing the remains of animals, including elephants, which were not native to Egypt.",
+                  "startMs": 1244090,
+                  "endMs": 1254830
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "But life wasn't easy for these animals."
+                  "en": "But life wasn't easy for these animals.",
+                  "startMs": 1255450,
+                  "endMs": 1257690
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "They probably had short lives, and their remains show evidence of severe injuries."
+                  "en": "They probably had short lives, and their remains show evidence of severe injuries.",
+                  "startMs": 1258390,
+                  "endMs": 1263250
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "The first public exhibit of animals may have been created by Egypt's Queen Hatshepsut around 1480 B.C."
+                  "en": "The first public exhibit of animals may have been created by Egypt's Queen Hatshepsut around 1480 B.C.",
+                  "startMs": 1264540,
+                  "endMs": 1272600
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Researchers think the zoo was started with animals brought home from a far-off land known as Punt."
+                  "en": "Researchers think the zoo was started with animals brought home from a far-off land known as Punt.",
+                  "startMs": 1272600,
+                  "endMs": 1279380
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "It's unclear why the Queen built the zoo, but it might have been to show off her wealth and power."
+                  "en": "It's unclear why the Queen built the zoo, but it might have been to show off her wealth and power.",
+                  "startMs": 1280060,
+                  "endMs": 1285820
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "Early zoos are found all over the world."
+                  "en": "Early zoos are found all over the world.",
+                  "startMs": 1286980,
+                  "endMs": 1289760
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "In China, Emperor Wenwang is said to have built a \"Garden of Intelligence\" around 1060 B.C."
+                  "en": "In China, Emperor Wenwang is said to have built a \"Garden of Intelligence\" around 1060 B.C.",
+                  "startMs": 1290140,
+                  "endMs": 1297000
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "It included deer, birds, and many fish."
+                  "en": "It included deer, birds, and many fish.",
+                  "startMs": 1298200,
+                  "endMs": 1301300
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "In England, King Henry I set up a collection of animals in about 1110 as part of the royal estate."
+                  "en": "In England, King Henry I set up a collection of animals in about 1110 as part of the royal estate.",
+                  "startMs": 1302240,
+                  "endMs": 1309600
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "His collection included tigers and lions."
+                  "en": "His collection included tigers and lions.",
+                  "startMs": 1310380,
+                  "endMs": 1313060
                 },
                 {
                   "id": "l-sec-c-3-s16",
-                  "en": "This collection eventually moved to the Tower of London in 1235."
+                  "en": "This collection eventually moved to the Tower of London in 1235.",
+                  "startMs": 1313980,
+                  "endMs": 1318140
                 },
                 {
                   "id": "l-sec-c-3-s17",
-                  "en": "The collection stayed at that location for 600 years."
+                  "en": "The collection stayed at that location for 600 years.",
+                  "startMs": 1319020,
+                  "endMs": 1322640
                 }
               ]
             }
@@ -1376,7 +1650,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 1214060,
+          "audioEndMs": 1357640
         }
       ]
     },

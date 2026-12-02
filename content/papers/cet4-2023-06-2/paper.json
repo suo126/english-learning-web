@@ -38,39 +38,57 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "Police have reported a man being bitten by a 4-foot snake when he lifted his toilet seat on Sunday morning."
+                  "en": "Police have reported a man being bitten by a 4-foot snake when he lifted his toilet seat on Sunday morning.",
+                  "startMs": 34680,
+                  "endMs": 43130
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The snake was not poisonous, so the man did not have to go to the hospital, but his arm was medically treated at the scene."
+                  "en": "The snake was not poisonous, so the man did not have to go to the hospital, but his arm was medically treated at the scene.",
+                  "startMs": 44050,
+                  "endMs": 50550
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "The police officer interviewed told news reporters the snake didn't belong to the man and it was unclear how it got into the apartment."
+                  "en": "The police officer interviewed told news reporters the snake didn't belong to the man and it was unclear how it got into the apartment.",
+                  "startMs": 51370,
+                  "endMs": 59870
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "The snake was eventually captured by the local animal handlers and taken to an animal hospital afterward."
+                  "en": "The snake was eventually captured by the local animal handlers and taken to an animal hospital afterward.",
+                  "startMs": 60670,
+                  "endMs": 67150
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "It was being treated for an outer skin infection."
+                  "en": "It was being treated for an outer skin infection.",
+                  "startMs": 67590,
+                  "endMs": 70050
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "It was unclear who the owner was."
+                  "en": "It was unclear who the owner was.",
+                  "startMs": 70610,
+                  "endMs": 72910
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "The snake may be taken to a local zoo for care if the owner does not come forward."
+                  "en": "The snake may be taken to a local zoo for care if the owner does not come forward.",
+                  "startMs": 73310,
+                  "endMs": 78390
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "Over the years, other creatures like frogs and fish have found their way into toilets."
+                  "en": "Over the years, other creatures like frogs and fish have found their way into toilets.",
+                  "startMs": 79150,
+                  "endMs": 84370
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "But this was the first instance of a snake in recent years."
+                  "en": "But this was the first instance of a snake in recent years.",
+                  "startMs": 84370,
+                  "endMs": 88950
                 }
               ]
             }
@@ -124,7 +142,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 33180,
+          "audioEndMs": 130220
         },
         {
           "id": "l-sec-a-2",
@@ -138,43 +158,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Every week since last April, Andrea Belcher has been doing something slightly unusual and amusing when she takes out her trash."
+                  "en": "Every week since last April, Andrea Belcher has been doing something slightly unusual and amusing when she takes out her trash.",
+                  "startMs": 132220,
+                  "endMs": 141900
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "It all started off when a movie star shared a photo of herself putting her trash bins out in a ball gown."
+                  "en": "It all started off when a movie star shared a photo of herself putting her trash bins out in a ball gown.",
+                  "startMs": 141900,
+                  "endMs": 149440
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "This inspired Andrea to get dressed up to take out the trash."
+                  "en": "This inspired Andrea to get dressed up to take out the trash.",
+                  "startMs": 149900,
+                  "endMs": 153640
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "She was too embarrassed to do it during the day."
+                  "en": "She was too embarrassed to do it during the day.",
+                  "startMs": 154180,
+                  "endMs": 157020
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "So one dark evening, she put on her black off-the-shoulder gown and put her trash bin out."
+                  "en": "So one dark evening, she put on her black off-the-shoulder gown and put her trash bin out.",
+                  "startMs": 157260,
+                  "endMs": 163420
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Her daughter filmed it and the whole family laughed, but it seemed to go down well."
+                  "en": "Her daughter filmed it and the whole family laughed, but it seemed to go down well.",
+                  "startMs": 163900,
+                  "endMs": 168800
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "The following weeks, she found other outfits in her dressing-up box, and dressed up as different characters and famous people, sharing her exploits on social media."
+                  "en": "The following weeks, she found other outfits in her dressing-up box, and dressed up as different characters and famous people, sharing her exploits on social media.",
+                  "startMs": 168800,
+                  "endMs": 178920
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "Before long, people started offering up their own fancy dresses for her to wear."
+                  "en": "Before long, people started offering up their own fancy dresses for her to wear.",
+                  "startMs": 179540,
+                  "endMs": 184420
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "And before she knew it, she had done 20 weeks."
+                  "en": "And before she knew it, she had done 20 weeks.",
+                  "startMs": 184940,
+                  "endMs": 188840
                 },
                 {
                   "id": "l-sec-a-2-s10",
-                  "en": "Explaining why she has kept up the videos, Andrea explained how nice it was to have a little bit of fun and craziness that made people smile."
+                  "en": "Explaining why she has kept up the videos, Andrea explained how nice it was to have a little bit of fun and craziness that made people smile.",
+                  "startMs": 189660,
+                  "endMs": 201420
                 },
                 {
                   "id": "l-sec-a-2-s11",
@@ -232,7 +272,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 130720,
+          "audioEndMs": 250150
         },
         {
           "id": "l-sec-a-3",
@@ -246,7 +288,9 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "No money but still hungry?"
+                  "en": "No money but still hungry?",
+                  "startMs": 252150,
+                  "endMs": 255500
                 },
                 {
                   "id": "l-sec-a-3-s2",
@@ -254,43 +298,63 @@
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "Welcome to Frank's restaurant where customers are paying for meals and leaving receipts on a board."
+                  "en": "Welcome to Frank's restaurant where customers are paying for meals and leaving receipts on a board.",
+                  "startMs": 256060,
+                  "endMs": 263240
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "Anyone who is hungry and wants something to eat can take one, no questions asked and hand it to the staff for some food."
+                  "en": "Anyone who is hungry and wants something to eat can take one, no questions asked and hand it to the staff for some food.",
+                  "startMs": 263880,
+                  "endMs": 271060
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "The idea for the board of free meals started after a donor came in with $100 for each member of its staff."
+                  "en": "The idea for the board of free meals started after a donor came in with $100 for each member of its staff.",
+                  "startMs": 271820,
+                  "endMs": 279100
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "After two staffers returned to their share, there was $700 leftover according to Tarah Morris, the owner of the restaurant, so they decided to do something more by creating the board."
+                  "en": "After two staffers returned to their share, there was $700 leftover according to Tarah Morris, the owner of the restaurant, so they decided to do something more by creating the board.",
+                  "startMs": 279700,
+                  "endMs": 291420
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "The board of free meals inside the restaurant shows a host of potential meals already paid for by customers, each costing about $10."
+                  "en": "The board of free meals inside the restaurant shows a host of potential meals already paid for by customers, each costing about $10.",
+                  "startMs": 291980,
+                  "endMs": 300860
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "The board has messages of kindness like, \"If you want more kindness in the world, put it here.\""
+                  "en": "The board has messages of kindness like, \"If you want more kindness in the world, put it here.\"",
+                  "startMs": 301560,
+                  "endMs": 307860
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "The drive has been going on for two weeks and Morris said just under 50 customers have picked up a free meal."
+                  "en": "The drive has been going on for two weeks and Morris said just under 50 customers have picked up a free meal.",
+                  "startMs": 308230,
+                  "endMs": 314530
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "There have been no reports of anyone taking advantage of the situation."
+                  "en": "There have been no reports of anyone taking advantage of the situation.",
+                  "startMs": 314530,
+                  "endMs": 319090
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "In fact, there are a lot more people giving tickets than receiving."
+                  "en": "In fact, there are a lot more people giving tickets than receiving.",
+                  "startMs": 319630,
+                  "endMs": 323410
                 },
                 {
                   "id": "l-sec-a-3-s12",
-                  "en": "It seems people want to help and are driven by helping others."
+                  "en": "It seems people want to help and are driven by helping others.",
+                  "startMs": 323950,
+                  "endMs": 327690
                 }
               ]
             }
@@ -368,7 +432,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 250650,
+          "audioEndMs": 425320
         },
         {
           "id": "l-sec-b-1",
@@ -383,17 +449,23 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Welcome to our program, Friends and Relationships.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 427320,
+                  "endMs": 432690
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "Our guest today is psychologist Steve Pinker from McGill University.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 433210,
+                  "endMs": 438070
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Glad to be here, Jane.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 438070,
+                  "endMs": 439970
                 },
                 {
                   "id": "l-sec-b-1-s4",
@@ -403,27 +475,37 @@
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Our question today is why friends suddenly disappear.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 440770,
+                  "endMs": 445450
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "They may block us on their social media accounts and stop responding to our emails.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 446150,
+                  "endMs": 450830
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "They simply vanish without a trace.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 451290,
+                  "endMs": 453770
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "The answer may lie in childhood, the way the person related to their mom and dad.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 454230,
+                  "endMs": 458890
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "It's related to their attachment styles.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 459130,
+                  "endMs": 461110
                 },
                 {
                   "id": "l-sec-b-1-s10",
@@ -438,27 +520,37 @@
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "There are two different attachment styles: an anxious attachment style and an avoidant attachment style.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 461570,
+                  "endMs": 470410
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "When there is a relationship breakdown with their parents, children with an anxious attachment style scream and cry to get their parents to come back.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 470610,
+                  "endMs": 478690
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "But other children simply shut down and try to deal with their emotions by ignoring the situation.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 479030,
+                  "endMs": 484570
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "And these attachment styles carry on into adulthood.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 485050,
+                  "endMs": 488130
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "Does avoidance reduce their stress levels?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 488650,
+                  "endMs": 491570
                 },
                 {
                   "id": "l-sec-b-1-s17",
@@ -468,12 +560,16 @@
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "Their stress levels are actually the same as those experienced by the children who yell and scream.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 491870,
+                  "endMs": 497710
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "And I assume both might be termed insecure.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 497950,
+                  "endMs": 500810
                 },
                 {
                   "id": "l-sec-b-1-s20",
@@ -483,47 +579,65 @@
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "And it's a very insecure attachment.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 502370,
+                  "endMs": 504870
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "How does an insecure attachment affect relationships between friends, co-workers and romantic relationships?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 505430,
+                  "endMs": 512050
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "It's the same as conflicts.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 512530,
+                  "endMs": 513730
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "So if you have a disagreement with a securely attached person, they're not going to panic.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 514210,
+                  "endMs": 520590
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "They're able to hear what the other person is saying and express their own feelings and thoughts effectively.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 520590,
+                  "endMs": 526270
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "However, an insecurely attached person won't.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 526910,
+                  "endMs": 530470
                 },
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "They might either attack you, get defensive, or just disappear from your life.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 530950,
+                  "endMs": 536010
                 },
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "To them, a difference, no matter how small in your eyes, signals the end of the relationship.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 536290,
+                  "endMs": 542230
                 },
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "That explains why they suddenly disappear.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 542950,
+                  "endMs": 545430
                 }
               ]
             }
@@ -625,7 +739,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 425820,
+          "audioEndMs": 632920
         },
         {
           "id": "l-sec-b-2",
@@ -640,17 +756,23 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "I hear you're going to Japan soon.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 634920,
+                  "endMs": 637460
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "Yes, that's right.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 637680,
+                  "endMs": 638960
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "Could I ask you a favor?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 639240,
+                  "endMs": 640000
                 },
                 {
                   "id": "l-sec-b-2-s4",
@@ -660,22 +782,30 @@
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "What is it?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 640000,
+                  "endMs": 641820
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "I was wondering if you could get me some jeans while you're there.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 642080,
+                  "endMs": 645640
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "I'll pay you back, of course.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 645880,
+                  "endMs": 647160
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "A pair of jeans?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 647560,
+                  "endMs": 648500
                 },
                 {
                   "id": "l-sec-b-2-s9",
@@ -685,22 +815,30 @@
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "I don't see why not.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 648920,
+                  "endMs": 650940
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "But what's wrong with jeans here?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 651480,
+                  "endMs": 653620
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "Well, I just love good jeans and Japan happens to make the best in the world.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 653960,
+                  "endMs": 659000
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "My friend brought me a pair from there five years ago, and they still look new.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 659000,
+                  "endMs": 664840
                 },
                 {
                   "id": "l-sec-b-2-s14",
@@ -710,72 +848,100 @@
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "I had no idea Japan made jeans.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 665700,
+                  "endMs": 667920
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "I would have thought America made the best jeans because it's a typical American garment.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 668400,
+                  "endMs": 673200
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "Yeah, I thought so too.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 673700,
+                  "endMs": 675980
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "But it turns out Japan still has some very old mills with the traditional weaving tools used to make jeans the original way.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 676220,
+                  "endMs": 684020
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "It's a slower process of making clothing.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 684020,
+                  "endMs": 686500
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "But the end result is surely superior.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 686960,
+                  "endMs": 689660
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "Also, the fabric they use is of a higher quality and the dyes are natural.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 690520,
+                  "endMs": 695380
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "They have a denser weave, and are more durable than any other jeans in the world.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 695920,
+                  "endMs": 701060
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "That sounds cool.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 701380,
+                  "endMs": 702500
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "What size do you want and how much are they?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 702840,
+                  "endMs": 705120
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "I have a 34 waist and size 30 or 32 in length.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 705540,
+                  "endMs": 710840
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "Either is fine.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 710840,
+                  "endMs": 712180
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "They should be around $500.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 712380,
+                  "endMs": 714580
                 },
                 {
                   "id": "l-sec-b-2-s28",
                   "en": "But make double certain they are made in Japan.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 715340,
+                  "endMs": 718380
                 },
                 {
                   "id": "l-sec-b-2-s29",
@@ -785,32 +951,44 @@
                 {
                   "id": "l-sec-b-2-s30",
                   "en": "Boy, that's expensive.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 719260,
+                  "endMs": 721980
                 },
                 {
                   "id": "l-sec-b-2-s31",
                   "en": "Do you typically spend that much on a pair of casual trousers?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 722400,
+                  "endMs": 725820
                 },
                 {
                   "id": "l-sec-b-2-s32",
                   "en": "They are a little pricey, yes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 726560,
+                  "endMs": 729100
                 },
                 {
                   "id": "l-sec-b-2-s33",
                   "en": "But they are very special.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 729400,
+                  "endMs": 731040
                 },
                 {
                   "id": "l-sec-b-2-s34",
                   "en": "Bear in mind, they will last me several years and they're very fashionable too.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 731540,
+                  "endMs": 736740
                 },
                 {
                   "id": "l-sec-b-2-s35",
                   "en": "I think they're totally worth it.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 736740,
+                  "endMs": 739100
                 }
               ]
             }
@@ -912,7 +1090,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 633420,
+          "audioEndMs": 857610
         },
         {
           "id": "l-sec-c-1",
@@ -926,75 +1106,111 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "Every time I walk out of a superhero movie, I feel the same way."
+                  "en": "Every time I walk out of a superhero movie, I feel the same way.",
+                  "startMs": 861680,
+                  "endMs": 867270
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "I experience a sense of longing, realizing that there should be more in life."
+                  "en": "I experience a sense of longing, realizing that there should be more in life.",
+                  "startMs": 867590,
+                  "endMs": 872550
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "The desire for adventure is a human one."
+                  "en": "The desire for adventure is a human one.",
+                  "startMs": 873070,
+                  "endMs": 875590
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Superhero films capture this desire perfectly."
+                  "en": "Superhero films capture this desire perfectly.",
+                  "startMs": 876170,
+                  "endMs": 878970
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "The plot of each superhero film has become relatively predictable: the world is in peril, the world needs a hero, the hero is in peril, the hero resolves the peril, the hero saves the world."
+                  "en": "The plot of each superhero film has become relatively predictable: the world is in peril, the world needs a hero, the hero is in peril, the hero resolves the peril, the hero saves the world.",
+                  "startMs": 878970,
+                  "endMs": 892750
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Each film has an attractive lead, several expensive explosions, a few jokes to lighten the mood, and numerous punches that land unrealistically well."
+                  "en": "Each film has an attractive lead, several expensive explosions, a few jokes to lighten the mood, and numerous punches that land unrealistically well.",
+                  "startMs": 893480,
+                  "endMs": 904840
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "Even though we basically know what will happen, we keep coming back for more."
+                  "en": "Even though we basically know what will happen, we keep coming back for more.",
+                  "startMs": 904840,
+                  "endMs": 910340
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "The elites of our society have rejected superhero films."
+                  "en": "The elites of our society have rejected superhero films.",
+                  "startMs": 910820,
+                  "endMs": 914160
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "They say the films lack any form of artistry."
+                  "en": "They say the films lack any form of artistry.",
+                  "startMs": 914600,
+                  "endMs": 917660
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "These movies are criticized as being too simple."
+                  "en": "These movies are criticized as being too simple.",
+                  "startMs": 918220,
+                  "endMs": 920900
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "But they give the fans what they want—entertainment."
+                  "en": "But they give the fans what they want—entertainment.",
+                  "startMs": 921300,
+                  "endMs": 923680
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "No matter the form in which they reveal themselves, hero stories will always be present in life."
+                  "en": "No matter the form in which they reveal themselves, hero stories will always be present in life.",
+                  "startMs": 926120,
+                  "endMs": 932140
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "It's not just about being entertained, but also being inspired."
+                  "en": "It's not just about being entertained, but also being inspired.",
+                  "startMs": 932140,
+                  "endMs": 937460
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "One author has mentioned that women desire to play an irreplaceable role in a great adventure."
+                  "en": "One author has mentioned that women desire to play an irreplaceable role in a great adventure.",
+                  "startMs": 938140,
+                  "endMs": 944060
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "\"Most young women want to be a part of something grand, something important.\""
+                  "en": "\"Most young women want to be a part of something grand, something important.\"",
+                  "startMs": 944680,
+                  "endMs": 949220
                 },
                 {
                   "id": "l-sec-c-1-s16",
-                  "en": "It seems clear that this principle applies to men, as well."
+                  "en": "It seems clear that this principle applies to men, as well.",
+                  "startMs": 949840,
+                  "endMs": 953880
                 },
                 {
                   "id": "l-sec-c-1-s17",
-                  "en": "So next time you see your favorite superhero film, be entertained, but also be inspired."
+                  "en": "So next time you see your favorite superhero film, be entertained, but also be inspired.",
+                  "startMs": 954160,
+                  "endMs": 960400
                 },
                 {
                   "id": "l-sec-c-1-s18",
-                  "en": "Let that small longing you feel motivate you to make a difference."
+                  "en": "Let that small longing you feel motivate you to make a difference.",
+                  "startMs": 960400,
+                  "endMs": 966140
                 }
               ]
             }
@@ -1072,7 +1288,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 858110,
+          "audioEndMs": 1036120
         },
         {
           "id": "l-sec-c-2",
@@ -1086,59 +1304,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "Telling stories is one of the most powerful means leaders have to influence, teach and inspire."
+                  "en": "Telling stories is one of the most powerful means leaders have to influence, teach and inspire.",
+                  "startMs": 1038120,
+                  "endMs": 1046760
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Storytelling forges connections among people."
+                  "en": "Storytelling forges connections among people.",
+                  "startMs": 1047760,
+                  "endMs": 1050860
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "When it comes to our countries, our communities, and our families, we understand instinctively that the stories we hold in common are an important part of the ties that bind."
+                  "en": "When it comes to our countries, our communities, and our families, we understand instinctively that the stories we hold in common are an important part of the ties that bind.",
+                  "startMs": 1051380,
+                  "endMs": 1063460
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "This understanding also holds true in the business world, where an organization's stories, and the stories its leaders tell, help solidify relationships in a way that factual statements don't."
+                  "en": "This understanding also holds true in the business world, where an organization's stories, and the stories its leaders tell, help solidify relationships in a way that factual statements don't.",
+                  "startMs": 1064140,
+                  "endMs": 1078380
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "Good stories do more than create a sense of connection."
+                  "en": "Good stories do more than create a sense of connection.",
+                  "startMs": 1078910,
+                  "endMs": 1082290
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "They build familiarity and trust."
+                  "en": "They build familiarity and trust.",
+                  "startMs": 1082830,
+                  "endMs": 1085250
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "They allow the listener to enter the story, making them more open to learning."
+                  "en": "They allow the listener to enter the story, making them more open to learning.",
+                  "startMs": 1085250,
+                  "endMs": 1090310
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "Good stories can contain multiple meanings, so they're surprisingly economical in conveying complex ideas in graspable ways."
+                  "en": "Good stories can contain multiple meanings, so they're surprisingly economical in conveying complex ideas in graspable ways.",
+                  "startMs": 1090990,
+                  "endMs": 1099870
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "And stories are more engaging than the recital of data points or a discussion of abstract ideas."
+                  "en": "And stories are more engaging than the recital of data points or a discussion of abstract ideas.",
+                  "startMs": 1100510,
+                  "endMs": 1106850
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "Stories about professional mistakes and what leaders learned from them are another great avenue for learning."
+                  "en": "Stories about professional mistakes and what leaders learned from them are another great avenue for learning.",
+                  "startMs": 1107770,
+                  "endMs": 1114250
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "Because people identify so closely with stories, they can imagine how they would have acted in similar circumstances."
+                  "en": "Because people identify so closely with stories, they can imagine how they would have acted in similar circumstances.",
+                  "startMs": 1114250,
+                  "endMs": 1121890
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "They're able to work through situations in a way that's risk-free."
+                  "en": "They're able to work through situations in a way that's risk-free.",
+                  "startMs": 1122790,
+                  "endMs": 1126730
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "There are extra benefits for leaders: with a simple personal story, they can convey fundamental values."
+                  "en": "There are extra benefits for leaders: with a simple personal story, they can convey fundamental values.",
+                  "startMs": 1127550,
+                  "endMs": 1134630
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "They can offer insight into the evolution of their own experience and knowledge, presenting themselves as more approachable and then they are more likely to inspire others to want to know more."
+                  "en": "They can offer insight into the evolution of their own experience and knowledge, presenting themselves as more approachable and then they are more likely to inspire others to want to know more.",
+                  "startMs": 1135270,
+                  "endMs": 1147550
                 }
               ]
             }
@@ -1216,7 +1462,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 1036620,
+          "audioEndMs": 1214870
         },
         {
           "id": "l-sec-c-3",
@@ -1230,83 +1478,123 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "The U.S. was founded by successive waves of immigrants, and immigrants are still contributing to America today—statistics prove it."
+                  "en": "The U.S. was founded by successive waves of immigrants, and immigrants are still contributing to America today—statistics prove it.",
+                  "startMs": 1216870,
+                  "endMs": 1225950
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "On two key measures of financial performance, immigrants outperform native-born Americans."
+                  "en": "On two key measures of financial performance, immigrants outperform native-born Americans.",
+                  "startMs": 1226390,
+                  "endMs": 1232410
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "First, they are more likely to be entrepreneurs."
+                  "en": "First, they are more likely to be entrepreneurs.",
+                  "startMs": 1233070,
+                  "endMs": 1235630
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "From 1996 to 2016, the pace at which immigrants started businesses was double that of U.S.-born individuals."
+                  "en": "From 1996 to 2016, the pace at which immigrants started businesses was double that of U.S.-born individuals.",
+                  "startMs": 1235630,
+                  "endMs": 1245030
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "Immigrants aren't just becoming entrepreneurs more frequently."
+                  "en": "Immigrants aren't just becoming entrepreneurs more frequently.",
+                  "startMs": 1245830,
+                  "endMs": 1248990
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "They're often succeeding."
+                  "en": "They're often succeeding.",
+                  "startMs": 1249730,
+                  "endMs": 1250790
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "Over 40% of Fortune 500 companies had a founder who was either an immigrant or the child of one."
+                  "en": "Over 40% of Fortune 500 companies had a founder who was either an immigrant or the child of one.",
+                  "startMs": 1251790,
+                  "endMs": 1259150
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "Another key measure of financial strength is debt level."
+                  "en": "Another key measure of financial strength is debt level.",
+                  "startMs": 1259930,
+                  "endMs": 1263730
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Immigrants do better in this area too."
+                  "en": "Immigrants do better in this area too.",
+                  "startMs": 1263730,
+                  "endMs": 1267450
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Immigrants use credit less often for purchasing cars, homes or starting businesses."
+                  "en": "Immigrants use credit less often for purchasing cars, homes or starting businesses.",
+                  "startMs": 1268000,
+                  "endMs": 1273680
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "This results in significantly lower levels of debt than native-born Americans."
+                  "en": "This results in significantly lower levels of debt than native-born Americans.",
+                  "startMs": 1274560,
+                  "endMs": 1279080
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "For example, 34% of Americans born in Latin America report no credit card or installment loan debt."
+                  "en": "For example, 34% of Americans born in Latin America report no credit card or installment loan debt.",
+                  "startMs": 1279840,
+                  "endMs": 1287980
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "This can be compared to just 19% of the general population."
+                  "en": "This can be compared to just 19% of the general population.",
+                  "startMs": 1288740,
+                  "endMs": 1293380
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "Why are immigrants doing so well?"
+                  "en": "Why are immigrants doing so well?",
+                  "startMs": 1294510,
+                  "endMs": 1296810
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "The values and habits they bring from their own homelands help explain some of the success."
+                  "en": "The values and habits they bring from their own homelands help explain some of the success.",
+                  "startMs": 1297110,
+                  "endMs": 1302630
                 },
                 {
                   "id": "l-sec-c-3-s16",
-                  "en": "Unemployment tends to be higher in developing countries."
+                  "en": "Unemployment tends to be higher in developing countries.",
+                  "startMs": 1303470,
+                  "endMs": 1307090
                 },
                 {
                   "id": "l-sec-c-3-s17",
-                  "en": "That means more people must become entrepreneurs."
+                  "en": "That means more people must become entrepreneurs.",
+                  "startMs": 1307710,
+                  "endMs": 1310410
                 },
                 {
                   "id": "l-sec-c-3-s18",
-                  "en": "Credit is also scarcer in most developing countries."
+                  "en": "Credit is also scarcer in most developing countries.",
+                  "startMs": 1311350,
+                  "endMs": 1314810
                 },
                 {
                   "id": "l-sec-c-3-s19",
-                  "en": "This means individuals must save more in order to achieve their goals, or they borrow money from friends and family rather than a bank."
+                  "en": "This means individuals must save more in order to achieve their goals, or they borrow money from friends and family rather than a bank.",
+                  "startMs": 1315450,
+                  "endMs": 1324650
                 },
                 {
                   "id": "l-sec-c-3-s20",
-                  "en": "That means less debt and potentially better credit outcomes when they reach the U.S."
+                  "en": "That means less debt and potentially better credit outcomes when they reach the U.S.",
+                  "startMs": 1325050,
+                  "endMs": 1329510
                 }
               ]
             }
@@ -1408,7 +1696,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 1215370,
+          "audioEndMs": 1364510
         }
       ]
     },

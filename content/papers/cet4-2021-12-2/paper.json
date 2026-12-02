@@ -30,43 +30,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A 22-year-old Chinese woman who suffered from a persistent cough was shocked to learn that she had a piece of chicken bone lodged in her lung."
+                  "en": "A 22-year-old Chinese woman who suffered from a persistent cough was shocked to learn that she had a piece of chicken bone lodged in her lung.",
+                  "startMs": 43240,
+                  "endMs": 53120
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The unnamed woman, from the province of Shandong, started to have coughing problems when she was 7 or 8 years old."
+                  "en": "The unnamed woman, from the province of Shandong, started to have coughing problems when she was 7 or 8 years old.",
+                  "startMs": 53120,
+                  "endMs": 60480
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "For 14 years, she made numerous hospital visits."
+                  "en": "For 14 years, she made numerous hospital visits.",
+                  "startMs": 60840,
+                  "endMs": 64880
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "However, no doctor could identify any problem."
+                  "en": "However, no doctor could identify any problem.",
+                  "startMs": 65360,
+                  "endMs": 69040
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "Her uncontrollable coughing was a mystery."
+                  "en": "Her uncontrollable coughing was a mystery.",
+                  "startMs": 69620,
+                  "endMs": 72100
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "Finally, the woman got a full body scan at a hospital in the city of Qingdao."
+                  "en": "Finally, the woman got a full body scan at a hospital in the city of Qingdao.",
+                  "startMs": 72880,
+                  "endMs": 77140
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "This special medical procedure revealed she had a chicken bone stuck in her lung."
+                  "en": "This special medical procedure revealed she had a chicken bone stuck in her lung.",
+                  "startMs": 77140,
+                  "endMs": 83360
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "Doctors performed surgery and removed the bone."
+                  "en": "Doctors performed surgery and removed the bone.",
+                  "startMs": 84060,
+                  "endMs": 86400
                 },
                 {
                   "id": "l-sec-a-1-s9",
-                  "en": "The simple procedure went smoothly and the woman has recovered fully."
+                  "en": "The simple procedure went smoothly and the woman has recovered fully.",
+                  "startMs": 86920,
+                  "endMs": 91520
                 },
                 {
                   "id": "l-sec-a-1-s10",
-                  "en": "With the bone finally removed from her lung, the woman is very happy that she no longer suffers from that annoying cough."
+                  "en": "With the bone finally removed from her lung, the woman is very happy that she no longer suffers from that annoying cough.",
+                  "startMs": 92120,
+                  "endMs": 99320
                 }
               ]
             }
@@ -120,7 +140,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 41740,
+          "audioEndMs": 144210
         },
         {
           "id": "l-sec-a-2",
@@ -134,51 +156,75 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "A white sheep named Prickles that ran away from an Australian farm during the 2013 bushfires, recently returned home."
+                  "en": "A white sheep named Prickles that ran away from an Australian farm during the 2013 bushfires, recently returned home.",
+                  "startMs": 146210,
+                  "endMs": 157170
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "According to farmer Alice Gray, Prickles was only a lamb when she ran away."
+                  "en": "According to farmer Alice Gray, Prickles was only a lamb when she ran away.",
+                  "startMs": 157570,
+                  "endMs": 162970
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "The bushfires that hit the area back then destroyed a large part of her family's massive property."
+                  "en": "The bushfires that hit the area back then destroyed a large part of her family's massive property.",
+                  "startMs": 163390,
+                  "endMs": 170370
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "They thought Prickles had died in the fire."
+                  "en": "They thought Prickles had died in the fire.",
+                  "startMs": 170890,
+                  "endMs": 173270
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "But instead, the young sheep escaped into a 200-acre forest near the farm."
+                  "en": "But instead, the young sheep escaped into a 200-acre forest near the farm.",
+                  "startMs": 173750,
+                  "endMs": 179730
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Once the fires were over, the family had to fix the damage done to the farm, as it was such a large property."
+                  "en": "Once the fires were over, the family had to fix the damage done to the farm, as it was such a large property.",
+                  "startMs": 180490,
+                  "endMs": 187990
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "This included rebuilding about 50 kilometers of fencing."
+                  "en": "This included rebuilding about 50 kilometers of fencing.",
+                  "startMs": 188330,
+                  "endMs": 192570
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "It was this huge fencing that prevented Prickles from finding her way back."
+                  "en": "It was this huge fencing that prevented Prickles from finding her way back.",
+                  "startMs": 193310,
+                  "endMs": 198690
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "Over the years, the family spotted her a few times."
+                  "en": "Over the years, the family spotted her a few times.",
+                  "startMs": 199290,
+                  "endMs": 202690
                 },
                 {
                   "id": "l-sec-a-2-s10",
-                  "en": "They even recorded her with cameras installed to monitor deer activity."
+                  "en": "They even recorded her with cameras installed to monitor deer activity.",
+                  "startMs": 203110,
+                  "endMs": 207590
                 },
                 {
                   "id": "l-sec-a-2-s11",
-                  "en": "But while they knew Prickles was alive, they couldn't find her and never expected her to return by herself."
+                  "en": "But while they knew Prickles was alive, they couldn't find her and never expected her to return by herself.",
+                  "startMs": 208110,
+                  "endMs": 215650
                 },
                 {
                   "id": "l-sec-a-2-s12",
-                  "en": "Seven years later, they were proven wrong."
+                  "en": "Seven years later, they were proven wrong.",
+                  "startMs": 216190,
+                  "endMs": 219150
                 }
               ]
             }
@@ -232,7 +278,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 144710,
+          "audioEndMs": 262970
         },
         {
           "id": "l-sec-a-3",
@@ -246,39 +294,57 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "Tons of gold have fallen out of the sky in Russia after a cargo plane malfunctioned in midair this morning."
+                  "en": "Tons of gold have fallen out of the sky in Russia after a cargo plane malfunctioned in midair this morning.",
+                  "startMs": 264970,
+                  "endMs": 273610
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "The aircraft was carrying 265 million pounds worth of gold and diamonds, when the door flew open—sending the precious metal back to earth."
+                  "en": "The aircraft was carrying 265 million pounds worth of gold and diamonds, when the door flew open—sending the precious metal back to earth.",
+                  "startMs": 274290,
+                  "endMs": 284950
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "According to the official news agency, Russian authorities have recovered more than 170 gold bars weighing 20 kilograms each."
+                  "en": "According to the official news agency, Russian authorities have recovered more than 170 gold bars weighing 20 kilograms each.",
+                  "startMs": 285790,
+                  "endMs": 295130
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "The plane was traveling from Yakutsk Airport in a major diamond-producing region to the city Krasnoyarsk in Siberia."
+                  "en": "The plane was traveling from Yakutsk Airport in a major diamond-producing region to the city Krasnoyarsk in Siberia.",
+                  "startMs": 295130,
+                  "endMs": 304470
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "However, the aircraft made an emergency landing in Magan after it began losing some of its valuable cargo."
+                  "en": "However, the aircraft made an emergency landing in Magan after it began losing some of its valuable cargo.",
+                  "startMs": 305270,
+                  "endMs": 312470
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "Reports suggest some bars of gold were scattered up to 15 miles away from the airport."
+                  "en": "Reports suggest some bars of gold were scattered up to 15 miles away from the airport.",
+                  "startMs": 313270,
+                  "endMs": 318970
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "Nine tons of gold on plane AN-12 belonged to a goldmine company."
+                  "en": "Nine tons of gold on plane AN-12 belonged to a goldmine company.",
+                  "startMs": 318970,
+                  "endMs": 324990
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "Police have sealed off the runway, and say it is unclear if it was an accident or an attempted robbery."
+                  "en": "Police have sealed off the runway, and say it is unclear if it was an accident or an attempted robbery.",
+                  "startMs": 325730,
+                  "endMs": 331250
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "Technical engineers who worked on the plane prior to take-off are reportedly going to be questioned by the police."
+                  "en": "Technical engineers who worked on the plane prior to take-off are reportedly going to be questioned by the police.",
+                  "startMs": 332010,
+                  "endMs": 338130
                 }
               ]
             }
@@ -356,7 +422,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 263470,
+          "audioEndMs": 438940
         },
         {
           "id": "l-sec-b-1",
@@ -371,62 +439,86 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Hello, you're through to customer service.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 440940,
+                  "endMs": 444460
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "This is Michael speaking.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 444980,
+                  "endMs": 445980
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Before we continue, I just want to make you aware that this call is being recorded and may be used in the future for training purposes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 446400,
+                  "endMs": 453880
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "What can I help you with today?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 454400,
+                  "endMs": 456100
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Hi, my name is Jean Seimon.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 456360,
+                  "endMs": 458260
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "I recently bought an office chair from your company, but I returned it about a week ago.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 458260,
+                  "endMs": 464580
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "I'm just calling to inquire when I will be able to get my money back.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 464580,
+                  "endMs": 469200
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "It says on your website that your company will pay back the money within three working days of you receiving the returned item.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 469720,
+                  "endMs": 478360
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "But it's been five working days and I haven't received anything.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 478640,
+                  "endMs": 482600
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "I'm sorry to hear that, Miss Seimon.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 483200,
+                  "endMs": 484480
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "What's your customer reference number, please?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 484700,
+                  "endMs": 487600
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "It's 389460.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 488380,
+                  "endMs": 489020
                 },
                 {
                   "id": "l-sec-b-1-s13",
@@ -436,37 +528,51 @@
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "I'm just looking on the system here.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 495180,
+                  "endMs": 497280
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "And according to our records, the chair you returned was received by our warehouse on Friday morning.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 497280,
+                  "endMs": 503000
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "The payment was made on Wednesday.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 503500,
+                  "endMs": 505460
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "But this seems to be a problem with your card number.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 505900,
+                  "endMs": 509160
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "My card number?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 509580,
+                  "endMs": 510760
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "Oh, maybe it has something to do with my new card.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 511100,
+                  "endMs": 514580
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "It was sent to me on Tuesday.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 515000,
+                  "endMs": 516820
                 },
                 {
                   "id": "l-sec-b-1-s21",
@@ -476,32 +582,44 @@
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "Well, you'll need to update your card details directly on our website.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 520400,
+                  "endMs": 525580
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "Just make sure you're logged in.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 525920,
+                  "endMs": 527860
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "And then under the description of your personal information, you should see an option for updating payment methods.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 527860,
+                  "endMs": 534600
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "I am logged in, and I'll give that a go.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 535340,
+                  "endMs": 538220
                 },
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "I'll make a note here on the system for you, so that the payment will be made tomorrow morning.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 538560,
+                  "endMs": 543560
                 },
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "Thank you very much.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 543980,
+                  "endMs": 545680
                 }
               ]
             }
@@ -603,7 +721,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 439440,
+          "audioEndMs": 630620
         },
         {
           "id": "l-sec-b-2",
@@ -618,42 +738,58 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "I'm getting a bit hungry.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 632620,
+                  "endMs": 634020
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "Yes, me too.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 634020,
+                  "endMs": 635960
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "I'm starving.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 636280,
+                  "endMs": 637060
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Are you going to prepare a meal for us?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 637620,
+                  "endMs": 639940
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "No, sorry, I'm actually pretty worn out.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 640260,
+                  "endMs": 643640
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "Let's just go out somewhere close to eat.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 644060,
+                  "endMs": 646540
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "Well, I think we should stay in and save some cash.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 647480,
+                  "endMs": 650800
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "Can we get a meal delivered?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 651200,
+                  "endMs": 652800
                 },
                 {
                   "id": "l-sec-b-2-s9",
@@ -663,67 +799,93 @@
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "I'll use that food delivery app on my phone.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 654840,
+                  "endMs": 657700
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "What do you want, fried chicken, hamburgers, or fish and chips?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 658180,
+                  "endMs": 663420
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "Oh, can we stay away from the junk food?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 663420,
+                  "endMs": 666440
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "How about something healthy?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 666780,
+                  "endMs": 668320
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "Okay, well, there's a place that does salads.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 669040,
+                  "endMs": 673200
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "Let me have a look at that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 674040,
+                  "endMs": 675820
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "Yeah, that looks delicious.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 676000,
+                  "endMs": 677440
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "But to be honest, I'd prefer something hot, not cold.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 677980,
+                  "endMs": 682420
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "How about Indian food?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 682880,
+                  "endMs": 684460
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "That's not the kind of hot I mean.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 684840,
+                  "endMs": 686860
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "I'm just not a fan of sauces.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 687300,
+                  "endMs": 689060
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "That made me sweat and cry.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 689060,
+                  "endMs": 691120
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "I need something mild.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 691500,
+                  "endMs": 692900
                 },
                 {
                   "id": "l-sec-b-2-s23",
@@ -733,27 +895,37 @@
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "So would you consider Mexican?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 692900,
+                  "endMs": 697640
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "Oh no, sorry.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 698480,
+                  "endMs": 699140
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "There's also very hot pepper in that.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 699260,
+                  "endMs": 701520
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "Would you like some Italian food, perhaps?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 701820,
+                  "endMs": 704480
                 },
                 {
                   "id": "l-sec-b-2-s28",
                   "en": "It's a bit heavy, but it's great food for a cold night like this.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 704840,
+                  "endMs": 709520
                 },
                 {
                   "id": "l-sec-b-2-s29",
@@ -763,52 +935,72 @@
                 {
                   "id": "l-sec-b-2-s30",
                   "en": "Spaghetti with creamy sauce?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 709980,
+                  "endMs": 712740
                 },
                 {
                   "id": "l-sec-b-2-s31",
                   "en": "I know it's really tasty and great comfort food, but it's too fattening for me.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 713180,
+                  "endMs": 718700
                 },
                 {
                   "id": "l-sec-b-2-s32",
                   "en": "I'm trying to keep a slim figure, you know.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 718920,
+                  "endMs": 721380
                 },
                 {
                   "id": "l-sec-b-2-s33",
                   "en": "Oh, you're really difficult to please.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 721380,
+                  "endMs": 724680
                 },
                 {
                   "id": "l-sec-b-2-s34",
                   "en": "Well, there's a nice Chinese restaurant that delivers.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 725360,
+                  "endMs": 728300
                 },
                 {
                   "id": "l-sec-b-2-s35",
                   "en": "Yes, I love Chinese food.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 728760,
+                  "endMs": 731000
                 },
                 {
                   "id": "l-sec-b-2-s36",
                   "en": "Let me see.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 731080,
+                  "endMs": 732380
                 },
                 {
                   "id": "l-sec-b-2-s37",
                   "en": "Oh, it's 15 kilometers away.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 732520,
+                  "endMs": 735340
                 },
                 {
                   "id": "l-sec-b-2-s38",
                   "en": "That's a bit too far away.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 735740,
+                  "endMs": 737660
                 },
                 {
                   "id": "l-sec-b-2-s39",
                   "en": "Do you feel like Vietnamese food then?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 738060,
+                  "endMs": 740060
                 },
                 {
                   "id": "l-sec-b-2-s40",
@@ -818,7 +1010,9 @@
                 {
                   "id": "l-sec-b-2-s41",
                   "en": "It's healthy, and we can afford it.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 741840,
+                  "endMs": 744080
                 },
                 {
                   "id": "l-sec-b-2-s42",
@@ -828,7 +1022,9 @@
                 {
                   "id": "l-sec-b-2-s43",
                   "en": "Let's order Vietnamese right away.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 745220,
+                  "endMs": 748160
                 }
               ]
             }
@@ -930,7 +1126,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 631120,
+          "audioEndMs": 861660
         },
         {
           "id": "l-sec-c-1",
@@ -944,47 +1142,69 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "A new study carried out by the University of Lincoln has found a link between the personalities of cat owners and the behaviour and wellbeing of their cats."
+                  "en": "A new study carried out by the University of Lincoln has found a link between the personalities of cat owners and the behaviour and wellbeing of their cats.",
+                  "startMs": 866700,
+                  "endMs": 876720
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "The findings suggest that, just as a parent's personality can affect the personality of a child, the same is true for a cat and its owner."
+                  "en": "The findings suggest that, just as a parent's personality can affect the personality of a child, the same is true for a cat and its owner.",
+                  "startMs": 877600,
+                  "endMs": 887300
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Owners—defined as individuals with high levels of anxiety, fear, anger, depression and loneliness—were more likely to have cats with behavioural issues."
+                  "en": "Owners—defined as individuals with high levels of anxiety, fear, anger, depression and loneliness—were more likely to have cats with behavioural issues.",
+                  "startMs": 887330,
+                  "endMs": 899590
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Such cats displayed more aggressive and anxious behavioural styles as well as more stress-related sickness."
+                  "en": "Such cats displayed more aggressive and anxious behavioural styles as well as more stress-related sickness.",
+                  "startMs": 900620,
+                  "endMs": 907120
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "They were also more likely to have an ongoing medical condition and be overweight."
+                  "en": "They were also more likely to have an ongoing medical condition and be overweight.",
+                  "startMs": 907700,
+                  "endMs": 912460
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "The research also found that mentally well-adjusted owners had calmer, happier and healthier cats."
+                  "en": "The research also found that mentally well-adjusted owners had calmer, happier and healthier cats.",
+                  "startMs": 912460,
+                  "endMs": 920840
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "The researchers explained that \"Many owners regard their pets as a family member, and form close social bonds with them.\""
+                  "en": "The researchers explained that \"Many owners regard their pets as a family member, and form close social bonds with them.\"",
+                  "startMs": 921600,
+                  "endMs": 930320
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "The majority of owners want to provide the best care for their pets and it's therefore possible that pets could be affected by the way their owners interact with and manage them."
+                  "en": "The majority of owners want to provide the best care for their pets and it's therefore possible that pets could be affected by the way their owners interact with and manage them.",
+                  "startMs": 930780,
+                  "endMs": 942160
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "The study highlights an important relationship between our personalities and the wellbeing of our pets."
+                  "en": "The study highlights an important relationship between our personalities and the wellbeing of our pets.",
+                  "startMs": 942440,
+                  "endMs": 949240
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "Further research is needed to investigate the causal nature of this relationship and to look at how owners' personalities are directly influencing their pets' behaviour and wellbeing."
+                  "en": "Further research is needed to investigate the causal nature of this relationship and to look at how owners' personalities are directly influencing their pets' behaviour and wellbeing.",
+                  "startMs": 950230,
+                  "endMs": 962630
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "It is possible that the wellbeing of pets is driven by the underlying nature of the owner, not simply by their conscious decisions and behaviours."
+                  "en": "It is possible that the wellbeing of pets is driven by the underlying nature of the owner, not simply by their conscious decisions and behaviours.",
+                  "startMs": 963910,
+                  "endMs": 972870
                 }
               ]
             }
@@ -1062,7 +1282,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 862160,
+          "audioEndMs": 1046350
         },
         {
           "id": "l-sec-c-2",
@@ -1076,55 +1298,81 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "\"One 60-minute run can add seven hours to your life.\""
+                  "en": "\"One 60-minute run can add seven hours to your life.\"",
+                  "startMs": 1048350,
+                  "endMs": 1052310
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "This was a claim made by The Times last week."
+                  "en": "This was a claim made by The Times last week.",
+                  "startMs": 1052790,
+                  "endMs": 1055810
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "The claim was based on a new review of studies about the effects of running."
+                  "en": "The claim was based on a new review of studies about the effects of running.",
+                  "startMs": 1056230,
+                  "endMs": 1060970
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "The review concluded that on average runners live three years longer than non-runners and that running does more to extend life than any other form of exercise."
+                  "en": "The review concluded that on average runners live three years longer than non-runners and that running does more to extend life than any other form of exercise.",
+                  "startMs": 1060970,
+                  "endMs": 1073350
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "But there's more to running than its health benefits."
+                  "en": "But there's more to running than its health benefits.",
+                  "startMs": 1074090,
+                  "endMs": 1076850
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "Research published in recent years has shown that running changes your brain and mind in some fascinating ways, from increasing your brain function to regulating your emotions."
+                  "en": "Research published in recent years has shown that running changes your brain and mind in some fascinating ways, from increasing your brain function to regulating your emotions.",
+                  "startMs": 1077470,
+                  "endMs": 1089650
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "However, the precise effects vary according to whether you engage in short, fast running or long-distance running."
+                  "en": "However, the precise effects vary according to whether you engage in short, fast running or long-distance running.",
+                  "startMs": 1089720,
+                  "endMs": 1099160
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "For example, in one study, researchers compared participants' ability to learn new words after several minutes of intense running and after 40 minutes of gentle running."
+                  "en": "For example, in one study, researchers compared participants' ability to learn new words after several minutes of intense running and after 40 minutes of gentle running.",
+                  "startMs": 1099600,
+                  "endMs": 1112060
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "Participants were able to learn 20 percent faster after the intense running and they showed a superior memory when tested again a week later."
+                  "en": "Participants were able to learn 20 percent faster after the intense running and they showed a superior memory when tested again a week later.",
+                  "startMs": 1112400,
+                  "endMs": 1122680
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "In another study, researchers asked volunteers to jog for 30 minutes and then showed them clips from a sad movie."
+                  "en": "In another study, researchers asked volunteers to jog for 30 minutes and then showed them clips from a sad movie.",
+                  "startMs": 1123540,
+                  "endMs": 1131660
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "Participants who usually struggled to handle negative emotions were more intensely affected by the sad clips, just as you'd expect."
+                  "en": "Participants who usually struggled to handle negative emotions were more intensely affected by the sad clips, just as you'd expect.",
+                  "startMs": 1132360,
+                  "endMs": 1141060
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "But crucially, this was less so if they had completed the 30-minute jog."
+                  "en": "But crucially, this was less so if they had completed the 30-minute jog.",
+                  "startMs": 1141660,
+                  "endMs": 1145840
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "The researchers said moderate exercise appears to have helped those participants to be less vulnerable to the impact of the sad movie."
+                  "en": "The researchers said moderate exercise appears to have helped those participants to be less vulnerable to the impact of the sad movie.",
+                  "startMs": 1145840,
+                  "endMs": 1156780
                 }
               ]
             }
@@ -1202,7 +1450,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1046850,
+          "audioEndMs": 1226680
         },
         {
           "id": "l-sec-c-3",
@@ -1216,63 +1466,93 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Welcome to the tour of the Hill House."
+                  "en": "Welcome to the tour of the Hill House.",
+                  "startMs": 1228680,
+                  "endMs": 1233010
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "This house built in 1904 is one of the most well-known works of Charles Hill, the famous architect."
+                  "en": "This house built in 1904 is one of the most well-known works of Charles Hill, the famous architect.",
+                  "startMs": 1233350,
+                  "endMs": 1240750
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "It was designed and built for a local entrepreneur and his family."
+                  "en": "It was designed and built for a local entrepreneur and his family.",
+                  "startMs": 1241390,
+                  "endMs": 1245430
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "Before starting the tour, let me give you a brief introduction about the design of this amazing building."
+                  "en": "Before starting the tour, let me give you a brief introduction about the design of this amazing building.",
+                  "startMs": 1245930,
+                  "endMs": 1252670
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "Prior to beginning his design, the architect spent some time in the client's old home, observing their life and studying their habits."
+                  "en": "Prior to beginning his design, the architect spent some time in the client's old home, observing their life and studying their habits.",
+                  "startMs": 1253190,
+                  "endMs": 1262090
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "This meant that he could design the house according to the needs of the family."
+                  "en": "This meant that he could design the house according to the needs of the family.",
+                  "startMs": 1262710,
+                  "endMs": 1266970
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "The client's main desire was to have a home with the unique design, so the architect was given complete freedom."
+                  "en": "The client's main desire was to have a home with the unique design, so the architect was given complete freedom.",
+                  "startMs": 1267650,
+                  "endMs": 1275310
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "The building style is radically different from what was the fashion of the period."
+                  "en": "The building style is radically different from what was the fashion of the period.",
+                  "startMs": 1275930,
+                  "endMs": 1280930
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "At the time, most large homes were constructed of timber and brick."
+                  "en": "At the time, most large homes were constructed of timber and brick.",
+                  "startMs": 1281630,
+                  "endMs": 1286650
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "This one, however, is made of concrete, a novel construction material in those days."
+                  "en": "This one, however, is made of concrete, a novel construction material in those days.",
+                  "startMs": 1287170,
+                  "endMs": 1292810
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "The interior of the house, including fittings and furniture, was also designed by the same person."
+                  "en": "The interior of the house, including fittings and furniture, was also designed by the same person.",
+                  "startMs": 1293530,
+                  "endMs": 1299550
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Most of the furniture you will see is original and in good condition."
+                  "en": "Most of the furniture you will see is original and in good condition.",
+                  "startMs": 1300110,
+                  "endMs": 1303870
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "However, those pieces in the children's bedrooms are copies built to the designs of the architect."
+                  "en": "However, those pieces in the children's bedrooms are copies built to the designs of the architect.",
+                  "startMs": 1304630,
+                  "endMs": 1311550
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "Fortunately, all the blueprints for both the building and its contents have been preserved, so we've been able to replace badly damaged furniture."
+                  "en": "Fortunately, all the blueprints for both the building and its contents have been preserved, so we've been able to replace badly damaged furniture.",
+                  "startMs": 1312830,
+                  "endMs": 1321070
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "Let's begin our tour, starting from the rooms."
+                  "en": "Let's begin our tour, starting from the rooms.",
+                  "startMs": 1321790,
+                  "endMs": 1324730
                 }
               ]
             }
@@ -1374,7 +1654,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 1227180,
+          "audioEndMs": 1359730
         }
       ]
     },

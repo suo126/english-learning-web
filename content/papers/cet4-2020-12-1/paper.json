@@ -30,27 +30,39 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A poisonous fish which has a sting strong enough to kill a human is invading the Mediterranean, warn scientists."
+                  "en": "A poisonous fish which has a sting strong enough to kill a human is invading the Mediterranean, warn scientists.",
+                  "startMs": 38830,
+                  "endMs": 47250
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The International Union for Conservation of Nature has raised concerns after the poisonous fish was spotted in the waters around Turkey, Cyprus, and the eastern Mediterranean."
+                  "en": "The International Union for Conservation of Nature has raised concerns after the poisonous fish was spotted in the waters around Turkey, Cyprus, and the eastern Mediterranean.",
+                  "startMs": 48580,
+                  "endMs": 59180
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "Native to the South Pacific and Indian Ocean, the potentially deadly fish has poisonous hooks and a painful sting capable of killing people."
+                  "en": "Native to the South Pacific and Indian Ocean, the potentially deadly fish has poisonous hooks and a painful sting capable of killing people.",
+                  "startMs": 60390,
+                  "endMs": 69990
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "Although fatalities are rare, the stings can cause extreme pain and stop people breathing."
+                  "en": "Although fatalities are rare, the stings can cause extreme pain and stop people breathing.",
+                  "startMs": 70990,
+                  "endMs": 77010
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "The fish, often known as Devil Firefish, is a highly invasive species, and environmentalists fear its arrival could endanger other types of marine life."
+                  "en": "The fish, often known as Devil Firefish, is a highly invasive species, and environmentalists fear its arrival could endanger other types of marine life.",
+                  "startMs": 77300,
+                  "endMs": 89480
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "After being spotted in the Mediterranean, a marine scientist says, \"The fish is spreading, and that's a cause for concern.\""
+                  "en": "After being spotted in the Mediterranean, a marine scientist says, \"The fish is spreading, and that's a cause for concern.\"",
+                  "startMs": 90080,
+                  "endMs": 97900
                 }
               ]
             }
@@ -104,7 +116,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 37330,
+          "audioEndMs": 143850
         },
         {
           "id": "l-sec-a-2",
@@ -118,11 +132,15 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Almost half the center of Paris will be accessible only by foot or bicycle this Sunday to mark World Car-Free Day."
+                  "en": "Almost half the center of Paris will be accessible only by foot or bicycle this Sunday to mark World Car-Free Day.",
+                  "startMs": 145850,
+                  "endMs": 156230
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "This is in response to rising air pollution that made Paris the most polluted city in the world for a brief time."
+                  "en": "This is in response to rising air pollution that made Paris the most polluted city in the world for a brief time.",
+                  "startMs": 157000,
+                  "endMs": 163920
                 },
                 {
                   "id": "l-sec-a-2-s3",
@@ -130,23 +148,33 @@
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "Hidalgo also has supported a \"Paris Breathes\" day."
+                  "en": "Hidalgo also has supported a \"Paris Breathes\" day.",
+                  "startMs": 169010,
+                  "endMs": 174490
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "On the first Sunday of every month, Paris clears traffic from eight lanes of the main road."
+                  "en": "On the first Sunday of every month, Paris clears traffic from eight lanes of the main road.",
+                  "startMs": 175330,
+                  "endMs": 181050
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "About 400 miles of streets will be closed to cars."
+                  "en": "About 400 miles of streets will be closed to cars.",
+                  "startMs": 182220,
+                  "endMs": 185480
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "It is expected to bring significant reduction in pollution levels."
+                  "en": "It is expected to bring significant reduction in pollution levels.",
+                  "startMs": 186360,
+                  "endMs": 190080
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "Last year's car-free day showed a 40 percent drop in pollution levels in some parts of the city, according to an independent air pollution monitor, reports The Guardian—and sound levels dropped by 50 percent in the city's center."
+                  "en": "Last year's car-free day showed a 40 percent drop in pollution levels in some parts of the city, according to an independent air pollution monitor, reports The Guardian—and sound levels dropped by 50 percent in the city's center.",
+                  "startMs": 190780,
+                  "endMs": 207300
                 }
               ]
             }
@@ -200,7 +228,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 144350,
+          "audioEndMs": 255100
         },
         {
           "id": "l-sec-a-3",
@@ -214,31 +244,45 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "A Philippine fisherman was feeling down on his luck when a house fire forced him to clear out his possessions and change locations."
+                  "en": "A Philippine fisherman was feeling down on his luck when a house fire forced him to clear out his possessions and change locations.",
+                  "startMs": 257100,
+                  "endMs": 266040
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "Then a good luck charm that he had kept under his bed changed his life."
+                  "en": "Then a good luck charm that he had kept under his bed changed his life.",
+                  "startMs": 266900,
+                  "endMs": 271880
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "The unidentified man had fished out a giant pearl from the ocean when his anchor got stuck on the rock while sailing off the coastal island in the Philippines ten years ago."
+                  "en": "The unidentified man had fished out a giant pearl from the ocean when his anchor got stuck on the rock while sailing off the coastal island in the Philippines ten years ago.",
+                  "startMs": 272230,
+                  "endMs": 284030
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "When he was forced to sell it, the shocked tourist agent at Puerto Princesa told him that the 77-pound giant pearl that he'd kept hidden in his run-down wooden house was the biggest pearl in the world, which was valued at 76 million pounds."
+                  "en": "When he was forced to sell it, the shocked tourist agent at Puerto Princesa told him that the 77-pound giant pearl that he'd kept hidden in his run-down wooden house was the biggest pearl in the world, which was valued at 76 million pounds.",
+                  "startMs": 284700,
+                  "endMs": 301060
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "The pearl of Allah, which is currently on display in a New York museum only weighs 14 pounds."
+                  "en": "The pearl of Allah, which is currently on display in a New York museum only weighs 14 pounds.",
+                  "startMs": 301060,
+                  "endMs": 308920
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "That is 5 times smaller than the pearl that the fisherman just handed in."
+                  "en": "That is 5 times smaller than the pearl that the fisherman just handed in.",
+                  "startMs": 309520,
+                  "endMs": 314180
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "The monstrous pearl measured at one foot wide and 2.2 feet long is going to be verified by local experts and international authorities before hopefully going on display to attract more tourists in the little town."
+                  "en": "The monstrous pearl measured at one foot wide and 2.2 feet long is going to be verified by local experts and international authorities before hopefully going on display to attract more tourists in the little town.",
+                  "startMs": 314910,
+                  "endMs": 330010
                 }
               ]
             }
@@ -316,7 +360,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 255600,
+          "audioEndMs": 425520
         },
         {
           "id": "l-sec-b-1",
@@ -331,72 +377,100 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Mr. Smith, it's a pleasure meeting you.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 427520,
+                  "endMs": 431620
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Nice to meet you, too.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 431840,
+                  "endMs": 433240
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "What can I do for you?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 433600,
+                  "endMs": 434680
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Well, I'm here to show you what our firm can do for you.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 434800,
+                  "endMs": 438340
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "Astra Consultants has branches in over 50 countries, offering different business services.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 439060,
+                  "endMs": 444840
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "We are a global company with 75 years of history, and our clients include some of the world's largest companies.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 445660,
+                  "endMs": 452700
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "Thank you, Mrs. Houston.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 453340,
+                  "endMs": 454840
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "I know Astra Consultants is a famous company.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 455180,
+                  "endMs": 457960
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "But you said you would show me what you could do for me.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 458240,
+                  "endMs": 461260
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "Well, what exactly can your firm do for my company?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 461660,
+                  "endMs": 465640
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "We advise businesses on all matters, from market analysis to legal issues, anything a business like yours could need.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 466340,
+                  "endMs": 474060
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "Our firm offers expert advice.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 474060,
+                  "endMs": 476460
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "Could I ask you, Mr. Smith, to tell me a little about your company and the challenges you face?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 476460,
+                  "endMs": 482380
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "That way I could better respond as to how we can help you.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 482880,
+                  "endMs": 486060
                 },
                 {
                   "id": "l-sec-b-1-s18",
@@ -406,32 +480,44 @@
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "This is a family business started by my grandfather in 1950.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 486260,
+                  "endMs": 491740
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "We employ just over 100 people.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 492640,
+                  "endMs": 495260
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "We manufacture and export stone for buildings and other constructions.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 495940,
+                  "endMs": 500300
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "Our clients usually want a special kind of stone cut in a special design.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 500840,
+                  "endMs": 505460
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "And that's what we do in our factory.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 505460,
+                  "endMs": 508200
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "Our main challenge is that our national currency is rising, and we're losing competitive advantage to stone producers in India.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 508800,
+                  "endMs": 516340
                 },
                 {
                   "id": "l-sec-b-1-s25",
@@ -441,17 +527,23 @@
                 {
                   "id": "l-sec-b-1-s26",
                   "en": "That's very interesting.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 516720,
+                  "endMs": 518660
                 },
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "I would suggest that you let us first conduct a financial analysis of your company, together with an analysis of your competitors in India.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 519340,
+                  "endMs": 527260
                 },
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "That way we could offer the best advice on different ways forward for you.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 527940,
+                  "endMs": 531860
                 }
               ]
             }
@@ -553,7 +645,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 426020,
+          "audioEndMs": 614870
         },
         {
           "id": "l-sec-b-2",
@@ -568,12 +662,16 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Wow, congratulations, Simon!",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 616870,
+                  "endMs": 620150
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "The place looks absolutely amazing!",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 620630,
+                  "endMs": 622990
                 },
                 {
                   "id": "l-sec-b-2-s3",
@@ -583,7 +681,9 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "You think so?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 623210,
+                  "endMs": 624830
                 },
                 {
                   "id": "l-sec-b-2-s5",
@@ -593,97 +693,135 @@
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "I love it.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 625290,
+                  "endMs": 626530
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "It looks like you had a professional interior designer.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 626770,
+                  "endMs": 629370
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "But you didn't, did you?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 629930,
+                  "endMs": 631290
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "No. I did it all by myself with a little help from my brother Greg.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 631750,
+                  "endMs": 636750
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "He's actually in the construction business, which was really helpful.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 637330,
+                  "endMs": 640770
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "I honestly am impressed.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 640770,
+                  "endMs": 642850
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "I know I could probably repaint the walls in my house over a weekend or something, but not a full renovation.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 643510,
+                  "endMs": 649390
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "Where did you get your ideas?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 650560,
+                  "endMs": 651760
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "I wouldn't know where to start.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 652300,
+                  "endMs": 653660
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "Well, for a while now, I've been regularly buying home design magazines.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 654390,
+                  "endMs": 658870
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "Every now and then, I'd save a picture I liked.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 659750,
+                  "endMs": 662450
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "Believe it or not, I had a full notebook of magazine pages.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 663130,
+                  "endMs": 667050
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "Since my overall style was quite minimal, I thought and hoped a whole renovation wouldn't be too difficult.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 667180,
+                  "endMs": 675340
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "And sure enough, with Greg's help, it was very achievable.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 676080,
+                  "endMs": 679400
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "Was it very expensive?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 679920,
+                  "endMs": 681120
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "I've imagined a project like this could be.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 681680,
+                  "endMs": 683980
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "Actually it was surprisingly affordable.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 684460,
+                  "endMs": 686740
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "I managed to sell a lot of my old furniture and put that extra money towards the new material.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 687650,
+                  "endMs": 693590
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "Greg was also able to get some discount materials from a recent project he was working on as well.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 694700,
+                  "endMs": 700340
                 },
                 {
                   "id": "l-sec-b-2-s26",
@@ -693,22 +831,30 @@
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "If you don't mind, I'd like to pick your brains a bit more.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 701400,
+                  "endMs": 704380
                 },
                 {
                   "id": "l-sec-b-2-s28",
                   "en": "Jonathan and I are thinking of renovating our sitting room, not the whole house, not yet anyway.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 704780,
+                  "endMs": 710160
                 },
                 {
                   "id": "l-sec-b-2-s29",
                   "en": "And we'd love to get some inspiration from your experience.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 710560,
+                  "endMs": 713400
                 },
                 {
                   "id": "l-sec-b-2-s30",
                   "en": "Are you free to come over for a coffee early next week?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 714040,
+                  "endMs": 716700
                 }
               ]
             }
@@ -810,7 +956,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 615370,
+          "audioEndMs": 836320
         },
         {
           "id": "l-sec-c-1",
@@ -824,67 +972,99 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "Removing foreign objects from ears and noses costs England almost three million pounds a year, a study suggests."
+                  "en": "Removing foreign objects from ears and noses costs England almost three million pounds a year, a study suggests.",
+                  "startMs": 838320,
+                  "endMs": 848300
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "Children were responsible for the vast majority of cases—95% of objects removed from noses and 85% from ears."
+                  "en": "Children were responsible for the vast majority of cases—95% of objects removed from noses and 85% from ears.",
+                  "startMs": 849860,
+                  "endMs": 859660
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Every year an average of 1,218 nose and 2,479 ear removals took place between 2010 and 2016."
+                  "en": "Every year an average of 1,218 nose and 2,479 ear removals took place between 2010 and 2016.",
+                  "startMs": 860880,
+                  "endMs": 873940
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "According to England's Hospital Episode Statistics, children aged one to four were the most likely to need help from doctors for a foreign object in their nose."
+                  "en": "According to England's Hospital Episode Statistics, children aged one to four were the most likely to need help from doctors for a foreign object in their nose.",
+                  "startMs": 875720,
+                  "endMs": 885980
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "Five- to nine-year-olds come to the hospital with something in their ears the most."
+                  "en": "Five- to nine-year-olds come to the hospital with something in their ears the most.",
+                  "startMs": 887020,
+                  "endMs": 891200
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Jewellery items accounted for up to 40% of cases in both the ears and noses of children."
+                  "en": "Jewellery items accounted for up to 40% of cases in both the ears and noses of children.",
+                  "startMs": 892080,
+                  "endMs": 897660
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "Paper and plastic toys were the items removed next most from noses."
+                  "en": "Paper and plastic toys were the items removed next most from noses.",
+                  "startMs": 898760,
+                  "endMs": 902840
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "Cotton buds and pencils were also found in ears."
+                  "en": "Cotton buds and pencils were also found in ears.",
+                  "startMs": 903940,
+                  "endMs": 906980
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "According to the study, the occurrence of foreign objects in children is generally attributed to curiosity."
+                  "en": "According to the study, the occurrence of foreign objects in children is generally attributed to curiosity.",
+                  "startMs": 908270,
+                  "endMs": 914450
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "Children have an impulse to explore their noses and ears."
+                  "en": "Children have an impulse to explore their noses and ears.",
+                  "startMs": 915640,
+                  "endMs": 918940
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "This resulted in the accidental entry of foreign objects."
+                  "en": "This resulted in the accidental entry of foreign objects.",
+                  "startMs": 919600,
+                  "endMs": 922600
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "Any ear, nose and throat surgeon has many weird stories about wonderful objects found in the noses and ears of children and adults."
+                  "en": "Any ear, nose and throat surgeon has many weird stories about wonderful objects found in the noses and ears of children and adults.",
+                  "startMs": 923890,
+                  "endMs": 932510
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "Batteries can pose a particular danger."
+                  "en": "Batteries can pose a particular danger.",
+                  "startMs": 933640,
+                  "endMs": 935740
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "In all cases prevention is better than cure."
+                  "en": "In all cases prevention is better than cure.",
+                  "startMs": 936820,
+                  "endMs": 939720
                 },
                 {
                   "id": "l-sec-c-1-s15",
-                  "en": "This is why many toys contain warnings about small parts."
+                  "en": "This is why many toys contain warnings about small parts.",
+                  "startMs": 939780,
+                  "endMs": 944660
                 },
                 {
                   "id": "l-sec-c-1-s16",
-                  "en": "Recognizing problems early and seeking medical attention is important."
+                  "en": "Recognizing problems early and seeking medical attention is important.",
+                  "startMs": 945480,
+                  "endMs": 949640
                 }
               ]
             }
@@ -962,7 +1142,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 836820,
+          "audioEndMs": 1019540
         },
         {
           "id": "l-sec-c-2",
@@ -980,59 +1162,87 @@
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Today, I would like to talk to you about my charity ReBicycle."
+                  "en": "Today, I would like to talk to you about my charity ReBicycle.",
+                  "startMs": 1023370,
+                  "endMs": 1028130
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "But before that, let me introduce someone."
+                  "en": "But before that, let me introduce someone.",
+                  "startMs": 1028810,
+                  "endMs": 1032290
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "This is Leila Rahimi."
+                  "en": "This is Leila Rahimi.",
+                  "startMs": 1032290,
+                  "endMs": 1035570
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "She was so scared when she first moved to New Zealand that she struggled to leave the house and would spend days working up the courage to walk to the supermarket for basic supplies."
+                  "en": "She was so scared when she first moved to New Zealand that she struggled to leave the house and would spend days working up the courage to walk to the supermarket for basic supplies.",
+                  "startMs": 1036530,
+                  "endMs": 1049090
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "After a few months of being quite down and unhappy, she was invited to join a local bike club."
+                  "en": "After a few months of being quite down and unhappy, she was invited to join a local bike club.",
+                  "startMs": 1050240,
+                  "endMs": 1057240
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "At this time, ReBicycle got involved and gave Leila a second-hand bicycle."
+                  "en": "At this time, ReBicycle got involved and gave Leila a second-hand bicycle.",
+                  "startMs": 1058020,
+                  "endMs": 1063600
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "Within weeks, her depression had begun to ease as she cycled."
+                  "en": "Within weeks, her depression had begun to ease as she cycled.",
+                  "startMs": 1064500,
+                  "endMs": 1069680
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "The bicycle totally changed her life, giving her hope and a true feeling of freedom."
+                  "en": "The bicycle totally changed her life, giving her hope and a true feeling of freedom.",
+                  "startMs": 1069920,
+                  "endMs": 1076580
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "To date, ReBicycle has donated more than 200 bikes to those in need, and is now expanding bike-riding lessons as demand soars."
+                  "en": "To date, ReBicycle has donated more than 200 bikes to those in need, and is now expanding bike-riding lessons as demand soars.",
+                  "startMs": 1077190,
+                  "endMs": 1086650
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "With a bike, newcomers here can travel farther but for almost no cost."
+                  "en": "With a bike, newcomers here can travel farther but for almost no cost.",
+                  "startMs": 1086650,
+                  "endMs": 1092970
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "The three hours a day, they used to spend walking to and from English language lessons, have been reduced to just one hour."
+                  "en": "The three hours a day, they used to spend walking to and from English language lessons, have been reduced to just one hour.",
+                  "startMs": 1093820,
+                  "endMs": 1101740
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "Our bike-riding lessons are so successful that we are urgently looking for more volunteers."
+                  "en": "Our bike-riding lessons are so successful that we are urgently looking for more volunteers.",
+                  "startMs": 1102750,
+                  "endMs": 1108610
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "Learning to ride a bike is almost always more difficult for an adult, and this can take days and weeks, rather than hours."
+                  "en": "Learning to ride a bike is almost always more difficult for an adult, and this can take days and weeks, rather than hours.",
+                  "startMs": 1109870,
+                  "endMs": 1119070
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "So if any of you have some free time during the weekend, please come join us at ReBicycle and make a difference in someone's life."
+                  "en": "So if any of you have some free time during the weekend, please come join us at ReBicycle and make a difference in someone's life.",
+                  "startMs": 1119830,
+                  "endMs": 1129830
                 }
               ]
             }
@@ -1110,7 +1320,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1020040,
+          "audioEndMs": 1178630
         },
         {
           "id": "l-sec-c-3",
@@ -1124,59 +1336,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Thanks to the International Space Station, we know quite a bit about the effects of low gravity on the human body, but NASA scientists want to learn more."
+                  "en": "Thanks to the International Space Station, we know quite a bit about the effects of low gravity on the human body, but NASA scientists want to learn more.",
+                  "startMs": 1197740,
+                  "endMs": 1209850
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "To that end, they have been studying how other species deal with low gravity, specifically focusing on mice."
+                  "en": "To that end, they have been studying how other species deal with low gravity, specifically focusing on mice.",
+                  "startMs": 1210650,
+                  "endMs": 1217750
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "The results are both interesting and humorous."
+                  "en": "The results are both interesting and humorous.",
+                  "startMs": 1217880,
+                  "endMs": 1221920
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "The scientists first sent some mice in a specially designed cage to the International Space Station."
+                  "en": "The scientists first sent some mice in a specially designed cage to the International Space Station.",
+                  "startMs": 1223080,
+                  "endMs": 1229660
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "The cage allowed them to study the behavior of the mice remotely from Earth via video."
+                  "en": "The cage allowed them to study the behavior of the mice remotely from Earth via video.",
+                  "startMs": 1230780,
+                  "endMs": 1236240
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "As you'll notice in the video, the mice definitely seem uncomfortable at the beginning of the experiment."
+                  "en": "As you'll notice in the video, the mice definitely seem uncomfortable at the beginning of the experiment.",
+                  "startMs": 1237510,
+                  "endMs": 1242790
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "They move around clumsily, drifting within the small confines of the cage, and do their best to figure out which way is up, but without success."
+                  "en": "They move around clumsily, drifting within the small confines of the cage, and do their best to figure out which way is up, but without success.",
+                  "startMs": 1242790,
+                  "endMs": 1253090
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "However, it's not long before the mice begin to catch on."
+                  "en": "However, it's not long before the mice begin to catch on.",
+                  "startMs": 1253830,
+                  "endMs": 1257390
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "They adapt remarkably well to their new environment and even use the lack of gravity to their advantage as they push themselves around the cage."
+                  "en": "They adapt remarkably well to their new environment and even use the lack of gravity to their advantage as they push themselves around the cage.",
+                  "startMs": 1258040,
+                  "endMs": 1266040
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "That's when things really get wild."
+                  "en": "That's when things really get wild.",
+                  "startMs": 1267420,
+                  "endMs": 1269200
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "The eleventh day of the experiment shows the mice are not just dealing with the gravity change but actually seem to be enjoying it."
+                  "en": "The eleventh day of the experiment shows the mice are not just dealing with the gravity change but actually seem to be enjoying it.",
+                  "startMs": 1269240,
+                  "endMs": 1278360
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Several of the mice are observed running around the cage walls."
+                  "en": "Several of the mice are observed running around the cage walls.",
+                  "startMs": 1278800,
+                  "endMs": 1281920
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "The scientists wanted to see whether the mice would continue doing the same kinds of activities they were observed doing on Earth."
+                  "en": "The scientists wanted to see whether the mice would continue doing the same kinds of activities they were observed doing on Earth.",
+                  "startMs": 1283130,
+                  "endMs": 1289710
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "The study showed that the mice kept much of their routines intact, including cleaning themselves and eating when hungry."
+                  "en": "The study showed that the mice kept much of their routines intact, including cleaning themselves and eating when hungry.",
+                  "startMs": 1290570,
+                  "endMs": 1297910
                 }
               ]
             }
@@ -1278,7 +1518,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 1179130,
+          "audioEndMs": 1332910
         }
       ]
     },

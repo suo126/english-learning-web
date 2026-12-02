@@ -38,35 +38,51 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A police officer in the U.S. stopped a large SUV car that was going very slowly and drifting across lanes on a highway."
+                  "en": "A police officer in the U.S. stopped a large SUV car that was going very slowly and drifting across lanes on a highway.",
+                  "startMs": 42680,
+                  "endMs": 51940
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "He expected to find a driver who was either very drunk or having a medical emergency."
+                  "en": "He expected to find a driver who was either very drunk or having a medical emergency.",
+                  "startMs": 51940,
+                  "endMs": 57860
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "Instead, the officer discovered a five-year-old boy sat on the edge of the driver's seat."
+                  "en": "Instead, the officer discovered a five-year-old boy sat on the edge of the driver's seat.",
+                  "startMs": 58780,
+                  "endMs": 64320
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "His feet could barely reach the brake, and his head was only just high enough to see out of the windows."
+                  "en": "His feet could barely reach the brake, and his head was only just high enough to see out of the windows.",
+                  "startMs": 65080,
+                  "endMs": 70840
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "The child had taken the keys to the family car while his teenage sister was napping."
+                  "en": "The child had taken the keys to the family car while his teenage sister was napping.",
+                  "startMs": 71540,
+                  "endMs": 76520
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "He then drove three kilometers across town before getting on the highway."
+                  "en": "He then drove three kilometers across town before getting on the highway.",
+                  "startMs": 76740,
+                  "endMs": 81920
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "The boy later told confused officers that he was planning to travel to California and buy a Lamborghini sports car."
+                  "en": "The boy later told confused officers that he was planning to travel to California and buy a Lamborghini sports car.",
+                  "startMs": 82850,
+                  "endMs": 89890
                 },
                 {
                   "id": "l-sec-a-1-s8",
-                  "en": "Although he only had three dollars in his wallet, at least he was driving in the right direction."
+                  "en": "Although he only had three dollars in his wallet, at least he was driving in the right direction.",
+                  "startMs": 90570,
+                  "endMs": 96150
                 }
               ]
             }
@@ -120,7 +136,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 38280,
+          "audioEndMs": 142480
         },
         {
           "id": "l-sec-a-2",
@@ -134,35 +152,51 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Mobile phones have changed the way we live, how we read, work, communicate, and shop."
+                  "en": "Mobile phones have changed the way we live, how we read, work, communicate, and shop.",
+                  "startMs": 144480,
+                  "endMs": 153500
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "But we already know this."
+                  "en": "But we already know this.",
+                  "startMs": 154100,
+                  "endMs": 155840
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "What we have not yet understood is the way the tiny machines in front of us are changing our skeletons, possibly altering not just the way we behave but even the very shape of our bodies."
+                  "en": "What we have not yet understood is the way the tiny machines in front of us are changing our skeletons, possibly altering not just the way we behave but even the very shape of our bodies.",
+                  "startMs": 156650,
+                  "endMs": 169830
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "New scientific research at the University of the Sunshine Coast in Queensland, Australia, suggests that young people are developing extra pieces of bone at the backs of their heads."
+                  "en": "New scientific research at the University of the Sunshine Coast in Queensland, Australia, suggests that young people are developing extra pieces of bone at the backs of their heads.",
+                  "startMs": 171150,
+                  "endMs": 182990
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "These pieces of bone are caused by the way people bend their heads when they use the phone."
+                  "en": "These pieces of bone are caused by the way people bend their heads when they use the phone.",
+                  "startMs": 182990,
+                  "endMs": 189150
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "This shifts weight onto the muscles at the back of the head and causes the bone to grow in a way that is not normal."
+                  "en": "This shifts weight onto the muscles at the back of the head and causes the bone to grow in a way that is not normal.",
+                  "startMs": 190060,
+                  "endMs": 197500
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "This process can be compared to the way the skin hardens in response to constant rubbing or pressure."
+                  "en": "This process can be compared to the way the skin hardens in response to constant rubbing or pressure.",
+                  "startMs": 198440,
+                  "endMs": 204760
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "The result is a piece of bone like a horn that sticks out from the head by the neck."
+                  "en": "The result is a piece of bone like a horn that sticks out from the head by the neck.",
+                  "startMs": 205800,
+                  "endMs": 211460
                 }
               ]
             }
@@ -216,7 +250,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 142980,
+          "audioEndMs": 260700
         },
         {
           "id": "l-sec-a-3",
@@ -230,51 +266,75 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "A village is going to throw a birthday party for an orange cat named Wilbur, who has become famous for making a regular appearance at local shops."
+                  "en": "A village is going to throw a birthday party for an orange cat named Wilbur, who has become famous for making a regular appearance at local shops.",
+                  "startMs": 262700,
+                  "endMs": 273650
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "Wilbur has his own Internet pages as he approaches his 10th birthday on July 7."
+                  "en": "Wilbur has his own Internet pages as he approaches his 10th birthday on July 7.",
+                  "startMs": 274510,
+                  "endMs": 280150
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "Wilbur is both bold and friendly."
+                  "en": "Wilbur is both bold and friendly.",
+                  "startMs": 281290,
+                  "endMs": 283530
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "He spends most of his time in shops and businesses around the village."
+                  "en": "He spends most of his time in shops and businesses around the village.",
+                  "startMs": 284230,
+                  "endMs": 288090
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "He'll just take himself into any shop, anywhere."
+                  "en": "He'll just take himself into any shop, anywhere.",
+                  "startMs": 288980,
+                  "endMs": 291840
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "There was one time when the doctor's receptionist came back and he was sitting on her chair."
+                  "en": "There was one time when the doctor's receptionist came back and he was sitting on her chair.",
+                  "startMs": 292840,
+                  "endMs": 297840
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "Among his favorite haunts are a local hairdresser, two pubs, and the Nottingham Primary School."
+                  "en": "Among his favorite haunts are a local hairdresser, two pubs, and the Nottingham Primary School.",
+                  "startMs": 298680,
+                  "endMs": 304820
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "Lesley Harper, who runs one of the pubs, said the cat has been a big hit with their customers."
+                  "en": "Lesley Harper, who runs one of the pubs, said the cat has been a big hit with their customers.",
+                  "startMs": 305870,
+                  "endMs": 311550
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "\"He's been a regular visitor for most of this year,\" she told the Press Association."
+                  "en": "\"He's been a regular visitor for most of this year,\" she told the Press Association.",
+                  "startMs": 312590,
+                  "endMs": 316930
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "\"He's a very relaxed cat, happy for customers and villagers young and old to come in and say hello.\""
+                  "en": "\"He's a very relaxed cat, happy for customers and villagers young and old to come in and say hello.\"",
+                  "startMs": 317570,
+                  "endMs": 323390
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "She also said he is a cat of expensive tastes who likes his high priced cat food."
+                  "en": "She also said he is a cat of expensive tastes who likes his high priced cat food.",
+                  "startMs": 323710,
+                  "endMs": 330550
                 },
                 {
                   "id": "l-sec-a-3-s12",
-                  "en": "Sarah Godfrey, who is organizing Wilbur's party, told the local newspaper, \"Wilbur is part of our lives, as he is for everyone who lives in the village.\""
+                  "en": "Sarah Godfrey, who is organizing Wilbur's party, told the local newspaper, \"Wilbur is part of our lives, as he is for everyone who lives in the village.\"",
+                  "startMs": 331220,
+                  "endMs": 340980
                 }
               ]
             }
@@ -352,7 +412,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 261200,
+          "audioEndMs": 441050
         },
         {
           "id": "l-sec-b-1",
@@ -367,47 +429,65 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "So, where do you want to go for lunch?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 443050,
+                  "endMs": 446460
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "I don't know.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 447040,
+                  "endMs": 447800
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Do you have anything in mind?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 447820,
+                  "endMs": 449120
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "What about the Sandwich Place on Camden Street?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 449760,
+                  "endMs": 452540
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Hmm… No, sorry.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 453780,
+                  "endMs": 455080
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "I don't feel like sandwiches today.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 455360,
+                  "endMs": 457320
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "It's a great place, but I think we go there too often.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 457660,
+                  "endMs": 460800
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "That's true.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 461420,
+                  "endMs": 461900
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "Remember that's where we saw Brigette Clark, the famous movie star.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 462580,
+                  "endMs": 465980
                 },
                 {
                   "id": "l-sec-b-1-s10",
@@ -417,12 +497,16 @@
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "How could I ever forget?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 466520,
+                  "endMs": 468180
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "There were crowds of people around her asking for a photo with her.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 468760,
+                  "endMs": 472780
                 },
                 {
                   "id": "l-sec-b-1-s13",
@@ -432,32 +516,44 @@
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "There's that American style diner on the way to the mall.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 473830,
+                  "endMs": 477810
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "I like that place.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 478210,
+                  "endMs": 479310
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "Their chips are great, but their service takes a long time.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 479310,
+                  "endMs": 483230
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "And I need to get back by 2:30 for a conference call.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 483450,
+                  "endMs": 486910
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "How about trying something new?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 487470,
+                  "endMs": 489070
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "We could try Mario's, the new Italian restaurant on the corner.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 489490,
+                  "endMs": 493230
                 },
                 {
                   "id": "l-sec-b-1-s20",
@@ -467,27 +563,37 @@
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Have you been there?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 493930,
+                  "endMs": 495870
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "No, I haven't, but I've noticed that it has great reviews on the Internet.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 496150,
+                  "endMs": 500110
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "It's supposed to be one of the best Italians in town.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 500690,
+                  "endMs": 503190
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "I think Jeremy has been there and said it was amazing.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 503750,
+                  "endMs": 506230
                 },
                 {
                   "id": "l-sec-b-1-s25",
                   "en": "I'm up for that.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 506850,
+                  "endMs": 507810
                 },
                 {
                   "id": "l-sec-b-1-s26",
@@ -497,27 +603,37 @@
                 {
                   "id": "l-sec-b-1-s27",
                   "en": "Have you asked Jeremy if he would like to come with us?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 507870,
+                  "endMs": 511410
                 },
                 {
                   "id": "l-sec-b-1-s28",
                   "en": "I already have.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 511810,
+                  "endMs": 512530
                 },
                 {
                   "id": "l-sec-b-1-s29",
                   "en": "He says he can't.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 512750,
+                  "endMs": 513690
                 },
                 {
                   "id": "l-sec-b-1-s30",
                   "en": "He has brought his own lunch today, so he will stay in.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 514130,
+                  "endMs": 517090
                 },
                 {
                   "id": "l-sec-b-1-s31",
                   "en": "I think his wife made him soup.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 517410,
+                  "endMs": 519130
                 },
                 {
                   "id": "l-sec-b-1-s32",
@@ -527,12 +643,16 @@
                 {
                   "id": "l-sec-b-1-s33",
                   "en": "His wife is a terrible cook.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 519850,
+                  "endMs": 522430
                 },
                 {
                   "id": "l-sec-b-1-s34",
                   "en": "He should throw that soup in the bin and join us.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 522810,
+                  "endMs": 525730
                 }
               ]
             }
@@ -634,7 +754,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 441550,
+          "audioEndMs": 613530
         },
         {
           "id": "l-sec-b-2",
@@ -654,12 +776,16 @@
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "How are you today?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 617510,
+                  "endMs": 618350
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "Do you have a reservation with us already?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 618750,
+                  "endMs": 620910
                 },
                 {
                   "id": "l-sec-b-2-s4",
@@ -669,7 +795,9 @@
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "Yes, we reserved our rooms yesterday morning on your website for three nights.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 622110,
+                  "endMs": 627230
                 },
                 {
                   "id": "l-sec-b-2-s6",
@@ -684,22 +812,30 @@
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "Let me have a look.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 629430,
+                  "endMs": 630390
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "Yes, we have it here.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 630870,
+                  "endMs": 632130
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "You brought the whole family with you, I see.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 632150,
+                  "endMs": 634290
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "Yes, the two kids, my wife and I, and her parents too.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 635050,
+                  "endMs": 638470
                 },
                 {
                   "id": "l-sec-b-2-s12",
@@ -709,77 +845,107 @@
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "So we have a family room for you and your wife and the kids, and another double room for your parents-in-law.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 639870,
+                  "endMs": 646690
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "They are right next to each other on the ground floor, since you mentioned in your message that they have trouble with stairs.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 646990,
+                  "endMs": 653330
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "That's wonderful.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 653610,
+                  "endMs": 654450
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "My father-in-law has had terrible problems getting up and down stairs since his knee operation last April.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 655030,
+                  "endMs": 660470
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "I'm sorry to hear that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 660810,
+                  "endMs": 662330
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "And if you need any help to find transportation for the whole family, we can definitely recommend someone for you.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 662330,
+                  "endMs": 668790
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "We were thinking of renting a car, but we will explore all the options available for sure.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 669110,
+                  "endMs": 674010
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "So, yes, that would be very helpful in comparing prices.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 674250,
+                  "endMs": 677550
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "We're also wondering what tours and day trips are available.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 677550,
+                  "endMs": 681390
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "We have bunches of brochures here.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 681770,
+                  "endMs": 684050
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "I would recommend getting out on a boat trip.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 684290,
+                  "endMs": 686610
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "The kids will love it and there are so many islands nearby to explore.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 686870,
+                  "endMs": 691070
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "There's also a great night market further into town that has all kinds of food and cool little shops selling souvenirs and local jewelry and clothing made by hand.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 691610,
+                  "endMs": 702070
                 },
                 {
                   "id": "l-sec-b-2-s26",
                   "en": "That all sounds marvelous.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 702950,
+                  "endMs": 704470
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "Now, all I need is to photocopy your passports and then I can get you all checked in and show you to your rooms.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 705180,
+                  "endMs": 712420
                 }
               ]
             }
@@ -881,7 +1047,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 614030,
+          "audioEndMs": 832900
         },
         {
           "id": "l-sec-c-1",
@@ -895,59 +1063,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "Artificial intelligence agents play ever more influential roles in our lives."
+                  "en": "Artificial intelligence agents play ever more influential roles in our lives.",
+                  "startMs": 834900,
+                  "endMs": 842210
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "They do everything from suggesting new friends to recommending purchases."
+                  "en": "They do everything from suggesting new friends to recommending purchases.",
+                  "startMs": 842850,
+                  "endMs": 847010
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "They're even beginning to drive our cars."
+                  "en": "They're even beginning to drive our cars.",
+                  "startMs": 847200,
+                  "endMs": 850560
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Another role that they are expected to take over is negotiating on our behalf in commercial transactions or legal disputes."
+                  "en": "Another role that they are expected to take over is negotiating on our behalf in commercial transactions or legal disputes.",
+                  "startMs": 851540,
+                  "endMs": 859580
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "So, it's important to know whether using an artificial intelligence agent might affect how we negotiate."
+                  "en": "So, it's important to know whether using an artificial intelligence agent might affect how we negotiate.",
+                  "startMs": 860560,
+                  "endMs": 867280
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Research indicates that it does."
+                  "en": "Research indicates that it does.",
+                  "startMs": 868300,
+                  "endMs": 870300
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "In a new study, participants were told to imagine that they were negotiating for something important to them, like a house."
+                  "en": "In a new study, participants were told to imagine that they were negotiating for something important to them, like a house.",
+                  "startMs": 871020,
+                  "endMs": 878200
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "Next they were told either that they would negotiate for themselves, or they would program an artificial intelligence agent to negotiate for them."
+                  "en": "Next they were told either that they would negotiate for themselves, or they would program an artificial intelligence agent to negotiate for them.",
+                  "startMs": 878820,
+                  "endMs": 888620
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "Participants then completed a survey indicating how tough, deceptive and pleasant or otherwise they wanted to be, or wanted their agent to be, in the negotiations."
+                  "en": "Participants then completed a survey indicating how tough, deceptive and pleasant or otherwise they wanted to be, or wanted their agent to be, in the negotiations.",
+                  "startMs": 889240,
+                  "endMs": 900100
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "For example, participants could choose to be tough by making an opening demand far greater than what they'd be willing to accept."
+                  "en": "For example, participants could choose to be tough by making an opening demand far greater than what they'd be willing to accept.",
+                  "startMs": 900100,
+                  "endMs": 908930
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "They could also choose to express sympathy with their opponent to appear pleasant."
+                  "en": "They could also choose to express sympathy with their opponent to appear pleasant.",
+                  "startMs": 910000,
+                  "endMs": 914220
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "But they could also indicate that they—or their agent—would strategically express anger toward the opponent to gain advantage, or they could opt to convey dissatisfaction with the encounter so that the other party would think they were losing interest."
+                  "en": "But they could also indicate that they—or their agent—would strategically express anger toward the opponent to gain advantage, or they could opt to convey dissatisfaction with the encounter so that the other party would think they were losing interest.",
+                  "startMs": 915240,
+                  "endMs": 930960
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "These are both examples of deceptive strategies."
+                  "en": "These are both examples of deceptive strategies.",
+                  "startMs": 931720,
+                  "endMs": 934760
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "Participants were more willing to employ deceptive strategies when assigned an agent to negotiate on their behalf."
+                  "en": "Participants were more willing to employ deceptive strategies when assigned an agent to negotiate on their behalf.",
+                  "startMs": 935540,
+                  "endMs": 942440
                 }
               ]
             }
@@ -1025,7 +1221,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 833400,
+          "audioEndMs": 1014040
         },
         {
           "id": "l-sec-c-2",
@@ -1039,79 +1237,117 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "New research has studied the effects of a seven-week healthy cooking course."
+                  "en": "New research has studied the effects of a seven-week healthy cooking course.",
+                  "startMs": 1016040,
+                  "endMs": 1022020
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Academics measured the program's effect on cooking confidence and self-perceived mental health."
+                  "en": "Academics measured the program's effect on cooking confidence and self-perceived mental health.",
+                  "startMs": 1022820,
+                  "endMs": 1028480
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "Researchers also measured participants' overall satisfaction around cooking and diet-related behaviors."
+                  "en": "Researchers also measured participants' overall satisfaction around cooking and diet-related behaviors.",
+                  "startMs": 1028480,
+                  "endMs": 1035640
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "What were the findings?"
+                  "en": "What were the findings?",
+                  "startMs": 1036700,
+                  "endMs": 1037440
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "Course participants saw significant improvements in general health."
+                  "en": "Course participants saw significant improvements in general health.",
+                  "startMs": 1038300,
+                  "endMs": 1042360
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "They also reported improved mental health and subjective vitality immediately after the program."
+                  "en": "They also reported improved mental health and subjective vitality immediately after the program.",
+                  "startMs": 1042740,
+                  "endMs": 1049020
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "These benefits remained six months after the completion of the course."
+                  "en": "These benefits remained six months after the completion of the course.",
+                  "startMs": 1049800,
+                  "endMs": 1053860
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "What caused these improvements?"
+                  "en": "What caused these improvements?",
+                  "startMs": 1055110,
+                  "endMs": 1056430
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "Researchers have previously found a link between eating more fruits and vegetables, and improved longer term mental health."
+                  "en": "Researchers have previously found a link between eating more fruits and vegetables, and improved longer term mental health.",
+                  "startMs": 1056430,
+                  "endMs": 1064530
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "This would imply that the participants in the current study may have felt better due to improved diet."
+                  "en": "This would imply that the participants in the current study may have felt better due to improved diet.",
+                  "startMs": 1064740,
+                  "endMs": 1070720
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "However, the study showed participants' mental health improved even if their reported diet did not change after completing the program."
+                  "en": "However, the study showed participants' mental health improved even if their reported diet did not change after completing the program.",
+                  "startMs": 1071560,
+                  "endMs": 1080200
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "Also, the mental health benefits were equal among participants who were overweight or obese and those in a healthy weight range."
+                  "en": "Also, the mental health benefits were equal among participants who were overweight or obese and those in a healthy weight range.",
+                  "startMs": 1080460,
+                  "endMs": 1089620
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "This suggests a link between cooking confidence and satisfaction around cooking, and mental health benefits."
+                  "en": "This suggests a link between cooking confidence and satisfaction around cooking, and mental health benefits.",
+                  "startMs": 1090410,
+                  "endMs": 1097030
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "Who benefits most from learning to cook?"
+                  "en": "Who benefits most from learning to cook?",
+                  "startMs": 1098220,
+                  "endMs": 1100320
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "Gender plays a part."
+                  "en": "Gender plays a part.",
+                  "startMs": 1100980,
+                  "endMs": 1102140
                 },
                 {
                   "id": "l-sec-c-2-s16",
-                  "en": "At the start of the program, 77 per cent of female participants were confident about cooking, but just 23 per cent of males were confident."
+                  "en": "At the start of the program, 77 per cent of female participants were confident about cooking, but just 23 per cent of males were confident.",
+                  "startMs": 1102600,
+                  "endMs": 1112420
                 },
                 {
                   "id": "l-sec-c-2-s17",
-                  "en": "At the end of the program, cooking confidence and skills were equal across both counterparts."
+                  "en": "At the end of the program, cooking confidence and skills were equal across both counterparts.",
+                  "startMs": 1113220,
+                  "endMs": 1118460
                 },
                 {
                   "id": "l-sec-c-2-s18",
-                  "en": "This change in confidence could lead to a gender balance in home cooking."
+                  "en": "This change in confidence could lead to a gender balance in home cooking.",
+                  "startMs": 1121410,
+                  "endMs": 1125310
                 },
                 {
                   "id": "l-sec-c-2-s19",
-                  "en": "This in turn could reduce consumption of unhealthy, high-calorie processed meals."
+                  "en": "This in turn could reduce consumption of unhealthy, high-calorie processed meals.",
+                  "startMs": 1125990,
+                  "endMs": 1131450
                 }
               ]
             }
@@ -1189,7 +1425,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 1014540,
+          "audioEndMs": 1201550
         },
         {
           "id": "l-sec-c-3",
@@ -1203,79 +1441,117 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "What is personal space?"
+                  "en": "What is personal space?",
+                  "startMs": 1203550,
+                  "endMs": 1207290
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "We often think of it as an invisible bubble of space surrounding us that others can't enter, without causing discomfort."
+                  "en": "We often think of it as an invisible bubble of space surrounding us that others can't enter, without causing discomfort.",
+                  "startMs": 1207890,
+                  "endMs": 1215630
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Research shows, however, that we actually have bubbles of different sizes."
+                  "en": "Research shows, however, that we actually have bubbles of different sizes.",
+                  "startMs": 1216610,
+                  "endMs": 1220810
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "Each of these bubbles applies to a different set of people."
+                  "en": "Each of these bubbles applies to a different set of people.",
+                  "startMs": 1221670,
+                  "endMs": 1225110
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "The smallest zone, called \"intimate space\", extends outward from our bodies 18 inches in every direction."
+                  "en": "The smallest zone, called \"intimate space\", extends outward from our bodies 18 inches in every direction.",
+                  "startMs": 1225990,
+                  "endMs": 1234150
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "Only family, pets and one's closest friends may enter it."
+                  "en": "Only family, pets and one's closest friends may enter it.",
+                  "startMs": 1235390,
+                  "endMs": 1240110
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "A mere acquaintance entering our intimate space makes us uncomfortable."
+                  "en": "A mere acquaintance entering our intimate space makes us uncomfortable.",
+                  "startMs": 1240300,
+                  "endMs": 1245120
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "Next is the bubble called \"personal space\", extending from 1.5 feet to 4 feet away."
+                  "en": "Next is the bubble called \"personal space\", extending from 1.5 feet to 4 feet away.",
+                  "startMs": 1246340,
+                  "endMs": 1253520
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "Friends and acquaintances can comfortably occupy this zone, especially during informal conversations, but strangers are forbidden."
+                  "en": "Friends and acquaintances can comfortably occupy this zone, especially during informal conversations, but strangers are forbidden.",
+                  "startMs": 1254380,
+                  "endMs": 1263760
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Extending from 4 to 12 feet away from us is \"social space\"."
+                  "en": "Extending from 4 to 12 feet away from us is \"social space\".",
+                  "startMs": 1264840,
+                  "endMs": 1269780
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "Here people feel comfortable conducting routine social interactions with new acquaintances or total strangers."
+                  "en": "Here people feel comfortable conducting routine social interactions with new acquaintances or total strangers.",
+                  "startMs": 1270380,
+                  "endMs": 1277320
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Those are the average sizes of American's personal bubbles, anyway."
+                  "en": "Those are the average sizes of American's personal bubbles, anyway.",
+                  "startMs": 1278920,
+                  "endMs": 1283000
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "It is important to keep in mind that personal space varies depending on culture and context."
+                  "en": "It is important to keep in mind that personal space varies depending on culture and context.",
+                  "startMs": 1283760,
+                  "endMs": 1290040
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "Furthermore, there are significant individual differences."
+                  "en": "Furthermore, there are significant individual differences.",
+                  "startMs": 1290130,
+                  "endMs": 1294270
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "As we all know, cultural or individual differences in personal bubble diameters are all too often the cause of discomfort."
+                  "en": "As we all know, cultural or individual differences in personal bubble diameters are all too often the cause of discomfort.",
+                  "startMs": 1295030,
+                  "endMs": 1303350
                 },
                 {
                   "id": "l-sec-c-3-s16",
-                  "en": "How did these personal bubbles arise?"
+                  "en": "How did these personal bubbles arise?",
+                  "startMs": 1304520,
+                  "endMs": 1306720
                 },
                 {
                   "id": "l-sec-c-3-s17",
-                  "en": "According to research, we begin to develop our individual sense of personal space around age 3 or 4."
+                  "en": "According to research, we begin to develop our individual sense of personal space around age 3 or 4.",
+                  "startMs": 1307600,
+                  "endMs": 1314900
                 },
                 {
                   "id": "l-sec-c-3-s18",
-                  "en": "The sizes of our bubbles are fixed by our teens."
+                  "en": "The sizes of our bubbles are fixed by our teens.",
+                  "startMs": 1315380,
+                  "endMs": 1318460
                 },
                 {
                   "id": "l-sec-c-3-s19",
-                  "en": "These bubbles are constructed and monitored by the brain region involved in fear."
+                  "en": "These bubbles are constructed and monitored by the brain region involved in fear.",
+                  "startMs": 1318490,
+                  "endMs": 1324830
                 }
               ]
             }
@@ -1377,7 +1653,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1202050,
+          "audioEndMs": 1359830
         }
       ]
     },

@@ -38,31 +38,45 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "A terrified cat has survived a five-mile round trip under the engine cover of a car on a school run."
+                  "en": "A terrified cat has survived a five-mile round trip under the engine cover of a car on a school run.",
+                  "startMs": 40720,
+                  "endMs": 49030
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The black cat was found curled up under the engine cover of David King's car when he decided to do an oil check after dropping his grandson off at school in Kent."
+                  "en": "The black cat was found curled up under the engine cover of David King's car when he decided to do an oil check after dropping his grandson off at school in Kent.",
+                  "startMs": 49090,
+                  "endMs": 61030
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "Mr King's wife said her husband had come \"running in\" and was \"shouting for me to come have a look\"."
+                  "en": "Mr King's wife said her husband had come \"running in\" and was \"shouting for me to come have a look\".",
+                  "startMs": 61990,
+                  "endMs": 68450
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "\"We weren't even sure it was alive, so I gently pushed it with a stick to check it was breathing and saw it was a terrified little cat."
+                  "en": "\"We weren't even sure it was alive, so I gently pushed it with a stick to check it was breathing and saw it was a terrified little cat.",
+                  "startMs": 69310,
+                  "endMs": 78290
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "It reversed even further into the engine and was stuck."
+                  "en": "It reversed even further into the engine and was stuck.",
+                  "startMs": 78420,
+                  "endMs": 82680
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "I tried to reach it, but it was too far down and there wasn't any way I could get it out.\""
+                  "en": "I tried to reach it, but it was too far down and there wasn't any way I could get it out.\"",
+                  "startMs": 83560,
+                  "endMs": 88420
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "Following a rescue by UK charity Cats Protection, the four-year-old cat was later reunited with its owner, Mr King's neighbour."
+                  "en": "Following a rescue by UK charity Cats Protection, the four-year-old cat was later reunited with its owner, Mr King's neighbour.",
+                  "startMs": 89620,
+                  "endMs": 99710
                 }
               ]
             }
@@ -116,7 +130,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 39220,
+          "audioEndMs": 142850
         },
         {
           "id": "l-sec-a-2",
@@ -130,43 +146,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "In less than a month, the Special Olympics Spring Games will make a return to Fayetteville."
+                  "en": "In less than a month, the Special Olympics Spring Games will make a return to Fayetteville.",
+                  "startMs": 144850,
+                  "endMs": 151760
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "The Games are coming back for the first time in five years."
+                  "en": "The Games are coming back for the first time in five years.",
+                  "startMs": 152800,
+                  "endMs": 155960
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "The event will take place at Methodist University."
+                  "en": "The event will take place at Methodist University.",
+                  "startMs": 156700,
+                  "endMs": 159820
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "Event organizer Benjamin Kowalczyk says he's excited that athletes will get a chance to come back and demonstrate their abilities."
+                  "en": "Event organizer Benjamin Kowalczyk says he's excited that athletes will get a chance to come back and demonstrate their abilities.",
+                  "startMs": 160900,
+                  "endMs": 168940
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "Organizers expect about 100 athletes will come out to compete in Fayetteville."
+                  "en": "Organizers expect about 100 athletes will come out to compete in Fayetteville.",
+                  "startMs": 169980,
+                  "endMs": 174760
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "They will have a variety of events to choose from, including running, throwing, and jumping."
+                  "en": "They will have a variety of events to choose from, including running, throwing, and jumping.",
+                  "startMs": 175470,
+                  "endMs": 180830
                 },
                 {
                   "id": "l-sec-a-2-s7",
-                  "en": "There will also be a fun tent for children."
+                  "en": "There will also be a fun tent for children.",
+                  "startMs": 181550,
+                  "endMs": 184070
                 },
                 {
                   "id": "l-sec-a-2-s8",
-                  "en": "Kowalczyk said it's rewarding to see athletes with special needs triumph in the Games."
+                  "en": "Kowalczyk said it's rewarding to see athletes with special needs triumph in the Games.",
+                  "startMs": 185080,
+                  "endMs": 190080
                 },
                 {
                   "id": "l-sec-a-2-s9",
-                  "en": "For anyone who wants to help make this year's Games a massive success, there are still opportunities to volunteer for Fayetteville's Special Olympics."
+                  "en": "For anyone who wants to help make this year's Games a massive success, there are still opportunities to volunteer for Fayetteville's Special Olympics.",
+                  "startMs": 190140,
+                  "endMs": 200040
                 },
                 {
                   "id": "l-sec-a-2-s10",
-                  "en": "Organizers encourage them to visit the Games' website to sign up."
+                  "en": "Organizers encourage them to visit the Games' website to sign up.",
+                  "startMs": 201000,
+                  "endMs": 205480
                 }
               ]
             }
@@ -220,7 +256,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 143350,
+          "audioEndMs": 250900
         },
         {
           "id": "l-sec-a-3",
@@ -234,43 +272,63 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "A German supermarket has been ordered to destroy its chocolate rabbits after it lost a court battle with a Swiss chocolate manufacturer."
+                  "en": "A German supermarket has been ordered to destroy its chocolate rabbits after it lost a court battle with a Swiss chocolate manufacturer.",
+                  "startMs": 252900,
+                  "endMs": 262400
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "The Swiss firm had argued its gold-wrapped chocolate rabbit deserved copyright protection from a similar product sold by the budget supermarket."
+                  "en": "The Swiss firm had argued its gold-wrapped chocolate rabbit deserved copyright protection from a similar product sold by the budget supermarket.",
+                  "startMs": 263420,
+                  "endMs": 272660
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "Switzerland's highest court agreed and overturned a ruling last year by the country's commercial court that had sided with the supermarket."
+                  "en": "Switzerland's highest court agreed and overturned a ruling last year by the country's commercial court that had sided with the supermarket.",
+                  "startMs": 274060,
+                  "endMs": 282580
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "It ordered that all the imitation rabbits be destroyed, but suggested the chocolate needn't be wasted."
+                  "en": "It ordered that all the imitation rabbits be destroyed, but suggested the chocolate needn't be wasted.",
+                  "startMs": 283650,
+                  "endMs": 290110
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "It could be melted for use in other products."
+                  "en": "It could be melted for use in other products.",
+                  "startMs": 290710,
+                  "endMs": 292990
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "It said even though there are some differences between the two products, there was still the possibility of confusion for consumers."
+                  "en": "It said even though there are some differences between the two products, there was still the possibility of confusion for consumers.",
+                  "startMs": 293840,
+                  "endMs": 301340
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "The Swiss manufacturer's rabbit has a red bow and bell, while the German supermarket's has a green bow and bell."
+                  "en": "The Swiss manufacturer's rabbit has a red bow and bell, while the German supermarket's has a green bow and bell.",
+                  "startMs": 302460,
+                  "endMs": 309820
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "The colour of the wrapper is similar, as are the illustrations of the features."
+                  "en": "The colour of the wrapper is similar, as are the illustrations of the features.",
+                  "startMs": 310520,
+                  "endMs": 314980
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "The chocolate company has been to court before to protect its popular chocolate treat."
+                  "en": "The chocolate company has been to court before to protect its popular chocolate treat.",
+                  "startMs": 315780,
+                  "endMs": 320680
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "Last year, a German federal court said the shade of the gold wrapping was also protected."
+                  "en": "Last year, a German federal court said the shade of the gold wrapping was also protected.",
+                  "startMs": 320680,
+                  "endMs": 327340
                 }
               ]
             }
@@ -348,7 +406,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 251400,
+          "audioEndMs": 426040
         },
         {
           "id": "l-sec-b-1",
@@ -363,117 +423,163 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Can you please hand me that book over there?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 428040,
+                  "endMs": 430680
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "It has instructions for making a winter bean salad.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 431080,
+                  "endMs": 433700
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "My sister's boyfriend is coming over for dinner.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 434220,
+                  "endMs": 436320
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "He's vegetarian, so I need to make a lot of vegetable dishes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 436860,
+                  "endMs": 440060
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "He only eats vegetables, no meat?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 440620,
+                  "endMs": 443040
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "That doesn't sound like a very balanced diet.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 443460,
+                  "endMs": 445780
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "How can he get enough protein?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 446320,
+                  "endMs": 447740
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "What does he do to strengthen his muscles and all that?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 447740,
+                  "endMs": 451320
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "Apparently that's no problem.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 451820,
+                  "endMs": 453520
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "He's explained this to me when we first met.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 453920,
+                  "endMs": 456240
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "He eats a variety of different vegetables and nuts, especially those with high amounts of protein.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 456680,
+                  "endMs": 462080
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "It sounds a bit difficult, but he's done his research I suppose.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 462640,
+                  "endMs": 466300
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "What's his reasoning for being vegetarian?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 466940,
+                  "endMs": 468800
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "Is it his religion, health condition, or lifestyle?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 469440,
+                  "endMs": 472840
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "He's an animal activist.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 472840,
+                  "endMs": 474920
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "He's always been very sensitive and sympathizes with animals.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 475280,
+                  "endMs": 478520
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "He's even written to his state senator about the torture of dolphins in sea parks.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 479100,
+                  "endMs": 483320
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "He says that keeping animals in zoos and parks causes them great distress.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 483880,
+                  "endMs": 488060
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "That's a little gloomy, but I can understand that to a point.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 488820,
+                  "endMs": 492560
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "Not all zoos and animal parks have the most favorable conditions, but without them it just wouldn't be feasible to learn about animals and their environments.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 493260,
+                  "endMs": 502460
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "Besides, I don't think I could ever give up a good hot dog at a baseball game.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 503300,
+                  "endMs": 507720
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "Honestly, I agree, but just don't let him hear you say that.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 508380,
+                  "endMs": 511920
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "He's the spokesperson for his local animal rights group.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 512220,
+                  "endMs": 515300
                 }
               ]
             }
@@ -575,7 +681,9 @@
               ],
               "answer": "B"
             }
-          ]
+          ],
+          "audioStartMs": 426540,
+          "audioEndMs": 602100
         },
         {
           "id": "l-sec-b-2",
@@ -590,7 +698,9 @@
                 {
                   "id": "l-sec-b-2-s1",
                   "en": "Did you see that television program on air travel last night?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 604100,
+                  "endMs": 607560
                 },
                 {
                   "id": "l-sec-b-2-s2",
@@ -600,62 +710,86 @@
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "The part about overcoming jetlag was interesting.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 607820,
+                  "endMs": 611320
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "I was surprised that the expert recommended not eating for the entire journey and avoiding sleeping on the plane.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 611320,
+                  "endMs": 618120
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "I was too, as I read an article on the subject in the past that suggested the opposite.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 618900,
+                  "endMs": 624160
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "It claimed that it was important not to miss meals and that taking a nap on the plane was the best way to adjust to a new time zone.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 624800,
+                  "endMs": 632440
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "Well, the expert on the show did cite research supporting her recommendations, so I guess I'll give it a try next time I fly a long distance.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 633180,
+                  "endMs": 641640
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "Jetlag is a big problem for me and has been for the last few years, even though I never suffered from it before.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 642180,
+                  "endMs": 648760
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "Well, she did say that jetlag often becomes more of a problem after 40, so I guess I'm lucky that I can still adjust to different time zones well.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 649280,
+                  "endMs": 659140
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "My problem is I'm afraid to fly.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 659500,
+                  "endMs": 661860
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "Oh, I didn't know that.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 662100,
+                  "endMs": 663940
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "Actually, my mother is terrified of airplanes to the point where she can't even fly, so our family vacations were always by car or train.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 664360,
+                  "endMs": 672620
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "I'm not as bad as that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 673020,
+                  "endMs": 674380
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "I just get anxious before I fly and feel nervous the whole time we're in the air, which is why I was hoping the television program would cover that topic more than it did.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 674500,
+                  "endMs": 684300
                 },
                 {
                   "id": "l-sec-b-2-s15",
@@ -665,17 +799,23 @@
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "That segment was too brief, especially as so many people have that problem.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 684760,
+                  "endMs": 689860
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "She said 20% of people are afraid to fly.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 690280,
+                  "endMs": 693300
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "Actually, it was a quarter of people, so the problem really is widespread and deserves attention.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 693300,
+                  "endMs": 699860
                 }
               ]
             }
@@ -777,7 +917,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 602600,
+          "audioEndMs": 813000
         },
         {
           "id": "l-sec-c-1",
@@ -791,55 +933,81 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "The most common question I'm asked always centers around how to get started in user experience design, to which my response is always that nothing can substitute real-world experience."
+                  "en": "The most common question I'm asked always centers around how to get started in user experience design, to which my response is always that nothing can substitute real-world experience.",
+                  "startMs": 817230,
+                  "endMs": 831030
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "Building the skills required of a user experience designer takes time, patience, and commitment."
+                  "en": "Building the skills required of a user experience designer takes time, patience, and commitment.",
+                  "startMs": 832360,
+                  "endMs": 838620
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Higher education is a great way to equip yourself with some core skills, but it will not prepare you for actual challenges you'll face with clients' work."
+                  "en": "Higher education is a great way to equip yourself with some core skills, but it will not prepare you for actual challenges you'll face with clients' work.",
+                  "startMs": 838900,
+                  "endMs": 849120
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "In other words, being proficient with a design tool and a few methods doesn't make you a user experience designer."
+                  "en": "In other words, being proficient with a design tool and a few methods doesn't make you a user experience designer.",
+                  "startMs": 849930,
+                  "endMs": 857730
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "There simply isn't a one-size-fits-all process."
+                  "en": "There simply isn't a one-size-fits-all process.",
+                  "startMs": 858670,
+                  "endMs": 861610
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Being effective requires adaptability — something you don't really learn in school, much less in a 6-month training camp."
+                  "en": "Being effective requires adaptability — something you don't really learn in school, much less in a 6-month training camp.",
+                  "startMs": 862560,
+                  "endMs": 871660
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "It's gained through experience on the job and learning what's appropriate given the needs of the project."
+                  "en": "It's gained through experience on the job and learning what's appropriate given the needs of the project.",
+                  "startMs": 872670,
+                  "endMs": 878390
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "I found my way to user experience through graphic design and slowly over many different roles and experiences."
+                  "en": "I found my way to user experience through graphic design and slowly over many different roles and experiences.",
+                  "startMs": 879470,
+                  "endMs": 887110
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "That led me to become a user experience designer."
+                  "en": "That led me to become a user experience designer.",
+                  "startMs": 887110,
+                  "endMs": 890830
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "It took time and commitment to continue to pursue roles within teams that I knew could teach and challenge me."
+                  "en": "It took time and commitment to continue to pursue roles within teams that I knew could teach and challenge me.",
+                  "startMs": 891090,
+                  "endMs": 899790
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "That's not to say that I think my path is the only one."
+                  "en": "That's not to say that I think my path is the only one.",
+                  "startMs": 900280,
+                  "endMs": 903660
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "But once again, nothing can substitute real-world experience."
+                  "en": "But once again, nothing can substitute real-world experience.",
+                  "startMs": 904200,
+                  "endMs": 907760
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "You can start anywhere as long as you know your end goal and you commit to actively pursuing opportunities to learn and grow along the way."
+                  "en": "You can start anywhere as long as you know your end goal and you commit to actively pursuing opportunities to learn and grow along the way.",
+                  "startMs": 908830,
+                  "endMs": 917770
                 }
               ]
             }
@@ -917,7 +1085,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 813500,
+          "audioEndMs": 986430
         },
         {
           "id": "l-sec-c-2",
@@ -931,51 +1101,75 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "When planning for this year, our principal asked what needed to change to engage students more in their learning."
+                  "en": "When planning for this year, our principal asked what needed to change to engage students more in their learning.",
+                  "startMs": 988430,
+                  "endMs": 997600
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "I responded in a whisper \"flexible seating\", thinking about our then-current classroom."
+                  "en": "I responded in a whisper \"flexible seating\", thinking about our then-current classroom.",
+                  "startMs": 998590,
+                  "endMs": 1004570
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "It had rows of desks with blue chairs and nameplates reminding each student where they should be sitting."
+                  "en": "It had rows of desks with blue chairs and nameplates reminding each student where they should be sitting.",
+                  "startMs": 1005800,
+                  "endMs": 1012460
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "This began a journey to transform our practice and challenge the ways of learning for a group of Year 6 students used to sitting in desks and rows for years."
+                  "en": "This began a journey to transform our practice and challenge the ways of learning for a group of Year 6 students used to sitting in desks and rows for years.",
+                  "startMs": 1012780,
+                  "endMs": 1024820
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "Flexible seating has been defined as movable furniture to create an engaging learning environment."
+                  "en": "Flexible seating has been defined as movable furniture to create an engaging learning environment.",
+                  "startMs": 1025900,
+                  "endMs": 1032400
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "It is a shift in practice from being teacher-focused to student-focused learning."
+                  "en": "It is a shift in practice from being teacher-focused to student-focused learning.",
+                  "startMs": 1032720,
+                  "endMs": 1039100
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "For us, flexible seating has meant removing most of the traditional chairs and desks and introducing a variety of different seating options to promote student engagement."
+                  "en": "For us, flexible seating has meant removing most of the traditional chairs and desks and introducing a variety of different seating options to promote student engagement.",
+                  "startMs": 1040100,
+                  "endMs": 1050860
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "The use of rows and their minimal adaptations to \"U\" shape were traditionally intended to maximize on-task behavior and reduce distraction from the teacher."
+                  "en": "The use of rows and their minimal adaptations to \"U\" shape were traditionally intended to maximize on-task behavior and reduce distraction from the teacher.",
+                  "startMs": 1052180,
+                  "endMs": 1062720
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "Teachers tend to still use this format because of either the need to control students or the belief that the teacher is the most important person in the room."
+                  "en": "Teachers tend to still use this format because of either the need to control students or the belief that the teacher is the most important person in the room.",
+                  "startMs": 1063480,
+                  "endMs": 1073100
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "Now our students have a range of different seating options, including a floor desk, couches, stools, bean bags, and the traditional desk-and-chair."
+                  "en": "Now our students have a range of different seating options, including a floor desk, couches, stools, bean bags, and the traditional desk-and-chair.",
+                  "startMs": 1074210,
+                  "endMs": 1085010
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "From our experience so far, flexible seating enhances student ownership of space and engagement in learning, while reducing rates of student disengagement and disciplinary actions."
+                  "en": "From our experience so far, flexible seating enhances student ownership of space and engagement in learning, while reducing rates of student disengagement and disciplinary actions.",
+                  "startMs": 1086260,
+                  "endMs": 1098600
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "It is a win for all concerned."
+                  "en": "It is a win for all concerned.",
+                  "startMs": 1099340,
+                  "endMs": 1101100
                 }
               ]
             }
@@ -1053,7 +1247,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 986930,
+          "audioEndMs": 1150620
         },
         {
           "id": "l-sec-c-3",
@@ -1067,59 +1263,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Dozens of British students arriving for their first day of school on Tuesday were sent home over their shoes."
+                  "en": "Dozens of British students arriving for their first day of school on Tuesday were sent home over their shoes.",
+                  "startMs": 1169000,
+                  "endMs": 1177090
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "About 30 students were turned away from Taverham High School in Norfolk, England."
+                  "en": "About 30 students were turned away from Taverham High School in Norfolk, England.",
+                  "startMs": 1178240,
+                  "endMs": 1182540
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Headteacher, Dr Roger Harris, confirmed that this was due to a change in the school's uniform policy."
+                  "en": "Headteacher, Dr Roger Harris, confirmed that this was due to a change in the school's uniform policy.",
+                  "startMs": 1182920,
+                  "endMs": 1190000
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "Harris, who became headteacher this year, said he notified parents of the updated rules in an email in June."
+                  "en": "Harris, who became headteacher this year, said he notified parents of the updated rules in an email in June.",
+                  "startMs": 1191160,
+                  "endMs": 1198120
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "The price of school uniforms can spark panic among families struggling with the high cost of living."
+                  "en": "The price of school uniforms can spark panic among families struggling with the high cost of living.",
+                  "startMs": 1199160,
+                  "endMs": 1204200
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "Nearly all British schools have uniforms."
+                  "en": "Nearly all British schools have uniforms.",
+                  "startMs": 1205320,
+                  "endMs": 1207380
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "They cost parents an average of £337 per year for each secondary school child."
+                  "en": "They cost parents an average of £337 per year for each secondary school child.",
+                  "startMs": 1207630,
+                  "endMs": 1215230
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "According to the new rules, students of Taverham are required to wear smart black shoes appropriate for the workplace, Harris held that strengthened rules around school uniforms improved student outcomes and behavior."
+                  "en": "According to the new rules, students of Taverham are required to wear smart black shoes appropriate for the workplace, Harris held that strengthened rules around school uniforms improved student outcomes and behavior.",
+                  "startMs": 1216380,
+                  "endMs": 1230700
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "But for some parents, the school's restrictions are an unnecessary burden."
+                  "en": "But for some parents, the school's restrictions are an unnecessary burden.",
+                  "startMs": 1231750,
+                  "endMs": 1236130
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "As annual inflation climbs over 10%, many households are on tight budgets."
+                  "en": "As annual inflation climbs over 10%, many households are on tight budgets.",
+                  "startMs": 1236480,
+                  "endMs": 1242660
                 },
                 {
                   "id": "l-sec-c-3-s11",
-                  "en": "Private rental prices in Britain rose 3.2% over the 12 months to July 2022, the largest jump since 2016."
+                  "en": "Private rental prices in Britain rose 3.2% over the 12 months to July 2022, the largest jump since 2016.",
+                  "startMs": 1243970,
+                  "endMs": 1254000
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Soaring energy bills have made things worse."
+                  "en": "Soaring energy bills have made things worse.",
+                  "startMs": 1255280,
+                  "endMs": 1257900
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "Lucinda May, mum of a Taverham student, said that she had to ask her parents for £65 to buy her child the correct pair of shoes."
+                  "en": "Lucinda May, mum of a Taverham student, said that she had to ask her parents for £65 to buy her child the correct pair of shoes.",
+                  "startMs": 1259060,
+                  "endMs": 1268220
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "May said that the school's uniform policy showed the lack of regard for parents dealing with the high cost of living."
+                  "en": "May said that the school's uniform policy showed the lack of regard for parents dealing with the high cost of living.",
+                  "startMs": 1269390,
+                  "endMs": 1275590
                 }
               ]
             }
@@ -1221,7 +1445,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 1151120,
+          "audioEndMs": 1310590
         }
       ]
     },

@@ -1,0 +1,310 @@
+"use client";
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  BarChart3,
+  Clock,
+  Target,
+  TrendingUp,
+} from "lucide-react";
+import type { StudyStatsSummary } from "@/lib/scoring/stats";
+
+interface StatsDashboardProps {
+  stats: StudyStatsSummary;
+}
+
+export function StatsDashboard({ stats }: StatsDashboardProps) {
+  const hasTrend = stats.scoreTrend.length >= 2;
+  const maxTrend = Math.max(
+    450,
+    ...stats.scoreTrend.map((p) => p.estimatedScore)
+  );
+  const minTrend = Math.min(
+    250,
+    ...stats.scoreTrend.map((p) => p.estimatedScore)
+  );
+  const span = Math.max(100, maxTrend - minTrend);
+
+  return (
+    <div className="space-y-4">
+      {/* Top KPI Cards */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+            <Award className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>最高 710 估分</span>
+          </div>
+          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+            {stats.bestEstimatedScore !== null ? stats.bestEstimatedScore : "--"}
+          </div>
+          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+            {stats.bestEstimatedScore !== null
+              ? stats.bestEstimatedScore >= 425
+                ? "已过 425 及格线"
+                : `距 425 线差 ${425 - stats.bestEstimatedScore} 分`
+              : "完成一次整卷交卷后解锁"}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+            <BarChart3 className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>已刷套卷 / 次数</span>
+          </div>
+          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+            {stats.practicedPapersCount}
+            <span className="ml-1 text-xs font-medium text-[var(--ink-muted)]">
+              套 · {stats.totalAttempts} 次
+            </span>
+          </div>
+          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+            待攻克错题 {stats.totalUnresolvedWrongs} 道
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+            <Clock className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>累计刷题时长</span>
+          </div>
+          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+            {stats.totalDurationMinutes}
+            <span className="ml-1 text-xs font-medium text-[var(--ink-muted)]">
+              分钟
+            </span>
+          </div>
+          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+            持续积累，稳步提分
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+            <Target className="h-3.5 w-3.5 text-[var(--correct)]" />
+            <span>生词掌握进度</span>
+          </div>
+          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+            {stats.masteredVocab}
+            <span className="ml-1 text-xs font-medium text-[var(--ink-muted)]">
+              / {stats.totalVocab}
+            </span>
+          </div>
+          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+            {stats.totalVocab > 0
+              ? `掌握率 ${Math.round((stats.masteredVocab / stats.totalVocab) * 100)}%`
+              : "阅读点词即可一键收藏"}
+          </div>
+        </div>
+      </div>
+
+      {/* Weakest Section Diagnosis Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)]/70 p-4 sm:px-5">
+        <div className="space-y-0.5">
+          <div className="text-xs font-bold text-[var(--accent)]">
+            薄弱题型智能诊断
+          </div>
+          <p className="text-xs leading-relaxed text-[var(--ink)]">
+            {stats.weakestCategory ? (
+              <>
+                当前最需要优先提分的模块是{" "}
+                <strong>{stats.weakestCategory.label}</strong>
+                {stats.weakestCategory.accuracyPercent !== null
+                  ? `（累计正确率 ${stats.weakestCategory.accuracyPercent}%，${stats.weakestCategory.correct}/${stats.weakestCategory.attempted} 题）`
+                  : ""}
+                {stats.weakestCategory.unresolvedWrongs > 0
+                  ? `，尚有 ${stats.weakestCategory.unresolvedWrongs} 道待攻克错题`
+                  : ""}
+                。建议采用“单篇精练 + 复盘定位句”集中突破。
+              </>
+            ) : (
+              "暂无足够做题数据。建议先完成 1 篇阅读或 1 套听力真题，系统将自动定位你的薄弱题型。"
+            )}
+          </p>
+        </div>
+        <Link
+          href={stats.recommendedPracticeHref}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+        >
+          <span>{stats.recommendedPracticeLabel}</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-12">
+        {/* Per-Section Accuracy Breakdown */}
+        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-6">
+          <h3 className="text-sm font-bold text-[var(--ink)]">
+            四大客观题型正确率分布
+          </h3>
+          <div className="mt-4 space-y-3.5">
+            {stats.categories.map((cat) => {
+              const pct = cat.accuracyPercent ?? 0;
+              const barColor =
+                cat.accuracyPercent === null
+                  ? "bg-[var(--paper-subtle)]"
+                  : pct >= 75
+                    ? "bg-[var(--correct)]"
+                    : pct >= 55
+                      ? "bg-amber-500"
+                      : "bg-[var(--wrong)]";
+
+              return (
+                <div key={cat.key}>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[var(--ink)]">
+                      {cat.label}
+                    </span>
+                    <span className="text-[var(--ink-muted)]">
+                      {cat.accuracyPercent !== null ? (
+                        <>
+                          <strong className="text-[var(--ink)]">
+                            {cat.accuracyPercent}%
+                          </strong>{" "}
+                          ({cat.correct}/{cat.attempted})
+                        </>
+                      ) : (
+                        "尚未练习"
+                      )}
+                      {cat.unresolvedWrongs > 0 && (
+                        <span className="ml-2 text-[var(--wrong)]">
+                          · 待改错 {cat.unresolvedWrongs}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--paper-subtle)]">
+                    <div
+                      className={`h-full rounded-full transition-all ${barColor}`}
+                      style={{
+                        width: `${cat.accuracyPercent !== null ? Math.max(4, pct) : 0}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 710 Score Trend Chart (Pure Responsive SVG) */}
+        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-6">
+          <div className="flex items-center justify-between">
+            <h3 className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
+              <TrendingUp className="h-4 w-4 text-[var(--accent)]" />
+              <span>整卷 710 估分趋势（最近 10 次）</span>
+            </h3>
+            <span className="text-[11px] text-[var(--ink-muted)]">
+              虚线 = 425 及格线
+            </span>
+          </div>
+
+          {stats.scoreTrend.length === 0 ? (
+            <div className="mt-4 flex h-44 items-center justify-center rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-4 text-center text-xs text-[var(--ink-muted)]">
+              完成整卷交卷后，这里会自动绘制你的四级 710 估分成长曲线。
+            </div>
+          ) : (
+            <div className="mt-4">
+              <svg
+                viewBox="0 0 420 170"
+                className="h-44 w-full overflow-visible"
+                role="img"
+                aria-label="四级 710 估分趋势图"
+              >
+                {/* 425 Pass Line */}
+                {(() => {
+                  const y425 =
+                    140 - ((Math.min(maxTrend, Math.max(minTrend, 425)) - minTrend) / span) * 115;
+                  return (
+                    <g>
+                      <line
+                        x1={24}
+                        x2={400}
+                        y1={y425}
+                        y2={y425}
+                        stroke="currentColor"
+                        strokeDasharray="4 4"
+                        className="text-emerald-500/60"
+                      />
+                      <text
+                        x={402}
+                        y={y425 + 3}
+                        fontSize={10}
+                        className="fill-emerald-700"
+                      >
+                        425
+                      </text>
+                    </g>
+                  );
+                })()}
+
+                {/* Connecting Path */}
+                {hasTrend && (
+                  <polyline
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    points={stats.scoreTrend
+                      .map((p, idx) => {
+                        const x =
+                          32 +
+                          (idx / Math.max(1, stats.scoreTrend.length - 1)) * 356;
+                        const y =
+                          140 - ((p.estimatedScore - minTrend) / span) * 115;
+                        return `${x},${y}`;
+                      })
+                      .join(" ")}
+                  />
+                )}
+
+                {/* Points & Labels */}
+                {stats.scoreTrend.map((p, idx) => {
+                  const x =
+                    stats.scoreTrend.length === 1
+                      ? 210
+                      : 32 +
+                        (idx / Math.max(1, stats.scoreTrend.length - 1)) * 356;
+                  const y = 140 - ((p.estimatedScore - minTrend) / span) * 115;
+                  return (
+                    <g key={p.attemptId}>
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={4.5}
+                        fill="var(--accent)"
+                        stroke="white"
+                        strokeWidth={2}
+                      />
+                      <text
+                        x={x}
+                        y={y - 10}
+                        textAnchor="middle"
+                        fontSize={10}
+                        fontWeight={700}
+                        className="fill-[var(--ink)]"
+                      >
+                        {p.estimatedScore}
+                      </text>
+                      <text
+                        x={x}
+                        y={160}
+                        textAnchor="middle"
+                        fontSize={9}
+                        className="fill-[var(--ink-muted)]"
+                      >
+                        {p.dateLabel}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

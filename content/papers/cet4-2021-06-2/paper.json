@@ -30,31 +30,45 @@
               "sentences": [
                 {
                   "id": "l-sec-a-1-s1",
-                  "en": "An 81-year-old man ended up in Germany by accident after trying to get from Newcastle, Great Britain, to Rome, Italy."
+                  "en": "An 81-year-old man ended up in Germany by accident after trying to get from Newcastle, Great Britain, to Rome, Italy.",
+                  "startMs": 41110,
+                  "endMs": 50430
                 },
                 {
                   "id": "l-sec-a-1-s2",
-                  "en": "The old age pensioner was on a mission to see the Pope, who is head of the Catholic Church, and decided to make his way there by car."
+                  "en": "The old age pensioner was on a mission to see the Pope, who is head of the Catholic Church, and decided to make his way there by car.",
+                  "startMs": 50660,
+                  "endMs": 60300
                 },
                 {
                   "id": "l-sec-a-1-s3",
-                  "en": "He was surprised when his GPS system told him he had arrived, although there were no signs of any of the famous buildings or architecture."
+                  "en": "He was surprised when his GPS system told him he had arrived, although there were no signs of any of the famous buildings or architecture.",
+                  "startMs": 61150,
+                  "endMs": 70370
                 },
                 {
                   "id": "l-sec-a-1-s4",
-                  "en": "The man parked but didn't put on the handbrake of his car properly."
+                  "en": "The man parked but didn't put on the handbrake of his car properly.",
+                  "startMs": 71540,
+                  "endMs": 75200
                 },
                 {
                   "id": "l-sec-a-1-s5",
-                  "en": "His car rolled backwards, and in a striking display of irony, hit a sign saying \"Rom\"—the small town in North Germany he had mistakenly plugged into the GPS system."
+                  "en": "His car rolled backwards, and in a striking display of irony, hit a sign saying \"Rom\"—the small town in North Germany he had mistakenly plugged into the GPS system.",
+                  "startMs": 75520,
+                  "endMs": 89940
                 },
                 {
                   "id": "l-sec-a-1-s6",
-                  "en": "Police said that the car had come to a halt after hitting the sign, but did not appear to be seriously damaged, although an ambulance was called to check on the pensioner."
+                  "en": "Police said that the car had come to a halt after hitting the sign, but did not appear to be seriously damaged, although an ambulance was called to check on the pensioner.",
+                  "startMs": 90860,
+                  "endMs": 102170
                 },
                 {
                   "id": "l-sec-a-1-s7",
-                  "en": "The man, who lives in the UK and is originally Italian, might have been confused by the fact that Rome is written \"Roma\" in Italian and \"Rom\" in German."
+                  "en": "The man, who lives in the UK and is originally Italian, might have been confused by the fact that Rome is written \"Roma\" in Italian and \"Rom\" in German.",
+                  "startMs": 102240,
+                  "endMs": 113880
                 }
               ]
             }
@@ -108,7 +122,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 39610,
+          "audioEndMs": 156810
         },
         {
           "id": "l-sec-a-2",
@@ -122,27 +138,39 @@
               "sentences": [
                 {
                   "id": "l-sec-a-2-s1",
-                  "en": "Glasgow has pledged to become the first carbon neutral city in the UK."
+                  "en": "Glasgow has pledged to become the first carbon neutral city in the UK.",
+                  "startMs": 158810,
+                  "endMs": 164790
                 },
                 {
                   "id": "l-sec-a-2-s2",
-                  "en": "The city's council and ScottishPower have announced a range of strategies in an attempt to reduce carbon emissions ahead of the new national target of 2045."
+                  "en": "The city's council and ScottishPower have announced a range of strategies in an attempt to reduce carbon emissions ahead of the new national target of 2045.",
+                  "startMs": 165580,
+                  "endMs": 175520
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "First Minister Nicola Sturgeon welcomed the pledge, and said: \"Today's announcement between ScottishPower and Glasgow City Council—to make Glasgow the UK's first net-zero city—is a very welcome step."
+                  "en": "First Minister Nicola Sturgeon welcomed the pledge, and said: \"Today's announcement between ScottishPower and Glasgow City Council—to make Glasgow the UK's first net-zero city—is a very welcome step.",
+                  "startMs": 176610,
+                  "endMs": 191050
                 },
                 {
                   "id": "l-sec-a-2-s4",
-                  "en": "Reaching our goals will need exactly this kind of partnership approach—with government, business, local authorities and citizens all playing their part.\""
+                  "en": "Reaching our goals will need exactly this kind of partnership approach—with government, business, local authorities and citizens all playing their part.\"",
+                  "startMs": 191760,
+                  "endMs": 202040
                 },
                 {
                   "id": "l-sec-a-2-s5",
-                  "en": "Speaking ahead of the All Energy Conference being held in Glasgow, ScottishPower chief executive Keith Anderson said: \"We have a large supply of renewable energy on our doorstep and one of the only two low emission zones in action across the UK."
+                  "en": "Speaking ahead of the All Energy Conference being held in Glasgow, ScottishPower chief executive Keith Anderson said: \"We have a large supply of renewable energy on our doorstep and one of the only two low emission zones in action across the UK.",
+                  "startMs": 202330,
+                  "endMs": 220470
                 },
                 {
                   "id": "l-sec-a-2-s6",
-                  "en": "Now, we need to invest in the technologies and programmes that transform the rest of Glasgow's economy and make us net zero before anyone else.\""
+                  "en": "Now, we need to invest in the technologies and programmes that transform the rest of Glasgow's economy and make us net zero before anyone else.\"",
+                  "startMs": 220470,
+                  "endMs": 231690
                 }
               ]
             }
@@ -196,7 +224,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 157310,
+          "audioEndMs": 278330
         },
         {
           "id": "l-sec-a-3",
@@ -210,51 +240,75 @@
               "sentences": [
                 {
                   "id": "l-sec-a-3-s1",
-                  "en": "A Japanese IT firm has officially introduced an \"office cat\" policy to combat the stressful environment of the workplace."
+                  "en": "A Japanese IT firm has officially introduced an \"office cat\" policy to combat the stressful environment of the workplace.",
+                  "startMs": 280330,
+                  "endMs": 290480
                 },
                 {
                   "id": "l-sec-a-3-s2",
-                  "en": "A total of nine furry friends freely wander around in the office and do whatever their little hearts desire."
+                  "en": "A total of nine furry friends freely wander around in the office and do whatever their little hearts desire.",
+                  "startMs": 290800,
+                  "endMs": 299260
                 },
                 {
                   "id": "l-sec-a-3-s3",
-                  "en": "Hidenobu Fukuda, who heads the firm, introduced the pet policy, upon request from one of his employees, allowing staff to bring their own cats to work."
+                  "en": "Hidenobu Fukuda, who heads the firm, introduced the pet policy, upon request from one of his employees, allowing staff to bring their own cats to work.",
+                  "startMs": 300840,
+                  "endMs": 311600
                 },
                 {
                   "id": "l-sec-a-3-s4",
-                  "en": "Employee Eri Ito is grateful for their animals' comforting ways."
+                  "en": "Employee Eri Ito is grateful for their animals' comforting ways.",
+                  "startMs": 312660,
+                  "endMs": 317080
                 },
                 {
                   "id": "l-sec-a-3-s5",
-                  "en": "\"Cats are sleeping just beside us."
+                  "en": "\"Cats are sleeping just beside us.",
+                  "startMs": 317180,
+                  "endMs": 320200
                 },
                 {
                   "id": "l-sec-a-3-s6",
-                  "en": "It's healing.\" she said."
+                  "en": "It's healing.\" she said.",
+                  "startMs": 320640,
+                  "endMs": 322680
                 },
                 {
                   "id": "l-sec-a-3-s7",
-                  "en": "Not only does Fukuda encourage bringing cats to the job, but he also encourages his employees to rescue cats from overpopulated shelters or streets."
+                  "en": "Not only does Fukuda encourage bringing cats to the job, but he also encourages his employees to rescue cats from overpopulated shelters or streets.",
+                  "startMs": 322980,
+                  "endMs": 333140
                 },
                 {
                   "id": "l-sec-a-3-s8",
-                  "en": "He gives 5,000 yen, about 45 US dollars a month to those who rescue a cat."
+                  "en": "He gives 5,000 yen, about 45 US dollars a month to those who rescue a cat.",
+                  "startMs": 334210,
+                  "endMs": 340470
                 },
                 {
                   "id": "l-sec-a-3-s9",
-                  "en": "While the positives are many, there are still some obstacles."
+                  "en": "While the positives are many, there are still some obstacles.",
+                  "startMs": 341440,
+                  "endMs": 344540
                 },
                 {
                   "id": "l-sec-a-3-s10",
-                  "en": "\"Sometimes a cat will walk on a phone and cut off the call, or they shut down the computers by walking onto the off switch,\" Ito says."
+                  "en": "\"Sometimes a cat will walk on a phone and cut off the call, or they shut down the computers by walking onto the off switch,\" Ito says.",
+                  "startMs": 345480,
+                  "endMs": 354480
                 },
                 {
                   "id": "l-sec-a-3-s11",
-                  "en": "Still, cats in the workplace have been a tremendous success for the company."
+                  "en": "Still, cats in the workplace have been a tremendous success for the company.",
+                  "startMs": 355180,
+                  "endMs": 359200
                 },
                 {
                   "id": "l-sec-a-3-s12",
-                  "en": "The policy has led to various other companies doing the same."
+                  "en": "The policy has led to various other companies doing the same.",
+                  "startMs": 359940,
+                  "endMs": 363940
                 }
               ]
             }
@@ -332,7 +386,9 @@
               ],
               "answer": "C"
             }
-          ]
+          ],
+          "audioStartMs": 278830,
+          "audioEndMs": 458380
         },
         {
           "id": "l-sec-b-1",
@@ -347,12 +403,16 @@
                 {
                   "id": "l-sec-b-1-s1",
                   "en": "Has Jimmy been coming in lately?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 460380,
+                  "endMs": 463220
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "No, I haven't seen him around.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 463800,
+                  "endMs": 465620
                 },
                 {
                   "id": "l-sec-b-1-s3",
@@ -362,107 +422,149 @@
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "Has he been causing any trouble?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 466680,
+                  "endMs": 468100
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Not that I know of.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 468780,
+                  "endMs": 470020
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "But I need to see him, because my friends and I lent him some money last month.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 470220,
+                  "endMs": 474580
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "We haven't heard from him since.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 474760,
+                  "endMs": 476640
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "I heard he comes here a lot, so I thought I'd come in and check with you.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 477490,
+                  "endMs": 482550
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "Well, that's funny.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 482840,
+                  "endMs": 483940
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "Some other fellow came in asking for Jimmy just yesterday, a real nervous, pushy type of fellow, saying he needed Jimmy for some study project they were working on.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 484320,
+                  "endMs": 495040
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "But I can't quite remember what it was all about.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 495320,
+                  "endMs": 497720
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "Is this a lot of money we're talking about here?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 498520,
+                  "endMs": 501340
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "No, just 60 pounds between the three of us, but still a bit too much to just let go.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 501580,
+                  "endMs": 507920
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "He told us he'd got into an accident.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 508640,
+                  "endMs": 510660
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "Nothing serious, mind you, but he damaged someone's car and wanted to get some money together to make up for the damage he'd caused.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 511340,
+                  "endMs": 518380
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "Hmm, isn't that sort of thing usually covered by insurance?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 518800,
+                  "endMs": 523120
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "And then, if you still wanted to give money as some sort of apology or something, he probably shouldn't have to go around borrowing it from people.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 523840,
+                  "endMs": 532460
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "You think Jimmy's just making it all up?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 532890,
+                  "endMs": 535250
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "See, I did think it was a bit weird for him to be asking for money for that sort of thing.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 535580,
+                  "endMs": 540300
                 },
                 {
                   "id": "l-sec-b-1-s20",
                   "en": "And his story was a bit vague to begin with.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 540740,
+                  "endMs": 543520
                 },
                 {
                   "id": "l-sec-b-1-s21",
                   "en": "But I thought maybe he doesn't want his parents to know about what happened.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 543900,
+                  "endMs": 547980
                 },
                 {
                   "id": "l-sec-b-1-s22",
                   "en": "So he'd rather come to us and keep things quiet.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 548600,
+                  "endMs": 551280
                 },
                 {
                   "id": "l-sec-b-1-s23",
                   "en": "Anyway, Jimmy is a good guy.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 552520,
+                  "endMs": 554000
                 },
                 {
                   "id": "l-sec-b-1-s24",
                   "en": "So we didn't make a fuss about it.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 554360,
+                  "endMs": 556640
                 }
               ]
             }
@@ -564,7 +666,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 458880,
+          "audioEndMs": 640640
         },
         {
           "id": "l-sec-b-2",
@@ -584,7 +688,9 @@
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "How are you?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 642640,
+                  "endMs": 644440
                 },
                 {
                   "id": "l-sec-b-2-s3",
@@ -594,12 +700,16 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "I wanted to ask you about ordering shopping online.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 644480,
+                  "endMs": 648480
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "I've never done it before and I know that you've been doing it for ages.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 649560,
+                  "endMs": 653320
                 },
                 {
                   "id": "l-sec-b-2-s6",
@@ -609,102 +719,142 @@
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "I love getting my shopping delivered.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 654300,
+                  "endMs": 656660
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "It makes life so much simpler—no carrying heavy shopping bags in the rain, or trying to park the car on those huge supermarket car parks then not being able to find it again after you come out of the shops.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 657420,
+                  "endMs": 670220
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "But there must be some problems.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 670860,
+                  "endMs": 672580
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "I mean, how do you know that you won't get bad fruit, or that the eggs won't be broken?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 672580,
+                  "endMs": 678300
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "Oh, come on.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 679440,
+                  "endMs": 680260
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "The food is exactly the same as the stuff you buy in a conventional shop.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 680620,
+                  "endMs": 685360
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "They aren't going to deliver you food that is out of date.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 685780,
+                  "endMs": 688780
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "And if you get a broken egg, well, that could happen in a conventional shop, too.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 689220,
+                  "endMs": 694560
                 },
                 {
                   "id": "l-sec-b-2-s15",
                   "en": "If anything is really wrong, you can just take photographs of the damage, and they will give you the money back or replace the item.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 695160,
+                  "endMs": 702720
                 },
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "How about delivery fees?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 702810,
+                  "endMs": 705250
                 },
                 {
                   "id": "l-sec-b-2-s17",
                   "en": "Is it not more expensive to get everything delivered?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 705530,
+                  "endMs": 708550
                 },
                 {
                   "id": "l-sec-b-2-s18",
                   "en": "I actually found that it was cheaper for me, as I live quite far away from my local supermarket.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 709560,
+                  "endMs": 714900
                 },
                 {
                   "id": "l-sec-b-2-s19",
                   "en": "So with the deliveries, I'm actually saving on petrol.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 715600,
+                  "endMs": 719280
                 },
                 {
                   "id": "l-sec-b-2-s20",
                   "en": "I've never thought of that.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 719900,
+                  "endMs": 721320
                 },
                 {
                   "id": "l-sec-b-2-s21",
                   "en": "If you aren't driving your own car, then you are saving on fuel.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 721620,
+                  "endMs": 725260
                 },
                 {
                   "id": "l-sec-b-2-s22",
                   "en": "Right, you've convinced me.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 725800,
+                  "endMs": 727580
                 },
                 {
                   "id": "l-sec-b-2-s23",
                   "en": "I'm going to go on the computer now and give it a try.",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 727580,
+                  "endMs": 731040
                 },
                 {
                   "id": "l-sec-b-2-s24",
                   "en": "So, which supermarket do you think is the best to order from?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 731800,
+                  "endMs": 735100
                 },
                 {
                   "id": "l-sec-b-2-s25",
                   "en": "Oh, no. That's definitely up to you.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 735460,
+                  "endMs": 737800
                 },
                 {
                   "id": "l-sec-b-2-s27",
                   "en": "Otherwise, we'll be here all day.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 738280,
+                  "endMs": 740120
                 }
               ]
             }
@@ -806,7 +956,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 641140,
+          "audioEndMs": 852690
         },
         {
           "id": "l-sec-c-1",
@@ -820,59 +972,87 @@
               "sentences": [
                 {
                   "id": "l-sec-c-1-s1",
-                  "en": "A recent study found that 10 percent of British children suffer from math anxiety."
+                  "en": "A recent study found that 10 percent of British children suffer from math anxiety.",
+                  "startMs": 854690,
+                  "endMs": 861250
                 },
                 {
                   "id": "l-sec-c-1-s2",
-                  "en": "This means they have overwhelming negative emotions towards the subject, ranging from rage to despair."
+                  "en": "This means they have overwhelming negative emotions towards the subject, ranging from rage to despair.",
+                  "startMs": 862030,
+                  "endMs": 868990
                 },
                 {
                   "id": "l-sec-c-1-s3",
-                  "en": "Other emotions triggered by math include feelings of \"tension and frustration\"."
+                  "en": "Other emotions triggered by math include feelings of \"tension and frustration\".",
+                  "startMs": 869180,
+                  "endMs": 874520
                 },
                 {
                   "id": "l-sec-c-1-s4",
-                  "en": "Physical symptoms include a racing heart or struggling to catch breath."
+                  "en": "Physical symptoms include a racing heart or struggling to catch breath.",
+                  "startMs": 875650,
+                  "endMs": 880110
                 },
                 {
                   "id": "l-sec-c-1-s5",
-                  "en": "The phenomenon of math anxiety is characterized as a general sense of feeling that the subject is hard compared with other subjects leading to a subsequent lack or loss of confidence."
+                  "en": "The phenomenon of math anxiety is characterized as a general sense of feeling that the subject is hard compared with other subjects leading to a subsequent lack or loss of confidence.",
+                  "startMs": 880980,
+                  "endMs": 892980
                 },
                 {
                   "id": "l-sec-c-1-s6",
-                  "en": "Researchers said they investigated individuals' attitudes towards mathematics because of what could be referred to as a mathematics crisis in the UK."
+                  "en": "Researchers said they investigated individuals' attitudes towards mathematics because of what could be referred to as a mathematics crisis in the UK.",
+                  "startMs": 892980,
+                  "endMs": 904660
                 },
                 {
                   "id": "l-sec-c-1-s7",
-                  "en": "There's a widespread misunderstanding that only low performing children suffer from math anxiety."
+                  "en": "There's a widespread misunderstanding that only low performing children suffer from math anxiety.",
+                  "startMs": 905350,
+                  "endMs": 911150
                 },
                 {
                   "id": "l-sec-c-1-s8",
-                  "en": "People automatically assume children are anxious about math because they are poor achievers."
+                  "en": "People automatically assume children are anxious about math because they are poor achievers.",
+                  "startMs": 912170,
+                  "endMs": 917270
                 },
                 {
                   "id": "l-sec-c-1-s9",
-                  "en": "In fact, more than three quarters of children with high levels of math anxiety are normal to high achievers."
+                  "en": "In fact, more than three quarters of children with high levels of math anxiety are normal to high achievers.",
+                  "startMs": 917270,
+                  "endMs": 926250
                 },
                 {
                   "id": "l-sec-c-1-s10",
-                  "en": "Probably their math anxiety will go unnoticed because their performance is good."
+                  "en": "Probably their math anxiety will go unnoticed because their performance is good.",
+                  "startMs": 927570,
+                  "endMs": 932550
                 },
                 {
                   "id": "l-sec-c-1-s11",
-                  "en": "But in the long term their performance is negatively affected."
+                  "en": "But in the long term their performance is negatively affected.",
+                  "startMs": 933130,
+                  "endMs": 937350
                 },
                 {
                   "id": "l-sec-c-1-s12",
-                  "en": "So the real danger here is that children who will be completely able to do math at a normal level may keep away from it because they feel anxious."
+                  "en": "So the real danger here is that children who will be completely able to do math at a normal level may keep away from it because they feel anxious.",
+                  "startMs": 938360,
+                  "endMs": 946940
                 },
                 {
                   "id": "l-sec-c-1-s13",
-                  "en": "Math anxiety can severely disrupt students' performance in the subject in both primary and secondary school."
+                  "en": "Math anxiety can severely disrupt students' performance in the subject in both primary and secondary school.",
+                  "startMs": 947140,
+                  "endMs": 955520
                 },
                 {
                   "id": "l-sec-c-1-s14",
-                  "en": "But importantly—and surprisingly—this new study suggests that the majority of students experiencing math anxiety have normal to high math ability."
+                  "en": "But importantly—and surprisingly—this new study suggests that the majority of students experiencing math anxiety have normal to high math ability.",
+                  "startMs": 956330,
+                  "endMs": 967960
                 }
               ]
             }
@@ -950,7 +1130,9 @@
               ],
               "answer": "A"
             }
-          ]
+          ],
+          "audioStartMs": 853190,
+          "audioEndMs": 1033700
         },
         {
           "id": "l-sec-c-2",
@@ -964,71 +1146,105 @@
               "sentences": [
                 {
                   "id": "l-sec-c-2-s1",
-                  "en": "People spend a lot of time using phones and computers."
+                  "en": "People spend a lot of time using phones and computers.",
+                  "startMs": 1035700,
+                  "endMs": 1040910
                 },
                 {
                   "id": "l-sec-c-2-s2",
-                  "en": "Much of that time is devoted to text messages and social media."
+                  "en": "Much of that time is devoted to text messages and social media.",
+                  "startMs": 1041300,
+                  "endMs": 1046680
                 },
                 {
                   "id": "l-sec-c-2-s3",
-                  "en": "But many people choose to spend their time playing computer games."
+                  "en": "But many people choose to spend their time playing computer games.",
+                  "startMs": 1047640,
+                  "endMs": 1051120
                 },
                 {
                   "id": "l-sec-c-2-s4",
-                  "en": "For years, parents and teachers have worried that these games might be addictive."
+                  "en": "For years, parents and teachers have worried that these games might be addictive.",
+                  "startMs": 1052080,
+                  "endMs": 1057260
                 },
                 {
                   "id": "l-sec-c-2-s5",
-                  "en": "And now, the World Health Organization has recognized addiction to computer games as a disease."
+                  "en": "And now, the World Health Organization has recognized addiction to computer games as a disease.",
+                  "startMs": 1058110,
+                  "endMs": 1064390
                 },
                 {
                   "id": "l-sec-c-2-s6",
-                  "en": "The organization explains that this decision reflects general agreement among experts around the world that some people have a problem with these games."
+                  "en": "The organization explains that this decision reflects general agreement among experts around the world that some people have a problem with these games.",
+                  "startMs": 1065100,
+                  "endMs": 1075880
                 },
                 {
                   "id": "l-sec-c-2-s7",
-                  "en": "They show a pattern of behavior characterized by a lack of control."
+                  "en": "They show a pattern of behavior characterized by a lack of control.",
+                  "startMs": 1076600,
+                  "endMs": 1080460
                 },
                 {
                   "id": "l-sec-c-2-s8",
-                  "en": "Such people make computer games a priority over their responsibilities."
+                  "en": "Such people make computer games a priority over their responsibilities.",
+                  "startMs": 1081560,
+                  "endMs": 1086140
                 },
                 {
                   "id": "l-sec-c-2-s9",
-                  "en": "They may play games instead of attending school, or work, or socializing."
+                  "en": "They may play games instead of attending school, or work, or socializing.",
+                  "startMs": 1087260,
+                  "endMs": 1092440
                 },
                 {
                   "id": "l-sec-c-2-s10",
-                  "en": "According to the World Health Organization experts, people's use of computer games is different from their use of the Internet, social media and online shopping."
+                  "en": "According to the World Health Organization experts, people's use of computer games is different from their use of the Internet, social media and online shopping.",
+                  "startMs": 1092720,
+                  "endMs": 1103880
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "These experts claim there is not sufficient data to indicate that people's reliance on those other activities is an addiction."
+                  "en": "These experts claim there is not sufficient data to indicate that people's reliance on those other activities is an addiction.",
+                  "startMs": 1105100,
+                  "endMs": 1112740
                 },
                 {
                   "id": "l-sec-c-2-s12",
-                  "en": "But they argue that playing computer games to access is different."
+                  "en": "But they argue that playing computer games to access is different.",
+                  "startMs": 1113980,
+                  "endMs": 1117740
                 },
                 {
                   "id": "l-sec-c-2-s13",
-                  "en": "This behavior can become a disorder."
+                  "en": "This behavior can become a disorder.",
+                  "startMs": 1118770,
+                  "endMs": 1120670
                 },
                 {
                   "id": "l-sec-c-2-s14",
-                  "en": "To meet the new definition for addiction, the behavior must damage a person's relationships or performance at school or work, and this must last for at least a year."
+                  "en": "To meet the new definition for addiction, the behavior must damage a person's relationships or performance at school or work, and this must last for at least a year.",
+                  "startMs": 1121120,
+                  "endMs": 1133170
                 },
                 {
                   "id": "l-sec-c-2-s15",
-                  "en": "Still not all behavior experts agree."
+                  "en": "Still not all behavior experts agree.",
+                  "startMs": 1134140,
+                  "endMs": 1136880
                 },
                 {
                   "id": "l-sec-c-2-s16",
-                  "en": "Some argue that there's not enough research on the subject."
+                  "en": "Some argue that there's not enough research on the subject.",
+                  "startMs": 1137690,
+                  "endMs": 1140650
                 },
                 {
                   "id": "l-sec-c-2-s17",
-                  "en": "Thus, they claim it is too early to call computer game addiction a disorder."
+                  "en": "Thus, they claim it is too early to call computer game addiction a disorder.",
+                  "startMs": 1141650,
+                  "endMs": 1146230
                 }
               ]
             }
@@ -1106,7 +1322,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1034200,
+          "audioEndMs": 1214050
         },
         {
           "id": "l-sec-c-3",
@@ -1120,43 +1338,63 @@
               "sentences": [
                 {
                   "id": "l-sec-c-3-s1",
-                  "en": "Maybe you carry the most powerful passport in the world, or perhaps the rarest passport."
+                  "en": "Maybe you carry the most powerful passport in the world, or perhaps the rarest passport.",
+                  "startMs": 1216050,
+                  "endMs": 1223680
                 },
                 {
                   "id": "l-sec-c-3-s2",
-                  "en": "Whatever the case, your passport will likely be one of four colors: red, blue, green or black, although there are slight variations."
+                  "en": "Whatever the case, your passport will likely be one of four colors: red, blue, green or black, although there are slight variations.",
+                  "startMs": 1224790,
+                  "endMs": 1235770
                 },
                 {
                   "id": "l-sec-c-3-s3",
-                  "en": "Switzerland's passport is dark red, for example, while most European countries prefer a shade of red."
+                  "en": "Switzerland's passport is dark red, for example, while most European countries prefer a shade of red.",
+                  "startMs": 1236770,
+                  "endMs": 1243740
                 },
                 {
                   "id": "l-sec-c-3-s4",
-                  "en": "That's almost brown."
+                  "en": "That's almost brown.",
+                  "startMs": 1243740,
+                  "endMs": 1245060
                 },
                 {
                   "id": "l-sec-c-3-s5",
-                  "en": "There are no official rules regarding passport colors, but countries follow a certain set of norms when designing them."
+                  "en": "There are no official rules regarding passport colors, but countries follow a certain set of norms when designing them.",
+                  "startMs": 1245190,
+                  "endMs": 1254570
                 },
                 {
                   "id": "l-sec-c-3-s6",
-                  "en": "The International Civil Aviation Organization, which works to define the principles of air travel, suggests that countries use a suitable type, size and style for official documents like passports."
+                  "en": "The International Civil Aviation Organization, which works to define the principles of air travel, suggests that countries use a suitable type, size and style for official documents like passports.",
+                  "startMs": 1255040,
+                  "endMs": 1267920
                 },
                 {
                   "id": "l-sec-c-3-s7",
-                  "en": "There are also a few compulsory aspects of passports."
+                  "en": "There are also a few compulsory aspects of passports.",
+                  "startMs": 1268800,
+                  "endMs": 1272580
                 },
                 {
                   "id": "l-sec-c-3-s8",
-                  "en": "They must be made from a material that bends."
+                  "en": "They must be made from a material that bends.",
+                  "startMs": 1273060,
+                  "endMs": 1276900
                 },
                 {
                   "id": "l-sec-c-3-s9",
-                  "en": "They should be able to be read by a machine at temperatures ranging from 10 degrees Celsius to 50 degrees Celsius, under the conditions where the air can be extremely dry or moist."
+                  "en": "They should be able to be read by a machine at temperatures ranging from 10 degrees Celsius to 50 degrees Celsius, under the conditions where the air can be extremely dry or moist.",
+                  "startMs": 1277780,
+                  "endMs": 1290140
                 },
                 {
                   "id": "l-sec-c-3-s10",
-                  "en": "Despite these existing recommendations, there is nothing regarding the cover color."
+                  "en": "Despite these existing recommendations, there is nothing regarding the cover color.",
+                  "startMs": 1291420,
+                  "endMs": 1296600
                 },
                 {
                   "id": "l-sec-c-3-s11",
@@ -1164,19 +1402,27 @@
                 },
                 {
                   "id": "l-sec-c-3-s12",
-                  "en": "Simply put, countries stick to darker and more conservative colors because they appear more official."
+                  "en": "Simply put, countries stick to darker and more conservative colors because they appear more official.",
+                  "startMs": 1296560,
+                  "endMs": 1305220
                 },
                 {
                   "id": "l-sec-c-3-s13",
-                  "en": "And they can also hide dirt and wear."
+                  "en": "And they can also hide dirt and wear.",
+                  "startMs": 1305970,
+                  "endMs": 1308850
                 },
                 {
                   "id": "l-sec-c-3-s14",
-                  "en": "While there's little innovation when it comes to passport cover color, the same cannot be said for the pages."
+                  "en": "While there's little innovation when it comes to passport cover color, the same cannot be said for the pages.",
+                  "startMs": 1309400,
+                  "endMs": 1316120
                 },
                 {
                   "id": "l-sec-c-3-s15",
-                  "en": "The passports of many countries can take images of their well-known geographical features and wildlife, which also function as security features as some are only visible under a special light."
+                  "en": "The passports of many countries can take images of their well-known geographical features and wildlife, which also function as security features as some are only visible under a special light.",
+                  "startMs": 1317130,
+                  "endMs": 1330070
                 }
               ]
             }
@@ -1278,7 +1524,9 @@
               ],
               "answer": "D"
             }
-          ]
+          ],
+          "audioStartMs": 1214550,
+          "audioEndMs": 1365070
         }
       ]
     },
