@@ -28,10 +28,16 @@ export interface AiGenerateResult {
 
 export async function getCachedOrChatCompletion(params: {
   cacheKey: string;
-  kind: "explain" | "grade_writing" | "grade_translation" | "word_context";
+  kind:
+    | "explain"
+    | "grade_writing"
+    | "grade_translation"
+    | "word_context"
+    | "listening_analysis";
   systemPrompt: string;
   userPrompt: string;
   forceRefresh?: boolean;
+  responseFormatJson?: boolean;
 }): Promise<AiGenerateResult> {
   const db = await ensureDbReady();
 
@@ -79,7 +85,10 @@ export async function getCachedOrChatCompletion(params: {
     },
     body: JSON.stringify({
       model: config.model,
-      temperature: 0.3,
+      temperature: 0.25,
+      ...(params.responseFormatJson
+        ? { response_format: { type: "json_object" } }
+        : {}),
       messages: [
         { role: "system", content: params.systemPrompt },
         { role: "user", content: params.userPrompt },

@@ -4,8 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
+  AlertCircle,
   Award,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -19,30 +21,38 @@ import {
   Send,
   X,
 } from "lucide-react";
-import type { Paper } from "@/lib/schema/paper";
+import {
+  getUnitModeStorageKey,
+  isValidStudyMode,
+  normalizeStudyModeParam,
+  STUDY_MODE_LIST,
+  type StudyMode,
+} from "@/lib/practice/modes";
+import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import type { ScoreReport } from "@/lib/scoring/cet4";
+import type { UnitAttemptRecord } from "./ListeningAnalysisPanel";
 import { ListeningPlayer } from "./ListeningPlayer";
 import { TokenReader } from "./TokenReader";
 import { TranslationView } from "./TranslationView";
 import { WordPopover, type SelectedWordState } from "./WordPopover";
 import { WritingView } from "./WritingView";
 
-type WorkspaceMode = "practice" | "exam" | "review";
 type ActivePartKey = "reading" | "listening" | "writing" | "translation";
 
-interface SavedAttemptSummary {
-  id: string;
-  answersJson: string;
+interface SavedAttemptSummary extends UnitAttemptRecord {
   eliminatedJson: string;
-  objectiveCorrect: number;
-  objectiveTotal: number;
-  estimatedScore: number | null;
-  submittedAt: string;
+}
+
+export interface UnresolvedWrongItem {
+  questionId: string;
+  unitId: string;
 }
 
 interface PracticeWorkspaceProps {
   paper: Paper;
   latestAttempt: SavedAttemptSummary | null;
+  paperAttempts?: UnitAttemptRecord[];
+  initialUnresolvedWrongs?: UnresolvedWrongItem[];
 }
 
 interface FlatNavQuestion {
@@ -70,13 +80,16 @@ function formatTimer(sec: number): string {
 export function PracticeWorkspace({
   paper,
   latestAttempt,
+  paperAttempts: initialPaperAttempts = [],
+  initialUnresolvedWrongs = [],
 }: PracticeWorkspaceProps) {
   const searchParams = useSearchParams();
 
   // Build ordered objective question index + grouped sections for bottom answer sheet
-  const { allObjectiveQuestions, answerSheetGroups } = useMemo(() => {
+  const { allObjectiveQuestions, answerSheetGroups, allUnitIds } = useMemo(() => {
     const list: FlatNavQuestion[] = [];
     const groupMap = new Map<string, AnswerSheetGroup>();
+    const unitIds: string[] = [];
 
     const pushToGroup = (q: FlatNavQuestion) => {
       list.push(q);
@@ -89,6 +102,7 @@ export function PracticeWorkspace({
     };
 
     paper.parts.listening?.units.forEach((u) => {
+      unitIds.push(u.id);
       u.questions.forEach((q) => {
         pushToGroup({
           id: q.id,
@@ -103,6 +117,7 @@ export function PracticeWorkspace({
     });
 
     paper.parts.reading?.units.forEach((u) => {
+      unitIds.push(u.id);
       const groupKey =
         u.type === "banked_cloze"
           ? "reading-banked"
@@ -128,17 +143,21 @@ export function PracticeWorkspace({
       });
     });
 
+    if (paper.parts.writing) unitIds.push(paper.parts.writing.id);
+    if (paper.parts.translation) unitIds.push(paper.parts.translation.id);
+
     return {
       allObjectiveQuestions: list,
       answerSheetGroups: Array.from(groupMap.values()),
+      allUnitIds: unitIds,
     };
   }, [paper]);
 
-  // Determine initial part & unit from URL query params (?part=...&unit=...&q=...&mode=review)
+  // Determine initial part & unit from URL query params (?part=...&unit=...&q=...&mode=...)
   const initialSelection = useMemo(() => {
     const qUnit = searchParams.get("unit");
     const qPart = searchParams.get("part") as ActivePartKey | null;
-    const qMode = searchParams.get("mode") as WorkspaceMode | null;
+    const urlMode = normalizeStudyModeParam(searchParams.get("mode"));
     const qFocus = searchParams.get("q");
 
     let part: ActivePartKey = "reading";
@@ -176,12 +195,7 @@ export function PracticeWorkspace({
       unitId = paper.parts.listening.units[0]?.id ?? "";
     }
 
-    const mode: WorkspaceMode =
-      qMode === "review" || qMode === "exam" || qMode === "practice"
-        ? qMode
-        : "practice";
-
-    return { part, unitId, mode, focusQuestionId: qFocus };
+    return { part, unitId, urlMode, focusQuestionId: qFocus };
   }, [paper, searchParams]);
 
   const [activePart, setActivePart] = useState<ActivePartKey>(
@@ -190,40 +204,185 @@ export function PracticeWorkspace({
   const [activeUnitId, setActiveUnitId] = useState<string>(
     initialSelection.unitId
   );
-  const [mode, setMode] = useState<WorkspaceMode>(initialSelection.mode);
+  const [studyMode, setStudyMode] = useState<StudyMode>(() => {
+    if (initialSelection.urlMode) {
+      if (initialSelection.urlMode === "wrong") {
+        const hasWrongs = initialUnresolvedWrongs.some(
+          (w) => w.unitId === initialSelection.unitId
+        );
+        return hasWrongs ? "wrong" : "study";
+      }
+      return initialSelection.urlMode;
+    }
+    return "study";
+  });
   const [focusedQuestionId, setFocusedQuestionId] = useState<string | null>(
     initialSelection.focusQuestionId
   );
 
+  // Main draft state (strictly preserved across all mode switches)
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [eliminated, setEliminated] = useState<Record<string, string[]>>({});
   const [writingText, setWritingText] = useState("");
   const [translationText, setTranslationText] = useState("");
-
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [submittingScope, setSubmittingScope] = useState<"full" | "unit" | null>(
-    null
+
+  // Tracking & Wrong-mode state
+  const [paperAttempts, setPaperAttempts] = useState<UnitAttemptRecord[]>(
+    initialPaperAttempts
   );
+  const [unresolvedWrongs, setUnresolvedWrongs] = useState<
+    UnresolvedWrongItem[]
+  >(initialUnresolvedWrongs);
+  const [wrongModeAnswers, setWrongModeAnswers] = useState<
+    Record<string, string>
+  >({});
+  const [submittedUnits, setSubmittedUnits] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [wrongSubmittedUnits, setWrongSubmittedUnits] = useState<
+    Record<string, boolean>
+  >({});
+  const [wrongSessionIds, setWrongSessionIds] = useState<
+    Record<string, string[]>
+  >({});
+
+  const [submittingScope, setSubmittingScope] = useState<
+    "full" | "unit" | "wrong" | null
+  >(null);
   const [scoreReport, setScoreReport] = useState<ScoreReport | null>(null);
   const [lastSubmitMeta, setLastSubmitMeta] = useState<{
-    scope: "full" | "unit";
+    scope: "full" | "unit" | "wrong";
     unitLabel?: string;
+    wrongCorrect?: number;
+    wrongTotal?: number;
   } | null>(null);
   const [selectedWord, setSelectedWord] = useState<SelectedWordState | null>(
     null
   );
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [modeMenuOpen, setModeMenuOpen] = useState(false);
+  const [draftVersion, setDraftVersion] = useState(0);
 
   const hydratedRef = useRef(false);
+  const listeningTimeMapRef = useRef<Record<string, number>>({});
+  const lastListeningSaveAtRef = useRef(0);
+  const modeMenuRef = useRef<HTMLDivElement | null>(null);
   const storageKey = `cet4-draft:${paper.id}`;
 
-  // Sync state when navigating to same paper with new search params (e.g. from /review deep links)
+  const latestDraftRef = useRef({
+    answers,
+    eliminated,
+    writingText,
+    translationText,
+    elapsedSec,
+  });
+  latestDraftRef.current = {
+    answers,
+    eliminated,
+    writingText,
+    translationText,
+    elapsedSec,
+  };
+
+  const saveDraftNow = useCallback(() => {
+    if (!hydratedRef.current) return;
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({
+          ...latestDraftRef.current,
+          listeningTimes: listeningTimeMapRef.current,
+        })
+      );
+    } catch {
+      // ignore quota error
+    }
+  }, [storageKey]);
+
+  // Group unresolved wrong questionIds by unitId
+  const unresolvedIdsByUnit = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const w of unresolvedWrongs) {
+      const list = map.get(w.unitId) ?? [];
+      if (!list.includes(w.questionId)) list.push(w.questionId);
+      map.set(w.unitId, list);
+    }
+    return map;
+  }, [unresolvedWrongs]);
+
+  const currentUnitWrongIds = useMemo(
+    () => unresolvedIdsByUnit.get(activeUnitId) ?? [],
+    [unresolvedIdsByUnit, activeUnitId]
+  );
+
+  const resolveModeForUnit = useCallback(
+    (unitId: string, candidate: StudyMode): StudyMode => {
+      if (candidate === "wrong") {
+        const count = unresolvedIdsByUnit.get(unitId)?.length ?? 0;
+        if (count === 0) return "study";
+      }
+      return candidate;
+    },
+    [unresolvedIdsByUnit]
+  );
+
+  const readUnitModeFromStorage = useCallback(
+    (unitId: string): StudyMode => {
+      if (!unitId) return "study";
+      try {
+        const raw = localStorage.getItem(
+          getUnitModeStorageKey(paper.id, unitId)
+        );
+        if (isValidStudyMode(raw)) {
+          return resolveModeForUnit(unitId, raw);
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return "study";
+    },
+    [paper.id, resolveModeForUnit]
+  );
+
+  // Sync state on initial mount or genuine URL navigation (skip our own replaceState)
   const searchParamsKey = searchParams.toString();
+  const handledSearchParamsKeyRef = useRef<string | null>(null);
+  const lastSyncedSearchRef = useRef<string | null>(null);
+  const resolveModeForUnitRef = useRef(resolveModeForUnit);
+  resolveModeForUnitRef.current = resolveModeForUnit;
+  const readUnitModeFromStorageRef = useRef(readUnitModeFromStorage);
+  readUnitModeFromStorageRef.current = readUnitModeFromStorage;
+
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      lastSyncedSearchRef.current !== null &&
+      window.location.search === lastSyncedSearchRef.current
+    ) {
+      handledSearchParamsKeyRef.current = searchParamsKey;
+      return;
+    }
+    if (handledSearchParamsKeyRef.current === searchParamsKey) {
+      return;
+    }
+    handledSearchParamsKeyRef.current = searchParamsKey;
+
     setActivePart(initialSelection.part);
     setActiveUnitId(initialSelection.unitId);
-    setMode(initialSelection.mode);
     setFocusedQuestionId(initialSelection.focusQuestionId);
+
+    const nextMode = initialSelection.urlMode
+      ? resolveModeForUnitRef.current(
+          initialSelection.unitId,
+          initialSelection.urlMode
+        )
+      : readUnitModeFromStorageRef.current(initialSelection.unitId);
+
+    setStudyMode(nextMode);
+    if (nextMode === "analysis" || nextMode === "reading") {
+      setSheetOpen(false);
+    }
   }, [searchParamsKey, initialSelection]);
 
   // Remember most recently visited paper for TopNav and Home quick-resume
@@ -245,7 +404,29 @@ export function PracticeWorkspace({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [sheetOpen]);
 
-  // Hydrate answers from localStorage draft OR latest saved SQLite attempt
+  // Close Learning Mode dropdown on outside click or Escape
+  useEffect(() => {
+    if (!modeMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModeMenuOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        modeMenuRef.current &&
+        !modeMenuRef.current.contains(e.target as Node)
+      ) {
+        setModeMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [modeMenuOpen]);
+
+  // Hydrate answers & listeningTimes from localStorage draft OR latest saved SQLite attempt
   useEffect(() => {
     hydratedRef.current = false;
     try {
@@ -257,6 +438,7 @@ export function PracticeWorkspace({
           writingText?: string;
           translationText?: string;
           elapsedSec?: number;
+          listeningTimes?: Record<string, number>;
         };
         if (parsed.answers) setAnswers(parsed.answers);
         if (parsed.eliminated) setEliminated(parsed.eliminated);
@@ -266,6 +448,10 @@ export function PracticeWorkspace({
           setTranslationText(parsed.translationText);
         if (typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0)
           setElapsedSec(parsed.elapsedSec);
+        if (parsed.listeningTimes && typeof parsed.listeningTimes === "object") {
+          listeningTimeMapRef.current = { ...parsed.listeningTimes };
+          setDraftVersion((v) => v + 1);
+        }
         hydratedRef.current = true;
         return;
       }
@@ -300,37 +486,32 @@ export function PracticeWorkspace({
     hydratedRef.current = true;
   }, [storageKey, latestAttempt]);
 
-  // Persist draft locally only AFTER hydration completes (avoids overwriting existing draft on mount)
+  // Persist draft locally only AFTER hydration completes
   useEffect(() => {
-    if (!hydratedRef.current) return;
-    try {
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify({
-          answers,
-          eliminated,
-          writingText,
-          translationText,
-          elapsedSec,
-        })
-      );
-    } catch {
-      // ignore quota error
-    }
-  }, [storageKey, answers, eliminated, writingText, translationText, elapsedSec]);
+    saveDraftNow();
+  }, [saveDraftNow, answers, eliminated, writingText, translationText, elapsedSec]);
 
-  // Timer ticks only when actively doing practice/exam
+  // Flush draft (including latest listeningTimes) on pagehide
   useEffect(() => {
-    if (mode === "review") return;
+    const onPageHide = () => {
+      saveDraftNow();
+    };
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, [saveDraftNow]);
+
+  // Timer ticks only in active answering modes (study / exam / wrong)
+  useEffect(() => {
+    if (studyMode === "analysis" || studyMode === "reading") return;
     const id = window.setInterval(() => {
       setElapsedSec((prev) => prev + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [mode]);
+  }, [studyMode]);
 
   // Keep URL query synchronized gently so refreshing preserves part & unit
   const syncUrlLocation = useCallback(
-    (part: ActivePartKey, unitId: string, nextMode?: WorkspaceMode) => {
+    (part: ActivePartKey, unitId: string) => {
       if (typeof window === "undefined") return;
       const url = new URL(window.location.href);
       url.searchParams.set("part", part);
@@ -340,20 +521,23 @@ export function PracticeWorkspace({
         url.searchParams.delete("unit");
       }
       url.searchParams.delete("q");
-      const targetMode = nextMode ?? mode;
-      if (targetMode === "review" || targetMode === "exam") {
-        url.searchParams.set("mode", targetMode);
-      } else {
-        url.searchParams.delete("mode");
-      }
+      url.searchParams.delete("mode");
+      lastSyncedSearchRef.current = url.search;
       window.history.replaceState(null, "", `${url.pathname}${url.search}`);
     },
-    [mode]
+    []
   );
 
   const handleSelectAnswer = useCallback((questionId: string, key: string) => {
     setAnswers((prev) => ({ ...prev, [questionId]: key }));
   }, []);
+
+  const handleSelectWrongAnswer = useCallback(
+    (questionId: string, key: string) => {
+      setWrongModeAnswers((prev) => ({ ...prev, [questionId]: key }));
+    },
+    []
+  );
 
   const handleToggleEliminate = useCallback(
     (questionId: string, key: string) => {
@@ -381,10 +565,63 @@ export function PracticeWorkspace({
     []
   );
 
-  const switchPart = (part: ActivePartKey) => {
-    setActivePart(part);
+  const handleListeningTimePersist = useCallback(
+    (unitId: string, sec: number) => {
+      listeningTimeMapRef.current[unitId] = sec;
+      const now = Date.now();
+      if (now - lastListeningSaveAtRef.current >= 1500) {
+        lastListeningSaveAtRef.current = now;
+        saveDraftNow();
+      }
+    },
+    [saveDraftNow]
+  );
+
+  // Clean up a previously submitted wrong-mode session when leaving that unit/mode
+  const cleanupSubmittedWrongSession = useCallback(
+    (unitId: string) => {
+      if (!unitId || !wrongSubmittedUnits[unitId]) return;
+      const sessionIds = wrongSessionIds[unitId] ?? [];
+      setWrongSubmittedUnits((prev) => {
+        const next = { ...prev };
+        delete next[unitId];
+        return next;
+      });
+      setWrongSessionIds((prev) => {
+        const next = { ...prev };
+        delete next[unitId];
+        return next;
+      });
+      if (sessionIds.length > 0) {
+        setWrongModeAnswers((prev) => {
+          const next = { ...prev };
+          for (const qId of sessionIds) delete next[qId];
+          return next;
+        });
+      }
+    },
+    [wrongSubmittedUnits, wrongSessionIds]
+  );
+
+  const switchUnitOrPart = (nextPart: ActivePartKey, nextUnitId: string) => {
+    if (nextUnitId !== activeUnitId) {
+      cleanupSubmittedWrongSession(activeUnitId);
+    }
+    saveDraftNow();
+    setActivePart(nextPart);
+    setActiveUnitId(nextUnitId);
     setSelectedWord(null);
     setFocusedQuestionId(null);
+    setModeMenuOpen(false);
+    const nextMode = readUnitModeFromStorage(nextUnitId);
+    setStudyMode(nextMode);
+    if (nextMode === "analysis" || nextMode === "reading") {
+      setSheetOpen(false);
+    }
+    syncUrlLocation(nextPart, nextUnitId);
+  };
+
+  const switchPart = (part: ActivePartKey) => {
     let nextUnitId = "";
     if (part === "reading") {
       nextUnitId = paper.parts.reading?.units[0]?.id ?? "";
@@ -395,24 +632,46 @@ export function PracticeWorkspace({
     } else if (part === "translation") {
       nextUnitId = paper.parts.translation?.id ?? "part4-translation";
     }
-    setActiveUnitId(nextUnitId);
-    syncUrlLocation(part, nextUnitId);
+    switchUnitOrPart(part, nextUnitId);
   };
 
-  const handleModeChange = (nextMode: WorkspaceMode) => {
-    if (nextMode === mode) return;
-    if (mode === "exam" && nextMode === "review" && !scoreReport) {
-      const ok = window.confirm(
-        "当前处于考试模式且尚未交卷，提前进入复盘态将显示答案与解析，确认继续吗？"
-      );
-      if (!ok) return;
+  const handleModeChange = (nextMode: StudyMode) => {
+    if (nextMode === "wrong" && currentUnitWrongIds.length === 0) {
+      return;
     }
-    setMode(nextMode);
+    setModeMenuOpen(false);
+    if (nextMode === studyMode) return;
+    if (studyMode === "wrong") {
+      cleanupSubmittedWrongSession(activeUnitId);
+    }
+    setStudyMode(nextMode);
     setSelectedWord(null);
-    syncUrlLocation(activePart, activeUnitId, nextMode);
+    if (nextMode === "analysis" || nextMode === "reading" || nextMode === "wrong") {
+      setSheetOpen(false);
+    }
+    if (activeUnitId) {
+      try {
+        localStorage.setItem(
+          getUnitModeStorageKey(paper.id, activeUnitId),
+          nextMode
+        );
+      } catch {
+        // ignore storage errors
+      }
+    }
+    syncUrlLocation(activePart, activeUnitId);
   };
 
   const jumpToQuestion = (q: FlatNavQuestion) => {
+    if (q.unitId !== activeUnitId) {
+      cleanupSubmittedWrongSession(activeUnitId);
+      saveDraftNow();
+      const nextMode = readUnitModeFromStorage(q.unitId);
+      setStudyMode(nextMode);
+      if (nextMode === "analysis" || nextMode === "reading") {
+        setSheetOpen(false);
+      }
+    }
     setActivePart(q.part);
     setActiveUnitId(q.unitId);
     setFocusedQuestionId(q.id);
@@ -441,17 +700,72 @@ export function PracticeWorkspace({
     );
   }, [allObjectiveQuestions, activeObjectiveUnit]);
 
-  const answeredCount = allObjectiveQuestions.filter(
-    (q) => Boolean(answers[q.id])
+  const activeWrongIdsForDisplay = useMemo(() => {
+    if (
+      wrongSubmittedUnits[activeUnitId] &&
+      (wrongSessionIds[activeUnitId]?.length ?? 0) > 0
+    ) {
+      return wrongSessionIds[activeUnitId];
+    }
+    return currentUnitWrongIds;
+  }, [wrongSubmittedUnits, wrongSessionIds, activeUnitId, currentUnitWrongIds]);
+
+  const wrongQuestionsForUnit = useMemo<ObjectiveQuestion[]>(() => {
+    if (!activeObjectiveUnit) return [];
+    const wrongSet = new Set(activeWrongIdsForDisplay);
+    return activeObjectiveUnit.questions.filter((q) => wrongSet.has(q.id));
+  }, [activeObjectiveUnit, activeWrongIdsForDisplay]);
+
+  const wrongAnsweredCount = useMemo(
+    () =>
+      wrongQuestionsForUnit.filter((q) =>
+        Boolean(wrongModeAnswers[q.id]?.trim())
+      ).length,
+    [wrongQuestionsForUnit, wrongModeAnswers]
+  );
+
+  const answeredCount = allObjectiveQuestions.filter((q) =>
+    Boolean(answers[q.id])
   ).length;
-  const currentUnitAnsweredCount = currentUnitQuestions.filter(
-    (q) => Boolean(answers[q.id])
+  const currentUnitAnsweredCount = currentUnitQuestions.filter((q) =>
+    Boolean(answers[q.id])
   ).length;
 
   const hasMultipleObjectiveUnits =
     (paper.parts.reading?.units.length ?? 0) +
       (paper.parts.listening?.units.length ?? 0) >
     1;
+
+  const refreshPaperTracking = useCallback(async () => {
+    const encodedId = encodeURIComponent(paper.id);
+    const [attemptsRes, wrongRes] = await Promise.all([
+      fetch(`/api/attempts?paperId=${encodedId}`, { cache: "no-store" }),
+      fetch(`/api/review/wrong?paperId=${encodedId}&status=unresolved`, {
+        cache: "no-store",
+      }),
+    ]);
+    if (attemptsRes.ok) {
+      const data = (await attemptsRes.json()) as {
+        attempts?: UnitAttemptRecord[];
+      };
+      if (Array.isArray(data.attempts)) {
+        setPaperAttempts(data.attempts);
+      }
+    }
+    if (wrongRes.ok) {
+      const data = (await wrongRes.json()) as {
+        items?: Array<{ questionId: string; unitId: string }>;
+      };
+      if (Array.isArray(data.items)) {
+        setUnresolvedWrongs(
+          data.items.map((item) => ({
+            questionId: item.questionId,
+            unitId: item.unitId,
+          }))
+        );
+      }
+    }
+  }, [paper.id]);
 
   const handleSubmit = async (targetScope: "full" | "unit") => {
     const isUnitSubmit = targetScope === "unit" && activeObjectiveUnit !== null;
@@ -482,7 +796,7 @@ export function PracticeWorkspace({
       if (answeredCount === 0) {
         if (
           !window.confirm(
-            "当前尚未勾选任何客观题选项，确认直接整卷交卷并进入复盘态吗？"
+            "当前尚未勾选任何客观题选项，确认直接整卷交卷判分吗？"
           )
         ) {
           return;
@@ -508,7 +822,7 @@ export function PracticeWorkspace({
         body: JSON.stringify({
           paperId: paper.id,
           scope: scopeValue,
-          mode: mode === "exam" ? "exam" : "practice",
+          mode: studyMode === "exam" ? "exam" : "practice",
           answers,
           eliminated,
           subjective: { writingText, translationText },
@@ -522,15 +836,104 @@ export function PracticeWorkspace({
         scope: isUnitSubmit ? "unit" : "full",
         unitLabel: isUnitSubmit ? activeObjectiveUnit?.sectionLabel : undefined,
       });
-      setMode("review");
+
+      if (isUnitSubmit && activeObjectiveUnit) {
+        setSubmittedUnits((prev) => ({
+          ...prev,
+          [activeObjectiveUnit.id]: true,
+        }));
+      } else {
+        setSubmittedUnits((prev) => {
+          const next = { ...prev };
+          for (const id of allUnitIds) next[id] = true;
+          return next;
+        });
+      }
+
       setSheetOpen(false);
-      syncUrlLocation(activePart, activeUnitId, "review");
+      await refreshPaperTracking().catch(() => {});
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       alert("提交判分失败，请检查本地服务状态。");
     } finally {
       setSubmittingScope(null);
     }
+  };
+
+  const handleWrongSubmit = async () => {
+    if (!activeObjectiveUnit || wrongQuestionsForUnit.length === 0) return;
+
+    const scopedWrongAnswers: Record<string, string> = {};
+    for (const q of wrongQuestionsForUnit) {
+      const val = wrongModeAnswers[q.id]?.trim();
+      if (val) scopedWrongAnswers[q.id] = val;
+    }
+
+    const answeredInWrong = Object.keys(scopedWrongAnswers).length;
+    if (answeredInWrong === 0) {
+      alert("请至少作答 1 道错题后再提交重考。");
+      return;
+    }
+    if (answeredInWrong < wrongQuestionsForUnit.length) {
+      const ok = window.confirm(
+        `本篇待攻克错题共 ${wrongQuestionsForUnit.length} 题，已作答 ${answeredInWrong} 题。确认现在提交判分吗？（未作答题目将保持待攻克状态）`
+      );
+      if (!ok) return;
+    }
+
+    const snapshotIds = wrongQuestionsForUnit.map((q) => q.id);
+    setSubmittingScope("wrong");
+    try {
+      const res = await fetch("/api/attempts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paperId: paper.id,
+          scope: activeUnitId,
+          mode: "exam",
+          answers: scopedWrongAnswers,
+          eliminated,
+          durationSec: elapsedSec,
+        }),
+      });
+      if (!res.ok) throw new Error("提交失败");
+      const json = (await res.json()) as { report: ScoreReport };
+
+      const retestCorrect = wrongQuestionsForUnit.filter(
+        (q) =>
+          scopedWrongAnswers[q.id]?.trim().toUpperCase() ===
+          q.answer.trim().toUpperCase()
+      ).length;
+
+      setWrongSessionIds((prev) => ({
+        ...prev,
+        [activeUnitId]: snapshotIds,
+      }));
+      setWrongSubmittedUnits((prev) => ({
+        ...prev,
+        [activeUnitId]: true,
+      }));
+      setScoreReport(json.report);
+      setLastSubmitMeta({
+        scope: "wrong",
+        unitLabel: activeObjectiveUnit.sectionLabel,
+        wrongCorrect: retestCorrect,
+        wrongTotal: wrongQuestionsForUnit.length,
+      });
+
+      await refreshPaperTracking().catch(() => {});
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      alert("错题重考提交失败，请检查本地服务状态。");
+    } finally {
+      setSubmittingScope(null);
+    }
+  };
+
+  const handleRetryRemainingWrongs = () => {
+    cleanupSubmittedWrongSession(activeUnitId);
+    setScoreReport(null);
+    setLastSubmitMeta(null);
   };
 
   const handleReset = () => {
@@ -545,22 +948,45 @@ export function PracticeWorkspace({
     setEliminated({});
     setWritingText("");
     setTranslationText("");
+    setWrongModeAnswers({});
+    setSubmittedUnits({});
+    setWrongSubmittedUnits({});
+    setWrongSessionIds({});
     setScoreReport(null);
     setLastSubmitMeta(null);
     setElapsedSec(0);
-    setMode("practice");
+    listeningTimeMapRef.current = {};
+    setStudyMode("study");
     setSheetOpen(false);
+    setModeMenuOpen(false);
     localStorage.removeItem(storageKey);
-    syncUrlLocation(activePart, activeUnitId, "practice");
+    if (activeUnitId) {
+      try {
+        localStorage.setItem(
+          getUnitModeStorageKey(paper.id, activeUnitId),
+          "study"
+        );
+      } catch {
+        // ignore
+      }
+    }
+    syncUrlLocation(activePart, activeUnitId);
   };
 
-  const isReview = mode === "review";
-  const isExamMode = mode === "exam";
+  const activeUnitSubmitted =
+    studyMode === "wrong"
+      ? Boolean(wrongSubmittedUnits[activeUnitId])
+      : Boolean(submittedUnits[activeUnitId]);
+  const currentModeMeta =
+    STUDY_MODE_LIST.find((m) => m.id === studyMode) ?? STUDY_MODE_LIST[0];
+  const hideBottomBar = studyMode === "analysis" || studyMode === "reading";
   const submitting = submittingScope !== null;
 
   return (
     <div
-      className="mx-auto max-w-7xl px-4 pb-28 pt-4 sm:px-6"
+      className={`mx-auto max-w-7xl px-4 pt-4 sm:px-6 ${
+        hideBottomBar ? "pb-12" : "pb-28"
+      }`}
       onClick={() => {
         if (selectedWord) setSelectedWord(null);
         if (sheetOpen) setSheetOpen(false);
@@ -640,29 +1066,131 @@ export function PracticeWorkspace({
           </div>
         </div>
 
-        {/* Mode Switcher */}
+        {/* Learning Mode Dropdown Selector + Reset */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-1 text-xs">
-            {(
-              [
-                { id: "practice", label: "做题态" },
-                { id: "exam", label: "考试模式" },
-                { id: "review", label: "复盘态" },
-              ] as const
-            ).map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => handleModeChange(m.id)}
-                className={`rounded-lg px-3 py-1.5 font-semibold transition ${
-                  mode === m.id
-                    ? "bg-[var(--accent)] text-white shadow-xs"
-                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+          <div ref={modeMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setModeMenuOpen((v) => !v);
+              }}
+              aria-haspopup="listbox"
+              aria-expanded={modeMenuOpen}
+              className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold shadow-xs transition ${
+                studyMode === "wrong"
+                  ? "border-rose-300 bg-rose-50 text-rose-700"
+                  : studyMode === "exam"
+                    ? "border-amber-300 bg-amber-50 text-amber-800"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
+              }`}
+            >
+              <span className="text-[var(--ink-muted)] font-medium">
+                学习模式
+              </span>
+              <span
+                className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
+                  studyMode === "wrong"
+                    ? "bg-rose-600 text-white"
+                    : "bg-[var(--accent)] text-white"
                 }`}
               >
-                {m.label}
-              </button>
-            ))}
+                {currentModeMeta.label}
+              </span>
+              {currentUnitWrongIds.length > 0 && studyMode !== "wrong" && (
+                <span
+                  className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700"
+                  title={`本篇待攻克 ${currentUnitWrongIds.length} 题`}
+                >
+                  错{currentUnitWrongIds.length}
+                </span>
+              )}
+              <ChevronDown
+                className={`h-3.5 w-3.5 text-[var(--ink-muted)] transition-transform ${
+                  modeMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {modeMenuOpen && (
+              <div
+                role="listbox"
+                aria-label="选择学习模式"
+                onClick={(e) => e.stopPropagation()}
+                className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1.5 shadow-xl ring-1 ring-black/5"
+              >
+                <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                  当前篇目独立模式（自动记忆）
+                </div>
+                <div className="space-y-1">
+                  {STUDY_MODE_LIST.map((item) => {
+                    const isSelected = studyMode === item.id;
+                    const isWrongItem = item.id === "wrong";
+                    const wrongCount = currentUnitWrongIds.length;
+                    const isDisabled = isWrongItem && wrongCount === 0;
+
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        disabled={isDisabled}
+                        onClick={() => handleModeChange(item.id)}
+                        className={`flex w-full items-start justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left transition ${
+                          isDisabled
+                            ? "cursor-not-allowed opacity-50"
+                            : isSelected
+                              ? "bg-[var(--accent-soft)] text-[var(--ink)]"
+                              : "hover:bg-[var(--paper-subtle)] text-[var(--ink)]"
+                        }`}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`text-xs font-bold ${
+                                isSelected
+                                  ? "text-[var(--accent)]"
+                                  : isWrongItem && wrongCount > 0
+                                    ? "text-rose-700"
+                                    : "text-[var(--ink)]"
+                              }`}
+                            >
+                              {item.label}
+                            </span>
+                            <span className="rounded bg-[var(--paper-bg)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                              {item.shortLabel}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                            {item.description}
+                          </p>
+                          {isWrongItem && (
+                            <p
+                              className={`mt-1 inline-flex items-center gap-1 text-[11px] font-semibold ${
+                                wrongCount > 0
+                                  ? "text-rose-600"
+                                  : "text-[var(--ink-muted)]"
+                              }`}
+                            >
+                              <AlertCircle className="h-3 w-3 shrink-0" />
+                              <span>
+                                {wrongCount > 0
+                                  ? `本篇待攻克 ${wrongCount} 题`
+                                  : "本篇暂无待攻克错题"}
+                              </span>
+                            </p>
+                          )}
+                        </div>
+                        {isSelected && (
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           <button
@@ -684,14 +1212,20 @@ export function PracticeWorkspace({
             <Award className="h-7 w-7 shrink-0 text-[var(--correct)]" />
             <div>
               <div className="text-sm font-bold text-[var(--correct)]">
-                {lastSubmitMeta?.scope === "unit"
-                  ? `本篇判分完成（${lastSubmitMeta.unitLabel ?? "单篇练习"}）· 正确 ${scoreReport.objectiveCorrect} / ${scoreReport.objectiveTotal} 题（正确率 ${scoreReport.accuracyPercent}%）`
-                  : `整卷判分完成 · 客观题正确 ${scoreReport.objectiveCorrect} / ${scoreReport.objectiveTotal} 题（正确率 ${scoreReport.accuracyPercent}%）`}
+                {lastSubmitMeta?.scope === "wrong"
+                  ? `错题重考完成（${lastSubmitMeta.unitLabel ?? "本篇错题"}）· 本次攻克 ${lastSubmitMeta.wrongCorrect ?? 0} / ${lastSubmitMeta.wrongTotal ?? 0} 题`
+                  : lastSubmitMeta?.scope === "unit"
+                    ? `本篇判分完成（${lastSubmitMeta.unitLabel ?? "单篇练习"}）· 正确 ${scoreReport.objectiveCorrect} / ${scoreReport.objectiveTotal} 题（正确率 ${scoreReport.accuracyPercent}%）`
+                    : `整卷判分完成 · 客观题正确 ${scoreReport.objectiveCorrect} / ${scoreReport.objectiveTotal} 题（正确率 ${scoreReport.accuracyPercent}%）`}
               </div>
               <div className="mt-0.5 text-xs text-emerald-900/80">
-                {lastSubmitMeta?.scope === "unit" ? (
+                {lastSubmitMeta?.scope === "wrong" ? (
                   <>
-                    本次为单篇精练判分，仅将已作答的错题同步至错题本（未作答题目不污染错题本），现已切入复盘态。
+                    做对的错题已在错题本自动标为「已攻克」，且「本篇记录」已同步更新；仍保留你的主草稿不变。
+                  </>
+                ) : lastSubmitMeta?.scope === "unit" ? (
+                  <>
+                    本次为单篇精练判分，仅将已作答的错题同步至错题本（未作答题目不污染错题本），本篇已显示标准答案与解析。
                   </>
                 ) : (
                   <>
@@ -705,7 +1239,7 @@ export function PracticeWorkspace({
                       : scoreReport.listeningScore248 !== null
                         ? "）"
                         : ""}
-                    · 已作答的错题已自动同步至错题本，现已切入复盘态。
+                    · 已作答的错题已自动同步至错题本。
                   </>
                 )}
               </div>
@@ -726,24 +1260,30 @@ export function PracticeWorkspace({
       {activePart === "reading" && paper.parts.reading && (
         <div className="mb-4 flex flex-wrap gap-2">
           {paper.parts.reading.units.map((u) => {
-            const uAnswered = u.questions.filter((q) => Boolean(answers[q.id])).length;
+            const uAnswered = u.questions.filter((q) =>
+              Boolean(answers[q.id])
+            ).length;
+            const uWrongCount = unresolvedIdsByUnit.get(u.id)?.length ?? 0;
             const active = activeReadingUnit?.id === u.id;
             return (
               <button
                 key={u.id}
                 type="button"
-                onClick={() => {
-                  setActiveUnitId(u.id);
-                  setFocusedQuestionId(null);
-                  syncUrlLocation("reading", u.id);
-                }}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                onClick={() => switchUnitOrPart("reading", u.id)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                   active
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
-                {u.sectionLabel} ({uAnswered}/{u.questions.length})
+                <span>
+                  {u.sectionLabel} ({uAnswered}/{u.questions.length})
+                </span>
+                {uWrongCount > 0 && (
+                  <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                    错{uWrongCount}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -753,24 +1293,30 @@ export function PracticeWorkspace({
       {activePart === "listening" && paper.parts.listening && (
         <div className="mb-4 flex flex-wrap gap-2">
           {paper.parts.listening.units.map((u) => {
-            const uAnswered = u.questions.filter((q) => Boolean(answers[q.id])).length;
+            const uAnswered = u.questions.filter((q) =>
+              Boolean(answers[q.id])
+            ).length;
+            const uWrongCount = unresolvedIdsByUnit.get(u.id)?.length ?? 0;
             const active = activeListeningUnit?.id === u.id;
             return (
               <button
                 key={u.id}
                 type="button"
-                onClick={() => {
-                  setActiveUnitId(u.id);
-                  setFocusedQuestionId(null);
-                  syncUrlLocation("listening", u.id);
-                }}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                onClick={() => switchUnitOrPart("listening", u.id)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                   active
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
-                {u.sectionLabel} ({uAnswered}/{u.questions.length})
+                <span>
+                  {u.sectionLabel} ({uAnswered}/{u.questions.length})
+                </span>
+                {uWrongCount > 0 && (
+                  <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                    错{uWrongCount}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -782,12 +1328,19 @@ export function PracticeWorkspace({
         <TokenReader
           paperId={paper.id}
           unit={activeReadingUnit}
-          isReview={isReview}
-          isExamMode={isExamMode}
-          answers={answers}
+          studyMode={studyMode}
+          unitSubmitted={activeUnitSubmitted}
+          visibleQuestions={
+            studyMode === "wrong" ? wrongQuestionsForUnit : undefined
+          }
+          answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
           focusedQuestionId={focusedQuestionId}
-          onSelectAnswer={handleSelectAnswer}
+          onSelectAnswer={
+            studyMode === "wrong"
+              ? handleSelectWrongAnswer
+              : handleSelectAnswer
+          }
           onToggleEliminate={handleToggleEliminate}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
@@ -796,15 +1349,26 @@ export function PracticeWorkspace({
 
       {activePart === "listening" && activeListeningUnit && (
         <ListeningPlayer
+          key={draftVersion}
           paperId={paper.id}
           defaultAudioFile={paper.parts.listening?.audioFile}
           unit={activeListeningUnit}
-          isReview={isReview}
-          isExamMode={isExamMode}
-          answers={answers}
+          studyMode={studyMode}
+          unitSubmitted={activeUnitSubmitted}
+          visibleQuestions={
+            studyMode === "wrong" ? wrongQuestionsForUnit : undefined
+          }
+          paperAttempts={paperAttempts}
+          answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
           focusedQuestionId={focusedQuestionId}
-          onSelectAnswer={handleSelectAnswer}
+          savedTimeSec={listeningTimeMapRef.current[activeListeningUnit.id]}
+          onTimePersist={handleListeningTimePersist}
+          onSelectAnswer={
+            studyMode === "wrong"
+              ? handleSelectWrongAnswer
+              : handleSelectAnswer
+          }
           onToggleEliminate={handleToggleEliminate}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
@@ -815,8 +1379,8 @@ export function PracticeWorkspace({
         <WritingView
           paperId={paper.id}
           section={paper.parts.writing}
-          isReview={isReview}
-          isExamMode={isExamMode}
+          studyMode={studyMode}
+          unitSubmitted={activeUnitSubmitted}
           value={writingText}
           onChange={setWritingText}
           onWordClick={handleWordClick}
@@ -827,8 +1391,8 @@ export function PracticeWorkspace({
         <TranslationView
           paperId={paper.id}
           section={paper.parts.translation}
-          isReview={isReview}
-          isExamMode={isExamMode}
+          studyMode={studyMode}
+          unitSubmitted={activeUnitSubmitted}
           value={translationText}
           onChange={setTranslationText}
           onWordClick={handleWordClick}
@@ -843,8 +1407,8 @@ export function PracticeWorkspace({
         onClose={() => setSelectedWord(null)}
       />
 
-      {/* Expandable Section-Grouped Answer Sheet Drawer */}
-      {sheetOpen && (
+      {/* Expandable Section-Grouped Answer Sheet Drawer (only in study / exam) */}
+      {sheetOpen && !hideBottomBar && studyMode !== "wrong" && (
         <div
           role="dialog"
           aria-label="全卷答题卡"
@@ -854,32 +1418,26 @@ export function PracticeWorkspace({
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-border)] pb-2.5">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold text-[var(--ink)]">
-                答题卡总览（已答 {answeredCount} / {allObjectiveQuestions.length}）
+                答题卡总览（已答 {answeredCount} /{" "}
+                {allObjectiveQuestions.length}）
               </span>
               <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-muted)]">
-                {isReview ? (
-                  <>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-2.5 w-2.5 rounded-sm bg-[var(--correct)]" />
-                      答对
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-2.5 w-2.5 rounded-sm bg-[var(--wrong)]" />
-                      答错/未答
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" />
-                      已答
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-2.5 w-2.5 rounded-sm border border-[var(--paper-border)] bg-[var(--paper-bg)]" />
-                      未答
-                    </span>
-                  </>
-                )}
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" />
+                  已答
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm border border-[var(--paper-border)] bg-[var(--paper-bg)]" />
+                  未答
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--correct)]" />
+                  已判对
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--wrong)]" />
+                  已判错
+                </span>
               </div>
             </div>
             <button
@@ -912,9 +1470,10 @@ export function PracticeWorkspace({
                       const picked = answers[q.id];
                       const isCurrent =
                         activeUnitId === q.unitId && focusedQuestionId === q.id;
+                      const unitDone = Boolean(submittedUnits[q.unitId]);
                       let pillCls =
                         "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)]";
-                      if (isReview) {
+                      if (unitDone) {
                         pillCls =
                           picked === q.answer
                             ? "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)] font-bold"
@@ -946,110 +1505,179 @@ export function PracticeWorkspace({
         </div>
       )}
 
-      {/* Compact Sticky Bottom Bar */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/95 shadow-lg backdrop-blur"
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
-          {/* Left: Answer Sheet Drawer Toggle + Current Unit Pills (sm+) */}
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSheetOpen((v) => !v)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                sheetOpen
-                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span>
-                答题卡{" "}
-                <strong className="font-mono">
-                  {answeredCount}/{allObjectiveQuestions.length}
-                </strong>
-              </span>
-              {sheetOpen ? (
-                <ChevronDown className="h-3.5 w-3.5" />
-              ) : (
-                <ChevronUp className="h-3.5 w-3.5" />
-              )}
-            </button>
-
-            {currentUnitQuestions.length > 0 && (
-              <div className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 sm:flex">
-                <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
-                  本篇:
+      {/* Compact Sticky Bottom Bar (hidden in analysis & reading modes) */}
+      {!hideBottomBar && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/95 shadow-lg backdrop-blur"
+        >
+          {studyMode === "wrong" ? (
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    本篇错题重考进度{" "}
+                    <strong className="font-mono">
+                      {wrongAnsweredCount}/{wrongQuestionsForUnit.length}
+                    </strong>
+                  </span>
                 </span>
-                {currentUnitQuestions.map((q) => {
-                  const picked = answers[q.id];
-                  const isCurrent =
-                    activeUnitId === q.unitId && focusedQuestionId === q.id;
-                  let pillCls =
-                    "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)]";
-                  if (isReview) {
-                    pillCls =
-                      picked === q.answer
-                        ? "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]"
-                        : "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)]";
-                  } else if (picked) {
-                    pillCls =
-                      "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-bold";
-                  }
-
-                  return (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => jumpToQuestion(q)}
-                      className={`h-7 min-w-7 shrink-0 rounded-md border px-1.5 text-xs transition ${pillCls} ${
-                        isCurrent ? "ring-2 ring-[var(--accent)]/40" : ""
-                      }`}
-                      title={`第 ${q.number} 题`}
-                    >
-                      {q.number}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Right: Dual-scope Submit Buttons */}
-          <div className="flex shrink-0 items-center gap-2">
-            {activeObjectiveUnit && hasMultipleObjectiveUnits && (
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={() => handleSubmit("unit")}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 disabled:opacity-50"
-                title={`仅判分当前篇目（${activeObjectiveUnit.sectionLabel}，${currentUnitAnsweredCount}/${currentUnitQuestions.length}）`}
-              >
-                {submittingScope === "unit" ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+                {wrongSubmittedUnits[activeUnitId] && (
+                  <span className="hidden text-xs text-[var(--ink-muted)] sm:inline">
+                    {currentUnitWrongIds.length === 0
+                      ? "本篇错题已全部攻克！"
+                      : `还剩 ${currentUnitWrongIds.length} 题未攻克`}
+                  </span>
                 )}
-                <span>提交本篇</span>
-              </button>
-            )}
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => handleSubmit("full")}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:px-4"
-            >
-              {submittingScope === "full" ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Send className="h-3.5 w-3.5" />
-              )}
-              <span>{isReview ? "再次整卷交卷" : "整卷交卷"}</span>
-            </button>
-          </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                {wrongSubmittedUnits[activeUnitId] ? (
+                  <>
+                    {currentUnitWrongIds.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleRetryRemainingWrongs}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>继续重考剩余 {currentUnitWrongIds.length} 题</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleModeChange("study")}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>返回精学模式</span>
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={submitting || wrongQuestionsForUnit.length === 0}
+                    onClick={handleWrongSubmit}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50"
+                  >
+                    {submittingScope === "wrong" ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Send className="h-3.5 w-3.5" />
+                    )}
+                    <span>提交本篇错题重考</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
+              {/* Left: Answer Sheet Drawer Toggle + Current Unit Pills (sm+) */}
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSheetOpen((v) => !v)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                    sheetOpen
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
+                  }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  <span>
+                    答题卡{" "}
+                    <strong className="font-mono">
+                      {answeredCount}/{allObjectiveQuestions.length}
+                    </strong>
+                  </span>
+                  {sheetOpen ? (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  )}
+                </button>
+
+                {currentUnitQuestions.length > 0 && (
+                  <div className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 sm:flex">
+                    <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+                      本篇:
+                    </span>
+                    {currentUnitQuestions.map((q) => {
+                      const picked = answers[q.id];
+                      const isCurrent =
+                        activeUnitId === q.unitId && focusedQuestionId === q.id;
+                      const unitDone = Boolean(submittedUnits[q.unitId]);
+                      let pillCls =
+                        "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)]";
+                      if (unitDone) {
+                        pillCls =
+                          picked === q.answer
+                            ? "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]"
+                            : "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)]";
+                      } else if (picked) {
+                        pillCls =
+                          "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-bold";
+                      }
+
+                      return (
+                        <button
+                          key={q.id}
+                          type="button"
+                          onClick={() => jumpToQuestion(q)}
+                          className={`h-7 min-w-7 shrink-0 rounded-md border px-1.5 text-xs transition ${pillCls} ${
+                            isCurrent ? "ring-2 ring-[var(--accent)]/40" : ""
+                          }`}
+                          title={`第 ${q.number} 题`}
+                        >
+                          {q.number}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Right: Dual-scope Submit Buttons */}
+              <div className="flex shrink-0 items-center gap-2">
+                {activeObjectiveUnit && hasMultipleObjectiveUnits && (
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleSubmit("unit")}
+                    className="inline-flex items-center gap-1 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 disabled:opacity-50"
+                    title={`仅判分当前篇目（${activeObjectiveUnit.sectionLabel}，${currentUnitAnsweredCount}/${currentUnitQuestions.length}）`}
+                  >
+                    {submittingScope === "unit" ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                    )}
+                    <span>
+                      {submittedUnits[activeObjectiveUnit.id]
+                        ? "重新提交本篇"
+                        : "提交本篇"}
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => handleSubmit("full")}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:px-4"
+                >
+                  {submittingScope === "full" ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Send className="h-3.5 w-3.5" />
+                  )}
+                  <span>{scoreReport ? "再次整卷交卷" : "整卷交卷"}</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

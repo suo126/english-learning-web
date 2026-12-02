@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { ensureDbReady } from "@/lib/db";
 import { wrongQuestions } from "@/lib/db/schema";
@@ -12,12 +12,30 @@ const PatchWrongSchema = z.object({
   status: z.enum(["unresolved", "resolved"]).optional(),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const paperId = url.searchParams.get("paperId")?.trim();
+  const status = url.searchParams.get("status")?.trim();
+
   const db = await ensureDbReady();
-  const rows = await db
-    .select()
-    .from(wrongQuestions)
-    .orderBy(desc(wrongQuestions.updatedAt));
+  const conditions = [];
+  if (paperId) conditions.push(eq(wrongQuestions.paperId, paperId));
+  if (status === "unresolved" || status === "resolved") {
+    conditions.push(eq(wrongQuestions.status, status));
+  }
+
+  const rows =
+    conditions.length > 0
+      ? await db
+          .select()
+          .from(wrongQuestions)
+          .where(conditions.length === 1 ? conditions[0] : and(...conditions))
+          .orderBy(desc(wrongQuestions.updatedAt))
+      : await db
+          .select()
+          .from(wrongQuestions)
+          .orderBy(desc(wrongQuestions.updatedAt));
+
   return NextResponse.json({ items: rows });
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Languages } from "lucide-react";
+import type { StudyMode } from "@/lib/practice/modes";
 import type { TranslationSection } from "@/lib/schema/paper";
 import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
@@ -8,8 +9,8 @@ import { TokenizedText } from "./TokenizedText";
 interface TranslationViewProps {
   paperId: string;
   section: TranslationSection;
-  isReview: boolean;
-  isExamMode: boolean;
+  studyMode: StudyMode;
+  unitSubmitted: boolean;
   value: string;
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
@@ -18,53 +19,158 @@ interface TranslationViewProps {
 export function TranslationView({
   paperId,
   section,
-  isReview,
-  isExamMode,
+  studyMode,
+  unitSubmitted,
   value,
   onChange,
   onWordClick,
 }: TranslationViewProps) {
   const sentenceBreakdown = section.sentenceBreakdown ?? [];
-  const allowWordLookup = !isExamMode || isReview;
+
+  const isStrictBlindExam =
+    (studyMode === "exam" || studyMode === "wrong") && !unitSubmitted;
+  const isReadingOnly = studyMode === "reading";
+  const isAnalysisMode = studyMode === "analysis";
+  const showDraftEditor =
+    studyMode === "study" || studyMode === "exam" || studyMode === "wrong";
+  const showReference = !isStrictBlindExam;
+  const showGradePanel = !isReadingOnly && !isAnalysisMode;
+  const allowWordLookup = !isStrictBlindExam;
+  const hasAnyReference =
+    Boolean(section.referenceEn) || sentenceBreakdown.length > 0;
+
+  const referenceContent = (
+    <div className="space-y-5">
+      {section.referenceEn ? (
+        <div className="rounded-xl bg-[var(--paper-bg)] p-4">
+          <div className="mb-1.5 text-xs font-semibold text-[var(--accent)]">
+            完整参考译文（支持点词查词）
+          </div>
+          <p className="font-reading text-sm leading-relaxed text-[var(--ink)]">
+            <TokenizedText
+              text={section.referenceEn}
+              allowWordLookup={allowWordLookup}
+              onWordClick={onWordClick}
+            />
+          </p>
+        </div>
+      ) : (
+        !isReadingOnly && (
+          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
+            {showGradePanel
+              ? "本篇真题未附带固定参考译文。可直接使用上方 15 分制智能批改检查信息完整度、从句句式与表达规范。"
+              : "本篇真题未附带固定参考译文。"}
+          </div>
+        )
+      )}
+
+      {sentenceBreakdown.length > 0 && (
+        <div className="space-y-3">
+          <div className="text-xs font-semibold text-[var(--accent)]">
+            逐句对照与句法要点
+          </div>
+          {sentenceBreakdown.map((item, idx) => (
+            <div
+              key={item.id}
+              className="space-y-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/60 p-3.5 text-xs"
+            >
+              <div className="font-medium text-[var(--ink)]">
+                {idx + 1}. {item.zh}
+              </div>
+              <div className="font-reading text-[13px] leading-relaxed text-[var(--correct)]">
+                <TokenizedText
+                  text={item.refEn}
+                  allowWordLookup={allowWordLookup}
+                  onWordClick={onWordClick}
+                />
+              </div>
+              {item.notes && (
+                <div className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                  要点：{item.notes}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  if (isReadingOnly) {
+    return (
+      <div className="grid gap-5 lg:grid-cols-12">
+        <section className="space-y-5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-12 sm:p-6">
+          <div className="border-b border-[var(--paper-border)] pb-3">
+            <div className="text-xs font-semibold text-[var(--accent)]">
+              {section.title} {section.topicTag ? `· ${section.topicTag}` : ""}
+            </div>
+            <h2 className="mt-0.5 text-lg font-bold text-[var(--ink)]">
+              汉译英原文与参考译文精读
+            </h2>
+          </div>
+
+          <p className="text-xs italic text-[var(--ink-muted)]">
+            <TokenizedText
+              text={section.directions}
+              allowWordLookup={allowWordLookup}
+              onWordClick={onWordClick}
+            />
+          </p>
+
+          <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-loose text-[var(--ink)]">
+            {section.sourceZh}
+          </div>
+
+          {hasAnyReference && referenceContent}
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      {/* Left: Source Chinese + Translation Editor */}
+      {/* Left: Source Chinese + Optional Translation Editor */}
       <section className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-6 sm:p-6">
         <div className="border-b border-[var(--paper-border)] pb-3">
           <div className="text-xs font-semibold text-[var(--accent)]">
             {section.title} {section.topicTag ? `· ${section.topicTag}` : ""}
           </div>
           <h2 className="mt-0.5 text-lg font-bold text-[var(--ink)]">
-            汉译英专项作答
+            {showDraftEditor ? "汉译英专项作答" : "汉译英原题文本"}
           </h2>
         </div>
 
         <p className="text-xs italic text-[var(--ink-muted)]">
-          {section.directions}
+          <TokenizedText
+            text={section.directions}
+            allowWordLookup={allowWordLookup}
+            onWordClick={onWordClick}
+          />
         </p>
 
         <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-loose text-[var(--ink)]">
           {section.sourceZh}
         </div>
 
-        <div>
-          <label
-            htmlFor="translation-editor"
-            className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
-          >
-            <Languages className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>你的英文译文</span>
-          </label>
-          <textarea
-            id="translation-editor"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            rows={10}
-            placeholder="Translate the Chinese paragraph above into English..."
-            className="font-reading w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-relaxed text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
-          />
-        </div>
+        {showDraftEditor && (
+          <div>
+            <label
+              htmlFor="translation-editor"
+              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+            >
+              <Languages className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>你的英文译文</span>
+            </label>
+            <textarea
+              id="translation-editor"
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              rows={10}
+              placeholder="Translate the Chinese paragraph above into English..."
+              className="font-reading w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-relaxed text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+            />
+          </div>
+        )}
       </section>
 
       {/* Right: Reference & Sentence Breakdown */}
@@ -73,69 +179,24 @@ export function TranslationView({
           参考译文与逐句拆解
         </h3>
 
-        <SubjectiveGradePanel
-          paperId={paperId}
-          kind="translation"
-          text={value}
-          disabled={isExamMode && !isReview}
-          onWordClick={onWordClick}
-        />
+        {showGradePanel && (
+          <SubjectiveGradePanel
+            paperId={paperId}
+            kind="translation"
+            text={value}
+            disabled={isStrictBlindExam}
+            onWordClick={onWordClick}
+          />
+        )}
 
-        {!isReview ? (
+        {!showReference ? (
           <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">
-            交卷或切换至「复盘态」后，将展示完整参考译文与逐句断句/重难点讲解。
+            {studyMode === "wrong"
+              ? "错题重考模式下，提交后将展示完整参考译文、逐句拆解与智能批改。"
+              : "考试模式下，提交后将展示完整参考译文、逐句拆解与智能批改。"}
           </div>
         ) : (
-          <div className="space-y-5">
-            {section.referenceEn ? (
-              <div className="rounded-xl bg-[var(--paper-bg)] p-4">
-                <div className="mb-1.5 text-xs font-semibold text-[var(--accent)]">
-                  完整参考译文（支持点词查词）
-                </div>
-                <p className="font-reading text-sm leading-relaxed text-[var(--ink)]">
-                  <TokenizedText
-                    text={section.referenceEn}
-                    allowWordLookup={allowWordLookup}
-                    onWordClick={onWordClick}
-                  />
-                </p>
-              </div>
-            ) : (
-              <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                本篇真题未附带固定参考译文。可直接使用上方 15 分制智能批改检查信息完整度、从句句式与表达规范。
-              </div>
-            )}
-
-            {sentenceBreakdown.length > 0 && (
-              <div className="space-y-3">
-                <div className="text-xs font-semibold text-[var(--accent)]">
-                  逐句对照与句法要点
-                </div>
-                {sentenceBreakdown.map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className="space-y-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/60 p-3.5 text-xs"
-                  >
-                    <div className="font-medium text-[var(--ink)]">
-                      {idx + 1}. {item.zh}
-                    </div>
-                    <div className="font-reading text-[13px] leading-relaxed text-[var(--correct)]">
-                      <TokenizedText
-                        text={item.refEn}
-                        allowWordLookup={true}
-                        onWordClick={onWordClick}
-                      />
-                    </div>
-                    {item.notes && (
-                      <div className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                        要点：{item.notes}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          referenceContent
         )}
       </section>
     </div>

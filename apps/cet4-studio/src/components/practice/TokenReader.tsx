@@ -12,15 +12,17 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import type { ReadingUnit } from "@/lib/schema/paper";
+import type { StudyMode } from "@/lib/practice/modes";
+import type { ObjectiveQuestion, ReadingUnit } from "@/lib/schema/paper";
 import { AiExplainBox } from "./AiExplainBox";
 import { TokenizedText } from "./TokenizedText";
 
 interface TokenReaderProps {
   paperId: string;
   unit: ReadingUnit;
-  isReview: boolean;
-  isExamMode: boolean;
+  studyMode: StudyMode;
+  unitSubmitted: boolean;
+  visibleQuestions?: ObjectiveQuestion[];
   answers: Record<string, string>;
   eliminated: Record<string, string[]>;
   focusedQuestionId: string | null;
@@ -33,8 +35,9 @@ interface TokenReaderProps {
 export function TokenReader({
   paperId,
   unit,
-  isReview,
-  isExamMode,
+  studyMode,
+  unitSubmitted,
+  visibleQuestions,
   answers,
   eliminated,
   focusedQuestionId,
@@ -55,6 +58,30 @@ export function TokenReader({
   const sentenceRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
+  const questionsToRender = useMemo(
+    () => visibleQuestions ?? unit.questions,
+    [visibleQuestions, unit.questions]
+  );
+  const visibleQuestionIds = useMemo(
+    () => new Set(questionsToRender.map((q) => q.id)),
+    [questionsToRender]
+  );
+
+  // Mode-derived permissions
+  const isStrictBlindExam =
+    (studyMode === "exam" || studyMode === "wrong") && !unitSubmitted;
+  const isReadingOnly = studyMode === "reading";
+  const isAnalysisMode = studyMode === "analysis";
+  const showResultMarks =
+    (studyMode === "study" || studyMode === "exam" || studyMode === "wrong") &&
+    unitSubmitted;
+  const canInteractAnswer =
+    (studyMode === "study" || studyMode === "exam" || studyMode === "wrong") &&
+    !unitSubmitted;
+  const allowWordLookup = !isStrictBlindExam;
+  const allowShowZh = !isStrictBlindExam;
+  const showExplainAndLocate = !isReadingOnly && !isStrictBlindExam;
+
   // Reset local highlights when switching units
   useEffect(() => {
     setHighlightedSentenceIds([]);
@@ -62,9 +89,16 @@ export function TokenReader({
     setQuickPickQuestionId(null);
   }, [unit.id]);
 
-  // Close inline Banked Cloze picker on Escape or when entering review mode
+  // Clear evidence highlights when entering strict exam / wrong blind mode
   useEffect(() => {
-    if (isReview) {
+    if (isStrictBlindExam) {
+      setHighlightedSentenceIds([]);
+    }
+  }, [isStrictBlindExam]);
+
+  // Close inline Banked Cloze picker on Escape or when answering is disabled
+  useEffect(() => {
+    if (!canInteractAnswer) {
       setQuickPickQuestionId(null);
       return;
     }
@@ -74,26 +108,31 @@ export function TokenReader({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isReview, quickPickQuestionId]);
+  }, [canInteractAnswer, quickPickQuestionId]);
 
   // Auto-scroll to focused question when deep-linked or clicked from answer sheet
   useEffect(() => {
-    if (!focusedQuestionId) return;
+    if (!focusedQuestionId || isReadingOnly) return;
     const qEl = questionRefs.current[focusedQuestionId];
     if (qEl) {
       qEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    if (isReview) {
-      const q = unit.questions.find((item) => item.id === focusedQuestionId);
+    if (showExplainAndLocate) {
+      const q = questionsToRender.find((item) => item.id === focusedQuestionId);
       const evIds = q?.evidenceSentenceIds ?? [];
       if (evIds.length > 0) {
         setHighlightedSentenceIds(evIds);
       }
     }
-  }, [focusedQuestionId, isReview, unit.questions]);
+  }, [
+    focusedQuestionId,
+    isReadingOnly,
+    showExplainAndLocate,
+    questionsToRender,
+  ]);
 
   const locateEvidence = (sentenceIds: string[]) => {
-    if (sentenceIds.length === 0) return;
+    if (!showExplainAndLocate || sentenceIds.length === 0) return;
     setHighlightedSentenceIds(sentenceIds);
     const first = sentenceRefs.current[sentenceIds[0]];
     if (first) {
@@ -101,7 +140,6 @@ export function TokenReader({
     }
   };
 
-  const allowWordLookup = !isExamMode || isReview;
   const hasAnyZh = unit.paragraphs.some((p) =>
     p.sentences.some((s) => Boolean(s.zh))
   );
@@ -115,8 +153,8 @@ export function TokenReader({
   // Map wordBank key -> question numbers using it (for Banked Cloze dimming & badges)
   const usedBankByNumbers = useMemo(() => {
     const map = new Map<string, number[]>();
-    if (unit.type !== "banked_cloze") return map;
-    for (const q of unit.questions) {
+    if (unit.type !== "banked_cloze" || isAnalysisMode) return map;
+    for (const q of questionsToRender) {
       const val = answers[q.id];
       if (!val) continue;
       const list = map.get(val) ?? [];
@@ -124,13 +162,13 @@ export function TokenReader({
       map.set(val, list);
     }
     return map;
-  }, [unit.type, unit.questions, answers]);
+  }, [unit.type, questionsToRender, answers, isAnalysisMode]);
 
   // Map paragraph label -> question numbers using it (for Long Reading visual hint)
   const usedParagraphByNumbers = useMemo(() => {
     const map = new Map<string, number[]>();
-    if (unit.type !== "long_reading") return map;
-    for (const q of unit.questions) {
+    if (unit.type !== "long_reading" || isAnalysisMode) return map;
+    for (const q of questionsToRender) {
       const val = answers[q.id];
       if (!val) continue;
       const list = map.get(val) ?? [];
@@ -138,7 +176,7 @@ export function TokenReader({
       map.set(val, list);
     }
     return map;
-  }, [unit.type, unit.questions, answers]);
+  }, [unit.type, questionsToRender, answers, isAnalysisMode]);
 
   // Paragraph labels for Long Reading matching choices
   const paragraphLabels =
@@ -151,33 +189,42 @@ export function TokenReader({
   const quickPickQuestion = useMemo(
     () =>
       quickPickQuestionId
-        ? unit.questions.find((q) => q.id === quickPickQuestionId) ?? null
+        ? questionsToRender.find((q) => q.id === quickPickQuestionId) ?? null
         : null,
-    [quickPickQuestionId, unit.questions]
+    [quickPickQuestionId, questionsToRender]
   );
 
   const activeBankTargetQuestion = useMemo(() => {
-    if (unit.type !== "banked_cloze" || isReview) return null;
+    if (unit.type !== "banked_cloze" || !canInteractAnswer) return null;
     return (
-      unit.questions.find((q) => q.id === focusedQuestionId) ??
-      unit.questions.find((q) => !answers[q.id]) ??
-      unit.questions[0] ??
+      questionsToRender.find((q) => q.id === focusedQuestionId) ??
+      questionsToRender.find((q) => !answers[q.id]) ??
+      questionsToRender[0] ??
       null
     );
-  }, [unit.type, unit.questions, focusedQuestionId, answers, isReview]);
+  }, [
+    unit.type,
+    questionsToRender,
+    focusedQuestionId,
+    answers,
+    canInteractAnswer,
+  ]);
 
   const handleOpenBlankPicker = (questionId: string) => {
+    if (isReadingOnly) return;
     onFocusQuestion(questionId);
-    if (!isReview) {
+    if (canInteractAnswer) {
       setQuickPickQuestionId((prev) => (prev === questionId ? null : questionId));
     }
   };
 
   const handleStepQuickPick = (delta: -1 | 1) => {
     if (!quickPickQuestion) return;
-    const idx = unit.questions.findIndex((q) => q.id === quickPickQuestion.id);
+    const idx = questionsToRender.findIndex(
+      (q) => q.id === quickPickQuestion.id
+    );
     if (idx < 0) return;
-    const next = unit.questions[idx + delta];
+    const next = questionsToRender[idx + delta];
     if (next) {
       setQuickPickQuestionId(next.id);
       onFocusQuestion(next.id);
@@ -187,7 +234,13 @@ export function TokenReader({
   return (
     <div className="grid gap-5 lg:grid-cols-12">
       {/* Left Pane: Passage */}
-      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-7 lg:max-h-[calc(100vh-14.5rem)] lg:overflow-y-auto sm:p-6">
+      <section
+        className={`rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs sm:p-6 ${
+          isReadingOnly
+            ? "lg:col-span-12"
+            : "lg:col-span-7 lg:max-h-[calc(100vh-14.5rem)] lg:overflow-y-auto"
+        }`}
+      >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-border)] pb-3">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
@@ -205,7 +258,7 @@ export function TokenReader({
                 点击英文单词查词
               </span>
             )}
-            {isReview && hasAnyZh && (
+            {allowShowZh && hasAnyZh && (
               <button
                 type="button"
                 onClick={() => setShowAllZh((v) => !v)}
@@ -230,7 +283,8 @@ export function TokenReader({
 
         <div className="space-y-5">
           {unit.paragraphs.map((para) => {
-            const paraZhVisible = isReview && (showAllZh || openParaZh[para.id]);
+            const paraZhVisible =
+              allowShowZh && (showAllZh || openParaZh[para.id]);
             const hasZh = para.sentences.some((s) => Boolean(s.zh));
 
             return (
@@ -266,16 +320,53 @@ export function TokenReader({
                               ? (qNum) => {
                                   const q = questionByNumber.get(qNum);
                                   if (!q) return null;
+                                  if (isReadingOnly) {
+                                    return {
+                                      questionId: q.id,
+                                      number: q.number,
+                                      selectedKey: undefined,
+                                      correctKey: q.answer,
+                                      wordBank: unit.wordBank,
+                                      isReview: false,
+                                      isActive: false,
+                                      onSelectBlank: () => {},
+                                    };
+                                  }
+                                  if (isAnalysisMode) {
+                                    return {
+                                      questionId: q.id,
+                                      number: q.number,
+                                      selectedKey: q.answer,
+                                      correctKey: q.answer,
+                                      wordBank: unit.wordBank,
+                                      isReview: true,
+                                      isActive: false,
+                                      onSelectBlank: handleOpenBlankPicker,
+                                    };
+                                  }
+                                  if (!visibleQuestionIds.has(q.id)) {
+                                    return {
+                                      questionId: q.id,
+                                      number: q.number,
+                                      selectedKey: undefined,
+                                      correctKey: q.answer,
+                                      wordBank: unit.wordBank,
+                                      isReview: false,
+                                      isActive: false,
+                                      onSelectBlank: () => {},
+                                    };
+                                  }
                                   return {
                                     questionId: q.id,
                                     number: q.number,
                                     selectedKey: answers[q.id],
                                     correctKey: q.answer,
                                     wordBank: unit.wordBank,
-                                    isReview,
+                                    isReview: showResultMarks,
                                     isActive:
-                                      focusedQuestionId === q.id ||
-                                      quickPickQuestionId === q.id,
+                                      canInteractAnswer &&
+                                      (focusedQuestionId === q.id ||
+                                        quickPickQuestionId === q.id),
                                     onSelectBlank: handleOpenBlankPicker,
                                   };
                                 }
@@ -287,7 +378,7 @@ export function TokenReader({
                     );
                   })}
 
-                  {isReview && hasZh && !showAllZh && (
+                  {allowShowZh && hasZh && !showAllZh && (
                     <button
                       type="button"
                       onClick={() =>
@@ -314,513 +405,629 @@ export function TokenReader({
         </div>
       </section>
 
-      {/* Right Pane: Questions */}
-      <section className="space-y-4 lg:col-span-5 lg:max-h-[calc(100vh-14.5rem)] lg:overflow-y-auto lg:pr-1">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-[11px] text-[var(--ink-muted)]">
-          <span>
-            {unit.type === "banked_cloze"
-              ? "点击原文空格直接选词，或在下方词库点击填入当前空"
-              : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
-          </span>
-          <div className="flex items-center gap-2">
-            {unit.type === "long_reading" && !isReview && (
-              <button
-                type="button"
-                onClick={() => setTouchEliminateMode((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition ${
-                  touchEliminateMode
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                    : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Strikethrough className="h-3 w-3" />
-                <span>{touchEliminateMode ? "排除模式开" : "触屏排除"}</span>
-              </button>
-            )}
-            <span className="font-semibold text-[var(--ink)]">
-              共 {unit.questions.length} 题
-            </span>
-          </div>
-        </div>
-
-        {/* Sticky Word Bank for Banked Cloze */}
-        {unit.type === "banked_cloze" && (
-          <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-4 shadow-sm backdrop-blur lg:sticky lg:top-0 lg:z-10">
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-[var(--ink)]">
-                备选词库（A–O）
-              </span>
-              {activeBankTargetQuestion && (
-                <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
-                  点击词条填入第 {activeBankTargetQuestion.number} 空
-                </span>
-              )}
+      {/* Right Pane: Questions (hidden in Reading Mode) */}
+      {!isReadingOnly && (
+        <section className="space-y-4 lg:col-span-5 lg:max-h-[calc(100vh-14.5rem)] lg:overflow-y-auto lg:pr-1">
+          {questionsToRender.length === 0 ? (
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] px-6 py-14 text-center shadow-xs">
+              <CheckCircle2 className="h-9 w-9 text-[var(--correct)]" />
+              <p className="mt-3 text-sm font-bold text-[var(--ink)]">
+                {studyMode === "wrong"
+                  ? "本篇暂无未解决错题"
+                  : "当前暂无可展示的题目"}
+              </p>
+              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[var(--ink-muted)]">
+                {studyMode === "wrong"
+                  ? "本篇错题已全部攻克，可切换至「精学模式」或「解析模式」回顾全文。"
+                  : "请切换其他学习模式或单元继续练习。"}
+              </p>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 text-xs">
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-[11px] text-[var(--ink-muted)]">
+                <span>
+                  {isAnalysisMode
+                    ? "解析模式 · 不展示作答态，直接标出标准答案与解析定位"
+                    : studyMode === "wrong"
+                      ? "错题重考 · 仅列出本篇未解决错题，提交做对后自动标为已攻克"
+                      : unit.type === "banked_cloze"
+                        ? "点击原文空格直接选词，或在下方词库点击填入当前空"
+                        : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
+                </span>
+                <div className="flex items-center gap-2">
+                  {unit.type === "long_reading" && canInteractAnswer && (
+                    <button
+                      type="button"
+                      onClick={() => setTouchEliminateMode((v) => !v)}
+                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition ${
+                        touchEliminateMode
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                          : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      <Strikethrough className="h-3 w-3" />
+                      <span>
+                        {touchEliminateMode ? "排除模式开" : "触屏排除"}
+                      </span>
+                    </button>
+                  )}
+                  <span className="font-semibold text-[var(--ink)]">
+                    共 {questionsToRender.length} 题
+                  </span>
+                </div>
+              </div>
+
+              {/* Sticky Word Bank for Banked Cloze */}
+              {unit.type === "banked_cloze" && (
+                <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-4 shadow-sm backdrop-blur lg:sticky lg:top-0 lg:z-10">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[var(--ink)]">
+                      备选词库（A–O）
+                    </span>
+                    {activeBankTargetQuestion && (
+                      <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+                        点击词条填入第 {activeBankTargetQuestion.number} 空
+                      </span>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 text-xs">
+                    {unit.wordBank.map((item) => {
+                      const usedNums = usedBankByNumbers.get(item.key) ?? [];
+                      const used = !isAnalysisMode && usedNums.length > 0;
+                      const isSelectedForActive =
+                        !isAnalysisMode &&
+                        Boolean(activeBankTargetQuestion) &&
+                        answers[activeBankTargetQuestion!.id] === item.key;
+
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          disabled={!canInteractAnswer}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (!canInteractAnswer || !activeBankTargetQuestion)
+                              return;
+                            onSelectAnswer(
+                              activeBankTargetQuestion.id,
+                              item.key
+                            );
+                            // Auto-advance to next unanswered blank & keep inline picker synced
+                            const nextEmpty = questionsToRender.find(
+                              (q) =>
+                                q.id !== activeBankTargetQuestion.id &&
+                                !answers[q.id]
+                            );
+                            if (nextEmpty) {
+                              onFocusQuestion(nextEmpty.id);
+                              if (quickPickQuestionId) {
+                                setQuickPickQuestionId(nextEmpty.id);
+                              }
+                            } else if (quickPickQuestionId) {
+                              setQuickPickQuestionId(null);
+                            }
+                          }}
+                          className={`rounded-lg border px-2 py-1.5 text-left transition disabled:cursor-default ${
+                            isSelectedForActive
+                              ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/40"
+                              : used
+                                ? "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] opacity-75 hover:border-[var(--accent)]/40"
+                                : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/40"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="truncate">
+                              <span className="mr-1 font-bold text-[var(--accent)]">
+                                {item.key})
+                              </span>
+                              <span
+                                className={`font-reading ${used && !isSelectedForActive ? "line-through" : ""}`}
+                              >
+                                {item.text}
+                              </span>
+                            </span>
+                            {used && (
+                              <span className="shrink-0 rounded bg-white/80 px-1 text-[10px] font-semibold text-[var(--ink-muted)]">
+                                {usedNums.join(",")}
+                              </span>
+                            )}
+                          </div>
+                          {allowShowZh &&
+                            (showAllZh || isAnalysisMode || showResultMarks) &&
+                            item.zh && (
+                              <div className="mt-0.5 text-[10px] text-[var(--ink-muted)] no-underline">
+                                {item.zh}
+                              </div>
+                            )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Question Cards */}
+              {questionsToRender.map((q) => {
+                const selected = isAnalysisMode ? "" : answers[q.id] ?? "";
+                const elimList = canInteractAnswer
+                  ? eliminated[q.id] ?? []
+                  : [];
+                const isCorrect = showResultMarks && selected === q.answer;
+                const isFocused = focusedQuestionId === q.id;
+                const showItemZh =
+                  allowShowZh &&
+                  (showAllZh || isAnalysisMode || showResultMarks);
+
+                return (
+                  <div
+                    key={q.id}
+                    ref={(el) => {
+                      questionRefs.current[q.id] = el;
+                    }}
+                    onClick={() => onFocusQuestion(q.id)}
+                    className={`rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition ${
+                      isFocused
+                        ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/15"
+                        : "border-[var(--paper-border)]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2">
+                        <span
+                          className={`mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold ${
+                            showResultMarks
+                              ? isCorrect
+                                ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                                : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
+                              : isAnalysisMode
+                                ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                                : selected
+                                  ? "bg-[var(--accent)] text-white"
+                                  : "bg-[var(--paper-subtle)] text-[var(--ink)]"
+                          }`}
+                        >
+                          {q.number}
+                        </span>
+                        <div className="space-y-1">
+                          {q.prompt ? (
+                            <p className="text-sm font-medium leading-snug text-[var(--ink)]">
+                              <TokenizedText
+                                text={q.prompt}
+                                allowWordLookup={allowWordLookup}
+                                onWordClick={onWordClick}
+                              />
+                            </p>
+                          ) : (
+                            <p className="text-sm font-medium text-[var(--ink)]">
+                              第 {q.number} 空 · 请选择词库中对应字母
+                            </p>
+                          )}
+                          {showItemZh && q.promptZh && (
+                            <p className="text-xs text-[var(--ink-muted)]">
+                              {q.promptZh}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {(showResultMarks || showExplainAndLocate) && (
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {showResultMarks &&
+                            (isCorrect ? (
+                              <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
+                            ) : (
+                              <XCircle className="h-4 w-4 text-[var(--wrong)]" />
+                            ))}
+                          {showExplainAndLocate &&
+                            (q.evidenceSentenceIds?.length ?? 0) > 0 && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  locateEvidence(q.evidenceSentenceIds ?? []);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                                title="在左侧原文高亮定位句"
+                              >
+                                <Crosshair className="h-3 w-3" />
+                                定位原文
+                              </button>
+                            )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Choice Controls by Reading Type */}
+                    {unit.type === "careful_reading" && q.options && (
+                      <div className="mt-3 space-y-2">
+                        {q.options.map((opt) => {
+                          const isPicked =
+                            !isAnalysisMode && selected === opt.key;
+                          const isElim = elimList.includes(opt.key);
+                          const isRightOpt = opt.key === q.answer;
+
+                          let btnCls =
+                            "border-[var(--paper-border)] bg-[var(--paper-bg)] hover:border-[var(--accent)]/50";
+                          if (isAnalysisMode) {
+                            btnCls = isRightOpt
+                              ? "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]"
+                              : "border-[var(--paper-border)] bg-[var(--paper-bg)]";
+                          } else if (showResultMarks) {
+                            if (isRightOpt) {
+                              btnCls =
+                                "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]";
+                            } else if (isPicked && !isRightOpt) {
+                              btnCls =
+                                "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)]";
+                            } else {
+                              btnCls =
+                                "border-[var(--paper-border)] bg-[var(--paper-bg)]";
+                            }
+                          } else if (isPicked) {
+                            btnCls =
+                              "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]";
+                          }
+
+                          let badgeCls =
+                            "bg-white text-[var(--ink)] ring-1 ring-[var(--paper-border)]";
+                          if (isAnalysisMode) {
+                            if (isRightOpt) {
+                              badgeCls = "bg-[var(--correct)] text-white";
+                            }
+                          } else if (showResultMarks) {
+                            if (isRightOpt) {
+                              badgeCls = "bg-[var(--correct)] text-white";
+                            } else if (isPicked && !isRightOpt) {
+                              badgeCls = "bg-[var(--wrong)] text-white";
+                            }
+                          } else if (isPicked) {
+                            badgeCls = "bg-[var(--accent)] text-white";
+                          }
+
+                          return (
+                            <div
+                              key={opt.key}
+                              onContextMenu={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (canInteractAnswer)
+                                  onToggleEliminate(q.id, opt.key);
+                              }}
+                              className={`flex w-full items-stretch rounded-xl border transition ${btnCls}`}
+                            >
+                              <button
+                                type="button"
+                                disabled={!canInteractAnswer}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (canInteractAnswer)
+                                    onSelectAnswer(q.id, opt.key);
+                                }}
+                                className={`flex flex-1 items-start gap-2.5 px-3 py-2 text-left text-xs disabled:cursor-default ${
+                                  isElim && canInteractAnswer
+                                    ? "opacity-45 line-through"
+                                    : ""
+                                }`}
+                              >
+                                <span
+                                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${badgeCls}`}
+                                >
+                                  {opt.key}
+                                </span>
+                                <span className="flex-1 leading-relaxed">
+                                  <span className="block font-reading text-[13px]">
+                                    {opt.text}
+                                  </span>
+                                  {showItemZh && opt.zh && (
+                                    <span className="mt-0.5 block text-[11px] text-[var(--ink-muted)]">
+                                      {opt.zh}
+                                    </span>
+                                  )}
+                                </span>
+                              </button>
+                              {canInteractAnswer && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onToggleEliminate(q.id, opt.key);
+                                  }}
+                                  className={`flex shrink-0 items-center justify-center border-l border-[var(--paper-border)]/70 px-2.5 transition ${
+                                    isElim
+                                      ? "text-[var(--wrong)]"
+                                      : "text-[var(--ink-muted)]/60 hover:text-[var(--ink)]"
+                                  }`}
+                                  title={
+                                    isElim ? "取消划掉排除" : "划掉排除此选项"
+                                  }
+                                  aria-label={
+                                    isElim ? "取消划掉排除" : "划掉排除此选项"
+                                  }
+                                >
+                                  <Strikethrough className="h-3.5 w-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {unit.type === "long_reading" && (
+                      <div className="mt-3 grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
+                        {paragraphLabels.map((label) => {
+                          const isPicked =
+                            !isAnalysisMode && selected === label;
+                          const isElim = elimList.includes(label);
+                          const isRightOpt = label === q.answer;
+                          const usedByOtherNums = (
+                            usedParagraphByNumbers.get(label) ?? []
+                          ).filter((num) => num !== q.number);
+                          const usedElsewhere =
+                            !isAnalysisMode && usedByOtherNums.length > 0;
+
+                          let pillCls =
+                            "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]";
+                          if (isAnalysisMode) {
+                            pillCls = isRightOpt
+                              ? "border-[var(--correct)] bg-[var(--correct)] text-white"
+                              : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)]";
+                          } else if (showResultMarks) {
+                            if (isRightOpt) {
+                              pillCls =
+                                "border-[var(--correct)] bg-[var(--correct)] text-white";
+                            } else if (isPicked && !isRightOpt) {
+                              pillCls =
+                                "border-[var(--wrong)] bg-[var(--wrong)] text-white";
+                            } else {
+                              pillCls =
+                                "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)]";
+                            }
+                          } else if (isPicked) {
+                            pillCls =
+                              "border-[var(--accent)] bg-[var(--accent)] text-white";
+                          } else if (usedElsewhere) {
+                            pillCls =
+                              "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] hover:border-[var(--accent)]";
+                          }
+
+                          return (
+                            <button
+                              key={label}
+                              type="button"
+                              disabled={!canInteractAnswer}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (!canInteractAnswer) return;
+                                if (touchEliminateMode) {
+                                  onToggleEliminate(q.id, label);
+                                } else {
+                                  onSelectAnswer(q.id, label);
+                                }
+                              }}
+                              onContextMenu={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (canInteractAnswer) {
+                                  onToggleEliminate(q.id, label);
+                                }
+                              }}
+                              className={`relative h-8 rounded-lg border text-xs font-bold transition disabled:cursor-default sm:w-9 ${pillCls} ${
+                                isElim && canInteractAnswer
+                                  ? "opacity-35 line-through"
+                                  : ""
+                              }`}
+                              title={
+                                canInteractAnswer
+                                  ? usedElsewhere
+                                    ? `已被第 ${usedByOtherNums.join("、")} 题选用 · 左键选择 / 右键排除`
+                                    : "左键选择 · 右键划掉排除"
+                                  : undefined
+                              }
+                            >
+                              {label}
+                              {canInteractAnswer &&
+                                !isPicked &&
+                                usedElsewhere && (
+                                  <span
+                                    className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--accent)]/60"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {unit.type === "banked_cloze" && (
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        {isAnalysisMode ? (
+                          (() => {
+                            const rightWord = unit.wordBank.find(
+                              (w) => w.key === q.answer
+                            );
+                            return (
+                              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--correct)]/40 bg-[var(--correct-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--correct)]">
+                                标准答案：{q.answer}. {rightWord?.text}
+                                {rightWord?.zh ? `（${rightWord.zh}）` : ""}
+                              </span>
+                            );
+                          })()
+                        ) : (
+                          <>
+                            <select
+                              disabled={!canInteractAnswer}
+                              value={selected}
+                              onChange={(e) =>
+                                onSelectAnswer(q.id, e.target.value)
+                              }
+                              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-80"
+                            >
+                              <option value="">-- 选择词库选项 --</option>
+                              {unit.wordBank.map((w) => (
+                                <option key={w.key} value={w.key}>
+                                  {w.key}. {w.text}
+                                </option>
+                              ))}
+                            </select>
+                            {showResultMarks && (
+                              <span className="text-xs font-semibold text-[var(--correct)]">
+                                正确答案：{q.answer}.{" "}
+                                {
+                                  unit.wordBank.find((w) => w.key === q.answer)
+                                    ?.text
+                                }
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Explanation + AI Deep Explain */}
+                    {showExplainAndLocate && (
+                      <AiExplainBox
+                        paperId={paperId}
+                        unitId={unit.id}
+                        questionId={q.id}
+                        userAnswer={
+                          isAnalysisMode ? undefined : selected || undefined
+                        }
+                        staticExplanation={q.explanation}
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </>
+          )}
+        </section>
+      )}
+
+      {/* Inline Banked Cloze Quick-Picker Drawer (opens when clicking {{26}}–{{35}} in passage) */}
+      {!isReadingOnly &&
+        unit.type === "banked_cloze" &&
+        canInteractAnswer &&
+        quickPickQuestion && (
+          <div
+            role="dialog"
+            aria-label={`第 ${quickPickQuestion.number} 空快速选词`}
+            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-x-3 bottom-[4.75rem] z-40 mx-auto max-w-xl rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl ring-1 ring-black/5"
+          >
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--accent)] px-1.5 text-xs font-bold text-white">
+                  {quickPickQuestion.number}
+                </span>
+                <span className="text-xs font-semibold text-[var(--ink)]">
+                  快速选择第 {quickPickQuestion.number} 空答案
+                </span>
+                {answers[quickPickQuestion.id] && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectAnswer(quickPickQuestion.id, "")}
+                    className="rounded-md border border-[var(--paper-border)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)] hover:border-[var(--wrong)] hover:text-[var(--wrong)]"
+                  >
+                    清除已选
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => handleStepQuickPick(-1)}
+                  className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  title="上一空"
+                  aria-label="上一空"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepQuickPick(1)}
+                  className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  title="下一空"
+                  aria-label="下一空"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQuickPickQuestionId(null)}
+                  className="ml-1 rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                  aria-label="关闭快速选词"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1.5 text-xs sm:grid-cols-5">
               {unit.wordBank.map((item) => {
-                const usedNums = usedBankByNumbers.get(item.key) ?? [];
-                const used = usedNums.length > 0;
-                const isSelectedForActive =
-                  activeBankTargetQuestion &&
-                  answers[activeBankTargetQuestion.id] === item.key;
+                const isCurrent = answers[quickPickQuestion.id] === item.key;
+                const usedNums = (
+                  usedBankByNumbers.get(item.key) ?? []
+                ).filter((num) => num !== quickPickQuestion.number);
+                const usedElsewhere = usedNums.length > 0;
 
                 return (
                   <button
                     key={item.key}
                     type="button"
-                    disabled={isReview}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (!activeBankTargetQuestion) return;
-                      onSelectAnswer(activeBankTargetQuestion.id, item.key);
-                      // Auto-advance to next unanswered blank & keep inline picker synced
-                      const nextEmpty = unit.questions.find(
-                        (q) =>
-                          q.id !== activeBankTargetQuestion.id && !answers[q.id]
+                    onClick={() => {
+                      onSelectAnswer(quickPickQuestion.id, item.key);
+                      const idx = questionsToRender.findIndex(
+                        (q) => q.id === quickPickQuestion.id
                       );
-                      if (nextEmpty) {
-                        onFocusQuestion(nextEmpty.id);
-                        if (quickPickQuestionId) {
-                          setQuickPickQuestionId(nextEmpty.id);
-                        }
-                      } else if (quickPickQuestionId) {
+                      const nextQ =
+                        questionsToRender
+                          .slice(idx + 1)
+                          .find((q) => !answers[q.id]) ??
+                        questionsToRender[idx + 1];
+                      if (nextQ) {
+                        setQuickPickQuestionId(nextQ.id);
+                        onFocusQuestion(nextQ.id);
+                      } else {
                         setQuickPickQuestionId(null);
                       }
                     }}
-                    className={`rounded-lg border px-2 py-1.5 text-left transition disabled:cursor-default ${
-                      isSelectedForActive
-                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/40"
-                        : used
-                          ? "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] opacity-75 hover:border-[var(--accent)]/40"
-                          : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/40"
+                    className={`rounded-lg border px-2 py-1.5 text-left transition ${
+                      isCurrent
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                        : usedElsewhere
+                          ? "border-[var(--paper-border)] bg-[var(--paper-subtle)] text-[var(--ink-muted)] opacity-70 hover:border-[var(--accent)]/50"
+                          : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span className="truncate">
-                        <span className="mr-1 font-bold text-[var(--accent)]">
+                        <span
+                          className={`mr-1 font-bold ${
+                            isCurrent ? "text-white" : "text-[var(--accent)]"
+                          }`}
+                        >
                           {item.key})
                         </span>
                         <span
-                          className={`font-reading ${used && !isSelectedForActive ? "line-through" : ""}`}
+                          className={`font-reading ${usedElsewhere && !isCurrent ? "line-through" : ""}`}
                         >
                           {item.text}
                         </span>
                       </span>
-                      {used && (
-                        <span className="shrink-0 rounded bg-white/80 px-1 text-[10px] font-semibold text-[var(--ink-muted)]">
-                          {usedNums.join(",")}
+                      {usedElsewhere && (
+                        <span className="shrink-0 text-[10px] opacity-75">
+                          {usedNums[0]}
                         </span>
                       )}
                     </div>
-                    {isReview && item.zh && (
-                      <div className="mt-0.5 text-[10px] text-[var(--ink-muted)] no-underline">
-                        {item.zh}
-                      </div>
-                    )}
                   </button>
                 );
               })}
             </div>
           </div>
         )}
-
-        {/* Question Cards */}
-        {unit.questions.map((q) => {
-          const selected = answers[q.id] ?? "";
-          const elimList = eliminated[q.id] ?? [];
-          const isCorrect = selected === q.answer;
-          const isFocused = focusedQuestionId === q.id;
-
-          return (
-            <div
-              key={q.id}
-              ref={(el) => {
-                questionRefs.current[q.id] = el;
-              }}
-              onClick={() => onFocusQuestion(q.id)}
-              className={`rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition ${
-                isFocused
-                  ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/15"
-                  : "border-[var(--paper-border)]"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2">
-                  <span
-                    className={`mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold ${
-                      isReview
-                        ? isCorrect
-                          ? "bg-[var(--correct-soft)] text-[var(--correct)]"
-                          : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
-                        : selected
-                          ? "bg-[var(--accent)] text-white"
-                          : "bg-[var(--paper-subtle)] text-[var(--ink)]"
-                    }`}
-                  >
-                    {q.number}
-                  </span>
-                  <div className="space-y-1">
-                    {q.prompt ? (
-                      <p className="text-sm font-medium leading-snug text-[var(--ink)]">
-                        <TokenizedText
-                          text={q.prompt}
-                          allowWordLookup={allowWordLookup}
-                          onWordClick={onWordClick}
-                        />
-                      </p>
-                    ) : (
-                      <p className="text-sm font-medium text-[var(--ink)]">
-                        第 {q.number} 空 · 请选择词库中对应字母
-                      </p>
-                    )}
-                    {isReview && q.promptZh && (
-                      <p className="text-xs text-[var(--ink-muted)]">
-                        {q.promptZh}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {isReview && (
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    {isCorrect ? (
-                      <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
-                    ) : (
-                      <XCircle className="h-4 w-4 text-[var(--wrong)]" />
-                    )}
-                    {(q.evidenceSentenceIds?.length ?? 0) > 0 && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          locateEvidence(q.evidenceSentenceIds ?? []);
-                        }}
-                        className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
-                        title="在左侧原文高亮定位句"
-                      >
-                        <Crosshair className="h-3 w-3" />
-                        定位原文
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Choice Controls by Reading Type */}
-              {unit.type === "careful_reading" && q.options && (
-                <div className="mt-3 space-y-2">
-                  {q.options.map((opt) => {
-                    const isPicked = selected === opt.key;
-                    const isElim = elimList.includes(opt.key);
-                    const isRightOpt = opt.key === q.answer;
-
-                    let btnCls =
-                      "border-[var(--paper-border)] bg-[var(--paper-bg)] hover:border-[var(--accent)]/50";
-                    if (isReview) {
-                      if (isRightOpt) {
-                        btnCls =
-                          "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]";
-                      } else if (isPicked && !isRightOpt) {
-                        btnCls =
-                          "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)]";
-                      }
-                    } else if (isPicked) {
-                      btnCls =
-                        "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]";
-                    }
-
-                    return (
-                      <div
-                        key={opt.key}
-                        onContextMenu={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          if (!isReview) onToggleEliminate(q.id, opt.key);
-                        }}
-                        className={`flex w-full items-stretch rounded-xl border transition ${btnCls}`}
-                      >
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (!isReview) onSelectAnswer(q.id, opt.key);
-                          }}
-                          className={`flex flex-1 items-start gap-2.5 px-3 py-2 text-left text-xs ${
-                            isElim && !isReview ? "opacity-45 line-through" : ""
-                          }`}
-                        >
-                          <span
-                            className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-                              isPicked
-                                ? "bg-[var(--accent)] text-white"
-                                : "bg-white text-[var(--ink)] ring-1 ring-[var(--paper-border)]"
-                            }`}
-                          >
-                            {opt.key}
-                          </span>
-                          <span className="flex-1 leading-relaxed">
-                            <span className="block font-reading text-[13px]">
-                              {opt.text}
-                            </span>
-                            {isReview && opt.zh && (
-                              <span className="mt-0.5 block text-[11px] text-[var(--ink-muted)]">
-                                {opt.zh}
-                              </span>
-                            )}
-                          </span>
-                        </button>
-                        {!isReview && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onToggleEliminate(q.id, opt.key);
-                            }}
-                            className={`flex shrink-0 items-center justify-center border-l border-[var(--paper-border)]/70 px-2.5 transition ${
-                              isElim
-                                ? "text-[var(--wrong)]"
-                                : "text-[var(--ink-muted)]/60 hover:text-[var(--ink)]"
-                            }`}
-                            title={isElim ? "取消划掉排除" : "划掉排除此选项"}
-                            aria-label={isElim ? "取消划掉排除" : "划掉排除此选项"}
-                          >
-                            <Strikethrough className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {unit.type === "long_reading" && (
-                <div className="mt-3 grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
-                  {paragraphLabels.map((label) => {
-                    const isPicked = selected === label;
-                    const isElim = elimList.includes(label);
-                    const isRightOpt = label === q.answer;
-                    const usedByOtherNums = (
-                      usedParagraphByNumbers.get(label) ?? []
-                    ).filter((num) => num !== q.number);
-                    const usedElsewhere = usedByOtherNums.length > 0;
-
-                    let pillCls =
-                      "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]";
-                    if (isReview) {
-                      if (isRightOpt) {
-                        pillCls =
-                          "border-[var(--correct)] bg-[var(--correct)] text-white";
-                      } else if (isPicked && !isRightOpt) {
-                        pillCls =
-                          "border-[var(--wrong)] bg-[var(--wrong)] text-white";
-                      }
-                    } else if (isPicked) {
-                      pillCls =
-                        "border-[var(--accent)] bg-[var(--accent)] text-white";
-                    } else if (usedElsewhere) {
-                      pillCls =
-                        "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] hover:border-[var(--accent)]";
-                    }
-
-                    return (
-                      <button
-                        key={label}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (isReview) return;
-                          if (touchEliminateMode) {
-                            onToggleEliminate(q.id, label);
-                          } else {
-                            onSelectAnswer(q.id, label);
-                          }
-                        }}
-                        onContextMenu={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          onToggleEliminate(q.id, label);
-                        }}
-                        className={`relative h-8 rounded-lg border text-xs font-bold transition sm:w-9 ${pillCls} ${
-                          isElim && !isReview ? "opacity-35 line-through" : ""
-                        }`}
-                        title={
-                          usedElsewhere
-                            ? `已被第 ${usedByOtherNums.join("、")} 题选用 · 左键选择 / 右键排除`
-                            : "左键选择 · 右键划掉排除"
-                        }
-                      >
-                        {label}
-                        {!isReview && !isPicked && usedElsewhere && (
-                          <span
-                            className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--accent)]/60"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {unit.type === "banked_cloze" && (
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <select
-                    disabled={isReview}
-                    value={selected}
-                    onChange={(e) => onSelectAnswer(q.id, e.target.value)}
-                    className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-80"
-                  >
-                    <option value="">-- 选择词库选项 --</option>
-                    {unit.wordBank.map((w) => (
-                      <option key={w.key} value={w.key}>
-                        {w.key}. {w.text}
-                      </option>
-                    ))}
-                  </select>
-                  {isReview && (
-                    <span className="text-xs font-semibold text-[var(--correct)]">
-                      正确答案：{q.answer}.{" "}
-                      {unit.wordBank.find((w) => w.key === q.answer)?.text}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {/* Review Explanation + AI Deep Explain */}
-              {isReview && (
-                <AiExplainBox
-                  paperId={paperId}
-                  unitId={unit.id}
-                  questionId={q.id}
-                  userAnswer={selected || undefined}
-                  staticExplanation={q.explanation}
-                />
-              )}
-            </div>
-          );
-        })}
-      </section>
-
-      {/* Inline Banked Cloze Quick-Picker Drawer (opens when clicking {{26}}–{{35}} in passage) */}
-      {unit.type === "banked_cloze" && !isReview && quickPickQuestion && (
-        <div
-          role="dialog"
-          aria-label={`第 ${quickPickQuestion.number} 空快速选词`}
-          onClick={(e) => e.stopPropagation()}
-          className="fixed inset-x-3 bottom-[4.75rem] z-40 mx-auto max-w-xl rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl ring-1 ring-black/5"
-        >
-          <div className="mb-2.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--accent)] px-1.5 text-xs font-bold text-white">
-                {quickPickQuestion.number}
-              </span>
-              <span className="text-xs font-semibold text-[var(--ink)]">
-                快速选择第 {quickPickQuestion.number} 空答案
-              </span>
-              {answers[quickPickQuestion.id] && (
-                <button
-                  type="button"
-                  onClick={() => onSelectAnswer(quickPickQuestion.id, "")}
-                  className="rounded-md border border-[var(--paper-border)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)] hover:border-[var(--wrong)] hover:text-[var(--wrong)]"
-                >
-                  清除已选
-                </button>
-              )}
-            </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => handleStepQuickPick(-1)}
-                className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                title="上一空"
-                aria-label="上一空"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleStepQuickPick(1)}
-                className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                title="下一空"
-                aria-label="下一空"
-              >
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setQuickPickQuestionId(null)}
-                className="ml-1 rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-                aria-label="关闭快速选词"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-1.5 text-xs sm:grid-cols-5">
-            {unit.wordBank.map((item) => {
-              const isCurrent = answers[quickPickQuestion.id] === item.key;
-              const usedNums = (usedBankByNumbers.get(item.key) ?? []).filter(
-                (num) => num !== quickPickQuestion.number
-              );
-              const usedElsewhere = usedNums.length > 0;
-
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => {
-                    onSelectAnswer(quickPickQuestion.id, item.key);
-                    const idx = unit.questions.findIndex(
-                      (q) => q.id === quickPickQuestion.id
-                    );
-                    const nextQ =
-                      unit.questions
-                        .slice(idx + 1)
-                        .find((q) => !answers[q.id]) ??
-                      unit.questions[idx + 1];
-                    if (nextQ) {
-                      setQuickPickQuestionId(nextQ.id);
-                      onFocusQuestion(nextQ.id);
-                    } else {
-                      setQuickPickQuestionId(null);
-                    }
-                  }}
-                  className={`rounded-lg border px-2 py-1.5 text-left transition ${
-                    isCurrent
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                      : usedElsewhere
-                        ? "border-[var(--paper-border)] bg-[var(--paper-subtle)] text-[var(--ink-muted)] opacity-70 hover:border-[var(--accent)]/50"
-                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="truncate">
-                      <span
-                        className={`mr-1 font-bold ${
-                          isCurrent ? "text-white" : "text-[var(--accent)]"
-                        }`}
-                      >
-                        {item.key})
-                      </span>
-                      <span
-                        className={`font-reading ${usedElsewhere && !isCurrent ? "line-through" : ""}`}
-                      >
-                        {item.text}
-                      </span>
-                    </span>
-                    {usedElsewhere && (
-                      <span className="shrink-0 text-[10px] opacity-75">
-                        {usedNums[0]}
-                      </span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
