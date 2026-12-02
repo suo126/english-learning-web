@@ -28,18 +28,21 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
     {
       href: "/",
       label: "首页 / 卷库",
+      shortLabel: "卷库",
       icon: Library,
       active: pathname === "/",
     },
     {
       href: `/practice/${recentPaperId}`,
       label: "刷题台",
+      shortLabel: "刷题",
       icon: BookOpenCheck,
       active: pathname.startsWith("/practice"),
     },
     {
       href: "/review",
       label: "错题与生词本",
+      shortLabel: "错题本",
       icon: BookmarkCheck,
       active: pathname.startsWith("/review"),
     },
@@ -47,36 +50,40 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--paper-border)] bg-[var(--paper-bg)]/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-bold text-white shadow-xs">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2 group">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-bold text-white shadow-xs">
             C4
           </span>
-          <div className="leading-tight">
+          <div className="leading-tight whitespace-nowrap">
             <div className="text-sm font-semibold tracking-tight text-[var(--ink)]">
               CET-4 Studio
             </div>
             <div className="hidden text-[11px] text-[var(--ink-muted)] sm:block">
-              本地四级刷题与精读台
+              四级真题刷题与精读台
             </div>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2" aria-label="主导航">
+        <nav
+          className="flex shrink-0 items-center gap-1 sm:gap-2"
+          aria-label="主导航"
+        >
           {items.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-3 sm:text-sm ${
                   item.active
                     ? "bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20"
                     : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="sm:hidden">{item.shortLabel}</span>
+                <span className="hidden sm:inline">{item.label}</span>
               </Link>
             );
           })}

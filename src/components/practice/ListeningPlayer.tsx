@@ -408,8 +408,8 @@ export function ListeningPlayer({
         />
       )}
 
-      {/* Audio Control Bar */}
-      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+      {/* Audio Control Bar (sticky so controls stay reachable while scrolling questions) */}
+      <section className="sticky top-14 z-20 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-3.5 shadow-sm backdrop-blur sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -536,7 +536,7 @@ export function ListeningPlayer({
         {/* Transport & Progress Bar */}
         {hasAudio && (
           <>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -569,7 +569,7 @@ export function ListeningPlayer({
           </div>
 
           {/* Scrubber with optional A-B visual range */}
-          <div className="relative flex flex-1 items-center gap-3 min-w-[200px]">
+          <div className="relative flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
             <span className="w-10 text-right font-mono text-xs text-[var(--ink-muted)]">
               {formatSec(relativeSec)}
             </span>

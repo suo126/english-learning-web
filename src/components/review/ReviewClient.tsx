@@ -64,7 +64,8 @@ export function ReviewClient({
   );
   const [savedNoticeId, setSavedNoticeId] = useState<number | null>(null);
 
-  // Quick manual add vocab
+  // Quick manual add vocab (collapsible so mobile vocab list starts cleanly)
+  const [showAddVocabForm, setShowAddVocabForm] = useState(false);
   const [newWord, setNewWord] = useState("");
   const [newMeaning, setNewMeaning] = useState("");
   const [newContext, setNewContext] = useState("");
@@ -591,68 +592,84 @@ export function ReviewClient({
       {/* Vocab Book Tab */}
       {tab === "vocab" && (
         <div className="space-y-4">
-          {/* Quick manual add */}
-          <form
-            onSubmit={handleAddVocab}
-            className="grid gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:grid-cols-12"
-          >
-            <input
-              type="text"
-              required
-              value={newWord}
-              onChange={(e) => setNewWord(e.target.value)}
-              placeholder="英文单词（如 resilient）"
-              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-3"
-            />
-            <input
-              type="text"
-              required
-              value={newMeaning}
-              onChange={(e) => setNewMeaning(e.target.value)}
-              placeholder="中文释义"
-              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-3"
-            />
-            <input
-              type="text"
-              value={newContext}
-              onChange={(e) => setNewContext(e.target.value)}
-              placeholder="原文例句（可选）"
-              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-4"
-            />
+          {/* Compact Search + Collapsible Manual Add Toggle */}
+          <div className="flex flex-wrap items-center gap-2">
+            {vocabs.length > 0 && (
+              <div className="relative flex-1 min-w-[200px]">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+                <input
+                  type="text"
+                  value={vocabSearch}
+                  onChange={(e) => {
+                    setVocabSearch(e.target.value);
+                    setVocabVisibleLimit(20);
+                  }}
+                  placeholder="搜索生词、释义或例句..."
+                  className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] py-2 pl-8 pr-8 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                />
+                {vocabSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setVocabSearch("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    aria-label="清空生词搜索"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
             <button
-              type="submit"
-              disabled={addingVocab}
-              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50 sm:col-span-2"
+              type="button"
+              onClick={() => setShowAddVocabForm((v) => !v)}
+              className={`inline-flex items-center gap-1 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                showAddVocabForm
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              }`}
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>手动添加</span>
+              <span>{showAddVocabForm ? "收起添加表单" : "手动添加生词"}</span>
             </button>
-          </form>
+          </div>
 
-          {vocabs.length > 0 && (
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+          {showAddVocabForm && (
+            <form
+              onSubmit={handleAddVocab}
+              className="grid gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:grid-cols-12"
+            >
               <input
                 type="text"
-                value={vocabSearch}
-                onChange={(e) => {
-                  setVocabSearch(e.target.value);
-                  setVocabVisibleLimit(20);
-                }}
-                placeholder="搜索生词、释义或例句..."
-                className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] py-2 pl-8 pr-8 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                required
+                value={newWord}
+                onChange={(e) => setNewWord(e.target.value)}
+                placeholder="英文单词（如 resilient）"
+                className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-3"
               />
-              {vocabSearch && (
-                <button
-                  type="button"
-                  onClick={() => setVocabSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                  aria-label="清空生词搜索"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+              <input
+                type="text"
+                required
+                value={newMeaning}
+                onChange={(e) => setNewMeaning(e.target.value)}
+                placeholder="中文释义"
+                className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-3"
+              />
+              <input
+                type="text"
+                value={newContext}
+                onChange={(e) => setNewContext(e.target.value)}
+                placeholder="原文例句（可选）"
+                className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-4"
+              />
+              <button
+                type="submit"
+                disabled={addingVocab}
+                className="inline-flex items-center justify-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50 sm:col-span-2"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>确认添加</span>
+              </button>
+            </form>
           )}
 
           {filteredVocabs.length === 0 ? (
@@ -683,10 +700,11 @@ export function ReviewClient({
                             <button
                               type="button"
                               onClick={() => speakWord(v.word)}
-                              className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
+                              className="rounded-lg p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
                               title="朗读发音"
+                              aria-label="朗读发音"
                             >
-                              <Volume2 className="h-3.5 w-3.5" />
+                              <Volume2 className="h-4 w-4" />
                             </button>
                           </div>
 
@@ -694,7 +712,7 @@ export function ReviewClient({
                             <button
                               type="button"
                               onClick={() => handleToggleVocabMastered(v)}
-                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
                                 v.mastered
                                   ? "bg-[var(--correct-soft)] text-[var(--correct)]"
                                   : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--correct)]"
@@ -705,10 +723,11 @@ export function ReviewClient({
                             <button
                               type="button"
                               onClick={() => handleDeleteVocab(v.id)}
-                              className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
+                              className="rounded-lg p-2 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
                               title="删除生词"
+                              aria-label="删除生词"
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
+                              <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
                         </div>
