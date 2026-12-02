@@ -26,6 +26,82 @@ export interface AiGenerateResult {
   error?: string;
 }
 
+export interface RawChatResult {
+  configured: boolean;
+  model: string;
+  content: string | null;
+  error?: string;
+}
+
+export async function chatCompletionRaw(params: {
+  systemPrompt: string;
+  userPrompt: string;
+  responseFormatJson?: boolean;
+  temperature?: number;
+  maxTokens?: number;
+}): Promise<RawChatResult> {
+  const config = getLlmConfig();
+  if (!config) {
+    return {
+      configured: false,
+      model: "",
+      content: null,
+      error:
+        "尚未配置 LLM_API_KEY。请在 apps/cet4-studio/.env.local 中填写 LLM_BASE_URL、LLM_API_KEY 与 LLM_MODEL 后重启服务即可启用 AI 精讲。",
+    };
+  }
+
+  const res = await fetch(`${config.baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${config.apiKey}`,
+    },
+    body: JSON.stringify({
+      model: config.model,
+      temperature: params.temperature ?? 0.25,
+      ...(params.maxTokens ? { max_tokens: params.maxTokens } : {}),
+      ...(params.responseFormatJson
+        ? { response_format: { type: "json_object" } }
+        : {}),
+      messages: [
+        { role: "system", content: params.systemPrompt },
+        { role: "user", content: params.userPrompt },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    return {
+      configured: true,
+      model: config.model,
+      content: null,
+      error: `LLM 请求失败 (${res.status}): ${body.slice(0, 200)}`,
+    };
+  }
+
+  const data = (await res.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  const content = data.choices?.[0]?.message?.content?.trim() ?? "";
+
+  if (!content) {
+    return {
+      configured: true,
+      model: config.model,
+      content: null,
+      error: "LLM 返回为空内容。",
+    };
+  }
+
+  return {
+    configured: true,
+    model: config.model,
+    content,
+  };
+}
+
 export async function getCachedOrChatCompletion(params: {
   cacheKey: string;
   kind:

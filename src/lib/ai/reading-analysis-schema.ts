@@ -1,53 +1,115 @@
 import { z } from "zod";
 
-export const ReadingPolaritySchema = z.enum([
-  "positive",
-  "negative",
-  "contrast",
-  "neutral",
-]);
+const looseStr = z.preprocess(
+  (v) =>
+    v === null || v === undefined
+      ? ""
+      : Array.isArray(v)
+        ? v
+            .map((x) => (x == null ? "" : String(x).trim()))
+            .filter(Boolean)
+            .join(" ")
+        : String(v),
+  z.string()
+);
+
+const looseOptStr = z.preprocess(
+  (v) => {
+    if (v === null || v === undefined) return undefined;
+    const s = Array.isArray(v)
+      ? v
+          .map((x) => (x == null ? "" : String(x).trim()))
+          .filter(Boolean)
+          .join(" ")
+      : String(v).trim();
+    return s || undefined;
+  },
+  z.string().optional()
+);
+
+const looseStrArr = z.preprocess(
+  (v) => {
+    if (v === null || v === undefined) return [];
+    if (Array.isArray(v)) {
+      return v
+        .map((x) => (x == null ? "" : String(x).trim()))
+        .filter(Boolean);
+    }
+    if (typeof v === "string" && v.trim()) return [v.trim()];
+    return [];
+  },
+  z.array(z.string())
+);
+
+export const ReadingPolaritySchema = z.preprocess(
+  (v) =>
+    typeof v === "string" &&
+    ["positive", "negative", "contrast", "neutral"].includes(v.trim().toLowerCase())
+      ? v.trim().toLowerCase()
+      : "neutral",
+  z.enum(["positive", "negative", "contrast", "neutral"])
+);
 
 export type ReadingPolarity = z.infer<typeof ReadingPolaritySchema>;
 
-export const ReadingOptionPolaritySchema = z.enum([
-  "positive",
-  "negative",
-  "neutral",
-]);
+export const ReadingOptionPolaritySchema = z.preprocess(
+  (v) =>
+    typeof v === "string" &&
+    ["positive", "negative", "neutral"].includes(v.trim().toLowerCase())
+      ? v.trim().toLowerCase()
+      : "neutral",
+  z.enum(["positive", "negative", "neutral"])
+);
 
 export type ReadingOptionPolarity = z.infer<typeof ReadingOptionPolaritySchema>;
 
 export const ReadingReferentSchema = z.object({
   /** Exact token or short phrase in the sentence, e.g. "it", "this", "that drop", "the move" */
-  pronoun: z.string().min(1),
+  pronoun: looseStr.pipe(z.string().min(1)),
   /** Concrete Chinese/English explanation of what it refers to */
-  refersTo: z.string().min(1),
+  refersTo: looseStr.pipe(z.string().min(1)),
   /** Optional target sentence.id in the passage to jump back and highlight */
-  targetSentenceId: z.string().optional(),
+  targetSentenceId: looseOptStr,
 });
+
+const cleanReferentsArr = z.preprocess(
+  (v) =>
+    Array.isArray(v)
+      ? v.filter(
+          (item) =>
+            item &&
+            typeof item === "object" &&
+            typeof (item as { pronoun?: unknown }).pronoun === "string" &&
+            (item as { pronoun: string }).pronoun.trim().length > 0 &&
+            typeof (item as { refersTo?: unknown }).refersTo === "string" &&
+            (item as { refersTo: string }).refersTo.trim().length > 0
+        )
+      : [],
+  z.array(ReadingReferentSchema)
+);
 
 export type ReadingReferent = z.infer<typeof ReadingReferentSchema>;
 
 export const ReadingSentenceAnatomySchema = z.object({
-  sentenceId: z.string().min(1),
+  sentenceId: z.coerce.string().min(1),
   /** Exact contiguous English substring(s) forming the core subject */
-  subject: z.string().default(""),
+  subject: looseStr.default(""),
   /** Exact contiguous English substring(s) forming the core predicate verb phrase */
-  predicate: z.string().default(""),
+  predicate: looseStr.default(""),
   /** Exact contiguous English substring(s) forming the core object / complement */
-  object: z.string().default(""),
+  object: looseStr.default(""),
   /** Optional modifier / parenthetical clauses to visually dim */
-  modifiers: z.array(z.string()).default([]),
+  modifiers: looseStrArr.default([]),
   /** Explicit contrast or implicit negative trigger words in the sentence */
-  turnWords: z.array(z.string()).default([]),
+  turnWords: looseStrArr.default([]),
   /** Semantic polarity of the sentence */
   polarity: ReadingPolaritySchema.default("neutral"),
   /** Short Chinese polarity/tone note */
-  polarityNote: z.string().default(""),
+  polarityNote: looseStr.default(""),
   /** Empty-subject / pronoun referents in this sentence */
-  referents: z.array(ReadingReferentSchema).default([]),
+  referents: cleanReferentsArr.default([]),
   /** One-line plain Chinese summary of the sentence backbone */
-  backboneZh: z.string().default(""),
+  backboneZh: looseStr.default(""),
 });
 
 export type ReadingSentenceAnatomy = z.infer<typeof ReadingSentenceAnatomySchema>;
@@ -86,19 +148,22 @@ export type ReadingDistractor = z.infer<typeof ReadingDistractorSchema>;
 // V2 Coach Analysis Primitives (砍废话·串词珠 + 红绿信号灯 + 靶向错因复盘)
 // ---------------------------------------------------------------------------
 
-export const ReadingWordBeadTypeSchema = z.enum([
-  "normal",
-  "vocab_blank",
-  "green_light",
-  "red_light",
-  "yellow_light",
-]);
+export const ReadingWordBeadTypeSchema = z.preprocess(
+  (v) =>
+    typeof v === "string" &&
+    ["normal", "vocab_blank", "green_light", "red_light", "yellow_light"].includes(
+      v.trim().toLowerCase()
+    )
+      ? v.trim().toLowerCase()
+      : "normal",
+  z.enum(["normal", "vocab_blank", "green_light", "red_light", "yellow_light"])
+);
 
 export type ReadingWordBeadType = z.infer<typeof ReadingWordBeadTypeSchema>;
 
 export const ReadingWordBeadSchema = z.object({
   text: z.string().min(1),
-  zh: z.string().default(""),
+  zh: looseStr.default(""),
   type: ReadingWordBeadTypeSchema.default("normal"),
 });
 
@@ -106,21 +171,21 @@ export type ReadingWordBead = z.infer<typeof ReadingWordBeadSchema>;
 
 export const ReadingCutFluffItemSchema = z.object({
   text: z.string().min(1),
-  reason: z.string().default("修饰废话，考场跳过"),
+  reason: looseStr.default("修饰废话，考场跳过"),
 });
 
 export type ReadingCutFluffItem = z.infer<typeof ReadingCutFluffItemSchema>;
 
 export const ReadingOptionCoachAnalysisSchema = z.object({
   label: z.string().min(1),
-  optionZh: z.string().default(""),
+  optionZh: looseStr.default(""),
   polarity: ReadingOptionPolaritySchema.default("neutral"),
-  trapTags: z.array(z.string()).default([]),
+  trapTags: looseStrArr.default([]),
   isCorrect: z.boolean().default(false),
   /** Required for distractors: second-person psychological diagnosis of why a student picked it */
-  whyPickedPsych: z.string().default(""),
+  whyPickedPsych: looseStr.default(""),
   /** Required for distractors: one-sentence kill takeaway */
-  oneLineKill: z.string().default(""),
+  oneLineKill: looseStr.default(""),
 });
 
 export type ReadingOptionCoachAnalysis = z.infer<
@@ -130,7 +195,7 @@ export type ReadingOptionCoachAnalysis = z.infer<
 export const ReadingParaphrasePairSchema = z.object({
   original: z.string().min(1),
   optionText: z.string().min(1),
-  meaningZh: z.string().default(""),
+  meaningZh: looseStr.default(""),
 });
 
 export type ReadingParaphrasePair = z.infer<typeof ReadingParaphrasePairSchema>;
