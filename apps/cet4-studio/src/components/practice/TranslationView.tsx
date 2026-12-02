@@ -1,10 +1,12 @@
 "use client";
 
-import { Languages, Sparkles } from "lucide-react";
+import { Languages } from "lucide-react";
 import type { TranslationSection } from "@/lib/schema/paper";
+import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface TranslationViewProps {
+  paperId: string;
   section: TranslationSection;
   isReview: boolean;
   isExamMode: boolean;
@@ -14,6 +16,7 @@ interface TranslationViewProps {
 }
 
 export function TranslationView({
+  paperId,
   section,
   isReview,
   isExamMode,
@@ -70,8 +73,16 @@ export function TranslationView({
           参考译文与逐句拆解
         </h3>
 
+        <SubjectiveGradePanel
+          paperId={paperId}
+          kind="translation"
+          text={value}
+          disabled={isExamMode && !isReview}
+          onWordClick={onWordClick}
+        />
+
         {!isReview ? (
-          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-6 text-center text-xs text-[var(--ink-muted)]">
+          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">
             交卷或切换至「复盘态」后，将展示完整参考译文与逐句断句/重难点讲解。
           </div>
         ) : (
@@ -91,7 +102,7 @@ export function TranslationView({
               </div>
             ) : (
               <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                本篇真题未附带固定参考译文。建议按句拆解主谓宾与时态（注意中国文化高频词与非谓语衔接），完成草稿后对照复盘。
+                本篇真题未附带固定参考译文。可直接使用上方 15 分制智能批改检查信息完整度、从句句式与表达规范。
               </div>
             )}
 
@@ -124,13 +135,6 @@ export function TranslationView({
                 ))}
               </div>
             )}
-
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-              <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                翻译复盘提示：草稿已自动保存在本地，后续可一键接入四级翻译 15 分制 AI 批改与地道表达润色。
-              </span>
-            </div>
           </div>
         )}
       </section>

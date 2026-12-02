@@ -813,6 +813,7 @@ export function PracticeWorkspace({
 
       {activePart === "writing" && paper.parts.writing && (
         <WritingView
+          paperId={paper.id}
           section={paper.parts.writing}
           isReview={isReview}
           isExamMode={isExamMode}
@@ -824,6 +825,7 @@ export function PracticeWorkspace({
 
       {activePart === "translation" && paper.parts.translation && (
         <TranslationView
+          paperId={paper.id}
           section={paper.parts.translation}
           isReview={isReview}
           isExamMode={isExamMode}
