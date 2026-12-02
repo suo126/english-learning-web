@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2024-12-3",
+  "examType": "cet4",
+  "title": "2024年12月英语四级真题 · 第 3 套",
+  "year": 2024,
+  "month": 12,
+  "setNumber": 3,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2024年12月",
+    "第3套",
+    "阅读专练"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on how the students can contribute to a green campus. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "accurate"
+            },
+            {
+              "key": "B",
+              "text": "allow"
+            },
+            {
+              "key": "C",
+              "text": "artificial"
+            },
+            {
+              "key": "D",
+              "text": "cheating"
+            },
+            {
+              "key": "E",
+              "text": "deserted"
+            },
+            {
+              "key": "F",
+              "text": "establish"
+            },
+            {
+              "key": "G",
+              "text": "extremely"
+            },
+            {
+              "key": "H",
+              "text": "immediately"
+            },
+            {
+              "key": "I",
+              "text": "incorrectly"
+            },
+            {
+              "key": "J",
+              "text": "normal"
+            },
+            {
+              "key": "K",
+              "text": "observed"
+            },
+            {
+              "key": "L",
+              "text": "passed"
+            },
+            {
+              "key": "M",
+              "text": "reminding"
+            },
+            {
+              "key": "N",
+              "text": "reparable"
+            },
+            {
+              "key": "O",
+              "text": "resolve"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Super realistic masks are made from flexible materials such as silicone and are designed to imitate real human face—down to every last detail."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "In a study by the Universities of York and Kyoto, researchers asked participants to look at pairs of photographs and decide which showed a {{26}} face and which showed a person wearing a mask."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Surprisingly, participants made the wrong call in one-in-five cases."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "The 20% error rate {{27}} in the study likely underestimates the extent to which people would struggle to tell an {{28}} face from the real thing outside of the lab."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "The researchers collected data from participants from both the UK and Japan to {{29}} any differences according to race."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "When trial participants were asked to choose between photographs of faces of a different race from theirs, response times were slower and selections were 5% less {{30}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p6",
+              "sentences": [
+                {
+                  "id": "r-a-p6-s1",
+                  "en": "There are now dozens of criminal cases in which offenders have {{31}} themselves off as people of a different age, race or gender, sending police investigations down the wrong path."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p7",
+              "sentences": [
+                {
+                  "id": "r-a-p7-s1",
+                  "en": "In one recent case, an international gang used an {{32}} realistic mask to pose as a French minister, {{33}} business executives out of millions of pounds."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p8",
+              "sentences": [
+                {
+                  "id": "r-a-p8-s1",
+                  "en": "Dr Jet Sanders, who worked on the study while a PhD student at the University of York, said: \"Failure to detect synthetic faces may have important implications for security and crime prevention as super realistic masks may {{34}} the key characteristics of a person's appearance to be {{35}} identified.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "J"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "K"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "C"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "F"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "A"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "L"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "G"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "D"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "B"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "I"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Stop thinking and start doing",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Most people have a dream in life, a vision of who or what they'd like to be in the future."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "At a minimum, everyone has interests and values that determine what they want out of their lives."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Even so, trying to set achievable goals that you'll work for over the course of many years can be extremely challenging."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "It can be hard to know where to even begin, and the things you hope to achieve may seem impossible."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "But, if you're well prepared you may be able to set goals for your life that are just as fulfilling to work toward as to achieve."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "We all have goals that we want to achieve in our lives."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "These goals may include learning a new language, eating healthier and losing weight, becoming a better parent, saving more money, and so on."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "It can be easy to assume that the gap between where you are now and where you want to be in the future is caused by a lack of knowledge."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "This is why we buy courses on how to start a business or how to lose weight fast or how to learn a new language in three months."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "We assume that if we knew about a better strategy, then we would get better results."
+                },
+                {
+                  "id": "r-b-pB-s6",
+                  "en": "We believe that a new result requires new knowledge."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "What I'm starting to realize, however, is that new knowledge does not necessarily drive new results."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "In fact, learning something new can actually be a waste of time if your goal is to make progress and not simply gain additional knowledge."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "It all comes down to the difference between learning and practicing."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Thomas Sterner, in his book *The Practicing Mind*, explains the key difference between practicing and learning."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "He says: \"When we practice something, we are involved in the deliberate repetition of a process with the intention of reaching a specific goal.\""
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "Here the words \"deliberate\" and \"intention\" are key, because they define the difference between actively practicing something and passively learning it."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Learning something new and practicing something new may seem very similar, but these two methods can have profoundly different results."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Here are some additional ways to think about the difference."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Let's say your goal is to get stronger and more fit."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "You can research the best instructions on weight lifting technique, but the only way to build strength is to practice lifting weights."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "Let's say your goal is to grow your startup."
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "You can learn about the best way to make a sales pitch, but the only way to actually land customers is to practice making sales calls."
+                },
+                {
+                  "id": "r-b-pE-s7",
+                  "en": "Let's say your goal is to write a book."
+                },
+                {
+                  "id": "r-b-pE-s8",
+                  "en": "You can talk to a best-selling author about writing, but the only way to become a better writer is to practice publishing consistently."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Passive learning creates knowledge."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Active practice creates skill."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Let's consider a couple more reasons to prioritize active practice over passive learning."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "First, passive learning can be a stick that supports inaction."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "In many cases, learning is actually a way to avoid taking action on the goals and interests that we say are important to us."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "For example, let's say you want to learn a foreign language."
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "Reading a book on how to learn a foreign language quickly allows you to feel like you are making progress (\"Hey, I'm figuring out the best way to do this!\")."
+                },
+                {
+                  "id": "r-b-pF-s8",
+                  "en": "Of course, you're not actually practicing the action that would deliver your desired outcome (speaking the foreign language)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "In situations like this one, we often claim that we are preparing or researching the best method, but these rationalizations allow us to feel like we are moving forward when we are merely spinning our wheels."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "We make the mistake of being in motion rather than taking action."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Learning is valuable until it becomes a form of procrastination(拖延)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Another point to consider is that practice is learning, but learning is not practice."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Passive learning is not a form of practice because although you gain new knowledge, you are not discovering how to apply that knowledge."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Active practice, meanwhile, is one of the greatest forms of learning because the mistakes you make while practicing reveal important insights."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Even more importantly, practice is the only way to make a meaningful contribution with your knowledge."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "You can watch an online course about how to build a business or read an article about a terrible disaster in a developing nation, but that knowledge is unproductive unless you actually launch your business or donate to those in need."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "Learning by itself can be valuable for you, but if you want to be valuable to others, then you have to express your knowledge in some way."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "The last important point to consider is that practice focuses your energy on the process."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Thomas Sterner once said, \"Progress is a natural result of staying focused on the process of doing anything.\""
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "The state of your life right now is a result of the habits and beliefs that you have been practicing each day."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "When you realize this and begin to direct your focus toward practicing better habits day-in and day-out, continual progress will be the logical outcome."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "It is not the things we learn nor the dreams we visualize that determine our results, but rather the habits that we practice each day."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "Fall in love with boredom and focus your energy on the process, not the product."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "What does this all mean?"
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Is passive learning useless?"
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "Of course not."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "In many cases, learning for the sake of learning can be a beautiful thing."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Not to mention that soaking up new information can help you make more informed decisions when you do decide to take action."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "That said, the main point of this article is that learning by itself does not lead to progress."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "We often hide behind information and use learning as an excuse to delay the more difficult and more important choice of actually doing something."
+                },
+                {
+                  "id": "r-b-pK-s8",
+                  "en": "Spend less time passively learning and more time actively practicing."
+                },
+                {
+                  "id": "r-b-pK-s9",
+                  "en": "Stop thinking and start doing."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Acquisition of new knowledge may not guarantee the progress that you aim to make.",
+              "answer": "C"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Your current situation in life is built on the beliefs and habits you have been practicing daily.",
+              "answer": "J"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Knowing the best way to learn a foreign language will not enable you to speak it without actual practice.",
+              "answer": "F"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "People may find it demanding to create a goal which will take a long time to achieve.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Learning and practicing seem to be very much alike, but the two processes can lead to quite different outcomes.",
+              "answer": "E"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Absorbing new information is helpful in making better decisions prior to action.",
+              "answer": "K"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Sometimes we may feel like we are making progress by doing some research or making preparations, but actually we are staying at the starting point.",
+              "answer": "G"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "We are inclined to think that a lack of knowledge prevents us from advancing to a better future.",
+              "answer": "B"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Learning can benefit you by itself, but only practice can turn what you learn into meaningful contributions.",
+              "answer": "I"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Practice involves repeating a process intentionally to attain a particular objective.",
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Research in human-vehicle interaction has shown even systems designed to automate driving are far from being error-proof."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Recent evidence points to drivers' limited understanding of what these systems can and cannot do as a contributing factor to system misuse."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "A recent study tackles the issue of over-trusting drivers and the resulting system misuse from a legal viewpoint."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "It looks at what the manufacturers of self-driving cars should legally do to ensure that drivers understand how to use the vehicles appropriately."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "One solution suggested in the study involves requiring buyers to sign end-user license agreements (EULAs), similar to the terms and conditions that require agreement when using new software products."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "But this is far from ideal."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "The agreement may not provide enough information to the driver, leading to confusion about the nature of the requests for agreement and their implications."
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "Further, most end users don't read EULAs."
+                },
+                {
+                  "id": "r-c1-p2-s5",
+                  "en": "A 2017 study shows 91 percent of people agree to them without reading."
+                },
+                {
+                  "id": "r-c1-p2-s6",
+                  "en": "Among young people, 97 percent agree without reviewing the terms."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "The issue is that, unlike using a smartphone app, operating a car has serious safety risks, whether the driver is human or software."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "And human drivers need to consent to take responsibility for the outcomes of the software and hardware."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "\"Warning fatigue\" and distracted driving are also causes for concern."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "For example, a driver, annoyed after receiving continuous warnings, could decide to just ignore the message."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "Or, if the message is presented while the vehicle is in motion, it could represent a distraction."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "Given these limitations and concerns, even if this mode of obtaining consent is to move forward, it likely won't fully protect automakers from their legal liability should the system malfunction(发生故障) or an accident occur."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "Driver training for self-driving vehicles can help ensure that drivers fully understand system capabilities and limitations."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "This needs to occur beyond the vehicle purchase."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Recent evidence shows even relying on the information provided by the seller is not going to answer many questions."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "All of this considered, the road forward for self-driving cars is not going to be a smooth ride after all."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from research in human-vehicle interaction?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Automatic driving systems are by no means immune to errors."
+                },
+                {
+                  "key": "B",
+                  "text": "Driverless vehicles are likely to be misused by some people."
+                },
+                {
+                  "key": "C",
+                  "text": "Self-driving car manufacturers are not aware of the legal matters involved."
+                },
+                {
+                  "key": "D",
+                  "text": "There is a long way to go before humans can interact with driverless vehicles."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What is the problem with requiring buyers to sign end-user license agreements?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "End users, young and old alike, find the terms complex to interpret."
+                },
+                {
+                  "key": "B",
+                  "text": "Most end users sign them without bothering to read the terms."
+                },
+                {
+                  "key": "C",
+                  "text": "Many people are often confused by the wording of the terms."
+                },
+                {
+                  "key": "D",
+                  "text": "Most end users do not understand the terms after reading them through."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What would drivers do when they suffer from \"warning fatigue\"?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Waste no time keeping the car moving."
+                },
+                {
+                  "key": "B",
+                  "text": "Rest a while to avoid fatigue driving."
+                },
+                {
+                  "key": "C",
+                  "text": "Take no action despite repeated warnings."
+                },
+                {
+                  "key": "D",
+                  "text": "Take note of the message though fatigued."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does the author think of continuing to ask buyers to sign end-user license agreements?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will probably not guarantee the safety of drivers in case of accidents."
+                },
+                {
+                  "key": "B",
+                  "text": "It likely won't ensure that the automatic driving system functions properly."
+                },
+                {
+                  "key": "C",
+                  "text": "It likely won't fully protect automakers against accusations of deliberate cheating."
+                },
+                {
+                  "key": "D",
+                  "text": "It will probably not provide manufacturers adequate protection from legal responsibilities."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What should be done to help drivers fully understand system capabilities and limitations?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Training them to be experts in vehicle automation."
+                },
+                {
+                  "key": "B",
+                  "text": "Familiarizing them with the systems through training."
+                },
+                {
+                  "key": "C",
+                  "text": "Broadening their knowledge of accident-prevention mechanisms."
+                },
+                {
+                  "key": "D",
+                  "text": "Facilitating their access to the information provided by the seller."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Do you ever blend up a protein drink for breakfast, or grab a protein bar following an afternoon workout?"
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "If so, you are likely among the millions of people in search of more protein-rich diets."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Protein-enriched products are found everywhere."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "But contrary to all the publicity that everyone needs more protein, most Americans get twice as much as they need."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Many of us living in the most developed countries are buying into a myth of protein deficiency created by food companies and self-identified health experts."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Global retail sales of protein supplement products reached an astonishing US$18.9 billion in 2020."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "But are we really in need of more protein?"
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Physicians in the U.S. have never actually examined a patient with protein deficiency because simply by eating an adequate number of daily calories we are also most likely getting enough protein."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "In fact, Americans currently consume almost twice the National Academy of Medicine's recommended daily intake of protein although the most desirable protein intake may vary depending on age and activity level."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "For example, if you're a dedicated athlete you might need to consume higher quantities of protein."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "Generally, though, a 140-pound person should not exceed 120 grams of protein per day, particularly because a high protein diet can strain kidney and liver function and increase risks of developing heart disease and cancer."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "While fats and sugar have taken the beating in turns since over a century ago, protein has managed to remain our red-hot favorite."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p8",
+              "sentences": [
+                {
+                  "id": "r-c2-p8-s1",
+                  "en": "In the 1970s through the 1990s, protein products remained visible but moved back somewhat with the dietary spotlight firmly fixed on low-calorie, low-fat, sugar-free snack foods and beverages following the publication of studies linking sugar and saturated(饱和的) fat consumption to heart disease."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p9",
+              "sentences": [
+                {
+                  "id": "r-c2-p9-s1",
+                  "en": "Later research in 2003, however, suggested high-protein diets could aid in weight loss, and protein quickly regained its former nutrient-superstar status."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p10",
+              "sentences": [
+                {
+                  "id": "r-c2-p10-s1",
+                  "en": "Now most people living in high-income nations are consuming enough protein."
+                },
+                {
+                  "id": "r-c2-p10-s2",
+                  "en": "When we replace meals with a protein bar or drink, we also risk missing out on the rich sources of antioxidants(抗氧化剂), vitamins and many other benefits of real food."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do we learn about publicity over protein in America?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has helped to create the myth of protein deficiency."
+                },
+                {
+                  "key": "B",
+                  "text": "It has helped Americans in search of protein-rich diets."
+                },
+                {
+                  "key": "C",
+                  "text": "It has raised a lot of health concerns among the public."
+                },
+                {
+                  "key": "D",
+                  "text": "It has been funded by food companies and health experts."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "Why have physicians in the U.S. never actually examined a patient with protein deficiency?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Americans can purchase many kinds of protein-rich foods everywhere."
+                },
+                {
+                  "key": "B",
+                  "text": "Americans can absorb the number of calories recommended by food experts."
+                },
+                {
+                  "key": "C",
+                  "text": "Americans can get sufficient protein just by eating adequate foods daily."
+                },
+                {
+                  "key": "D",
+                  "text": "Americans can rely on food supplements to prevent protein deficiency."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What should people take into consideration in deciding on the most preferable protein intake?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "How healthy they are and what food they eat."
+                },
+                {
+                  "key": "B",
+                  "text": "How old they are and what activities they do."
+                },
+                {
+                  "key": "C",
+                  "text": "How much protein they consume and what their body weight is."
+                },
+                {
+                  "key": "D",
+                  "text": "How serious their protein deficiency is and what remedies they use."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What foods have been largely out of favor for more than a century?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Sugar-free snacks."
+                },
+                {
+                  "key": "B",
+                  "text": "Protein-rich foods."
+                },
+                {
+                  "key": "C",
+                  "text": "Both red and white meats."
+                },
+                {
+                  "key": "D",
+                  "text": "Sugary and fatty foods."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author imply people in developed countries should do to keep healthy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Enjoy natural food."
+                },
+                {
+                  "key": "B",
+                  "text": "Eat vegetarian diets."
+                },
+                {
+                  "key": "C",
+                  "text": "Consume enough protein daily."
+                },
+                {
+                  "key": "D",
+                  "text": "Replace meals with protein bars."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "敦煌莫高窟(Mogao Grottoes)数字展示中心于2014 年开放启用,是莫高窟保护利用工程的重要组成部分。展示中心采用数字技术和多媒体展示手段,使游客进入洞窟参观之前就能了解莫高窟的历史文化,鉴赏莫高窟的艺术经典。这将减少开放洞窟的数量,缩短游客在洞窟内的逗留时间,减轻参观对莫高窟造成的影响,以使这一世界文化遗产得到妥善保护、长久利用。"
+    }
+  }
+}

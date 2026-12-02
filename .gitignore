@@ -1,0 +1,15 @@
+# Local SQLite database
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.db-journal
+
+# Raw staging folders (keep raw/README.md tracked)
+raw/*/
+
+# Large external MP3 audio tracks (restorable via scripts/batch-ingest-2020-2025.py)
+content/papers/cet4-*/audio.mp3
+
+# Next.js build & local env
+.next/
+.env.local

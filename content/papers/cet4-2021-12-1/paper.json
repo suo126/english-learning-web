@@ -1,0 +1,2447 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2021-12-1",
+  "examType": "cet4",
+  "title": "2021年12月英语四级真题 · 第 1 套",
+  "year": 2021,
+  "month": 12,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2021年12月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "United Airlines has apologised for mistakenly shipping an American family's pet dog thousands of miles in the wrong direction to Japan."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The dog owner's beloved 10-year-old dog named Buddy took an unexpected 16-hour flight to Tokyo following a mix-up by the airline."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "The dog owner's family are currently in the process of moving."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "They were meant to be reunited with the pet in their new home city in Texas."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "But when they arrived at the United Airlines cargo facility in the southern U.S. state, they found a stranger's dog waiting in Buddy's place."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Both of the dogs had been sent to the wrong destinations on connecting flights from Denver, with Buddy mistakenly being sent to Japan instead."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "Buddy was given a physical checkup when he arrived at Tokyo's International Airport."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "The dog was then sent back to the U.S. on a private charter jet."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "\"I'm so glad he's alive and coming home soon!\" said the relieved dog owner."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "\"And an error occurred during the connections in Denver."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "We have notified our customers that their pets arrived safely."
+                },
+                {
+                  "id": "l-sec-a-1-s12",
+                  "en": "We will arrange to return the pets to them as soon as possible,\" a spokesperson of United Airlines said."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What does the news report say about United Airlines?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It found a pet dog on board a plane to a city in Texas."
+                },
+                {
+                  "key": "B",
+                  "text": "It had one of its cargo planes land at a wrong airport."
+                },
+                {
+                  "key": "C",
+                  "text": "It sent two dogs to the wrong destinations."
+                },
+                {
+                  "key": "D",
+                  "text": "It had two of its domestic flights mixed up."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the spokesperson for United Airlines say they would do after the incident?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Correct their mistake as soon as possible."
+                },
+                {
+                  "key": "B",
+                  "text": "Give the two pets a physical checkup."
+                },
+                {
+                  "key": "C",
+                  "text": "Hire a charter jet to bring the pets back."
+                },
+                {
+                  "key": "D",
+                  "text": "Send another plane to continue the flight."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Officials at Reid Park Zoo in Tucson Arizona are celebrating the birth of a baby elephant."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "Zoo officials say the baby was born on Monday."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "It is a female and she weighs nearly 130 kilograms."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Semba, her mother, is a 30-year-old African elephant."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "The pregnancy lasted 22 months."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Officials describe the baby elephant as \"healthy, standing and nursing\"."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "The baby hasn't been given a name yet."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Semba has given birth before."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "Zoo officials said during this pregnancy, she was closely monitored through physical exams and blood tests."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "Dr."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "Sue Tygielski is the zoo's director of zoological operations."
+                },
+                {
+                  "id": "l-sec-a-2-s12",
+                  "en": "She said the elephant's birth went smoothly and that there were no complications."
+                },
+                {
+                  "id": "l-sec-a-2-s13",
+                  "en": "The new baby expands the zoo's elephant herd to six."
+                },
+                {
+                  "id": "l-sec-a-2-s14",
+                  "en": "That includes the baby's parents, a sister, a brother and an adult female."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What do we learn about the mother elephant Semba?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She weighs 130 kilograms."
+                },
+                {
+                  "key": "B",
+                  "text": "She has had babies before."
+                },
+                {
+                  "key": "C",
+                  "text": "She was brought from Africa."
+                },
+                {
+                  "key": "D",
+                  "text": "She has a big family of six."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What does the report say about the birth of the new baby elephant?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It took 22 hours."
+                },
+                {
+                  "key": "B",
+                  "text": "It had some complications."
+                },
+                {
+                  "key": "C",
+                  "text": "It was smooth."
+                },
+                {
+                  "key": "D",
+                  "text": "It was monitored by Dr. Sue Tygielski."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Three years ago, a couple was enjoying a meal at a beach restaurant."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The restaurant was built on a wooden structure above the sea-water."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "During the meal, the man's wedding ring slipped off his finger."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "It fell through the wooden floorboards, apparently lost forever."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "Recently, the restaurant manager Ryan Krivoy decided to replace the wooden deck and he found an old gold coin, some $100 bills and a silver wedding ring while replacing the deck."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "The restaurant waitress Sasha Formica posted a picture of the ring on Facebook."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The post was shared about 5,000 times."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "Three days later, the happy wife called to claim the ring."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "She even texted pictures of her and her husband eating there in 2017 as proof."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "The restaurant mailed the ring back to the happy couple."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "Meanwhile, Krivoy discovered that the gold coin was very rare."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "It was from 1855 and worth as much as $2,000."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do we learn about the restaurant?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It enjoyed great popularity."
+                },
+                {
+                  "key": "B",
+                  "text": "It started business three years ago."
+                },
+                {
+                  "key": "C",
+                  "text": "It was frequented by newly-weds."
+                },
+                {
+                  "key": "D",
+                  "text": "It was built above the sea-water."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did the restaurant manager decide to do recently?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Expand his business on the beach."
+                },
+                {
+                  "key": "B",
+                  "text": "Replace the restaurant's wooden deck."
+                },
+                {
+                  "key": "C",
+                  "text": "Post a picture of his restaurant online."
+                },
+                {
+                  "key": "D",
+                  "text": "Celebrate his silver wedding anniversary."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What did the waitress do about the recovered ring?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She sold it for two thousand dollars."
+                },
+                {
+                  "key": "B",
+                  "text": "She took it to the restaurant manager."
+                },
+                {
+                  "key": "C",
+                  "text": "She posted its picture on Facebook."
+                },
+                {
+                  "key": "D",
+                  "text": "She returned it to its owner right away."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "I can't believe that duck hunting is still legal in so many parts of the world.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "The scientific evidence from countries like Australia, Canada and the USA clearly indicates a decline in the birds' numbers.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "But can anyone be sure if the decline is really caused by the hunting or by climate change?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "It's caused by both in fact.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "We see more droughts in countries like Australia.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "Ducks are birds that feed and breed in areas where there is a lot of water, but their habitats have been shrinking in recent decades because of the droughts.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "And I guess with fewer places to inhabit, they concentrate in greater numbers in few areas, which surely makes them easier targets for the hunters.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "It does.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "My grandfather was a duck hunter.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "He told me hunting ducks and geese began in the 19th century.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "They were easily found and a plentifully available food source in farming areas, especially for poor immigrants.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "What do they use for hunting during that period?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "They use new types of guns, and birds could easily be shot down in flight.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "And in such great numbers, their commercial hunting of ducks and geese became an industry.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Yet, there's no commercial farming of these birds nowadays.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Their meat is hardly eaten in Western countries.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "No, duck hunting seemingly exists as the continuation of a tradition.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "Well, ducks have never been popular with farmers like my grandfather anyway because they sometimes destroy crops.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "In fact, farmers used to poison them in large numbers.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "That somehow doesn't surprise me.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Nobody places much value on the lives of these poor birds or on their meat.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the woman find unbelievable?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The number of ducks has declined sharply in recent years."
+                },
+                {
+                  "key": "B",
+                  "text": "Climate change has little effect on the lives of wild ducks."
+                },
+                {
+                  "key": "C",
+                  "text": "Duck meat is not eaten in Australia, Canada and the U.S."
+                },
+                {
+                  "key": "D",
+                  "text": "Duck hunting remains legal in many parts of the world."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the woman say has caused the shrinking of ducks' habitats in Australia?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Droughts."
+                },
+                {
+                  "key": "B",
+                  "text": "Bushfires."
+                },
+                {
+                  "key": "C",
+                  "text": "Farming."
+                },
+                {
+                  "key": "D",
+                  "text": "Hunting."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "Why is there no commercial farming of ducks and geese in Western countries?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are not easy to domesticate."
+                },
+                {
+                  "key": "B",
+                  "text": "Their meat is not that popular."
+                },
+                {
+                  "key": "C",
+                  "text": "It is not environmentally friendly."
+                },
+                {
+                  "key": "D",
+                  "text": "It is not considered cost-effective."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the woman say about farmers in her grandfather's time?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They hunted ducks as a traditional sport."
+                },
+                {
+                  "key": "B",
+                  "text": "They killed wild ducks and geese for food."
+                },
+                {
+                  "key": "C",
+                  "text": "They raised ducks and geese for their eggs."
+                },
+                {
+                  "key": "D",
+                  "text": "They poisoned wild ducks in large numbers."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Okay, Miss Bright.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I've finished calculating.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "I estimate you have between 210 and 240 square meters of walls and ceiling.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "So, how much would the paint job cost?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "That would depend on the quality of paint you choose.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "We carry two brands.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "One costs 60 cents every square meter, and the other 90 cents.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "The second is guaranteed to look great for about 10 years, whereas the cheaper one will start to dull after around six or seven years.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "In that case, we would prefer the more expensive option.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "All right, then.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "So including labor costs, taxes, and everything, this job would come to $3,000.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Um, to be perfectly honest, that's more than I expected.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "Please bear in mind that the price includes moving all the furniture, and the whole task would take two days.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Really?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Why?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Well, we can't paint the walls without clearing all the furniture first.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "So every time we paint a room, we first have to move the furniture to another room.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "So that takes more time.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "Plus, it requires two people, which works out more expensive.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "I see.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "But does that mean I could not live here in my own house during those two days?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "That is correct.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "Oh well, that changes everything, I'm afraid.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "I would have to stay with a friend or check into a hotel.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "I hadn't considered any of that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "I'm starting to realize that painting my house is far more troublesome than I had anticipated.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "This is usually the case.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "Most of our clients go through the same realization.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "I see.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "You have my number.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s31",
+                  "en": "Please feel free to call me for any further questions.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s32",
+                  "en": "Thank you.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What is the woman planning to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Have her house repainted."
+                },
+                {
+                  "key": "B",
+                  "text": "Replace some of her old furniture."
+                },
+                {
+                  "key": "C",
+                  "text": "Move into a newly-painted house."
+                },
+                {
+                  "key": "D",
+                  "text": "Calculate the cost of the paint job."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What is the woman's chief concern?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "How long the work will take."
+                },
+                {
+                  "key": "B",
+                  "text": "How much the work will cost."
+                },
+                {
+                  "key": "C",
+                  "text": "How the paint job is to be done."
+                },
+                {
+                  "key": "D",
+                  "text": "How many workers are needed."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the woman have to do while the paint job is being done?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cover up her furniture."
+                },
+                {
+                  "key": "B",
+                  "text": "Ask some friends for help."
+                },
+                {
+                  "key": "C",
+                  "text": "Stay somewhere else."
+                },
+                {
+                  "key": "D",
+                  "text": "Oversee the work herself."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What has the woman come to realize at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She could have asked a friend for help with the paint job."
+                },
+                {
+                  "key": "B",
+                  "text": "Painting a house involves more trouble than she thought."
+                },
+                {
+                  "key": "C",
+                  "text": "She should have repainted her house much earlier."
+                },
+                {
+                  "key": "D",
+                  "text": "Moving her furniture is harder than the paint job."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Homework is an important part of schooling, but the purposes of giving children homework will change as they grow older."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "At the primary level, the main aim is to cultivate good habits, like learning to plan and exercising self-discipline."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "During the secondary school years, extending what is learned at school is positively related to academic achievement, so the content of homework becomes more important."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "So how can you help your child do their best?"
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "Creating an ideal working environment will make it easier for them to get down to their assignments quickly."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Make sure it's free of distractions, and for primary school children at least somewhere near you, so you can answer questions and offer encouragement."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "You probably have to help younger children plan their session, but it's important that by the end of primary school it's second nature."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Get them to tell you everything they have to do."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Then encourage them to establish an order in which they do work."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "When there are several different assignments, make sure they begin with one they enjoy, so it seems easy to get started."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "It's best to take on the most difficult task second once they're settled, but before they get tired."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "If older children have more than an hour of homework, encourage them to schedule a short break to stretch."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "If you encourage them to tell you what they've learned, they'll absorb the information more deeply and remember it more readily."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What is the main aim of homework for primary school kids?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To cultivate good habits."
+                },
+                {
+                  "key": "B",
+                  "text": "To prepare for secondary school."
+                },
+                {
+                  "key": "C",
+                  "text": "To review what is learned in class."
+                },
+                {
+                  "key": "D",
+                  "text": "To stimulate interest in learning."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the passage suggest parents do to help their children?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Discuss their academic achievements with them."
+                },
+                {
+                  "key": "B",
+                  "text": "Create an ideal study environment for them."
+                },
+                {
+                  "key": "C",
+                  "text": "Allow them to learn independently."
+                },
+                {
+                  "key": "D",
+                  "text": "Check their homework promptly."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What should children do to deal with multiple assignments?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Finish them before they get tired."
+                },
+                {
+                  "key": "B",
+                  "text": "Tackle the most difficult task first."
+                },
+                {
+                  "key": "C",
+                  "text": "Start with something they enjoy."
+                },
+                {
+                  "key": "D",
+                  "text": "Focus on the most important ones."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Workers at Mexican oil company will receive a healthy incentive of almost $300 a year if they meet certain body weight standards."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "To qualify for the bonus, they must maintain a healthy weight."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "For those who are overweight or obese, they could receive the bonus if they reduce their weight by 10% during the year."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "Some applaud the policy as fair, because it rewards both the individuals who maintain a healthy weight and those who are working towards achieving it."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "But critics say the policy contradicts recommendations by many health experts, who warn that a person's weight is influenced by genetic and environmental factors."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "That means weight can be hard for individuals to control, which makes the bonus unfair."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "Some experts say the policy is inconsistent with the science of what we know about body weight regulation."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "These experts argue that focusing on wage is the wrong approach."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "A more productive method of encouraging health among employees is to promote healthy behaviors."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "For example, companies can give workers gym memberships, or encourage participation in lectures on healthy eating and living."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "They can also reduce sweets and provide healthier snacks in the office and healthier meals at the company canteen."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "Or they can give employees more time during their lunch break to exercise."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "These are much better and much more productive ways for companies to move forward on their employees' wellbeing."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "Who will qualify for the bonus in Mexican oil company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Workers who meet its body weight standards."
+                },
+                {
+                  "key": "B",
+                  "text": "Workers who can lose 30 pounds in a year."
+                },
+                {
+                  "key": "C",
+                  "text": "Workers who try the hardest to lose weight."
+                },
+                {
+                  "key": "D",
+                  "text": "Workers who are in the top 10% of the slimmest."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What do critics think of Mexican oil company's bonus policy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Impractical."
+                },
+                {
+                  "key": "B",
+                  "text": "Inconsistent."
+                },
+                {
+                  "key": "C",
+                  "text": "Unmanageable."
+                },
+                {
+                  "key": "D",
+                  "text": "Unfair."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What do experts propose companies do about workers' wellbeing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Offer them much fatter bonuses."
+                },
+                {
+                  "key": "B",
+                  "text": "Improve working environment."
+                },
+                {
+                  "key": "C",
+                  "text": "Encourage healthy behaviors."
+                },
+                {
+                  "key": "D",
+                  "text": "Provide free lunch and snacks."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Campaigners have warned that the British government is not doing enough to prevent left-handed pupils from falling behind their peers."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "They claim that thousands of children are still being \"penalized\" for being left-handed."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "This is due to a lack of action from ministers, who've failed to take any meaningful action for years."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "It is feared that a failure to address early-year challenges, such as poor handwriting, leads to much more serious problems down the line—with these pupils facing reduced career prospects."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Studies in recent years show that left-handed children are more likely to suffer with learning difficulties and their scores are lower on IQ tests."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Campaigners feel it's strange that children in British schools are penalized because they happen to be left-handed."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "They don't understand why successive governments have failed to act on this."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "They want the department of education to record which children are left-handed and what their educational attainments are, since they make up some 10% of the population."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "In early-year education, left-handed children are struggling and making a mess of their handwriting."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Educators don't know how to deal with this."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "In many cases, there is no active help and a lack of teacher training."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Campaigners point out that a high percentage of the prison population is left-handed."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "They say that these prison numbers are unusually high and ask why it is the case."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "Why are some people criticizing the British government?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has not done enough to help left-handed children."
+                },
+                {
+                  "key": "B",
+                  "text": "It has treated left-handed children as being disabled."
+                },
+                {
+                  "key": "C",
+                  "text": "It has not built facilities specially for the left-handed."
+                },
+                {
+                  "key": "D",
+                  "text": "It has ignored campaigns on behalf of the left-handed."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What do studies in recent years show about left-handed children?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are as intelligent as other children."
+                },
+                {
+                  "key": "B",
+                  "text": "They have a distinctive style of handwriting."
+                },
+                {
+                  "key": "C",
+                  "text": "They sometimes have psychological problems."
+                },
+                {
+                  "key": "D",
+                  "text": "They tend to have more difficulties in learning."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What do the campaigners demand the department of education do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Punish teachers discriminating against left-handed students."
+                },
+                {
+                  "key": "B",
+                  "text": "Lay more emphasis on improving children's mental health."
+                },
+                {
+                  "key": "C",
+                  "text": "Encourage students to develop various professional skills."
+                },
+                {
+                  "key": "D",
+                  "text": "Keep track of left-handed children's school performance."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What do the campaigners want to know about left-handed prisoners?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "How they can be reduced in number."
+                },
+                {
+                  "key": "B",
+                  "text": "Why their numbers are so high."
+                },
+                {
+                  "key": "C",
+                  "text": "What percentage they account for."
+                },
+                {
+                  "key": "D",
+                  "text": "If their percentage keeps increasing."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "acknowledge"
+            },
+            {
+              "key": "B",
+              "text": "assess"
+            },
+            {
+              "key": "C",
+              "text": "confused"
+            },
+            {
+              "key": "D",
+              "text": "endure"
+            },
+            {
+              "key": "E",
+              "text": "extremely"
+            },
+            {
+              "key": "F",
+              "text": "genius"
+            },
+            {
+              "key": "G",
+              "text": "highly"
+            },
+            {
+              "key": "H",
+              "text": "permanent"
+            },
+            {
+              "key": "I",
+              "text": "possess"
+            },
+            {
+              "key": "J",
+              "text": "presence"
+            },
+            {
+              "key": "K",
+              "text": "puzzled"
+            },
+            {
+              "key": "L",
+              "text": "status"
+            },
+            {
+              "key": "M",
+              "text": "surprising"
+            },
+            {
+              "key": "N",
+              "text": "thoroughly"
+            },
+            {
+              "key": "O",
+              "text": "unique"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Many people believe that passion and commitment are the foundations of strong romantic relationships."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "But a relationship is made of two {{26}} individuals."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "And the personality traits(特性) these individuals {{27}} or lack can often make a relationship more or less likely to {{28}} ."
+                },
+                {
+                  "id": "r-a-p1-s4",
+                  "en": "Recent research has found that one trait in particular—humility(谦逊)—is an important indicator of successful relationships."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Humility can sometimes be {{29}} with a lack of confidence."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "But researchers have come to realize that being humble generally indicates the {{30}} of deeply admirable personal qualities."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "Being humble means you have the ability to accurately {{31}} your deficiencies without denying your skills and strengths."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "For example, you might recognize that you are intelligent, but realize that you are not a {{32}} ."
+                },
+                {
+                  "id": "r-a-p2-s5",
+                  "en": "Thus, humility leads to an honest view of one's own advantages and shortcomings."
+                },
+                {
+                  "id": "r-a-p2-s6",
+                  "en": "Humble people do not ignore, avoid, or try to deny their limits or deficiencies."
+                },
+                {
+                  "id": "r-a-p2-s7",
+                  "en": "They can {{33}} mistakes, see value in things that are far from perfect and identify areas for improvement."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Perhaps it is not {{34}} , then, that humility appears to be a huge asset to relationships."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "One study found that people tend to rate this quality {{35}} in their spouse."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "The study also found that someone who is humble is more likely to initiate a romantic relationship, perhaps because they are less likely to see themselves as \"too good\" for someone else."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "Thus, a humble partner might be your ideal partner."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "O"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "I"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "D"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "C"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "J"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "B"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "F"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "A"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "M"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "There's a stress gap between men and women",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "\"I used to work very hard."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "I love to create things, grow them and solve problems,\" said Meng Li, a successful app developer in San Francisco."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "\"I didn't really care about my mind and my body until they decided to go on strike.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Ms."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Li said her stress led to sleeplessness."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "When she did sleep, she experienced \"problem-solving dreams,\" which left her feeling unrested when she woke up."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "\"After I became a first-time mother, I quickly realized I was so busy caring for other people and work that I felt like I'd lost myself,\" she said."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "It's a common story—one we frequently ridicule and readily dismiss, for example, by claiming that women tend to complain more than men, despite the growing sum of research that underlines the problem."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Women are twice as likely to suffer from severe stress and anxiety as men, according to a 2016 study published in The Journal of Brain & Behavior."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "The American Psychological Association reports a gender gap year after year showing that women consistently report higher stress levels."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "Clearly, a stress gap exists."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "\"The difference is not really news to me, as a clinical psychologist,\" said Erin Joyce, a women and couples therapist in Los Angeles."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "\"It's been well documented in extensive research over the years that prevalence rates for the majority of the anxiety disorders are higher in women than men.\""
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "Some people may argue that this is merely reported data, and they say many men feel the same pressures as women in terms of fulfilling responsibilities at work and home."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "In other words, we're all really, really stressed."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "\"The difference, however, is in the nature and scope of these responsibilities in the home environment in particular,\" Dr."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Joyce said."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "For example, the United Nations reported that women do nearly three times as much unpaid domestic work as men."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "The problem is, housework is often overlooked as work, even though it is often as laborious (or in some cases, more so) as any paid job."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "As the scholar Silvia Federici put it in 1975, the unpaid nature of domestic work reinforces the assumption that \"housework is not work, thus preventing women from struggling against it.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "It's not just inside the home, though."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Research from Nova Southeastern University found that female managers were more likely than male managers to display \"surface acting,\" or forcing emotions that are not wholly felt."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "\"They expressed optimism, calmness and sympathy even when these were not the emotions that they were actually feeling,\" the study said."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Surface acting is a prime example of \"emotional labor,\" a concept that the writer Jess Zimmerman made familiar in a 2015 essay."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "The essay sparked a massive thread on the internet community blog MetaFilter."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Hundreds of women spoke up about their own experience with emotional labor: the duties that are expected of them, but go unnoticed."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "These invisible duties become apparent only when you don't do them."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "Like domestic labor, emotional labor is generally dismissed and not labeled work."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "But research shows it can be just as exhausting as paid work."
+                },
+                {
+                  "id": "r-b-pG-s7",
+                  "en": "Emotional labor can lead to difficulty in sleeping and family conflict."
+                },
+                {
+                  "id": "r-b-pG-s8",
+                  "en": "Sure, circumstantial stress, like losing a job, may lead to these same issues."
+                },
+                {
+                  "id": "r-b-pG-s9",
+                  "en": "But emotional labor is not circumstantial."
+                },
+                {
+                  "id": "r-b-pG-s10",
+                  "en": "It's an enduring responsibility based on the socialized gender role of women."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Like Ms."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Li, many women try to manage the added stress to reach what Dr."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Joyce said was an unattainable ideal."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "\"Some professional women aim to do it all."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "They want to reach the top of the corporate ladder and fly like supermom,\" she said."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "When women don't reach this ideal, they feel guilty; and even more stressed."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "After her own struggle with this, Ms."
+                },
+                {
+                  "id": "r-b-pH-s8",
+                  "en": "Li took a step back and used her experience to build Sanity & Self, a self-care app and platform for overworked women."
+                },
+                {
+                  "id": "r-b-pH-s9",
+                  "en": "\"The realizations I had in that process helped me gain insights and ultimately got me ready to integrate self-care into my daily life,\" she said."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "The stress problem extends beyond mental health when you consider the link between stress, anxiety and heart health."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Worse, most of what we know about heart disease comes from studies involving men."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "However, \"there are many reasons to think that it's different in women,\" Harvard Medical School reported."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "For example, women are more likely to experience disturbed sleep, anxiety and unusual fatigue before a heart attack."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "Stress is so normalized that it is easy for women to shrug off those symptoms as simply the consequences of stress."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "Many women also do not experience chest pain before a heart attack the way men do, which leads to fewer women discovering problematic heart issues."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "Harvard reports that women are \"much more likely than men to die within a year of having a heart attack\" and \"many women say their physicians sometimes don't even recognize the symptoms.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "The good news is, women are more likely than men to take charge of their stress and manage it, the American Psychological Association reports."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "The concept of self-care, at its core, is quite simple."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "\"The basics of adequate sleep, healthy diet and exercise are a good place to start,\" Dr."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "Joyce said."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "\"Support from trusted relationships is vital."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "This includes professional support from various health and wellness providers if stress is becoming increasingly overwhelming.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Disconnecting from work and home responsibilities is also obviously important."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "But it's much easier said than done."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "It is important to understand what causes your stress in the first place."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "\"Get really specific with what's stressing you out,\" Ms."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Li said."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "\"We often chalk up our stress to broad experiences like work."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "But work stress can take many different forms."
+                },
+                {
+                  "id": "r-b-pK-s8",
+                  "en": "Is a colleague being disrespectful of your time?"
+                },
+                {
+                  "id": "r-b-pK-s9",
+                  "en": "Is a boss undermining your day-to-day control over decision making?"
+                },
+                {
+                  "id": "r-b-pK-s10",
+                  "en": "These are different causes of stress and can benefit from different kinds of self-care.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Ideally, your spouse or partner will be supportive, rather than dismissive, of your stress."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "It is important to talk through these issues before they come to a head."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "\"Women working outside of the home should make an effort to have a conscious conversation with their partners about more equitable sharing of household and family responsibilities,\" Dr."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "Joyce said."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Some career women who aim high tend to feel guilty if they fail to achieve their goals.",
+              "answer": "H"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "The unpaid housework done by women is triple that done by men.",
+              "answer": "E"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "It is reported that women consistently suffer more from severe stress than men.",
+              "answer": "C"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Women are advised to identify the specific causes of their stress so that steps can be taken to deal with it.",
+              "answer": "K"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "One study showed that women managers often expressed positive emotions that they didn't really feel.",
+              "answer": "F"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Women tend to mistake signs of heart attacks for symptoms of stress.",
+              "answer": "I"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "For a time an app developer in America was so busy attending to work and family that she suffered from sleeplessness.",
+              "answer": "B"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "The emotional labor women do is noticed only when it is not done.",
+              "answer": "G"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Dr. Joyce suggests that apart from self-care, women should seek professional support if they experience severe stress.",
+              "answer": "J"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Some people believe that there may not exist a stress gap between men and women.",
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "As many office workers adapt to remote work, cities may undergo fundamental change if offices remain under-utilized."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Who will benefit if working from home becomes the norm?"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Employers argue they make considerable savings on real estate when workers shift from office to home work."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "However, these savings result from passing costs on to workers."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Unless employees are fully compensated, this could become a variant of parasitic(寄生的) capitalism, whereby corporate profits increasingly rely on extracting value from the public—and now personal—realm, rather than on generating new value."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Though employers are backed by a chorus of remote work advocates, others note the loneliness, reduced productivity and inefficiencies of extended remote work."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "If working from home becomes permanent, employees will have to dedicate part of their private space to work."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "This requires purchasing desks, chairs and office equipment."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "It also means having private space dedicated to work: the space must be heated, cleaned, maintained and paid for."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "That depends on many things, but for purposes of illustration, I have run some estimates for Montreal."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "The exercise is simple but important, since it brings these costs out of the realm of speculation into the realm of meaningful discussion."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "Rough calculations show that the savings made by employers when their staff works from home are of similar value to the compensation workers should receive for setting up offices at home."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p8",
+              "sentences": [
+                {
+                  "id": "r-c1-p8-s1",
+                  "en": "What does this mean for offices in cities?"
+                },
+                {
+                  "id": "r-c1-p8-s2",
+                  "en": "One of two things may happen: Employers pass these costs onto employees."
+                },
+                {
+                  "id": "r-c1-p8-s3",
+                  "en": "This would be a form of expropriation(侵占), with employees absorbing production costs that have traditionally been paid by the employer."
+                },
+                {
+                  "id": "r-c1-p8-s4",
+                  "en": "This represents a considerable transfer of value from employees to employers."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p9",
+              "sentences": [
+                {
+                  "id": "r-c1-p9-s1",
+                  "en": "When employees are properly compensated, employers' real estate savings will be modest."
+                },
+                {
+                  "id": "r-c1-p9-s2",
+                  "en": "If savings are modest, then the many advantages of working in offices—such as lively atmosphere, rapidity of communication, team-building and acclimatization(适应环境) of new employees—will encourage employers to shelve the idea of remote work and, like Yahoo in 2013, encourage employees to work most of the time from corporate office space."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does the author say about working from home?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will become the norm sooner or later."
+                },
+                {
+                  "key": "B",
+                  "text": "It requires employees to adapt promptly."
+                },
+                {
+                  "key": "C",
+                  "text": "It benefits employers at the expense of employees."
+                },
+                {
+                  "key": "D",
+                  "text": "It will force cities to transform their infrastructure."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "Why do some people oppose working from home?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It discourages team spirit."
+                },
+                {
+                  "key": "B",
+                  "text": "It invades employees' privacy."
+                },
+                {
+                  "key": "C",
+                  "text": "It undermines traditional values."
+                },
+                {
+                  "key": "D",
+                  "text": "It negatively impacts productivity."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "Why did the author run the estimates for Montreal?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To provide convincing data for serious discussion."
+                },
+                {
+                  "key": "B",
+                  "text": "To illustrate the ongoing change in working patterns."
+                },
+                {
+                  "key": "C",
+                  "text": "To show the impact of remote working on productivity."
+                },
+                {
+                  "key": "D",
+                  "text": "To exemplify how remote working affects the economy."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What can we conclude from the author's calculations?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There is no point in transferring office work to working from home."
+                },
+                {
+                  "key": "B",
+                  "text": "Employees can benefit as much from remote working as their employers."
+                },
+                {
+                  "key": "C",
+                  "text": "Employers' gain from remote working should go to employees as compensation."
+                },
+                {
+                  "key": "D",
+                  "text": "Effective measures should be taken to motivate employees to set up offices at home."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What is the author's opinion on working from home?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It should be avoided if possible."
+                },
+                {
+                  "key": "B",
+                  "text": "It is only a temporary measure."
+                },
+                {
+                  "key": "C",
+                  "text": "It can reduce companies' real estate costs."
+                },
+                {
+                  "key": "D",
+                  "text": "It may affect employees' corporate loyalty."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "The human thirst for knowledge is the driving force behind our successful development as a species."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "But curiosity can also be dangerous, leading to setbacks or even downfalls."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "Given curiosity's complexity, scientists have found it hard to define."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "While pinning down a definition has proven tricky, the general consensus is it's some means of information gathering."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Psychologists also agree curiosity is intrinsically(内在地) motivated."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Curiosity covers such a large set of behaviors that there probably isn't any single \"curiosity gene\" that makes humans wonder about and explore their environment."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "That said, curiosity does have a genetic component."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "Genes and the environment interact in many complex ways to shape individuals and guide their behavior, including their curiosity."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Regardless of their genetic makeup, infants have to learn an incredible amount of information in a short time, and curiosity is one of the tools humans have found to accomplish that gigantic task."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Hundreds of studies show that infants prefer novelty."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "It's what motivates non-human animals, human infants and probably human adults to explore and seek out new things before growing less interested in them after continued exposure."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "But curiosity often comes with a cost."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "In some situations, the stakes are low and failure is a healthy part of growth."
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "For instance, many babies are perfectly proficient crawlers, but they decide to try walking because there's more to see and do when they stand upright."
+                },
+                {
+                  "id": "r-c2-p7-s3",
+                  "en": "But this milestone comes at a small cost."
+                },
+                {
+                  "id": "r-c2-p7-s4",
+                  "en": "A study of 12- to 19-month-olds learning how to walk documented that these children fell down a lot."
+                },
+                {
+                  "id": "r-c2-p7-s5",
+                  "en": "Seventeen times per hour, to be exact."
+                },
+                {
+                  "id": "r-c2-p7-s6",
+                  "en": "But walking is faster than crawling, so this motivates expert crawlers to transition to walking."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p8",
+              "sentences": [
+                {
+                  "id": "r-c2-p8-s1",
+                  "en": "Sometimes, however, testing out a new idea can lead to disaster."
+                },
+                {
+                  "id": "r-c2-p8-s2",
+                  "en": "For instance, the Inuit people of the Arctic regions have created incredible modes to deal with the challenges of living in northern climates, but what we forget about are the tens of thousands of people that tried and failed to make it in those challenging landscapes."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author say about curiosity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is too complex for non-scientists to understand."
+                },
+                {
+                  "key": "B",
+                  "text": "It is the force that pushes human society forward."
+                },
+                {
+                  "key": "C",
+                  "text": "It is a unique trait specific to the human race."
+                },
+                {
+                  "key": "D",
+                  "text": "It is often the major cause for human failures."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What is the general understanding of curiosity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It motivates people to seek information."
+                },
+                {
+                  "key": "B",
+                  "text": "It is destined to transform human genes."
+                },
+                {
+                  "key": "C",
+                  "text": "It does people more good than harm."
+                },
+                {
+                  "key": "D",
+                  "text": "It underlies all human behaviors."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do we learn about how genes shape people's behavior?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They determine people's way of thinking."
+                },
+                {
+                  "key": "B",
+                  "text": "They account for age differences in learning."
+                },
+                {
+                  "key": "C",
+                  "text": "They enable people to undertake massive tasks."
+                },
+                {
+                  "key": "D",
+                  "text": "They work in conjunction with the environment."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What do numerous studies show about infants?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are far more curious than adults."
+                },
+                {
+                  "key": "B",
+                  "text": "They prefer to go after all that is novel."
+                },
+                {
+                  "key": "C",
+                  "text": "They have different interests than adults."
+                },
+                {
+                  "key": "D",
+                  "text": "They show non-human animal behaviors."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the example of the Inuit people of the Arctic regions illustrate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The cost of humans' curiosity to explore."
+                },
+                {
+                  "key": "B",
+                  "text": "The incredible harshness of cold weather."
+                },
+                {
+                  "key": "C",
+                  "text": "The innovative ideas stemming from curiosity."
+                },
+                {
+                  "key": "D",
+                  "text": "The importance of learning from past failures."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

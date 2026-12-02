@@ -1,0 +1,2278 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2024-12-2",
+  "examType": "cet4",
+  "title": "2024年12月英语四级真题 · 第 2 套",
+  "year": 2024,
+  "month": 12,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2024年12月",
+    "第2套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on how to enrich students’ knowledge of traditional Chinese culture. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "U.S. families are looking to the winter with fear as energy costs soar."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "A number of factors are creating a bad situation: Global energy consumption is up, but supplies have been reduced."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "The Energy Department projects heating bills will jump 28% this winter for those who rely on natural gas."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Natural gas is used by nearly half of U.S. households for heat."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "Heating oil is projected to be 27% higher and electricity 10% higher."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "That comes against inflation rates that accelerated last month with consumer prices growing 6.6%."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "That's the fastest pace in four decades."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "The pain will be especially acute in parts of the country that heavily rely on heating oil to keep homes warm."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "It's projected to cost more than $2,300 to heat a typical home with heating oil this winter."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "Last month, the federal government added $1 billion in funding to Low Income Home Energy Assistance Program, bringing the total to $4.8 billion."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "But that represents a reduction from last year's energy assistance package of over $8 billion."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "Why are families across the U.S. looking to this winter with fear?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They will see a 27% higher price to buy natural gas."
+                },
+                {
+                  "key": "B",
+                  "text": "They will have insufficient heating oil to keep warm."
+                },
+                {
+                  "key": "C",
+                  "text": "They will have a costly bill to pay to heat their homes."
+                },
+                {
+                  "key": "D",
+                  "text": "They will experience the coldest winter in four decades."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the federal government do last month?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Provided additional funding to Low Income Home Energy Assistance Program."
+                },
+                {
+                  "key": "B",
+                  "text": "Assured U.S. citizens of an increase in energy supplies by the end of this year."
+                },
+                {
+                  "key": "C",
+                  "text": "Predicted a 10% jump in heating bills for most U.S. households this winter."
+                },
+                {
+                  "key": "D",
+                  "text": "Decided on this year's energy assistance package of $8 billion in total."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Many Americans think they make healthy food choices, but they may be viewing their diet too optimistically."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "That's the main finding of a new study by researchers at the U.S."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "Department of Agriculture in Stoneville, Mississippi."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "The study aimed to identify disconnects between how healthily Americans think they eat and how they actually do."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "For the study, the researchers asked participants to rate their diet as excellent, very good, good, fair or poor."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Folks also completed 24-hour food questionnaires."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Then, the researchers compared answers to see how well responses to the two exercises matched up."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Of more than 9,700 people, roughly 85 percent were off base when asked to rate the quality of their diet, and almost all overestimated how healthy it was."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "Those who rated their diet as poor tended to be far more accurate."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "Their rating matched that of the researchers more than nine times out of ten."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What is the main finding of a new study about many Americans?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They care less about their diet now than before."
+                },
+                {
+                  "key": "B",
+                  "text": "They may lack adequate knowledge of healthy food."
+                },
+                {
+                  "key": "C",
+                  "text": "They may hold too optimistic a view about their diet."
+                },
+                {
+                  "key": "D",
+                  "text": "They pay insufficient attention to their choice of food."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "Who tended to rate their diet more accurately in the survey?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Those who finished 24-hour food questionnaires."
+                },
+                {
+                  "key": "B",
+                  "text": "Those who fully understood the rating scale."
+                },
+                {
+                  "key": "C",
+                  "text": "Those who cared about food quality."
+                },
+                {
+                  "key": "D",
+                  "text": "Those who rated their diet as poor."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "It was a heartwarming moment that dozens of Indian rescuers rallied together to use a crane in order to save an elephant trapped at the bottom of a 20-foot well."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The massive rescue effort took place last week close to an army camp."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "The elephant wandered out of the jungle and fell into the well."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "The army officers heard a noise coming from the well and realized an elephant was trapped deep inside."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "The officers then threw in some food for the creature and called the local forest department for help."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "Video of the rescue operation shows how the team used a crane to lift up the huge animal out of the well and onto the back of a truck."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "It was then taken to an examining room for evaluation of any injuries."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "The elephant was kept under close supervision for a few days before it was successfully released back into the wild."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What does the report say dozens of Indians did last week?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They experienced a heartbreaking moment."
+                },
+                {
+                  "key": "B",
+                  "text": "They gathered together to rescue an elephant."
+                },
+                {
+                  "key": "C",
+                  "text": "They heard a noise from the bottom of a well."
+                },
+                {
+                  "key": "D",
+                  "text": "They found an elephant wandering around a well."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "Why did the army officers call the local forest department?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To borrow their crane."
+                },
+                {
+                  "key": "B",
+                  "text": "To ask them for help."
+                },
+                {
+                  "key": "C",
+                  "text": "To report the strange noise."
+                },
+                {
+                  "key": "D",
+                  "text": "To get food for the elephant."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What does the news report say happened finally?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The elephant was able to return to the jungle."
+                },
+                {
+                  "key": "B",
+                  "text": "The army officers were examined for injuries."
+                },
+                {
+                  "key": "C",
+                  "text": "The army officers were rewarded for their rescue efforts."
+                },
+                {
+                  "key": "D",
+                  "text": "The elephant was given medical treatment for many days."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "I need to stop at the bank to withdraw some cash.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Why not just pay with your phone?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Well, actually, I've stopped using online payments for the past three months now.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Stopped paying online?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Oh, you must be worried that online payments aren't secure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "No, they are safe.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "But paying online is too convenient and I spent too much money on things I didn't need.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Oh, impulse purchases can be an issue for me, too.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "I've definitely bought clothes and shoes I didn't need because they were on sale, and paying with my phone was so easy.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "But I've found that if I review my spending every night, that keeps me from spending too much.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "I tried that strategy, but it just didn't work, because I'd be busy studying all day.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "Then, when I was tired and hungry, I'd use my phone to order food, like burgers and other junk, instead of going to the canteen, where I could get a healthier meal for half the price.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "Well, what do you do now then?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "It seems like you'd have the same problems with cash.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "I go to the bank once a week, and the rest of the time I keep my bank card at home, so I can't get more cash out.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "And I also have a notebook where I record my expenses.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "But what prevents you from just going to the bank and getting more money, if you want to buy something?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "The first month I did withdraw extra cash twice, but I felt guilty about it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "And after that I refused to spend more than what I had budgeted, and by now it's just a habit.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "Why has the man stopped paying online for the last three months?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He found it had caused him much inconvenience."
+                },
+                {
+                  "key": "B",
+                  "text": "It led him to spend more money than necessary."
+                },
+                {
+                  "key": "C",
+                  "text": "It was much less secure than paying with cash."
+                },
+                {
+                  "key": "D",
+                  "text": "He wanted to be less dependent on his phone."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What problem does the woman say she may also have?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Living beyond her means."
+                },
+                {
+                  "key": "B",
+                  "text": "Lack of budgeting strategies."
+                },
+                {
+                  "key": "C",
+                  "text": "Fashion addiction."
+                },
+                {
+                  "key": "D",
+                  "text": "Impulse purchasing."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the man say he could do at the canteen?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Eat healthier food with less money."
+                },
+                {
+                  "key": "B",
+                  "text": "Order food like burgers and chips."
+                },
+                {
+                  "key": "C",
+                  "text": "Avoid getting addicted to junk food"
+                },
+                {
+                  "key": "D",
+                  "text": "Pay either in cash or with his phone."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What is now just a habit for the man?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Making a shopping list."
+                },
+                {
+                  "key": "B",
+                  "text": "Sticking to his budget."
+                },
+                {
+                  "key": "C",
+                  "text": "Withdrawing cash only once a month."
+                },
+                {
+                  "key": "D",
+                  "text": "Thinking twice before buying something."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Please hear me out.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I don't want our son to spend his afternoons doing something he hates, even if it might prepare him for the future.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "What about getting him to join a sport, like soccer?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "From all the running and training, he could become quite athletic.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Not to mention the great physical benefits from exercising outside every day.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Um, I don't think he should be doing something so challenging with all his breathing issues.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "What about playing an indoor sport, like badminton?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "The environment is easier to control, and he can still get a good workout, in addition to improving his hand-eye coordination.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Besides, I could teach him some of the basics from my time as a badminton player.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Um, I'm thinking team sports should be the way to go.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "There's nothing like playing as part of a unit to accomplish a goal like winning a game or even a championship.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "He could try basketball since many of the courts are indoors now and it's a sport that could help him understand team spirit while cooperating with others.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "Maybe he could even join the school basketball team when he's ready.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Oh, oh, what about volleyball?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "It's a team sport and they often have mixed-gender teams so he could socialize with both girls and boys.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "It's not as popular as some sports, which means he has better odds of possibly getting an athletic scholarship in the future.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "I also believe you were a beach volleyball athlete yourself not so long ago.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "As I've said many times before, beach volleyball and indoor volleyball are completely different.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Why is the woman opposed to their son joining a sport like soccer?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He does not enjoy any ball games."
+                },
+                {
+                  "key": "B",
+                  "text": "He has to prepare for the future."
+                },
+                {
+                  "key": "C",
+                  "text": "He has breathing problems."
+                },
+                {
+                  "key": "D",
+                  "text": "He is not up to anything challenging."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the man suggest their son try in order to understand team spirit?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Soccer."
+                },
+                {
+                  "key": "B",
+                  "text": "Badminton."
+                },
+                {
+                  "key": "C",
+                  "text": "Volleyball."
+                },
+                {
+                  "key": "D",
+                  "text": "Basketball."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What is one of the woman's considerations in choosing a sport for her son?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The possibilities of joining the school sports team."
+                },
+                {
+                  "key": "B",
+                  "text": "The opportunities of winning some championships."
+                },
+                {
+                  "key": "C",
+                  "text": "The chances of getting an athletic scholarship later on."
+                },
+                {
+                  "key": "D",
+                  "text": "The odds of becoming a professional sportsman someday."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the man say about beach volleyball?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It differs entirely from indoor volleyball."
+                },
+                {
+                  "key": "B",
+                  "text": "It appeals to both schoolgirls and schoolboys."
+                },
+                {
+                  "key": "C",
+                  "text": "It is less popular than indoor sports in the country."
+                },
+                {
+                  "key": "D",
+                  "text": "It is completely different from other outdoor games."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Lift-off is usually the most environmentally harmful stage of any space mission, with vast quantities of fuel burnt up in a matter of minutes."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "For instance, SpaceX's Falcon 9 gets through 112 tonnes of refined fuel, emitting about 336 tonnes of CO₂."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "This is the equivalent produced by your average car driving almost 70 times around the world."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "As well as greenhouse gases, rocket engines emit particles that destroy ozone."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "These issues are growing more pressing with the emergence of commercial spaceflight."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "There were 114 space launches in 2020, but there may be up to 1,000 per year in future."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Sustainable fuels are the top priority to enable greener space travel."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Current spacecraft use a variety of fuels, but most are based on fossil fuels."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "One potentially greener option is liquid hydrogen and oxygen."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Hydrogen can be obtained sustainably by using solar power to break water down into oxygen and hydrogen."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "Reusable rockets can cut down on some of the waste associated with spaceflight."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Traditionally, boosters, fuel tanks and other components are treated as expendable."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "But guiding them back to Earth in a controlled manner opens new possibilities — most components from the Falcon 9 can be reused up to 100 times."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "Truly environmentally friendly space travel is still some way off."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "But we already have many of the technologies needed to start limiting its impact on our planet."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do we learn from the passage about the lift-off of spacecraft?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It usually requires years of preparations."
+                },
+                {
+                  "key": "B",
+                  "text": "It does a lot of harm to the environment."
+                },
+                {
+                  "key": "C",
+                  "text": "It often burns over three hundred tonnes of refined fuel."
+                },
+                {
+                  "key": "D",
+                  "text": "It proves to be the most complicated stage of space missions."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What happens traditionally to boosters, fuel tanks and other components in spaceflight?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are burnt up in outer space."
+                },
+                {
+                  "key": "B",
+                  "text": "They are guided back to Earth."
+                },
+                {
+                  "key": "C",
+                  "text": "They are reused up to 100 times."
+                },
+                {
+                  "key": "D",
+                  "text": "They are treated as expendable."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the passage say we already have regarding spaceflight?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "New technologies for bringing back space vehicles for recycling."
+                },
+                {
+                  "key": "B",
+                  "text": "The technology for meeting the needs of commercial space travel."
+                },
+                {
+                  "key": "C",
+                  "text": "Many of the technologies to limit the impact of space travel on Earth."
+                },
+                {
+                  "key": "D",
+                  "text": "The technology for effectively protecting ozone from being destroyed."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Helping to look after a pet can facilitate numerous aspects of a child's emotional development."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Research shows that reading to a loyal and nonjudgmental companion, such as a dog or cat, can encourage reluctant readers to read aloud, which will in turn boost their self-confidence."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "Having a companion to talk to about their feelings can also help children feel secure and develop communication skills."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "A household pet can also cultivate a child's sense of responsibility as their parent explains the necessary processes of keeping their pet happy and healthy."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "As a child matures, they can then take on more of the daily responsibilities, boosting their sense of independence."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Pets also provide a fantastic subject for research and learning."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "Parents can encourage their child to research their favourite pets at the library or during a supervised internet search."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Taking children along to the pet shop to buy food and supplies will support their cognitive development as their passion for learning flourishes."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "A child's physical development can benefit greatly from taking pets for walks in the fresh air."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "Even their fine-motor skills can be utilised in taking care of a beloved animal."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "When responsibilities are well paced and communicated, a child can benefit greatly from involvement in bringing up a happy and healthy pet."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "And of course, if a child doesn't have a pet in their own household, they can still benefit from all of the above when visiting a friend who does."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What does research show about reading to a loyal and nonjudgmental companion?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can help unskilled readers feel more secure."
+                },
+                {
+                  "key": "B",
+                  "text": "It can encourage reluctant readers to read aloud."
+                },
+                {
+                  "key": "C",
+                  "text": "It can strengthen children's confidence in others."
+                },
+                {
+                  "key": "D",
+                  "text": "It can boost children's interest in communication."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "How can parents make pets a fantastic subject for their children's research and learning?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By motivating children to find out about their favourite pets."
+                },
+                {
+                  "key": "B",
+                  "text": "By taking children to the library to borrow books on animals."
+                },
+                {
+                  "key": "C",
+                  "text": "By allowing children to surf the internet about pets by themselves."
+                },
+                {
+                  "key": "D",
+                  "text": "By showing children how to acquire knowledge about healthy pets."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "How can children still benefit even when their family doesn't have a pet?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By learning that raising pets can do much good."
+                },
+                {
+                  "key": "B",
+                  "text": "By watching how healthy pets are brought up."
+                },
+                {
+                  "key": "C",
+                  "text": "By hearing about their peers' passion for pets."
+                },
+                {
+                  "key": "D",
+                  "text": "By visiting friends who have household pets."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "A new bill in the Ohio legislature would require state public colleges and universities to send prospective students a packet of information."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "This would include costs of college, grants and scholarships."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "It would also include expected monthly loan payments and projected salary after college."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "State Representative Adam Mathews is one of the two legislators who proposed the bill."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "He said it would give prospective students more information about what to expect once they graduate."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "\"Putting that information in front of them will give them the best opportunity to match their skills and their dreams to what our schools can provide,\" said Mathews."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "He notes that the state can only regulate public institutions in this way, but he hopes private institutions in Ohio follow the lead of the state and post similar information."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "He believes giving out this information will help Ohio's colleges and universities to be more competitive."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "The information will highlight what a great value they have for their very reasonable cost."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Ohio's schools are already competitive."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "The state attracts more undergraduate students than it sends to colleges out of state."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Many colleges and universities currently provide similar information on their websites."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "This includes tuition, fees, graduation rates and more."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "But students need to search for the information."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "This bill would require the universities and colleges to send a packet directly to students."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What would the new bill in the Ohio legislature require public colleges and universities to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Send would-be students a packet of information."
+                },
+                {
+                  "key": "B",
+                  "text": "Update regularly all information on their websites."
+                },
+                {
+                  "key": "C",
+                  "text": "Inform prospective students of their yearly enrollment."
+                },
+                {
+                  "key": "D",
+                  "text": "Answer questions raised by applicants and their parents."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What can the state only do according to Adam Mathews?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Oversee private institutions directly."
+                },
+                {
+                  "key": "B",
+                  "text": "Follow other states' example."
+                },
+                {
+                  "key": "C",
+                  "text": "Supervise all schools consistently."
+                },
+                {
+                  "key": "D",
+                  "text": "Regulate public institutions by law."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What do we learn about Ohio's schools from the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are resourceful."
+                },
+                {
+                  "key": "B",
+                  "text": "They are competitive."
+                },
+                {
+                  "key": "C",
+                  "text": "They provide the best opportunity to realize one's dream."
+                },
+                {
+                  "key": "D",
+                  "text": "They appeal most to students from other states in the U.S."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What is the problem with schools providing information on their websites?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Some students waste much time surfing the net."
+                },
+                {
+                  "key": "B",
+                  "text": "Students may need to visit too many websites."
+                },
+                {
+                  "key": "C",
+                  "text": "Students have to search for the information."
+                },
+                {
+                  "key": "D",
+                  "text": "Some students may lack adequate access."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "adaptable"
+            },
+            {
+              "key": "B",
+              "text": "closed"
+            },
+            {
+              "key": "C",
+              "text": "distribution"
+            },
+            {
+              "key": "D",
+              "text": "interact"
+            },
+            {
+              "key": "E",
+              "text": "narration"
+            },
+            {
+              "key": "F",
+              "text": "neutral"
+            },
+            {
+              "key": "G",
+              "text": "permanently"
+            },
+            {
+              "key": "H",
+              "text": "prescribes"
+            },
+            {
+              "key": "I",
+              "text": "readily"
+            },
+            {
+              "key": "J",
+              "text": "registered"
+            },
+            {
+              "key": "K",
+              "text": "reinforces"
+            },
+            {
+              "key": "L",
+              "text": "revealed"
+            },
+            {
+              "key": "M",
+              "text": "significant"
+            },
+            {
+              "key": "N",
+              "text": "specific"
+            },
+            {
+              "key": "O",
+              "text": "speculate"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Scientists have known that depriving adult mice of vision can increase the sensitivity of individual neurons(神经元) in the part of the brain devoted to hearing."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "New research from biologists at the University of Maryland {{26}} that sight deprivation also changes the way brain cells {{27}} with one another, shifting the mice's sensitivity to different frequencies."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "\"This study {{28}} what we are learning about how manipulating vision can have a {{29}} effect on the ability of an animal to hear long after the window for auditory(听觉的) learning was thought to have {{30}} ,\" said Patrick Kanold, senior author of the study."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "It was once thought that the sensory regions of the brain were not {{31}} after a critical period in childhood."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "This is why children learn languages much more {{32}} than adults."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Kanold's earlier research disproved this idea by showing that depriving adult mice of vision for a short period increased the sensitivity of individual neurons in the auditory cortex(皮质), which is devoted to hearing."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Young brains wire themselves according to the sounds they hear frequently, assigning areas of the auditory cortex to {{33}} frequencies based on what they are used to hearing."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "The researchers found that, in adult mice, a week in the dark also changed the {{34}} of space to different frequencies."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "\"We don't know why we are seeing these patterns,\" Kanold said."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "\"We {{35}} that it may have to do with what the mice are paying attention to while they are in the dark.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "L"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "D"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "K"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "M"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "B"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "A"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "I"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "N"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "C"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "O"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Long Reading Matching",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "For all the innovation and choice that define the food and drink industries, if you want to make money, you could do a lot worse than fill a bottle with water and sell it."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "A litre of tap water, the stuff we have cleverly piped into our homes, costs less than half a penny."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "A litre of bottled water can cost well over a pound, especially for something fancy that has been sucked through a mountain."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Yet the bottled water market is livelier than ever."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "It defies our increasing awareness of the harm plastics do to the environment and a broader, growing sense that something has to change."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "Sales in the UK were worth a record £558.4 million this past year, an increase of 7%, according to the latest figures from the market analyst Kantar."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "Separate data from other analysts show that last year the British consumed more than 2.2 billion litres of bottled water, including \"take-home\" and \"on-the-go\" products."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "That's an annual rise in volume of 8.5%."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Environmental campaigners are struggling to understand why nations blessed with clean tap water grow only fonder of the bottle."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "\"It's very surprising to me,\" says Sam Chetan-Walsh, a political adviser at Greenpeace and campaigner against ocean plastic."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "\"Public awareness has never been higher, but the message is not quite reaching all the people it needs to.\""
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "Where it is heard, the message is causing concern."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "Plastic water bottles require oceans of fossil fuels to make and ship."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "Additionally, single-use plastics of all types are polluting our cities and seas."
+                },
+                {
+                  "id": "r-b-pC-s7",
+                  "en": "Numerous documentaries have shown how plastic is ultimately killing wildlife."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Moves against various plastics have gathered pace, from shopping bags to straws and plastic-lined coffee cups."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Chetan-Walsh argues that bottled water is different because the alternatives are so obvious."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "\"If a product that is so nakedly unnecessary can exist, then the whole system is failing,\" he says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Hope is not entirely out of reach."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "The rate of growth has begun to ease (sales were up 7% in the year, compared with 8% the previous year)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "But even if large numbers of people are quitting bottled water because of care for the environment, others are taking it up."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "The introduction of the \"sugar tax\" on juices and soda drinks has pushed more people to bottled water, while health awareness has boosted its desirability."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Tap water consumption is growing at roughly the same pace (UK consumers still drink almost three times as much tap water as bottled water)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "So the plastic tide only creeps higher."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "The industry is quick to point out that all its bottles are recyclable."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "\"But collection rates are, at the most generous estimates, 56%, so the actual recycling rate will be lower than that,\" Chetan-Walsh says."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "And while bottles may be recyclable, very few are made of recycled plastic."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "One water bottle company launched recycled half-litre \"eco\" bottles alongside its standard bottles."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "Another has pledged to use only recycled plastic across its range by 2025."
+                },
+                {
+                  "id": "r-b-pG-s7",
+                  "en": "Chetan-Walsh believes in a ban on single-use bottles."
+                },
+                {
+                  "id": "r-b-pG-s8",
+                  "en": "Bans do exist in some places."
+                },
+                {
+                  "id": "r-b-pG-s9",
+                  "en": "Organisers of a famous music festival announced that water bottles will not be sold this summer."
+                },
+                {
+                  "id": "r-b-pG-s10",
+                  "en": "San Francisco has banned them from city property and events."
+                },
+                {
+                  "id": "r-b-pG-s11",
+                  "en": "Last year, the UK government set out plans to ban single-use plastic from its estate."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Water bottlers, unsurprisingly, don't support bans."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "But they raise concerns about health rather than profit margins."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Last month one chief executive of a water bottling company said that bans would \"result in greater consumption of sugary drinks, adding to all the health dangers of obesity, diabetes and tooth decay\"."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Kinvara Carey, general manager of an association of the biggest bottled water manufacturers, cites a survey in which people were asked what they would do if bottled water were not available."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "\"Forty-four per cent would buy another drink, which is not great, 14% would go without and 4.5% said they would find a fountain,\" she says."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "\"The choice is important.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "What if fountains were more numerous, and tap water more clearly available in cafes, restaurants and elsewhere?"
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Dozens of fountains are being installed in London."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "There are similar initiatives elsewhere."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "Before plastic and the marketing that made people think they needed bottled water in the first place, fountains were an urban fixture."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "Greenpeace, among others, is also pushing for a \"deposit return\" scheme."
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "This would mean tax on bottled water would be refunded to customers who returned the plastic for recycling."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Even if bottled water sales are growing slightly more slowly, the industry is racing to adapt to changing concerns and tastes."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Flavoured water is booming: sales of the sparkling variety shot up by 20%, according to the latest analyst data."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "Meanwhile, international water brands, as well as a range of new companies, are selling high-end reusable bottles."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "And if you must fill them with tap water, why not add flavouring?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "As the owner of multiple sugary drink brands and bottled water, PepsiCo is facing challenges on health and environmental fronts."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Last year, the company bought SodaStream (a drinks company that sells machines for making tap water bubbly and then consumers add flavours) for $3.2 billion."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "It also launched a range of fancy bottles that work with tap water and flavour packets."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "The bottle is reusable."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "The packets?"
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "Not so much, and, yes, they are made of plastic, although the company invites users to post them back for recycling."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "As is so often the case, clever marketing can beat reason; awareness is rarely enough."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "\"There is always this kind of slip between concern, intent and changed behaviour,\" says Giles Quick, an analyst of bottled water."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "\"The best example is five a day, the recommendation to have at least five portions of fruit and vegetables every day."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "Almost everyone is aware of this, but something like 15% of us achieve it.\""
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "Unless a far-reaching bottle ban does come into force, it will be up to consumers to not only demand change—but to act themselves."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Judging from the slowing rate of sales growth, there is still hope to combat bottled water.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Bottled water manufacturers base their arguments against bans of plastic bottles on health concerns rather than on profits.",
+              "answer": "H"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Sales of bottled water in Britain hit a record high last year even though people are increasingly aware that plastics are environmentally unfriendly.",
+              "answer": "B"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "It often happens that people can lack reason when faced with skillful marketing.",
+              "answer": "L"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "One city on the west coast of America has banned single-use bottles from its property and events.",
+              "answer": "G"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Manufacturing and shipping of plastic water bottles consume a tremendous amount of fossil fuels.",
+              "answer": "C"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "One large beverage company has adapted its operations when confronted with challenges from health and environmental advocates.",
+              "answer": "K"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Bottled water is considerably more expensive than tap water.",
+              "answer": "A"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Fountains could be seen in cities before bottled water became popular.",
+              "answer": "I"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "More people have taken to bottled water because of their health awareness.",
+              "answer": "F"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "As a university student, I've come to realise just how little I know about money."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "I've come to the brutal realisation that Australia's youth are being done a great disservice by not receiving any consistent financial education."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Diving headfirst into the crash course of starting university, I've quickly tried to get myself up to speed with the financial terms of the modern era to help manage my personal finances."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "I've read some financial education books, done some online learning, and have spoken to my nearest and dearest for their pearls of financial wisdom."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "There are undoubtedly hundreds of great resources out there for those wishing to improve their financial literacy, but while I was researching, I still kept wishing that I didn't have to play catch-up with the money world."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "I felt that I was sailing the financial seas with no skills and no life jacket!"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "However, after talking to my friends who felt the same, I quickly realised that it wasn't my ignorance but the lack of financial education in our schooling system that is leaving high schoolers seriously behind in the modern world of money."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Let's compare a theoretical financial education subject to the standard compulsory English class."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "On average, English may not be the most popular subject, but it's consistently on the schedule throughout high school, with all students graduating fluent in English."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "A financial education subject should do just the same."
+                },
+                {
+                  "id": "r-c1-p7-s2",
+                  "en": "It shouldn't be just a one-day event but a course integrated throughout the whole of high school that would allow students to gradually expand their financial literacy, and would prevent the need for a 'catch up' phase once we're out on our own after graduation."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p8",
+              "sentences": [
+                {
+                  "id": "r-c1-p8-s1",
+                  "en": "In the same way that learning a language or new skills takes time, building financial skills requires practice and years to gradually accumulate bits and pieces of knowledge."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p9",
+              "sentences": [
+                {
+                  "id": "r-c1-p9-s1",
+                  "en": "Giving young people the opportunity to become familiar with the world of money would provide them with a great advantage to enter adulthood with confidence and security so that they are able to manage their own money and look after themselves."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What has the author come to realise since entering university?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He needs a crash course on financial terms."
+                },
+                {
+                  "key": "B",
+                  "text": "He is very much lacking in financial literacy."
+                },
+                {
+                  "key": "C",
+                  "text": "It requires consistent education to be financially independent."
+                },
+                {
+                  "key": "D",
+                  "text": "It is unrealistic to give all Australian youth a financial education."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "How did the author feel in today's money world?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Badly equipped to survive."
+                },
+                {
+                  "key": "B",
+                  "text": "Ignorant of financial literature."
+                },
+                {
+                  "key": "C",
+                  "text": "Barely capable of moving ahead."
+                },
+                {
+                  "key": "D",
+                  "text": "Overwhelmed by the resources online."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What did the author realise after talking to his friends?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They were as keen as he was on financial matters."
+                },
+                {
+                  "key": "B",
+                  "text": "The schooling system was to blame for his trouble."
+                },
+                {
+                  "key": "C",
+                  "text": "High schoolers knew nothing about the modern financial world."
+                },
+                {
+                  "key": "D",
+                  "text": "Financial courses were as unpopular as compulsory English classes."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What is the author's idea of a financial education course?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It should foresee students' needs after graduation."
+                },
+                {
+                  "key": "B",
+                  "text": "It should provide students with some basic knowledge."
+                },
+                {
+                  "key": "C",
+                  "text": "It should be taught the same way as English is taught."
+                },
+                {
+                  "key": "D",
+                  "text": "It should be integrated into high school education."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What would financial literacy do to young people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Allow them to enter adulthood with financial security."
+                },
+                {
+                  "key": "B",
+                  "text": "Enable them to look after themselves without worrying about money."
+                },
+                {
+                  "key": "C",
+                  "text": "Render them confident and secure in terms of money management."
+                },
+                {
+                  "key": "D",
+                  "text": "Help them become familiar with the world of money."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Chocolates save us from many things, especially emotional distress."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "They comfort us in times of trouble, calming down a racing heart by channelling happy calories inside us."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "We all have faith in chocolates to delight us in an instant!"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Recently, chocolate lovers were heartbroken as scientists claimed that they can become extinct by 2050!"
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "But hey, we have some happy news for you."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Scientists can still help save chocolates from dying out!"
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "If you are not aware as to why scientists made the statement about the death of this wonderful thing, let us tell you the facts."
+                },
+                {
+                  "id": "r-c2-p2-s5",
+                  "en": "Chocolate trees, whose seeds are used to make chocolate, grow in the tropical plant world and require very specific weather conditions to prosper."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Now, fifty percent of the world's cocoa(可可) beans come from two countries in West Africa: Côte d'Ivoire and Ghana."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Scientists believe that both of these countries will experience a 3.8°F temperature increase by 2050 due to global warming, endangering the cacao(可可树) farms in the rainforests."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "These farms will then have to be shifted to cooler mountainous areas, which are the natural habitat of wildlife."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "This will lead to some tough decisions: whether to grow chocolate or save wildlife."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Unfortunately, the crisis of global warming has already had a serious negative impact on cacao farms' yields, leading to the prices of chocolates skyrocketing."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Scientists, however, are trying to find a long-term and eco-friendly solution to this problem!"
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "They are trying to modify the species with a gene-editing technology, which will transform the seedlings into a species that survives even in a drier and warmer climate."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "According to a report by The Business Insider, in the University of California's new bio-sciences building, tiny green cacao seedlings are lined up in refrigerated greenhouses for a new experiment by using a technology called CRISPR."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "By manipulating the DNA of plants, this technology is already being used across the world to make plants tougher and cheaper."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "Similarly, in this unconventional experiment, scientists will make tiny, precise changes to the DNA of the seedlings to make the cocoa crops survive in warmer and drier climates."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do people believe chocolates can do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cheer them up instantly."
+                },
+                {
+                  "key": "B",
+                  "text": "Create happy calories."
+                },
+                {
+                  "key": "C",
+                  "text": "Conceal emotional distress."
+                },
+                {
+                  "key": "D",
+                  "text": "Relieve them of heart trouble."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What was scientists' recent assertion about chocolates?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They could become a rare treat in the near future."
+                },
+                {
+                  "key": "B",
+                  "text": "They could calm people down a bit in times of crisis."
+                },
+                {
+                  "key": "C",
+                  "text": "They could prevent people from getting heartbroken."
+                },
+                {
+                  "key": "D",
+                  "text": "They could become unavailable in less than 30 years."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What would happen if the cacao farms were shifted to cooler mountainous areas?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The natural habitat of wildlife there would be ruined."
+                },
+                {
+                  "key": "B",
+                  "text": "The cacao farmers would have a tough time to adapt."
+                },
+                {
+                  "key": "C",
+                  "text": "The rainforests would be shrinking dramatically."
+                },
+                {
+                  "key": "D",
+                  "text": "The quality of cocoa beans would suffer greatly."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What do we learn about the cacao farms in the crisis of global warming?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They try to seek help from gene-editing scientists."
+                },
+                {
+                  "key": "B",
+                  "text": "They decide to move to cooler mountainous areas."
+                },
+                {
+                  "key": "C",
+                  "text": "They have suffered a lot due to a decrease in produce."
+                },
+                {
+                  "key": "D",
+                  "text": "They have benefited by raising prices of cocoa beans."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What are scientists trying to do in the University of California's new bio-sciences building?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Build rows of refrigerated greenhouses for research on cacao seedlings."
+                },
+                {
+                  "key": "B",
+                  "text": "Gene-edit cacao seedlings for them to withstand a drier, warmer climate."
+                },
+                {
+                  "key": "C",
+                  "text": "Produce chocolates with the latest gene-editing technology."
+                },
+                {
+                  "key": "D",
+                  "text": "Transplant the genes of tougher plants to cacao seedlings."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "近年来,中国新能源汽车产业发展迅速。目前,中国新能源汽车年产量已高达近千万辆,占全球市场份额超过60%,出口量不断创出新高。中国政府通过加大资金投入和政策引导,鼓励新能源汽车企业进行技术创新,不断提高产品在市场上的竞争力。中国新能源汽车产业的发展不仅有力推动了国内经济发展,也为全球新能源利用和环境保护做出了积极贡献。"
+    }
+  }
+}

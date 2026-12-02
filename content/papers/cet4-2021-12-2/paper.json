@@ -1,0 +1,2425 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2021-12-2",
+  "examType": "cet4",
+  "title": "2021年12月英语四级真题 · 第 2 套",
+  "year": 2021,
+  "month": 12,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2021年12月",
+    "第2套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A 22-year-old Chinese woman who suffered from a persistent cough was shocked to learn that she had a piece of chicken bone lodged in her lung."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The unnamed woman, from the province of Shandong, started to have coughing problems when she was 7 or 8 years old."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "For 14 years, she made numerous hospital visits."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "However, no doctor could identify any problem."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "Her uncontrollable coughing was a mystery."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Finally, the woman got a full body scan at a hospital in the city of Qingdao."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "This special medical procedure revealed she had a chicken bone stuck in her lung."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "Doctors performed surgery and removed the bone."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "The simple procedure went smoothly and the woman has recovered fully."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "With the bone finally removed from her lung, the woman is very happy that she no longer suffers from that annoying cough."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What was the woman's problem?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She was pierced by a chicken bone."
+                },
+                {
+                  "key": "B",
+                  "text": "She was coughing all the time."
+                },
+                {
+                  "key": "C",
+                  "text": "She suffered from lung cancer."
+                },
+                {
+                  "key": "D",
+                  "text": "She suffered from shock."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "How was the woman's problem eventually solved?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By eating chicken soup daily."
+                },
+                {
+                  "key": "B",
+                  "text": "Through regular exercising."
+                },
+                {
+                  "key": "C",
+                  "text": "Through a surgical operation."
+                },
+                {
+                  "key": "D",
+                  "text": "By using traditional Chinese medicine."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "A white sheep named Prickles that ran away from an Australian farm during the 2013 bushfires, recently returned home."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "According to farmer Alice Gray, Prickles was only a lamb when she ran away."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The bushfires that hit the area back then destroyed a large part of her family's massive property."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "They thought Prickles had died in the fire."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "But instead, the young sheep escaped into a 200-acre forest near the farm."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Once the fires were over, the family had to fix the damage done to the farm, as it was such a large property."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "This included rebuilding about 50 kilometers of fencing."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "It was this huge fencing that prevented Prickles from finding her way back."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "Over the years, the family spotted her a few times."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "They even recorded her with cameras installed to monitor deer activity."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "But while they knew Prickles was alive, they couldn't find her and never expected her to return by herself."
+                },
+                {
+                  "id": "l-sec-a-2-s12",
+                  "en": "Seven years later, they were proven wrong."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What does the news report say about the white sheep Prickles?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was born 13 years ago."
+                },
+                {
+                  "key": "B",
+                  "text": "It was Alice Gray's lovely pet."
+                },
+                {
+                  "key": "C",
+                  "text": "It got injured in a big bushfire."
+                },
+                {
+                  "key": "D",
+                  "text": "It ran away into a nearby forest."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did the family do after the bushfires?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They rebuilt the fencing around their farm."
+                },
+                {
+                  "key": "B",
+                  "text": "They spent seven years replanting their farm."
+                },
+                {
+                  "key": "C",
+                  "text": "They claimed damages for their heavy losses."
+                },
+                {
+                  "key": "D",
+                  "text": "They installed a camera to monitor sheep activity."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Tons of gold have fallen out of the sky in Russia after a cargo plane malfunctioned in midair this morning."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The aircraft was carrying 265 million pounds worth of gold and diamonds, when the door flew open—sending the precious metal back to earth."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "According to the official news agency, Russian authorities have recovered more than 170 gold bars weighing 20 kilograms each."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "The plane was traveling from Yakutsk Airport in a major diamond-producing region to the city Krasnoyarsk in Siberia."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "However, the aircraft made an emergency landing in Magan after it began losing some of its valuable cargo."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "Reports suggest some bars of gold were scattered up to 15 miles away from the airport."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "Nine tons of gold on plane AN-12 belonged to a goldmine company."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "Police have sealed off the runway, and say it is unclear if it was an accident or an attempted robbery."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "Technical engineers who worked on the plane prior to take-off are reportedly going to be questioned by the police."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What is the news report mainly about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The disappearance of some gold and diamonds."
+                },
+                {
+                  "key": "B",
+                  "text": "The transfer of tons of precious metal by air."
+                },
+                {
+                  "key": "C",
+                  "text": "The crash of a Russian cargo airplane."
+                },
+                {
+                  "key": "D",
+                  "text": "The loss of gold from an airplane."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did the aircraft do when the incident happened?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It made an emergency landing."
+                },
+                {
+                  "key": "B",
+                  "text": "It informed the local police at once."
+                },
+                {
+                  "key": "C",
+                  "text": "It contacted the goldmine company."
+                },
+                {
+                  "key": "D",
+                  "text": "It had a crew member fix the problem."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What does the news report say about the technical engineers who worked on the plane before take-off?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They will cooperate with the police."
+                },
+                {
+                  "key": "B",
+                  "text": "They had checked the plane carefully."
+                },
+                {
+                  "key": "C",
+                  "text": "They will be questioned by the police."
+                },
+                {
+                  "key": "D",
+                  "text": "They took some gold bars and diamonds."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Hello, you're through to customer service.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "This is Michael speaking.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Before we continue, I just want to make you aware that this call is being recorded and may be used in the future for training purposes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "What can I help you with today?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Hi, my name is Jean Seimon.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "I recently bought an office chair from your company, but I returned it about a week ago.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "I'm just calling to inquire when I will be able to get my money back.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "It says on your website that your company will pay back the money within three working days of you receiving the returned item.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "But it's been five working days and I haven't received anything.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "I'm sorry to hear that, Miss Seimon.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "What's your customer reference number, please?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "It's 389460.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "Okay, 389460.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "I'm just looking on the system here.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "And according to our records, the chair you returned was received by our warehouse on Friday morning.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "The payment was made on Wednesday.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "But this seems to be a problem with your card number.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "My card number?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "Oh, maybe it has something to do with my new card.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "It was sent to me on Tuesday.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Maybe the bank canceled my old one before you've made the payment.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "Well, you'll need to update your card details directly on our website.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "Just make sure you're logged in.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "And then under the description of your personal information, you should see an option for updating payment methods.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "I am logged in, and I'll give that a go.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "I'll make a note here on the system for you, so that the payment will be made tomorrow morning.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "Thank you very much.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "Why does the man have his conversation with the woman recorded?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "For the company's records."
+                },
+                {
+                  "key": "B",
+                  "text": "For future training purposes."
+                },
+                {
+                  "key": "C",
+                  "text": "To follow the company's rule."
+                },
+                {
+                  "key": "D",
+                  "text": "To ensure information security."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What is the woman's purpose of calling the furniture company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To check her customer reference number."
+                },
+                {
+                  "key": "B",
+                  "text": "To inquire about the price of office chairs."
+                },
+                {
+                  "key": "C",
+                  "text": "To get her money back for the returned chair."
+                },
+                {
+                  "key": "D",
+                  "text": "To make complaints about its customer service."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the woman say about her bank card?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She had to update its information."
+                },
+                {
+                  "key": "B",
+                  "text": "She forgot where she had left it."
+                },
+                {
+                  "key": "C",
+                  "text": "She lost it about three days ago."
+                },
+                {
+                  "key": "D",
+                  "text": "She was issued a new card."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the man advise the woman to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Reconsider her options for payment methods."
+                },
+                {
+                  "key": "B",
+                  "text": "Make a specific note on the company's system."
+                },
+                {
+                  "key": "C",
+                  "text": "Update her bank card details on the company's website."
+                },
+                {
+                  "key": "D",
+                  "text": "Upload her personal information to the company's website."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "I'm getting a bit hungry.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Yes, me too.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "I'm starving.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Are you going to prepare a meal for us?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "No, sorry, I'm actually pretty worn out.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Let's just go out somewhere close to eat.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Well, I think we should stay in and save some cash.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Can we get a meal delivered?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Yeah, great.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "I'll use that food delivery app on my phone.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "What do you want, fried chicken, hamburgers, or fish and chips?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Oh, can we stay away from the junk food?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "How about something healthy?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Okay, well, there's a place that does salads.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Let me have a look at that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Yeah, that looks delicious.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "But to be honest, I'd prefer something hot, not cold.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "How about Indian food?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "That's not the kind of hot I mean.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "I'm just not a fan of sauces.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "That made me sweat and cry.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "I need something mild.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "Okay.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "So would you consider Mexican?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "Oh no, sorry.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "There's also very hot pepper in that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "Would you like some Italian food, perhaps?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "It's a bit heavy, but it's great food for a cold night like this.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "Pizza?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "Spaghetti with creamy sauce?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s31",
+                  "en": "I know it's really tasty and great comfort food, but it's too fattening for me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s32",
+                  "en": "I'm trying to keep a slim figure, you know.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s33",
+                  "en": "Oh, you're really difficult to please.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s34",
+                  "en": "Well, there's a nice Chinese restaurant that delivers.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s35",
+                  "en": "Yes, I love Chinese food.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s36",
+                  "en": "Let me see.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s37",
+                  "en": "Oh, it's 15 kilometers away.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s38",
+                  "en": "That's a bit too far away.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s39",
+                  "en": "Do you feel like Vietnamese food then?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s40",
+                  "en": "Yeah, awesome.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s41",
+                  "en": "It's healthy, and we can afford it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s42",
+                  "en": "Great.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s43",
+                  "en": "Let's order Vietnamese right away.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Why isn't the man going to cook?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is feeling exhausted."
+                },
+                {
+                  "key": "B",
+                  "text": "He is tired of cooking."
+                },
+                {
+                  "key": "C",
+                  "text": "He has to work late."
+                },
+                {
+                  "key": "D",
+                  "text": "He wants to try Asian foods."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the man say he'll do on his phone?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Book a table."
+                },
+                {
+                  "key": "B",
+                  "text": "Order a delivery."
+                },
+                {
+                  "key": "C",
+                  "text": "Download a menu."
+                },
+                {
+                  "key": "D",
+                  "text": "Locate a restaurant."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the woman think of Indian food?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is not tasty."
+                },
+                {
+                  "key": "B",
+                  "text": "It is not healthy."
+                },
+                {
+                  "key": "C",
+                  "text": "It is too oily."
+                },
+                {
+                  "key": "D",
+                  "text": "It is too spicy."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the man think of the woman?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She is too concerned about money."
+                },
+                {
+                  "key": "B",
+                  "text": "She is too weight-conscious."
+                },
+                {
+                  "key": "C",
+                  "text": "She is too picky about food."
+                },
+                {
+                  "key": "D",
+                  "text": "She is too eager to please."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "A new study carried out by the University of Lincoln has found a link between the personalities of cat owners and the behaviour and wellbeing of their cats."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "The findings suggest that, just as a parent's personality can affect the personality of a child, the same is true for a cat and its owner."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Owners—defined as individuals with high levels of anxiety, fear, anger, depression and loneliness—were more likely to have cats with behavioural issues."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Such cats displayed more aggressive and anxious behavioural styles as well as more stress-related sickness."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "They were also more likely to have an ongoing medical condition and be overweight."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "The research also found that mentally well-adjusted owners had calmer, happier and healthier cats."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "The researchers explained that \"Many owners regard their pets as a family member, and form close social bonds with them.\""
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "The majority of owners want to provide the best care for their pets and it's therefore possible that pets could be affected by the way their owners interact with and manage them."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "The study highlights an important relationship between our personalities and the wellbeing of our pets."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Further research is needed to investigate the causal nature of this relationship and to look at how owners' personalities are directly influencing their pets' behaviour and wellbeing."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "It is possible that the wellbeing of pets is driven by the underlying nature of the owner, not simply by their conscious decisions and behaviours."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do we learn from the new study by the University of Lincoln?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Owners' personalities affect their cats' behaviour and wellbeing."
+                },
+                {
+                  "key": "B",
+                  "text": "Parents' personalities can affect the personalities of their children."
+                },
+                {
+                  "key": "C",
+                  "text": "Parents and cat owners alike experience high levels of anxiety."
+                },
+                {
+                  "key": "D",
+                  "text": "More and more people are treating pet cats like their children."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the passage say most pet owners want to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Give their pets behavioural training."
+                },
+                {
+                  "key": "B",
+                  "text": "Provide their pets with the best care."
+                },
+                {
+                  "key": "C",
+                  "text": "Know their pets' feelings and desires."
+                },
+                {
+                  "key": "D",
+                  "text": "Interact with their pets in novel ways."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the passage say is still needed to understand the effects of owners' personalities on their pets?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "More convincing explanation."
+                },
+                {
+                  "key": "B",
+                  "text": "More extensive sampling."
+                },
+                {
+                  "key": "C",
+                  "text": "Collection of more data."
+                },
+                {
+                  "key": "D",
+                  "text": "Further investigation."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "\"One 60-minute run can add seven hours to your life.\""
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "This was a claim made by The Times last week."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "The claim was based on a new review of studies about the effects of running."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "The review concluded that on average runners live three years longer than non-runners and that running does more to extend life than any other form of exercise."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "But there's more to running than its health benefits."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Research published in recent years has shown that running changes your brain and mind in some fascinating ways, from increasing your brain function to regulating your emotions."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "However, the precise effects vary according to whether you engage in short, fast running or long-distance running."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "For example, in one study, researchers compared participants' ability to learn new words after several minutes of intense running and after 40 minutes of gentle running."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Participants were able to learn 20 percent faster after the intense running and they showed a superior memory when tested again a week later."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "In another study, researchers asked volunteers to jog for 30 minutes and then showed them clips from a sad movie."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "Participants who usually struggled to handle negative emotions were more intensely affected by the sad clips, just as you'd expect."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "But crucially, this was less so if they had completed the 30-minute jog."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "The researchers said moderate exercise appears to have helped those participants to be less vulnerable to the impact of the sad movie."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What did the new review of studies claim?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People should do more running than mere walking."
+                },
+                {
+                  "key": "B",
+                  "text": "Running is the best exercise for extending one's life."
+                },
+                {
+                  "key": "C",
+                  "text": "People should exercise at least 60 minutes every day."
+                },
+                {
+                  "key": "D",
+                  "text": "Running is the easiest form of exercise for most people."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What is one effect that running has on people according to recent research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Improving their brain function."
+                },
+                {
+                  "key": "B",
+                  "text": "Regulating their breathing rate."
+                },
+                {
+                  "key": "C",
+                  "text": "Slowing down their ageing process."
+                },
+                {
+                  "key": "D",
+                  "text": "Accelerating their blood circulation."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What did another study find about the participants after they had a 30-minute jog?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They found it easy to control their emotions."
+                },
+                {
+                  "key": "B",
+                  "text": "They struggled to handle negative emotions."
+                },
+                {
+                  "key": "C",
+                  "text": "They were more eager to enjoy a movie."
+                },
+                {
+                  "key": "D",
+                  "text": "They were less affected by sad movies."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Welcome to the tour of the Hill House."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "This house built in 1904 is one of the most well-known works of Charles Hill, the famous architect."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "It was designed and built for a local entrepreneur and his family."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Before starting the tour, let me give you a brief introduction about the design of this amazing building."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Prior to beginning his design, the architect spent some time in the client's old home, observing their life and studying their habits."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "This meant that he could design the house according to the needs of the family."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "The client's main desire was to have a home with the unique design, so the architect was given complete freedom."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "The building style is radically different from what was the fashion of the period."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "At the time, most large homes were constructed of timber and brick."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "This one, however, is made of concrete, a novel construction material in those days."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "The interior of the house, including fittings and furniture, was also designed by the same person."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Most of the furniture you will see is original and in good condition."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "However, those pieces in the children's bedrooms are copies built to the designs of the architect."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Fortunately, all the blueprints for both the building and its contents have been preserved, so we've been able to replace badly damaged furniture."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "Let's begin our tour, starting from the rooms."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do we learn about the speaker?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is a tour guide."
+                },
+                {
+                  "key": "B",
+                  "text": "He is a famous architect."
+                },
+                {
+                  "key": "C",
+                  "text": "He is a local entrepreneur."
+                },
+                {
+                  "key": "D",
+                  "text": "He is the owner of the Hill House."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What did the architect do before beginning his design?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He studied the blueprints of other famous buildings."
+                },
+                {
+                  "key": "B",
+                  "text": "He inquired about his client's family background."
+                },
+                {
+                  "key": "C",
+                  "text": "He observed his client's life and habits."
+                },
+                {
+                  "key": "D",
+                  "text": "He took a tour of his client's old home."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What did the architect's client mainly want?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A house made of timber and brick."
+                },
+                {
+                  "key": "B",
+                  "text": "A house with a lot of free space."
+                },
+                {
+                  "key": "C",
+                  "text": "A house of the current fashion."
+                },
+                {
+                  "key": "D",
+                  "text": "A house of a unique design."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What do we learn about the pieces of furniture in the children's bedrooms?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are well preserved and in pretty good shape."
+                },
+                {
+                  "key": "B",
+                  "text": "They are copies built to the architect's designs."
+                },
+                {
+                  "key": "C",
+                  "text": "They were designed by another architect."
+                },
+                {
+                  "key": "D",
+                  "text": "They were badly damaged but restored."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "captured"
+            },
+            {
+              "key": "B",
+              "text": "classical"
+            },
+            {
+              "key": "C",
+              "text": "conclusively"
+            },
+            {
+              "key": "D",
+              "text": "emergence"
+            },
+            {
+              "key": "E",
+              "text": "exact"
+            },
+            {
+              "key": "F",
+              "text": "generated"
+            },
+            {
+              "key": "G",
+              "text": "particular"
+            },
+            {
+              "key": "H",
+              "text": "position"
+            },
+            {
+              "key": "I",
+              "text": "precision"
+            },
+            {
+              "key": "J",
+              "text": "probably"
+            },
+            {
+              "key": "K",
+              "text": "quality"
+            },
+            {
+              "key": "L",
+              "text": "scarcity"
+            },
+            {
+              "key": "M",
+              "text": "senior"
+            },
+            {
+              "key": "N",
+              "text": "separated"
+            },
+            {
+              "key": "O",
+              "text": "systematically"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "It is commonly believed that the great English dramatist and poet William Shakespeare was born in Stratford-on-Avon on April 23, 1564."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "But it is impossible to know the {{26}} day on which he was born."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Church records show he was baptized(施洗礼) on April 26, and three days was a customary amount of time to wait before baptizing a newly born baby."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Shakespeare's date of death is {{27}} known, however: it was April 23, 1616."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "He was 52 and had retired to Stratford three years before."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Although few plays have been performed or analyzed as extensively as the 38 plays Shakespeare wrote, there are few surviving details about his life."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "This {{28}} of biographical information is due primarily to his social {{29}} ; he was not a noble, but the son of a leather trader."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Shakespeare {{30}} attended the grammar school in Stratford, where he would have studied Latin and read {{31}} literature."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "He did not go to university and at age 18 married Anne Hathaway, who was eight years his {{32}} ."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "They had four children, including the twins, Hamnet and Judith."
+                },
+                {
+                  "id": "r-a-p4-s4",
+                  "en": "Nothing is known of the period between the birth of the twins and Shakespeare's {{33}} as a dramatist in London in the early 1590s."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "In a million words written over 20 years, he {{34}} the full range of human emotions and conflicts with a {{35}} that remains sharp today."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "As his great contemporary the poet and dramatist Ben Jonson said, \"He was not of an age, but for all time.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "E"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "C"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "L"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "H"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "J"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "B"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "M"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "D"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "A"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "I"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "How to not be boring",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Humans are creatures of habit."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "We love to establish a routine and stick with it."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Then we often put ourselves on auto-pilot."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "Routines can be incredibly useful in helping you get things done."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "However, too much of a routine can also make you incredibly boring."
+                },
+                {
+                  "id": "r-b-pA-s6",
+                  "en": "Nevertheless, many people live lives that are boringly predictable, or live a life where everything is outlined or planned."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "To tell the truth, interesting people are more popular among their friends."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "If you don't arouse someone's curiosity or brighten someone's day, you probably come across as being a little bit dull."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "But that doesn't mean your life has ended and you can't do anything to change it."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "If you find yourself searching for something to say beyond small talk, try these tactics to find more interesting approaches to conversation."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Recently, I was at a gathering of colleagues when someone turned to me and asked, \"So, what's new with you?\""
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Ordinarily, I think I'm a good conversationalist."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "After all, it's literally my job to talk to people and tell their stories or share their advice."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "And that's not exactly an unexpected question."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "Still, the only \"new-to-me\" topics that came to mind were my daughter's basketball tournament(锦标赛) and my feelings about that morning's political headlines—neither amusing nor appropriate topics at that moment."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Oh, no, I thought."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Have I become boring?"
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "But sharing our experiences in an authentic way to connect with other people is what makes us interesting, says associate professor Michael Pirson."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "The hesitation I felt in not sharing the ordinary things that were happening in my life, and the wild mental search for something more interesting, may have backfired and made me seem less interesting."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "\"If someone is making up some conversation that might be interesting, it's probably not going to land well,\" says Pirson, whose expertise includes trust and well-being, mindfulness, and humanistic management."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "\"It's going to feel like a made-up conversation that people don't necessarily want to tune in to.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "The most interesting people aren't those who've gone on some Eat, Pray, Love journey to find themselves."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Instead, Pirson says, they're those who examine the ordinary."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "\"Often, the 'boring things' may not be boring at all."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "Maybe they are actually little miracles,\" he says."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "Share your observations about the world around you—interesting stories you heard or things you noticed—and you may be surprised by the universal connection they inspire."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "This is essentially how Jessica Hagy starts her day."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "The author of How to Be Interesting: An Instruction Manual, Hagy spends a lot of time thinking about what's interesting to her."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "People who are interesting are persistently curious, she says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Think about the everyday things around you and ask questions about them."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "What is that roadside monument I see on my way to work every day?"
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Who built that interesting building in my city?"
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "What nearby attractions haven't I visited?"
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "Why do people do things that way?"
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "Use what you find to ask more questions and learn more about the world around you."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "\"Having that sort of curiosity is almost like a protective gear from getting into boredom,\" she says."
+                },
+                {
+                  "id": "r-b-pH-s8",
+                  "en": "And when you find things that are truly interesting to you, share them."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Television veteran Audrey Morrissey, executive producer of NBC's The Voice, is always looking for what will make a person or story interesting to viewers: It's usually a matter of individuality."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "\"Having a strong point of view, signature style, or being a super-enthusiast in a particular field makes someone interesting,\" she says."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "That means embracing what is truly interesting or unique about yourself."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "\"Many people are 'not boring' in the way that they can carry a conversation or can be good at a social gathering, etc."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "To be interesting means that you have lived life, taken risks, traveled, sought out experience to learn for yourself and share with others,\" she says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Of course, it's possible to be a fountain of knowledge and a boring person, says public relations consultant Andrea Pass."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Paying attention to the listener is an important part of having a conversation that's interesting to both parties."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "Talking on and on about what's interesting to you isn't going to make you an interesting person, she says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "\"If the listener is not paying attention, it's your sign to shorten the story or change direction."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Make sure to bring the audience into the conversation so that it is not one-sided,\" Pass says."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "Be a better listener yourself, and give others opportunities to participate in the conversation by inviting them with questions or requests to share their own experiences or thoughts."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "(e.g., \"Now, tell me about your favorite book,\" or \"Have you ever been to that attraction?\") Questions are a powerful tool, especially when they encourage others to disclose information about themselves."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "A 2012 study from the University of California, Santa Barbara, found that roughly 40% of the time we are talking, we're disclosing subjective information about our experience."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "And when we're doing so, our brains are more engaged."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "So one strategy to leave others with the impression that you're a sparkling conversation partner is to get others to talk about themselves."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Being relatable is also essential, Morrissey says."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "\"The best entertainment and storytelling comes from people who are relatable-those who don't shy away from opening up but freely share who they are and what they care about."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "These are the people viewers most relate to and find interesting."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "Being authentic, honest, and vulnerable is always interesting.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "I have now come to realize that being boring, in actuality, is not only about who you are as a person, but also how you present yourself."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "No matter what, make sure you are having fun in life."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "Because when you are enjoying, people around you will begin to enjoy as well."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "Show some interest in them and they will definitely show some in you."
+                },
+                {
+                  "id": "r-b-pM-s5",
+                  "en": "If you are a very reserved person, this could be a little difficult at first."
+                },
+                {
+                  "id": "r-b-pM-s6",
+                  "en": "But with a little effort, you can definitely improve."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Pirson claims that some ordinary things may often prove to be miraculously interesting.",
+              "answer": "F"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "To make a conversation interesting, it is important that you listen to the other party attentively.",
+              "answer": "J"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "A person who is unable to stimulate others' curiosity or make their life enjoyable may appear somewhat boring.",
+              "answer": "B"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Interesting people usually possess certain unique qualities, according to a TV program producer.",
+              "answer": "I"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Be interested in others and they are sure to be interested in you.",
+              "answer": "M"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "The author considers himself usually good at conducting conversations.",
+              "answer": "C"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Interesting people are always full of curiosity.",
+              "answer": "G"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Falling into a routine can turn a person into an utter bore.",
+              "answer": "A"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "One strategy to be a good conversationalist is to motivate your partner to tell their own stories.",
+              "answer": "K"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Interesting as it might appear, a made-up conversation will probably turn out to be dull.",
+              "answer": "E"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "With obesity now affecting 29% of the population in England, and expected to rise to 35% by 2030, should we now recognise it as a disease?"
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Obesity, in which excess body fat has accumulated to such an extent that health may be adversely affected, meets the dictionary definition of disease, argues Professor John Wilding."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "He points out that more than 200 genes influence weight."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "\"Thus body weight is strongly influenced by biology—it is not an individual's fault if they develop obesity.\""
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "Yet the widespread view is that obesity is self-induced and that it is entirely the individual's responsibility to do something about it."
+                },
+                {
+                  "id": "r-c1-p1-s6",
+                  "en": "Recognising obesity as a chronic disease with severe complications rather than a lifestyle choice \"should help reduce the stigma(耻辱) and discrimination experienced by many people with obesity,\" he adds."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Professor Wilding disagrees that labelling a high proportion of the population as having a disease removes personal responsibility or may overwhelm health services, pointing out that other common diseases, such as high blood pressure and diabetes, require people to take action to manage their condition."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "He suggests that most people with obesity will eventually develop complications."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "\"But unless we accept that obesity is a disease, we are not going to be able to tackle it,\" he concludes."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "But Dr."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Richard Pile, a physician with a special interest in diabetes, argues that adopting this approach \"could actually result in worse outcomes for individuals and society.\""
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "He believes that the dictionary definition of disease \"is so vague that we can classify almost anything as a disease\" and says the question is not whether we can, but whether we should, and to what end."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "If labelling obesity as a disease was harmless then it wouldn't really matter, he writes."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "But labelling obesity as a disease \"risks reducing autonomy, disempowering and robbing people of the intrinsic(内在的) motivation that is such an important enabler of change.\""
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "What's more, making obesity a disease \"may not benefit patients, but it will benefit healthcare providers and the pharmaceutical(制药的) industry when health insurance and clinical guidelines promote treatment with drugs and surgery,\" he warns."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does Professor John Wilding argue about obesity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Its impact on society is expected to rise."
+                },
+                {
+                  "key": "B",
+                  "text": "It is now too widespread to be neglected."
+                },
+                {
+                  "key": "C",
+                  "text": "It should be regarded as a genetic disease."
+                },
+                {
+                  "key": "D",
+                  "text": "Its dictionary definition should be updated."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What is the popular view of obesity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is difficult to define."
+                },
+                {
+                  "key": "B",
+                  "text": "It is a modern disease."
+                },
+                {
+                  "key": "C",
+                  "text": "It has much to do with one's genes."
+                },
+                {
+                  "key": "D",
+                  "text": "It results from a lack of self-control."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "Why are some people opposed to labelling obesity as a disease?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Obese people would not feel responsible to take any action."
+                },
+                {
+                  "key": "B",
+                  "text": "Obese people would not be able to afford the medical costs."
+                },
+                {
+                  "key": "C",
+                  "text": "Obese people would be overwhelmed with anxiety."
+                },
+                {
+                  "key": "D",
+                  "text": "Obese people would be discriminated against."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What does Dr. Richard Pile think of the dictionary definition of disease?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is of no use in understanding obesity."
+                },
+                {
+                  "key": "B",
+                  "text": "It is too inclusive and thus lacks clarity."
+                },
+                {
+                  "key": "C",
+                  "text": "It helps little to solve patients' problems."
+                },
+                {
+                  "key": "D",
+                  "text": "It matters little to the debate over obesity."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What is Dr. Richard Pile's concern about classifying obesity as a disease?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may affect obese people's quality of life."
+                },
+                {
+                  "key": "B",
+                  "text": "It may accelerate the spread of obesity."
+                },
+                {
+                  "key": "C",
+                  "text": "It may cause a shortage of doctors."
+                },
+                {
+                  "key": "D",
+                  "text": "It may do little good to patients."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Nationwide, only about three percent of early childhood teachers are male in the U.S."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Experts say this can have an impact on young children whose understanding of gender roles and identity are rapidly forming."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "Research has found that having access to diverse teachers is beneficial for children."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "For the youngest learners, it means they are more likely to get exposed to different varieties of play and communication."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "It also helps them develop healthy ideas around gender."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "\"In our world and our society, we have very specific stereotypes(模式化形象) of gender roles,\" said Mindi Reich-Shapiro, an assistant professor in the teacher education department of the Borough of Manhattan Community College, and one of the authors of a recent study."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "\"It's important for children to see other possibilities and other paths they can take.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Despite mostly feeling supported by colleagues and family members, many of the male educators surveyed in the study reported facing social or cultural resistance in their careers as early education teachers."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Some also reported that there were parents surprised or concerned that their child had a male teacher."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "And they had been advised by colleagues or other staff not to hug children."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Reich-Shapiro and fellow researchers made several recommendations to increase male representation in the field."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Low pay has long been acknowledged as a major issue in the early childhood field."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Over 70% of male educators who said they intended to stay in the early education workforce noted an increased salary was a major motivating factor for them to commit to the career long-term."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "The report suggests paying all early childhood educators the way elementary school teachers are paid."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Cities and programs should establish support groups for male early childhood educators and provide mentoring and professional development advice for male educators and their program leaders."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "The authors also suggest that traditional recruitment approaches for early childhood educators \"do not address the gender gap in the field.\""
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "They recommend providing young men opportunities to work with children through training and volunteer programs, targeting groups of men who are considering a career change, such as fathers."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do we learn from the first paragraph about early childhood education in the U.S.?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It helps raise children's awareness of gender roles."
+                },
+                {
+                  "key": "B",
+                  "text": "It exposes children to different ways of interaction."
+                },
+                {
+                  "key": "C",
+                  "text": "It is negatively impacted by a lack of male teachers."
+                },
+                {
+                  "key": "D",
+                  "text": "It clearly aims to form children's identity through play."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What does Mindi Reich-Shapiro emphasize in her comment on childhood education?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The importance of broadening children's horizons."
+                },
+                {
+                  "key": "B",
+                  "text": "The responsibilities of fathers for children's growth."
+                },
+                {
+                  "key": "C",
+                  "text": "The urgency of creating teacher education programs."
+                },
+                {
+                  "key": "D",
+                  "text": "The role of teachers in motivating children to learn."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What do we learn about male teachers from their responses in the study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Some of them find it awkward when hugging children."
+                },
+                {
+                  "key": "B",
+                  "text": "They feel pressured to keep up with female colleagues."
+                },
+                {
+                  "key": "C",
+                  "text": "They find it hard to meet the expectations of kids' parents."
+                },
+                {
+                  "key": "D",
+                  "text": "Many of them feel prejudiced against socially and culturally."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What is needed for men to commit to early childhood education?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Higher pay."
+                },
+                {
+                  "key": "B",
+                  "text": "Job security."
+                },
+                {
+                  "key": "C",
+                  "text": "Social recognition."
+                },
+                {
+                  "key": "D",
+                  "text": "Better working conditions."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What do the authors of the study recommend to bridge the gender gap in early childhood education?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Recruiting young men who have a passion for educating young children."
+                },
+                {
+                  "key": "B",
+                  "text": "Taking measures to attract prospective male teachers to work in the field."
+                },
+                {
+                  "key": "C",
+                  "text": "Persuading prospective fathers to consider a change in their career."
+                },
+                {
+                  "key": "D",
+                  "text": "Providing male teachers with more opportunities for advancement."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

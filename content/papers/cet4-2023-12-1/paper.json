@@ -1,0 +1,2266 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-12-1",
+  "examType": "cet4",
+  "title": "2023年12月英语四级真题 · 第 1 套",
+  "year": 2023,
+  "month": 12,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年12月",
+    "第1套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on a campus event that has impressed them most. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Have you noticed how similar you are to your friends?"
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "It may be because your brains operate in harmony with each other."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "We know that friends are more likely to be the same age, gender and ethnic background as each other."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Now it seems their brains are alike, too."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "Researchers at the University of California scanned the brains of 42 classmates while they watched videos intended to provoke varying responses."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Some people might find a romantic scene touching, for instance, while others would feel it was embarrassing."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The activity of friends' brains was more similar than that of people who didn't know each other, particularly in regions involved in attention, emotion and language."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "This similarity was strong enough that it could be used to predict whether two people were already friends or not."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "The relationship probably goes two ways."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "We are drawn to people who think like us; we then influence their thoughts over time, which may push their brain activity into more closely resembling our own."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What may be the reason that friends are similar to each other according to the recent research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their brains work in harmony."
+                },
+                {
+                  "key": "B",
+                  "text": "They are generally the same age."
+                },
+                {
+                  "key": "C",
+                  "text": "Their interests are quite similar."
+                },
+                {
+                  "key": "D",
+                  "text": "They have the same ethnic background."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What does the news report say about the relationship between friends?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can be touching."
+                },
+                {
+                  "key": "B",
+                  "text": "It is hard to predict."
+                },
+                {
+                  "key": "C",
+                  "text": "It can work both ways."
+                },
+                {
+                  "key": "D",
+                  "text": "It resembles family ties."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Two men who have been best friends for 60 years have just realized they are actually brothers."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "It's reported that Alan Robinson and Walter MacDonald met in the 6th grade at a school in Hawaii."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "They have been best friends ever since."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Alan was given away for adoption soon after he was born, and Walter never knew his father."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "So recently, they made separate attempts on DNA matching websites to discover more about their ancestry."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Walter was astonished to find that he matched with website user Robi 737."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "He knew immediately that this was his best friend Alan, whose friends call him Robi and flew 737 airplanes when he was a pilot."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "The pair were born to the same mother 15 months apart."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What did both Alan Robinson and Walter MacDonald attempt to do on DNA matching websites?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Search for their half-brothers."
+                },
+                {
+                  "key": "B",
+                  "text": "Identify their biological fathers."
+                },
+                {
+                  "key": "C",
+                  "text": "Find out more about their ancestry."
+                },
+                {
+                  "key": "D",
+                  "text": "See whether they are actually related."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did the news report say about Alan Robinson and Walter MacDonald?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They were both given up for adoption."
+                },
+                {
+                  "key": "B",
+                  "text": "They were born to the same mother."
+                },
+                {
+                  "key": "C",
+                  "text": "They flew 737 airplanes as pilots."
+                },
+                {
+                  "key": "D",
+                  "text": "They were both 60 years of age."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Amid all the election drama, air pollution problems and disease outbreaks, five tourists' good work is being spread online."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "Yesterday two male and three female tourists were spotted walking the kilometer-long beach, picking up trash."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "One of the male tourists from Australia commented that although there was a lot of trash, nobody was doing anything."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "The beach was not as nice or beautiful as it should be."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "He felt so sad to see such a gorgeous place littered with so much trash."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "Thus, he and his friends decided to grab a few trash bags and clean it all up."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "A man passing by decided to video their good deed and put it on the internet."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "It was unclear where the rest of the group was from, but they were most likely traveling together."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "One local woman commented on being embarrassed that tourists were cleaning up their beach."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "Another mentioned that it was actually the natives who brought food and drinks then left trash all along the island."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "Why did one of the male tourists feel sad?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "One of his friends was caught littering."
+                },
+                {
+                  "key": "B",
+                  "text": "Other tourists refused to join in the cleanup."
+                },
+                {
+                  "key": "C",
+                  "text": "The beautiful beach was spoiled with lots of trash."
+                },
+                {
+                  "key": "D",
+                  "text": "The kilometer-long beach was practically deserted."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "Who put the good deed video on the internet?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A passerby."
+                },
+                {
+                  "key": "B",
+                  "text": "A local woman."
+                },
+                {
+                  "key": "C",
+                  "text": "The beach authorities."
+                },
+                {
+                  "key": "D",
+                  "text": "One of the five tourists."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "Why did one local woman say she was embarrassed?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The tourists' good deed was not noticed by the locals."
+                },
+                {
+                  "key": "B",
+                  "text": "Some natives were selling poor-quality food to tourists."
+                },
+                {
+                  "key": "C",
+                  "text": "The number of tourists to the beach is on a steady decline."
+                },
+                {
+                  "key": "D",
+                  "text": "It was tourists not natives who were cleaning up the beach."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Hello Benjamin, Dan and I will be going for a run along the canal Saturday morning.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Would you like to join us?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "I'd love to, but I hurt my ankle last weekend playing football with work colleagues.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Oh dear, is it serious?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "No, not at all.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "I landed badly during a fall and twisted it a little, but it's no big deal.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "It's just a little swollen and I should be fine for next Saturday if you still want to go for a jog then.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I won't be here next Saturday.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "I'm going to the zoo.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "The zoo?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "Yeah.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "My little nephew turns six, and he loves the zoo, so the whole family is going.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "Oh, okay then.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "I haven't been to a zoo since I was a kid.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "They are nowhere near as popular as they used to be when we were children.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "I personally feel sorry for the poor animals stuck in cages, but there's no denying they are fun and educational for children.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "Do you know if Dan will be around next Saturday?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "Yeah, I think he will.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "Just send him a text message.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "He's always keen on physical activities.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "That's true.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "Dan is extremely fit and healthy.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "He goes to the gym most days, plus tennis two or three times a week.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "So, what have you been doing to stay busy while you've had that swollen ankle?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "I've been catching up on some reading.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "I was given three books over Christmas, and I'm only now getting around to reading them.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "Why can't the man go for a run Saturday morning?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He has to play football with workmates."
+                },
+                {
+                  "key": "B",
+                  "text": "He has got some books to read."
+                },
+                {
+                  "key": "C",
+                  "text": "He is going to visit a friend."
+                },
+                {
+                  "key": "D",
+                  "text": "He is physically unfit for it."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "Why is the woman's whole family going to the zoo next Saturday?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To teach kids about animal protection."
+                },
+                {
+                  "key": "B",
+                  "text": "To learn how popular zoos could be."
+                },
+                {
+                  "key": "C",
+                  "text": "To see some rare animals in cages."
+                },
+                {
+                  "key": "D",
+                  "text": "To give her little nephew a treat."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What do we learn about Dan from the man's description?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He enjoys excellent health."
+                },
+                {
+                  "key": "B",
+                  "text": "He is keen on extreme sports."
+                },
+                {
+                  "key": "C",
+                  "text": "He coaches tennis players every week."
+                },
+                {
+                  "key": "D",
+                  "text": "He spends most of his time in the gym."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What has the man been doing since last weekend?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Tending to his swollen ankle."
+                },
+                {
+                  "key": "B",
+                  "text": "Concentrating on reading."
+                },
+                {
+                  "key": "C",
+                  "text": "Writing three book reports."
+                },
+                {
+                  "key": "D",
+                  "text": "Planning Christmas celebrations."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Our guest on today's Book Talk is John Black, the author of the new bestseller, Retire Early.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Thanks for having me on the show, Lisa.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "John, your book is getting a lot of attention, partly because you write that most people can retire by 40.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Is that realistic?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Definitely.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "When researching this book, I interviewed hundreds of people who retired by 40.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Okay, but how much money does a person need to retire?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "I've read articles recommending one million dollars as a good figure for retirement.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "While most financial planners do give numbers, I don't think that's useful, as people are living in different areas with different costs of living, and have different needs and wants, which is why I suggest that people aim for financial independence.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "What do you mean by financial independence?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Having investment income that's greater than monthly expenses.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "That sounds risky to me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "What if an accident happens or you get ill and need medical treatment?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Shouldn't people have extra cash for emergencies?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Too many people spend their lives working on jobs they hate because they're afraid, so I counsel people to take risks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Retirement doesn't have to be permanent, and if people need to, they can go back to work.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "But it's not always easy to get back into the workforce after an extended absence.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "True, but if you keep current with your skills, you will be attracted to employers.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "Maybe, but how can anyone save enough to retire by 40 when most people can't retire at 60?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "Simple, by cutting housing, food, and transport expenses, and investing half your monthly income.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "That sounds impossible.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "I admit it's difficult, but it has worked for thousands.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What do we learn about the man's book published recently?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is being debated by hundreds of retirees."
+                },
+                {
+                  "key": "B",
+                  "text": "It is attracting many people's attention."
+                },
+                {
+                  "key": "C",
+                  "text": "It partly records his own experience."
+                },
+                {
+                  "key": "D",
+                  "text": "It argues for postponing retirement."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What do the articles the woman read recommend?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "One should foresee a financial crisis."
+                },
+                {
+                  "key": "B",
+                  "text": "One should trust financial planners, figures."
+                },
+                {
+                  "key": "C",
+                  "text": "One should have one million dollars to retire."
+                },
+                {
+                  "key": "D",
+                  "text": "One should start saving as early as possible."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man say about retirement?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It doesn't need to be permanent."
+                },
+                {
+                  "key": "B",
+                  "text": "It shouldn't be considered risky."
+                },
+                {
+                  "key": "C",
+                  "text": "It helps to reduce travel expenses."
+                },
+                {
+                  "key": "D",
+                  "text": "It is the way to quit a job one hates."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "How does the man say his proposal about retirement can be carried out?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By keeping close contact with one's employers."
+                },
+                {
+                  "key": "B",
+                  "text": "By retiring when one reaches sixty years old."
+                },
+                {
+                  "key": "C",
+                  "text": "By investing half of one's monthly income."
+                },
+                {
+                  "key": "D",
+                  "text": "By following the counsel of financial planners."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "New research from America studies the role that the presence of individuals from different social or racial groups has in influencing consumers' food choices."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "This research found college students were more likely to choose healthy food in the presence of an observer of a different race, as opposed to an observer from their own race."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "The same was true when they were with someone from a different university, compared to someone from their own."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Researchers say this was because participants anticipated more negative judgment from an outsider group."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "In contrast, they felt less judged by members of their own group."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "In one experiment, participants were offered the choice between candy and fruit as a snack."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "When in the presence of an unknown student from their own university, only 12 percent of students selected the healthier option."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "However, this number was 31 percent when in the presence of an unknown student from another university."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Other experiments showed similar results based on racial group."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "What's the reason for this pattern?"
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "The study found that people feel judged to a larger extent by members of other groups."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Because of this, they strategically use healthy food choices to make a positive impression."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "There have been many attempts to help consumers make healthier choices, but consumers often struggle to maintain a healthy diet."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "This research finds that one way to promote a healthy diet could be to advertise the social benefits of healthy choices."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What was the finding of the new research from America about consumers' food choices?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They tended to be easily anticipated by those belonging to their own race."
+                },
+                {
+                  "key": "B",
+                  "text": "They tended to be arbitrarily judged by individuals of opposing groups."
+                },
+                {
+                  "key": "C",
+                  "text": "They were readily shared among members of the same social or racial group."
+                },
+                {
+                  "key": "D",
+                  "text": "They were influenced by the presence of someone from an outsider group."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "When did 31 percent of students in the experiment select the healthier option?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "When they tried to make a positive impression on the researchers."
+                },
+                {
+                  "key": "B",
+                  "text": "When an unknown student from another university was present."
+                },
+                {
+                  "key": "C",
+                  "text": "When an experimenter from the research team took notice."
+                },
+                {
+                  "key": "D",
+                  "text": "When they were offered both candy and fruit as a snack."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "How could a healthy diet be promoted according to the findings of the new research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By advertising its social benefits."
+                },
+                {
+                  "key": "B",
+                  "text": "By teaching consumers diet strategies."
+                },
+                {
+                  "key": "C",
+                  "text": "By supporting struggling consumers."
+                },
+                {
+                  "key": "D",
+                  "text": "By maintaining its positive image."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "For college students under pressure, a dog may be the best stress fighter around, according to the finding of a recent study."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "\"It's a really powerful finding,\" said Patricia Pendry, who led the study."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "\"Universities are doing a lot of great work trying to help students succeed academically, especially those who may be at risk due to a history of mental health issues or academic and learning issues."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "This study shows that traditional stress management approaches aren't as effective for this population compared with programs that focus on providing opportunities to interact with therapy dogs.\""
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "The researchers measured executive functioning in the students involved in the study."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Executive function is a term for the skills one needs to plan, organize, motivate, concentrate and memorize."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "These are skills students need to succeed in college."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "The researchers found that students who were most at risk had the most improvements in executive functioning after interacting with therapy dogs."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "These results remained when researchers followed up six weeks later."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "Many universities provide academic stress management programs and workshops."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "These are traditionally very similar to college classes."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "They often talk about ways to get more sleep, set goals, or manage stress or anxiety."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "Pendry acknowledges that these are really important topics and these workshops help typical students succeed."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "But they're less helpful for struggling students."
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "Pendry believes those students may experience the programs as another lecture and feel even more stressed."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What does the recent study led by Patricia Pendry aim to examine?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The academic and learning issues struggling students encounter."
+                },
+                {
+                  "key": "B",
+                  "text": "The risk students face due to a history of mental health problems."
+                },
+                {
+                  "key": "C",
+                  "text": "The effect of interacting with therapy dogs on students under pressure."
+                },
+                {
+                  "key": "D",
+                  "text": "The work universities are doing to help students succeed academically"
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What did the new study measure in the participants?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their communicative skills."
+                },
+                {
+                  "key": "B",
+                  "text": "Their executive functioning."
+                },
+                {
+                  "key": "C",
+                  "text": "Their academic networking."
+                },
+                {
+                  "key": "D",
+                  "text": "Their leadership capacities."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What does Patricia Pendry think traditional stress management programs may do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Rid students of their anxiety."
+                },
+                {
+                  "key": "B",
+                  "text": "Add to some students' stress."
+                },
+                {
+                  "key": "C",
+                  "text": "Contribute little to typical students' success."
+                },
+                {
+                  "key": "D",
+                  "text": "Help students with mental issues pull through."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Taking risks in business does not mean going into business blindly and then expecting great results."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "On the contrary, taking risks in entrepreneurship involves careful planning and hard work."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Nobody can really be sure if risks will be met with success, no matter how calculated they may be."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "But this should not stop you from taking risks, as risks are necessary if you want your business to succeed."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Some risks may not work out, but an optimistic risk-taker will always look at failure as an opportunity to learn."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "The willingness to experiment with new ideas is key to business growth."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "As the old saying goes, \"Nothing ventured, nothing gained.\""
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "Failure will teach you how to think and plan strategically."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "But just remember that not all risks are good ones, and when you fail, learn from it and move forward."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "Since most people tend to avoid risk, businesses that are brave enough to take risks already have a competitive advantage."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "They are the ones setting the standard with new ideas, fresh offers and bold inventions."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Risk-takers are best at adapting in difficult times."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "Simply put, when most individuals stay away from risk, it means less competition for risk-takers."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "We don't know if you'll achieve what these risk-takers have achieved."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "But for as long as you want to stay safe, and for as long as you are content with where your business is right now, you will never find out."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do entrepreneurs have to do when taking risks according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Work hard and plan carefully."
+                },
+                {
+                  "key": "B",
+                  "text": "Attempt to succeed at any cost."
+                },
+                {
+                  "key": "C",
+                  "text": "Aim high and expect great results."
+                },
+                {
+                  "key": "D",
+                  "text": "Remain optimistic even in difficulty."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What does the passage say is key to business growth?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Regarding failure as something inevitable."
+                },
+                {
+                  "key": "B",
+                  "text": "Trying out innovative marketing strategies."
+                },
+                {
+                  "key": "C",
+                  "text": "Venturing into sectors never explored before."
+                },
+                {
+                  "key": "D",
+                  "text": "Being willing to experiment with novel ideas."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What are we advised to do when we fail?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Expect future success so as to move forward."
+                },
+                {
+                  "key": "B",
+                  "text": "Learn from our failure and forge ahead."
+                },
+                {
+                  "key": "C",
+                  "text": "Distinguish between good and bad risks."
+                },
+                {
+                  "key": "D",
+                  "text": "Examine our strategies and find out weaknesses."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What does it mean to risk-taking businesses when most people tend to avoid risk?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Fresher offers."
+                },
+                {
+                  "key": "B",
+                  "text": "Safer operation."
+                },
+                {
+                  "key": "C",
+                  "text": "More challenges."
+                },
+                {
+                  "key": "D",
+                  "text": "Less competition."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "adjust"
+            },
+            {
+              "key": "B",
+              "text": "alter"
+            },
+            {
+              "key": "C",
+              "text": "approximately"
+            },
+            {
+              "key": "D",
+              "text": "controversial"
+            },
+            {
+              "key": "E",
+              "text": "coordinates"
+            },
+            {
+              "key": "F",
+              "text": "impact"
+            },
+            {
+              "key": "G",
+              "text": "limitations"
+            },
+            {
+              "key": "H",
+              "text": "moderate"
+            },
+            {
+              "key": "I",
+              "text": "participated"
+            },
+            {
+              "key": "J",
+              "text": "patterns"
+            },
+            {
+              "key": "K",
+              "text": "populated"
+            },
+            {
+              "key": "L",
+              "text": "risk"
+            },
+            {
+              "key": "M",
+              "text": "seemingly"
+            },
+            {
+              "key": "N",
+              "text": "type"
+            },
+            {
+              "key": "O",
+              "text": "upper"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Exercising for just 10 minutes a week is linked to a longer life, according to a new study published in The British Journal of Sports Medicine."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Several recent studies have found that even low-intensity exercise, done for a short amount of time, can have a meaningful {{26}} on health."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Still, the idea that exercising for just 10 minutes a week may be enough to increase your lifespan is novel."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "It's also somewhat {{27}} , since the federal physical activity guidelines recommend getting at least 75 minutes of vigorous exercise or 150 minutes of {{28}} exercise each week."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "The study was based on data from more than 88,000 U.S. adults who {{29}} in the National Health Interview Survey between 1997 and 2008."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Contrary to some research that has found an {{30}} limit to the amount of exercise that is healthy, the researchers found that there was {{31}} no limit to the longevity(长寿) benefits of exercise."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "Even the small group of people who got 10 times the amount of exercise recommended by the federal government had a 46% lower {{32}} of death than the least active group."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Still, observational studies like this one cannot prove cause and effect; they can only find {{33}} ."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "The researchers also were not able to {{34}} for certain lifestyle factors that could affect lifespan, including dietary habits and changes in physical activity over time."
+                },
+                {
+                  "id": "r-a-p5-s3",
+                  "en": "Despite these {{35}} , the study's results are yet another indication of the power of physical activity, even in small amounts."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "F"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "D"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "H"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "I"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "O"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "M"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "L"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "J"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "A"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "How Climate Change Will Affect What You Eat",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Earlier this year, scientists warned that one in six animal species could go extinct(灭绝的) due to climate change."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Could the same thing happen to our crops and other foodstuffs too?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "It's clear that farmers in many parts of the world are going to find things harder in the coming decades."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Last week, BBC Future explored one scientist's efforts to help crops cope with the increased probability of droughts."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "By using the genes from resurrection(复活) plants, Jill Farrant of the University of Cape Town is exploring whether she can design crops to survive for much longer periods without water."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "But if we can't find ways to protect other foods, will they survive climate change?"
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Fortunately, there is some good news on this front."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Despite alarmist headlines about \"foods that are going extinct,\" there is no evidence that major food types like beans, chocolate, wine, corn or wheat will cease to exist."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "But that doesn't mean it's all good news for future food."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "We will probably have to change where we grow certain crops, as some regions get too hot."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "The disadvantage, obviously, is that local farmers will suffer under this situation."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "And some people may struggle to get the same access to certain foods."
+                },
+                {
+                  "id": "r-b-pD-s5",
+                  "en": "\"Even if overall food production may be unaffected, food security can still be impacted,\" says Margaret Walsh, a scientist at the US Department of Agriculture's Climate Change Program Office."
+                },
+                {
+                  "id": "r-b-pD-s6",
+                  "en": "In other words, even if a certain food is still grown on some corner of the Earth, it doesn't mean that everyone will continue to have the same degree of access as today."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Overall, the yields of many foods, from staples to life-enhancing extras such as coffee and chocolate, will likely be impacted by climate change too."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "How those decreases will be felt will depend on the degree of warming and the crop in question, but in general, \"anything over about 30℃ is very bad for crops,\" says Wolfram Schlenker, an associate professor of international and public affairs at Columbia University."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "For example, statistical studies that he and a colleague built of corn and soybean(大豆) production in the US show a steep decline after crossing the 30℃ temperature threshold(临界点)."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "In the US—the world's largest producer of corn and soybeans—farms can move north to some degree, Schlenker says."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "But eventually, yields will likely suffer because the soil north of Iowa declines in quality—a legacy of glacial(冰川的) expansion."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Other studies, including studies of wheat in India and corn in Africa, also found that there is a threshold above which yields sharply decline: crops can adapt and move, but only to a point."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "\"What's common to all studies is the finding that extreme heat is damaging to crop growth, although exact cutoffs vary by crop,\" Schlenker says."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "\"If predictions for the end of the century are true, though, I think a lot of agricultural areas in the US will see significant hits.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Under current conditions, about 4% of the world's croplands experience drought in any given year, but by the end of the century those conditions are forecasted to jump to about 18% per year."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "Some studies indicate that horticulture crops—generally, everything besides staples—may be impacted most severely, largely because they tend to be confined to a smaller geographic area."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Researcher Andrew Jarvis and his colleagues found that 80% of coffee-growing zones in Central America and Brazil could become unsuitable by 2050, for example, while climate change will likely have \"great impacts\" on cocoa(可可粉) production in West Africa."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "\"High quality chocolate will be less available in the future, and if you want it, you'll have to pay a lot more for it,\" Jarvis says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "This means that, for those who can afford it, some foods will simply cost them more in the future."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "But for poorer people, those same price jumps will likely cause certain foods to go extinct from their diets."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "\"The more you reduce, the shorter the supply, and the higher the price will jump,\" Schlenker says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Another potential climate change-induced problem is our dependence on commodity crops—wheat, soybeans, corn and rice—which currently provide humanity with 75% of its calories, either directly or indirectly through the animals we raise on those crops."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Jarvis and his colleagues also found that, over the past five decades, the world has seen an increasing standardisation of diets; the foods we eat globally today are 36% more similar than they were in 1961."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "While this can be good news for the world's poorest people who now consume more calories, protein and fat than in the past, homogeneity(同一性) and over-dependence on a handful of staples leave us vulnerable to threats such as drought, disease and pests—all of which are predicted to worsen in many parts of the world as a result of climate change."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "There are ways we could soften the coming blow to the global food supply, however."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Like Farrant's work with resurrection crops, a number of companies, organisations and researchers are aiming to create drought and temperature-resistant crops through genetic engineering and conventional breeding."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "For now, the jury is still out as to how successful those endeavours will be."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "\"The people at Monsanto who I've talked to are much more optimistic that they'll be able to engineer heat-tolerant crops,\" Schlenker says."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "\"On the other hand, scientists at the USDA who I've spoken with are much more cautious.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Until genetic engineering comes to fruition, other strategies might also help in some places, including applying more fertiliser, implementing better irrigation, using machinery that gets crops out of the field faster or installing storage facilities to delay spoilage."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "\"Many places could benefit a great deal just by using technologies that already exist,\" Walsh says."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "\"General farm management can go a long way toward easing changes.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Finally, diversifying our diet away from heat-sensitive wheat, corn, rice and other crops could also help."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "\"We've seen profound changes in the last decades in what we eat largely as a result of international trade, and I think that trend toward more diversification will continue,\" M Jarvis says."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "\"Depending on a greater number of plant species creates a more vigorous and less risky food system—and one that provides a broader range of nutritional requirements.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "One consequence of climate change is that some people may not have adequate access to certain foods.",
+              "answer": "D"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "People around the world are eating foods more similar than what they used to eat.",
+              "answer": "I"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "A recent news report talked about scientific efforts to help crops survive droughts through genetic engineering.",
+              "answer": "B"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "It is predicted that climate change will affect the availability and price of quality chocolate.",
+              "answer": "G"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "People wonder if certain crops and foodstuffs could disappear like some animal species due to climate change.",
+              "answer": "A"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Although farms in the US can move a bit northward, crop yields may decrease.",
+              "answer": "F"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "One possible solution to the food security problem is diversification of diet.",
+              "answer": "L"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "It remains unsettled whether the global food supply problem can be solved by creating heat-tolerant crops through genetic engineering.",
+              "answer": "J"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Poor people may have to give up eating certain foods because of their high prices.",
+              "answer": "H"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "A number of existing farming technologies could be used to reduce the negative effect of climate change on food production.",
+              "answer": "K"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "One of my bad habits is saying \"busy\" when people ask me how I'm doing."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Sometimes it's because I actually am busy, but other times it's because that's what I think I'm supposed to say."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "That's what important people say."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "That's what people who get promoted say."
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "But working long hours doesn't drive better results."
+                },
+                {
+                  "id": "r-c1-p1-s6",
+                  "en": "Never taking a vacation won't lead to a promotion."
+                },
+                {
+                  "id": "r-c1-p1-s7",
+                  "en": "So why are we so proud to talk about how busy we are all the time?"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "In 2016, researchers from Columbia, Harvard, and Georgetown conducted a study to figure it out."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "They found busy people are perceived to be of high status, and interestingly, these status attributions are heavily influenced by our own beliefs about social mobility."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "In other words, the more we believe that one has the opportunity for success based on hard work, the more we tend to think that people who skip leisure and work all the time are of higher standing."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "That's why we feel like we have to appear busy, and there's a real perception that if someone is knee-deep in meetings, emails, and stress, then they're probably a big deal."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "This culture of busyness is making it hard for employees to find work-life balance."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "According to a recent study, one in five highly engaged employees is at risk of burnout(精疲力竭)."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Personally, I'm going to stop saying \"busy\" when people ask me how I am."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "It sounds self-righteous(自以为是的) and sets the wrong tone."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "Phrases like \"I have limited access to email\" and \"I'll respond as soon as I get back\" sound like you're being held against your will from working as opposed to making the most of your time off."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "That's why we recently launched the Out of Office Email Generator, a free tool you can use before your next long weekend or trip."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "You can share loud and proud that you won't be checking email until you're back."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Managers need to think twice about emailing their teams on the weekend and talking about how busy they are."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "Leaders should take time off themselves and encourage employees to do the same."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What is a reason for the author to be in the habit of saying \"busy\" when asked how he is doing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He just follows successful people's example."
+                },
+                {
+                  "key": "B",
+                  "text": "He is actually proud to be fully occupied."
+                },
+                {
+                  "key": "C",
+                  "text": "He thinks everyone should be devoted to work."
+                },
+                {
+                  "key": "D",
+                  "text": "He believes busyness ensures accomplishments."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "Why do we tend to think that busy people are of high status?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Our status can be attributed to our social mobility."
+                },
+                {
+                  "key": "B",
+                  "text": "We hold the belief that hard work leads to success."
+                },
+                {
+                  "key": "C",
+                  "text": "Our own opportunity for success never comes easily."
+                },
+                {
+                  "key": "D",
+                  "text": "We find few people of high status have time for leisure."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What do we learn about the culture of busyness from a recent study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It places employees in endless meetings, emails and stress."
+                },
+                {
+                  "key": "B",
+                  "text": "It compels some 20% of employees to appear always busy."
+                },
+                {
+                  "key": "C",
+                  "text": "It distorts many employees' belief of what a satisfying life is."
+                },
+                {
+                  "key": "D",
+                  "text": "It does much harm to many busy employees' well-being."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What do such utterances as \"I have limited access to email\" sound like according to the author?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "One is too busy to check all emails in time."
+                },
+                {
+                  "key": "B",
+                  "text": "One is opposed to the prevailing work culture."
+                },
+                {
+                  "key": "C",
+                  "text": "One is forced by circumstances to stop working."
+                },
+                {
+                  "key": "D",
+                  "text": "One is simply enjoying their time off work."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "Why did the author and his colleagues launch the Out of Office Email Generator?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To enable busy employees to spend less time checking emails."
+                },
+                {
+                  "key": "B",
+                  "text": "To ensure employees as well as employers truly have time off."
+                },
+                {
+                  "key": "C",
+                  "text": "To stop managers from talking about how busy their teams usually are."
+                },
+                {
+                  "key": "D",
+                  "text": "To encourage both employers and employees to answer emails promptly."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Female employees consistently pay lower airfares than men do for the same flights because they tend to book earlier."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "We compared the airfare paid by employees in the same position within a company for the same class of travel and used a common statistical technique to account for other factors that might affect differences in airfares."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "We found that women paid on average $18 less per ticket than their male colleagues."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Further investigation allowed us to conclude that this gap is largely explained by the fact that women tended to book earlier than men, 1.8 days on average."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "We wanted to determine what was causing these gender differences in booking business trips so we tested a variety of possible explanations, such as women choosing to plan ahead or male frequent travelers being inclined to book late."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "None of these explained away the gender gap, so we applied data collected from surveys that express consumer preferences that play a central role in economic decisions, such as patience and risk avoidance."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "We found that only the concept of \"negative reciprocity\"—in which an employee who feels unfairly treated engages in negative behaviors, such as spending their company's money less carefully—explains these differences."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "The surveys showed men tend to exhibit more of these negative behaviors than women."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "This isn't to say that all men engage in these behaviors—or that booking relatively late is a sign of abnormal behavior."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "It only means that the gender gap disappears when we plug in the negative reciprocity variable."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Prior research on negative reciprocity among workers found that it can result in lower employee motivation, business performance and workplace morale(士气) and culture."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "Our results show another way these negative behaviors can manifest themselves, like in airline bookings, and add to evidence that women are less likely to engage in them."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "Companies spend significant sums of money on business travel."
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "While that $18 difference per ticket may seem small, it adds up."
+                },
+                {
+                  "id": "r-c2-p7-s3",
+                  "en": "Our analysis suggests early booking by women can translate into savings of $1 million a year for a large multinational company with 20,000 regular travelers."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What did the author's team conclude about the gender difference in airfares from their further investigation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is largely attributed to women booking earlier than men."
+                },
+                {
+                  "key": "B",
+                  "text": "It is largely explained by women's choosing cheaper flights."
+                },
+                {
+                  "key": "C",
+                  "text": "It is mainly accounted for by male employees' readiness to pay more."
+                },
+                {
+                  "key": "D",
+                  "text": "It is due to the fact that women care more about their company's money."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What did the researchers want to determine by testing a variety of possible explanations?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "What made male frequent travelers book air tickets late."
+                },
+                {
+                  "key": "B",
+                  "text": "What caused women to plan ahead in booking business trips."
+                },
+                {
+                  "key": "C",
+                  "text": "What motivated women to book cheaper flights."
+                },
+                {
+                  "key": "D",
+                  "text": "What accounted for the gender gap in airfares."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What happened when the negative reciprocity variable was taken into account?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Both men and women were found to engage in negative behaviors."
+                },
+                {
+                  "key": "B",
+                  "text": "Neither men nor women viewed booking late as a bad behavior."
+                },
+                {
+                  "key": "C",
+                  "text": "The gender difference in airfare expenses no longer existed."
+                },
+                {
+                  "key": "D",
+                  "text": "The gender gap tended to narrow to a significant degree."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What did prior research on negative reciprocity among workers find?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can do more harm to the workplace than to employees."
+                },
+                {
+                  "key": "B",
+                  "text": "It contributes to the male-female divide in the workplace."
+                },
+                {
+                  "key": "C",
+                  "text": "It proves to be counterproductive in a number of ways."
+                },
+                {
+                  "key": "D",
+                  "text": "It can result in increasing labor-management conflicts."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author emphasize about their analysis in the last paragraph?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can help companies increase their savings significantly."
+                },
+                {
+                  "key": "B",
+                  "text": "It can duly contribute to companies' business performance."
+                },
+                {
+                  "key": "C",
+                  "text": "It can translate women's booking practice into men's behavior."
+                },
+                {
+                  "key": "D",
+                  "text": "It can enhance large multinational companies' competitiveness."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "中国政府十分重视人民的健康饮食（diet）。通过大力提倡健康饮食，人们对合理营养增进健康的重 要性有了更加深刻的认识。“吃得安全、吃得营养、吃得健康”是人民对美好生活的基本需要，是提升 人民幸福感的必然要求，也为食品产业的发展提供了新机遇。目前，各级政府都在采取多种举措确保人 民饮食健康，推进健康中国的建设。"
+    }
+  }
+}

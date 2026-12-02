@@ -1,0 +1,2057 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-06-1",
+  "examType": "cet4",
+  "title": "2023年6月英语四级真题 · 第 1 套",
+  "year": 2023,
+  "month": 6,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年6月",
+    "第1套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose your university is conducting a survey to collect students' opinions of online classes. You are to write a response to the survey about their advantages and disadvantages,and what improvements can be made. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "Woman Charged for Feeding Wild Animals",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A woman was charged with allegedly violating a Rhode Island city law against feeding wild animals. The 55-year-old woman's neighbors blame her for making the area's rat problem worse."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "Newly installed cameras captured several rats active in the middle of the day. Neighbors say that it's even worse during the night."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "The woman and her parents, who own the home, told reporters that she's being charged for feeding birds."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "\"Who would have known just loving animals gets you that much trouble,\" she said."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "It is prohibited to feed any wild animals including birds in Rhode Island City. Nevertheless, while the woman's intention was to feed birds, it is clear that rats were also benefiting."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Anthony Moretti, director of the city administration, said he saw more than 20 rats near the woman's home. He said it will take months to get the problem under control."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What do we learn from the report about the 55-year-old woman?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She was involved in a conflict with bird lovers."
+                },
+                {
+                  "key": "B",
+                  "text": "She was charged with mistreating animals."
+                },
+                {
+                  "key": "C",
+                  "text": "She was on bad terms with her neighbors."
+                },
+                {
+                  "key": "D",
+                  "text": "She was accused of violating a city law."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the director of the city administration say at the end of the news report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will take time to solve the rat problem."
+                },
+                {
+                  "key": "B",
+                  "text": "All wild animals should be well protected."
+                },
+                {
+                  "key": "C",
+                  "text": "The woman was not to blame for the situation."
+                },
+                {
+                  "key": "D",
+                  "text": "No one should go unpunished for violating law."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "NASA Mars Dune Alpha Volunteers",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "To prepare for eventually sending astronauts to Mars, NASA began taking applications Friday for four people to live for a year in Mars Dune Alpha. That's a 1,700-square-foot Martian habitat inside a building in Houston."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "The paid volunteers will work in an environment similar to Mars. They will have limited communications with family, restricted food and resources."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "NASA is planning three experiments with the first one starting in the fall next year. Food will all be ready-to-eat space food. Some plants will be grown, but not potatoes like in the movie The Martian."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "\"We want to understand how humans perform in them,\" said lead scientist Grace Douglas. \"We are looking at Mars-realistic situations.\""
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "The application process opens Friday and they're not seeking just anybody. The requirements are strict, including a master's degree in a science, engineering or math field or pilot experience. Only American citizens or permanent U.S. residents are acceptable. Applicants must be between 30 and 55 and in good physical health."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Attitude is key, said former Canadian astronaut Chris Hadfield. He said the participants need to be super competent, resourceful, and not relying on other people to feel comfortable."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What does NASA require the paid volunteers to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Communicate with astronauts in Mars Dune Alpha."
+                },
+                {
+                  "key": "B",
+                  "text": "Work in an environment resembling Mars."
+                },
+                {
+                  "key": "C",
+                  "text": "Build a Martian habitat in Houston."
+                },
+                {
+                  "key": "D",
+                  "text": "Send in applications before Friday."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What will the participants in the project eat?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Ready-made food."
+                },
+                {
+                  "key": "B",
+                  "text": "Food that is organic."
+                },
+                {
+                  "key": "C",
+                  "text": "Food they grow."
+                },
+                {
+                  "key": "D",
+                  "text": "Potatoes mostly."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "Mayor Apologizes for Biting Olympic Medal",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A Japanese mayor apologized Thursday for biting the Olympic gold medal of a softball player. Nagoya mayor Takashi Kawamura had praised an athlete, Miu Goto, during a public media event. He asked her to put the medal around his neck. Kawamura then bit into it."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "Biting a medal in front of journalists and photographers has become a common pose for Olympic medalists. However, it is only for the winners themselves, not others."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "\"I'm really sorry that I hurt the treasure of the gold medalist,\" Kawamura told reporters Thursday."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "The mayor said the medal was undamaged, though he offered to pay for the cost of a new one."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "Goto, however, has accepted the International Olympic Committee's offer of a replacement, according to Japanese media reports."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "The scene broadcast on television prompted thousands of complaints to city hall. Some Olympians said they treat their medals as treasures and that it was disrespectful and unacceptable for Kawamura to bite one."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "\"I would cry if that happened to me,\" said another athlete, Naohisa Takato. \"I handle my own gold medal so gently that I would not scratch it.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do the news reports say about the Japanese mayor Takashi Kawamura?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He apologized for scratching an athlete's gold medal."
+                },
+                {
+                  "key": "B",
+                  "text": "He was asked to present a gold medal to Miu Goto."
+                },
+                {
+                  "key": "C",
+                  "text": "He bit a softball player's Olympic gold medal."
+                },
+                {
+                  "key": "D",
+                  "text": "He attracted public attention at a media event."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did mayor Takashi Kawamura offer to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Have another picture taken with the Olympic medalist."
+                },
+                {
+                  "key": "B",
+                  "text": "Apologize to the International Olympic Committee."
+                },
+                {
+                  "key": "C",
+                  "text": "Get the damaged medal repaired."
+                },
+                {
+                  "key": "D",
+                  "text": "Pay for the cost of a new medal."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What did some Olympians say they would do with their medals?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Allow no one to touch them."
+                },
+                {
+                  "key": "B",
+                  "text": "See them as symbols of honor."
+                },
+                {
+                  "key": "C",
+                  "text": "Treat them as treasures."
+                },
+                {
+                  "key": "D",
+                  "text": "Keep them in a safe place."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Blue Light and Sleep Health",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "What's that orange thing on your computer screen?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "It's something I bought yesterday. It's a plastic sheet that blocks blue light. I have one that I use to cover my phone screen too.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "What do you mean by blue light?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Blue light includes natural light, but it also includes light that isn't natural, for example, from computers, phones, televisions and other electronic devices.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "So blue light is harmful and that's why you want to block it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "It isn't that simple. Blue light isn't necessarily bad for us. In fact, we need blue light during the day to be healthy. But too much blue light, especially from electronic devices, can harm our health by weakening our vision and making it harder for us to fall asleep. And poor sleep can cause all sorts of health problems.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "I'm not so sure that sleep is nearly as important as people always say it is. I haven't slept enough in months because I have too much work to do, and I feel fine. And it's the same for most of my friends. Poor sleep might be a problem for older people, but surely young people can handle late nights.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Well, the research I've read shows that sleep is probably even more important than we thought, and that not having enough sleep can contribute to serious health problems like obesity and heart disease. And all the artificial blue light from electronic devices means we have to try harder to sleep well.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Maybe you're right. I'm on my computer very late most nights, and that's probably why I don't sleep enough.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What did the woman do to her computer?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She covered its screen with a plastic sheet."
+                },
+                {
+                  "key": "B",
+                  "text": "She connected it with her smartphone."
+                },
+                {
+                  "key": "C",
+                  "text": "She decorated it with colorful stickers."
+                },
+                {
+                  "key": "D",
+                  "text": "She bought some new software for it."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the woman say about blue light?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may not be simply blue."
+                },
+                {
+                  "key": "B",
+                  "text": "It includes unnatural light."
+                },
+                {
+                  "key": "C",
+                  "text": "It is more harmful to young people."
+                },
+                {
+                  "key": "D",
+                  "text": "It induces people to fall asleep."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "Why does the man say he hasn't slept enough for months?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He has had much trouble falling asleep."
+                },
+                {
+                  "key": "B",
+                  "text": "He has had some sort of health problems."
+                },
+                {
+                  "key": "C",
+                  "text": "He has stayed up playing computer games."
+                },
+                {
+                  "key": "D",
+                  "text": "He has been burdened with excessive work."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What has the woman learned from the research she has read?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Exposure to blue light is the chief cause of obesity."
+                },
+                {
+                  "key": "B",
+                  "text": "Sleep may be more important than people assumed."
+                },
+                {
+                  "key": "C",
+                  "text": "Sleep may also be negatively affected by natural light."
+                },
+                {
+                  "key": "D",
+                  "text": "Overuse of electronic devices may cause heart disease."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Asking Kids What They Want to Be",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "As a kid, did you know what job you wanted to do when you grew up?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "No, I didn't. And I got sick every time adults asked me what I wanted to be when I grew up.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "It's the same with me. And I'm tired of people asking that question of my 10-year-old daughter. My daughter's stock answers are basketball player, pop singer, mechanical engineer. Adults love that last one, as it's the perfect mix of the sensible and the ambitious. When she was much younger, my daughter used to say she wanted to be Queen of the Clouds, which I loved. That's the kind of goal-setting I like to see in children, springing from their boundless imaginations.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Yes, we grown-ups can be tedious and limiting in our need for reality. And we teach a very gloomy image of adulthood—that whatever our children's future holds, it must be seen within the context of a job.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "How utterly overwhelming and dull!",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "When people ask my son what he wants to be when he grows up, I have to swallow the urge to say, \"Hey, back off my kid's dreams!\"",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "We can't dismiss the idea that teenagers have to plan to do something after they finish school, and parents are entitled to hope it's more than simply spending 10 hours a day playing computer games.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "But asking \"What do you want to be?\" isn't going to lead a child to a fulfilled life, rather at least to false expectations and a high chance of disappointment.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Exactly. We should be helping our kids understand who they are, even if that means letting go of who we think they should be.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What question were both speakers fed up with when they were kids?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "What they wanted to be when grown up."
+                },
+                {
+                  "key": "B",
+                  "text": "What their favorite cartoon character was."
+                },
+                {
+                  "key": "C",
+                  "text": "What they learned from computer games."
+                },
+                {
+                  "key": "D",
+                  "text": "What they liked to do most after school."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What occupation do adults see as both sensible and ambitious according to the woman?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A stock broker."
+                },
+                {
+                  "key": "B",
+                  "text": "A pop singer."
+                },
+                {
+                  "key": "C",
+                  "text": "A mechanical engineer."
+                },
+                {
+                  "key": "D",
+                  "text": "A basketball player."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What kind of goal-setting does the woman like to see in children?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Ambitious."
+                },
+                {
+                  "key": "B",
+                  "text": "Sensible."
+                },
+                {
+                  "key": "C",
+                  "text": "Imaginative."
+                },
+                {
+                  "key": "D",
+                  "text": "Practical."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman suggest adults should do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Relax their strict control of their kids."
+                },
+                {
+                  "key": "B",
+                  "text": "Help their kids understand themselves."
+                },
+                {
+                  "key": "C",
+                  "text": "Impose their own dreams on their kids."
+                },
+                {
+                  "key": "D",
+                  "text": "Dismiss their high expectations of their kids."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Affordable KaiOS Phones in Africa",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Greater Internet access correlates directly with improved health care, education and economic development. People living in rural areas, however, lag behind in online use, which limits their access to government services, banking and job opportunities."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "Nowhere is this challenge clearer than in Africa. Most Africans live in rural areas that are tough to wire for Internet access."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Now, some phone companies are trying to introduce Internet-ready phones into African markets. Certain companies have started selling simple smartphones for only $20. Previously, the lowest price had been around $40, well out of reach for many people."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "These devices are powered by software from the giant electronics company, KaiOS Technologies Limited. Most companies are trying to make phones ever more powerful and capable. But KaiOS went the other way. It made every effort to keep the essential capabilities of smartphones, but strip out costs and preserve battery life for people who likely have inadequate access to electricity."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "The KaiOS devices offer an alternative to the more expensive models that remain out of reach of many Africans and contribute to the digital divide. The body of KaiOS phones is as basic as it gets. Instead of a touchscreen, they're controlled with an old-school keypad. They're designed for 3G networks because 4G coverage doesn't reach two thirds of Africa's customers. In total, KaiOS phones are made from about $15 worth of parts, while Apple's top-of-the-line iPhone has $390 worth of stuff."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What are a number of phone companies trying to do in Africa?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Set up company branches."
+                },
+                {
+                  "key": "B",
+                  "text": "Improve its infrastructure."
+                },
+                {
+                  "key": "C",
+                  "text": "Introduce iPhones into its markets."
+                },
+                {
+                  "key": "D",
+                  "text": "Promote Internet-ready phones."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "How do KaiOS smartphones differ from smartphones of most other companies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They cater to Africans' needs."
+                },
+                {
+                  "key": "B",
+                  "text": "They are more expensive models."
+                },
+                {
+                  "key": "C",
+                  "text": "They are more powerful and capable"
+                },
+                {
+                  "key": "D",
+                  "text": "They boast the longest battery life."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What are KaiOS smartphones equipped with?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A large touchscreen."
+                },
+                {
+                  "key": "B",
+                  "text": "An old-school keypad."
+                },
+                {
+                  "key": "C",
+                  "text": "A voice-response device."
+                },
+                {
+                  "key": "D",
+                  "text": "A digitally-designed system."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Recycled Plastic vs. New Plastic Costs",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "For years, using recycled plastic to make plastic products was cheap. By contrast, fossil fuel plastic was more expensive. Thus this sustainable option was an economic option too."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "But now it is cheaper for major manufacturers to use new plastic."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "According to one recent business report, recycled plastic now costs an extra $72 a tonne compared with newly-made plastic. This may be because of consumer demands. They are pushing for more recycled plastics in new products. Meanwhile, new plastic is becoming cheaper. This is because of a boom in petroleum chemical production from the U.S. The price increase of recycled plastic could cost sustainable manufacturers an extra $250 million a year."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "Smaller manufacturers may also be forced to use new plastic to reduce costs. Makers of clear plastic bottles may also opt for new fossil-fuel based plastic to save money."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Plastic packaging makers are being pressured to use more recycled plastic. This is done in hopes of reducing the enormous amount of plastic pollution in the oceans."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "The UK government plans to tax companies which don't use at least 30% recycled plastic in their products. Additionally, the government is planning to increase the quantity of recycled plastic in the market."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "This could mean incentives for new recycling plants. Additionally, recycling facilities may be improved at a local council level and recycled plastic could be imported."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "This would help increase the amount of recycled plastic in circulation."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What is said about using recycled plastic to make plastic products in the past?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It ensured sustainable economic growth."
+                },
+                {
+                  "key": "B",
+                  "text": "It was strongly opposed by manufacturers."
+                },
+                {
+                  "key": "C",
+                  "text": "It was cheaper than using fossil fuel plastic."
+                },
+                {
+                  "key": "D",
+                  "text": "It satisfied consumer demands on the whole."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What has led to more competitive price for new plastic?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The capacity to mass produce it."
+                },
+                {
+                  "key": "B",
+                  "text": "The U.S. federal government's regulations."
+                },
+                {
+                  "key": "C",
+                  "text": "A boom in market demand for clear plastic bottles."
+                },
+                {
+                  "key": "D",
+                  "text": "A rapid increase in U.S. petroleum chemical production."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What does the UK government plan to do about plastic?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Require companies to use 30% of new plastic."
+                },
+                {
+                  "key": "B",
+                  "text": "Increase the supply of new plastic in the market."
+                },
+                {
+                  "key": "C",
+                  "text": "Reduce the amount of plastic pollution in local areas."
+                },
+                {
+                  "key": "D",
+                  "text": "Take measures to promote the use of recycled plastic."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "The Value of Afternoon Naps",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "At the Dreamery, a business in Manhattan, naps are for sale. A 45-minute session in a darkened enclosure with peace and quiet costs $25. To be clear, this institution is no hotel. This is a nap joint. It sells the idea of the nap as much as the nap itself."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "Is a nap worth $25? The answer is obviously yes. Here, at this point in the argument, it's traditional for me to bring up all the studies that show the benefits of napping. But do you really need experts to tell you that? Just look at the world around you at 2:30 in the afternoon."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "I've been working from home for more than 10 years now. And the quality and quantity of work I can do emerges directly from my ability to concentrate. I don't understand how people have creative careers without napping. Every day at about 1 p.m., everyone faces the same choice: sleep until 2 p.m. and then work until 5, or daydream and drift around social media and attend pointless meetings until 7 p.m."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "The friends I have who still work in offices inform me their bosses insist that they take the second option, and that napping is associated with laziness. I genuinely find it odd. For if you nap properly, it's like waking up from a full night's sleep and you can double your day's worth of concentration."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do we learn about the Dreamery, a business in Manhattan?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It studies dreams."
+                },
+                {
+                  "key": "B",
+                  "text": "It rents a place for nap-takers."
+                },
+                {
+                  "key": "C",
+                  "text": "It is a hotel for business people."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a nap research institute."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "Why does the speaker ask us to look at the world around us at 2:30 in the afternoon?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To find out creative people's work performance."
+                },
+                {
+                  "key": "B",
+                  "text": "To see how many people can go without napping."
+                },
+                {
+                  "key": "C",
+                  "text": "To understand the obvious importance of napping."
+                },
+                {
+                  "key": "D",
+                  "text": "To feel how difficult it is to get his idea across."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What do we learn about the quantity and quality of the speaker's work?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They decline due to pointless meetings."
+                },
+                {
+                  "key": "B",
+                  "text": "They depend on his ability to concentrate."
+                },
+                {
+                  "key": "C",
+                  "text": "They enable him to enjoy a creative career."
+                },
+                {
+                  "key": "D",
+                  "text": "They are affected by the overuse of social media."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What does the speaker say he finds odd?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Some bosses associate napping with laziness."
+                },
+                {
+                  "key": "B",
+                  "text": "Many office workers nap during work hours."
+                },
+                {
+                  "key": "C",
+                  "text": "Some bosses can concentrate without napping."
+                },
+                {
+                  "key": "D",
+                  "text": "Many of his friends daydream in the office."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Water Usage in Cotton Clothing Production",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "abstracts"
+            },
+            {
+              "key": "B",
+              "text": "abundant"
+            },
+            {
+              "key": "C",
+              "text": "awareness"
+            },
+            {
+              "key": "D",
+              "text": "conscience"
+            },
+            {
+              "key": "E",
+              "text": "exact"
+            },
+            {
+              "key": "F",
+              "text": "increasingly"
+            },
+            {
+              "key": "G",
+              "text": "intense"
+            },
+            {
+              "key": "H",
+              "text": "mend"
+            },
+            {
+              "key": "I",
+              "text": "nearly"
+            },
+            {
+              "key": "J",
+              "text": "reckoning"
+            },
+            {
+              "key": "K",
+              "text": "reducing"
+            },
+            {
+              "key": "L",
+              "text": "sew"
+            },
+            {
+              "key": "M",
+              "text": "shrink"
+            },
+            {
+              "key": "N",
+              "text": "statistics"
+            },
+            {
+              "key": "O",
+              "text": "textile"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "You probably haven't taken the time to think of all the work that went into creating the shirt on your back."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "I mean, how hard it could be to create fabric and {{26}} it into a shirt shape."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "Don't machines do all that?"
+                },
+                {
+                  "id": "r-a-p1-s4",
+                  "en": "Well, creating fabric from cotton, which is the most {{27}} clothing material, is actually a process that involves a lot of water, 2,700 liters per shirt to be {{28}}."
+                },
+                {
+                  "id": "r-a-p1-s5",
+                  "en": "Take a look at the video below from National Geographic for some more mind-blowing {{29}} about cotton clothing production."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Clean water is {{30}} becoming one of the most sought-after resources in the world."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Given how large the {{31}} and cotton industries are, they take up a lot of our fresh water demands across the world, according to The Huffington Post."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "The video from National Geographic was created to spread {{32}} of how environmentally harmful cotton is."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "But the situation can be made better."
+                },
+                {
+                  "id": "r-a-p2-s5",
+                  "en": "Through better water management and farming practices, water usage in cotton production can be cut down by {{33}} 40 percent."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Called \"Better Cotton\", this environmentally conscious product will save millions of liters of water a year simply from {{34}} the demands of cotton production."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Cotton doesn't have to go, since it is, after all, one of the most useful cash crops across the globe."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "However, as water supplies {{35}}, farmers and consumers need to be more conscious of the effect that these products have on the environment as a whole."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "L"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "B"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "E"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "N"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "F"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "O"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "C"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "I"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "K"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "M"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "The spoken web",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "We're growing more used to chatting to our computers, phones and smart speakers through voice assistants like Amazon's Alexa, Apple's Siri and Microsoft's Cortana."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Blind and partially sighted people have been using text-to-speech converters for decades."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Out of these assistants, Siri is the most well-known."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "The assistant uses voice inquiries and a natural-language user interface(界面) to answer questions."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "The software adapts to users' individual language usages, searches, and preferences, with continuing use."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Some think voice could soon take over from typing and clicking as the main way to interact online."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "But what are the challenges of moving to \"the spoken web\"?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "What use is written online content if you can't read?"
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "That is the situation facing illiterate(不识字的) African farmers."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "They are often denied crucial information the web offers many others."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "With a literacy rate in some parts of Africa at only 22.6%, farmers are often \"underpaid for their produce because they might be unaware of the prevailing prices,\" says Francis Dittoh, a researcher behind Mr Meteo, a speech-based weather information service."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "\"The most frequently heard complaint is about rainfall predictions,\" says Mr Dittoh, who lives in Tamale, northern Ghana."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "\"They tell us the methods their forefathers used to predict the weather don't seem to work as well these days.\""
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "This is down to climate change, he believes."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "Yet knowing when it's going to rain is vital for farmers wanting to sow seeds, irrigate crops or take their animals out to the fields to feed on grass."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Mr Dittoh says the idea of converting online weather reports into speech came from the farmers themselves, after a workshop in the village of Guabuligah."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "\"They came up with this,\" he says."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Mr Meteo takes the online weather forecast, converts it to a short recording in the appropriate language and makes it available on a basic phone."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "Farmers ring up to receive the information."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "The local language Dagbani is spoken by 1.2 million people but is not served by any online translation applications."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "The service was designed to be cheap and easy to run, says Mr Dittoh."
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "He plans to begin field tests this month, working with Tamale's Savanna Agricultural Research Institute."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "The spoken web could also help the one-in-five adults in Europe and the U.S. with poor reading skills."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "But building the spoken web—web-to-voice and voice-to-web—isn't straightforward."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "For software to understand that pizza is served at Italian restaurants is easy."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "To cover multiple domains and to be able to have a conversation with users on every single topic is still a long way off."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "So although many computer assistants can answer simple questions about the weather and play music for us, anything resembling a wide-ranging human conversation is decades away."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Artificial intelligence just isn't smart enough yet."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Even turning your voice into text—automatic speech recognition—is one of the hardest problems to solve, as there are as many ways to pronounce things as there are people on the planet."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Siri has often been praised for its ability to interpret our casual language and deliver very specific and accurate results, sometimes even providing additional information."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "But it is still somewhat restricted, particularly when the language moves away from stiffer commands into more human interactions."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "In one example, the phrase \"Send a text to Jason, Clint, Sam, and Lee saying we're having dinner at Silver Cloud restaurant\" was interpreted as sending a message to Jason only, containing the text \"Clint Sam and Lee saying we're having dinner at Silver Cloud restaurant\"."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "It has also been noted that Siri lacks a proper editing function, as saying \"Edit message to say: we're at Silver Cloud restaurant and you should come find us\" generates \"Clint Sam and Lee saying we're having dinner at Silver Cloud restaurant to say we're at Silver Cloud restaurant and you should come find us\"."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Using voice interaction feels far more intimate than surfing the net the old-fashioned way."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "This is intentional as the informal tone of the assistant helps create an emotional attachment."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "But if something speaks, it must also listen."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "Our phones are always near us and they are collecting data about us all the time."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "This has already raised privacy concerns."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "The American Civil Liberties Union has stated that digital assistants create a threat to privacy from hackers."
+                },
+                {
+                  "id": "r-b-pJ-s7",
+                  "en": "Some people have other concerns."
+                },
+                {
+                  "id": "r-b-pJ-s8",
+                  "en": "They worry assistants will one day be used to deliver advertising directly to us."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "But digital voices need more personality to make them popular."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Robots are not yet witty, Siri is boring."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "The benefits of using voice instead of tapping fingers obviously depend on the context."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "Doctors completing online forms about their patients by speech, for example, can dictate 150 words a minute, three times faster than typing on a keyboard."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "This enables them to spend less time on administration and more time with patients."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Last year, speech recognition company Nuance helped a doctors' surgery in Dukinfield, near Manchester, set up a speech system for the practice's six doctors."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "Now they can dictate notes on a patient's health condition and treatment and a smart assistant automatically enters the information into the right fields on a web form."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "Previously, the doctors made voice recordings that were then transcribed by secretaries—a process that was costly and likely to cause delays."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "The new system means letters to patients now have more detail."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "Using voice also makes sense when you're doing other things with your hands."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "Think about when you're cooking, and you just want to know what the next step in the recipe is."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "Your hands are covered with oil; you're not going to get on the iPad, so it's a lot more natural to talk."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "And speech obviously makes sense when you're driving."
+                },
+                {
+                  "id": "r-b-pM-s5",
+                  "en": "In the U.S., 29% of drivers admit they surf behind the wheel, according to insurance firm State Farm."
+                },
+                {
+                  "id": "r-b-pM-s6",
+                  "en": "This is up from 13% in 2009."
+                },
+                {
+                  "id": "r-b-pM-s7",
+                  "en": "No wonder using mobile phones while driving causes more crashes a year than drink driving, says the U.S. National Safety Council."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "According to Francis Dittoh, their speech-based weather information service was meant to be inexpensive and easy to use.",
+              "answer": "F"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Using voice instead of typing enables doctors to spend more time taking care of patients.",
+              "answer": "K"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "It is extremely difficult to convert voice into text because of different pronunciations.",
+              "answer": "H"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "African farmers unable to read often don't have access to important information conveyed online.",
+              "answer": "D"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Some phone users worry advertisers will take advantage of voice assistants to send ads directly to them.",
+              "answer": "J"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "The spoken web is helpful when one's hands are occupied.",
+              "answer": "M"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Some people believe online interaction would soon depend mainly on voice.",
+              "answer": "C"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Setting up a spoken web is by no means an easy task.",
+              "answer": "G"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Weather information is extremely important to farmers.",
+              "answer": "E"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Some people are concerned about privacy because their phones are constantly collecting their personal information.",
+              "answer": "J"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "The Ethics and Consequences of Living Big",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "The United States is facing a housing crisis: Affordable housing is inadequate, while luxury homes abound, and homelessness remains a persistent problem."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Despite this, popular culture and the housing industry market happiness as living with both more space and more amenities."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "Big houses are advertised as a reward for hard work and diligence, turning housing from a basic necessity into a luxury."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "This is reflected in our homes."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "The average single-family home built in the United States before 1970 was less than 1,500 square feet in size."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "By 2016, the average size of a new, single-family home was 2,422 square feet."
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "What's more, homes built in the 2000s were more likely than earlier models to have more of all types of spaces: bedrooms, bathrooms, living rooms, dining rooms, recreation rooms and garages."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "There are consequences of living big."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "As middle-class houses have grown larger, two things have happened."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "First, large houses take time to maintain, so cleaners and other low-wage service workers are required to keep these houses in order."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "Second, once-public spaces, where people from diverse backgrounds used to come together, have increasingly become privatized, leading to a reduction in the number of public facilities available to all, and a reduced quality of life for many."
+                },
+                {
+                  "id": "r-c1-p3-s5",
+                  "en": "Take swimming pools."
+                },
+                {
+                  "id": "r-c1-p3-s6",
+                  "en": "While in 1950, only 2,500 U.S. families owned pools, by 1999 this number was 4 million."
+                },
+                {
+                  "id": "r-c1-p3-s7",
+                  "en": "At the same time, public municipal pools were often closed, leaving low-income people nowhere to swim."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "The trend for bigger housing thus poses ethical questions."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Should Americans accept a system in which the middle and upper classes enjoy a luxurious lifestyle, using the low-wage labor of others?"
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "Are we willing to accept a system in which an increase in amenities purchased by the affluent means a reduction in amenities for the poor?"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "I believe neither is acceptable."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "We must change the way we think: living well does not need to mean having more private spaces; instead, it could mean having more public spaces."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "A better goal than building bigger houses for some is to create more publicly accessible spaces and amenities for all."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What are big houses promoted to be in the United States?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A luxury for the homeless."
+                },
+                {
+                  "key": "B",
+                  "text": "A reward for industriousness."
+                },
+                {
+                  "key": "C",
+                  "text": "An abundant source of comforts."
+                },
+                {
+                  "key": "D",
+                  "text": "An absolute necessity for happiness."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What is one of the consequences of living big?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Many Americans' quality of life has become lower."
+                },
+                {
+                  "key": "B",
+                  "text": "People from diverse backgrounds no longer socialize."
+                },
+                {
+                  "key": "C",
+                  "text": "People no longer have access to public swimming pools."
+                },
+                {
+                  "key": "D",
+                  "text": "Many Americans' private life has been negatively affected."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What questions arise from living big?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Questions related to moral principles."
+                },
+                {
+                  "key": "B",
+                  "text": "Questions having to do with labor cost."
+                },
+                {
+                  "key": "C",
+                  "text": "Questions about what lifestyle to promote."
+                },
+                {
+                  "key": "D",
+                  "text": "Questions concerning housing development."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What kind of social system does the author think is unacceptable?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "One in which the wealthy exploit the low-wage laborers building their houses."
+                },
+                {
+                  "key": "B",
+                  "text": "One in which the rich purchase amenities at an increasingly unjustifiable price."
+                },
+                {
+                  "key": "C",
+                  "text": "One in which the upper classes deprive the lower classes of affordable housing."
+                },
+                {
+                  "key": "D",
+                  "text": "One in which the affluent enjoy a more comfortable life at the expense of the poor."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author advocate for people to live well?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Finding ways to turn private spaces into public ones."
+                },
+                {
+                  "key": "B",
+                  "text": "Building more houses affordable to those less affluent."
+                },
+                {
+                  "key": "C",
+                  "text": "More public spaces created for everyone to enjoy."
+                },
+                {
+                  "key": "D",
+                  "text": "All amenities made accessible to the rich and the poor alike."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "The Double-Edged Sword of Entrepreneurial Ambition",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Most of us in the entrepreneurial community are blessed—or cursed—with higher-than-average ambition."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Ambitious people strongly desire accomplishments and are willing to take more risks and spend more effort to get them."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "Overall, this is a positive quality, especially for people trying to build their own businesses."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Apparently, if you're more naturally driven to set goals, you are more likely to succeed."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Actually, this isn't always the case."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "In fact, in some cases, extreme ambition may end up doing more harm than good."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "One major side effect of excessive ambition is the tendency to focus too determinedly on one particular vision or end goal."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "This is problematic because it hinders your ability to adapt to new circumstances, which is vital if you want to be a successful entrepreneur."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "If a new competitor emerges to threaten your business, you may need to change direction, even if that means straying from your original vision."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "If you have too much ambition, you'll find this hard, if not impossible."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Few people are successful when they try to build their first brand."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Unfortunately, for the most ambitious entrepreneurs, a failure is seen as disastrous, and impossible to recover from."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "It's a clear departure from the intended plan toward the intended goal."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "For people with limited ambition, however, failure is viewed as something closer to reality."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "Remember, failure is inevitable, and every failure you survive is a learning experience."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "Ambitious people tend to be more materialistically successful than their non-ambitious counterparts."
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "However, they're only slightly happier than their less-ambitious counterparts, and tend to live significantly shorter lives."
+                },
+                {
+                  "id": "r-c2-p7-s3",
+                  "en": "This implies that even though ambitious people are more likely to achieve conventional \"success,\" such success means nothing for their health and happiness—and if you don't have health and happiness, what else could possibly matter?"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p8",
+              "sentences": [
+                {
+                  "id": "r-c2-p8-s1",
+                  "en": "Clearly, some amount of ambition is good for your motivation."
+                },
+                {
+                  "id": "r-c2-p8-s2",
+                  "en": "Without any ambition, you wouldn't start your own business, set or achieve goals and get far in life."
+                },
+                {
+                  "id": "r-c2-p8-s3",
+                  "en": "But an excess of ambition can also be dangerous, putting you at risk of burnout, stubbornness and even a shorter life."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author think of most entrepreneurs?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are more willing to risk their own lives."
+                },
+                {
+                  "key": "B",
+                  "text": "They are more ambitious than ordinary people."
+                },
+                {
+                  "key": "C",
+                  "text": "They achieve greater nonconventional success."
+                },
+                {
+                  "key": "D",
+                  "text": "They have more positive qualities than most of us."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What does the author imply by saying \"this isn't always the case\" (Line 1, Para. 3)?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Ambitious people may not have a greater chance of success."
+                },
+                {
+                  "key": "B",
+                  "text": "Ambitious people may not have more positive qualities."
+                },
+                {
+                  "key": "C",
+                  "text": "Entrepreneurs' ambition does as much good as harm."
+                },
+                {
+                  "key": "D",
+                  "text": "Entrepreneurs are more naturally driven to success."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the author say is of extreme importance for one to become a successful entrepreneur?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Holding on to one's original vision."
+                },
+                {
+                  "key": "B",
+                  "text": "Being able to adapt to new situations."
+                },
+                {
+                  "key": "C",
+                  "text": "Focusing determinedly on one particular goal."
+                },
+                {
+                  "key": "D",
+                  "text": "Avoiding radical change in one's career direction."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "How do the most ambitious entrepreneurs regard failure in their endeavor?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will awaken them to reality."
+                },
+                {
+                  "key": "B",
+                  "text": "It is a lesson they have to learn."
+                },
+                {
+                  "key": "C",
+                  "text": "It means the end of their career."
+                },
+                {
+                  "key": "D",
+                  "text": "It will result in a slow recovery."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author advise us to do concerning ambition?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Distinguish between conventional success and our life goal."
+                },
+                {
+                  "key": "B",
+                  "text": "Follow the example of the most ambitious entrepreneurs."
+                },
+                {
+                  "key": "C",
+                  "text": "Avoid taking unnecessary risks when starting a business."
+                },
+                {
+                  "key": "D",
+                  "text": "Prioritize health and happiness over material success."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "中国越来越重视终身教育，发展继续教育是构建终身教育体系的有效途径。高校作为人才培养的基地，拥有先进的教学理念和优越的教学资源，理应成为继续教育的办学主体。因此，近年来许多高校适应社会需求，加强与用人单位沟通，努力探索一条符合中国国情的继续教育发展新路，以使继续教育在国家发展战略中发挥更大的作用。"
+    }
+  }
+}

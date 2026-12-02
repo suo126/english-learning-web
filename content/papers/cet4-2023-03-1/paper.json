@@ -1,0 +1,2404 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-03-1",
+  "examType": "cet4",
+  "title": "2023年3月英语四级真题 · 第 1 套",
+  "year": 2023,
+  "month": 3,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年3月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "African leaders plan to turn the continent into a continent without borders."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "They will introduce a single passport policy, allowing free movement between countries."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "The idea from the African Union has been modeled on the EU Schengen free movement deal."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Europe has abolished many internal borders."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "This enables visa-free movement across the continent."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Currently, 13 African countries have visa-free deals in place with each other."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "These allow citizens to visit another country without a visa."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "Some countries offer visas on arrival."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "In contrast, Americans are able to travel to 20 of the continent's countries without a visa, or secure a visa on arrival."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "The African Union, which represents 54 states, wants to abolish the requirement of a visa for Africans visiting other African countries."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "It also wants to establish a free trade deal across the continent in the near future, as trade within the African continent costs more than any other region."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What is the news report mainly about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A proposed policy allowing Africans to travel in Africa without a visa."
+                },
+                {
+                  "key": "B",
+                  "text": "An agreement among 13 African countries to set up a free-trade zone."
+                },
+                {
+                  "key": "C",
+                  "text": "A plan to invite all African countries to join the African Union."
+                },
+                {
+                  "key": "D",
+                  "text": "An important initiative to permit tourists to visit Africa without a visa."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What benefit will a free trade deal bring to African economy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It will attract more investments from all over the world."
+                },
+                {
+                  "key": "B",
+                  "text": "It will help many African countries reduce trade deficits."
+                },
+                {
+                  "key": "C",
+                  "text": "It will reduce the cost of trade between African countries."
+                },
+                {
+                  "key": "D",
+                  "text": "It will allow Africans to play a bigger role in world trade."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Researchers in Iceland found a new way of tackling climate change by pumping carbon dioxide underground and turning it into stone."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "Other carbon capture and storage methods store carbon dioxide as a gas."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "But problems include a high cost and concern about leaks."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "This new method of burying carbon dioxide and turning it into stone is cheaper and more secure, the Guardian reports."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "To turn carbon dioxide into stone, researchers with the CarbFix project pumped the gas into volcanic rock and sped up the natural process, in which the volcanic rock reacts with gas and forms carbon minerals."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "The gas turned into solid in just two years, much faster than the hundreds or thousands of years researchers had predicted."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "The research took place at Iceland's Hellisheidi power plant."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Already, the project in Iceland has been increased in scale to bury 10,000 tons of carbon dioxide each year."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "One potential difficulty is that for each ton of carbon dioxide buried, the technique requires 25 tons of water."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "However, the lead researcher said sea water could be used."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What new method has been developed to help fight climate change?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cooling down volcanic rock with sea water."
+                },
+                {
+                  "key": "B",
+                  "text": "Storing carbon dioxide underground as a gas."
+                },
+                {
+                  "key": "C",
+                  "text": "Capturing carbon dioxide and burying it under the sea."
+                },
+                {
+                  "key": "D",
+                  "text": "Pumping carbon dioxide underground to form stone."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What is a potential difficulty in applying the new technique?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Lack of burying ground."
+                },
+                {
+                  "key": "B",
+                  "text": "Long time for processing."
+                },
+                {
+                  "key": "C",
+                  "text": "High consumption of water."
+                },
+                {
+                  "key": "D",
+                  "text": "Enormous cost of energy."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "People in France are keeping away from the narrow French stick loaf in favour of healthier, cheaper options, a millers' association has said."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The National Association of French Millers says bread consumption is on the decline, with French people eating nine grams less than in the previous year."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "The association is concerned about the effects this trend will have on their trade and suggests three reasons why it is happening."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Firstly, the association cited changing diets, in particular, the switch to those low in calories, as a factor in the reduction of bread consumption."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "This could explain why the difference in consumption between genders is so big."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "Nowadays, men eat an approximate average of 140 grams of bread daily, whereas women eat 80 to 90 grams."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The second reason they say is lifestyle changes in the country, with people dedicating less time to breakfast when bread would traditionally be eaten with butter and jam."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "Finally, the rising cost of bread is considered to be a factor, with the price of a French stick loaf increasing by nearly 25% in the last 10 years."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What does the news report say about French people's bread consumption?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It varies with the seasons."
+                },
+                {
+                  "key": "B",
+                  "text": "It has been on the decline."
+                },
+                {
+                  "key": "C",
+                  "text": "It has caused nationwide concern."
+                },
+                {
+                  "key": "D",
+                  "text": "It is ninety grams daily on average."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What do we learn about French women from their port?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They emphasize food variety."
+                },
+                {
+                  "key": "B",
+                  "text": "They prefer French stick loaves."
+                },
+                {
+                  "key": "C",
+                  "text": "They do more cooking than men."
+                },
+                {
+                  "key": "D",
+                  "text": "They favor diets lower in calories."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What is said about lifestyle changes of the French people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They bake more bread at home."
+                },
+                {
+                  "key": "B",
+                  "text": "They spend less time eating breakfast."
+                },
+                {
+                  "key": "C",
+                  "text": "They eat more fruit than they used to."
+                },
+                {
+                  "key": "D",
+                  "text": "They put jam instead of butter on bread."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Next, please.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Yes, I'd like to book two train tickets to London tomorrow morning, please.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Okay.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "What time would you like to go?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Well, after the rush hour, I think.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "We'd like to avoid the crowds if possible.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "So, probably sometime around 10 o'clock.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "No problem.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Just give me a minute.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "There's one here at 9:47, then one at 10:12, and then a third at 10:26.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "The one at 10:12 sounds good.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "All right.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "Would you like to sit in first or second class?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "Second class is fine.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Thanks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Is there any chance we could have a window seat for one of those?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "No problem.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "And I've booked those seats next to each other for you.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "The total price is 36 pounds, 50 cents.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Is there anything else?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Yes, actually, we'll be taking our bicycles with us.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "What is the arrangement for that?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "And will it cost extra?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "It's no extra cost.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "The price will be the same.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "All you need to do is wait at the far end of the platform.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "When the train arrives, tell the train guard where you're going, and he will help you secure the bicycles in the last carriage and give you a ticket.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "Then you can walk down through the train to your carriage and take your seats.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "When you arrive in London, hand the ticket to the guard and he will return the bicycles to you.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "Thank you for the information.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s31",
+                  "en": "That's very helpful.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "When would the man like to leave for London?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "After the rush hour."
+                },
+                {
+                  "key": "B",
+                  "text": "Early in the morning."
+                },
+                {
+                  "key": "C",
+                  "text": "As soon as possible."
+                },
+                {
+                  "key": "D",
+                  "text": "Around lunch time."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What is the man's other request?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Two first class seats."
+                },
+                {
+                  "key": "B",
+                  "text": "Two seats together."
+                },
+                {
+                  "key": "C",
+                  "text": "One window seat."
+                },
+                {
+                  "key": "D",
+                  "text": "One seat near the exit."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "Where should the man wait for the train?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "In the middle of the platform."
+                },
+                {
+                  "key": "B",
+                  "text": "At the far end of the platform."
+                },
+                {
+                  "key": "C",
+                  "text": "Behind the yellow line."
+                },
+                {
+                  "key": "D",
+                  "text": "In the waiting room."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What should the man do to collect the bicycles?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Wait in a queue for his turn."
+                },
+                {
+                  "key": "B",
+                  "text": "Go to the baggage claim area."
+                },
+                {
+                  "key": "C",
+                  "text": "Pay an extra fee for the service."
+                },
+                {
+                  "key": "D",
+                  "text": "Give the ticket to the train guard."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Good morning.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Our guest today is Karen Brook.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Karen is the managing director of Cube Movie Theater, located on Underhill Road.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Thank you for coming, Karen.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Thank you for having me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "So, tell us about your cinema—Cube Movie Theater.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Sure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Cube Movie Theater has been around now for 11 years.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "It's located in what used to be a hat factory.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Oh, really?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Yeah.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "There used to be many hat factories in Britain until around the 1950s, but fashion changed and most people stopped wearing hats.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "So practically all of those factories had to close down.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "This one, in particular, was closed for 47 years before we transformed it into a movie theater.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "I see.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "I hear there's something else that makes your theater special.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "What is it that sets you apart from other theaters?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "We are the only movie theater in the whole country that only shows foreign movies.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "Is there enough demand for that?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "I would have thought that in London, most people don't speak foreign languages.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "Sure, there's enough demand.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "The fact that we have been open and in business for all these years proves it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "London is a very large and international city.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "There are lots of people interested in watching such movies.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "Furthermore, I might add, all movies come with English text at the bottom of the screen.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "So even if you don't understand what the actors say, you can still read it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "Of course.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "What movie are you showing right now?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "This week we're showing a musical from Pakistan.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "It's very popular.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What do we learn about hat factories in Britain?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Almost all of them were operating at a deficit."
+                },
+                {
+                  "key": "B",
+                  "text": "They have all been turned into movie theatres."
+                },
+                {
+                  "key": "C",
+                  "text": "Nearly all of them closed down decades ago."
+                },
+                {
+                  "key": "D",
+                  "text": "They have adapted to meet fashion changes."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What is special about Cube Movie Theater?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It shows foreign movies exclusively."
+                },
+                {
+                  "key": "B",
+                  "text": "It shows movies from the 1950s."
+                },
+                {
+                  "key": "C",
+                  "text": "It is the oldest theatre in London."
+                },
+                {
+                  "key": "D",
+                  "text": "It is located next to a hat factory."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man say about most people in London?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They wear hats on social occasions."
+                },
+                {
+                  "key": "B",
+                  "text": "They don't speak foreign languages."
+                },
+                {
+                  "key": "C",
+                  "text": "They enjoy watching foreign movies."
+                },
+                {
+                  "key": "D",
+                  "text": "They don't go to movie theatres often."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman say about foreign movies shown in London?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are meant mostly for immigrants."
+                },
+                {
+                  "key": "B",
+                  "text": "They attract large crowds of young Londoners."
+                },
+                {
+                  "key": "C",
+                  "text": "They are hard for English people to appreciate."
+                },
+                {
+                  "key": "D",
+                  "text": "They have an English translation on the screen."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Love them or hate them, smartphones have become an integral part of our daily lives."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "But should they be left outside the classroom?"
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Nick Gibb, Minister for School Standards in England, believes schools should ban their pupils from bringing in smartphones."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Astrid Natley, a secondary school math teacher, incorporates phones into her classroom."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "\"My school doesn't have money for tablets,\" she says."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "\"When students use their phones for research, they learn they have a powerful tool in their hands."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "If we stop children using phones, we're rejecting something they care about.\""
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Meanwhile, Helen Lockhart, a registered nurse working for community education, supports a complete ban."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "\"I'm banned from mobile use at work, and my phone must be handed in."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "If I'm caught with it in my pocket, I will be subject to disciplinary procedure, which will impact on my career."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "We need to teach children how to behave like the professionals they are striving to become.\""
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Richard Stone, an English teacher, thinks there should be a clear separation between school and home."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "\"Students should do things differently in the two environments."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "Children are getting more than enough screen time in their lives without the need to bring their phone into the classroom."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "The internet is too easy and too unreliable a research tool, so let's leave phones and laptops at home, and show them a different world in their lessons—one of books and pens,\" he says."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do we learn about Astrid Natley, a secondary school math teacher?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She doesn't think smartphones can replace tablets."
+                },
+                {
+                  "key": "B",
+                  "text": "She incorporates smartphones into her teaching."
+                },
+                {
+                  "key": "C",
+                  "text": "She cannot stop children using smartphones."
+                },
+                {
+                  "key": "D",
+                  "text": "She regards smartphones as a distraction."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "Why does Helen Lockhart, a registered nurse, support a complete ban on smartphone use in the classroom?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To enforce school discipline."
+                },
+                {
+                  "key": "B",
+                  "text": "To make students concentrate."
+                },
+                {
+                  "key": "C",
+                  "text": "To help children grow up to be professionals."
+                },
+                {
+                  "key": "D",
+                  "text": "To cultivate children's good study habits."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What should students do in the classroom according to Richard Stone, an English teacher?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Use books and pens only."
+                },
+                {
+                  "key": "B",
+                  "text": "Cut down their screen time."
+                },
+                {
+                  "key": "C",
+                  "text": "Make full use of electronic devices."
+                },
+                {
+                  "key": "D",
+                  "text": "Learn to use the internet for research."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Kate, a six-year-old girl, helped her brother wash windows to get a reward promised by her mother, a purple doll that she wanted."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "She watched her mother order the doll online."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "The next day Kate asked if she could check the shipping status, so her mom clicked on the web page and then walked out of the room."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "Kate saw that her doll would be arriving the next afternoon, but then she noticed something else, suggestions about other dolls and toys she could order. 15 minutes and a few clicks later, with more than $350 worth of dolls in her cart, Kate placed the order and ran off to play."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "The next day, while checking on another online order, her mother noticed a long list of dolls on the way."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "She was able to cancel two of them, but it was too late to cancel the rest."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "She told her daughter that they were going to be returned."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "When the packages arrived, Kate wanted to open them, but her parents said no."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Instead of sending back the dolls, her father suggested giving them to the local children's hospital."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "So the next week, Kate's family loaded up their car and took all the dolls to the playroom at the children's hospital."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "Kate was depressed at first, but then she sat with some girl patients and they opened up all the boxes together, laughing and playing."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "She had a lot of fun and learned a really good lesson."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "How did Kate earn the reward from her mother?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By cleaning the kitchen floor."
+                },
+                {
+                  "key": "B",
+                  "text": "By looking after her baby brother."
+                },
+                {
+                  "key": "C",
+                  "text": "By helping her mother do the dishes."
+                },
+                {
+                  "key": "D",
+                  "text": "By helping her brother wash windows."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What did Kate do after her mother left the room?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She ordered a large number of dolls."
+                },
+                {
+                  "key": "B",
+                  "text": "She checked if a purple doll was ordered."
+                },
+                {
+                  "key": "C",
+                  "text": "She mistakenly canceled her mom's order."
+                },
+                {
+                  "key": "D",
+                  "text": "She ordered a more expensive doll instead."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What did Kate's family do after the packages arrived?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They asked the children's hospital to pick them."
+                },
+                {
+                  "key": "B",
+                  "text": "They took all of them to the children's hospital."
+                },
+                {
+                  "key": "C",
+                  "text": "They opened all of them one by one."
+                },
+                {
+                  "key": "D",
+                  "text": "They discussed where to keep them."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Can the date you were born affect how successful your life is?"
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "According to recent research done in Australia, the answer is yes."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "The researchers found that the time when a person starts school has an enduring impact on their lives."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Those who are relatively old, compared to their classmates, have certain advantages over them."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Previous research has found older students achieve better results."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "They are also more likely to attend university and become professional athletes, chief executives and even important politicians."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "But the Australian researchers wanted to discover what was driving these differences."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "They suspected older, more mature students obtained more self-confidence than their peers because they achieved better grades."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "To test this out, they conducted two studies."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "One was with high school students and the other with more than a thousand Australian adults, age between 24 and 60 years old."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "In the first study more than 600 high school students were surveyed about their tendency to take risks and feel confident."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "In the second study, those born on both sides of the cutoff date for starting school were asked to complete online math questions and rate their performance."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "They were also asked about the risks they took while riding bicycles and managing their finances."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "The researchers found that older students displayed greater risk-taking tendencies."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "While risk-taking can be considered a negative attribute, it's also a characteristic of successful people, including athletes, political leaders and entrepreneurs."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "According to recent research conducted in Australia, what has a lasting impact on one's life?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The time one starts school."
+                },
+                {
+                  "key": "B",
+                  "text": "The classroom atmosphere."
+                },
+                {
+                  "key": "C",
+                  "text": "The school that one attends."
+                },
+                {
+                  "key": "D",
+                  "text": "The relationship with classmates."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What was the purpose of the Australian research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To help parents decide when to send their children to school."
+                },
+                {
+                  "key": "B",
+                  "text": "To find causes for differences in the participants' performance."
+                },
+                {
+                  "key": "C",
+                  "text": "To identify students having potential to be professional athletes."
+                },
+                {
+                  "key": "D",
+                  "text": "To offer constructive suggestions for making educational policies."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "Who were the participants in the researchers' first study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Political leaders."
+                },
+                {
+                  "key": "B",
+                  "text": "Financial analysts."
+                },
+                {
+                  "key": "C",
+                  "text": "Professional athletes."
+                },
+                {
+                  "key": "D",
+                  "text": "High-school students."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "According to the researchers, what is one characteristic of successful people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Leadership ability."
+                },
+                {
+                  "key": "B",
+                  "text": "Commitment to work."
+                },
+                {
+                  "key": "C",
+                  "text": "Risk-taking."
+                },
+                {
+                  "key": "D",
+                  "text": "Self-confidence."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "wore"
+            },
+            {
+              "key": "B",
+              "text": "wildlife"
+            },
+            {
+              "key": "C",
+              "text": "suspect"
+            },
+            {
+              "key": "D",
+              "text": "struck"
+            },
+            {
+              "key": "E",
+              "text": "similar"
+            },
+            {
+              "key": "F",
+              "text": "quantity"
+            },
+            {
+              "key": "G",
+              "text": "overthrown"
+            },
+            {
+              "key": "H",
+              "text": "mess"
+            },
+            {
+              "key": "I",
+              "text": "intense"
+            },
+            {
+              "key": "J",
+              "text": "human"
+            },
+            {
+              "key": "K",
+              "text": "effective"
+            },
+            {
+              "key": "L",
+              "text": "delight"
+            },
+            {
+              "key": "M",
+              "text": "colorful"
+            },
+            {
+              "key": "N",
+              "text": "bore"
+            },
+            {
+              "key": "O",
+              "text": "alike"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "It's a fantasy that goes back centuries: a message in a bottle, carried ashore from far-off lands."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Authors, artists and children {{26}} have dreamed of such a gift from the sea."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "This time, though, it's not a bottle that washes ashore."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "It's eggs—thousands of little toy eggs."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "That's what happened on the German island of Langeoog this week."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "Lying just off the North Sea coast, it found itself {{27}} by an invasion of colored plastic eggs—much to the {{28}} of local children, because the eggs contained toys."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Police {{29}} the eggs came from a freighter that lost part of its cargo during an unusually {{30}} storm, the worst to hit Germany's northeastern coast since 2006."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p6",
+              "sentences": [
+                {
+                  "id": "r-a-p6-s1",
+                  "en": "At any rate, what was lost has now been found by many of the community's littlest residents."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p7",
+              "sentences": [
+                {
+                  "id": "r-a-p7-s1",
+                  "en": "\"The surprise eggs have found their way to freedom,\" said Mayor Uwe Garrels."
+                },
+                {
+                  "id": "r-a-p7-s2",
+                  "en": "However, the joy of the moment {{31}} off soon."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p8",
+              "sentences": [
+                {
+                  "id": "r-a-p8-s1",
+                  "en": "\"At first I thought this was a wonder, because everything was so {{32}} , but then we realized that this is a huge {{33}} in the end,\" said the mayor."
+                },
+                {
+                  "id": "r-a-p8-s2",
+                  "en": "He also noted the plastic bags and other materials that have washed ashore on the island can cause serious problems for {{34}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p9",
+              "sentences": [
+                {
+                  "id": "r-a-p9-s1",
+                  "en": "Still, all these little eggs contained an extra treat with their toys."
+                },
+                {
+                  "id": "r-a-p9-s2",
+                  "en": "They {{35}} notes from afar."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p10",
+              "sentences": [
+                {
+                  "id": "r-a-p10-s1",
+                  "en": "There was just one problem for the German children who received them: They were written in Russian."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "O"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "D"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "L"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "C"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "I"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "A"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "M"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "H"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "B"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "N"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Hyphenating your last name after marriage?",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Congratulations on deciding to get married!"
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "While being married is great and wonderful, the act of getting married can be quite stressful."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "There is the planning of the ceremony itself, the merging(合并) of two households and all of the details involved in that."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "You also have to take the time to apply for your marriage license and then decide whether or not you are going to keep your last name or change it."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "This is where a lot of people have trouble."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Once upon a time, it was just customary for a bride to take her groom's last name as her own and abandon her maiden name completely."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "The act of keeping her own last name was considered taboo(禁忌) and people's eyebrows would raise right off their faces when they found out that the bride was even considering something so radical."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "Over time, though, more and more women are deciding to keep their last names."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "There are a lot of reasons to want to keep your own last name."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Hopefully you have a supportive groom who understands why this idea is the most appealing to you."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "A lot of times, though, the act of keeping your name is still something that causes concern."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "Even if your groom is fine with it, his family (or your own) might not be so understanding."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "There are a couple of ways to compromise on the issue."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "You could choose an entirely new last name for the two of you to share."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "This way neither of you gets \"your\" way and you both have to deal with the legalities of going through a name change."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "Most of the time, though, the most popular compromise is to hyphenate your last name and the last name of your groom."
+                },
+                {
+                  "id": "r-b-pD-s5",
+                  "en": "For example, if your groom's name is John Smith and your name is Kate Jones, you would name yourself Kate Jones-Smith or Kate Smith-Jones."
+                },
+                {
+                  "id": "r-b-pD-s6",
+                  "en": "This allows you to keep going by your own last name while legally adopting your husband's last name at the same time."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "The compromise is the biggest reason that so many women choose to hyphenate their last names."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "It is a way of you keeping your own identity while also making your future husband happy."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "It allows you to stay connected to accomplishments that you achieved before you got married."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "For example, many women who choose to hyphenate do so partially because they have earned higher educational degrees and certifications under their maiden names."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "They might have also had things published or publicized and want to stay connected to that identity."
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "Hyphenating your last name can help you bridge the gap between your personal and professional lives."
+                },
+                {
+                  "id": "r-b-pE-s7",
+                  "en": "Many women who opt to simply keep their own names do so because they don't want to give up all that they have accomplished professionally."
+                },
+                {
+                  "id": "r-b-pE-s8",
+                  "en": "Adopting their husband's last name makes it hard for them to claim ownership of these accomplishments personally because they happened under their \"other\" name."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "While tradition is one thing, there isn't any logical reason to completely change your name."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Keeping your name and joining it to your husband's through hyphenation is as legal as simply adopting his name or as simply keeping your own and leaving his out of the picture entirely."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Probably the most important reason to consider hyphenation is your identity."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "You've spent your whole life building your identity under a certain name."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Obviously you will still be you even if you've taken on your husband's last name and omitted yours entirely."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "At the same time, your name is associated with the identity you've built up and hyphenation allows you to respect that while also respecting tradition and your husband's family's identity."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "If you care about outside opinions on your name, you should know that a large portion of today's society is annoyed by the hyphenated name."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Some people find it \"snobby\"(势利的) and others simply find it irritating because they have a hard time remembering which last name they are supposed to say first."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Some people even believe that not simply adopting your husband's last name is a huge sign of disrespect and a lack of commitment."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "It is possible that your future husband will find this choice offensive."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Some men, regardless of how you might feel about such things, are traditionalists and feel that it is simply \"right\" for the woman to take the man's last name as her own."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "Whether your future husband insisting on your adopting his last name is a red flag to you or not, it is still something that you should take into consideration."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "There are all sorts of reasons to hyphenate your name or not to hyphenate your name."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "The basis for each of these things, however, is whether or not you are willing to make a compromise when it comes to changing your name."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "The hyphenation is the epitome(体现) of a compromise."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "One spouse wants a complete name change."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "The other spouse wants no name change."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "Hyphenating the two names is a way for each person to, at least a little bit, \"win\" the argument."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "And don't forget the legal stuff!"
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Making the decision is just part of the process."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "From there you are going to have to legally change your name all over the place."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "You'll need to change your name at the bank, with social security, with your credit cards, on your driver's license, at the gym…everywhere."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "It's easy to get overwhelmed just thinking about it."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "What matters, of course, is that the two of you are going to be happily married—hopefully for the rest of your lives."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "At the end of the day, whether you each keep your names, whether you come up with an entirely new name for the two of you to share or whether you hyphenate your current last names, what matters is that you love each other and are going to be joining your lives together."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "Try to remember that as you are staring at the application for your marriage license and filling out the portion that reads \"name after you get married\" (or whatever the legalese for that might be)."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Many people today still find name hyphenation upon marriage unacceptable.",
+              "answer": "H"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "As a compromise, a bride will in most cases adopt a name that combines the couple's last names.",
+              "answer": "D"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "The bride should consider adopting her groom's last name whether he feels strongly about it or not.",
+              "answer": "I"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Making preparations for marriage causes a lot of stress.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Hyphenating the last names could be a win-win solution should arguments arise about what name to adopt upon marriage.",
+              "answer": "J"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "It used to be considered socially unacceptable for a bride to retain her maiden name.",
+              "answer": "B"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "The bride who adopts a hyphenated last name after marriage can maintain connections with their past achievements.",
+              "answer": "E"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Hyphenating names allows the bride to preserve her own identity while respecting tradition.",
+              "answer": "G"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "No matter what name the bride adopts, it is most important that the newlyweds truly love each other.",
+              "answer": "L"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Legally speaking, the bride is free to choose whatever name she prefers.",
+              "answer": "F"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "It's good to be smart."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "After all, intelligent people earn more money, accumulate more wealth, and even live longer."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "But there's another side to the story."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "The brightest people and strongest leaders sometimes make errors others don't, especially in situations that require common sense."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Travis Bradberry, president at TalentSmart, explained in his post Why Smart People Act So Stupid that \"Rational thinking and intelligence don't tend to go hand in hand."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Intelligent people are more prone to silly mistakes because of blind spots in how they use logic."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "These blind spots exist because smart people tend to be overconfident in their reasoning abilities.\""
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "They are so used to being right and having quick answers that they don't even realise when they're making a mess by answering without thinking things through."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "A lifetime of praise leads smart people to develop too much faith in their intelligence and abilities."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "They often fail to recognise when they need help, and when they do recognise it, they tend to believe that no one else is capable of providing it."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "\"It's hard for anyone to graciously accept the fact that they're wrong."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "It's even harder for smart people because they grow so used to being right all the time that it becomes a part of their identity,\" Bradberry wrote."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "\"For smart people, being wrong can feel like a personal attack, and being right, a necessity.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "Smart people also have a hard time accepting feedback."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "They tend to undervalue the opinions of others, which means they have trouble believing that anyone is qualified to give them useful feedback."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Not only does this tendency hinder their growth and performance, it can lead to harmful relationships, both personally and professionally."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Smart people develop overachieving personalities because things come so easily to them."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "They simply don't understand how hard some people have to work to accomplish the same things, and because of that, they push people too hard."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "They set the bar too high, and when people take too long or don't get things quite right, they assume it's due to a lack of effort."
+                },
+                {
+                  "id": "r-c1-p6-s4",
+                  "en": "So they push even harder."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from the passage about the brightest people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They can make silly mistakes in straightforward situations."
+                },
+                {
+                  "key": "B",
+                  "text": "They usually turn a blind eye to their own weaknesses."
+                },
+                {
+                  "key": "C",
+                  "text": "They are admired by people around them."
+                },
+                {
+                  "key": "D",
+                  "text": "They can differ in their personalities."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What accounts for the existence of intelligent people's logical blind spots?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their irrational way of thinking."
+                },
+                {
+                  "key": "B",
+                  "text": "Too much faith in their ability to think."
+                },
+                {
+                  "key": "C",
+                  "text": "Their ignorance of behavioural science."
+                },
+                {
+                  "key": "D",
+                  "text": "Too much concern about their work"
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "How do smart people react when they are found to be wrong?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They shift the blame to others."
+                },
+                {
+                  "key": "B",
+                  "text": "They graciously accept the facts."
+                },
+                {
+                  "key": "C",
+                  "text": "They may feel shocked."
+                },
+                {
+                  "key": "D",
+                  "text": "They may get offended."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What may happen to smart people who find it difficult to accept suggestions?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They may suffer in their professional and private life."
+                },
+                {
+                  "key": "B",
+                  "text": "They may lose faith in their administrative abilities."
+                },
+                {
+                  "key": "C",
+                  "text": "They may commit more errors than ever before."
+                },
+                {
+                  "key": "D",
+                  "text": "They may experience a lot of emotional stress."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What is said about those working with or under overachieving people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They put a lot of effort into their work."
+                },
+                {
+                  "key": "B",
+                  "text": "They set higher goals for themselves."
+                },
+                {
+                  "key": "C",
+                  "text": "They are under increasing pressure."
+                },
+                {
+                  "key": "D",
+                  "text": "They take less time to get things done."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Of the endless troubles that come with being driven from one's home country, losing educational certificates may seem small."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "But it isn't."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "Refugees who settle in other countries often find themselves unable to continue on their previous career path due to a new set of employer standards or skills requirements."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "To solve this problem, the U.S."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "State Department is posing a solution: online learning."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "The State Department will announce a partnership with an online education platform called Coursera."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "The platform will allow refugees worldwide to take thousands of online courses for free."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "\"Coursera for Refugees\" will be available for any non-profit group that supports refugees in any country, as well as individual refugees."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "They can apply for fully funded access to Coursera's course catalog, which means they can take all of the platform's classes and obtain professional certificates for free."
+                },
+                {
+                  "id": "r-c2-p2-s5",
+                  "en": "The platform currently offers professor-led lectures on a broad range of topics, from data science to fashion design."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "As the world migrant crisis intensifies, employment is becoming a global concern."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "The new program aims to aid refugees by offering \"important skills that will help them in the global economy,\" Evan Ryan, U.S. assistant secretary of state for educational and cultural affairs, said on a press call last week."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "\"What we don't want to do is not act,\" added Coursera chief operations officer Lila Ibrahim."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "The idea isn't without problems."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "For one, starting a new career path isn't as simple as watching a few videos and obtaining an online certificate; even those looking to continue previous careers can't simply rely on an online lecture to get them up-to-date on standards, policies, and practices."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "For another, most of the classes on Coursera are in English, and though there are plans to add translations, language barriers can be a big obstacle."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "Then there are the questions over the value of massive open online courses (MOOCs) themselves—both for refugees and for average learners."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "But it's still early days and there are signs of hope."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "In 2015, a joint study found 72% of people taking the MOOCs saw career benefits afterwards."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "Why is the U.S. State Department launching an online learning program for refugees?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To enable them to settle down in host countries."
+                },
+                {
+                  "key": "B",
+                  "text": "To allow them to learn as many job skills as possible."
+                },
+                {
+                  "key": "C",
+                  "text": "To offer them a platform to pursue advanced degrees."
+                },
+                {
+                  "key": "D",
+                  "text": "To help them to meet new employment standards."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What do we know about \"Coursera for Refugees\"?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It provides refugees with a wide range of courses free of charge."
+                },
+                {
+                  "key": "B",
+                  "text": "It offers free online data services for refugees around the world."
+                },
+                {
+                  "key": "C",
+                  "text": "It allows refugees to obtain degrees in various academic fields."
+                },
+                {
+                  "key": "D",
+                  "text": "It supplies refugees with a great variety of job opportunities."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the passage say is a consequence of the global migrant crisis?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Instability increases in host countries."
+                },
+                {
+                  "key": "B",
+                  "text": "The global economic crisis intensifies."
+                },
+                {
+                  "key": "C",
+                  "text": "A lot more refugees die during migration."
+                },
+                {
+                  "key": "D",
+                  "text": "Refugees find it more difficult to get a job."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What does the author say causes refugees' difficulty in taking online courses?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cultural environment."
+                },
+                {
+                  "key": "B",
+                  "text": "Changed academic requirements."
+                },
+                {
+                  "key": "C",
+                  "text": "Lack of language skills."
+                },
+                {
+                  "key": "D",
+                  "text": "Difference in teaching platforms."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What did the joint study find about the MOOCs several years ago?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They helped solve learners' financial problems."
+                },
+                {
+                  "key": "B",
+                  "text": "They benefited most of the learners."
+                },
+                {
+                  "key": "C",
+                  "text": "They changed some learners' career path."
+                },
+                {
+                  "key": "D",
+                  "text": "They provided the most needed vocational skills."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

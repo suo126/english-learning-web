@@ -1,0 +1,581 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import {
+  AlertCircle,
+  BookMarked,
+  Check,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Plus,
+  Save,
+  Trash2,
+  Volume2,
+} from "lucide-react";
+import type { VocabEntryRow, WrongQuestionRow } from "@/lib/db/schema";
+
+interface ReviewClientProps {
+  initialWrongs: WrongQuestionRow[];
+  initialVocab: VocabEntryRow[];
+}
+
+export function ReviewClient({
+  initialWrongs,
+  initialVocab,
+}: ReviewClientProps) {
+  const searchParams = useSearchParams();
+  const initialTab = searchParams.get("tab") === "vocab" ? "vocab" : "wrong";
+
+  const [tab, setTab] = useState<"wrong" | "vocab">(initialTab);
+  const [wrongs, setWrongs] = useState<WrongQuestionRow[]>(initialWrongs);
+  const [vocabs, setVocabs] = useState<VocabEntryRow[]>(initialVocab);
+
+  // Filters
+  const [wrongFilter, setWrongFilter] = useState<"all" | "unresolved" | "resolved">(
+    "all"
+  );
+  const [vocabFilter, setVocabFilter] = useState<"all" | "learning" | "mastered">(
+    "all"
+  );
+  const [maskMeanings, setMaskMeanings] = useState(false);
+  const [revealedVocabIds, setRevealedVocabIds] = useState<Record<number, boolean>>(
+    {}
+  );
+
+  // Inline note drafts
+  const [wrongNotes, setWrongNotes] = useState<Record<number, string>>(() =>
+    Object.fromEntries(initialWrongs.map((w) => [w.id, w.note]))
+  );
+  const [savedNoticeId, setSavedNoticeId] = useState<number | null>(null);
+
+  // Quick manual add vocab
+  const [newWord, setNewWord] = useState("");
+  const [newMeaning, setNewMeaning] = useState("");
+  const [newContext, setNewContext] = useState("");
+  const [addingVocab, setAddingVocab] = useState(false);
+
+  const speakWord = (word: string) => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = "en-US";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+  };
+
+  const handleSaveWrongNote = async (id: number) => {
+    const note = wrongNotes[id] ?? "";
+    const res = await fetch("/api/review/wrong", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, note }),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { item: WrongQuestionRow | null };
+      if (json.item) {
+        setWrongs((prev) => prev.map((w) => (w.id === id ? json.item! : w)));
+        setSavedNoticeId(id);
+        setTimeout(() => setSavedNoticeId(null), 1600);
+      }
+    }
+  };
+
+  const handleToggleWrongStatus = async (item: WrongQuestionRow) => {
+    const nextStatus =
+      item.status === "resolved" ? "unresolved" : "resolved";
+    const res = await fetch("/api/review/wrong", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: item.id, status: nextStatus }),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { item: WrongQuestionRow | null };
+      if (json.item) {
+        setWrongs((prev) =>
+          prev.map((w) => (w.id === item.id ? json.item! : w))
+        );
+      }
+    }
+  };
+
+  const handleDeleteWrong = async (id: number) => {
+    const res = await fetch(`/api/review/wrong?id=${id}`, { method: "DELETE" });
+    if (res.ok) {
+      setWrongs((prev) => prev.filter((w) => w.id !== id));
+    }
+  };
+
+  const handleAddVocab = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newWord.trim() || !newMeaning.trim()) return;
+    setAddingVocab(true);
+    try {
+      const res = await fetch("/api/review/vocab", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          word: newWord.trim(),
+          meaning: newMeaning.trim(),
+          contextSentence: newContext.trim(),
+        }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { item: VocabEntryRow | null };
+        if (json.item) {
+          setVocabs((prev) => {
+            const exists = prev.some((v) => v.id === json.item!.id);
+            return exists
+              ? prev.map((v) => (v.id === json.item!.id ? json.item! : v))
+              : [json.item!, ...prev];
+          });
+          setNewWord("");
+          setNewMeaning("");
+          setNewContext("");
+        }
+      }
+    } finally {
+      setAddingVocab(false);
+    }
+  };
+
+  const handleToggleVocabMastered = async (item: VocabEntryRow) => {
+    const res = await fetch("/api/review/vocab", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: item.id, mastered: item.mastered === 0 }),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { item: VocabEntryRow | null };
+      if (json.item) {
+        setVocabs((prev) =>
+          prev.map((v) => (v.id === item.id ? json.item! : v))
+        );
+      }
+    }
+  };
+
+  const handleDeleteVocab = async (id: number) => {
+    const res = await fetch(`/api/review/vocab?id=${id}`, { method: "DELETE" });
+    if (res.ok) {
+      setVocabs((prev) => prev.filter((v) => v.id !== id));
+    }
+  };
+
+  const filteredWrongs = wrongs.filter((w) =>
+    wrongFilter === "all" ? true : w.status === wrongFilter
+  );
+
+  const filteredVocabs = vocabs.filter((v) => {
+    if (vocabFilter === "learning") return v.mastered === 0;
+    if (vocabFilter === "mastered") return v.mastered === 1;
+    return true;
+  });
+
+  const unresolvedCount = wrongs.filter((w) => w.status === "unresolved").length;
+  const learningVocabCount = vocabs.filter((v) => v.mastered === 0).length;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Header + One-Click Markdown Export */}
+      <div className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-6 shadow-xs sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
+            错题与生词本
+          </h1>
+          <p className="mt-1 text-xs text-[var(--ink-muted)]">
+            所有记录持久化在本地 SQLite · 待攻克错题 {unresolvedCount} 道 · 复习中生词{" "}
+            {learningVocabCount} 个
+          </p>
+        </div>
+
+        <a
+          href="/api/export/markdown"
+          download
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--ink)] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--accent)]"
+        >
+          <Download className="h-4 w-4" />
+          <span>一键导出 Markdown (.md)</span>
+        </a>
+      </div>
+
+      {/* Main Switch Tabs */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1 text-xs">
+          <button
+            type="button"
+            onClick={() => setTab("wrong")}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-semibold transition ${
+              tab === "wrong"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            <AlertCircle className="h-3.5 w-3.5" />
+            <span>错题复盘 ({wrongs.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("vocab")}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-semibold transition ${
+              tab === "vocab"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            <BookMarked className="h-3.5 w-3.5" />
+            <span>生词本 ({vocabs.length})</span>
+          </button>
+        </div>
+
+        {tab === "wrong" ? (
+          <div className="flex items-center gap-1.5 text-xs">
+            {(
+              [
+                { id: "all", label: "全部" },
+                { id: "unresolved", label: `待攻克 (${unresolvedCount})` },
+                {
+                  id: "resolved",
+                  label: `已改对 (${wrongs.length - unresolvedCount})`,
+                },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setWrongFilter(f.id)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  wrongFilter === f.id
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setMaskMeanings((v) => !v);
+                setRevealedVocabIds({});
+              }}
+              className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1 font-medium transition ${
+                maskMeanings
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
+              }`}
+            >
+              {maskMeanings ? (
+                <>
+                  <EyeOff className="h-3.5 w-3.5" />
+                  <span>自测遮盖中</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>遮住释义自测</span>
+                </>
+              )}
+            </button>
+            {(
+              [
+                { id: "all", label: "全部" },
+                { id: "learning", label: `复习中 (${learningVocabCount})` },
+                {
+                  id: "mastered",
+                  label: `已掌握 (${vocabs.length - learningVocabCount})`,
+                },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setVocabFilter(f.id)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  vocabFilter === f.id
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Wrong Questions Tab */}
+      {tab === "wrong" && (
+        <div className="space-y-3">
+          {filteredWrongs.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
+              当前筛选下暂无错题记录。去{" "}
+              <Link href="/" className="text-[var(--accent)] underline">
+                卷库刷题
+              </Link>{" "}
+              交卷后，错题会自动归集到这里。
+            </div>
+          ) : (
+            filteredWrongs.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-semibold ${
+                          item.status === "resolved"
+                            ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                            : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
+                        }`}
+                      >
+                        {item.status === "resolved" ? "已改对" : "待攻克"}
+                      </span>
+                      <span className="font-semibold text-[var(--ink)]">
+                        第 {item.questionNumber} 题
+                      </span>
+                      <span className="text-[var(--ink-muted)]">
+                        {item.paperTitle} · {item.unitTitle}
+                      </span>
+                    </div>
+
+                    <p className="font-reading pt-1 text-sm font-medium text-[var(--ink)]">
+                      {item.promptSnapshot}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+                      <span className="text-[var(--wrong)]">
+                        我的误选：<strong>{item.userAnswer}</strong>
+                      </span>
+                      <span className="text-[var(--correct)]">
+                        正确答案：<strong>{item.correctAnswer}</strong>
+                      </span>
+                      <span className="text-[var(--ink-muted)]">
+                        累计错 {item.wrongCount} 次
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <Link
+                      href={`/practice/${item.paperId}?unit=${encodeURIComponent(item.unitId)}&q=${encodeURIComponent(item.questionId)}&mode=review`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      <span>回看原题</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleWrongStatus(item)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--correct)] hover:text-[var(--correct)]"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>
+                        {item.status === "resolved" ? "标为待攻克" : "标为已改对"}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteWrong(item.id)}
+                      className="rounded-lg p-1.5 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
+                      title="删除此条错题"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Personal Note Editor */}
+                <div className="mt-3 flex flex-col gap-2 border-t border-[var(--paper-border)] pt-3 sm:flex-row">
+                  <input
+                    type="text"
+                    value={wrongNotes[item.id] ?? ""}
+                    onChange={(e) =>
+                      setWrongNotes((prev) => ({
+                        ...prev,
+                        [item.id]: e.target.value,
+                      }))
+                    }
+                    placeholder="记录错因笔记（如：生词障碍 / 同义替换没听出 / 偷换概念）..."
+                    className="flex-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleSaveWrongNote(item.id)}
+                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    {savedNoticeId === item.id ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[var(--correct)]" />
+                        <span className="text-[var(--correct)]">已保存</span>
+                      </>
+                    ) : (
+                      <>
+                        <Save className="h-3.5 w-3.5" />
+                        <span>保存笔记</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </article>
+            ))
+          )}
+        </div>
+      )}
+
+      {/* Vocab Book Tab */}
+      {tab === "vocab" && (
+        <div className="space-y-4">
+          {/* Quick manual add */}
+          <form
+            onSubmit={handleAddVocab}
+            className="grid gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:grid-cols-12"
+          >
+            <input
+              type="text"
+              required
+              value={newWord}
+              onChange={(e) => setNewWord(e.target.value)}
+              placeholder="英文单词（如 resilient）"
+              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-3"
+            />
+            <input
+              type="text"
+              required
+              value={newMeaning}
+              onChange={(e) => setNewMeaning(e.target.value)}
+              placeholder="中文释义"
+              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-3"
+            />
+            <input
+              type="text"
+              value={newContext}
+              onChange={(e) => setNewContext(e.target.value)}
+              placeholder="原文例句（可选）"
+              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:col-span-4"
+            />
+            <button
+              type="submit"
+              disabled={addingVocab}
+              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50 sm:col-span-2"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>手动添加</span>
+            </button>
+          </form>
+
+          {filteredVocabs.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
+              暂无生词记录。在阅读或听力页面点击任意英文单词即可弹出释义并一键加入生词本。
+            </div>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {filteredVocabs.map((v) => {
+                const isHidden = maskMeanings && !revealedVocabIds[v.id];
+                return (
+                  <article
+                    key={v.id}
+                    className="flex flex-col justify-between rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-reading text-lg font-bold text-[var(--ink)]">
+                            {v.word}
+                          </span>
+                          {v.phonetic && (
+                            <span className="text-xs text-[var(--ink-muted)]">
+                              {v.phonetic}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => speakWord(v.word)}
+                            className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
+                            title="朗读发音"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleVocabMastered(v)}
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                              v.mastered
+                                ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                                : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--correct)]"
+                            }`}
+                          >
+                            {v.mastered ? "已掌握" : "复习中"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteVocab(v.id)}
+                            className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
+                            title="删除生词"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="mt-2.5">
+                        {isHidden ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setRevealedVocabIds((prev) => ({
+                                ...prev,
+                                [v.id]: true,
+                              }))
+                            }
+                            className="w-full rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-left text-xs text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          >
+                            点击显示释义（自测模式）
+                          </button>
+                        ) : (
+                          <p className="text-sm leading-relaxed text-[var(--ink)]">
+                            {v.meaning}
+                          </p>
+                        )}
+                      </div>
+
+                      {v.contextSentence && (
+                        <p className="font-reading mt-2 rounded-lg bg-[var(--paper-bg)] px-3 py-2 text-xs italic leading-relaxed text-[var(--ink-muted)]">
+                          “{v.contextSentence}”
+                        </p>
+                      )}
+                    </div>
+
+                    {v.paperId && v.unitId && (
+                      <div className="mt-3 flex justify-end border-t border-[var(--paper-border)] pt-2">
+                        <Link
+                          href={`/practice/${v.paperId}?unit=${encodeURIComponent(v.unitId)}&mode=review`}
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--accent)]"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          <span>回到出处篇目</span>
+                        </Link>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

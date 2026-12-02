@@ -1,0 +1,2248 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2021-06-1",
+  "examType": "cet4",
+  "title": "2021年6月英语四级真题 · 第 1 套",
+  "year": 2021,
+  "month": 6,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2021年6月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "And finally in tonight's news, a 9-year-old boy named Joe, told not to draw in class, wins a job decorating a restaurant with his drawings."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "Rather than shutting down the habit of drawing in his school's workbook, Joe's parents decided to encourage his creativity by sending their son to an after-school art class."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "His teacher recognized Joe's talent and posted all his work online, which led to something pretty wonderful."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "A restaurant named \"Number 4\" in Newcastle contacted Joe's teacher to ask if the 9-year-old could come and decorate its dining-room with his drawings."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "Every day after school, Joe's dad drives him to the restaurant so he can put his ideas straight on the wall."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Once he's all done, the work will remain there permanently."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "Joe's dad said Joe is a really talented little boy."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "He's excellent at school."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "He's great at football."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "But drawing is definitely what he is most passionate about."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What did Joe's parents decide to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Enrol him in a Newcastle football club."
+                },
+                {
+                  "key": "B",
+                  "text": "Send him to an after-school art class."
+                },
+                {
+                  "key": "C",
+                  "text": "Forbid him to draw in his workbook."
+                },
+                {
+                  "key": "D",
+                  "text": "Help him post his drawings online."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the restaurant \"Number 4\" do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Contacted Joe to decorate its dining-room."
+                },
+                {
+                  "key": "B",
+                  "text": "Hired Joe to paint all the walls of its buildings."
+                },
+                {
+                  "key": "C",
+                  "text": "Renovated its kitchen and all the dining-rooms."
+                },
+                {
+                  "key": "D",
+                  "text": "Asked Joe for permission to use his online drawings."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Kirsteen Marshall, a 34-year-old mum of one, posted a tearful video on social media Wednesday, begging for the safe return of her beloved pet dog."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "After combing through the security video outside a Gorbals shop, Kirsteen has now posted an image of a man suspected of stealing the dog."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The image appears to show a man carrying the dog in his arms."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Kirsteen also believes the video obtained from the shop shows the dog being stolen by a man before driving off in a car which had been waiting nearby."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "The family is now offering a £5,000 reward for the safe return of the dog after launching a social media campaign to find the thief."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "The dog is six and a half years old and was last seen wearing a red collar."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Kirsteen said: \"We'll pay that to anyone who brings him home as long as they are not responsible for his disappearance.\""
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Police are investigating the incident."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What is Kirsteen Marshall trying to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Get her pet dog back."
+                },
+                {
+                  "key": "B",
+                  "text": "Identify the suspect on the security video."
+                },
+                {
+                  "key": "C",
+                  "text": "Beg for help from the police."
+                },
+                {
+                  "key": "D",
+                  "text": "Post pictures of her pet dog on social media."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What does the news report say about Kirsteen Marshall's family?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is suffering a great deal from the incident."
+                },
+                {
+                  "key": "B",
+                  "text": "It is helping the police with the investigation."
+                },
+                {
+                  "key": "C",
+                  "text": "It is bringing the case to the local district court."
+                },
+                {
+                  "key": "D",
+                  "text": "It is offering a big reward to anyone who helps."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "London's Eggs & Bread café offers boiled eggs, toast, jam, and bacon, as well as tea, coffee and orange juice."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "But at the end of the meal, customers don't have to worry about the bill."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Hungry customers can pay whatever amount they can afford to eat at the café, or nothing at all."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Owner Guy Wilson says his café aims to build community, rather than profits."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "He wants to provide a bridge for people to connect in an area that has been divided by class and wealth by providing affordable breakfasts."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "The café is open in the mornings every day of the year and has two members of staff or supervisors on shift every day."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The café doesn't use volunteers, but pays its staff to ensure consistency in its service."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "It doesn't take donations and doesn't want to be seen as a charity."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "Mr."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "Wilson says, when people start to know other people around them, they realize they're not that different."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "And whatever their financial background, or their educational background, most people will have something in common with each other."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "He says it's important that his café can offer his customers security and permanence."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What does Guy Wilson say his café aims to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Provide free meals to the local poor."
+                },
+                {
+                  "key": "B",
+                  "text": "Help people connect with each other."
+                },
+                {
+                  "key": "C",
+                  "text": "Help eliminate class difference in his area."
+                },
+                {
+                  "key": "D",
+                  "text": "Provide customers with first-class service."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What does the news report say about Eggs & Bread café?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It does not supervise its employees."
+                },
+                {
+                  "key": "B",
+                  "text": "It donates regularly to a local charity."
+                },
+                {
+                  "key": "C",
+                  "text": "It does not use volunteers."
+                },
+                {
+                  "key": "D",
+                  "text": "It is open round the clock."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What happens when people start to know each other according to Guy Wilson?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They will realise the importance of communication."
+                },
+                {
+                  "key": "B",
+                  "text": "They will come to the café even more frequently."
+                },
+                {
+                  "key": "C",
+                  "text": "They will care less about their own background."
+                },
+                {
+                  "key": "D",
+                  "text": "They will find they have something in common."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "So what time do you think we should have the party on Saturday?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "How about inviting people to come at 6:00 p.m.?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Then we'll have the afternoon to prepare food and drink, and stuff like that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Yes, I was thinking that around 6:00 would be good too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "What food should we provide?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "Well, I had thought about baking a cake, and some biscuits.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "And now I think we should prepare some sandwiches and snacks, and some other kinds of food, so that people can just help themselves, rather than getting everyone to sit down at the table to eat a meal.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I think that's a bit too formal.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "It's better to let people walk around and talk to each other, or sit where they like.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Yes, that sounds good.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "I'll go to the supermarket to get some drinks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "I think I might try that big new supermarket on the other side of town and see what they have.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "I've not been there before.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "I think we should get some beer and wine, and some fruit juice, and other soft drinks.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "What do you think?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Sounds great.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "I think those drinks will be enough.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "And I heard that the new supermarket offers some big discounts to attract customers.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "So going there should be a great idea.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "What should we do about music?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Maybe we should ask Paul to bring his computer and speakers, so that we can play some music.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "He has a great collection of different stuff.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "Yes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "All right.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What are the speakers mainly talking about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A surprise party for Paul's birthday."
+                },
+                {
+                  "key": "B",
+                  "text": "Travel plans for the coming weekend."
+                },
+                {
+                  "key": "C",
+                  "text": "Preparations for Saturday's get-together."
+                },
+                {
+                  "key": "D",
+                  "text": "The new market on the other side of town."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "Why does the woman say it is a good idea to serve foods that guests can help themselves to?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It makes the hostess's job a whole lot easier."
+                },
+                {
+                  "key": "B",
+                  "text": "It enables guests to walk around and chat freely."
+                },
+                {
+                  "key": "C",
+                  "text": "It saves considerable time and labor."
+                },
+                {
+                  "key": "D",
+                  "text": "It requires fewer tables and chairs."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the woman say about the new supermarket?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It offers some big discounts."
+                },
+                {
+                  "key": "B",
+                  "text": "It is quite close to her house."
+                },
+                {
+                  "key": "C",
+                  "text": "It is more spacious and less crowded."
+                },
+                {
+                  "key": "D",
+                  "text": "It sells local wines and soft drinks."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the man suggest they ask Paul to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cook a dish for the party."
+                },
+                {
+                  "key": "B",
+                  "text": "Arrive 10 minutes earlier."
+                },
+                {
+                  "key": "C",
+                  "text": "Prepare a few opening remarks."
+                },
+                {
+                  "key": "D",
+                  "text": "Bring his computer and speakers."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "I'm thinking of buying a car.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I wouldn't need to use it every day, but I think it would be very convenient to have one for the weekends.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "That's exciting.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Would this be your first car?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "No, I actually owned a car for a little while when I lived in Miami.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "You see in America, many cities don't have good public transport.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "So, most people need their own car to get around.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "I see.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "So have you got your mind set on a specific model?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "No, not really.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "I've heard that German cars are very reliable, but I haven't decided on a specific model yet.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "I'd also like it to be small, so that it's easy to drive in the city.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "I have a friend who sells second-hand cars.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "In fact, I think his family owns the business.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "He's a really nice guy, and he knows a lot about cars.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "I could give you his phone number if you want, and you could call him and ask him questions.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Hmm, that's nice of you, but I don't want to feel obliged to buy one of his cars.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Oh, no, he's not like that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "He's a good friend of mine, and he would never try to pressure you or cheat you.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "Well, if you trust him, then, I guess it should be OK.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "To be honest, I could use some help in deciding what type of vehicle would best suit my needs.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "Speaking to an expert would be a good idea.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "Exactly.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "You have nothing to worry about.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "He's a lovely guy, and he'll be happy to help.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "Why does the woman want to have a car?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "For commuting to work."
+                },
+                {
+                  "key": "B",
+                  "text": "For long-distance travel."
+                },
+                {
+                  "key": "C",
+                  "text": "For getting around in Miami."
+                },
+                {
+                  "key": "D",
+                  "text": "For convenience at weekends."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the woman say about German cars?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are reliable."
+                },
+                {
+                  "key": "B",
+                  "text": "They are compact."
+                },
+                {
+                  "key": "C",
+                  "text": "They are spacious."
+                },
+                {
+                  "key": "D",
+                  "text": "They are easy to drive."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man recommend the woman do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Buy a second-hand car."
+                },
+                {
+                  "key": "B",
+                  "text": "Trust her own judgment."
+                },
+                {
+                  "key": "C",
+                  "text": "Seek advice from his friend."
+                },
+                {
+                  "key": "D",
+                  "text": "Look around before deciding."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What do we learn about the man's friend from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He sells new cars."
+                },
+                {
+                  "key": "B",
+                  "text": "He can be trusted."
+                },
+                {
+                  "key": "C",
+                  "text": "He is starting a business."
+                },
+                {
+                  "key": "D",
+                  "text": "He is a successful car dealer."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Pigs are not native to North America."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "They were first introduced to California by Spanish and Russian explorers and settlers many centuries ago."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "In the early times, pigs were allowed to wander freely in search of food."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "This practice also allowed many pigs to escape from farms and live in the wild, which became a problem."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "In fact, as one of the most damaging invasive species on the continent, wild pigs cause millions of dollars in crop damage yearly."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "They also harbor dozens of diseases that threaten both humans and farm animals."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Forest patches with wild pigs have been found to have considerably reduced plant and animal diversity."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "In addition to either eating other animals or their food supply, wild pigs damage native habitats by rooting up grasses and rubbing on trees."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Their activities may also create opportunities for invasive plants to colonize these areas."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Wild pigs will eat almost anything containing calories."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "Mice, deer, birds, snakes and frogs are among their victims."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "They can also harm other wild species through indirect competition, rather than eating them or shrinking their food supply."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "On one particular United States island, wild pigs themselves became an attractive food source for a species of mainland eagle."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "The eagles began breeding on the island, and also feeding on a species of native fox."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "The foxes were almost wiped out completely."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do we learn about early pigs in North America?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Many escaped from farms and became wild."
+                },
+                {
+                  "key": "B",
+                  "text": "They were actually native to North America."
+                },
+                {
+                  "key": "C",
+                  "text": "Many got killed in the wild when searching for food."
+                },
+                {
+                  "key": "D",
+                  "text": "They were hunted by Spanish and Russian explorers."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "Why are wild pigs a threat to humans?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They often make sudden attacks on people."
+                },
+                {
+                  "key": "B",
+                  "text": "They break up nature's food supply chain."
+                },
+                {
+                  "key": "C",
+                  "text": "They cause much environmental pollution."
+                },
+                {
+                  "key": "D",
+                  "text": "They carry a great many diseases."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the passage say about the native foxes on the US island?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They lived peacefully with wild pigs."
+                },
+                {
+                  "key": "B",
+                  "text": "They ran out of food completely."
+                },
+                {
+                  "key": "C",
+                  "text": "They fell victim to eagles."
+                },
+                {
+                  "key": "D",
+                  "text": "They reproduced quickly."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "A pair of entrepreneurs are planning to build and launch a spacecraft that would carry and roast coffee beans in outer space."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "The craft will use the heat of re-entry to roast coffee beans as they float inside it in a pressurised tank."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "The effect would be to roast the beans all over, and produce perfect coffee."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "The businessmen say that on Earth, beans can easily break apart and get burned in the roaster."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "But if gravity is removed, the beans float around in a heated oven, receiving 360 degrees of evenly distributed heat and roast to near perfection."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "The spacecraft will reach a height of around 200 km."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "The beans would then be roasted in the heat generated by the craft's 20-minute re-entry into Earth's atmosphere."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Temperatures in the pressurised tank will be kept to around 200℃."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Once back on Earth, the planet's first space-roasted beans would be used to make coffee that would be sold for the first time in Dubai."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "This is where the pair's company is based."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "It is not clear how much they would charge for a cup."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "Surprisingly, the Space Roaster concept—should it go ahead—will not be the first attempt to take coffee into space."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "In 2015, two Italian companies collaborated on the construction of a similar type of spacecraft, which was the first coffee machine designed for use in space."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What are a pair of entrepreneurs planning to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Taste coffee while in outer space."
+                },
+                {
+                  "key": "B",
+                  "text": "Roast coffee beans in outer space."
+                },
+                {
+                  "key": "C",
+                  "text": "Develop a new strain of coffee bean."
+                },
+                {
+                  "key": "D",
+                  "text": "Use a pressurised tank to brew coffee."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What does the passage say about coffee beans roasted on Earth?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They can easily get burned."
+                },
+                {
+                  "key": "B",
+                  "text": "They float around in the oven."
+                },
+                {
+                  "key": "C",
+                  "text": "They have to be heated to 360℃."
+                },
+                {
+                  "key": "D",
+                  "text": "They receive evenly distributed heat."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What did the two Italian companies do in 2015?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They charged a high price for their space-roasted coffee beans."
+                },
+                {
+                  "key": "B",
+                  "text": "They set up a branch in Dubai to manufacture coffee roasters."
+                },
+                {
+                  "key": "C",
+                  "text": "They collaborated on building the first space coffee machine."
+                },
+                {
+                  "key": "D",
+                  "text": "They abandoned the attempt to roast coffee beans in space."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "In cold and snowy Alaska, there's a village called Takotna."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "It has a population of a mere 49 souls."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Each March, this tiny village swells up in numbers, because it is located in the middle of a race that takes place every year."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "It is a seven-day race, called the Iditarod Trail, and participants stop at Takotna for their obligatory 24-hour rest."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Lucky for them, Takotna is famous for its delicious fruit pies."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Weeks before the competitors arrive, the residents of Takotna start preparing for what is without question their biggest event of the year."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "The whole village chips in to help, including the kids, who end up developing their baking skills at an early age."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "The exhausted and hungry racers are greeted with delightful pies of all kinds, such as apple, orange, lemon or banana."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "They consume the pies as stomach warming race fuel."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "The toughness of the race allows for racers to eat pretty much whatever they want."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "The more calories, the better."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Takotna has gained a reputation for its dessert-based hospitality since the 1970s."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "It started with one person, Jan Newton."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Jan moved from Idaho with her husband in 1972 and opened a restaurant."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "Her rich and filling-fruit pies quickly got the racers' attention, and the village gained some fame as a result."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "Proud residents then started to refer to Jan as Queen of Takotna."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "Why do a lot of people come to the village of Takotna every March?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is the best time for sightseeing."
+                },
+                {
+                  "key": "B",
+                  "text": "A race passes through it annually."
+                },
+                {
+                  "key": "C",
+                  "text": "They come to clean the Iditarod Trail."
+                },
+                {
+                  "key": "D",
+                  "text": "It is when the villagers choose a queen."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What is the village of Takotna famous for?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Its children's baking skills."
+                },
+                {
+                  "key": "B",
+                  "text": "Its unique winter scenery."
+                },
+                {
+                  "key": "C",
+                  "text": "Its tasty fruit pies."
+                },
+                {
+                  "key": "D",
+                  "text": "Its great food variety."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "Who comes to help with the event of the year?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The contestants."
+                },
+                {
+                  "key": "B",
+                  "text": "The entire village."
+                },
+                {
+                  "key": "C",
+                  "text": "Jan Newton and her friends."
+                },
+                {
+                  "key": "D",
+                  "text": "People from the state of Idaho."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What does the passage say about Jan Newton?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She owned a restaurant in Idaho."
+                },
+                {
+                  "key": "B",
+                  "text": "She married her husband in 1972."
+                },
+                {
+                  "key": "C",
+                  "text": "She went to Alaska to compete in a race."
+                },
+                {
+                  "key": "D",
+                  "text": "She helped the village to become famous."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "adapting"
+            },
+            {
+              "key": "B",
+              "text": "consciously"
+            },
+            {
+              "key": "C",
+              "text": "crawling"
+            },
+            {
+              "key": "D",
+              "text": "crowded"
+            },
+            {
+              "key": "E",
+              "text": "extreme"
+            },
+            {
+              "key": "F",
+              "text": "hunt"
+            },
+            {
+              "key": "G",
+              "text": "literally"
+            },
+            {
+              "key": "H",
+              "text": "moderate"
+            },
+            {
+              "key": "I",
+              "text": "remote"
+            },
+            {
+              "key": "J",
+              "text": "removed"
+            },
+            {
+              "key": "K",
+              "text": "species"
+            },
+            {
+              "key": "L",
+              "text": "specimens"
+            },
+            {
+              "key": "M",
+              "text": "thick"
+            },
+            {
+              "key": "N",
+              "text": "tiny"
+            },
+            {
+              "key": "O",
+              "text": "unique"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Most animals seek shade when temperatures in the Sahara Desert soar to 120 degrees Fahrenheit."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "But for the Saharan silver ant, {{26}} from their underground nests into the sun's brutal rays to {{27}} for food, this is the perfect time to seek lunch."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "In 2015 these ants were joined in the desert by scientists from two Belgian universities, who spent a month in the {{28}} heat tracking the ants and digging out their nests."
+                },
+                {
+                  "id": "r-a-p1-s4",
+                  "en": "The goal was simple, to discover how the {{29}} adapted to the kind of heat that can {{30}} melt the bottom of shoes."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Back in Belgium, the scientists looked at the ants under an electronic microscope and found that their {{31}} , triangular hair reflects light like a prism(棱镜), giving them a metallic reflection and protecting them from the sun's awful heat."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "When Ph.D. student Quentin Willot {{32}} the hair from an ant with a {{33}} knife and put it under a heat lamp, its temperature jumped."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "The ants' method of staying cool is {{34}} among animals."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Could this reflective type of hair protect people?"
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Willot says companies are interested in {{35}} these ants' method of heat protection for human use, including everything from helping to protect the lives of firefighters to keeping homes cool in summer."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "C"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "F"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "E"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "K"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "G"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "M"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "J"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "N"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "O"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "The start of high school doesn't have to be stressful",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "This month, more than 4 million students across the nation will begin high school."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Many will do well."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "But many will not."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "Consider that nearly two-thirds of students will experience the \"ninth-grade shock,\" which refers to a dramatic drop in a student's academic performance."
+                },
+                {
+                  "id": "r-b-pA-s5",
+                  "en": "Some students cope with this shock by avoiding challenges."
+                },
+                {
+                  "id": "r-b-pA-s6",
+                  "en": "For instance, they may drop difficult coursework."
+                },
+                {
+                  "id": "r-b-pA-s7",
+                  "en": "Others may experience a hopelessness that results in failing their core classes, such as English, science and math."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "This should matter a great deal to parents, teachers and policymakers."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Ultimately it should matter to the students themselves and society at large, because students' experience of transitioning(过渡) to the ninth grade can have long-term consequences not only for the students themselves but for their home communities."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "We make these observations as research psychologists who have studied how schools and families can help young people thrive."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "In the new global economy, students who fail to finish the ninth grade with passing grades in college preparatory coursework are very unlikely to graduate on time and go on to get jobs."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "One study has calculated that the lifetime benefit to the local economy for a single additional student who completes high school is half a million dollars or more."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "This is based on higher earnings and avoided costs in health care, crime, welfare dependence and other things."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "The consequences of doing poorly in the ninth grade can impact more than students' ability to find a good job."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "It can also impact the extent to which they enjoy life."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "Students lose many of the friends they turned to for support when they move from the eighth to the ninth grade."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "One study of ninth-grade students found that 50 percent of friendships among ninth graders changed from one month to the next, signaling striking instability in friendships."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "In addition, studies find the first year of high school typically shows one of the greatest increases in depression of any year over the lifespan."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Researchers think that one explanation is that ties to friends are broken while academic demands are rising."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "Furthermore, most adult cases of clinical depression first emerge in adolescence(青春期)."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "The World Health Organization reports that depression has the greatest burden of disease worldwide, in terms of the total cost of treatment and the loss of productivity."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Given all that's riding on having a successful ninth grade experience, it pays to explore what can be done to meet the academic, social and emotional challenges of the transition to high school."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "So far, our studies have yielded one main insight: Students' beliefs about change—their beliefs about whether people are stuck one way forever, or whether people can change their personalities and abilities—are related to their ability to cope, succeed academically and maintain good mental health."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Past research has called these beliefs \"mindsets(思维模式),\" with a \"fixed mindset\" referring to the belief that people cannot change and a \"growth mindset\" referring to the belief that people can change."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "In one recent study, we examined 360 adolescents' beliefs about the nature of \"smartness\"—that is, their fixed mindsets about intelligence."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "We then assessed biological stress responses for students whose grades were dropping by examining their stress hormones(荷尔蒙)."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Students who believed that intelligence is fixed—that you are stuck being \"not smart\" if you struggle in school—showed higher levels of stress hormones when their grades were declining at the beginning of the ninth grade."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "If students believed that intelligence could improve—that is to say, when they held more of a growth mindset of intelligence—they showed lower levels of stress hormones when their grades were declining."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "This was an exciting result because it showed that the body's stress responses are not determined solely by one's grades."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "Instead, declining grades only predicted worse stress hormones among students who believed that worsening grades were a permanent and hopeless state of affairs."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "We also investigated the social side of the high school transition."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "In this study, instead of teaching students that their smartness can change, we taught them that their social standing—that is, whether they are bullied or excluded or left out—can change over time."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "We then looked at high school students' stress responses to daily social difficulties."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "That is, we taught them a growth mindset about their social lives."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "In this study, students came into the laboratory and were asked to give a public speech in front of upper-year students."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "The topic of the speech was what makes one popular in high school."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "Following this, students had to complete a difficult mental math task in front of the same upper-year students."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Experiment results showed that students who were not taught that people can change showed poor stress responses."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "When these students gave the speech, their blood vessels contracted and their hearts pumped less blood through the body—both responses that the body shows when it is preparing for damage or defeat after a physical threat."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "Then they gave worse speeches and made more mistakes in math."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "But when students were taught that people can change, they had better responses to stress, in part because they felt like they had the resources to deal with the demanding situation."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "Students who got the growth mindset intervention(干预) showed less-contracted blood vessels and their hearts pumped more blood—both of which contributed to more oxygen getting to the brain, and, ultimately, better performance on the speech and mental math tasks."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "These findings lead to several possibilities that we are investigating further."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "First, we are working to replicate(复制) these findings in more diverse school communities."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "We want to know in which types of schools and for which kinds of students these growth mindset ideas help young people adapt to the challenges of high school."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "We also hope to learn how teachers, parents or school counselors can help students keep their ongoing academic or social difficulties in perspective."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "We wonder what would happen if schools helped to make beliefs about the potential for change and improvement a larger feature of the overall school culture, especially for students starting the ninth grade."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "The number of people experiencing depression shows a sharp increase in the first year of high school.",
+              "answer": "E"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "According to one study, students' academic performance is not the only decisive factor of their stress responses.",
+              "answer": "G"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Researchers would like to explore further how parents and schools can help ninth graders by changing their mindset.",
+              "answer": "J"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "According to one study, each high school graduate contributes at least 500,000 dollars to the local economy.",
+              "answer": "C"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "In one study, students were told their social position in school is not unchangeable.",
+              "answer": "H"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "It is reported that depression results in enormous economic losses worldwide.",
+              "answer": "E"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "One study showed that friendships among ninth graders were far from stable.",
+              "answer": "D"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "More than half of students will find their academic performance declining sharply when they enter the ninth grade.",
+              "answer": "A"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Researchers found through experiments that students could be taught to respond to stress in a more positive way.",
+              "answer": "I"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "It is beneficial to explore ways to cope with the challenges facing students entering high school.",
+              "answer": "F"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Educators and business leaders have more in common than it may seem."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Teachers want to prepare students for a successful future."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "Technology companies have an interest in developing a workforce with the STEM (science, technology, engineering and math) skills needed to grow the company and advance the industry."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "How can they work together to achieve these goals?"
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "Play may be the answer."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Focusing on STEM skills is important, but the reality is that STEM skills are enhanced and more relevant when combined with traditional, hands-on creative activities."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "This combination is proving to be the best way to prepare today's children to be the makers and builders of tomorrow."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "That is why technology companies are partnering with educators to bring back good, old-fashioned play."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "In fact many experts argue that the most important 21st-century skills aren't related to specific technologies or subject matter, but to creativity; skills like imagination, problem-finding and problem-solving, teamwork, optimism, patience and the ability to experiment and take risks."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "These are skills acquired when kids tinker(鼓捣小玩意)."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "High-tech industries such as NASA's Jet Propulsion Laboratory have found that their best overall problem solvers were master tinkerers in their youth."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "There are cognitive(认知的) benefits of doing things the way we did as children—building something, tearing it down, then building it up again."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Research shows that given 15 minutes of free play, four- and five-year-olds will spend a third of this time engaged in spatial, mathematical, and architectural activities."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "This type of play—especially with building blocks—helps children discover and develop key principles in math and geometry."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "If play and building are critical to 21st-century skill development, that's really good news for two reasons: Children are born builders, makers, and creators, so fostering(培养) 21st-century skills may be as simple as giving kids room to play, tinker and try things out, even as they grow older."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Secondly, it doesn't take 21st-century technology to foster 21st-century skills."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "This is especially important for under-resourced schools and communities."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "Taking whatever materials are handy and tinkering with them is a simple way to engage those important \"maker\" skills."
+                },
+                {
+                  "id": "r-c1-p5-s5",
+                  "en": "And anyone, anywhere, can do it."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does the author say about educators?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They seek advice from technology companies to achieve teaching goals."
+                },
+                {
+                  "key": "B",
+                  "text": "They have been successful in preparing the workforce for companies."
+                },
+                {
+                  "key": "C",
+                  "text": "They help students acquire the skills needed for their future success."
+                },
+                {
+                  "key": "D",
+                  "text": "They partner with technology companies to enhance teaching efficiency."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "How can educators better develop students' STEM skills, according to the author?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By blending them with traditional, stimulating activities."
+                },
+                {
+                  "key": "B",
+                  "text": "By inviting business leaders to help design curriculums."
+                },
+                {
+                  "key": "C",
+                  "text": "By enhancing students' ability to think in a critical way."
+                },
+                {
+                  "key": "D",
+                  "text": "By showing students the best way to learn is through play."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "How do children acquire the skills needed for the 21st century?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By engaging in activities involving specific technologies."
+                },
+                {
+                  "key": "B",
+                  "text": "By playing with things to solve problems on their own."
+                },
+                {
+                  "key": "C",
+                  "text": "By familiarizing themselves with high-tech gadgets."
+                },
+                {
+                  "key": "D",
+                  "text": "By mastering basic principles through teamwork."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What can we do to help children learn the basics of math and geometry?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Stimulate their interest as early as possible."
+                },
+                {
+                  "key": "B",
+                  "text": "Spend more time playing games with them."
+                },
+                {
+                  "key": "C",
+                  "text": "Encourage them to make things with hands."
+                },
+                {
+                  "key": "D",
+                  "text": "Allow them to tinker freely with calculators."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author advise disadvantaged schools and communities to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Train students to be makers to meet future market demands."
+                },
+                {
+                  "key": "B",
+                  "text": "Develop students' creative skills with the resources available."
+                },
+                {
+                  "key": "C",
+                  "text": "Engage students with challenging tasks to foster their creativity."
+                },
+                {
+                  "key": "D",
+                  "text": "Work together with companies to improve their teaching facilities."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Being an information technology, or IT, worker is not a job I envy."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "They are the ones who, right in the middle of a critical meeting, are expected to instantly fix the projector that's no longer working."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "They have to tolerate the bad tempers of colleagues frustrated at the number of times they've had to call the help desk for the same issue."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "They are also the ones who know there are systems that are more powerful, reliable and faster, but their employer simply will not put up the funds to buy them."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "According to a recent survey, employees who have a job reliant on IT support consider IT a major source of job dissatisfaction."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Through no fault of their own, they can suddenly find their productivity deteriorating or quality control non-existent."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "And there's little they can do about it."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "The experience of using IT penetrates almost the entire work field."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "It has become a crucial part of employees' overall work experience."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "When IT is operating as it should, employee self-confidence swells."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Their job satisfaction, too, can surge when well-functioning machines relieve them of dull tasks or repetitive processes."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "But if there's one thing that triggers widespread employee frustration, it's an IT transformation project gone wrong, where swollen expectations have been popped and a long list of promised efficiencies has been reversed."
+                },
+                {
+                  "id": "r-c2-p3-s6",
+                  "en": "This occurs when business leaders implement IT initiatives with little consideration of how those changes will impact the end user."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Which is why managers should appreciate just how influential the IT user experience is to their employees, and exert substantial effort in ensuring their IT team eliminates programming errors and application crashes."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Adequate and timely IT support should also be available to enable users to cope with technological issues at work."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "More importantly, IT practitioners need to understand what employees experience mentally when they use IT."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Therefore, businesses need to set up their IT infrastructure so that it is designed to fit in with their employees' work, rather than adjust their work to fit in with the company's IT limitations."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author say about working in IT?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is envied by many."
+                },
+                {
+                  "key": "B",
+                  "text": "It does not appeal to him."
+                },
+                {
+                  "key": "C",
+                  "text": "It is financially rewarding."
+                },
+                {
+                  "key": "D",
+                  "text": "It does not match his abilities."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What is the finding of a recent survey on employees who have a job reliant on IT support?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "IT helps boost productivity."
+                },
+                {
+                  "key": "B",
+                  "text": "IT helps improve quality control."
+                },
+                {
+                  "key": "C",
+                  "text": "Many employees are deeply frustrated by IT."
+                },
+                {
+                  "key": "D",
+                  "text": "Most employees rely heavily on IT in their work."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What is said to happen when IT is functioning properly?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There is a big boost in employees' work efficiency."
+                },
+                {
+                  "key": "B",
+                  "text": "Employees become more dependent on machines."
+                },
+                {
+                  "key": "C",
+                  "text": "There are no longer any boring or repetitive tasks."
+                },
+                {
+                  "key": "D",
+                  "text": "Employees become more confident in their work."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What should business leaders do before implementing new IT initiatives?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Consider the various expectations of their customers."
+                },
+                {
+                  "key": "B",
+                  "text": "Draw up a list of the efficiencies to be promised."
+                },
+                {
+                  "key": "C",
+                  "text": "Assess the swollen cost of training the employees."
+                },
+                {
+                  "key": "D",
+                  "text": "Think about the possible effects on their employees."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "How can a business help improve its employees' experience in using IT?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By designing systems that suit their needs."
+                },
+                {
+                  "key": "B",
+                  "text": "By ensuring that their mental health is sound."
+                },
+                {
+                  "key": "C",
+                  "text": "By adjusting their work to suit the IT system."
+                },
+                {
+                  "key": "D",
+                  "text": "By offering them regular in-service training."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

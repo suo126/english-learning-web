@@ -1,0 +1,2361 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2025-06-2",
+  "examType": "cet4",
+  "title": "2025年6月英语四级真题 · 第 2 套",
+  "year": 2025,
+  "month": 6,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2025年6月",
+    "第2套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose your university is conducting a survey to collect students’ opinions on the appropriate use of AI technology in assisting learning. You are now to write an essay to express your view. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A Florida teenager and an Atlanta woman won the overall men's and women's divisions Saturday at the annual 7 Mile Bridge Run."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "Vaclav Bursa, 15, of Big Pine Key, Florida, finished first overall."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "He completed the race in 41 minutes and 1 second and claimed the top spot in the men's division."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Bursa won third place in the 2022 race."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "He is a student at Marathon High School."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "Joanna Stephens, 28, of Atlanta, completed the course in 41 minutes and 12 seconds."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "She won the women's division title and placed second overall."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "The race drew competitors from 41 US states."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "There were also runners from other countries, including Canada, the UK and Switzerland."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "The run closed the span between the Middle and Lower Keys to traffic for 3 hours Saturday."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "The April contest is one of the most popular running events in the southeastern United States."
+                },
+                {
+                  "id": "l-sec-a-1-s12",
+                  "en": "The race field filled within minutes after online registration opened in January."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What does the news report say about Vaclav Bursa and Joanna Stephens?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are young teenagers from Atlanta."
+                },
+                {
+                  "key": "B",
+                  "text": "They won this year's 7 Mile Bridge Run."
+                },
+                {
+                  "key": "C",
+                  "text": "They completed the race in less than 40 minutes."
+                },
+                {
+                  "key": "D",
+                  "text": "They are both students at Marathon High School."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What do we learn about the April contest?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It drew competitors from more than 40 countries."
+                },
+                {
+                  "key": "B",
+                  "text": "It is watched live online by fans all over the world."
+                },
+                {
+                  "key": "C",
+                  "text": "It closed the city of Big Pine Key to traffic for three hours."
+                },
+                {
+                  "key": "D",
+                  "text": "It is one of the most popular running events in the southeastern U.S."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "British astronaut Tim Peake is stepping down permanently from his role as a European astronaut."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "He's going to take up a full-time position as ambassador for science and space instead—work he's been doing since 2019."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The former British Army Air Corps helicopter pilot was selected as a European Space Agency astronaut in 2009."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "He flew to the space station for a 6-month tour in 2015."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "The tour saw him control a robot on earth remotely from orbit."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "He also helped dock two spacecraft."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Tim said, \"Being an astronaut has been the most extraordinary experience."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "I've had the privilege of working with an exceptional team of individuals during the past 13 years with the agency."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "It has been incredibly exciting and rewarding."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "By assuming the role of an ambassador for human flights to space, I'll continue to support the European and the UK space agencies.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What do we learn from the news report about Tim Peake?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was once a full-time ambassador."
+                },
+                {
+                  "key": "B",
+                  "text": "He was soon to retire from the army."
+                },
+                {
+                  "key": "C",
+                  "text": "He became an astronaut in 2015."
+                },
+                {
+                  "key": "D",
+                  "text": "He used to be a helicopter pilot."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What does Tim Peake say about his work with the European Space Agency?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has been unbelievably exciting and rewarding."
+                },
+                {
+                  "key": "B",
+                  "text": "It has been extraordinarily tough and demanding."
+                },
+                {
+                  "key": "C",
+                  "text": "It has contributed a great deal to human flights to space."
+                },
+                {
+                  "key": "D",
+                  "text": "It has given him exceptional privilege as an ambassador."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "An Asda store in Wales is now home to five cats after they wandered in and made themselves comfortable."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The supermarket is known for its loyal customers, but now has a different kind of visitor that has appeared over the last year."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Regular shoppers at the supermarket are familiar with the sight of several cats settling down in the shop aisles."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "The unusual situation started about 12 months ago, when one cat routinely started visiting the store."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "Local newspapers reported that puzzled customers posted on Facebook groups to try to find out if the cat was lost."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "But its owner assured the concerned customers it was very much loved and fed at home."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "It just enjoyed visiting the shop."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "Staff did their best to discourage the pet from hanging around."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "But instead of leaving and never coming back, it invited its friends round."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "There are now at least five different cats who come almost on a daily basis."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "They visit the store so much that staff have been forced to put up signs, asking their customers not to feed them."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do we learn about the five cats seen in the Asda store?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are known for their loyalty to their owners."
+                },
+                {
+                  "key": "B",
+                  "text": "They are brought in by the store's customers."
+                },
+                {
+                  "key": "C",
+                  "text": "They are regular visitors to the store."
+                },
+                {
+                  "key": "D",
+                  "text": "They are pets kept by the store staff."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did some customers think when they saw the first cat routinely appear in the store?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It might be a nuisance to the loyal shoppers."
+                },
+                {
+                  "key": "B",
+                  "text": "It might have been abandoned by its owner."
+                },
+                {
+                  "key": "C",
+                  "text": "It might be 12 months old."
+                },
+                {
+                  "key": "D",
+                  "text": "It might have got lost."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What are customers asked not to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Feed the cats."
+                },
+                {
+                  "key": "B",
+                  "text": "Remove any store signs."
+                },
+                {
+                  "key": "C",
+                  "text": "Sit in the shop aisles."
+                },
+                {
+                  "key": "D",
+                  "text": "Bring in pets with them."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "I've been thinking about moving off campus next semester.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Hmm… I don't know if that's a good idea as your mother and I would worry about you living all by yourself in an apartment so far from home.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "And then there's the expense, too.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "I'm not sure we can afford it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Well, I wouldn't be alone, actually.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "Three of my friends from the dormitory would share the place with me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "And with four of us, it wouldn't cost any more than living in the dorm.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Are you sure about that?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Rents in big cities are high, and then there's the cost of electricity and gas.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Have you factored those in?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "We've budgeted for those, and for Internet and transportation.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "And if we move far enough from the city center, the rent is low enough for us to afford all of it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "What's about the commute to and from campus?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "It sounds like you'll be wasting several hours every day on the road instead of studying.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "It's about an hour to campus, but there's no reason I can't study on the bus.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "After all, I did that during high school and my commute was even longer then.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "That's true.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "But I'm not sure why you want to leave campus and go through all that trouble when the cost is the same.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "For a lot of reasons.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "We'd have a kitchen, so we could cook ourselves.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "And we'd each have our own bedroom, where we could study instead of going to the library.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "We just have more space and privacy.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "I'm not convinced that the benefits are greater than the disadvantages, but I'll discuss this with your mother.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What has the woman been thinking of doing next semester?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Sharing her room with friends."
+                },
+                {
+                  "key": "B",
+                  "text": "Cutting down her living expenses."
+                },
+                {
+                  "key": "C",
+                  "text": "Living off campus."
+                },
+                {
+                  "key": "D",
+                  "text": "Moving to the city center."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the man suggest the woman take into consideration?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The facilities available."
+                },
+                {
+                  "key": "B",
+                  "text": "Various costs involved."
+                },
+                {
+                  "key": "C",
+                  "text": "Changes in living conditions."
+                },
+                {
+                  "key": "D",
+                  "text": "The distance to her home."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the woman say she did during high school?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Went through much trouble."
+                },
+                {
+                  "key": "B",
+                  "text": "Commuted to save money."
+                },
+                {
+                  "key": "C",
+                  "text": "Studied on the bus."
+                },
+                {
+                  "key": "D",
+                  "text": "Lived on campus."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the man say he'll do at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Discuss the matter with the woman's mother."
+                },
+                {
+                  "key": "B",
+                  "text": "Make a decision within a few days."
+                },
+                {
+                  "key": "C",
+                  "text": "Try his best to persuade his wife."
+                },
+                {
+                  "key": "D",
+                  "text": "Weigh the benefits against the disadvantages."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Good morning.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I'm looking for a present for my nephew, Lawrence.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Hi.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Do you have anything in mind?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "I'm not sure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "No.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Do you know what boys aged around ten typically like?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "For that age group, our biggest seller this year has been this action figure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "It's called Bobo Man, and it's incredibly popular.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Does it do anything?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Not by itself.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "It has no batteries, if that's what you mean.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "There's a Bobo Man cartoon popular amongst young children, you see.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "And this toy is the lead character from the show.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Oh, I understand now.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "I've never heard of it, but I do know little Lawrence loves cartoons.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "Do you have any other popular toys?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Perhaps something educational.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "Yes, of course.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "Right over here, we have dozens of puzzles for children of all ages.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "They are fun, great for exercising the mind and can be played either alone or in groups.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "I like this sort of idea.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "Lawrence has a sister who is slightly older, so maybe a game that they can play together would be good.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "What do you think of Battleships, then?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "It's a total classic.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "It has been around since the 1930s.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "Oh, yeah.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "We had one of those when growing up.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "Of course you did.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "Everyone did.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s31",
+                  "en": "And kids enjoy it just as much today as you and I did when we were young.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s32",
+                  "en": "Some games just never get old.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s33",
+                  "en": "I suppose you are right.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s34",
+                  "en": "I have fond memories playing Battleships when it was raining outside and we had to stay indoors.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s35",
+                  "en": "That's decided then.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s36",
+                  "en": "How much?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s37",
+                  "en": "19 pounds and 90 pence, please.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s38",
+                  "en": "There you are.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s39",
+                  "en": "Have a nice day.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s40",
+                  "en": "Thank you.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s41",
+                  "en": "You too.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What is the woman doing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Interviewing the man."
+                },
+                {
+                  "key": "B",
+                  "text": "Looking for Lawrence."
+                },
+                {
+                  "key": "C",
+                  "text": "Choosing a present for her nephew."
+                },
+                {
+                  "key": "D",
+                  "text": "Helping the man with his shopping."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "How does the man describe Bobo Man, the action figure?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Quite educational."
+                },
+                {
+                  "key": "B",
+                  "text": "Incredibly popular."
+                },
+                {
+                  "key": "C",
+                  "text": "Driven by batteries."
+                },
+                {
+                  "key": "D",
+                  "text": "Obviously childish."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What kind of game does the woman think would be good for Lawrence?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "One he loves for helping exercise his mind."
+                },
+                {
+                  "key": "B",
+                  "text": "One he can play together with his sister."
+                },
+                {
+                  "key": "C",
+                  "text": "One he finds interesting and challenging."
+                },
+                {
+                  "key": "D",
+                  "text": "One he can play either alone or in a group."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What do we learn from the conversation about the game Battleships?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has been enjoyed by kids for decades."
+                },
+                {
+                  "key": "B",
+                  "text": "It always reminds people of times of war."
+                },
+                {
+                  "key": "C",
+                  "text": "It has been played both indoors and outdoors."
+                },
+                {
+                  "key": "D",
+                  "text": "It distinguishes itself as one of the oldest games."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "We assume that if we offer our customers more choices, then they'll be more likely to buy our products."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "But here's the paradox of choice: if a person is presented with too many choices, they are actually less likely to buy."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "In 2012, psychologists published a study about jams."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "On a regular day at a local food market, people would find a display table with 24 different kinds of jams."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "Then on another day, at that same food market, people were given only 6 different types of jam choices."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Guess which display table led to more sales?"
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "The study found that while the bigger display table created more interest, people were almost 10 times less likely to purchase a jar of jam than in the case of the smaller display."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Customer satisfaction takes a hit as well."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "In the study, the bigger display of jams leads to lower customer satisfaction than the smaller display."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "In an extensive study published in 2015, researchers analyzed a total of 99 choice studies and specifically looked at those cases in which reducing choices helped to boost sales."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "They found four rules that motivate consumers to buy: when people want to make a quick and easy choice, when the product is complex, when it's difficult to compare alternatives, and when consumers don't have clear preferences."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "So as you can see, when it comes to choices, less is more."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do we learn from the passage about the paradox of choice?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A display of a variety of products increases consumers' interest."
+                },
+                {
+                  "key": "B",
+                  "text": "Too many choices decrease one's desire to buy."
+                },
+                {
+                  "key": "C",
+                  "text": "Fewer choices lead to lower customer satisfaction."
+                },
+                {
+                  "key": "D",
+                  "text": "Customers given more choices are more likely to get confused."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What did the psychologists want to find out in their 2012 study about jams?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "What kind of display results in more sales."
+                },
+                {
+                  "key": "B",
+                  "text": "What kind of display creates more interest."
+                },
+                {
+                  "key": "C",
+                  "text": "What kind of display attracts a greater crowd of customers."
+                },
+                {
+                  "key": "D",
+                  "text": "What kind of display leads to greater customer satisfaction."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What is the finding of an extensive study published in 2015?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There are situations where customers buy nothing."
+                },
+                {
+                  "key": "B",
+                  "text": "There are tricks to increase customer satisfaction."
+                },
+                {
+                  "key": "C",
+                  "text": "There are ways to predict customer preferences."
+                },
+                {
+                  "key": "D",
+                  "text": "There are rules that motivate customers to buy."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "The New Year has come and gone, and many may have already forgotten what they had resolved to do on January 1st."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "But if that resolution was to volunteer more, now is the best time to start."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "Volunteering can drop after the holiday season, and by February, some organizations lack the volunteers they had in surplus just a month ago."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "According to one survey, only 26% of Americans volunteered, despite reports that many Americans view volunteering as worthwhile."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Why such a disconnect?"
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Most people cite time and conflicting work schedules as major barriers, but employees and employers would actually benefit if companies made employee volunteering part of the job."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "Researchers have found donating our time and talent to others can lower blood pressure, boost happiness and improve mental and physical health."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Studies have also linked employee volunteer programs with more productive employees."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "With so much emphasis on employee wellness these days, company volunteer programs could be the perfect 2025 resolution."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "But for volunteering to benefit employees and the workplace, the entire organization needs to be involved."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "By allowing employees to donate their time during work hours, the workplace becomes an outlet for personal fulfillment without affecting personal time."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "In one survey, 89% of employees perceived companies that sponsored volunteer activities as creating a better working environment, and 75% said volunteering was critical to their well-being."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What do many Americans think of volunteering?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Stressful."
+                },
+                {
+                  "key": "B",
+                  "text": "Burdensome."
+                },
+                {
+                  "key": "C",
+                  "text": "Worthwhile."
+                },
+                {
+                  "key": "D",
+                  "text": "Energy-boosting."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "How could companies ensure both employees and employers benefit from volunteering?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By linking it with employees' salary."
+                },
+                {
+                  "key": "B",
+                  "text": "By taking it as the New Year resolution."
+                },
+                {
+                  "key": "C",
+                  "text": "By improving work schedules."
+                },
+                {
+                  "key": "D",
+                  "text": "By making it part of the job."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What did 75% of employees say about volunteering in a survey?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was very important to their well-being."
+                },
+                {
+                  "key": "B",
+                  "text": "It had taken little of their spare time."
+                },
+                {
+                  "key": "C",
+                  "text": "It was an outlet for their personal fulfillment."
+                },
+                {
+                  "key": "D",
+                  "text": "It helped improve their working environment."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "The vast majority of the UK's 200,000 tonnes of retail sector's annual food waste comes from supermarkets."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "But it's a problem that impacts independent luxury food suppliers too."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "The scale is small."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "It's estimated at less than one per cent of the UK's food waste total."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "But the quality from these suppliers is high."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Everything from specialist cheeses to sought-after coffee beans gets thrown away every day in the current food system."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "This is where French entrepreneur Sophie André comes in."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "In 2016 she moved to London and began by setting up a business delivering luxury hand-made food across the city."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "\"Food delivery seems to be a big thing here,\" she says."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "\"So I started delivering products by bicycle."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Talking with local producers I learned that a small part of the production is sometimes wasted due to problems with size or shape, but the quality of the products remains unchanged.\""
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Unlike many food waste projects that have sprung up in recent years, the idea is not simply to redistribute waste food, but to provide a high-quality product."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "André's company Elysia offers breakfasts and snacks specifically aimed at business meetings and events."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "Once sourced, Elysia uses waste products to create \"simple, natural, straightforward\" meals and snacks."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "Perhaps unlike other waste food, the supply is regular."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "Suppliers will always have a certain amount of surplus."
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "So the menus remain regular too."
+                },
+                {
+                  "id": "l-sec-c-3-s18",
+                  "en": "André believes this benefits both her business and her customers."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What do we learn about the UK's retail sector food waste?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It amounts to 2,000 tons daily."
+                },
+                {
+                  "key": "B",
+                  "text": "It mostly comes from supermarkets."
+                },
+                {
+                  "key": "C",
+                  "text": "It is estimated at 11% of the UK's total food supply."
+                },
+                {
+                  "key": "D",
+                  "text": "It has a lot to do with independent luxury food suppliers."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What does Sophie André's business do in London?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It rents bicycles to deliver food."
+                },
+                {
+                  "key": "B",
+                  "text": "It sells sought-after coffee beans."
+                },
+                {
+                  "key": "C",
+                  "text": "It delivers luxury hand-made food."
+                },
+                {
+                  "key": "D",
+                  "text": "It recycles waste food from the city."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "In what way does Sophie André's business differ from many food waste projects?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It pays special attention to the size and shape of its products."
+                },
+                {
+                  "key": "B",
+                  "text": "It tries to escape the constraints of the current food system."
+                },
+                {
+                  "key": "C",
+                  "text": "It cooperates closely with local producers."
+                },
+                {
+                  "key": "D",
+                  "text": "It aims to provide high-quality products."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "Why will suppliers always have a certain amount of surplus?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To ensure a regular supply."
+                },
+                {
+                  "key": "B",
+                  "text": "To maintain a unique menu."
+                },
+                {
+                  "key": "C",
+                  "text": "To make up for the waste products."
+                },
+                {
+                  "key": "D",
+                  "text": "To meet customers' urgent demand."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "caught"
+            },
+            {
+              "key": "B",
+              "text": "cinema"
+            },
+            {
+              "key": "C",
+              "text": "engaging"
+            },
+            {
+              "key": "D",
+              "text": "graphically"
+            },
+            {
+              "key": "E",
+              "text": "highly"
+            },
+            {
+              "key": "F",
+              "text": "incentive"
+            },
+            {
+              "key": "G",
+              "text": "instincts"
+            },
+            {
+              "key": "H",
+              "text": "offences"
+            },
+            {
+              "key": "I",
+              "text": "punished"
+            },
+            {
+              "key": "J",
+              "text": "referred"
+            },
+            {
+              "key": "K",
+              "text": "stood"
+            },
+            {
+              "key": "L",
+              "text": "symbolic"
+            },
+            {
+              "key": "M",
+              "text": "tuned"
+            },
+            {
+              "key": "N",
+              "text": "visually"
+            },
+            {
+              "key": "O",
+              "text": "worshipped"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Sir Alfred Hitchcock was an English movie director and producer."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Famously {{26}} to as 'The Master of Suspense,' Hitchcock is one of the most influential filmmakers in the history of {{27}} ."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "He was an extraordinary director who entertained his audience with {{28}} and gripping suspense movies."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "His fascination with crime began at an early age when he was {{29}} by his father who made him spend a few minutes inside a prison for his misconduct."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Hence, his movies are {{30}} of the guilt and innocence of the wrongdoer and the victim."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "He had a gift for creating stories that consisted of deceit, robbery, murder, corruption, and other criminal {{31}} with incredible plot twists in the storyline."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "The principal characters in his movies were often ordinary people {{32}} in unwanted and unavoidable situations."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "He was {{33}} productive and his amazing body of work is considered fascinating by the critics."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Most of his movies have {{34}} the test of time and are considered to be masterpieces."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "He is also remembered by other filmmakers, for he continues to inspire them to be passionate about their work."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "He is also {{35}} by people around the world for his entertaining and exciting stories."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "J"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "B"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "C"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "I"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "L"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "H"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "A"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "E"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "K"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "O"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Is juicing actually good for you?",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Freshly juiced fruit has become a basic dietary item—especially for busy, health-conscious consumers who can save time on making (and perhaps even chewing) their food without missing out on nutrients."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Fruit juice also has been linked to claims that it can help you both lose weight and stay healthy."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "All of which, of course, has made it highly profitable."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "The global fruit and vegetable juices market was valued at $154 billion in 2016 and is expected to grow."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But is juicing really as healthy as we think?"
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Most foods containing fructose—a naturally occurring sugar found in all fruits and fruit juices—don't seem to have harmful effects as long as they're not contributing to excess daily calories."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "This is because the fibre found in whole fruits is intact, and the sugar is contained within the fruit's cells."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "It takes our digestive system a while to break these cells down and for fructose to enter the bloodstream."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "But this is not the case with fruit juice."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Unlike whole fruit, fruit juice has most of the fibre removed."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "This is why the fructose in fruit juices counts as 'free sugars'—which also include honey and the sugars added to foods."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "It's recommended by the World Health Organisation that adults have no more than 30g of added sugar, the equivalent of 150ml of fruit juice, per day."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "The problem is that, with the fibre removed, fruit juice's fructose is absorbed more quickly."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "Sudden increases in blood sugar cause the release of insulin(胰岛素) to bring it back down to a stable level."
+                },
+                {
+                  "id": "r-b-pC-s7",
+                  "en": "Over time, this mechanism can wear out, increasing the risk of developing type 2 diabetes."
+                },
+                {
+                  "id": "r-b-pC-s8",
+                  "en": "In 2013, researchers analysed the health data of 100,000 people collected between 1986 and 2009 and found that fruit juice consumption was linked with increased risk of type 2 diabetes."
+                },
+                {
+                  "id": "r-b-pC-s9",
+                  "en": "Another study found a relationship between fruit juice and type 2 diabetes after following the diets and diabetes status of more than 70,000 nurses over 18 years."
+                },
+                {
+                  "id": "r-b-pC-s10",
+                  "en": "The researchers explain that the possible reason for this may partly have been the lack of the other components found in whole fruit, like fibre."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Juices containing vegetables can provide more nutrients and less sugar than juices made up of just fruit—but they still lack valuable fibre."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Diets high in fibre have been linked to a lower risk of developing heart disease, stroke, high blood pressure and diabetes, and it's recommended adults consume 30g per day."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Aside from the link to type 2 diabetes, many studies agree that fruit juice is harmful if it contributes to an excess in calories."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "In an analysis of 155 studies, John Sievenpiper, associate professor at the University of Toronto's Department of Nutritional Sciences, set out to understand if the associations between sugary soft drinks and health—including risk of diabetes and heart disease—were applicable to the food and drink we generally consume as part of a healthy diet."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "He compared studies looking into the effects of fructose-containing sugars with control diets free from or lower in these sugars."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "His aim?"
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "To isolate the effects of consuming too many calories from the effects of foods containing different sugars."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "He found negative effects on blood sugar and insulin levels when food provided excess calories from sugars, including fruit juice."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "However, when the calories weren't in excess overall, there were some advantages to consuming whole fruit—and even fruit juice."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Sievenpiper concludes that the recommended 150ml of fruit juice per day, which is an average serving, is reasonable."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "The paper concluded that foods containing fructose may have some small benefits for long-term blood sugar control when they don't lead to over-consumption of calories."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "But when they do lead to too many calories, they risk raising blood sugar and insulin levels."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "So while we know that fruit juice can cause diabetes if it's part of a diet that has more calories overall, it's less clear how juice affects the long-term health of those who aren't overweight."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "But we have a higher risk of consuming more than the recommended daily number of calories (around 2,000 for women and 2,500 for men) on the days we drink juice, according to research."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Numerous studies have shown that drinking fruit juice doesn't make us consume any less of other foods throughout the day."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "As it is easy to consume large amounts of fruit juice quite quickly, extra calories are taken in."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "And extra calories can contribute to weight gain."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "One way we can improve the effects of fruit juice on our health is making sure we select ripe fruit to retain as much of its goodness as possible, according to Roger Clemens, professor of pharmaceutical(药物的) sciences at the University of Southern California."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Another reason for fruit juice's recent popularity is the argument that it can help to remove poisonous or harmful substances from the body."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "However, \"the whole concept of a juice diet helping to remove poisonous or harmful substances from the body is completely false,\" says Clemens."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "\"We consume compounds every day that may be poisonous and our bodies do a wonderful job of removing and eliminating anything harmful from our bodies.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "And juice isn't a cure-all for getting your nutrients, either."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "\"There are a lot of nutrients contained in the parts of the fruits, such as in apple skins, that are excluded when you juice them,\" says Heather Ferris, a professor of medicine."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "\"You end up with sugary water with some vitamins.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Plus, she adds, it's not an ideal way to reach the advised 'five a day'."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "\"People try to get five servings of fruit and vegetables per day and don't realise this isn't just about getting vitamins,\" she says."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "\"It's also about reducing the amount of grain carbs(碳水化合物) and protein and fats in our diet, and increasing fibre.\""
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "So while fruit juice is better than no fruit at all, there are limits."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "It particularly comes with risks when we consume more than 150ml of free sugars per day, or when it puts us over our recommended calorie intake."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "It provides us with vitamins—but fruit juice is far from a quick fix."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Fruit juice is different from whole fruit in that it contains much less fibre.",
+              "answer": "C"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Some people believe a juice diet helps to rid our body of harmful or poisonous substances.",
+              "answer": "I"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "A lot of research comes to the same conclusion that fruit juice does harm to the human body when it leads to surplus calories.",
+              "answer": "E"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "The claimed health benefits of fruit and vegetable juices have rendered the industry very profitable.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "To increase the benefits of fruit juice to our health, we'd better choose ripe fruit to make juice.",
+              "answer": "H"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Diets containing large amounts of fibre reduce the risk of heart disease, diabetes and other health hazards.",
+              "answer": "D"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "According to a research paper, drinking fruit juice is beneficial on condition that it is consumed in reasonable amounts.",
+              "answer": "F"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "One expert claims that juicing wastes a lot of nutrients contained in fruits.",
+              "answer": "J"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "It takes some time for fruit's cells to be digested and for fructose to be absorbed.",
+              "answer": "B"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "A lot of research has demonstrated that drinking fruit juice does not reduce our daily consumption of other foods.",
+              "answer": "G"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "We all take a little extra effort to look nice for special occasions."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "But most of us have conflicting feelings about dressing up and feel guilty about taking the time to focus on clothes."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "Science now suggests the right dress may give ourselves the extra edge in our professional and personal lives."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "We hear sayings like \"dress for the job you want; not the job you have\"."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Most people don't really believe in them, but research into the impact of clothes on behavior now suggests that there may actually be a grain of truth in these sayings."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "Science says that the clothes we wear affect our behavior, our mood and even the way we interact with others because of the symbolic meaning that we assign to different types of clothing."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "We consider some clothes to be powerful, some to be fun, and so on."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "We even evaluate people whom we have just met based on their clothes."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "We also evaluate ourselves based on what we are wearing because of the way they make us feel."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "This means that the experience of wearing something affects our attitudes and our choice of behavior."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "There's a reason tailored jackets are associated with being 'dressed for success'."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "It seems that wearing formal office wear puts us in the right frame of mind to conduct business."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "Wearing power clothing makes us feel more confident and even increases hormones needed for displaying dominance."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "This in turn helps us become better negotiators and abstract thinkers."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "While a good suit works wonders for our performance in the boardroom, wearing formal wear isn't a great idea when we want to socialize."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Studies have found that people tend to be less open and less able to relax when they wear formal clothes."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "On the other hand, a casual dress helps us become more friendly and creative."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "These findings support the idea of wearing business casuals on a Friday; since colleagues are most likely to take out time to socialize on the last work day of the week."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "I mean, who wants to hang out with people in their suits?"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does science suggest the right dress may do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Add to our advantage in work and life."
+                },
+                {
+                  "key": "B",
+                  "text": "Enable us to look a lot more attractive."
+                },
+                {
+                  "key": "C",
+                  "text": "Help us to enjoy a fuller personal life."
+                },
+                {
+                  "key": "D",
+                  "text": "Provide extra energy for what we do."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "Why does science say the clothes one wears may affect their interaction with others?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Clothes usually represent one's social and economic status."
+                },
+                {
+                  "key": "B",
+                  "text": "Clothes largely determine one's likability by people around."
+                },
+                {
+                  "key": "C",
+                  "text": "Different types of clothing markedly reflect different personalities."
+                },
+                {
+                  "key": "D",
+                  "text": "Different types of clothing convey different messages symbolically."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "How do the clothes we wear sway our evaluation of ourselves?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By exerting an effect on our power of judgment."
+                },
+                {
+                  "key": "B",
+                  "text": "By impacting how we feel about ourselves."
+                },
+                {
+                  "key": "C",
+                  "text": "By affecting what we take as the basis for assessment."
+                },
+                {
+                  "key": "D",
+                  "text": "By influencing our interpretation of symbolic messages."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "Why does the author say tailored jackets are associated with being 'dressed for success'?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are necessary for formal business dealings."
+                },
+                {
+                  "key": "B",
+                  "text": "They may help people concentrate on their business."
+                },
+                {
+                  "key": "C",
+                  "text": "They are vital to keeping a dominant position in business transactions."
+                },
+                {
+                  "key": "D",
+                  "text": "They may enable people to have the right mentality for doing business."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What are people advised to do when they want to socialize?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Focus on clothing."
+                },
+                {
+                  "key": "B",
+                  "text": "Wear a good suit."
+                },
+                {
+                  "key": "C",
+                  "text": "Dress casually."
+                },
+                {
+                  "key": "D",
+                  "text": "Look unusual."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "With the rise of pop music, jazz, and electronic music, both opera and classical music started to fade away from the public eye."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Some people are beginning to wonder whether opera and classical music are still relevant to the modern world of music."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "Granted, you will not typically see today's teenagers lending their ears to Bach anytime soon, but there are some major indicators that both opera and classical music are now still quite alive."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "The most major indicator of classical music's importance in society today is the fact that much of the popular music that is currently being produced uses similar beats, harmonies, and melodies(旋律) as those that were used in some of classical music's best works."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Even so, it can be difficult for those who do not study music theory to see this as an indicator, since it is subtle and just shows the impact symphonic(交响乐的) orchestras have had on society's taste in music."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "A better example for the relevance of opera and classical music can be seen in the invention of the rock opera."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Opera, in its simplest definition, is telling a story using music as its form."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "The art of telling a story using music has not faded in the least bit."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "In fact, sometimes actual orchestras are used for major parts of the opera itself."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "Some of the world's greatest hits have been parts of rock operas."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Fans of classical music can also tell you that there are few types of music that are more expressive."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "So, it should come as no surprise to anyone that classical music pieces are still used as background music in modern movies."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Symphonic orchestra compositions have also been created solely for the purpose of being included in major motion pictures."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "These are often very well received amongst mainstream music fans."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Classical music and opera are the very foundation of what our modern music is based upon."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Considering the huge impact they have had on our current society, it is without doubt that we can expect them to continue to remain important for centuries to come."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author think of classical music and opera in today's world?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They still make their presence felt."
+                },
+                {
+                  "key": "B",
+                  "text": "They have given way to electronic music."
+                },
+                {
+                  "key": "C",
+                  "text": "They will not fade away from the public eye."
+                },
+                {
+                  "key": "D",
+                  "text": "They are no longer relevant to teenagers' lives."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What do we learn about much of the popular music currently produced?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It can be difficult for many classical music fans to appreciate."
+                },
+                {
+                  "key": "B",
+                  "text": "It can be seen as an indicator of refinement on classical music."
+                },
+                {
+                  "key": "C",
+                  "text": "It caters to society's taste in music in a more subtle way than classical music."
+                },
+                {
+                  "key": "D",
+                  "text": "It contains elements similar to those in some masterpieces of classical music."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "Why does the author mention the invention of the rock opera?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To illustrate how to tell a story using music."
+                },
+                {
+                  "key": "B",
+                  "text": "To present the simplest definition of opera."
+                },
+                {
+                  "key": "C",
+                  "text": "To show the relevance of opera and classical music."
+                },
+                {
+                  "key": "D",
+                  "text": "To justify the necessity of using orchestras in opera."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "Why are classical music pieces still used as background music in modern movies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There are few types of music for movie producers to choose from."
+                },
+                {
+                  "key": "B",
+                  "text": "They are considered to be the most expressive type of music."
+                },
+                {
+                  "key": "C",
+                  "text": "They are well received by movie fans from all over the world."
+                },
+                {
+                  "key": "D",
+                  "text": "They are essential for movies to become the world's greatest hits."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What do we learn about our modern music?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It could not have come into being without classical music and opera as its foundation."
+                },
+                {
+                  "key": "B",
+                  "text": "It cannot outcompete classical music and opera in its impact on our current society."
+                },
+                {
+                  "key": "C",
+                  "text": "It will not enjoy as much popularity as classical music and opera among music fans."
+                },
+                {
+                  "key": "D",
+                  "text": "It might not be able to rival classical music and opera in importance for centuries to come."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "近年来，中国东北地区正在大力开发冰雪资源。例如，哈尔滨利用丰富的冰雪资源打造了极具地方特色的“冰雪大世界”，让游客在欣赏冰雪之美的同时也能体验当地独特的民俗文化。如今，曾令人畏惧的冰天雪地正吸引着四面八方的游客，成为深受欢迎的旅游胜地。冰雪旅游业正为当地的经济发展做出越来越大的贡献。"
+    }
+  }
+}

@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2023-06-3",
+  "examType": "cet4",
+  "title": "2023年6月英语四级真题 · 第 3 套",
+  "year": 2023,
+  "month": 6,
+  "setNumber": 3,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2023年6月",
+    "第3套",
+    "阅读专练"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the student union of your university is organizing an online discussion on college students doing community service. You are to write an essay on its benefits and the service you can provide to the community. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "accompany"
+            },
+            {
+              "key": "B",
+              "text": "approved"
+            },
+            {
+              "key": "C",
+              "text": "bond"
+            },
+            {
+              "key": "D",
+              "text": "classified"
+            },
+            {
+              "key": "E",
+              "text": "clearing"
+            },
+            {
+              "key": "F",
+              "text": "come"
+            },
+            {
+              "key": "G",
+              "text": "daily"
+            },
+            {
+              "key": "H",
+              "text": "definitely"
+            },
+            {
+              "key": "I",
+              "text": "distractions"
+            },
+            {
+              "key": "J",
+              "text": "exclusively"
+            },
+            {
+              "key": "K",
+              "text": "inactive"
+            },
+            {
+              "key": "L",
+              "text": "occurrences"
+            },
+            {
+              "key": "M",
+              "text": "reaping"
+            },
+            {
+              "key": "N",
+              "text": "symptoms"
+            },
+            {
+              "key": "O",
+              "text": "typical"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Whether you're just having a down day or a down period, taking a walk can instantly lift your mood, especially when you go outdoors."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Not only can walking make you less depressed, but according to a new study, depression sufferers who took a {{26}} walk showed just as much improvement in their {{27}} as people taking medicine."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "In fact, 60-70 percent of the participants in the study could no longer even be {{28}} as depressed."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Bone density may not be one of the most exciting health benefits of walking, but it's an important one."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "People with stronger bones avoid osteoporosis(骨质疏松症) and all the problems that {{29}} with it, like breaks and other disabilities."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "And the best way to get strong, healthy bones is by doing weight-bearing exercises like running, dancing and walking, according to a large study."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "But as regards bones, it's {{30}} use it or lose it: To keep your bones strong you have to keep exercising."
+                },
+                {
+                  "id": "r-a-p2-s5",
+                  "en": "The researchers found that adults who walked regularly had better bone density throughout their lives than their {{31}} friends."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Taking a walk can be great for {{32}} your head or blowing off some steam."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "It also provides a great opportunity to {{33}} with friends and family, far away from electronics and other {{34}} at home."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Even better, you set a powerful example because when they see you {{35}} the benefits of walking, they'll be encouraged to walk more, too."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "G"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "N"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "D"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "F"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "H"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "K"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "E"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "C"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "I"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "M"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "A Club Where Lions Dance and Traditions Take Root",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "The first thing you notice in the staircase to the fourth-floor studio on Canal Street in Manhattan, New York, is the measured thumping(嘭嘭声) coming from behind a metal door."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "Just beyond the entrance, large lion masks were twisting and turning to the drum-beat."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "On a recent Friday evening, the teenagers made their way across the studio floor as they practiced Chinese lion dancing."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "\"You want to play in a circle,\" Victor Fong, aged 24, told his students at the New York Chinese Freemasons Athletic Club."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "\"Take it slow and do it again.\""
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "The dance group, made up of 60 members, performs throughout the year but was now preparing for its biggest events, Chinese Lunar New Year celebrations, which will begin on Saturday and conclude on February 15."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "Teenagers comprise about half of the group, many of whom began lion dancing at the age of 14."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "About 100 current and past members of the dance group—which has been performing since 1956—will be among the 220 groups marching through Chinatown in Manhattan for the 18th Lunar New Year Parade on February 5."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Mr."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Fong has been involved in the organization since he was 15 and began teaching lion dancing three years ago."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "But the club also acts as a recreation center and safe haven(庇护所) for teenagers, with video games readily available."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "As many as 20 students show up after school."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "\"The basic requirement for hanging out here is you have to learn how to lion dance,\" Mr."
+                },
+                {
+                  "id": "r-b-pC-s6",
+                  "en": "Fong said."
+                },
+                {
+                  "id": "r-b-pC-s7",
+                  "en": "While that is not a formal requirement for being a member, everyone finds a way to participate in the Lunar New Year Parade, whether it's by dancing, carrying a flag or beating a drum."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Alvin Chau, aged 26, is an environmental consultant by day and a lion dancer on weekends."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "He has been a club member for 10 years and joined because of an interest in lion dance."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "\"We're a big family,\" he said, shaking hands with other members as they walked through the door."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "\"You know everyone.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "It is believed that the lion dance began in the third century."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "Stories vary about how lion dancing came to be, but most of them include a monster named Nian who would terrorize a village."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "The villagers finally banded together and scared the beast away with firecrackers(爆竹) and drums."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "While lions are not native to China, some versions of the story include the villagers creating a monster of their own in the shape of a lion to fight off the beast."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Today, the dancers travel across Chinatown going from business to business to bring good luck for the coming year."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "The new year—according to the Chinese lunar calendar—will begin on Saturday and marks the Year of the Rooster(鸡年), which is thought to be a symbol of positivity."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "\"It's almost like the dark night is ending and the sun is coming up,\" said Ya Yung Teng, the digital collections coordinator for the Museum of Chinese in America."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "\"It's hopeful that we're going to have a new day.\""
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "Roosters and chickens are not particularly strong creatures, Ms."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "Teng said, but they are numerous."
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "\"In a way,\" she said, the rooster \"stands for 'We the People.'\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "The lion head and tail are operated by two people."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "As one person controls the head, a second follows under a train of fabric representing the body."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "The dancers move in harmony as they imitate the animal's natural movements in the wild, including the aggressiveness of an attack."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "A lion head figure weighs under 10 pounds and sits squarely on the dancer's shoulders."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "Inside, the dancer manipulates strings that open and close the lion's eyes, shake its ears and open its mouth to reveal a fire-orange tongue."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "\"A good lion dancer will imitate a living creature,\" said Karlin Chan, aged 59, who heads the athletic club's community public relations."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "\"I started lion dancing when I was a kid,\" he said."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "\"Chinatown was much smaller then and it was a celebration with fireworks and firecrackers, which added a lot of flavor and meaning to it.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Mr."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Chan buys a new lion head each year when he travels to China."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "A head costs about $1,500."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "\"If you want the good stuff, the quality, you have to see it for yourself,\" he said."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "\"I'll inspect the product before we put it in the container and ship it over.\""
+                },
+                {
+                  "id": "r-b-pI-s6",
+                  "en": "Mr."
+                },
+                {
+                  "id": "r-b-pI-s7",
+                  "en": "Chan, who has been involved with the club for nearly 50 years, said that passing the dance from one generation to the next was vital."
+                },
+                {
+                  "id": "r-b-pI-s8",
+                  "en": "\"You need to pass on the traditions and the culture, and this is a part of our culture,\" he said."
+                },
+                {
+                  "id": "r-b-pI-s9",
+                  "en": "\"It's a great way to promote cultural understanding and exchange; we welcome that.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "For Sara Pore, aged 17, another club member, lion dance is more than just tradition; it provides a creative outlet."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "\"Lion dancing started 2,000 years ago—that's incredible,\" she said."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "\"But what makes you a competent lion dancer is that there's a sense of imagination involved."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "Lion dancing teaches competence in leadership because of this."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "You're constantly forced to push yourself past your limit.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Back at rehearsal(排练), Just in Le, aged 18, tied a red ribbon around his waist to practice jumping."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "The dancers use the ribbons to pull themselves up over their partners' heads."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "The room's ceilings are too low to wear the lion heads for jumping practice, so once up on his partner's head, Mr."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "Le held out his arms as if in offering."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Mr."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "Le comes by the dance as a legacy(传承)."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "\"I was born into it,\" Mr."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "Le said, noting that his uncle and father were club members."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "\"Growing up, I would always watch my family and see the lion dance, and I slowly grew interested in it.\""
+                },
+                {
+                  "id": "r-b-pL-s6",
+                  "en": "By the age of 14, he was fully enrolled in the athletic club's lion dance group."
+                },
+                {
+                  "id": "r-b-pL-s7",
+                  "en": "\"I value my culture and tradition, being Chinese or Asian-American."
+                },
+                {
+                  "id": "r-b-pL-s8",
+                  "en": "I have a lot of pride in that,\" he said."
+                },
+                {
+                  "id": "r-b-pL-s9",
+                  "en": "\"I want to contribute and give back to the community.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "The lion dancers perform from door to door to bring New Year wishes to business people.",
+              "answer": "F"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "The New York dance club also serves as a place for entertainment where youngsters can enjoy themselves safely.",
+              "answer": "C"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Lion dancers need to have a little imagination to perform well.",
+              "answer": "J"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "There are a number of different versions about the origin of the lion dance.",
+              "answer": "E"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Some 50% of the members of a New York lion dance club are teenagers.",
+              "answer": "B"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "One club member says he feels proud of his cultural tradition.",
+              "answer": "L"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Two dancers coordinate their movements, one manipulating the lion's head and the other its body.",
+              "answer": "G"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "One lion dancer compares their New York dance club to a family.",
+              "answer": "D"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Lion dance should be handed down to future generations as part of Chinese culture.",
+              "answer": "I"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "One lion dancer learned how to perform from his elders.",
+              "answer": "L"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Team-building exercises have become popular for managers trying to increase organisational and team harmony and productivity."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Unfortunately many employees resent compulsory bonding and often regard these exercises as a nuisance."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "A paper published this week by University of Sydney researchers in Social Networks has reported participants' feelings about team-building interventions(干预), revealing ethical implications in forcing employees to take part."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "\"Many people see team-building activities as a waste of time, so we decided to look in more depth at what's behind this,\" said the paper's lead researcher, Dr."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "Peter Matous."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "\"Teams are formed, combined and restructured."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "Staff are relocated and office spaces redesigned."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "All this is done with the aim of improving workplace efficiency, collaboration and cohesion."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "But does any of this work?\" said Dr."
+                },
+                {
+                  "id": "r-c1-p4-s5",
+                  "en": "Matous."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "The study found that team-building exercises which focused on the sharing of and intervening into personal attitudes and relationships between team members were considered too heavy-handed and intrusive, although the researchers say some degree of openness and vulnerability is often necessary to make deep, effective connections with colleagues."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "\"Some participants were against team-building exercises because they were implicitly compulsory."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "They didn't welcome management's interest in their lives beyond their direct work performance,\" said Matous."
+                },
+                {
+                  "id": "r-c1-p6-s3",
+                  "en": "\"Many people don't want to be forced into having fun or making friends, especially not on top of their busy jobs."
+                },
+                {
+                  "id": "r-c1-p6-s4",
+                  "en": "They feel management is being too nosy or trying to control their lives too much.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "In this study the researchers recommended a self-disclosure(表露) approach where participants were guided through a series of questions that allowed them to increasingly disclose personal information and values."
+                },
+                {
+                  "id": "r-c1-p7-s2",
+                  "en": "The method is well-tested and has been shown to increase interpersonal closeness."
+                },
+                {
+                  "id": "r-c1-p7-s3",
+                  "en": "However, to be successful it must be voluntary."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p8",
+              "sentences": [
+                {
+                  "id": "r-c1-p8-s1",
+                  "en": "The researchers said there are numerous schools of thought that propose differing psychological methods for strengthening relationships."
+                },
+                {
+                  "id": "r-c1-p8-s2",
+                  "en": "\"With caution, many relational methods to improve teams and organisations can be borrowed from other fields."
+                },
+                {
+                  "id": "r-c1-p8-s3",
+                  "en": "The question is how to apply them effectively to strengthen an entire collective, which is more than just the sum of individual relationships,\" said Dr."
+                },
+                {
+                  "id": "r-c1-p8-s4",
+                  "en": "Matous."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "Why are many employees opposed to team-building exercises?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They consider such exercises annoying."
+                },
+                {
+                  "key": "B",
+                  "text": "They deem these exercises counter-productive."
+                },
+                {
+                  "key": "C",
+                  "text": "They see such exercises as harmful to harmony."
+                },
+                {
+                  "key": "D",
+                  "text": "They find these exercises too demanding."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What did Dr. Matous and his team do to find out whether team-building activities would improve productivity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They relocated team leaders and their offices."
+                },
+                {
+                  "key": "B",
+                  "text": "They rearranged the staff and office spaces."
+                },
+                {
+                  "key": "C",
+                  "text": "They redesigned the staff's work schedules."
+                },
+                {
+                  "key": "D",
+                  "text": "They reintroduced some cohesive activities."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What did the study by Matous' team find about some team-building exercises?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They were intended to share personal attitudes and relationships."
+                },
+                {
+                  "key": "B",
+                  "text": "They implicitly added to the vulnerability of team members."
+                },
+                {
+                  "key": "C",
+                  "text": "They invariably strengthened connections among colleagues."
+                },
+                {
+                  "key": "D",
+                  "text": "They were regarded as an intrusion into employees' private lives."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "How can the self-disclosure approach succeed in increasing interpersonal closeness?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By allowing participants freedom to express themselves."
+                },
+                {
+                  "key": "B",
+                  "text": "By applying it to employees who volunteer to participate."
+                },
+                {
+                  "key": "C",
+                  "text": "By arranging in proper order the questions participants face."
+                },
+                {
+                  "key": "D",
+                  "text": "By guiding employees through a series of steps in team building."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does Matous think of the various psychological methods borrowed from other fields for strengthening relationships?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They must be used in combination for an entire collective."
+                },
+                {
+                  "key": "B",
+                  "text": "They prioritise some psychological aspects over others."
+                },
+                {
+                  "key": "C",
+                  "text": "They place too much stress on individual relationships."
+                },
+                {
+                  "key": "D",
+                  "text": "They have to be applied cautiously to be effective."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "There are close to 58,000 homeless people in Los Angeles county."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "That's a shocking and tragic number for a region that's home to some of the richest people in the world."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "At last, the problem became so acute—and so visible—that Los Angeles took extraordinary action."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "The citizens of this county voted in November 2016 and again in March 2017 to raise their own taxes."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "The purpose of such action is to fund an enormous multibillion-dollar, 10-year program of housing and social services for the homeless."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "As a result, Los Angeles now has its best chance in decades to combat homelessness."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "This is an opportunity that surely all can agree must not be wasted."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "It is neither desirable nor morally acceptable nor practical for this county to tolerate the signs of deprivation more commonly associated with the slums(贫民窟) of Rio de Janiero."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "How did we get here?"
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "For as long as there are homeless people, there is a tendency to blame the victims themselves for their condition—to see their failure to thrive as an issue of character, of moral weakness, of laziness."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "But contrary to popular belief, the homeless in Los Angeles are not mostly mentally ill or drug addicted or frightening, although a sizable minority meet some of those descriptions."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "Today, a greater and greater proportion of people living on the streets are there because of bad luck or a series of mistakes, or because the economy forgot them—they lost a job or were evicted(逐出) or fled an abusive marriage just as the housing market was growing increasingly unforgiving."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "The challenges are enormous, even if everyone is pulling in the same direction."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "That reality was driven home this month by a new Los Angeles Homeless Services Authority report showing that the county's homeless population is growing faster than the supply of new housing."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "In the world's richest nation, homelessness on this scale should be shameful and shocking."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "But most Los Angeles residents are no longer either shocked or shamed."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "Increasingly, we are uncomfortable, annoyed, disgusted, scared or unaware."
+                },
+                {
+                  "id": "r-c2-p5-s4",
+                  "en": "Compassion(同情心) is being replaced by resignation."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "Why did the citizens of Los Angeles vote to raise their own taxes?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To combat the county's homelessness."
+                },
+                {
+                  "key": "B",
+                  "text": "To reform the county's service system."
+                },
+                {
+                  "key": "C",
+                  "text": "To fund the development of local infrastructure."
+                },
+                {
+                  "key": "D",
+                  "text": "To narrow the gap between the rich and the poor."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What do people tend to believe about the homeless?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They seldom meet the descriptions of homelessness."
+                },
+                {
+                  "key": "B",
+                  "text": "They are the victims of fast economic development."
+                },
+                {
+                  "key": "C",
+                  "text": "They are responsible for their own condition."
+                },
+                {
+                  "key": "D",
+                  "text": "They account for the majority of drug addicts."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What is one of the causes for more and more people in Los Angeles to become homeless?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They find it increasingly difficult to afford a place to live."
+                },
+                {
+                  "key": "B",
+                  "text": "The divorce rate in the county has been on a steady rise."
+                },
+                {
+                  "key": "C",
+                  "text": "They have been compelled to take low-paying jobs."
+                },
+                {
+                  "key": "D",
+                  "text": "The society fails to forgive them for their mistakes."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What do we learn from the new Los Angeles Homeless Services Authority report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Supplying enough job opportunities for the homeless remains a challenge."
+                },
+                {
+                  "key": "B",
+                  "text": "Everyone is pulling in the same direction to solve the homelessness problem."
+                },
+                {
+                  "key": "C",
+                  "text": "The increase in new housing falls short of the demand of the growing homeless population."
+                },
+                {
+                  "key": "D",
+                  "text": "Los Angeles' homeless condition is deteriorating faster than many people predict."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "How do most Los Angeles residents now feel about homelessness?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are increasingly ashamed about its scale."
+                },
+                {
+                  "key": "B",
+                  "text": "They find it no more scaring than it appears."
+                },
+                {
+                  "key": "C",
+                  "text": "They are less and less indifferent to it."
+                },
+                {
+                  "key": "D",
+                  "text": "They no longer find it shocking."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "中国政府一直大力推行义务教育(compulsory education),以使每个儿童都享有受教育的机会。自 1986 年《义务教育法》生效以来，经过不懈努力，实现了在全国推行义务教育的目标。如今，在中国，儿童年满六周岁开始上小学，从小学到初中一共接受九年义务教育。从 2008 年秋季学期开始，义务教育阶段学生无须缴纳学费。随着一系列教育改革举措的实施，中国义务教育的质量也有显著提高。"
+    }
+  }
+}

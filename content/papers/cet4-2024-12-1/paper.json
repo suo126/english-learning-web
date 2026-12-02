@@ -1,0 +1,2164 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2024-12-1",
+  "examType": "cet4",
+  "title": "2024年12月英语四级真题 · 第 1 套",
+  "year": 2024,
+  "month": 12,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2024年12月",
+    "第1套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose the business school of your university is conducting a survey to collect students’ opinions on the express delivery service industry in China. You are to write a response about its recent development and its impact on people's lives. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "Fayetteville Honors Bus Drivers",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "The City of Fayetteville is making a special effort to recognize its bus drivers ahead of the newly proclaimed Transit Driver Appreciation Day happening Saturday."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "As part of the event, the city is celebrating its longest-serving driver on the force."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "That driver is Sherry Christian."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Christian has been a driver for 25 years."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "The Fayetteville native believes driving a school bus allows her to give back to her community."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "She says that the best part of the job is watching the children who ride her bus grow up."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "Transit Driver Appreciation Day has been celebrated across the country as far back as 2009."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "However, this week, the City of Fayetteville issued a proclamation for the day to take place March 18th."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "Officials said they want bus drivers to know how important they are to Fayetteville, serving almost 1.6 million riders a year."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What do we learn about Sherry Christian?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She is making a special effort to be recognized."
+                },
+                {
+                  "key": "B",
+                  "text": "She has been living in Fayetteville for 25 years."
+                },
+                {
+                  "key": "C",
+                  "text": "She has been driving a school bus ever since 2009."
+                },
+                {
+                  "key": "D",
+                  "text": "She is the longest-serving bus driver in Fayetteville."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did city officials of Fayetteville want bus drivers to be aware of?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The importance of their service to the city."
+                },
+                {
+                  "key": "B",
+                  "text": "The number of riders they serve in the city."
+                },
+                {
+                  "key": "C",
+                  "text": "The new proclamation issued early this week."
+                },
+                {
+                  "key": "D",
+                  "text": "The significance of the event to take place March 18."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "Wilton School Board Budget Proposal",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "The Wilton School Board has proposed a 5.99% spending increase."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "If approved, it would be the largest jump in at least eight budget cycles."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The 5.99% request more than doubles the highest previous year-over-year increase in the last eight years, which was 2.99% for the 2021-2022 school year."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "The biggest driver of the $91.8 million proposed budget remains teacher salaries."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "These account for 64% of the total request at $59 million."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "The $59 million is up from the $56.7 million budgeted for the current school year."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "There are some factors that could affect the budget moving forward."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "One of those is total enrollment."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "The district will have a total enrollment of 3,742 students."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "Almost all of these students will be in kindergarten through high school, but 66 will be in prekindergarten and other programs."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "This represents 47 fewer students than the current year."
+                },
+                {
+                  "id": "l-sec-a-2-s12",
+                  "en": "Fewer students mean less federal and state funding."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What does the news report say the Wilton School Board has done?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Budgeted $56.7 million for the coming school year."
+                },
+                {
+                  "key": "B",
+                  "text": "Requested to raise teachers' salaries by 3 percent."
+                },
+                {
+                  "key": "C",
+                  "text": "Proposed a spending increase by 5.99 percent."
+                },
+                {
+                  "key": "D",
+                  "text": "Kept raising funds for at least 8 budget cycles."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What will a decline in the total enrollment lead to?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Decrease in salaries for school administrators."
+                },
+                {
+                  "key": "B",
+                  "text": "Reduction in federal and state funding."
+                },
+                {
+                  "key": "C",
+                  "text": "Firing of less qualified faculty members."
+                },
+                {
+                  "key": "D",
+                  "text": "Closing down of some less competitive schools."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "Rare Thundersnow in Scotland",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A rare thundersnow event has taken place in Scotland."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "And alarmed locals contacted police, thinking they had heard bombs going off."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "The phenomenon happens when thunder and lightning mix with a heavy snowstorm—sometimes causing loud claps that can be confused with explosions."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "One person described it as a loud boom, similar to a plane crash."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "Another person was woken up in the middle of the night by what he thought was early construction work starting."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "The noise was powerful enough to shake buildings and set off car alarms."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "The police were flooded with many calls from the public."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "And they sent out a message asking people to remain calm."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "The police assured everyone that it was just thunder and lightning rather than some military exercise."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "The weather was the coldest it had been for the season, so people were warned to be careful when traveling outside."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "In particular, dangerous conditions such as icy roads or wet ground could cause difficulty for drivers."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "The rail service also announced potential disruptions to trains due to the deep snow."
+                },
+                {
+                  "id": "l-sec-a-3-s13",
+                  "en": "Some roads were also closed because of the severe weather."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What do we learn about thundersnows from the report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They often take place in the Scottish highlands."
+                },
+                {
+                  "key": "B",
+                  "text": "They usually happen in the middle of the night."
+                },
+                {
+                  "key": "C",
+                  "text": "Their damage can be as serious as that of bombs."
+                },
+                {
+                  "key": "D",
+                  "text": "Their loud claps can be confused with explosions."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did the police do when they received the local residents' phone calls?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They sent out a message to calm them down."
+                },
+                {
+                  "key": "B",
+                  "text": "They promised to stop the construction work."
+                },
+                {
+                  "key": "C",
+                  "text": "They told them the military exercise was over."
+                },
+                {
+                  "key": "D",
+                  "text": "They set off to inspect the site of the plane crash."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What were people advised to do when traveling outside?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Keep warm."
+                },
+                {
+                  "key": "B",
+                  "text": "Take caution."
+                },
+                {
+                  "key": "C",
+                  "text": "Avoid driving."
+                },
+                {
+                  "key": "D",
+                  "text": "Use rail service."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Buying a New Phone on Credit",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "I'm going to the city centre to buy a new phone today.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Didn't you buy a new phone just two months ago?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "It was three months ago, and I already know what you're going to say. You're thinking I shouldn't replace my phone this soon.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "No, actually, I was wondering how you could possibly afford a new phone. But now that you mention it, I do think getting another phone so soon is wasteful, regardless of the cost.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Maybe you're right, but the thing is, everyone at the office has a nice, expensive phone, and I'm a little embarrassed by mine. I just got a credit card, so I thought I might as well buy a new phone.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "I don't think buying a phone on credit is a good idea. Look, you've only been working for five months now. People understand that you are a recent graduate, and I doubt anyone cares about your phone other than yourself.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "Maybe you're right, but the credit card has a very good special offer, where I don't pay any interest for six months. I'll be able to pay for the phone well before that period is over.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I still think it's a bad idea to use a credit card for something you don't need. One of my colleagues bought a lot of things on credit during her first year of work, and it became a bad habit, and she accumulated a lot of debt.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Well, I can see how that might happen to someone, and I'm sure she regrets it, but I know it won't happen to me.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the woman say she was actually wondering about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Why the man is so anxious to buy a new phone."
+                },
+                {
+                  "key": "B",
+                  "text": "How the man could possibly afford a new phone."
+                },
+                {
+                  "key": "C",
+                  "text": "How the man got into the habit of being wasteful."
+                },
+                {
+                  "key": "D",
+                  "text": "Why the man is so fond of using his credit card."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "Why is the man a little embarrassed by the phone he's using now?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is not in fashion any more."
+                },
+                {
+                  "key": "B",
+                  "text": "It goes out of order frequently."
+                },
+                {
+                  "key": "C",
+                  "text": "It is not as fancy as his colleagues'."
+                },
+                {
+                  "key": "D",
+                  "text": "It lacks functions office work requires."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the man say about the credit card he just got?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It enables him to buy a new phone at a more favorable price."
+                },
+                {
+                  "key": "B",
+                  "text": "It is a special offer to recent college graduates working in offices."
+                },
+                {
+                  "key": "C",
+                  "text": "It is available to office workers who have a good enough credit score."
+                },
+                {
+                  "key": "D",
+                  "text": "It allows him to borrow money without paying interest for six months."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What do we learn about one of the woman's colleagues?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She borrowed money to pay her debt."
+                },
+                {
+                  "key": "B",
+                  "text": "She developed a habit of overspending."
+                },
+                {
+                  "key": "C",
+                  "text": "She enjoys buying a lot of fancy things."
+                },
+                {
+                  "key": "D",
+                  "text": "She regrets ignoring the woman's advice."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "The Tiny Home Movement",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Welcome to The Morning Show. Our guest today is a popular blog writer and a major figure in the tiny home community. Welcome, Bob Jones.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "Hi, Mary.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Hi, Bob. You're an advocate of the tiny home movement. A lot of people don't know about this movement. Can you tell our audience what it's about?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Well, it's mainly about increasing home ownership and protecting the environment.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "Of course, those are great goals. But I've seen your blog, and you write about houses that are as small as 20 square meters. That's not a realistic size for families.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "I do talk about very small homes, but there's no set definition of a tiny home. And other people include homes that are much larger, say, 60 square meters. And you'd be surprised many families of four are happy living in houses that are under 30 square meters.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "But I think most of us want spacious homes. The average new house in this area is 150 square meters. And that's what people dream of owning.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Yes, but I think that dream needs to change, considering the cost of housing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Housing costs are high, but do people really save that much by having a smaller home?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Absolutely. Many people who can only afford to rent a large home are able to buy a tiny home. In this city, the average home costs $200,000, and a tiny home costs just $50,000.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Those are huge savings.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "So, tiny homes might not be for everyone, but they're a good option for many.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "You mentioned the environment earlier. How does this benefit the planet?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Well, if people have smaller homes, they use less land and fewer resources to build them.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What does the tiny home movement mainly advocate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Blog writing and natural resources saving."
+                },
+                {
+                  "key": "B",
+                  "text": "Joint efforts to improve the local community."
+                },
+                {
+                  "key": "C",
+                  "text": "Audience participation in The Morning Show."
+                },
+                {
+                  "key": "D",
+                  "text": "Home ownership and environmental protection."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the woman say about houses as small as 20 square meters?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Not a realistic size for families."
+                },
+                {
+                  "key": "B",
+                  "text": "Not welcomed by most Americans."
+                },
+                {
+                  "key": "C",
+                  "text": "Only fit for families of four or less."
+                },
+                {
+                  "key": "D",
+                  "text": "Only suitable for renting to the poor."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man think about the dream of owning a 150-square-meter house?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It should be changed."
+                },
+                {
+                  "key": "B",
+                  "text": "It isn't easy to realize."
+                },
+                {
+                  "key": "C",
+                  "text": "It will come true sooner or later."
+                },
+                {
+                  "key": "D",
+                  "text": "It doesn't appeal to average families."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the man say about tiny homes?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They help to lower housing prices."
+                },
+                {
+                  "key": "B",
+                  "text": "They help to save up for larger houses."
+                },
+                {
+                  "key": "C",
+                  "text": "They are a good choice for many people."
+                },
+                {
+                  "key": "D",
+                  "text": "They are vital to reducing waste worldwide."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Benefits of Physical Activity for Children",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Kids need time every day to run, jump, stretch and play."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "These experiences have been shown to build children's confidence and pleasure in physical activities, develop their motor skills, and even improve emotional well-being."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "To begin with, children seem to have a natural desire to overcome challenges and take risks."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Taking healthy risks through physical movement builds children's confidence and ability to solve problems and persist through frustration."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "Secondly, movement activities build children's big body skills such as coordination and balance, as well as the fine motor skills they need for tasks like writing, tying their shoes, or throwing and catching a ball."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Thirdly, according to the American Psychological Association, regular physical activity (and especially outdoor activity) reduces children's stress and depression, and improves their ability to focus and learn."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "Regular exercise can significantly improve self-regulation and decrease disciplinary consequences for negative behavior."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Physical activity provides a positive outlet for frustration, anxiety, or anger and can become a healthy coping skill throughout life."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Finally, we know that physical activity is important for our physical and mental health, and cultivating the habit of physical activity starts early."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Children are more likely to develop a lifelong love of physical activity from frequent positive early experiences."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "Not every child enjoys competitive sports or playing with balls and that's OK."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "There are plenty of other options such as imaginative play, non-competitive games, and gardening or nature experiences."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do children seem to have a natural desire to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Play outdoors and enjoy themselves."
+                },
+                {
+                  "key": "B",
+                  "text": "Beat challenges and take risks."
+                },
+                {
+                  "key": "C",
+                  "text": "Take care of their well-being."
+                },
+                {
+                  "key": "D",
+                  "text": "Grow up strong and healthy."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "According to the American Psychological Association, what does regular physical activity do to children?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Enable them to develop their motor skills."
+                },
+                {
+                  "key": "B",
+                  "text": "Help them to conceal their frustration."
+                },
+                {
+                  "key": "C",
+                  "text": "Reduce their stress and depression."
+                },
+                {
+                  "key": "D",
+                  "text": "Prevent them from feeling lonely."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the passage say about cultivating the habit of physical activity?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It begins early."
+                },
+                {
+                  "key": "B",
+                  "text": "It proves demanding."
+                },
+                {
+                  "key": "C",
+                  "text": "It calls for lifelong efforts."
+                },
+                {
+                  "key": "D",
+                  "text": "It lies in nature experiences."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Workplace Diversity and Job Seekers",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "A new study finds that job seekers are even willing to explore jobs with lower salaries when companies are more diverse."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "It finds that sharing information about diversity makes job postings more attractive to job seekers, even when pay is lower."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "To conduct the study, the team partnered with an online job listings platform which emails postings relevant to individuals and their job search criteria."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "For the course of the 11-week study, the platform emailed job listings to some 180,000 users placed in one of two conditions."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "In the baseline condition, participants saw emails in the normal format, with no information on diversity; in the diversity condition, participants saw a diversity score for each listing: information about the race, gender, education, and language skills of a company's workforce compared to others in the same sector and location."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Information was then gathered on whether the email was opened, and which job listings were clicked on by each user."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "Participants in the diversity condition tended to click on job listings from companies with slightly higher diversity scores than those in the baseline condition: that is, participants seemed to be paying attention to information about diversity, and using this when deciding whether to click on the listing."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "And the team also found that participants were willing to look at listings with lower salaries if they came from companies with a higher diversity score."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "When are job seekers willing to explore jobs with lower salaries, according to a new study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "When companies share their information online."
+                },
+                {
+                  "key": "B",
+                  "text": "When their job search criteria are met fully."
+                },
+                {
+                  "key": "C",
+                  "text": "When companies embrace greater diversity"
+                },
+                {
+                  "key": "D",
+                  "text": "When they find job postings visually attractive."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What did participants see in the baseline condition of the study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Emails in the normal format."
+                },
+                {
+                  "key": "B",
+                  "text": "Major companies in one location."
+                },
+                {
+                  "key": "C",
+                  "text": "All companies in the same sector."
+                },
+                {
+                  "key": "D",
+                  "text": "Various aspects of a company's workforce."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What does the passage say participants seem to be paying attention to?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Job security."
+                },
+                {
+                  "key": "B",
+                  "text": "Potential pay raises."
+                },
+                {
+                  "key": "C",
+                  "text": "Minimum base salary."
+                },
+                {
+                  "key": "D",
+                  "text": "Information about diversity."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "How Dogs Match Children's Behavior",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "A new study from Oregon State University found that dogs tend to match their behavior with the children in their family."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "The findings are important because there is a growing body of evidence that dogs can help children in many ways."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "These include helping with social development, increasing physical activity, managing anxiety or serving as a source of attachment in the face of changing family structures."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Yet, very little research has focused on how dogs perceive and socially engage with children."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "\"The great news is that this study suggests dogs are paying a lot of attention to the kids that they live with,\" said Monique Udell, the lead author of the study."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "\"One interesting thing we have observed is that dogs are matching children's behavior, but less frequently than what we have seen between dogs and adults. This suggests that while dogs may view children as social companions, there are also some differences that we need to understand better.\""
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "While research has found dogs can have a lot of positive impacts on a child's life, there are also risks associated with the dog-child relationship."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "For example, other studies have found dogs are more likely to bite children versus adults."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "\"We still have a lot to learn about the dog-child relationship,\" Udell said."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "\"But research does show that kids are very capable of training dogs.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What does the passage say about the findings of a new study from Oregon State University?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Positive."
+                },
+                {
+                  "key": "B",
+                  "text": "Original."
+                },
+                {
+                  "key": "C",
+                  "text": "Important."
+                },
+                {
+                  "key": "D",
+                  "text": "Surprising."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What does a growing body of evidence show according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Dogs match their behavior with kids as much as with adults."
+                },
+                {
+                  "key": "B",
+                  "text": "Kids and adults alike find in dogs a source of attachment."
+                },
+                {
+                  "key": "C",
+                  "text": "Kids' attitude to dogs is influenced by adults."
+                },
+                {
+                  "key": "D",
+                  "text": "Dogs can help kids in many ways."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What did Monique Udell say their study suggests?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Dogs pay much attention to the kids they live with."
+                },
+                {
+                  "key": "B",
+                  "text": "Dogs view both adults and kids as social companions."
+                },
+                {
+                  "key": "C",
+                  "text": "Kids differ from adults in their behavior towards dogs."
+                },
+                {
+                  "key": "D",
+                  "text": "Kids need to be aware of the risks in playing with dogs."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What does research show kids are very capable of doing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Understanding dogs."
+                },
+                {
+                  "key": "B",
+                  "text": "Training dogs."
+                },
+                {
+                  "key": "C",
+                  "text": "Taking care of dogs."
+                },
+                {
+                  "key": "D",
+                  "text": "Associating with dogs."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Language Mastery and Aging",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "actually"
+            },
+            {
+              "key": "B",
+              "text": "approximately"
+            },
+            {
+              "key": "C",
+              "text": "assume"
+            },
+            {
+              "key": "D",
+              "text": "component"
+            },
+            {
+              "key": "E",
+              "text": "comprehend"
+            },
+            {
+              "key": "F",
+              "text": "deteriorate"
+            },
+            {
+              "key": "G",
+              "text": "equivalent"
+            },
+            {
+              "key": "H",
+              "text": "journey"
+            },
+            {
+              "key": "I",
+              "text": "literary"
+            },
+            {
+              "key": "J",
+              "text": "performed"
+            },
+            {
+              "key": "K",
+              "text": "rarely"
+            },
+            {
+              "key": "L",
+              "text": "sample"
+            },
+            {
+              "key": "M",
+              "text": "undermined"
+            },
+            {
+              "key": "N",
+              "text": "unique"
+            },
+            {
+              "key": "O",
+              "text": "unit"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "When Toni Morrison died in 2019, the world lost one of its most influential authors."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "But Morrison was not an early success."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "Her first novel was not published until she was 39, and her last appeared when she was 84."
+                },
+                {
+                  "id": "r-a-p1-s4",
+                  "en": "And Morrison was not {{26}} in this regard."
+                },
+                {
+                  "id": "r-a-p1-s5",
+                  "en": "Numerous writers produce masterpieces well into their 70s and beyond."
+                },
+                {
+                  "id": "r-a-p1-s6",
+                  "en": "Such {{27}} accomplishments highlight an important point."
+                },
+                {
+                  "id": "r-a-p1-s7",
+                  "en": "Our capacity to speak, write and learn new vocabulary does not seem to {{28}} with age."
+                },
+                {
+                  "id": "r-a-p1-s8",
+                  "en": "Our eyesight may dim and our recall may weaken, but, by comparison, our ability to produce and to {{29}} language is well preserved into older adulthood."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Indeed, the latest research that has emerged on language and aging shows that language mastery is a {{30}} that we begin as infants and continue on for the rest of our lives."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Some aspects of our language abilities, such as our knowledge of word meanings, {{31}} improve during middle and late adulthood."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "One study, for example, found that adults over sixty had an average vocabulary size of over 21,000 words."
+                },
+                {
+                  "id": "r-a-p2-s4",
+                  "en": "The researchers also studied a {{32}} of college students and found that their average vocabulary contained {{33}} 16,000 words."
+                },
+                {
+                  "id": "r-a-p2-s5",
+                  "en": "In another study, older adults, with an average age of 75, {{34}} better than participants in their youth or middle years on tasks that required them to determine the meaning of words."
+                },
+                {
+                  "id": "r-a-p2-s6",
+                  "en": "Thus, language seems to be a skill that, contrary to what many might {{35}}, does not weaken with age."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "N"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "I"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "F"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "E"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "H"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "A"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "L"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "B"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "J"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Why it's wrong to look at work-life balance as an achievement",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Few topics have been so endlessly analysed as work-life balance."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "The quest to attain this mysterious state has dominated discussion around careers for years—especially for working parents."
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "The concept is often presented as something to achieve, or a goal to reach."
+                },
+                {
+                  "id": "r-b-pA-s4",
+                  "en": "And once you've reached it, congratulations: you've made it; you're a successful human being of the 21st century."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "But the problem is that we often tell ourselves: \"I'm going to put in eight hours' worth of work, and then I'm going to put in eight hours' worth of 'me time', which will include my family, my hobbies, my workout, my everything,\" says Anat Lechner, clinical associate professor of management at New York University."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "\"I don't think it's such a simple formula.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "And, according to new findings, it may not be."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "Some researchers are now encouraging us to stop thinking about work-life balance as an achievement that you either hit or don't."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Instead, they suggest it may be more of a lifelong process—a continuous, never-ending exercise that requires self-awareness and timely adjustments."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "Researchers Ioana Lupu and Mayra Ruiz-Castro argue that work-life balance is \"a cycle, not an achievement\"."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "In their 2020 study, the researchers interviewed nearly 80 employees at two London-based firms—an equal number of men and women between the ages of 30 and 50, all with at least one dependent child—who worked in middle or senior management roles."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Although it sounds like the respondents had a lot in common, here's what separated them: about 30% of the men and 50% of the women reported resisting working long hours."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "The other respondents, meanwhile, all worked long hours because they thought that's what successful professionals should do."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "Lupu and Ruiz-Castro looked at those who rejected the long hours and they found that those workers actually had strikingly similar strategies for maintaining their work-life balance."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "They had a tendency to reflect and question assumptions in the name of self-awareness and regularly took steps to adjust the things standing in their way to work-life balance."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Lupu and Ruiz-Castro identified five steps that the respondents in the study who had better work-life balance used in their jobs."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "First, they paused and reconsidered beliefs such as \"I'm a professional, so I should work, work, work\", and asked themselves questions like, \"What's currently causing me stress?\""
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "Second, after identifying the cause, they zeroed in on their resultant emotions."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "Did they feel angry, sad, energised?"
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "Third, they reprioritised, asking \"Is working long hours really worth cutting back on family time?\", for example."
+                },
+                {
+                  "id": "r-b-pF-s6",
+                  "en": "Fourth, they considered their alternatives: is there anything at work that could be changed to accommodate these new priorities?"
+                },
+                {
+                  "id": "r-b-pF-s7",
+                  "en": "And finally, they implemented changes, like asking their supervisor for greater flexibility, or deciding not to take on every project that comes their way."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "This five-step process is something anyone can adopt."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "Going through the steps, and constantly checking in with yourself, can help you shift and adapt your professional life to something that will better harmonise with your personal one."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "\"Awareness of your emotional state is essential in order to determine the changes you want to make in your work and in your life,\" says Lupu."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "New York University's Lechner agrees that finding that balance is an ongoing pursuit."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "It's not simply about dividing up the hours in your day between work, the gym, kids and chores."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "If the underlying emotional sources of stress are still there, then the time you actually spend at home may not be enjoyable."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "\"We come home and even though physically we are there, mentally we still may be processing things that happened at work. We're not present,\" she says."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "What we call \"work-life balance\" is actually just a substitute to having a sense of fulfillment and contentment."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Of course, finding that balance probably shouldn't be something you have to do by yourself."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Research by Erin Kelly, professor of work and organisation studies at MIT, shows companies and managers can play a key role in creating a better environment for workers."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "For her book Overload: How Good Jobs Went Bad and What to Do about It, she and co-author Phyllis Moen split more than 1,000 employees at a Fortune 500 company into two groups, one that worked under a management redesign and one that continued working within the existing management structure."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Under the management redesign, many steps were taken to ensure better work-life balance and prevent burnout(精疲力竭)."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Managers were regularly reminded to explicitly support their employees."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "Workers were allowed to make changes, like cancelling 9 am meetings."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "All of this was done in the name of increasing job satisfaction and giving workers greater flexibility, and to assure workers that it was something management was committed to."
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "Unsurprisingly, Kelly and Moen found that employees in the redesign group reported less stress and less burnout."
+                },
+                {
+                  "id": "r-b-pJ-s6",
+                  "en": "They were less likely to quit their jobs; indeed, over the next four years, they were 40% less likely to quit than those who kept working under the old policies."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "\"Work-life balance is understood to be an individual's response, so people think 'it's up to me to manage the craziness of my work life'\", says Kelly."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "But organisations need to examine the demands they're placing on employees."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "\"The root problem is not how the two pieces of work and life come together. It's that we have unrealistic expectations of what we're asked to do on the work side.\""
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "If your workplace isn't an environment where work-life balance is possible in the first place, any effort you attempt to make toward it on a personal level will be in vain."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "That's a conversation that appears to be gathering pace."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "The new prevalence of remote and flexible working models will likely all play important roles in how we balance our professional and personal lives."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "And if it seems like finding that perfect balance remains difficult to achieve, the experts say that keeping some perspective can help."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "For millions of people, work is about being able to put food on the table."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "Talking about work-life balance \"is a very privileged conversation\", says Lechner."
+                },
+                {
+                  "id": "r-b-pL-s6",
+                  "en": "\"If we're reflecting, maybe we should also reflect on that.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "According to a management expert, work-life balance is not as simple as giving equal amounts of time to work and personal life.",
+              "answer": "B"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Research found that those who are given greater flexibility at work are less stressed and more likely to stay in their jobs.",
+              "answer": "J"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Workers who rejected working long hours tended to make regular adjustments in order to achieve work-life balance.",
+              "answer": "E"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Talking about work-life balance is said to be a privilege reserved for the better-off, not for those who barely make a living.",
+              "answer": "L"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Knowing one's emotional state is of utmost importance in deciding what changes to make for a better work-life balance.",
+              "answer": "G"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "More female professionals reported being reluctant to work overtime than their male counterparts.",
+              "answer": "D"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Without organisational support, any personal effort to maintain work-life balance will be unsuccessful.",
+              "answer": "K"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "The question of how to achieve work-life balance has long been the main subject of discussion among workers.",
+              "answer": "A"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "You may not actually experience emotional wellbeing at home if you remain occupied with what happened at work.",
+              "answer": "H"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Some researchers suggest that work-life balance is not a goal to achieve, but a process for life to be adjusted promptly.",
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Reconnecting With Nature Through Urban Gardening",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "The weakening of the human connection to nature might be good for economic growth but is bad for people."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "A tipping point was reached in 2020 when human-made materials—such as steel, concrete and plastic—were found to weigh more than all life on Earth."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "Continuing to grow concrete forests rather than real ones is shortsighted."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "Simply being in the nearest wood has such health benefits that the Woodland Trust successfully lobbied for it to be prescribed by doctors."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Yet slipping from popular culture is the wonder and beauty of the natural world."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "For every three nature-related words in hit songs of the 1950s, researchers found, there was only slightly more than one 50 years later."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "It is not a moment too soon that teenagers will be able to take a natural history test, given that for decades children have been able to name more video game characters than wildlife species."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Part of remedying this social disease would be for parliament to pass a \"right to grow\" law, allowing anyone to turn underused public spaces into vegetable and fruit gardens."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "The idea is for people to get back in touch with the soil—while producing food sustainably."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "Vegetable planting has a respectable tradition."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "In April 1649, locals responded to high prices and food shortages by cultivating vegetables on common land in Southern England."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "The practice of throwing seed bombs to turn vacant plots of land green took off in 1970s New York, and has been revived(使复活) by green-thumbed(有园艺才能的) social media influencers who defy local US regulations in a war on ugly spots in cities."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "Apart from the urgent task of providing more healthy nutrients to those who increasingly can't afford them, publicly accessible fruit and vegetable gardens connect what we eat to where it comes from—the means of production, if you will."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "They can make unlovely spaces lovely, and marry use and beauty as well as help promote a sense of community."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Plants are also, of course, our first defence against species loss and climate change."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "Such planting is a small step for humanity—in the right direction."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does the author want to emphasise in the first paragraph?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The year 2020 was a big turning point in human history."
+                },
+                {
+                  "key": "B",
+                  "text": "Economic growth benefits people little in the long run."
+                },
+                {
+                  "key": "C",
+                  "text": "It is unwise to weaken the human connection to nature."
+                },
+                {
+                  "key": "D",
+                  "text": "It is harmful to mankind to use human-made materials."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What did researchers find about popular culture?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is increasingly detached from the natural world."
+                },
+                {
+                  "key": "B",
+                  "text": "It is filled with all kinds of video game characters."
+                },
+                {
+                  "key": "C",
+                  "text": "It is especially appealing to the taste of teenagers."
+                },
+                {
+                  "key": "D",
+                  "text": "It is still impacted by the hit songs of the 1950s."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What does the author propose people do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Take measures to ensure sustainable food development."
+                },
+                {
+                  "key": "B",
+                  "text": "Reconnect with nature through the right to grow."
+                },
+                {
+                  "key": "C",
+                  "text": "Stand by the parliament in fighting social diseases."
+                },
+                {
+                  "key": "D",
+                  "text": "Cover public spaces with fruit trees and vegetable plants."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What do we learn from the passage about vegetable planting?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It all started in 1649 in Southern England."
+                },
+                {
+                  "key": "B",
+                  "text": "It is protected by US government regulations."
+                },
+                {
+                  "key": "C",
+                  "text": "It has long been used to increase food supply and improve urban landscape."
+                },
+                {
+                  "key": "D",
+                  "text": "It has been popularised worldwide with the increasing influence of social media."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What can publicly accessible fruit and vegetable gardens do apart from their practical functions?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Raise people's environmental awareness."
+                },
+                {
+                  "key": "B",
+                  "text": "Add to the great variety of plant species."
+                },
+                {
+                  "key": "C",
+                  "text": "Act as the first defence against natural disasters."
+                },
+                {
+                  "key": "D",
+                  "text": "Enhance people's community spirit."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Women Engineers in the United States",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Engineering in the U.S. has long been a male-dominated profession."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "Fifty years ago, it looked like that might change."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "In 1970, the percentage of women majoring in engineering was less than 1%."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "In 1979, that number was 9%."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Many hoped women would continue to enter the field at the same rate."
+                },
+                {
+                  "id": "r-c2-p2-s4",
+                  "en": "But that's not what happened."
+                },
+                {
+                  "id": "r-c2-p2-s5",
+                  "en": "Today, only 21% of engineering majors are women, a number largely unchanged since 2000."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "I am a historian who, along with my colleagues, surveyed 251 women engineers who graduated from college in the 1970s."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "These pioneers reflected on the challenges they faced—and had advice for women entering the field today."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "One survey taker explained, \"The greatest challenge for me was continuing to believe in myself, when all the messages I was getting were that I would never be taken seriously or promoted or given raises at the same rate as men, who were clearly less qualified and not as smart as I was.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "A chemical engineer who worked in manufacturing agreed, \"You have to prove yourself just because you are female."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "And you have to work twice as hard!\""
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "A civil engineer said, \"We are 'women engineers.'"
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "People don't refer to a man as a 'man engineer'—he's an engineer."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "We are constantly reminded that we don't truly belong.\""
+                },
+                {
+                  "id": "r-c2-p6-s4",
+                  "en": "Another civil engineer stated, \"On many levels, you're never quite one of the groups.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "Women also talked about family caregiving responsibilities."
+                },
+                {
+                  "id": "r-c2-p7-s2",
+                  "en": "A retired vice president from a major chemical company stated, \"Young women engineers are on an equal footing until they have children, then they struggle to balance work and family—and compete with men who don't have the same household responsibilities.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p8",
+              "sentences": [
+                {
+                  "id": "r-c2-p8-s1",
+                  "en": "But over the years things have changed a lot."
+                },
+                {
+                  "id": "r-c2-p8-s2",
+                  "en": "Young women engineers are more accepted mostly because there are just more of them."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p9",
+              "sentences": [
+                {
+                  "id": "r-c2-p9-s1",
+                  "en": "Many women engineers hailed the benefits of their chosen career."
+                },
+                {
+                  "id": "r-c2-p9-s2",
+                  "en": "A program manager in manufacturing stated that engineering is the best degree."
+                },
+                {
+                  "id": "r-c2-p9-s3",
+                  "en": "A mechanical engineer said, \"It will give you the flexibility to do almost anything."
+                },
+                {
+                  "id": "r-c2-p9-s4",
+                  "en": "It is also satisfying to see the effects of what you have done.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the passage say about the engineering profession in the United States?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has seen a change in attitude towards women engineers since 1979."
+                },
+                {
+                  "key": "B",
+                  "text": "It witnessed a significant increase in women engineers in the 1970s."
+                },
+                {
+                  "key": "C",
+                  "text": "It has experienced the gradual weakening of male dominance."
+                },
+                {
+                  "key": "D",
+                  "text": "It boasted the largest number of engineering majors in 2000."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What does one survey taker say was her greatest challenge?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Not to feel superior to less qualified male engineers."
+                },
+                {
+                  "key": "B",
+                  "text": "Not to take seriously all the messages she was getting."
+                },
+                {
+                  "key": "C",
+                  "text": "Not to think highly of her qualifications when promoted or given a pay raise."
+                },
+                {
+                  "key": "D",
+                  "text": "Not to lose self-confidence though constantly discouraged or unfairly treated."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "How do women engineers frequently feel according to the two civil engineers?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Disqualified on many levels."
+                },
+                {
+                  "key": "B",
+                  "text": "Excluded from the group."
+                },
+                {
+                  "key": "C",
+                  "text": "Overworked by their organizations."
+                },
+                {
+                  "key": "D",
+                  "text": "Looked down upon by male colleagues."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What probably makes young women engineers more accepted nowadays?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their success in gaining an equal footing."
+                },
+                {
+                  "key": "B",
+                  "text": "Their ability to balance work and family."
+                },
+                {
+                  "key": "C",
+                  "text": "The change in their responsibilities."
+                },
+                {
+                  "key": "D",
+                  "text": "The increase in their number."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What can we conclude about many female engineers from the statement of a mechanical engineer?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They take great pride in their chosen career."
+                },
+                {
+                  "key": "B",
+                  "text": "They have reaped the benefits of being flexible."
+                },
+                {
+                  "key": "C",
+                  "text": "They enjoy doing engineering to the best degree."
+                },
+                {
+                  "key": "D",
+                  "text": "They have proved capable of doing almost anything."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "中国政府十分重视环境保护。近年来,中国在减少空气、水和土壤污染上取得了显著成效。为了不断改善人们的生活环境,中国采取了一系列有效措施,包括大力发展清洁能源,改善公共交通,推广共享单车,实施垃圾分类。通过这些措施,中国的城市和农村正在绿起来、美起来。中国还积极参与国际合作,为全球环境保护做出了重要贡献。"
+    }
+  }
+}

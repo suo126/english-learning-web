@@ -1,0 +1,2342 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2020-07-1",
+  "examType": "cet4",
+  "title": "2020年7月英语四级真题 · 第 1 套",
+  "year": 2020,
+  "month": 7,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2020年7月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Good morning."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "In today's headlines, Scotland's transport minister has warned of potentially extreme weather conditions as heavy snow is forecast across the country later this week."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "Orange warnings are in force for many areas for Wednesday and Thursday."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "The transport minister advised people in parts of Scotland covered by the orange alert to avoid travel on Wednesday."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "This is what he said to us: \"The orange warning may be raised to red in some areas."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "That is a warning for snow that has never been seen since the modern system came into place in Scotland.\""
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The orange warning has been extended until 6 p.m. on Thursday."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "Trains, planes and ferries are also likely to be affected, with a wind chill that could see parts of Britain feeling as cold as minus 15 degrees Celsius."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "The head of road policing said, \"I would urge drivers to take extra care on the roads for their journeys."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "Drivers should make sure they're prepared for their journey with warm clothing, food and drink, sufficient fuel and a charged mobile phone."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "There could be significant traffic delays, so please start to plan your journey now and consider if you really need to travel when conditions are this poor.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What were people in parts of Scotland advised to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Watch the weather forecast."
+                },
+                {
+                  "key": "B",
+                  "text": "Evacuate the area with the orange alert."
+                },
+                {
+                  "key": "C",
+                  "text": "Avoid travel on Wednesday."
+                },
+                {
+                  "key": "D",
+                  "text": "Prepare enough food and drink."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What did the head of road policing urge drivers to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Pay more attention to the roads."
+                },
+                {
+                  "key": "B",
+                  "text": "Stay at a safer place."
+                },
+                {
+                  "key": "C",
+                  "text": "Bring more mobile phones."
+                },
+                {
+                  "key": "D",
+                  "text": "Take a train home."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Romania's wetlands are coming back to life thanks to help from local communities, the World Wildlife Fund, and funding from the European Union."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "Roughly 2,224 acres of the picturesque Danube Delta—home to 300 species of birds—have been filled with wildlife."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "The land has been connected to the network of lakes and streams in the area."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "\"A lot of birds have migrated to the area, and one doesn't need to travel long hours anymore or go to other lakes to watch the birds,\" says Ion Meuta, Deputy Mayor of Mahmudia."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "The area around Mahmudia, which is a UNESCO World Heritage site, is the third-most bio-diverse in the world, after Australia's Great Barrier Reef and the Galapagos Islands."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Groups used earth-moving equipment to restore the waterways."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Government officials proposed to protect the area's endangered wild fish by issuing a fishing ban over the next decade."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What is the news report mainly about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There is only one ecosystem in Europe."
+                },
+                {
+                  "key": "B",
+                  "text": "Romania's wetlands thrive again."
+                },
+                {
+                  "key": "C",
+                  "text": "The wildlife in Romania isn't well protected."
+                },
+                {
+                  "key": "D",
+                  "text": "There are 200 species of birds in Romania's wetlands."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What did government officials propose to do to protect the endangered fish?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Block the waterways."
+                },
+                {
+                  "key": "B",
+                  "text": "Restore the fishing ban."
+                },
+                {
+                  "key": "C",
+                  "text": "Use monitoring equipment."
+                },
+                {
+                  "key": "D",
+                  "text": "Prohibit fishing in the next 10 years."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Scott Dunn recently awoke from a medically-induced sleep he'd been in after a car accident."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "He was heartbroken after realizing he'd missed his high school graduation."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "So his classmates decided to give him another chance."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "It was just a month ago that East Juniata High School seniors met in the school's auditorium for graduation."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "And last week, they did it again."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "Scott's car accident was on May 22nd, just three days before the ceremony."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "\"I remember waking up in the hospital and asking mom what date it was."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "She told me it was the 28th,\" he said."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "\"I looked at her and said 'I missed my graduation.'\" The school's principal Mr."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "Fausey called Scott's mom Karen and said that everybody wanted to do something special for him."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "Students wore their caps and gowns and sat in the front of the auditorium."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "Scott's parents, Karen and Scott Senior, sat front and center."
+                },
+                {
+                  "id": "l-sec-a-3-s13",
+                  "en": "After brief speeches, Scott's name was called, only Scott's name."
+                },
+                {
+                  "id": "l-sec-a-3-s14",
+                  "en": "He walked across the stage as the audience cheered."
+                },
+                {
+                  "id": "l-sec-a-3-s15",
+                  "en": "A graduation for one."
+                },
+                {
+                  "id": "l-sec-a-3-s16",
+                  "en": "\"I'm speechless,\" Scott said."
+                },
+                {
+                  "id": "l-sec-a-3-s17",
+                  "en": "\"I don't know how to even explain it."
+                },
+                {
+                  "id": "l-sec-a-3-s18",
+                  "en": "I'm speechless to know that so many people are behind me.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What happened to Scott a month ago?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He had a car accident."
+                },
+                {
+                  "key": "B",
+                  "text": "He attended his graduation ceremony."
+                },
+                {
+                  "key": "C",
+                  "text": "He had a heart attack."
+                },
+                {
+                  "key": "D",
+                  "text": "He gave a performance in the auditorium."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What did Scott ask about when he regained consciousness?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "What happened to him."
+                },
+                {
+                  "key": "B",
+                  "text": "What date it was."
+                },
+                {
+                  "key": "C",
+                  "text": "When the graduation ceremony was."
+                },
+                {
+                  "key": "D",
+                  "text": "Where he was."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "Why was Scott speechless at the graduation ceremony?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was really touched by his classmates."
+                },
+                {
+                  "key": "B",
+                  "text": "He didn't know what happened at all."
+                },
+                {
+                  "key": "C",
+                  "text": "He couldn't remember what to say."
+                },
+                {
+                  "key": "D",
+                  "text": "His parents wore caps and gowns."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "How do you like your new flexible working arrangement?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Do you enjoy working from home?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Yes and no.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "I find isolation challenging at times.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Apart from my mother, not too many people I know have time for phone chats during working hours.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "I tried the library, but found I wasn't really keen on working there.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "No, neither would I.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I find the library a bit too quiet.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "I'd lack inspiration or stimulation, which would be counterproductive to getting a lot of work done.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "I find the same thing.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "So, lately I've been going out to cafes occasionally.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "I love the noise, the people, the busyness of the café, the sense of being out in the world.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "Coffee shops seem to have effectively become office spaces for so many people in this digital age, though I'm not sure how cafe owners feel about it—having so many people who go to their places to work rather than drink and eat.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "Yes, some people seem to spend a lot of time there and not order much.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "The most annoying ones for café owners must surely be those usually only two of them who occupy a table for six with their laptops and paperwork.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "They should sit at a table for two, not the table for six.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "Some obviously stay so long.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "They need to plug the laptops into a power outlet.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "I nearly tripped over someone's computer electrical lead the other day in my local café.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "It's a double-edged sword.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "No doubt about that for a café owner.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "While remote workers help to keep the cafe full in quiet times, they can take up the valuable table space in busy periods.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the woman say is the disadvantage of working from home?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Her children's disruption."
+                },
+                {
+                  "key": "B",
+                  "text": "Quiet atmosphere."
+                },
+                {
+                  "key": "C",
+                  "text": "A sense of isolation."
+                },
+                {
+                  "key": "D",
+                  "text": "Longer working hours."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the man say is counterproductive to getting work done in the library?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It doesn't offer coffee."
+                },
+                {
+                  "key": "B",
+                  "text": "It's too quiet."
+                },
+                {
+                  "key": "C",
+                  "text": "It doesn't have free Wi-Fi."
+                },
+                {
+                  "key": "D",
+                  "text": "It lacks the materials he needs."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the woman like about doing one's work in a café?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The sense of being out in the world."
+                },
+                {
+                  "key": "B",
+                  "text": "The coffee it provides."
+                },
+                {
+                  "key": "C",
+                  "text": "The coffee table."
+                },
+                {
+                  "key": "D",
+                  "text": "The comfortable working conditions."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What is most annoying for café owners according to the woman?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People don't order anything."
+                },
+                {
+                  "key": "B",
+                  "text": "People bring their laptops and paperwork."
+                },
+                {
+                  "key": "C",
+                  "text": "People occupy valuable table space in quiet times."
+                },
+                {
+                  "key": "D",
+                  "text": "People of two occupy a table for six."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "I'm going to start looking for another job.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I can't see myself getting an opportunity to progress at my company anytime in the near future.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "And I really think my skills and abilities deserve a higher salary.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "You're not going to quit, are you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "I'm thinking I might as well.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "Then I can devote more time and energy to finding a better position at another company.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "But you've been at your present company less than two years, haven't you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "This will be the third time you've left a job in the last five years.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "If you do several jobs in a relatively short span of time, prospective employers might perceive that you lack loyalty.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "That could make them wary and reluctant to employ you.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Unfortunately, loyalty doesn't pay.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Even if I get a promotion at my company, it's likely to be less sizable than if I were to get a job elsewhere.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "And even if I get a promotion, I'm not guaranteed to get a raise.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "I had that experience at another company I worked at.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "They wanted you to take on more work and responsibility but for the same amount of money?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "More or less, yes.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "The way I see it, through having different jobs, I've gathered a lot of experience in different jobs and in different industries.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "But potential employers might worry that, that experience is not deep, or thorough enough.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "Perhaps, but I feel pretty confident that I can sell myself.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "You know what they say, \"Fortune favors the brave.\"",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What makes the woman think about changing her job?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She is not satisfied with the salary."
+                },
+                {
+                  "key": "B",
+                  "text": "She is not capable of the job."
+                },
+                {
+                  "key": "C",
+                  "text": "She often works overtime."
+                },
+                {
+                  "key": "D",
+                  "text": "She's received a job offer from another company."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the man say about people who keep changing their jobs?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They may be considered as less loyal."
+                },
+                {
+                  "key": "B",
+                  "text": "They won't get the promotion opportunities."
+                },
+                {
+                  "key": "C",
+                  "text": "They should take more responsibility at work."
+                },
+                {
+                  "key": "D",
+                  "text": "They will be given hiring priority."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the woman say would happen even if she got promoted in her current company?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She might have to do extra work every day."
+                },
+                {
+                  "key": "B",
+                  "text": "She might not get a pay rise."
+                },
+                {
+                  "key": "C",
+                  "text": "She might not get enough vacation."
+                },
+                {
+                  "key": "D",
+                  "text": "She might not gain more experience."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What benefit has the woman gained from changing her jobs frequently?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Experience."
+                },
+                {
+                  "key": "B",
+                  "text": "Confidence."
+                },
+                {
+                  "key": "C",
+                  "text": "Fortune."
+                },
+                {
+                  "key": "D",
+                  "text": "Opportunity."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "There is a saying that goes something along the lines of \"You must love yourself first before you can love someone else.\""
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "Similarly, I personally believe that you must be comfortable and happy in your own company before you can truly be yourself in the company of others."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "There is a massive difference between being lonely and being alone."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Loneliness is a horrible feeling."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "However, you don't have to actually be alone to feel that way."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Many times, I've felt lonely when surrounded by a big group of people."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "In contrast, being alone can actually be a blessing, particularly when you've actively chosen it."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "In my experience, being bored and alone is dangerous and can easily lead to the feeling of loneliness."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "The trick is to be active."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "Get outside, stretch your legs, do something cultural, buy yourself something tasty to eat or something pretty to wear."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "You don't have to take anyone else into consideration and can do whatever you please."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Spending time alone also allows you to more efficiently take care of problems."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "And then, when it's time to be social and meet up with your friends, you will be fully there, because you won't have too much other stuff floating around in your mind."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "Having been alone for a bit, you will also appreciate your friends' company more, and chances are, your time spent together will be more worthwhile."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What does the speaker say about being alone?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It's a horrible feeling."
+                },
+                {
+                  "key": "B",
+                  "text": "It can be a blessing."
+                },
+                {
+                  "key": "C",
+                  "text": "It's boring and dangerous."
+                },
+                {
+                  "key": "D",
+                  "text": "It's the most comfortable state."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does the speaker say helps reduce one's feeling of loneliness?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To be active."
+                },
+                {
+                  "key": "B",
+                  "text": "To meet up with your friends."
+                },
+                {
+                  "key": "C",
+                  "text": "To travel abroad."
+                },
+                {
+                  "key": "D",
+                  "text": "To seek advice from others."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What is an advantage of spending one's time alone?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It provides a chance for people to think deeply."
+                },
+                {
+                  "key": "B",
+                  "text": "It makes us treasure the time."
+                },
+                {
+                  "key": "C",
+                  "text": "It enables one to identify true friends."
+                },
+                {
+                  "key": "D",
+                  "text": "It helps us take care of problems more efficiently."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "When I turned 12, I worked summers at my father's small brick cleaning business."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "I remember the harsh acid smell of the cleaning solution and the scraping sound of stiff iron brushes against rough brick."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "It was tempting to hurry a job—just finish."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "But anybody who worked for Thomas Kahoon had to meet his standards, and that included me."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "If I messed up, he made me stay late until I got it right."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "My father wasn't being mean."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "He demanded the same of himself."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "Every brick he cleaned on a house stood out like a red jewel in a white setting."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "It was his signature."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "In 1970, when I was 20, I got married and moved out of my parents' modest place into a housing project."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "Drugs and gang violence were just beginning to plague the projects."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "Some of my friends went to jail."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "Some were killed."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "My wife Verllen was 18 and nobody gave our marriage a chance."
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "But we believed in each other and our faith made us strong."
+                },
+                {
+                  "id": "l-sec-c-2-s16",
+                  "en": "When we married, I worked as a stock clerk at Southwest Super Foods."
+                },
+                {
+                  "id": "l-sec-c-2-s17",
+                  "en": "It was hard, tedious work."
+                },
+                {
+                  "id": "l-sec-c-2-s18",
+                  "en": "Each Friday night a truck came, with cases of food that had to be unloaded, priced, and placed on shelves."
+                },
+                {
+                  "id": "l-sec-c-2-s19",
+                  "en": "Most of the stock clerks tried to get Friday night off."
+                },
+                {
+                  "id": "l-sec-c-2-s20",
+                  "en": "But I was always ready to work."
+                },
+                {
+                  "id": "l-sec-c-2-s21",
+                  "en": "By Saturday morning, all the cans and jars in my aisle were replaced with the labels facing smartly out, like a line of soldiers on review."
+                },
+                {
+                  "id": "l-sec-c-2-s22",
+                  "en": "That was my signature."
+                },
+                {
+                  "id": "l-sec-c-2-s23",
+                  "en": "I took pride in the job nobody wanted."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What do we learn about the speaker's father?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is a harsh person."
+                },
+                {
+                  "key": "B",
+                  "text": "He is mean to others."
+                },
+                {
+                  "key": "C",
+                  "text": "He is very demanding in his work."
+                },
+                {
+                  "key": "D",
+                  "text": "He usually works very late."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What does the speaker say about the housing project?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He moved out and divorced."
+                },
+                {
+                  "key": "B",
+                  "text": "He was plagued by drugs and gang violence."
+                },
+                {
+                  "key": "C",
+                  "text": "He lived there for 20 years."
+                },
+                {
+                  "key": "D",
+                  "text": "His parents would move into his new house."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What do we learn about the speaker as a stock clerk?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was only responsible for unloading food."
+                },
+                {
+                  "key": "B",
+                  "text": "He had to sign his name on every label."
+                },
+                {
+                  "key": "C",
+                  "text": "It was a hard and tedious job."
+                },
+                {
+                  "key": "D",
+                  "text": "He was required to work on Friday night."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Watching more than three hours of television a day doubles memory loss in older people, a new study of more than 3,000 adults suggests."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "Scientists at University College London used memory and fluency tests on the same group of people six years apart."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "They found that those who watched on average less than three hours' television a day showed a decline of around four to five percent, while those who tended to watch more than three hours a day declined by an average of eight to ten percent."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "The research team say they believe the \"alert-but-passive\" nature of television watching may be creating stress on the mind which contributes to memory decline."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "Older people who watch more television are also less likely to undertake activities known to preserve mental functioning such as reading, or interactive screen-based pursuits such as using the Internet or playing video games."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "The researchers say that television viewing may be a risk factor for Alzheimer's disease, but more research is needed to establish a link."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "While watching television may have educational benefits and relaxation benefits, the researchers advise that adults over the age of 50 should try and ensure that television viewing is balanced with other contrasting activities."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "If you're concerned that the amount of television you're watching could have a negative impact on your health, you should limit the amount of TV you watch each day and undertake some healthy hobbies."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "By what means did scientists at University College London measure memory loss?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By recording the time people spend on TV."
+                },
+                {
+                  "key": "B",
+                  "text": "By tracking people's living habits."
+                },
+                {
+                  "key": "C",
+                  "text": "By using memory and fluency tests."
+                },
+                {
+                  "key": "D",
+                  "text": "By scanning people's brains."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What contributed to memory decline in the participants?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Watching television for hours."
+                },
+                {
+                  "key": "B",
+                  "text": "Playing video games."
+                },
+                {
+                  "key": "C",
+                  "text": "Reading books and magazines."
+                },
+                {
+                  "key": "D",
+                  "text": "Surfing the Internet."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What do the researchers say about their finding concerning the link between TV viewing and Alzheimer's disease?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Television viewing may be a potential factor for Alzheimer's disease."
+                },
+                {
+                  "key": "B",
+                  "text": "Alzheimer's patients tend to watch television more than 3 hours a day."
+                },
+                {
+                  "key": "C",
+                  "text": "Some research has confirmed the link between them."
+                },
+                {
+                  "key": "D",
+                  "text": "Television watching is beneficial to Alzheimer's patients."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What do the researchers suggest older people do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Watch television no more than 3 hours each day."
+                },
+                {
+                  "key": "B",
+                  "text": "Balance television viewing with other contrasting activities."
+                },
+                {
+                  "key": "C",
+                  "text": "Watch some educational TV programs."
+                },
+                {
+                  "key": "D",
+                  "text": "Take more physical exercise."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "accessible"
+            },
+            {
+              "key": "B",
+              "text": "accounted"
+            },
+            {
+              "key": "C",
+              "text": "adaptation"
+            },
+            {
+              "key": "D",
+              "text": "appropriately"
+            },
+            {
+              "key": "E",
+              "text": "considerable"
+            },
+            {
+              "key": "F",
+              "text": "effective"
+            },
+            {
+              "key": "G",
+              "text": "ladder"
+            },
+            {
+              "key": "H",
+              "text": "misread"
+            },
+            {
+              "key": "I",
+              "text": "nomination"
+            },
+            {
+              "key": "J",
+              "text": "overlooked"
+            },
+            {
+              "key": "K",
+              "text": "promoting"
+            },
+            {
+              "key": "L",
+              "text": "senior"
+            },
+            {
+              "key": "M",
+              "text": "submission"
+            },
+            {
+              "key": "N",
+              "text": "suggesting"
+            },
+            {
+              "key": "O",
+              "text": "thankfully"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "\"Science and everyday life cannot and should not be separated.\""
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "Those were the words uttered by pioneering British scientist Rosalind Franklin, who firmly believed that the pursuit of science should be {{26}} to all."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "As a woman working in the first half of the 20th century, Franklin's contributions to some of the greatest scientific discoveries of our time including the structure of DNA were sadly {{27}} in her lifetime."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "More than 60 years after Franklin's death, we are {{28}} living in a different world, where women play an important part in every echelon(阶层) of our society—not least in science, innovation, higher education and research."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "UK universities are world leaders when it comes to advancing and {{29}} gender equality."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "In the past decade, we have seen a {{30}} increase in England in the number of women accepted on to full-time undergraduate degrees in science, technology, engineering and maths (Stem subjects)."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "And in the last academic year, women {{31}} for more than half of all Stem postgraduates at UK universities."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Data shows us the {{32}} to success gets harder for women to climb the further up they go."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "Although women make up the majority of undergraduates in our universities, just under half of academic staff are female."
+                },
+                {
+                  "id": "r-a-p5-s3",
+                  "en": "At {{33}} levels, only a quarter of professors are women, and black women make up less than 2% of all female academic staff."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p6",
+              "sentences": [
+                {
+                  "id": "r-a-p6-s1",
+                  "en": "There are also stark differences in pay across grades."
+                },
+                {
+                  "id": "r-a-p6-s2",
+                  "en": "The gender pay gap based on median salaries across the sector in 2016-2017 was 13.7%, {{34}} there is still some way to go to ensure women are rising through the ranks to higher grade positions and being paid {{35}} ."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "A"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "J"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "O"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "K"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "E"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "B"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "G"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "L"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "N"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "How to Eat Well",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Why do so many Americans eat tons of processed food, the stuff that is correctly called junk(垃圾) and should really carry warning labels?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "It's not because fresh ingredients are hard to come by."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "Supermarkets offer more variety than ever, and there are over four times as many farmers markets in the US as there were 20 years ago."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "Nor is it for lack of available information."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "There are plenty of recipes(食谱), how-to videos and cooking classes available to anyone who has a computer, smartphone or television."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "If anything, the information is overwhelming."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "And yet we aren't cooking."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "If you eat three meals a day and behave like most Americans, you probably get at least a third of your daily calories(卡路里) outside the home."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Nearly two-thirds of us grab fast food once a week, and we get almost 25% of our daily calories from snacks."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "So we're eating out or taking in, and we don't sit down—or we do, but we hurry."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Shouldn't preparing—and consuming—food be a source of comfort, pride, health, well-being, relaxation, sociability?"
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Something that connects us to other humans?"
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "Why would we want to outsource(外包) this basic task, especially when outsourcing it is so harmful?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "When I talk about cooking, I'm not talking about creating elaborate dinner parties or three-day science projects."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "I'm talking about simple, easy, everyday meals."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "My mission is to encourage green hands and those lacking time or memory to feed themselves."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "That means we need modest, realistic expectations, and we need to teach people to cook food that's good enough to share with family and friends."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Perhaps a return to real cooking needn't be far off."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "A recent Harris poll revealed that 79% of Americans say they enjoy cooking and 30% \"love it\"; 14% admit to not enjoying kitchen work and just 7% won't go near the stove at all."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "But this doesn't necessarily translate to real cooking, and the result of this survey shouldn't surprise anyone: 52% of those 65 or older cook at home five or more times per week; only a third of young people do."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Back in the 1950s most of us grew up in households where Mom cooked virtually every night."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "The intention to put a home-cooked meal on the table was pretty much universal."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "Most people couldn't afford to do otherwise."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Although frozen dinners were invented in the '40s, their popularity didn't boom until televisions became popular a decade or so later."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Since then, packaged, pre-prepared meals have been what's for dinner."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "The microwave and fast-food chains were the biggest catalysts(催化剂), but the big food companies—which want to sell anything except the raw ingredients that go into cooking—made the home cook an endangered species."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Still, I find it strange that only a third of young people report preparing meals at home regularly."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Isn't this the same crowd that rails against processed junk and champions craft cooking?"
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "And isn't this the generation who say they're concerned about their health and the well-being of the planet?"
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "If these are truly the values of many young people, then their behavior doesn't match their beliefs."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "There have been half-hearted but well-publicized efforts by some food companies to reduce calories in their processed foods, but the Standard American Diet is still the polar opposite of the healthy, mostly plant-based diet that just about every expert says we should be eating."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Considering that the government's standards are not nearly ambitious enough, the picture is clear: by not cooking at home, we're not eating the right things, and the consequences are hard to overstate."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "To help quantify(量化) the costs of a poor diet, I recently tried to estimate this impact in terms of a most famous food, the burger(汉堡包)."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "I concluded that the profit from burgers is more than offset by the damage they cause in health problems and environmental harm."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Cooking real food is the best defense—not to mention that any meal you're likely to eat at home contains about 200 fewer calories than one you would eat in a restaurant."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "To those Americans for whom money is a concern, my advice is simple: Buy what you can afford, and cook it yourself."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "The common prescription is to primarily shop the grocery store, since that's where fresh produce, meat and seafood, and dairy are."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "And to save money and still eat well you don't need local, organic ingredients; all you need is real food."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "I'm not saying local food isn't better; it is."
+                },
+                {
+                  "id": "r-b-pM-s5",
+                  "en": "But there is plenty of decent food in the grocery stores."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pN",
+              "label": "N",
+              "sentences": [
+                {
+                  "id": "r-b-pN-s1",
+                  "en": "The other sections you should get to know are the frozen foods and the canned goods."
+                },
+                {
+                  "id": "r-b-pN-s2",
+                  "en": "Frozen produce is still produce; canned tomatoes are still tomatoes."
+                },
+                {
+                  "id": "r-b-pN-s3",
+                  "en": "Just make sure you're getting real food without tons of added salt or sugar."
+                },
+                {
+                  "id": "r-b-pN-s4",
+                  "en": "Ask yourself, would Grandma consider this food?"
+                },
+                {
+                  "id": "r-b-pN-s5",
+                  "en": "Does it look like something that might occur in nature?"
+                },
+                {
+                  "id": "r-b-pN-s6",
+                  "en": "It's pretty much common sense: you want to buy food, not unidentifiable foodlike objects."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pO",
+              "label": "O",
+              "sentences": [
+                {
+                  "id": "r-b-pO-s1",
+                  "en": "You don't have to hit the grocery store daily, nor do you need an abundance of skill."
+                },
+                {
+                  "id": "r-b-pO-s2",
+                  "en": "Since fewer than half of Americans say they cook at an intermediate level and only 20% describe their cooking skills as advanced, the crisis is one of confidence."
+                },
+                {
+                  "id": "r-b-pO-s3",
+                  "en": "And the only remedy for that is practice."
+                },
+                {
+                  "id": "r-b-pO-s4",
+                  "en": "There's nothing mysterious about cooking the evening meal."
+                },
+                {
+                  "id": "r-b-pO-s5",
+                  "en": "You just have to do a little thinking ahead and redefine what qualifies as dinner."
+                },
+                {
+                  "id": "r-b-pO-s6",
+                  "en": "Like any skill, cooking gets easier as you do it more: every time you cook, you advance your level of skills."
+                },
+                {
+                  "id": "r-b-pO-s7",
+                  "en": "Someday you won't even need recipes."
+                },
+                {
+                  "id": "r-b-pO-s8",
+                  "en": "My advice is that you not pay attention to the number of steps and ingredients, because they can be deceiving."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pP",
+              "label": "P",
+              "sentences": [
+                {
+                  "id": "r-b-pP-s1",
+                  "en": "Time, I realize, is the biggest obstacle to cooking for most people."
+                },
+                {
+                  "id": "r-b-pP-s2",
+                  "en": "You must adjust your priorities to find time to cook."
+                },
+                {
+                  "id": "r-b-pP-s3",
+                  "en": "For instance, you can move a TV to the kitchen and watch your favorite shows while you're standing at the sink."
+                },
+                {
+                  "id": "r-b-pP-s4",
+                  "en": "No one is asking you to give up activities you like, but if you're watching food shows on TV, try cooking instead."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Cooking benefits people in many ways and enables them to connect with one another.",
+              "answer": "D"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "Abundant information about cooking is available either online or on TV.",
+              "answer": "B"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "Young people do less cooking at home than the elderly these days.",
+              "answer": "F"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Cooking skills can be improved with practice.",
+              "answer": "O"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "In the mid-20th century, most families ate dinner at home instead of eating out.",
+              "answer": "G"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Even those short of time or money should be encouraged to cook for themselves and their family.",
+              "answer": "E"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "Eating food not cooked by ourselves can cause serious consequences.",
+              "answer": "J"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "To eat well and still save money, people should buy fresh food and cook it themselves.",
+              "answer": "M"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "We get a fairly large portion of calories from fast food and snacks.",
+              "answer": "C"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "The popularity of TV led to the popularity of frozen food.",
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "The wallet is heading for extinction."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "As a day-to-day essential, it will die off with the generation who read print newspapers."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "The kind of shopping where you hand over notes and count out change in return now happens only in the most minor of our retail encounters, like buying a bar of chocolate or a pint of milk, from a corner shop."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "At the shops where you spend any real money, that money is increasingly abstracted."
+                },
+                {
+                  "id": "r-c1-p1-s5",
+                  "en": "And this is more and more true, the higher up the scale you go."
+                },
+                {
+                  "id": "r-c1-p1-s6",
+                  "en": "At the most cutting-edge retail stores Victoria Beckham on Dover Street, for instance you don't go and stand at any kind of cash register, when you decide to pay."
+                },
+                {
+                  "id": "r-c1-p1-s7",
+                  "en": "The staff are equipped with iPads to take your payment while you relax on a sofa."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Which is nothing more or less than excellent service, if you have the money."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "But across society, the abstraction of the idea of cash makes me uneasy."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "Maybe I'm just old-fashioned."
+                },
+                {
+                  "id": "r-c1-p2-s4",
+                  "en": "But earning money isn't quick or easy for most of us."
+                },
+                {
+                  "id": "r-c1-p2-s5",
+                  "en": "Isn't it a bit weird that spending it should happen in half a blink(眨眼) of an eye?"
+                },
+                {
+                  "id": "r-c1-p2-s6",
+                  "en": "Doesn't a wallet—that time-honoured Friday-night feeling of pleasing, promising fatness—represent something that matters?"
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "But I'll leave the economics to the experts."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "What bothers me about the death of the wallet is the change it represents in our physical environment."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "Everything about the look and feel of a wallet—the way the fastenings and materials wear and tear and loosen with age, the plastic and paper and gold and silver, and handwritten phone numbers and printed cinema tickets—is the very opposite of what our world is becoming."
+                },
+                {
+                  "id": "r-c1-p3-s4",
+                  "en": "The opposite of a wallet is a smartphone or an iPad."
+                },
+                {
+                  "id": "r-c1-p3-s5",
+                  "en": "The rounded edges, cool glass, smooth and unknowable as a pebble(鹅卵石)."
+                },
+                {
+                  "id": "r-c1-p3-s6",
+                  "en": "Instead of digging through pieces of paper and peering into corners, we move our fingers left and right."
+                },
+                {
+                  "id": "r-c1-p3-s7",
+                  "en": "No more counting out coins."
+                },
+                {
+                  "id": "r-c1-p3-s8",
+                  "en": "Show your wallet, if you still have one."
+                },
+                {
+                  "id": "r-c1-p3-s9",
+                  "en": "It may not be here much longer."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What is happening to the wallet?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is disappearing."
+                },
+                {
+                  "key": "B",
+                  "text": "It is being fattened."
+                },
+                {
+                  "key": "C",
+                  "text": "It is becoming costly."
+                },
+                {
+                  "key": "D",
+                  "text": "It is changing in style."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "How are business transactions done in big modern stores?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Individually."
+                },
+                {
+                  "key": "B",
+                  "text": "Electronically."
+                },
+                {
+                  "key": "C",
+                  "text": "In the abstract."
+                },
+                {
+                  "key": "D",
+                  "text": "Via cash register."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What makes the author feel uncomfortable nowadays?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Saving money is becoming a thing of the past."
+                },
+                {
+                  "key": "B",
+                  "text": "The pleasing Friday-night feeling is fading."
+                },
+                {
+                  "key": "C",
+                  "text": "Earning money is getting more difficult."
+                },
+                {
+                  "key": "D",
+                  "text": "Spending money is so fast and easy."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "Why does the author choose to write about what's happening to the wallet?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It represents a change in the modern world."
+                },
+                {
+                  "key": "B",
+                  "text": "It has something to do with everybody's life."
+                },
+                {
+                  "key": "C",
+                  "text": "It marks the end of a time-honoured tradition."
+                },
+                {
+                  "key": "D",
+                  "text": "It is the concern of contemporary economists."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What can we infer from the passage about the author?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is resistant to social changes."
+                },
+                {
+                  "key": "B",
+                  "text": "He is against technological progress."
+                },
+                {
+                  "key": "C",
+                  "text": "He feels reluctant to part with the traditional wallet."
+                },
+                {
+                  "key": "D",
+                  "text": "He feels insecure in the ever-changing modern world."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "It's late in the evening: time to close the book and turn off the computer."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "You're done for the day."
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "What you may not realize, however, is that the learning process actually continues—in your dreams."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "It might sound like science fiction, but researchers are increasingly focusing on the relationship between the knowledge and skills our brains absorb during the day and the fragmented, often bizarre imaginings they generate at night."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Scientists have found that dreaming about a task we've learned is associated with improved performance in that activity (suggesting that there's some truth to the popular notion that we're \"getting\" a foreign language once we begin dreaming in it)."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "What's more, researchers are coming to recognize that dreaming is an essential part of understanding, organizing and retaining what we learn."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "While we sleep, research indicates, the brain replays the patterns of activity it experienced during waking hours, allowing us to enter what one psychologist calls a neural(神经的) virtual reality."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "A vivid example of such replay can be seen in a video researchers made recently about sleep disorders."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "They taught a series of dance moves to a group of patients with conditions like sleepwalking, in which the sleeper engages in the kind of physical movement that does not normally occur during sleep."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "They then videotaped the subjects as they slept."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "Lying in bed, eyes closed, one female patient on the tape performs the dance moves she learned earlier."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "This shows that while our bodies are at rest, our brains are drawing what's important from the information and events we've recently encountered, then integrating that data into the vast store of what we already know."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "In a 2010 study, researchers at Harvard Medical School reported that college students who dreamed about a computer maze(迷宫) task they had learned showed a 10-fold improvement in their ability to find their way through the maze compared with participants who did not dream about the task."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Robert Stickgold, one of the Harvard researchers, suggests that studying right before bedtime or taking a nap following a study session in the afternoon might increase the odds of dreaming about the material."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Think about that as your head hits the pillow tonight."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What is scientists' finding about dreaming?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It involves disconnected weird images."
+                },
+                {
+                  "key": "B",
+                  "text": "It resembles fragments of science fiction."
+                },
+                {
+                  "key": "C",
+                  "text": "Dreaming about a learned task betters its performance."
+                },
+                {
+                  "key": "D",
+                  "text": "Dreaming about things being learned disturbs one's sleep."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What happens when one enters a dream state?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The body continues to act as if the sleeper were awake."
+                },
+                {
+                  "key": "B",
+                  "text": "The neural activity of the brain will become intensified."
+                },
+                {
+                  "key": "C",
+                  "text": "The brain behaves as if it were playing a virtual reality video game."
+                },
+                {
+                  "key": "D",
+                  "text": "The brain once again experiences the learning activities of the day."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the brain do while we are sleeping?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It systematizes all the data collected during the day."
+                },
+                {
+                  "key": "B",
+                  "text": "It substitutes old information with new data."
+                },
+                {
+                  "key": "C",
+                  "text": "It processes and absorbs newly acquired data."
+                },
+                {
+                  "key": "D",
+                  "text": "It classifies information and places it in different files."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What does Robert Stickgold suggest about enhancing learning?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Having a little sleep after studying in the day."
+                },
+                {
+                  "key": "B",
+                  "text": "Staying up late before going to bed."
+                },
+                {
+                  "key": "C",
+                  "text": "Having a dream about anything."
+                },
+                {
+                  "key": "D",
+                  "text": "Thinking about the odds of dreaming about the material."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What can be inferred about dreaming from the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "We may enhance our learning through dreaming."
+                },
+                {
+                  "key": "B",
+                  "text": "Dreaming improves your language ability."
+                },
+                {
+                  "key": "C",
+                  "text": "All sleepwalkers perform dance moves when they are sleeping."
+                },
+                {
+                  "key": "D",
+                  "text": "Taking a nap after learning can help you find the way through the maze."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

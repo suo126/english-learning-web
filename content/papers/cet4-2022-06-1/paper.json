@@ -1,0 +1,2380 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2022-06-1",
+  "examType": "cet4",
+  "title": "2022年6月英语四级真题 · 第 1 套",
+  "year": 2022,
+  "month": 6,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2022年6月",
+    "第1套"
+  ],
+  "parts": {
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "A new study finds that beverages containing added sugar might be harmful."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "In the study, researchers analyzed information from over 80,000 women and 37,000 men."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "Participants worked in the health profession."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "They were followed for approximately three decades."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "They completed surveys about their diet every four years."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "They also answered questions about sleep and exercise and health every two years."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The more beverages containing added sugar that people drank, the greater their risk of death was during the study period."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "These beverages included soda, energy drinks and sports drinks."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "Beverages like pure fruit juice which are sweet but do not contain added sugar were not part of the study."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "The findings held even after the researchers considered other factors that could affect people's health."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "These factors included lack of exercise and not eating enough vegetables."
+                },
+                {
+                  "id": "l-sec-a-1-s12",
+                  "en": "They also included consuming too much meat."
+                },
+                {
+                  "id": "l-sec-a-1-s13",
+                  "en": "The scientists say that their results support limiting beverages with added sugar."
+                },
+                {
+                  "id": "l-sec-a-1-s14",
+                  "en": "They argue we should replace them with other drinks, with water being the best choice."
+                },
+                {
+                  "id": "l-sec-a-1-s15",
+                  "en": "However, the researchers admit this is simply their recommendation."
+                },
+                {
+                  "id": "l-sec-a-1-s16",
+                  "en": "The study found only an association: It did not prove that drinks with added sugar cause early death."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What do we learn about the new study from the news report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It studied the effects of exercise on sleep."
+                },
+                {
+                  "key": "B",
+                  "text": "Its participants came from various walks of life."
+                },
+                {
+                  "key": "C",
+                  "text": "Its findings confirmed those of previous studies."
+                },
+                {
+                  "key": "D",
+                  "text": "It ran for as long as some thirty years."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What is the scientists' recommendation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Eating more vegetables instead of meats."
+                },
+                {
+                  "key": "B",
+                  "text": "Drinking water instead of beverages with added sugar."
+                },
+                {
+                  "key": "C",
+                  "text": "Consuming more energy drinks and sports drinks."
+                },
+                {
+                  "key": "D",
+                  "text": "Forming the habit of exercising regularly."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "German police appealed Friday for information about the possible owners of two 17th-century oil paintings."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "Police said a 64-year-old man found the paintings in a garbage pile at a highway rest stop last month."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "He later handed them in to the Cologne police."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "An initial assessment by an art expert concluded the two framed paintings were originals, police said."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "One is a landscape painted by the Italian artist Pietro Bellotti dating to 1665."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "The other is a painting of a boy by the 17th-century Dutch artist Samuel van Hoogstraten, date unknown."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Their combined worth is estimated to be around one million euros."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Authorities have not yet confirmed what will happen if the rightful owner is not found."
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "Nevertheless, it is speculated that they could either be handed over to the National Art Museum of Cologne or sold to the public by the local government."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What did German police say about a 64-year-old man?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He asked them about his lost paintings."
+                },
+                {
+                  "key": "B",
+                  "text": "He knew the owner of two missing paintings."
+                },
+                {
+                  "key": "C",
+                  "text": "He left his paintings at a highway rest stop."
+                },
+                {
+                  "key": "D",
+                  "text": "He found two 17th-century oil paintings."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What is the art expert's conclusion about the two framed paintings?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are imitations."
+                },
+                {
+                  "key": "B",
+                  "text": "They are originals."
+                },
+                {
+                  "key": "C",
+                  "text": "They were stolen by an Italian boy."
+                },
+                {
+                  "key": "D",
+                  "text": "They came from the same artist."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "A four-year-old girl has walked eight kilometers through a snowy forest to seek help for her sick grandmother who later died of a heart attack."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The young girl braved the threat of bears, wolves and temperatures far below freezing."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "She made the journey through a remote region in Siberia after waking up to find her grandmother motionless."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Named locally as Karla, she lives alone with her elderly grandmother and her blind grandfather."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "As a result, the girl's mother is facing a criminal case."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "She stands accused of leaving a minor in danger in the care of the elderly."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "She also faces investigation from childcare services, who will also be asking why Karla was left alone with her vulnerable relatives."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "The journey took place in February when temperatures average negative 26 degrees Celsius."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "Russian reports on social media suggest the forest may have been as cold as negative 34 degrees Celsius."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "The journey was only recently confirmed by authorities."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "But though she was suffering from the effects of extreme cold, the child reportedly suffered no life-threatening effects."
+                },
+                {
+                  "id": "l-sec-a-3-s12",
+                  "en": "Last year, a three-year-old boy survived alone for three days in a remote forest in the same region."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What did the four-year-old girl attempt to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Look after her grandfather."
+                },
+                {
+                  "key": "B",
+                  "text": "Leave the remote cold region."
+                },
+                {
+                  "key": "C",
+                  "text": "Save her sick grandmother."
+                },
+                {
+                  "key": "D",
+                  "text": "Flee from the threat of bears."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "What do we learn from the news report about the girl's mother?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She has to face a criminal charge."
+                },
+                {
+                  "key": "B",
+                  "text": "She was found lying motionless in the snow."
+                },
+                {
+                  "key": "C",
+                  "text": "She searched for her daughter in freezing cold."
+                },
+                {
+                  "key": "D",
+                  "text": "She works in childcare services."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What happened to the little girl according to the news report?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She was found in a forest after three days."
+                },
+                {
+                  "key": "B",
+                  "text": "She lay totally unconscious for three days."
+                },
+                {
+                  "key": "C",
+                  "text": "She suffered from the effects of severe cold."
+                },
+                {
+                  "key": "D",
+                  "text": "She was finally rescued by her relatives."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "I've made a new friend recently.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Her name is Susan and she's from South Africa.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "How did you meet her?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "We met over WeChat.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "She has very cool photos on her social media.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "The photos of her hometown look amazing.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "What's her hometown called?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "It's called Cape Town.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "It's in the southwest of South Africa.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "She says it's very green and windy.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "The city was built by European settlers.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "And there's a big mountain that overlooks the city.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "The mountain is called Table Mountain because it's flat at the top.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "That sounds interesting.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "What are the people there like?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "Well, Susan says South Africa is very mixed.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "There are black people and white people and Indian people.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "Susan is white.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "She says her ancestors were from Britain.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Many languages are spoken in South Africa, but she only speaks English.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Didn't South Africa host the Football World Cup a few years ago?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "They must play football a lot then, right?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "I think they play football, but it's not as popular as rugby.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "Rugby?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "What's rugby?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "Rugby is a sport with two teams and the players carry the ball in their arms and throw it at each other.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "The ball is not round and the players push each other.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "I don't really understand the rules.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "I think it's very complicated.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "That sounds like a very strange sport indeed.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s31",
+                  "en": "Is it only South Africa that plays it?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s32",
+                  "en": "No, it's also popular in Britain and in other former British colonies like Australia and New Zealand.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "What does the woman say about her new friend Susan?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She shows a real passion for taking photos."
+                },
+                {
+                  "key": "B",
+                  "text": "She has just returned from her hometown."
+                },
+                {
+                  "key": "C",
+                  "text": "She comes from the city of Cape Town."
+                },
+                {
+                  "key": "D",
+                  "text": "She has a truly amazing appearance."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the woman say about Table Mountain?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is as famous as Cape Town."
+                },
+                {
+                  "key": "B",
+                  "text": "It has a flat surface at the top."
+                },
+                {
+                  "key": "C",
+                  "text": "It is green and free from pollution."
+                },
+                {
+                  "key": "D",
+                  "text": "It was named by European settlers."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What do we learn from the conversation about the woman's friend Susan?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She has British ancestors."
+                },
+                {
+                  "key": "B",
+                  "text": "She is of mixed blood."
+                },
+                {
+                  "key": "C",
+                  "text": "She grew up in India."
+                },
+                {
+                  "key": "D",
+                  "text": "She speaks several languages."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the woman say about rugby in South Africa?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is an extremely violent sport."
+                },
+                {
+                  "key": "B",
+                  "text": "It is becoming a national sport."
+                },
+                {
+                  "key": "C",
+                  "text": "It is originated in New Zealand."
+                },
+                {
+                  "key": "D",
+                  "text": "It is more popular than football."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Hi, Jennifer.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I'm really struggling with this semester's workload.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Do you have any advice?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Have you considered making a study guide?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "It's a tool you can make yourself to take the stress out of studying.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "I've been using one since the start of last semester, and it has really helped relieve a lot of study pressure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Sounds like just what I need.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "My main problem is that my study folder is full of notes and worksheets, and is badly disorganized.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "I don't know where to start.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Okay.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "Well, the main thing is to have everything in the right place.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Whatever you're reviewing, it's important that it's arranged for your particular needs of that subject, and in the most user-friendly way you can.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "What kind of learner are you?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "Um, I'm not sure.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "Well, visual learners prefer using images, pictures, colors, and maps to organize information.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "Logical learners have a linear mind and would rather use logic, reasoning and systems.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "I'm an emotional learner, which means I need to connect to information emotionally to understand it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Oh!",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "I'm very much dependent on vision as a way of taking in information.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "Well, I suggest reorganizing your notes using color-coded sections in your study guides, or using idea mapping to lay out the information and make it more quickly accessible.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "So you think I should arrange my notes using color and pictures in place of text.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "Yes, you'll probably start to grasp information a lot quicker that way.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "As an emotional learner, I organize my notes into a story that I can connect to and recite to myself.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "That's amazing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "I didn't know there were so many different ways to learn.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What does the woman advise the man to do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Prepare a study guide."
+                },
+                {
+                  "key": "B",
+                  "text": "Consult his advisors."
+                },
+                {
+                  "key": "C",
+                  "text": "Go over his notes regularly."
+                },
+                {
+                  "key": "D",
+                  "text": "Take stress-relief sessions."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What is the biggest problem the man has with his studies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "His worksheets are terribly messy."
+                },
+                {
+                  "key": "B",
+                  "text": "He finds the workload too heavy."
+                },
+                {
+                  "key": "C",
+                  "text": "His study folder is badly disorganized."
+                },
+                {
+                  "key": "D",
+                  "text": "He has difficulty taking notes quickly."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What kind of learner does the woman say she is?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A visual learner."
+                },
+                {
+                  "key": "B",
+                  "text": "An emotional learner."
+                },
+                {
+                  "key": "C",
+                  "text": "An organized learner."
+                },
+                {
+                  "key": "D",
+                  "text": "A logical learner."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman think the man can do with his notes?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Arrange them using color and pictures."
+                },
+                {
+                  "key": "B",
+                  "text": "Restructure them in a logical way."
+                },
+                {
+                  "key": "C",
+                  "text": "Commit them to memory after class."
+                },
+                {
+                  "key": "D",
+                  "text": "Organize them into a well-connected story."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "The golden rule is a moral principle which states that you should treat others the way you want to be treated yourself."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "For example, if you want people to treat you with respect, you should treat them with respect."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Different people tend to be exposed to different forms of the golden rule, based on factors such as the religion in their society."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "However, all forms of the golden rule revolve around the same concept."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "Namely, they help you treat others better, by using the way you yourself would want to be treated as a guide of how to behave."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "A notable criticism of the golden rule is that its application can lead to undesirable outcomes, when it conflicts with laws and ethical principles."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "For example, if someone breaks the law, the golden rule would suggest that we should let them go, because we would not want to be punished ourselves."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "However, this issue with the golden rule can be dealt with in a general manner, by viewing this principle as one of several principles that we use to guide our behavior as individuals and as a society."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Specifically, in the example described above, most individuals and societies choose to place laws and ethical principles above the golden rule."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "This means that they strive to implement the golden rule whenever possible, as long as it doesn't clash with a more important concept."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What do we learn from the passage about the golden rule?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is mainly based on a society's religion."
+                },
+                {
+                  "key": "B",
+                  "text": "It is interpreted differently in different times."
+                },
+                {
+                  "key": "C",
+                  "text": "It is a code of conduct based on laws and ethics."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a moral principle to guide people's behavior."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What is a notable criticism of the golden rule?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It may lead to misunderstanding despite good intentions."
+                },
+                {
+                  "key": "B",
+                  "text": "It assumes that human beings are all good-natured."
+                },
+                {
+                  "key": "C",
+                  "text": "It may sometimes produce undesirable outcomes."
+                },
+                {
+                  "key": "D",
+                  "text": "It fails to consider the complexity of human relationships."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What does the example of someone breaking the law serve to show?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The golden rule is often in conflict with certain laws and ethical principles."
+                },
+                {
+                  "key": "B",
+                  "text": "The golden rule must sometimes give way to more important principles."
+                },
+                {
+                  "key": "C",
+                  "text": "Failure to follow the golden rule may lead to violation of laws and ethics."
+                },
+                {
+                  "key": "D",
+                  "text": "Observing the golden rule is the first step to becoming a responsible citizen."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Today, many large corporations stress the importance of diversity on their websites, but current statistics show that the typical manager in America still tends to be white and male."
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Obviously, the desire to bring about diversity has not translated into corporate reality."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "Why useless?"
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "A team of researchers from the University of Basel published their new study about people's attitudes towards diversity at work."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "They found that people have a wide range of opinions concerning diversity."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "On the one hand, many see value in diversity, which can contribute a variety of perspectives, encourage new ideas, and generate innovative solutions."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "On the other hand, they assume that it might be difficult to work with someone who has completely different views, speaks a different language, or has a different style of work."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "The actual value they attribute to diversity depends on the decision-making perspective."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "Doubts about the practicability of diversity have a greater weight if a person is directly affected."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "In other words, when a person's own work group is involved, they tend to prefer team members who are similar to themselves."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "But when people make decisions for others, they typically put together a more diverse team."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "These findings could help organizations become more diverse."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "Companies need to pay attention to who makes hiring and team decisions."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "These decisions should not only be made by those directly affected."
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "People who are not directly involved in the group's daily work should also take part."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What do we learn from the current statistics about diversity in large corporations?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Many of them find it rather difficult to manage."
+                },
+                {
+                  "key": "B",
+                  "text": "They have not seen as much diversity as desired."
+                },
+                {
+                  "key": "C",
+                  "text": "Many of them have an increasingly diversified staff."
+                },
+                {
+                  "key": "D",
+                  "text": "They have not quite grasped the concept of diversity."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What is the newly published study focused on?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Initiatives to achieve diversity in large corporations."
+                },
+                {
+                  "key": "B",
+                  "text": "Advantages and disadvantages of a diversified team."
+                },
+                {
+                  "key": "C",
+                  "text": "People's attitudes towards diversity at the workplace."
+                },
+                {
+                  "key": "D",
+                  "text": "Innovative ideas and solutions resulting from diversity."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What do the findings of the new study show?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "People prefer to work with team members similar to themselves."
+                },
+                {
+                  "key": "B",
+                  "text": "Employers attach great importance to their corporations' diversity."
+                },
+                {
+                  "key": "C",
+                  "text": "Employers differ from employees in their perspectives on diversity."
+                },
+                {
+                  "key": "D",
+                  "text": "Doubts about the practicability of diversity are gradually disappearing."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Communication can essentially be divided into two categories: the written and the spoken."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "How the balance is struck between these two forms of communication—the point at which one needs to be exchanged for another—really depends on individual cultures."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Understanding when it's appropriate to exchange one form for another can be a major key to success in international business."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Many cultures place a much greater value on the spoken word than the American working culture does."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "In parts of the Middle East, you'll find spoken word agreements are seen as seriously binding."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "A person's word is linked to their honor, so verbal agreements are seen as important, whereas written contracts are taken as memos of understanding."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "Western working culture tends to place a high value on the written word, and this reaches its highest level of intensity when it comes to contracts."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "In the US, France and Germany, written contracts tend to be seen as something that must be strictly carried out."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "By contrast, other cultures may not see written contracts as quite so binding."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "It can prove a challenge to Western businesses if your business partner wants to renegotiate terms that you thought were already agreed on."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "For example, a Japanese firm may have signed a contract, but they may not feel bound by every detail of it—particularly if circumstances later change."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Such differences in value that different working cultures place on the written word tend to cause many problems when it comes to business relationships."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What is a major key to success in international business according to the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Choosing the best time for signing a business contract."
+                },
+                {
+                  "key": "B",
+                  "text": "Changing one's form of communication from time to time."
+                },
+                {
+                  "key": "C",
+                  "text": "Laying equal stress on written and spoken communication."
+                },
+                {
+                  "key": "D",
+                  "text": "Using different forms of communication appropriately."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What does the passage say about spoken word agreements in some Middle East countries?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are regarded as seriously binding."
+                },
+                {
+                  "key": "B",
+                  "text": "They are seldom honored by business partners."
+                },
+                {
+                  "key": "C",
+                  "text": "They are taken as memos of understanding."
+                },
+                {
+                  "key": "D",
+                  "text": "They are to be confirmed in written form."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What do we learn about the Western working culture?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has reached the highest level of evolution."
+                },
+                {
+                  "key": "B",
+                  "text": "It places a high value on written contracts."
+                },
+                {
+                  "key": "C",
+                  "text": "It regards written contracts as unalterable."
+                },
+                {
+                  "key": "D",
+                  "text": "It has seen a decline in verbal agreements."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "How does a Japanese firm tend to view a written contract?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Its details cannot be renegotiated."
+                },
+                {
+                  "key": "B",
+                  "text": "It has to be carried out to the letter."
+                },
+                {
+                  "key": "C",
+                  "text": "It strengthens business partnerships."
+                },
+                {
+                  "key": "D",
+                  "text": "Its terms may not be strictly binding."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "adult"
+            },
+            {
+              "key": "B",
+              "text": "associated"
+            },
+            {
+              "key": "C",
+              "text": "chew"
+            },
+            {
+              "key": "D",
+              "text": "contains"
+            },
+            {
+              "key": "E",
+              "text": "continue"
+            },
+            {
+              "key": "F",
+              "text": "defense"
+            },
+            {
+              "key": "G",
+              "text": "dental"
+            },
+            {
+              "key": "H",
+              "text": "downward"
+            },
+            {
+              "key": "I",
+              "text": "emotional"
+            },
+            {
+              "key": "J",
+              "text": "implies"
+            },
+            {
+              "key": "K",
+              "text": "mammal"
+            },
+            {
+              "key": "L",
+              "text": "replace"
+            },
+            {
+              "key": "M",
+              "text": "swallow"
+            },
+            {
+              "key": "N",
+              "text": "triggered"
+            },
+            {
+              "key": "O",
+              "text": "underneath"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "You might think of your teeth as tools, like built-in knives and forks, but if they are mere tools, why do they feel pain and wouldn't it be better if they could just {{26}} under any condition?"
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "In spite of our {{27}} discomfort, it turns out there's a good reason our teeth are so sensitive."
+                },
+                {
+                  "id": "r-a-p1-s3",
+                  "en": "Tooth pain is a {{28}} mechanism that ensures when a tooth is being damaged we'll notice and do something about it."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "If we eat something too hot or too cold, or if the tooth is worn down enough where the tissue {{29}} is exposed, all of those things cause pain, and then the pain causes the person not to use that tooth to try to protect it a little bit more."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "So it's really a protective mechanism more than anything else."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "If teeth didn't feel pain, we might {{30}} to use them in situations that damage them, and for humans, damaging {{31}} teeth is a problem because, unlike crocodiles, we can't {{32}} them."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Teeth have three layers, only one of which—the innermost layer of the tooth—can hurt, as that layer of the tooth {{33}} both blood vessels and nerves."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "Pain is the only feeling to which the nerves in that layer respond."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Whereas people with tooth sensitivity may complain, for example, of tooth pain {{34}} by heat or cold, the nerves in the inner layer don't sense temperature."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "Rather, they feel pain, which may be {{35}} with, say, drinking something very cold."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "C"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "G"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "F"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "O"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "E"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "A"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "L"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "D"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "N"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "How to determine if a company is a good fit for you",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "On paper, the job seemed perfect for me: The position was completely in line with my degree, the duties and responsibilities were compatible with my interests, and the office maintained a well-stocked kitchen that would satisfy my every snack desire."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Sounds like my dream job, right?"
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "There was only one small problem: I simply didn't get along with the company culture."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "They favored a more rigid, closed-door, corporate atmosphere, while I would have preferred something more collaborative and open."
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "They were complete clock watchers, while I would have liked a more flexible schedule."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "To put it plainly, we just weren't on the same page."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "When it comes to looking for a new job, you already know that a big part of the interview process involves the company evaluating whether or not you're a good fit for their open role."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "But, it's important to keep in mind that the employer isn't the only one who needs to identify a good match—you should be looking for that same exact thing."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "Company culture can have a big impact on how you feel about your work, so you want to make sure you sign an offer letter with an organization you're truly excited about."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "However, figuring out what a company is like before you actually work there can be a bit of a challenge."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Luckily, there are a few things you can do to determine whether or not a company is a good fit for you—before you ever sign your name on that dotted line."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "First of all, know what you want."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "It's hard to make any decisions when you don't really know what you're looking for."
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "So before you can determine whether you and a specific company would be compatible together, it's important to have a solid handle on what exactly you want from your employer."
+                },
+                {
+                  "id": "r-b-pE-s4",
+                  "en": "Many of us have an easier time identifying the things that we absolutely don't want."
+                },
+                {
+                  "id": "r-b-pE-s5",
+                  "en": "If those are the only things you can think of, don't worry!"
+                },
+                {
+                  "id": "r-b-pE-s6",
+                  "en": "That's still a good place to start."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Start by writing down the things you didn't like about previous employers, as well as the parts you really valued."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "There's no wrong answer here—so from big things to small details, write them all down on your list."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "This will help you immediately identify what you're looking for in an organization, as well as the things you're trying to stay far, far away from."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Make sure to do your research."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "Now comes the part when you put on your detective hat and do a little digging."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "The Internet will be your best friend when you're trying to familiarize yourself with a company's culture before ever walking through their office doors."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "And where exactly should you look for these culture clues?"
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "Start with the most obvious place first: the company's website."
+                },
+                {
+                  "id": "r-b-pG-s6",
+                  "en": "Read through their copy and blog."
+                },
+                {
+                  "id": "r-b-pG-s7",
+                  "en": "Do they use formal, direct language?"
+                },
+                {
+                  "id": "r-b-pG-s8",
+                  "en": "Or is it casual, conversational, and maybe even a little humorous?"
+                },
+                {
+                  "id": "r-b-pG-s9",
+                  "en": "This can be a big indicator of what sort of atmosphere the company is trying to cultivate."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "Next, turn your attention toward their social media outlets."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Are they sharing photos of their team's Thursday afternoon barbeque or Halloween costume contest?"
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Or are their social media accounts strictly reserved for company-related announcements and product launches?"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "An industry review website like Glassdoor is another spot to check in order to find some insider information about what you can expect about a company."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "However, remember to take the reviews you read with a grain of salt—many of them are written by scorned(被鄙视的) employees."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Finally, you can never fail with personal connections."
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Send a quick message to a current or previous company employee on LinkedIn or by email and ask if they would be willing to have a quick conversation with you about the organization in general."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "If you get a yes to your request for a chat, you'll be armed with some pretty powerful and helpful information heading into your interview!"
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Learn more by asking questions."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "You know that part at the end of a job interview when the hiring manager asks if you have any questions, and you just stare across the table blankly with your mouth hanging open?"
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "That's the perfect opportunity to speak up and get your burning company culture questions answered!"
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "So yes, you can definitely ask your interviewer about what it's like to work for that particular organization."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Simple questions like, \"What three words would you use to describe the culture here?\" or \"What's your favorite part about working for this company?\" can reveal a lot about what it's really like behind closed doors."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Prioritize your values."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "What does my dream company culture look like?"
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "Well, I could come and go as I please, as long as I was getting the work done."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "My boss would genuinely listen to and value all of my ideas and suggestions."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "My co-workers would all be friendly with one another, without ever falling into the office gossip trap."
+                },
+                {
+                  "id": "r-b-pL-s6",
+                  "en": "The kitchen would have endless options of pizza and cookies."
+                },
+                {
+                  "id": "r-b-pL-s7",
+                  "en": "Oh, and they'd give me two months of paid vacation with a very generous salary."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "What are my chances of finding all of those things with one employer?"
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "Slim to none—believe me, I've looked."
+                },
+                {
+                  "id": "r-b-pM-s3",
+                  "en": "This is why it's so important to know which aspects of a company's culture you value most."
+                },
+                {
+                  "id": "r-b-pM-s4",
+                  "en": "Is it an open communication style or a flexible schedule?"
+                },
+                {
+                  "id": "r-b-pM-s5",
+                  "en": "Focus on the top spots on your priority list, and ensure a potential employer at least checks those boxes."
+                },
+                {
+                  "id": "r-b-pM-s6",
+                  "en": "Unfortunately, this is reality, you can't have everything you want but a few are certainly achievable."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pN",
+              "label": "N",
+              "sentences": [
+                {
+                  "id": "r-b-pN-s1",
+                  "en": "When you're hunting for a new job, you already know that the employer is trying to decide whether or not you're a good fit for the position."
+                },
+                {
+                  "id": "r-b-pN-s2",
+                  "en": "But you should also look at the process through a similar lens."
+                },
+                {
+                  "id": "r-b-pN-s3",
+                  "en": "You may not be the one conducting the actual interview, but you're still trying to determine whether or not the company is a good fit for you."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pO",
+              "label": "O",
+              "sentences": [
+                {
+                  "id": "r-b-pO-s1",
+                  "en": "Keep these tips in mind to figure out whether you and a potential employer are a perfect match or just a recipe(方案) for disaster."
+                },
+                {
+                  "id": "r-b-pO-s2",
+                  "en": "After all, it's a good thing to know before actually accepting an offer."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Clues about the culture of a company can be found on its website.",
+              "answer": "G"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "It can be difficult to know the real situation in a company until you become part of it.",
+              "answer": "D"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "It is impossible for a job applicant to have every expectation met.",
+              "answer": "M"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Simply by reading its description, the author found the job offered ideal.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Job applicants are advised to make a written list of their likes and dislikes in their previous employment.",
+              "answer": "F"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "At the end of an interview, a job applicant should seize the opportunity to get answers to their urgent questions.",
+              "answer": "K"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "To begin with, job applicants should be clear what they expect from their future employer.",
+              "answer": "E"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Job applicants should read with a critical eye what is written about a company on the website.",
+              "answer": "I"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Job satisfaction has a lot to do with company culture.",
+              "answer": "C"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "A chat with an insider of a company can give job applicants very useful information when they prepare for an interview.",
+              "answer": "J"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Online classes began to be popularized just a few decades ago."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "They are advertised as a way for adults to finish their education and students to learn the material at their own pace—it is far more compatible for people with busy schedules."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "But after being enrolled in an online course last fall semester, I came to realize online classes were merely a means to fulfil course requirements."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "First of all, students lack the desire to learn, and they simply complete their assignments to receive credit for a passing grade rather than genuinely engage with the course material."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "As online courses tend to have more than 100 students, most of the assignments are short and simple."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "They are not designed for students to interact with the material in depth but designed to be graded easily to accommodate such a large number of students."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "Perhaps the biggest disadvantage of taking an online class is the absence of face-to-face interaction between the teacher and their students."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "Live sessions are infrequent and are often scheduled during the middle of the day when students have to attend other classes or work."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "The office hours of the professor may also be during inconvenient times for many students as well."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "Most interaction with the professor has to be through email which is often impersonal."
+                },
+                {
+                  "id": "r-c1-p5-s5",
+                  "en": "It is nearly impossible for students to build a relationship with their professor."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "There is also little interaction amongst students."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "It can be harder for students to create study groups and form relationships with their peers."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "Online classes also require either a computer or laptop and a reliable internet connection."
+                },
+                {
+                  "id": "r-c1-p7-s2",
+                  "en": "Not all students have access to these types of resources, whether it is for financial or other reasons, and some students can be put at a disadvantage."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p8",
+              "sentences": [
+                {
+                  "id": "r-c1-p8-s1",
+                  "en": "Offering online classes certainly helps students who would otherwise not be able to attend classroom sessions."
+                },
+                {
+                  "id": "r-c1-p8-s2",
+                  "en": "However, they fail to provide a genuine education with an emphasis on convenience rather than critical thinking."
+                },
+                {
+                  "id": "r-c1-p8-s3",
+                  "en": "We need restructured online classes in which students can have a learning experience that will actually provide quality education."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What does the author say about students enrolled in online classes?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They can access course materials easily."
+                },
+                {
+                  "key": "B",
+                  "text": "They are unmotivated to learn."
+                },
+                {
+                  "key": "C",
+                  "text": "They can learn at their own pace."
+                },
+                {
+                  "key": "D",
+                  "text": "They rarely fulfil the course requirements."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does the author think of online course assignments?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are made convenient to mark."
+                },
+                {
+                  "key": "B",
+                  "text": "They are meant to facilitate interaction."
+                },
+                {
+                  "key": "C",
+                  "text": "They are based on easily accessible material."
+                },
+                {
+                  "key": "D",
+                  "text": "They are given to accommodate students' needs."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What does the author say is one disadvantage of online classes?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are frequently scheduled at irregular times."
+                },
+                {
+                  "key": "B",
+                  "text": "They make professors' offices much less accessible."
+                },
+                {
+                  "key": "C",
+                  "text": "They tend to increase professors' burden of responding to students' emails."
+                },
+                {
+                  "key": "D",
+                  "text": "They provide little chance for students to build relationships with each other"
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What problem may arise if classes go online?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "More students may find it easy to be absent from them."
+                },
+                {
+                  "key": "B",
+                  "text": "Teachers will worry about poor internet connections."
+                },
+                {
+                  "key": "C",
+                  "text": "Some students may have difficulty attending them."
+                },
+                {
+                  "key": "D",
+                  "text": "Schools with limited resources will be at a disadvantage."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What does the author think constitutes a key part of genuine education?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Acquisition of useful knowledge."
+                },
+                {
+                  "key": "B",
+                  "text": "Training of real-life skills on campus."
+                },
+                {
+                  "key": "C",
+                  "text": "Development of students' personalities."
+                },
+                {
+                  "key": "D",
+                  "text": "Cultivation of analytical thinking ability."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "In the age of the internet, there's no such thing as a private debate."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "But is that bad for science?"
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "Some scientists have had concerns."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "When debates in any sector move beyond the halls of universities and government agencies, there's potential for information to be used incorrectly, leading to public confusion; yet, open debate can also promote communication between the scientific community and the public."
+                },
+                {
+                  "id": "r-c2-p1-s5",
+                  "en": "Recent open debates on scientific research, health, and policy have aroused greater public attention and encouraged more diverse voices."
+                },
+                {
+                  "id": "r-c2-p1-s6",
+                  "en": "If this trend spurs scientists to agree more quickly about the best solutions to our problems—and at the same time helps the public observe the process of scientific discourse more clearly—then this is good for everyone, including scientists."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "A recent debate published in The New York Times discussed the question of how quickly medicine should be developed and produced."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "Issues such as safety of the product and perception of the public were examined and considered."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "But some experts worried that such public speculation might lead people to believe that disagreement about the details meant a lack of adequate scientific consensus over the safety and efficiency of modern-day medicine."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "The anxiety seems misplaced."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Gone are the days of going to a conference and debating scientific issues, and that's good because those gatherings were not diverse enough and excluded many important voices."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "These days, the public can access debates about science regardless of where they take place."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "For many scientists, public debate is a new frontier and it may feel like a place with few restraints or rules."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "But rather than avoiding such conversations, let the debates be transparent and vigorous, wherever they are held."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "If the public is to understand that science is an honorably self-correcting process, the idea that science is a fixed set of facts in a textbook needs to be dismissed."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "With the validity of science coming under attack, there's a need for scientific debates to be perceived as open and true to life."
+                },
+                {
+                  "id": "r-c2-p4-s5",
+                  "en": "Let everyone see the noisy, messy deliberations that advance science and lead to decisions that benefit us all."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the author think open debate can do?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Help the public to better understand science."
+                },
+                {
+                  "key": "B",
+                  "text": "Clear up confusion in the scientific community."
+                },
+                {
+                  "key": "C",
+                  "text": "Settle disputes between universities and government agencies."
+                },
+                {
+                  "key": "D",
+                  "text": "Prevent information from being used incorrectly by the public."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "Why did a recent debate published in The New York Times arouse concerns among experts?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It might hinder the progress in medical research."
+                },
+                {
+                  "key": "B",
+                  "text": "It might breed public distrust in modern medicine."
+                },
+                {
+                  "key": "C",
+                  "text": "It might add to the difficulty of getting research funds."
+                },
+                {
+                  "key": "D",
+                  "text": "It might prevent medical scientists reaching consensus."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "Why does the author say some experts' anxiety seems misplaced?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Debating scientific issues at a conference is now old-fashioned."
+                },
+                {
+                  "key": "B",
+                  "text": "Diverse topics can be debated by both scientists and the public."
+                },
+                {
+                  "key": "C",
+                  "text": "Debates about science are accessible to the public anyway."
+                },
+                {
+                  "key": "D",
+                  "text": "Scientists can voice their opinions whatever way they like."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What does the author suggest scientists do about public debate?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Have more discussions about it."
+                },
+                {
+                  "key": "B",
+                  "text": "Embrace it with open arms."
+                },
+                {
+                  "key": "C",
+                  "text": "Formulate new rules for it."
+                },
+                {
+                  "key": "D",
+                  "text": "Restrain it to a rational degree."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What does the author say about science in the last paragraph?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is transmitted through textbooks."
+                },
+                {
+                  "key": "B",
+                  "text": "It is what proves valid and true to life."
+                },
+                {
+                  "key": "C",
+                  "text": "It is a dynamic and self-improving process."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a collection of facts and established rules."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

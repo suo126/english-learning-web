@@ -1,0 +1,2422 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2025-06-1",
+  "examType": "cet4",
+  "title": "2025年6月英语四级真题 · 第 1 套",
+  "year": 2025,
+  "month": 6,
+  "setNumber": 1,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2025年6月",
+    "第1套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose your university is seeking students’ opinions on the necessity of making College Chinese a compulsory course. You are now to write an essay to express your view. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Everything changed for 7-year-old Tariq when he slapped some butter on an ear of corn."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "He knew it tasted good, but butter made it better."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "His passion for produce got him a position as South Dakota's official Corn Ambassador."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Tariq's profession of love for his favorite vegetable earned him the name \"the Corn Kid\"."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "This was after his online interview attracted millions of views and was made into a song."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "South Dakota is one of the top corn producers in America."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "The corn provides nourishment across the globe."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "Tariq said, \"Not everyone has to like corn, but everyone should definitely try it, especially with butter.\""
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "Tariq and his family were invited to South Dakota to attend the honorary ceremony at the state's Corn Palace."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "Officials wanted to highlight South Dakota's two largest industries: tourism and agriculture."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "Tariq couldn't believe his eyes when he saw the palace made of corn."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "How did Tariq make corn taste better?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By slapping some butter on it."
+                },
+                {
+                  "key": "B",
+                  "text": "By enhancing its nourishment."
+                },
+                {
+                  "key": "C",
+                  "text": "By growing it in South Dakota."
+                },
+                {
+                  "key": "D",
+                  "text": "By cooking it in vegetable oil."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "Why were Tariq and his family invited to South Dakota?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To introduce their corn to tourists."
+                },
+                {
+                  "key": "B",
+                  "text": "To attend an honorary ceremony."
+                },
+                {
+                  "key": "C",
+                  "text": "To share experience with other corn growers."
+                },
+                {
+                  "key": "D",
+                  "text": "To exhibit their corn at the state's Corn Palace."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Two arrests were announced Thursday."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "The arrests were in connection with a string of mail thefts from U.S."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "Postal Service's collection boxes in Marion County and for the possession of a stolen postal key, according to the Department of Justice."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "Jordan Jax and Tarod Goodman, both 23, were arrested after evidence gathered in an investigation showed the pair stole mail on multiple occasions using a postal key, according to a news release."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "Jax and Goodman stole mail for around four months."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Investigators reviewed videos of the collection boxes; the video showed the two men loading the stolen mail into Jax's vehicle."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Investigators were also able to recover the key that was used to open the collection boxes."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Jax and Goodman each face up to five years in federal prison in the mail thefts and up to ten years for possession of the postal key."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What did Jordan Jax and Tarod Goodman do according to a news release?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Stole mail several times."
+                },
+                {
+                  "key": "B",
+                  "text": "Forged postal keys illegally."
+                },
+                {
+                  "key": "C",
+                  "text": "Attacked postmen on multiple occasions."
+                },
+                {
+                  "key": "D",
+                  "text": "Broke a number of postal collection boxes."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What do Jordan Jax and Tarod Goodman face?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A sentence for life."
+                },
+                {
+                  "key": "B",
+                  "text": "Loss of all their possessions."
+                },
+                {
+                  "key": "C",
+                  "text": "Twenty-three years' hard labor."
+                },
+                {
+                  "key": "D",
+                  "text": "Up to fifteen years in prison."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Can fast-fashion be sustainable?"
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "Researchers think yes."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "Identifying why the fast-fashion business model creates waste and determining whether regulators can establish incentives for consumers and manufacturers are steps to reduce waste."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "Recently, the clothing industry has come under attack for creating a waste problem with serious environmental consequences."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "In the absence of environmentally and economically feasible recycling options, fast-fashion manufacturers pump out low-quality clothes produced in high volumes that are worn only a few times and then discarded."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "The researchers put forth policy contributions, ranging from sustainable disposal of leftover stock to production tax to incentivize both manufacturers and consumers to be more waste conscious."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "In order to devise effective policies to curb the environmental impact of the clothing industry, it is important to identify the source of the problem in the supply chain."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "Manufacturers, consumers, and regulatory bodies can then take an informed approach to recognize the environmental impact of fast-fashion and to design an ecosystem to reduce waste, incentivize innovation, and create new business models to manage waste."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "Why has the clothing industry come under attack?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It escapes regulation and misleads consumers."
+                },
+                {
+                  "key": "B",
+                  "text": "It ignores economically feasible recycling options."
+                },
+                {
+                  "key": "C",
+                  "text": "It creates waste and severely impacts the environment."
+                },
+                {
+                  "key": "D",
+                  "text": "It produces clothes affordable only to a tiny minority."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "Why did the researchers put forth such policies as production tax?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To cut consumers' expenses in buying quality clothes."
+                },
+                {
+                  "key": "B",
+                  "text": "To enable the whole fast-fashion industry to be sustainable."
+                },
+                {
+                  "key": "C",
+                  "text": "To incentivize manufacturers to be more consumer-friendly."
+                },
+                {
+                  "key": "D",
+                  "text": "To urge manufacturers and consumers to reduce waste."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What should be done first to eliminate the harm caused by the clothing industry?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Recognizing the impact on consumers."
+                },
+                {
+                  "key": "B",
+                  "text": "Identifying the source of the problem."
+                },
+                {
+                  "key": "C",
+                  "text": "Abandoning the current business model."
+                },
+                {
+                  "key": "D",
+                  "text": "Establishing powerful regulatory bodies."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Hey Mary, you seem to be very much annoyed.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "What happened?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "Rush hour in this city is killing me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Ah, yes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "Rush hour is terrible, especially in the morning between 8 and 9.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "But what else can you expect in a city this big?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "Well, I think the local government could help improve things.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "I mean, getting rid of rush hour may be impossible, but it could be made more tolerable, don't you think?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "Um… but I'm not sure how.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "Well, for example, the subway system could have air conditioning.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "I know many cities in the world have air conditioning in their subway, so why can't we?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "It gets so hot in the summer.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "I can hardly breathe down there.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "And add to that the rush-hour crowds with strangers packed close together in the subway carriages, the whole thing is just horrible.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "Ah, yes, you are completely right.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "The trains here are too old.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "The government should definitely invest in new ones with air conditioning.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "I guess I'm fortunate I take the bus instead.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "Oh, that's much better.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Yeah, it's more convenient.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Bus No. 36 goes straight from my house to the office.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "It's a 30-minute ride and I don't have to make any changes.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "That sounds nice.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "I tell you, my current commute is killing me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "Maybe I should move closer to the office.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "Well, I know a great housing agent.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "I found the flat I'm living in now through him.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "And I love it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "Hmm, could you send me his number, please?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "Sure thing.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s31",
+                  "en": "Just tell him exactly what you are looking for and I'm sure he will find something good.",
+                  "speaker": "M"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "Why is the woman complaining?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The city's rush-hour traffic is intolerable."
+                },
+                {
+                  "key": "B",
+                  "text": "She cannot avoid rush-hour traffic."
+                },
+                {
+                  "key": "C",
+                  "text": "The local government is inefficient."
+                },
+                {
+                  "key": "D",
+                  "text": "The city is too big to move around easily."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What does the woman suggest doing?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Upgrading subway carriages."
+                },
+                {
+                  "key": "B",
+                  "text": "Increasing the number of bus routes."
+                },
+                {
+                  "key": "C",
+                  "text": "Air conditioning the city's subway."
+                },
+                {
+                  "key": "D",
+                  "text": "Learning from other big cities."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What do we learn about the man from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He suffers from rush-hour crowding too."
+                },
+                {
+                  "key": "B",
+                  "text": "He is fortunate to live very near to work."
+                },
+                {
+                  "key": "C",
+                  "text": "He takes a half-hour bus ride to work."
+                },
+                {
+                  "key": "D",
+                  "text": "He is going to move closer to his office."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does the woman ask the man to do at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Recommend to her a good house near his office."
+                },
+                {
+                  "key": "B",
+                  "text": "Send her his housing agent's telephone number."
+                },
+                {
+                  "key": "C",
+                  "text": "Tell her exactly what kind of property to look for."
+                },
+                {
+                  "key": "D",
+                  "text": "Make sure the agent finds something good for her."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "Did you hear about Johnny?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "No.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "Why?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "Is he okay?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "He had some plastic surgery done.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "What?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "Why?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "Do you remember he had a scar on his face?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "Yes, of course.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "He always had that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "I've known him since primary school, and I always remember him having that on his cheek.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "Well, he had it fixed.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "Fixed?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "What do you mean?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "You can't fix a scar.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "You know what I mean?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s17",
+                  "en": "He had an operation done on it, plastic surgery, in order to cover it and make it less noticeable.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s18",
+                  "en": "Oh, well, that's ridiculous, isn't it?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s19",
+                  "en": "It was noticeable, sure.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s20",
+                  "en": "But it wasn't an ugly scar.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s21",
+                  "en": "It never occurred to me that he should have it taken care of like that.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s22",
+                  "en": "I agree.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s23",
+                  "en": "I can understand some scars and physical defects can be ugly and distracting, but not Johnny's.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s24",
+                  "en": "In fact, I thought it added character… like it gave him a certain uniqueness.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s25",
+                  "en": "He must have felt differently though.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s26",
+                  "en": "He must have felt self-conscious and insecure, perhaps.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s27",
+                  "en": "No, no, that's not the reason.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s28",
+                  "en": "He was totally fine with his scar.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s29",
+                  "en": "As you said, he had had it for most of his life.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s30",
+                  "en": "Then why did he have the operation?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s31",
+                  "en": "Because his girlfriend wanted him to.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s32",
+                  "en": "What?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s33",
+                  "en": "That's so superficial and selfish of her.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s34",
+                  "en": "If Johnny's girlfriend doesn't like him for who he is, then she does not deserve to be his girlfriend.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s35",
+                  "en": "You are right.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s36",
+                  "en": "So he is insane to give in to her like that.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s37",
+                  "en": "But when I told him, he said he loves her and would just do what she wants him to.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s38",
+                  "en": "What a fool he is.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What does the man say about Johnny?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He was remembered for the scar on his cheek."
+                },
+                {
+                  "key": "B",
+                  "text": "He received a heart operation a few days ago."
+                },
+                {
+                  "key": "C",
+                  "text": "He used to wear a sad face in school."
+                },
+                {
+                  "key": "D",
+                  "text": "He had some plastic surgery done."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "What does the woman find puzzling?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The man's deep sympathy for Johnny."
+                },
+                {
+                  "key": "B",
+                  "text": "The man's use of the expression 'fixed'."
+                },
+                {
+                  "key": "C",
+                  "text": "The man's covering up of what happened."
+                },
+                {
+                  "key": "D",
+                  "text": "The man's good memory of his childhood."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What did the man think of Johnny's scar?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It gave him a noticeable smartness."
+                },
+                {
+                  "key": "B",
+                  "text": "It made him appear even more manly."
+                },
+                {
+                  "key": "C",
+                  "text": "It seemed to give him a certain uniqueness."
+                },
+                {
+                  "key": "D",
+                  "text": "It seemed to make up for his physical defects."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "How could we describe the speakers' attitude towards Johnny's girlfriend?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Liberal."
+                },
+                {
+                  "key": "B",
+                  "text": "Hostile."
+                },
+                {
+                  "key": "C",
+                  "text": "Indifferent."
+                },
+                {
+                  "key": "D",
+                  "text": "Critical."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Talking is unique to humans."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "An animal might make 10 different sounds, but an adult human knows more than 20,000 words."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "Additionally, we're the only animal that expresses thoughts in full sentences."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "Researchers don't think language was invented; instead, they think it evolved."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "How did talking evolve?"
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "There are two main theories."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "The first theory is that language started with people making different sounds, mostly imitating the things around them, like animal calls, nature sounds, and the sounds of tools."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "Perhaps they made the sound of wind to comment on the weather or imitated the sound of a bird to tell a friend that there was a bird nearby."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Then over hundreds of thousands of years, those sounds turned into words that people began to learn as part of their language."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "At some point, people started stringing the words together to form sentences."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "The other main theory, which is more recent, is that people started off by gesturing—pointing at things with their hands and imitating actions using their bodies."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "Eventually these gestures turned into a full sign language."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "This theory guesses that after developing sign languages, people eventually started making sounds along with their gestures."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "At some point, they switched to mostly making sounds that became words instead of just using their bodies."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "The reason they switched to making sounds, the theory goes, is that talking out loud lets you communicate with someone even when you can't see them."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "How did language come into being according to researchers?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Through deliberation."
+                },
+                {
+                  "key": "B",
+                  "text": "Through evolution."
+                },
+                {
+                  "key": "C",
+                  "text": "Through invention."
+                },
+                {
+                  "key": "D",
+                  "text": "Through collaboration."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "How did language start according to the first theory?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "With people imitating sounds around them."
+                },
+                {
+                  "key": "B",
+                  "text": "With people interacting with animals close by."
+                },
+                {
+                  "key": "C",
+                  "text": "With people showing each other things nearby."
+                },
+                {
+                  "key": "D",
+                  "text": "With people trying to string sounds together."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "Why did people switch from gesturing to making sounds according to the more recent theory?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Making sounds can free one's hands for doing other things."
+                },
+                {
+                  "key": "B",
+                  "text": "Making sounds proves markedly easier than sign languages."
+                },
+                {
+                  "key": "C",
+                  "text": "Making sounds enables one to express their ideas more explicitly."
+                },
+                {
+                  "key": "D",
+                  "text": "Making sounds helps one communicate with people they can't see."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "Is it a good idea to display luxury brands and other signals of status?"
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "It depends on the situation."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "Studies have shown that people who appear to be wealthy tend to be considered more intelligent, disciplined, and competent than those who do not."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "But new research found that people believe someone who shows off their social status cares more about benefiting themselves than helping others."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "This means people are less willing to collaborate with them."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "Modesty may be key when cooperation is essential, but the researchers also found that in some cases, status signaling has advantages."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "Experiments showed that participants were less likely to choose someone who signals their wealth or status to join a group seeking cooperative members."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "But participants were more likely to choose that person when they're looking for a competitive team member."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "These findings suggest that people should change how they present themselves depending on their social goal."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "This is the era of social media."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "People can easily share their wealth and status to large audiences, but they need to consider the consequences."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "Posting about luxury purchases and expensive vacations online may help you to persuade others and frighten competitors, but it could also signal to potential friends or future employers that you are unlikely to think about the needs of others."
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "This makes things tricky for people who may want to impress others while also demonstrating that they are a team player."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "How would people describe someone who shows off their social status according to new research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Well disciplined."
+                },
+                {
+                  "key": "B",
+                  "text": "Quite confident."
+                },
+                {
+                  "key": "C",
+                  "text": "Somewhat selfish."
+                },
+                {
+                  "key": "D",
+                  "text": "Highly intelligent."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "When were participants more likely to choose someone who signaled their wealth or status?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "When they wanted to have a competitive team member."
+                },
+                {
+                  "key": "B",
+                  "text": "When they were looking for a cooperative workmate."
+                },
+                {
+                  "key": "C",
+                  "text": "When they found collaboration essential to them."
+                },
+                {
+                  "key": "D",
+                  "text": "When they were seeking someone to help them."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What should people do when sharing their wealth and status online?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Avoid frightening competitors."
+                },
+                {
+                  "key": "B",
+                  "text": "Make clear their social goal."
+                },
+                {
+                  "key": "C",
+                  "text": "Adopt persuasive strategies."
+                },
+                {
+                  "key": "D",
+                  "text": "Consider the consequences."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "Human fascination with animals goes back as far as humans do."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "Of the oldest cave paintings discovered, some are up to 40,000 years old, and there are more images of animals than humans."
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "At some point, humans began to capture and hold animals."
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "The first-known collections were held by royalty and were not open to the public."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "In Egypt, researchers have found buildings from around 3500 B.C., containing the remains of animals, including elephants, which were not native to Egypt."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "But life wasn't easy for these animals."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "They probably had short lives, and their remains show evidence of severe injuries."
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "The first public exhibit of animals may have been created by Egypt's Queen Hatshepsut around 1480 B.C."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "Researchers think the zoo was started with animals brought home from a far-off land known as Punt."
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "It's unclear why the Queen built the zoo, but it might have been to show off her wealth and power."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Early zoos are found all over the world."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "In China, Emperor Wenwang is said to have built a \"Garden of Intelligence\" around 1060 B.C."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "It included deer, birds, and many fish."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "In England, King Henry I set up a collection of animals in about 1110 as part of the royal estate."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "His collection included tigers and lions."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "This collection eventually moved to the Tower of London in 1235."
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "The collection stayed at that location for 600 years."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What can we see in the oldest cave paintings?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Much evidence of humans capturing animals."
+                },
+                {
+                  "key": "B",
+                  "text": "More images of animals than humans."
+                },
+                {
+                  "key": "C",
+                  "text": "Fewer images of buildings than animals."
+                },
+                {
+                  "key": "D",
+                  "text": "Little proof of human fascination with animals."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What do we learn about the first-known collections of animals?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They were open to the public."
+                },
+                {
+                  "key": "B",
+                  "text": "They were primarily native."
+                },
+                {
+                  "key": "C",
+                  "text": "They were kept by royalty."
+                },
+                {
+                  "key": "D",
+                  "text": "They were hardly injured."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What might be the reason the Egyptian Queen created the zoo?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To enable the public to watch animals close by."
+                },
+                {
+                  "key": "B",
+                  "text": "To introduce to Egyptians animals from Punt."
+                },
+                {
+                  "key": "C",
+                  "text": "To protect the endangered animals."
+                },
+                {
+                  "key": "D",
+                  "text": "To show off her riches and power."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What do we learn about King Henry I's collection of animals in England?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It was part of the royal estate."
+                },
+                {
+                  "key": "B",
+                  "text": "It was a shelter for wild animals."
+                },
+                {
+                  "key": "C",
+                  "text": "It was the kingdom's best-equipped zoo."
+                },
+                {
+                  "key": "D",
+                  "text": "It was the first public exhibit of animals."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "accepted"
+            },
+            {
+              "key": "B",
+              "text": "audiences"
+            },
+            {
+              "key": "C",
+              "text": "building"
+            },
+            {
+              "key": "D",
+              "text": "complex"
+            },
+            {
+              "key": "E",
+              "text": "constitutes"
+            },
+            {
+              "key": "F",
+              "text": "deputies"
+            },
+            {
+              "key": "G",
+              "text": "previously"
+            },
+            {
+              "key": "H",
+              "text": "revolving"
+            },
+            {
+              "key": "I",
+              "text": "samples"
+            },
+            {
+              "key": "J",
+              "text": "selected"
+            },
+            {
+              "key": "K",
+              "text": "solemn"
+            },
+            {
+              "key": "L",
+              "text": "struggle"
+            },
+            {
+              "key": "M",
+              "text": "suddenly"
+            },
+            {
+              "key": "N",
+              "text": "understand"
+            },
+            {
+              "key": "O",
+              "text": "vary"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Psychologists have long been interested in how we construct our identities and the sorts of strategies that we use to present ourselves in society."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "New findings suggest that the kinds of {{26}} and strategic self-presentation behaviour we see in adults appear at a much younger age than {{27}} known."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "Research shows that a child's awareness of social standing comes from adults."
+                },
+                {
+                  "id": "r-a-p2-s2",
+                  "en": "Like grown-ups, kids want to be {{28}} by those they admire."
+                },
+                {
+                  "id": "r-a-p2-s3",
+                  "en": "Interactive experiences may provide opportunities for children to learn about what {{29}} a desirable reputation and the kinds of strategies that are effective for {{30}} a good reputation in their social environment."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "Five-year-olds aren't just aware of their reputations, they also behave strategically to alter their outward image."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "They will {{31}} their behaviour in order to appear moral or socially good in the eyes of key observers."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "While we know that adults use a large variety of attributes to manage and create impressions, we don't yet know whether children {{32}} and use the fact that different attributes are valuable at different times to different {{33}} ."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "It's important for us to further consider where in this process children succeed in controlling their reputation and where they {{34}} ."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "A question to think about is, \"What happens even earlier than age five?\""
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "Children don't just show up to the first day of kindergarten and have the idea of reputation pop {{35}} into existence."
+                },
+                {
+                  "id": "r-a-p4-s3",
+                  "en": "The logical question to ask is, \"What happens even earlier?\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "D"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "G"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "A"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "E"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "C"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "O"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "N"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "B"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "L"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "M"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Getting young minds into design",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "Recently, a leading design federation in the UK warned that the UK could face a creative skills shortage, after the latest figures revealed a drop of almost 10 percent in students studying Design and Technology."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "These figures showed that the number of pupils that sat exams in Design and Technology fell 10 percent from 204,788 to 185,279 last year."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "Chief executive John Kampfner of the Creative Industries Federation thinks that this drop in figures has worrying implications for the skills pipeline in Britain's hugely successful arts and creative industries."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "He said, \"We already have skills shortages in many jobs such as animation(动画制作) and special effects.\""
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "He added: \"Engineering, which requires a similar mix of creative and technical skills, also has recruitment problems.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Many other designers and architects have expressed concern over the future supply of home-grown talent for UK firms, and industry bodies have pointed out that there has been a lack of roots-level support."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "However, if these designers had visited the Design Museum shop in London earlier this year their fears may have been eased."
+                },
+                {
+                  "id": "r-b-pC-s3",
+                  "en": "With £10 to spend, they could have bought a fascinating children's toy called \"Dazzle Racer\"."
+                },
+                {
+                  "id": "r-b-pC-s4",
+                  "en": "An automotive cylinder(圆柱体), it included a wind-up, elastic(有弹性的)-band-powered mechanism, minimal parts, all 100 percent recycled, and lots of stickers."
+                },
+                {
+                  "id": "r-b-pC-s5",
+                  "en": "It was good fun, simple, eye-catching and very original."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Well, you'd expect the Design Museum to commission and make some interesting items, but this one was different."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "Designed by a group of six Year 9 and Year 10 boys from Finchley Catholic High School, the toy was the winning entry in the museum's 2015 Design Ventura competition, which brings the business of design to life for students aged 13 to 16 by challenging them to develop a new creative, sustainable and commercially feasible product for the Design Museum shop and attracts hundreds of entries nationwide."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "\"We did Design Ventura in my previous school,\" says Liam Hourican, Finchley Catholic High School's design technology curriculum leader."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "\"Then when I changed schools four years ago, I introduced it here because it helps to develop so many skills.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "The theme for last year's competition was \"Move\", and Hourican began with three groups working in lunch breaks and after school before selecting the group with the most innovative idea."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "Each participating school may submit just one proposal."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "\"It's the taking part and doing the work which is important,\" he says."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "\"And I never dreamt we'd win.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Catherine Ritman Smith, head of learning at the Design Museum, is expecting around 10,000 participants aged 13 to 16 to take part this year and says that the project—funded by Deutsche Bank as part of its youth engagement programme Born To Be—is the biggest event in the museum's calendar."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "\"We started Design Ventura with around 800 young people in 2010 and it has grown steadily since,\" she says."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "\"Teachers like it because the skills are all transferable and it helps to validate the value of design as a subject,\" she explains, telling me that nearly 600 schools have taken part so far."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "So how does the competition work?"
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "A single-word theme is announced in the summer."
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "This year it is \"Change\"."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "Schools work with groups to produce imaginative design ideas for a product in simple materials that could sell for £10 in the Design Museum shop."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "Participating schools then register by November and eventually submit their design idea."
+                },
+                {
+                  "id": "r-b-pH-s6",
+                  "en": "Along the way there is training and support for teachers and tutoring for students from designers."
+                },
+                {
+                  "id": "r-b-pH-s7",
+                  "en": "An additional bonus is when the winners see their design on sale in the spring of the following year."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Hourican and his pupils have happy memories of spending a whole day at the museum, having been selected as one of 10 shortlisted schools to present their idea to a panel of judges, including designer Jasper Conran."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Then they worked with the Kin Design Studio in Shoreditch, met designers at their school and attended a lunch with Deutsche Bank employees."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "The students helped to make decisions and there were plenty of discussions—they changed the product's name, for example."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "\"One of the really useful things about this competition,\" says Hourican, \"is that there's a commercial element because the product is going on sale for real and the boys had to learn about budgeting and marketing, as well as designing their game.\""
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "Profits go to charity."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "\"The winning team chooses where it wants the profits to go,\" says Ritman Smith."
+                },
+                {
+                  "id": "r-b-pJ-s4",
+                  "en": "\"The Finchley Catholic High School product raised about £1,000 for Great Ormond Street Hospital.\""
+                },
+                {
+                  "id": "r-b-pJ-s5",
+                  "en": "Winning entries in past years have included a make-your-own cloth kit called Dove Bunting and a threefold, wallet-sized travel game with goals at each end, called Badoiiing."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "It costs the schools nothing to participate in Design Ventura; the professional designers provide their services for free."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "Among them are architect Asif Khan, a Design Museum trustee who has worked as designer-in-residence at the museum, helping emerging architects."
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "He has recently been commissioned to design the new Museum of London building in Smithfield."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "Another is television presenter and interior designer Naomi Cleaver, who is one of the competition's judges."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "\"I'm very keen to encourage young people,\" she says, observing that design brings together other subjects such as literature, art, history, geography and science."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "\"Now that design education is limited in the curriculum, I'm all in favour of competitions such as Design Ventura, which helps to bring the standard curriculum to life,\" says Cleaver."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "\"And the judging day is terrific fun."
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "Some of these students are very imaginative."
+                },
+                {
+                  "id": "r-b-pL-s6",
+                  "en": "One group presented their idea in the form of a puppet show and we see some marvelous demonstration models."
+                },
+                {
+                  "id": "r-b-pL-s7",
+                  "en": "I'm always impressed by the levels of confidence and the support the students get from their teachers.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pM",
+              "label": "M",
+              "sentences": [
+                {
+                  "id": "r-b-pM-s1",
+                  "en": "Ritman Smith adds: \"Design technology has become a tricky subject to make a case for, and we've heard of departments closing in some schools."
+                },
+                {
+                  "id": "r-b-pM-s2",
+                  "en": "We find that if pupils take part in Design Ventura in Year Nine it can be the trigger which leads them to opt for it at General Certificate of Secondary Education, so we are helping to keep alive something which is crucial to industry and entrepreneurship.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "During the course of preparing for Design Ventura, teachers receive training and support while students get tutoring from designers.",
+              "answer": "H"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "A visit to the Design Museum shop in London can reduce the designers' fears about the future supply of talents educated in Britain.",
+              "answer": "C"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "One of Design Ventura's judges says the competition adds vigour to the standard curriculum in schools.",
+              "answer": "L"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Enrollment in Design and Technology decreased by nearly ten percent last year in the UK.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "Participation of ninth graders in Design Ventura can motivate them to choose design technology as their subject.",
+              "answer": "M"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Design Ventura is welcomed by teachers because it helps to prove the worth of design as a school subject.",
+              "answer": "G"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "The schools don't have to pay anything to take part in the Design Ventura competition.",
+              "answer": "K"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "Participants in Design Ventura are challenged to create sustainable and marketable products.",
+              "answer": "D"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "Students benefit from Design Ventura because they can learn about budgeting and marketing in addition to game design.",
+              "answer": "J"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "According to an officer of the Creative Industries Federation, there is difficulty now in recruiting engineers in the UK.",
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "New research suggests that pandas may be at risk of dying out because they are too comfortable."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Experts say too much happiness can stop the bears from searching for new mates."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Environmentalists have long believed that building roads or homes near the bears may threaten their survival by \"reducing or fragmenting their natural: habitats\", The Times reported."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "But the new research suggests that a \"modest degree of discomfort and fragmentation\" may actually help preserve panda populations."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "The research was conducted by scientists from Michigan State University."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "It concluded that pandas fail to wander off in search of new mates if they find their habitat too comfortable, resulting in a lack of vital genetic diversity."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "For their study—outlined in a paper in the journal Conservation Biology—the team looked at genetic diversity and spread among a Chinese panda population."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "The ideal level of perfectly livable habitat was found to be only 80% of an area, with the remainder either too harsh or too affected by human activity."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "The experts concluded that pandas should ideally \"be happy enough to thrive, but not so content that they don't want to move around and find new mates\"."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p6",
+              "sentences": [
+                {
+                  "id": "r-c1-p6-s1",
+                  "en": "Their conclusions about what The Guardian described as this \"sweet spot\" are in line with the so-called Goldilocks principle: that there can be just the right amount of something."
+                },
+                {
+                  "id": "r-c1-p6-s2",
+                  "en": "The concept has been applied to a wide range of disciplines, from developmental psychology to economics and engineering."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p7",
+              "sentences": [
+                {
+                  "id": "r-c1-p7-s1",
+                  "en": "Claudio Sillero, a professor of conservation biology at Oxford University, told the newspaper that the new findings could have implications beyond panda conservation."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p8",
+              "sentences": [
+                {
+                  "id": "r-c1-p8-s1",
+                  "en": "\"Most large animals that eat meat live in increasingly fragmented landscapes,\" said Sillero, who was not involved in the research."
+                },
+                {
+                  "id": "r-c1-p8-s2",
+                  "en": "\"It may well be that the messy nature of their relationship with human efforts induces more animals to scatter or travel further, and might result in greater genetic connectivity and enhanced population persistence.\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p9",
+              "sentences": [
+                {
+                  "id": "r-c1-p9-s1",
+                  "en": "The most recent count of pandas found that there were more than 1,800 left in the wild, putting them on the list of vulnerable, but not endangered, species."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn from new research about pandas?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are losing habitat due to the building of roads and houses."
+                },
+                {
+                  "key": "B",
+                  "text": "They have stopped seeking new mates for reproduction."
+                },
+                {
+                  "key": "C",
+                  "text": "They may not adapt to the fragmentation of their habitat."
+                },
+                {
+                  "key": "D",
+                  "text": "They may cease to exist as a result of enjoying too good a life."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What can we conclude from the new research by scientists at Michigan State University?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Environmentalists' long-time belief regarding panda conservation may be misleading."
+                },
+                {
+                  "key": "B",
+                  "text": "Housing development near pandas' homes may threaten their survival."
+                },
+                {
+                  "key": "C",
+                  "text": "Pandas' natural habitats are becoming less suitable for reproduction."
+                },
+                {
+                  "key": "D",
+                  "text": "The increased panda population is attributed to the fragmentation of their habitat."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What is the experts' conclusion regarding pandas?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is urgent to provide an ideal habitat for them to thrive."
+                },
+                {
+                  "key": "B",
+                  "text": "It is very important to preserve their genetic diversity."
+                },
+                {
+                  "key": "C",
+                  "text": "Their chances of finding new mates have a lot to do with their habitat."
+                },
+                {
+                  "key": "D",
+                  "text": "Their environment for survival has been continuously worsening."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "What can we infer from the passage about the Goldilocks principle?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It needs to be confirmed by more studies on pandas."
+                },
+                {
+                  "key": "B",
+                  "text": "It applies to the preservation of pandas too."
+                },
+                {
+                  "key": "C",
+                  "text": "It has implications for future panda research."
+                },
+                {
+                  "key": "D",
+                  "text": "It can be used to locate the right spot for pandas."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What can the new findings do according to Professor Sillero?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Help discover new ways for the conservation of pandas."
+                },
+                {
+                  "key": "B",
+                  "text": "Help remove pandas from the list of endangered species."
+                },
+                {
+                  "key": "C",
+                  "text": "Shed light on the conservation of most large meat-eating animals."
+                },
+                {
+                  "key": "D",
+                  "text": "Show the complexity of interactions between humans and animals."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "With those born with natural talents, it feels as if they excel without really trying."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "But what about those of us who don't have a natural talent?"
+                },
+                {
+                  "id": "r-c2-p1-s3",
+                  "en": "We've been told all our lives that if you work hard, you too can succeed."
+                },
+                {
+                  "id": "r-c2-p1-s4",
+                  "en": "But with the release of Angela Duckworth's Grit, we are given a new key to success."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "\"As much as talent counts, effort counts twice,\" says Duckworth in Grit."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "She introduces a new concept that talent may be overrated, and if you want real success, what you need is grit, the perfect combination of passion and persistence."
+                },
+                {
+                  "id": "r-c2-p2-s3",
+                  "en": "Even if you have natural talent, it's nothing without grit."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Duckworth says grit is the difference between success and failure."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "A person who has grit is more likely to succeed than a person who does not."
+                },
+                {
+                  "id": "r-c2-p3-s3",
+                  "en": "When we think about attaining success—whether it's landing that job or learning that new skill—our thoughts are immediately burdened by all the things we must first learn."
+                },
+                {
+                  "id": "r-c2-p3-s4",
+                  "en": "If you want that new job, you have to learn the job skills, then the interview skills, then the dress part—and you must be perfect at all of them."
+                },
+                {
+                  "id": "r-c2-p3-s5",
+                  "en": "Grit is different because it tells us that perfection isn't the goal."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Grit lifts the unreasonable expectations off our shoulders."
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Grit tells us that the door is open wider than we first thought possible."
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "Grit allows us to redefine our goals."
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "Think about it: what's something you've always wanted to do, but gave up because you \"don't have the skills for it\"?"
+                },
+                {
+                  "id": "r-c2-p4-s5",
+                  "en": "What's something you love but aren't good at?"
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "The real workings of grit are to have sustainable passion and continue to try."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Effort means more than your natural ability."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "Even if you haven't mastered a skill, grit tells you that you can still succeed if you can transform your passion into action."
+                },
+                {
+                  "id": "r-c2-p5-s4",
+                  "en": "In a way, Duckworth is giving new hope to people who have shut the doors on their dreams."
+                },
+                {
+                  "id": "r-c2-p5-s5",
+                  "en": "She is saying it is possible that you can accomplish anything."
+                },
+                {
+                  "id": "r-c2-p5-s6",
+                  "en": "If at first you fail, then try one more time with grit."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What does the passage say about people born with natural talents?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They seem to outdo others without hard work."
+                },
+                {
+                  "key": "B",
+                  "text": "They appear to know all the secrets to success."
+                },
+                {
+                  "key": "C",
+                  "text": "They feel it only too logical to succeed."
+                },
+                {
+                  "key": "D",
+                  "text": "They are bound to excel effortlessly."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What does Duckworth say about talent?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is a new concept much too overrated."
+                },
+                {
+                  "key": "B",
+                  "text": "It proves necessary for big achievements."
+                },
+                {
+                  "key": "C",
+                  "text": "It plays a lesser role in one's success."
+                },
+                {
+                  "key": "D",
+                  "text": "It is a guarantee for real success in life."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What does the passage say about people thinking of attaining success?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They are puzzled how to present their best to the employer."
+                },
+                {
+                  "key": "B",
+                  "text": "They are burdened by their expectation of perfection."
+                },
+                {
+                  "key": "C",
+                  "text": "They will try hard to land a job that fits their skills best."
+                },
+                {
+                  "key": "D",
+                  "text": "They will find themselves lacking in all the skills they need."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "How does the author think grit can be helpful to us?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It allows us to know what we are good at."
+                },
+                {
+                  "key": "B",
+                  "text": "It opens our eyes to new opportunities."
+                },
+                {
+                  "key": "C",
+                  "text": "It focuses our attention on what we do."
+                },
+                {
+                  "key": "D",
+                  "text": "It lets us reconsider the goals to achieve."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What message does Duckworth try to convey in her book Grit?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "We should perfect ourselves to ensure success."
+                },
+                {
+                  "key": "B",
+                  "text": "We should stay persistent even in face of failures."
+                },
+                {
+                  "key": "C",
+                  "text": "We can never master a skill without constant practice."
+                },
+                {
+                  "key": "D",
+                  "text": "We can never expect to reach our goals without passion."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "被誉为“杂交水稻(hybrid rice)之父”的袁隆平和他的科研团队克服重重困难,研发出了一种超级杂交水稻。这项技术获得了举世公认的巨大成功。通过这项技术的应用,水稻抗旱抗病能力更强,能适应不同的气候和土壤条件,产量可提高20-30%。超级杂交水稻营养丰富,口感更佳。目前,这项技术已经在许多国家得到广泛应用,为全球粮食安全做出了重大贡献。"
+    }
+  }
+}

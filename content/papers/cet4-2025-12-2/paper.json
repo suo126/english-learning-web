@@ -1,0 +1,2438 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cet4-2025-12-2",
+  "examType": "cet4",
+  "title": "2025年12月英语四级真题 · 第 2 套",
+  "year": 2025,
+  "month": 12,
+  "setNumber": 2,
+  "difficulty": "medium",
+  "tags": [
+    "真题",
+    "2025年12月",
+    "第2套"
+  ],
+  "parts": {
+    "writing": {
+      "id": "part1-writing",
+      "title": "Part I Writing",
+      "directions": "Suppose it is proposed that all university students should be required to learn academic writing. You are now to write a response by stating what you think of the proposal. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "timeLimitMinutes": 30,
+      "minWords": 120,
+      "maxWords": 180
+    },
+    "listening": {
+      "title": "Part II Listening Comprehension",
+      "timeLimitMinutes": 25,
+      "audioFile": "audio.mp3",
+      "units": [
+        {
+          "id": "l-sec-a-1",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 1",
+          "title": "News Report 1",
+          "directions": "Questions 1 and 2 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-1-s1",
+                  "en": "Customs and Border Protection officials are seeing a rise in people illegally bringing eggs from Mexico into border states, such as Texas."
+                },
+                {
+                  "id": "l-sec-a-1-s2",
+                  "en": "The U.S. average price for a dozen large eggs last month hit $4.25."
+                },
+                {
+                  "id": "l-sec-a-1-s3",
+                  "en": "That's more than double their $1.78 price in December, 2023."
+                },
+                {
+                  "id": "l-sec-a-1-s4",
+                  "en": "Meanwhile, 30 eggs in Mexico sell for just $3.4."
+                },
+                {
+                  "id": "l-sec-a-1-s5",
+                  "en": "Those bringing eggs into the U.S. risk fines of up to $10,000."
+                },
+                {
+                  "id": "l-sec-a-1-s6",
+                  "en": "But officials say they usually seize and destroy the eggs."
+                },
+                {
+                  "id": "l-sec-a-1-s7",
+                  "en": "They also impose a $300 penalty."
+                },
+                {
+                  "id": "l-sec-a-1-s8",
+                  "en": "The Department of Agriculture banned eggs from Mexico in 2012."
+                },
+                {
+                  "id": "l-sec-a-1-s9",
+                  "en": "This was due to the risk of bird flu."
+                },
+                {
+                  "id": "l-sec-a-1-s10",
+                  "en": "Officials said most people arriving at international borders with eggs are truthful about their purchases."
+                },
+                {
+                  "id": "l-sec-a-1-s11",
+                  "en": "They simply don't know bringing eggs is not allowed."
+                },
+                {
+                  "id": "l-sec-a-1-s12",
+                  "en": "\"Generally, the items are declared during the first inspection."
+                },
+                {
+                  "id": "l-sec-a-1-s13",
+                  "en": "Then the person can abandon the eggs without consequence,\" a Customs and Border Protection spokesperson said."
+                },
+                {
+                  "id": "l-sec-a-1-s14",
+                  "en": "Even so, there have been a very small number of cases recently when authorities discovered eggs during further inspections."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "prompt": "What do we learn from the news report about the egg price in the U.S.?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has gone up sharply."
+                },
+                {
+                  "key": "B",
+                  "text": "It has been fluctuating."
+                },
+                {
+                  "key": "C",
+                  "text": "It has risen because of bird flu."
+                },
+                {
+                  "key": "D",
+                  "text": "It has been consumers' concern."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "prompt": "What does the news report say about most people arriving at American borders with eggs?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They don't want to abandon their eggs."
+                },
+                {
+                  "key": "B",
+                  "text": "They don't know they will be heavily fined."
+                },
+                {
+                  "key": "C",
+                  "text": "They don't know they are forbidden to bring eggs."
+                },
+                {
+                  "key": "D",
+                  "text": "They don't declare their eggs during the inspection."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-2",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 2",
+          "title": "News Report 2",
+          "directions": "Questions 3 and 4 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-2-s1",
+                  "en": "Nettie's House, a restaurant in America, has been hit with criticism after announcing on the website that children under the age of 10 are no longer welcome."
+                },
+                {
+                  "id": "l-sec-a-2-s2",
+                  "en": "Among the reasons given for the decision, the restaurant cited \"noise levels, lack of space for high chairs, cleaning up crazy messes, and the liability of kids running around the restaurant\"."
+                },
+                {
+                  "id": "l-sec-a-2-s3",
+                  "en": "They decided that it was time to take control."
+                },
+                {
+                  "id": "l-sec-a-2-s4",
+                  "en": "The decision wasn't made lightly, but some recent events pushed them to implement this new policy."
+                },
+                {
+                  "id": "l-sec-a-2-s5",
+                  "en": "Responding to the post, one person commented that \"It is messed up beyond another level."
+                },
+                {
+                  "id": "l-sec-a-2-s6",
+                  "en": "Children are children."
+                },
+                {
+                  "id": "l-sec-a-2-s7",
+                  "en": "Mums are tired and don't have time to cook."
+                },
+                {
+                  "id": "l-sec-a-2-s8",
+                  "en": "Not welcoming children under 10 is a complete slap in the face to families.\""
+                },
+                {
+                  "id": "l-sec-a-2-s9",
+                  "en": "He felt so disappointed in the establishment."
+                },
+                {
+                  "id": "l-sec-a-2-s10",
+                  "en": "There are others, however, who showed support for the restaurant's decision."
+                },
+                {
+                  "id": "l-sec-a-2-s11",
+                  "en": "They said it has the right to implement any rules it wants."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q3",
+              "number": 3,
+              "prompt": "What do we learn from the news report about the restaurant Nettie's House?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is no longer critical of younger customers."
+                },
+                {
+                  "key": "B",
+                  "text": "It has banned kids under 10 from dining there."
+                },
+                {
+                  "key": "C",
+                  "text": "It is no longer as noisy and crowded as before."
+                },
+                {
+                  "key": "D",
+                  "text": "It has implemented a decision to expand business."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "prompt": "What do supporters say in response to the restaurant's new policy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is fully aware of frequent customers' feelings."
+                },
+                {
+                  "key": "B",
+                  "text": "It caters to the tastes of different customers."
+                },
+                {
+                  "key": "C",
+                  "text": "It is entitled to adopt any rules it wants."
+                },
+                {
+                  "key": "D",
+                  "text": "It should announce its decisions online."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-a-3",
+          "section": "section_a",
+          "sectionLabel": "Section A · 短篇新闻 3",
+          "title": "News Report 3",
+          "directions": "Questions 5 to 7 are based on the news report you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-a-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-a-3-s1",
+                  "en": "Security officers were searching a suburb in Australia where an adult snake was believed to be wandering after the discovery of a huge, \"freshly shed\" snake skin."
+                },
+                {
+                  "id": "l-sec-a-3-s2",
+                  "en": "The skin was found at a construction site, and the government wrote to residents to warn them."
+                },
+                {
+                  "id": "l-sec-a-3-s3",
+                  "en": "They were told to observe and, if possible, photograph the animal."
+                },
+                {
+                  "id": "l-sec-a-3-s4",
+                  "en": "If it was moving, watch where it went."
+                },
+                {
+                  "id": "l-sec-a-3-s5",
+                  "en": "It was recommended not to make contact with the animal."
+                },
+                {
+                  "id": "l-sec-a-3-s6",
+                  "en": "The type of snake was determined to be one of the world's largest snake species."
+                },
+                {
+                  "id": "l-sec-a-3-s7",
+                  "en": "It is not poisonous, but can still attack and kill its victims."
+                },
+                {
+                  "id": "l-sec-a-3-s8",
+                  "en": "This type of snake is classified as a threat to humans, especially small children, as well as pets."
+                },
+                {
+                  "id": "l-sec-a-3-s9",
+                  "en": "They may carry viruses that are fatal to native snakes, which do not have resistance."
+                },
+                {
+                  "id": "l-sec-a-3-s10",
+                  "en": "If officers found the snake, they would employ a licensed snake catcher to catch it and transport it to a specialist animal doctor, the government said."
+                },
+                {
+                  "id": "l-sec-a-3-s11",
+                  "en": "If caught, the snake would be examined to determine where it came from, how long it had been in the area, what it had been eating, whether it was carrying any diseases of concern and whether it had produced babies."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "prompt": "What does the report say security officers were searching for?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A missing pet."
+                },
+                {
+                  "key": "B",
+                  "text": "A grown-up snake."
+                },
+                {
+                  "key": "C",
+                  "text": "A huge animal skin."
+                },
+                {
+                  "key": "D",
+                  "text": "A snake specialist."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "prompt": "Where does the report say the discovery was made?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "In a government office."
+                },
+                {
+                  "key": "B",
+                  "text": "In a deserted house."
+                },
+                {
+                  "key": "C",
+                  "text": "At a local zoo."
+                },
+                {
+                  "key": "D",
+                  "text": "At a construction site."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "prompt": "What did the government say would be done if security officers found what they were searching for?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Figuring out where it came from."
+                },
+                {
+                  "key": "B",
+                  "text": "Curing it of any possible diseases."
+                },
+                {
+                  "key": "C",
+                  "text": "Protecting its babies against harm."
+                },
+                {
+                  "key": "D",
+                  "text": "Determining how to catch it safely."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-1",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 1",
+          "title": "Conversation 1",
+          "directions": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-1-s1",
+                  "en": "Poor Hannah!",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s2",
+                  "en": "Why?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s3",
+                  "en": "What happened?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s4",
+                  "en": "Didn't you hear?",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s5",
+                  "en": "She won a TV competition and became a millionaire overnight.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s6",
+                  "en": "No way.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s7",
+                  "en": "That's incredible.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s8",
+                  "en": "Are you kidding?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s9",
+                  "en": "No, I'm serious.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s10",
+                  "en": "I swear it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s11",
+                  "en": "She went on a TV show where they quiz on general knowledge, and she won first prize.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s12",
+                  "en": "Wow.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s13",
+                  "en": "That's so lucky of her.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s14",
+                  "en": "How much did she win?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s15",
+                  "en": "I'm not sure of the exact figure, but it's a few million Euros, maybe five million Euros after tax.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s16",
+                  "en": "I can't believe it.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s17",
+                  "en": "You're really not joking, are you?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s18",
+                  "en": "Honestly, look at my face.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s19",
+                  "en": "Our friend Hannah won a ton of money.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s20",
+                  "en": "Unbelievable.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s21",
+                  "en": "Then why were you saying \"poor Hannah\"?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s22",
+                  "en": "Well, it turns out that she's spent it all already.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s23",
+                  "en": "Five million Euros?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s24",
+                  "en": "How is that even possible?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s25",
+                  "en": "She bought a house for herself and her husband, a house for her parents, and then a house for each of her four brothers and sisters.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s26",
+                  "en": "And then she bought her husband a ridiculously expensive sports car.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s27",
+                  "en": "Wow.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s28",
+                  "en": "Are they all happy?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s29",
+                  "en": "Because that's what matters, isn't it?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s30",
+                  "en": "I know for a fact Hannah isn't.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s31",
+                  "en": "You see, she was planning to quit the job she hates and retire early.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s32",
+                  "en": "But now that she ran out of money, she can't.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s33",
+                  "en": "Basically, she miscalculated how fast she was burning through the money, and she's now full of regret.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s34",
+                  "en": "Why don't they sell that flashy new car?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-1-s35",
+                  "en": "She wants to, but her husband refuses to get rid of it.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-1-s36",
+                  "en": "He says the car is the best thing that has ever happened to him, and if she sells it, he will divorce her.",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q8",
+              "number": 8,
+              "prompt": "Why does the woman say she swears it?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The man doesn't agree Hannah is poor."
+                },
+                {
+                  "key": "B",
+                  "text": "The man doesn't believe what she says."
+                },
+                {
+                  "key": "C",
+                  "text": "The man doesn't think she can be a millionaire."
+                },
+                {
+                  "key": "D",
+                  "text": "The man doesn't consider her to be trustworthy."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q9",
+              "number": 9,
+              "prompt": "What do we learn about Hannah from the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She no longer has any money left."
+                },
+                {
+                  "key": "B",
+                  "text": "She has been betrayed by her family."
+                },
+                {
+                  "key": "C",
+                  "text": "She can no longer hold on to her job."
+                },
+                {
+                  "key": "D",
+                  "text": "She has been robbed of 5 million Euros."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "prompt": "What does the man think really matters to people?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Fortune."
+                },
+                {
+                  "key": "B",
+                  "text": "Family."
+                },
+                {
+                  "key": "C",
+                  "text": "Harmony."
+                },
+                {
+                  "key": "D",
+                  "text": "Happiness."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "prompt": "What does Hannah's husband say he'll do if she sells the new car?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Divorce her."
+                },
+                {
+                  "key": "B",
+                  "text": "Leave home."
+                },
+                {
+                  "key": "C",
+                  "text": "Buy her a more expensive model."
+                },
+                {
+                  "key": "D",
+                  "text": "Let the best thing happen to them."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-b-2",
+          "section": "section_b",
+          "sectionLabel": "Section B · 长对话 2",
+          "title": "Conversation 2",
+          "directions": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-b-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-b-2-s1",
+                  "en": "If you have time right now, I think we need to sit down and discuss what exactly we are going to do for Jake's education next year.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s2",
+                  "en": "I've been thinking it over, and I'd like to send him to Westwood Elementary.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s3",
+                  "en": "You mean that boarding school?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s4",
+                  "en": "I thought we agreed that we would not be sending him away at such a young age.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s5",
+                  "en": "I admit that their academic record is very strong with many outstanding awards for achievements in Science and Math, but he is just not mature enough to live on his own at this point.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s6",
+                  "en": "What about enrolling him in Lakeview School?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s7",
+                  "en": "They do have a great outdoor campus where he could finally learn all those outdoor sports you have been wanting him to try.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s8",
+                  "en": "With so much greenery and fresh air, I think his current breathing problems would probably disappear.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s9",
+                  "en": "They did just open, though, so I don't think I feel comfortable having our son in the first class of a brand-new school.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s10",
+                  "en": "Yeah, the classrooms would probably smell like paint, making the air in the school all stuffy.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s11",
+                  "en": "What about our local school then?",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s12",
+                  "en": "They have a wonderful arts program that would really challenge Jake in terms of creativity and imagination.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s13",
+                  "en": "Being practically next door, one of us could take him to school every day before going to work.",
+                  "speaker": "M"
+                },
+                {
+                  "id": "l-sec-b-2-s14",
+                  "en": "I don't know.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s15",
+                  "en": "They have a reputation of being overly strict with the students, not to mention the overwhelming amount of homework they assign, which would lead to a lot of pressure for Jake and me.",
+                  "speaker": "W"
+                },
+                {
+                  "id": "l-sec-b-2-s16",
+                  "en": "What if we send him to the place near your mother's house?",
+                  "speaker": "W"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q12",
+              "number": 12,
+              "prompt": "What does the man say about Jake?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "He is not outstanding in Science and Math."
+                },
+                {
+                  "key": "B",
+                  "text": "He does not have a strong academic record."
+                },
+                {
+                  "key": "C",
+                  "text": "He is not yet mature enough to live on his own."
+                },
+                {
+                  "key": "D",
+                  "text": "He does not like Westwood Elementary School."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q13",
+              "number": 13,
+              "prompt": "Why does the woman feel uncomfortable about sending Jake to Lakeview School?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is too far away."
+                },
+                {
+                  "key": "B",
+                  "text": "It is newly opened."
+                },
+                {
+                  "key": "C",
+                  "text": "It lacks outdoor sports facilities."
+                },
+                {
+                  "key": "D",
+                  "text": "It has too few first-class teachers."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "prompt": "What does the man say about their local school?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has a beautiful campus."
+                },
+                {
+                  "key": "B",
+                  "text": "It is within walking distance."
+                },
+                {
+                  "key": "C",
+                  "text": "It has a wonderful arts program."
+                },
+                {
+                  "key": "D",
+                  "text": "It is helpful to Jake's breathing problems."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "prompt": "What does the woman suggest at the end of the conversation?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Asking Jake which school he himself prefers to enroll in."
+                },
+                {
+                  "key": "B",
+                  "text": "Thinking twice about what is best for Jake's education next year."
+                },
+                {
+                  "key": "C",
+                  "text": "Consulting her mother about which school Jake is to attend."
+                },
+                {
+                  "key": "D",
+                  "text": "Sending Jake to the school near the home of the man's mother."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-1",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 1",
+          "title": "Passage 1",
+          "directions": "Questions 16 to 18 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-1-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-1-s1",
+                  "en": "Analytical decision-making is a decision-making approach where a manager makes important business decisions only with solid data."
+                },
+                {
+                  "id": "l-sec-c-1-s2",
+                  "en": "This style contrasts with more instinctive leadership styles where managers make many decisions using instinct or opinion."
+                },
+                {
+                  "id": "l-sec-c-1-s3",
+                  "en": "While analytical decision-makers benefit from a deliberate, thoughtful approach, this style also has some shortcomings."
+                },
+                {
+                  "id": "l-sec-c-1-s4",
+                  "en": "A key flaw with analytical decision-making is that it takes time."
+                },
+                {
+                  "id": "l-sec-c-1-s5",
+                  "en": "While this approach is beneficial when you have the time and the decision is important, it is problematic when time is crucial."
+                },
+                {
+                  "id": "l-sec-c-1-s6",
+                  "en": "Analytical decision-makers struggle with deadlines and a sense of urgency with decisions."
+                },
+                {
+                  "id": "l-sec-c-1-s7",
+                  "en": "In situations where you need more timely action, decisions based on some information and instinct may work better."
+                },
+                {
+                  "id": "l-sec-c-1-s8",
+                  "en": "The desire to be right is a major driver of analytical decision-making."
+                },
+                {
+                  "id": "l-sec-c-1-s9",
+                  "en": "Leaders who use this style don't want to make mistakes."
+                },
+                {
+                  "id": "l-sec-c-1-s10",
+                  "en": "This commitment, one right way of thinking or doing things, hinders the manager's flexibility."
+                },
+                {
+                  "id": "l-sec-c-1-s11",
+                  "en": "Inflexibility causes you to ignore or avoid listening to the thoughts and ideas of others."
+                },
+                {
+                  "id": "l-sec-c-1-s12",
+                  "en": "You only want to utilize hard data or facts."
+                },
+                {
+                  "id": "l-sec-c-1-s13",
+                  "en": "Despite its restrictions, analytical decision-making does have several key strengths."
+                },
+                {
+                  "id": "l-sec-c-1-s14",
+                  "en": "By relying on facts and data, you minimize your potential for a wrong decision."
+                },
+                {
+                  "id": "l-sec-c-1-s15",
+                  "en": "You also get away from the habit of making guesses or following instincts."
+                },
+                {
+                  "id": "l-sec-c-1-s16",
+                  "en": "Database technology enables business leaders to look to hard evidence in analyzing target markets and promotional strategies, rather than making assumptions or guesses on what works."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q16",
+              "number": 16,
+              "prompt": "What does the passage say is a major flaw of analytical decision-making?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is time consuming."
+                },
+                {
+                  "key": "B",
+                  "text": "It is unfit for crucial issues."
+                },
+                {
+                  "key": "C",
+                  "text": "It relies too much on solid data."
+                },
+                {
+                  "key": "D",
+                  "text": "It dulls a leader's sense of urgency."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q17",
+              "number": 17,
+              "prompt": "What does a leader tend to do when they are committed to analytical decision-making?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Depend on digital technology."
+                },
+                {
+                  "key": "B",
+                  "text": "Make assumptions and guesses."
+                },
+                {
+                  "key": "C",
+                  "text": "Ignore others' thoughts and ideas."
+                },
+                {
+                  "key": "D",
+                  "text": "Lay emphasis on thinking flexibly."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "prompt": "What is a key strength of analytical decision-making?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Maximizing the advantage of available resources."
+                },
+                {
+                  "key": "B",
+                  "text": "Minimizing the possibility of a wrong decision."
+                },
+                {
+                  "key": "C",
+                  "text": "Discovering new potential markets."
+                },
+                {
+                  "key": "D",
+                  "text": "Perfecting promotional strategies."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-2",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 2",
+          "title": "Passage 2",
+          "directions": "Questions 19 to 21 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-2-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-2-s1",
+                  "en": "What is the secret to living past 100?"
+                },
+                {
+                  "id": "l-sec-c-2-s2",
+                  "en": "Playing the piano is among the things the world's oldest person believes has contributed to her long life."
+                },
+                {
+                  "id": "l-sec-c-2-s3",
+                  "en": "Branyas Morera is now 115 years and 320 days old."
+                },
+                {
+                  "id": "l-sec-c-2-s4",
+                  "en": "That means she's been alive longer than any other living individual."
+                },
+                {
+                  "id": "l-sec-c-2-s5",
+                  "en": "Branyas was born in the United States on April 4th, 1907."
+                },
+                {
+                  "id": "l-sec-c-2-s6",
+                  "en": "But her family moved to Spain, where they were originally from, when she was a young child."
+                },
+                {
+                  "id": "l-sec-c-2-s7",
+                  "en": "She has lived there ever since."
+                },
+                {
+                  "id": "l-sec-c-2-s8",
+                  "en": "The 115-year-old is active on social media, regularly sharing aspects of her life."
+                },
+                {
+                  "id": "l-sec-c-2-s9",
+                  "en": "She also shares some of her secrets to living so long."
+                },
+                {
+                  "id": "l-sec-c-2-s10",
+                  "en": "These include playing the piano from a young age."
+                },
+                {
+                  "id": "l-sec-c-2-s11",
+                  "en": "Unfortunately, she had to give up the practice seven years ago at 108."
+                },
+                {
+                  "id": "l-sec-c-2-s12",
+                  "en": "Her other secrets for living a long life?"
+                },
+                {
+                  "id": "l-sec-c-2-s13",
+                  "en": "She led an active lifestyle until her later years, but has never followed a specific diet."
+                },
+                {
+                  "id": "l-sec-c-2-s14",
+                  "en": "\"Many people ask me what diet I follow to live so many years,\" Branyas wrote."
+                },
+                {
+                  "id": "l-sec-c-2-s15",
+                  "en": "\"I have always eaten little, but everything, and I have never followed any plan.\""
+                },
+                {
+                  "id": "l-sec-c-2-s16",
+                  "en": "But she does eat yogurt every day, which she said has \"an infinite number of positive properties\" for the body."
+                },
+                {
+                  "id": "l-sec-c-2-s17",
+                  "en": "She has also said that the secret to a long life is \"knowing how to choose\" what to forget."
+                },
+                {
+                  "id": "l-sec-c-2-s18",
+                  "en": "\"Life would be impossible if we remembered everything,\" she said."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "prompt": "What do we learn about Branyas Morera?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "She is one of the world's best-known pianists."
+                },
+                {
+                  "key": "B",
+                  "text": "She celebrated her 110th birthday this April."
+                },
+                {
+                  "key": "C",
+                  "text": "She moved to the U.S. at a young age."
+                },
+                {
+                  "key": "D",
+                  "text": "She is the world's oldest individual."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "prompt": "What is one of Branyas Morera's secrets to living a long life?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Being always active on social media."
+                },
+                {
+                  "key": "B",
+                  "text": "Doing regular and vigorous exercise."
+                },
+                {
+                  "key": "C",
+                  "text": "Playing the piano from a young age."
+                },
+                {
+                  "key": "D",
+                  "text": "Following a specific diet every day."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "prompt": "What does Branyas Morera think also contributes to a long life?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Eating as little as one can possibly manage."
+                },
+                {
+                  "key": "B",
+                  "text": "Having the ability to forget things selectively."
+                },
+                {
+                  "key": "C",
+                  "text": "Figuring out the positive properties of each food item."
+                },
+                {
+                  "key": "D",
+                  "text": "Knowing how to remember major events in one's life."
+                }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "id": "l-sec-c-3",
+          "section": "section_c",
+          "sectionLabel": "Section C · 听力篇章 3",
+          "title": "Passage 3",
+          "directions": "Questions 22 to 25 are based on the passage you have just heard.",
+          "transcript": [
+            {
+              "id": "l-sec-c-3-p1",
+              "sentences": [
+                {
+                  "id": "l-sec-c-3-s1",
+                  "en": "It's the first day of school, and your teacher tells you to find a seat in the classroom."
+                },
+                {
+                  "id": "l-sec-c-3-s2",
+                  "en": "Where do you sit?"
+                },
+                {
+                  "id": "l-sec-c-3-s3",
+                  "en": "Does it matter?"
+                },
+                {
+                  "id": "l-sec-c-3-s4",
+                  "en": "Yes."
+                },
+                {
+                  "id": "l-sec-c-3-s5",
+                  "en": "It does matter where you sit in your classroom, so choose and choose carefully."
+                },
+                {
+                  "id": "l-sec-c-3-s6",
+                  "en": "Studies report that where you sit in the classroom can impact your ability to learn and the way your teacher perceives you."
+                },
+                {
+                  "id": "l-sec-c-3-s7",
+                  "en": "Guess what else?"
+                },
+                {
+                  "id": "l-sec-c-3-s8",
+                  "en": "Your grade."
+                },
+                {
+                  "id": "l-sec-c-3-s9",
+                  "en": "Then what is the best seat in the classroom?"
+                },
+                {
+                  "id": "l-sec-c-3-s10",
+                  "en": "In one study, students who sat in the front and center of the classroom received a higher grade average and scored higher on tests than those sitting towards the back of the classroom."
+                },
+                {
+                  "id": "l-sec-c-3-s11",
+                  "en": "Get this."
+                },
+                {
+                  "id": "l-sec-c-3-s12",
+                  "en": "Students sitting in the middle of the classroom also outscored students sitting behind them."
+                },
+                {
+                  "id": "l-sec-c-3-s13",
+                  "en": "This study gathered that students had a clearer vision of the blackboard and were able to focus more attention on the instructor."
+                },
+                {
+                  "id": "l-sec-c-3-s14",
+                  "en": "By sitting front and center, students were able to hear better too."
+                },
+                {
+                  "id": "l-sec-c-3-s15",
+                  "en": "The instructors said that they also formed a better connection with the students who sat in front."
+                },
+                {
+                  "id": "l-sec-c-3-s16",
+                  "en": "Perhaps the connection is made because of eye contact and visibility and more interaction."
+                },
+                {
+                  "id": "l-sec-c-3-s17",
+                  "en": "But when you sit in the front row, you may be called on more by your teacher, mainly due to the fact that you are easier to see."
+                },
+                {
+                  "id": "l-sec-c-3-s18",
+                  "en": "So for students who are not prepared and for those who are extremely shy, the attention could cause some unwanted stress."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q22",
+              "number": 22,
+              "prompt": "What is of great importance to students according to the speaker?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The ability to learn."
+                },
+                {
+                  "key": "B",
+                  "text": "The first day of school."
+                },
+                {
+                  "key": "C",
+                  "text": "How teachers perceive them."
+                },
+                {
+                  "key": "D",
+                  "text": "Where they sit in the classroom."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q23",
+              "number": 23,
+              "prompt": "What did one study find about students seated in the middle of the classroom?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They often received close attention from the instructors."
+                },
+                {
+                  "key": "B",
+                  "text": "They obtained the highest grade average in their class."
+                },
+                {
+                  "key": "C",
+                  "text": "They actually wanted a clear vision of the blackboard."
+                },
+                {
+                  "key": "D",
+                  "text": "They scored higher than students sitting behind them."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "prompt": "What can eye contact, visibility and more interaction probably bring about?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A higher grade average among all students of a class."
+                },
+                {
+                  "key": "B",
+                  "text": "A better connection between instructors and students."
+                },
+                {
+                  "key": "C",
+                  "text": "A stronger support for a student-centered teaching approach."
+                },
+                {
+                  "key": "D",
+                  "text": "A more favorable atmosphere for effective classroom learning."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q25",
+              "number": 25,
+              "prompt": "What do we learn about extremely shy students sitting in the front row of the classroom?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They may experience some unwanted stress."
+                },
+                {
+                  "key": "B",
+                  "text": "They may try hard to show their preparedness."
+                },
+                {
+                  "key": "C",
+                  "text": "They may receive extra attention from the instructor."
+                },
+                {
+                  "key": "D",
+                  "text": "They may feel helpless when called on by the instructor."
+                }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Part III Reading Comprehension",
+      "timeLimitMinutes": 40,
+      "units": [
+        {
+          "id": "r-sec-a",
+          "type": "banked_cloze",
+          "sectionLabel": "Section A · 选词填空",
+          "title": "Banked Cloze",
+          "directions": "Fill in each blank (26–35) with one word from the word bank below.",
+          "wordBank": [
+            {
+              "key": "A",
+              "text": "actually"
+            },
+            {
+              "key": "B",
+              "text": "consequently"
+            },
+            {
+              "key": "C",
+              "text": "contributing"
+            },
+            {
+              "key": "D",
+              "text": "fair"
+            },
+            {
+              "key": "E",
+              "text": "feels"
+            },
+            {
+              "key": "F",
+              "text": "manageable"
+            },
+            {
+              "key": "G",
+              "text": "mends"
+            },
+            {
+              "key": "H",
+              "text": "observed"
+            },
+            {
+              "key": "I",
+              "text": "phase"
+            },
+            {
+              "key": "J",
+              "text": "plotting"
+            },
+            {
+              "key": "K",
+              "text": "quality"
+            },
+            {
+              "key": "L",
+              "text": "recently"
+            },
+            {
+              "key": "M",
+              "text": "taxing"
+            },
+            {
+              "key": "N",
+              "text": "tends"
+            },
+            {
+              "key": "O",
+              "text": "yielded"
+            }
+          ],
+          "paragraphs": [
+            {
+              "id": "r-a-p1",
+              "sentences": [
+                {
+                  "id": "r-a-p1-s1",
+                  "en": "Some music inspires you to move your feet, some inspires you to get out there and change the world."
+                },
+                {
+                  "id": "r-a-p1-s2",
+                  "en": "In any case, it's {{26}} to say that music moves people in special ways."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p2",
+              "sentences": [
+                {
+                  "id": "r-a-p2-s1",
+                  "en": "If you're especially into a piece of music, your brain does something called Autonomous Sensory Meridian Response (ASMR), which {{27}} to you like a sting in your brain."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p3",
+              "sentences": [
+                {
+                  "id": "r-a-p3-s1",
+                  "en": "It turns out that ASMR is pretty special."
+                },
+                {
+                  "id": "r-a-p3-s2",
+                  "en": "According to a {{28}} published study in The Journal of Prevention of Alzheimer's Disease, the part of your brain responsible for ASMR doesn't get lost to Alzheimer's."
+                },
+                {
+                  "id": "r-a-p3-s3",
+                  "en": "Alzheimer's {{29}} to put people into layers of confusion, and the study confirms that music can sometimes {{30}} lift people out of the Alzheimer's haze and bring them back to (at least a likeness of) normality … if only for a short while."
+                },
+                {
+                  "id": "r-a-p3-s4",
+                  "en": "ASMR is powerful stuff!"
+                }
+              ]
+            },
+            {
+              "id": "r-a-p4",
+              "sentences": [
+                {
+                  "id": "r-a-p4-s1",
+                  "en": "This phenomenon has been {{31}} several times but rarely studied properly."
+                },
+                {
+                  "id": "r-a-p4-s2",
+                  "en": "One of the most famous examples of this is the story of 92-year-old Henry Dryer, who comes out of dementia(痴呆) while listening to songs from his youth."
+                }
+              ]
+            },
+            {
+              "id": "r-a-p5",
+              "sentences": [
+                {
+                  "id": "r-a-p5-s1",
+                  "en": "Jeff Anderson, associate professor in Radiology at the University of Utah and {{32}} author on the study, says \"In our society, the diagnoses of dementia are {{33}} resources to the maximum."
+                },
+                {
+                  "id": "r-a-p5-s2",
+                  "en": "No one says playing music will be a cure for Alzheimer's disease, but it might make the symptoms more {{34}} , decrease the cost of care and improve a patient's {{35}} of life.\""
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q26",
+              "number": 26,
+              "answer": "D"
+            },
+            {
+              "id": "q27",
+              "number": 27,
+              "answer": "E"
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "answer": "L"
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "answer": "N"
+            },
+            {
+              "id": "q30",
+              "number": 30,
+              "answer": "A"
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "answer": "H"
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "answer": "C"
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "answer": "M"
+            },
+            {
+              "id": "q34",
+              "number": 34,
+              "answer": "F"
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "answer": "K"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-b",
+          "type": "long_reading",
+          "sectionLabel": "Section B · 长篇阅读（段落匹配）",
+          "title": "Can playing video games help you get a better job?",
+          "directions": "Match each statement (36–45) to the paragraph that contains the corresponding information.",
+          "paragraphs": [
+            {
+              "id": "r-b-pA",
+              "label": "A",
+              "sentences": [
+                {
+                  "id": "r-b-pA-s1",
+                  "en": "The gaming industry is larger than films and music combined, yet few of us are likely to list our achievements in playing computer games as work experience in our résumé."
+                },
+                {
+                  "id": "r-b-pA-s2",
+                  "en": "But why not?"
+                },
+                {
+                  "id": "r-b-pA-s3",
+                  "en": "Businesses are waking up to the skills gamers can bring to the workplace."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pB",
+              "label": "B",
+              "sentences": [
+                {
+                  "id": "r-b-pB-s1",
+                  "en": "One start-up is convinced that the skills learned by playing games — hard-won through years of training and battle — can be applied to real-life work situations."
+                },
+                {
+                  "id": "r-b-pB-s2",
+                  "en": "And Game Academy reckons its belief is backed up by hard data."
+                },
+                {
+                  "id": "r-b-pB-s3",
+                  "en": "Do you enjoy unusual puzzle games like Portal, or tower defence games like Defense Grid?"
+                },
+                {
+                  "id": "r-b-pB-s4",
+                  "en": "The team has found that IT workers play those more than average."
+                },
+                {
+                  "id": "r-b-pB-s5",
+                  "en": "But if you prefer Civilization, Total War, or X-Com, where strategy and resource management are key, then you might have more in common with managers."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pC",
+              "label": "C",
+              "sentences": [
+                {
+                  "id": "r-b-pC-s1",
+                  "en": "Game Academy's idea is simple: analyse gamers' habits from their online gaming profile, and offer courses in valuable skills that reflect their aptitudes — skills they can practise and refine in-game."
+                },
+                {
+                  "id": "r-b-pC-s2",
+                  "en": "And there is already a growing acceptance that gaming skills are transferable."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pD",
+              "label": "D",
+              "sentences": [
+                {
+                  "id": "r-b-pD-s1",
+                  "en": "Even the military is hiring gamers."
+                },
+                {
+                  "id": "r-b-pD-s2",
+                  "en": "\"The ability to absorb information, react swiftly and coordinate actions whilst remaining calm under pressure are often attributes of people that are good at gaming,\" according to a Royal Air Force spokesperson."
+                },
+                {
+                  "id": "r-b-pD-s3",
+                  "en": "Those skills are part of what the Royal Air Force is looking for \"in a variety of roles\"."
+                },
+                {
+                  "id": "r-b-pD-s4",
+                  "en": "\"Skills acquired through gaming can be very relevant to certain areas.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pE",
+              "label": "E",
+              "sentences": [
+                {
+                  "id": "r-b-pE-s1",
+                  "en": "\"There are plenty of soft skills that gamers can utilise in a professional setting, such as teamwork, problem solving and strategic planning,\" says Ryan Gardner, a regional director with Hays recruitment."
+                },
+                {
+                  "id": "r-b-pE-s2",
+                  "en": "But does that really mean your top 100 ranking in Overwatch should go down in your résumé?"
+                },
+                {
+                  "id": "r-b-pE-s3",
+                  "en": "\"It's about how you either make it relevant to the job you are applying for, or how it makes you more interesting as a potential employee,\" Mr Gardner says."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pF",
+              "label": "F",
+              "sentences": [
+                {
+                  "id": "r-b-pF-s1",
+                  "en": "Two years ago, a Glasgow University study made headlines for suggesting gaming could make students more successful."
+                },
+                {
+                  "id": "r-b-pF-s2",
+                  "en": "But \"the research hasn't really changed minds, at least not yet,\" says one of the authors of the study, Dr Matthew Barr."
+                },
+                {
+                  "id": "r-b-pF-s3",
+                  "en": "He's now writing a book on the topic."
+                },
+                {
+                  "id": "r-b-pF-s4",
+                  "en": "\"For now, I think the negative reputation around games means that telling someone you're a determined gamer is more likely to harm your chances of getting a job."
+                },
+                {
+                  "id": "r-b-pF-s5",
+                  "en": "But if someone can explain how they've led a team in an online game, for example, they may be able to persuade an employer that this is useful,\" says Dr Barr."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pG",
+              "label": "G",
+              "sentences": [
+                {
+                  "id": "r-b-pG-s1",
+                  "en": "Playing games casually is unlikely to help your career prospects."
+                },
+                {
+                  "id": "r-b-pG-s2",
+                  "en": "But part of Game Academy's suggestion is to transform casual gamers into \"conscious\" ones, applying critical thinking to developing their skills."
+                },
+                {
+                  "id": "r-b-pG-s3",
+                  "en": "\"We see gameplay as a resource of talent,\" says co-founder David Barrie."
+                },
+                {
+                  "id": "r-b-pG-s4",
+                  "en": "\"Why can't we put in our résumé our gaming victories and achievements?\" he asks."
+                },
+                {
+                  "id": "r-b-pG-s5",
+                  "en": "\"If they say they want leadership — why can't I point to my years of leading World of Warcraft raids?\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pH",
+              "label": "H",
+              "sentences": [
+                {
+                  "id": "r-b-pH-s1",
+                  "en": "There are already plenty of gamers out there who know that their hobby has made them who they are."
+                },
+                {
+                  "id": "r-b-pH-s2",
+                  "en": "Earlier this year, Matthew Ricci told gaming site Kotaku: \"If you're playing EVE Online you basically already have an MBA.\""
+                },
+                {
+                  "id": "r-b-pH-s3",
+                  "en": "Often made fun of in gaming circles as a \"spreadsheet simulator(电子表格模拟)\", the economy of the fictional EVE universe is driven by real market principles."
+                },
+                {
+                  "id": "r-b-pH-s4",
+                  "en": "If you want to build a new spaceship, the raw material has to be mined by another player."
+                },
+                {
+                  "id": "r-b-pH-s5",
+                  "en": "Manufacturing costs come into effect, and commodities fluctuate in price based on demand and the distance to haul the commodity."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pI",
+              "label": "I",
+              "sentences": [
+                {
+                  "id": "r-b-pI-s1",
+                  "en": "Mr Ricci, who had always dreamed of being the boss of his own company, ran an in-game corporation comprising hundreds of players."
+                },
+                {
+                  "id": "r-b-pI-s2",
+                  "en": "Eventually, he realised he could transfer his skills to real-life business — instead of doing it for free."
+                },
+                {
+                  "id": "r-b-pI-s3",
+                  "en": "He restructured Zentech, once a taxation vehicle for his father's business, and it is now in its fourth year helping international brands enter the Canadian market."
+                },
+                {
+                  "id": "r-b-pI-s4",
+                  "en": "EVE teaches skills like creativity, leadership, organisation, and conflict resolution, he maintains."
+                },
+                {
+                  "id": "r-b-pI-s5",
+                  "en": "He credits his success to his family, his strong desire to run his own business — and \"a damn good company in Iceland that made a damn good game\"."
+                }
+              ]
+            },
+            {
+              "id": "r-b-pJ",
+              "label": "J",
+              "sentences": [
+                {
+                  "id": "r-b-pJ-s1",
+                  "en": "Digital entrepreneur and business consultant Mia Bennett says: \"In more traditional settings, gaming is still imagined to be the pursuit of teenage boys — a waste of time.\""
+                },
+                {
+                  "id": "r-b-pJ-s2",
+                  "en": "But there are some links to skills like \"decision-making, the ability to anticipate and future planning,\" she says."
+                },
+                {
+                  "id": "r-b-pJ-s3",
+                  "en": "\"It also helps with meta-skills — learning how to learn, experimentation, and creative thinking.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pK",
+              "label": "K",
+              "sentences": [
+                {
+                  "id": "r-b-pK-s1",
+                  "en": "Twelve years into his career, Mark Long, a radiotherapy physicist with the NHS in Surrey, doesn't get as much gaming time as he used to."
+                },
+                {
+                  "id": "r-b-pK-s2",
+                  "en": "\"I would love to say that my gaming skills allow me to destroy cancer using linear accelerators like photon(光子) blasters, but that's not quite the reality.\""
+                },
+                {
+                  "id": "r-b-pK-s3",
+                  "en": "Instead, he credits old-school games like Palace of Magic with exposing him to computers."
+                },
+                {
+                  "id": "r-b-pK-s4",
+                  "en": "Every new gaming upgrade improved his knowledge of how they worked."
+                },
+                {
+                  "id": "r-b-pK-s5",
+                  "en": "Gaming also encouraged a competitive spirit — and that, he believes, translates."
+                },
+                {
+                  "id": "r-b-pK-s6",
+                  "en": "\"When creating treatment plans, the aim is to optimise the radiation dose to the tumour and restrict it as much as possible to healthy surrounding tissues and organs,\" he says."
+                },
+                {
+                  "id": "r-b-pK-s7",
+                  "en": "It's about \"repeating the process, but each time doing something slightly different to improve the result\"."
+                },
+                {
+                  "id": "r-b-pK-s8",
+                  "en": "Not unlike achieving a high score or a perfect run."
+                },
+                {
+                  "id": "r-b-pK-s9",
+                  "en": "\"Most videogames are essentially puzzles to solve,\" he says."
+                },
+                {
+                  "id": "r-b-pK-s10",
+                  "en": "\"And problem-solving is a big part of my job.\""
+                }
+              ]
+            },
+            {
+              "id": "r-b-pL",
+              "label": "L",
+              "sentences": [
+                {
+                  "id": "r-b-pL-s1",
+                  "en": "\"Over at Game Academy, Mr Barrie is aware they still have a mountain to climb."
+                },
+                {
+                  "id": "r-b-pL-s2",
+                  "en": "The employer community will need the science,\" he says, but confesses he only became a true believer when he started asking players about their biggest in-game achievements."
+                },
+                {
+                  "id": "r-b-pL-s3",
+                  "en": "\"The scale and scope of their answers were amazing,\" he says."
+                },
+                {
+                  "id": "r-b-pL-s4",
+                  "en": "\"But ask them the same about their work, and they don't know.\""
+                },
+                {
+                  "id": "r-b-pL-s5",
+                  "en": "\"The engagement and powerful skills that people get playing a game — why can't work be like that?\" he asks."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "prompt": "Certain gaming skills meet the requirements of the armed forces in Britain.",
+              "answer": "D"
+            },
+            {
+              "id": "q37",
+              "number": 37,
+              "prompt": "One veteran player has applied his gaming skills to his real-world business and owes his success partly to a game company.",
+              "answer": "I"
+            },
+            {
+              "id": "q38",
+              "number": 38,
+              "prompt": "According to a researcher, bad reputation about games will probably limit a gamer's chances of landing a job.",
+              "answer": "F"
+            },
+            {
+              "id": "q39",
+              "number": 39,
+              "prompt": "Businesses are beginning to realise gaming skills are applicable to their employees' work.",
+              "answer": "A"
+            },
+            {
+              "id": "q40",
+              "number": 40,
+              "prompt": "A physicist admits gaming has contributed to his computer knowledge and skills of solving problems.",
+              "answer": "K"
+            },
+            {
+              "id": "q41",
+              "number": 41,
+              "prompt": "Game Academy proposes to help gamers develop their skills using critical thinking.",
+              "answer": "G"
+            },
+            {
+              "id": "q42",
+              "number": 42,
+              "prompt": "One who enjoys playing games that require management skills to win might possess more qualities of a manager.",
+              "answer": "B"
+            },
+            {
+              "id": "q43",
+              "number": 43,
+              "prompt": "In more conventional views, gaming is a time-wasting activity pursued by young boys.",
+              "answer": "J"
+            },
+            {
+              "id": "q44",
+              "number": 44,
+              "prompt": "It is suggested that gaming skills be included in a résumé if they enhance a job applicant's appeal.",
+              "answer": "E"
+            },
+            {
+              "id": "q45",
+              "number": 45,
+              "prompt": "Many gamers know their passion for playing games has shaped their identity.",
+              "answer": "H"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-1",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage One",
+          "title": "Careful Reading · Passage One",
+          "directions": "Read Passage One carefully and choose the best answer (A, B, C, or D) for Questions 46 to 50.",
+          "paragraphs": [
+            {
+              "id": "r-c1-p1",
+              "sentences": [
+                {
+                  "id": "r-c1-p1-s1",
+                  "en": "Junk food is now a staple of many Americans' diets."
+                },
+                {
+                  "id": "r-c1-p1-s2",
+                  "en": "Advertising campaigns from the snack food companies, often featuring sports stars, send the message that we can neutralize any negative effects of consuming their products simply by getting more physical exercise."
+                },
+                {
+                  "id": "r-c1-p1-s3",
+                  "en": "But recent studies show a lack of exercise is not to blame for rising obesity rates."
+                },
+                {
+                  "id": "r-c1-p1-s4",
+                  "en": "Bad diets are."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p2",
+              "sentences": [
+                {
+                  "id": "r-c1-p2-s1",
+                  "en": "Interventions(干预) to help reduce junk food consumption are especially important for children and teenagers."
+                },
+                {
+                  "id": "r-c1-p2-s2",
+                  "en": "Prevention is better than cure because obesity is so difficult to treat."
+                },
+                {
+                  "id": "r-c1-p2-s3",
+                  "en": "Unfortunately, while health education has shown some success among young children, teens have been harder to reach."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p3",
+              "sentences": [
+                {
+                  "id": "r-c1-p3-s1",
+                  "en": "Now a large-scale study has tried an innovative approach to change teenagers' attitudes towards healthy eating, and the results are promising."
+                },
+                {
+                  "id": "r-c1-p3-s2",
+                  "en": "The researchers argued that previous interventions have probably been unsuccessful because of a major flaw: they focused on a future, healthier you and assumed that this would be enough motivation for teenagers."
+                },
+                {
+                  "id": "r-c1-p3-s3",
+                  "en": "In contrast, the new intervention cleverly exploits teenagers' instinct for rebelliousness and autonomy, and the value they place on social justice."
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p4",
+              "sentences": [
+                {
+                  "id": "r-c1-p4-s1",
+                  "en": "To do this, researchers had students read an article on the food industry."
+                },
+                {
+                  "id": "r-c1-p4-s2",
+                  "en": "It revealed a secret about the manipulative and deceptive strategies used to make junk food more addictive and characterize the products as healthy."
+                },
+                {
+                  "id": "r-c1-p4-s3",
+                  "en": "The article also explained how advertising campaigns specifically target very young and poor people, causing harm for these vulnerable groups."
+                },
+                {
+                  "id": "r-c1-p4-s4",
+                  "en": "Afterwards, the participants read a fictional survey of teens who wanted to \"fight back against the companies by buying and eating less processed food\""
+                }
+              ]
+            },
+            {
+              "id": "r-c1-p5",
+              "sentences": [
+                {
+                  "id": "r-c1-p5-s1",
+                  "en": "After the intervention, participants associated healthy eating with autonomy and social justice."
+                },
+                {
+                  "id": "r-c1-p5-s2",
+                  "en": "The teenagers also rated healthy eating as being more appealing."
+                },
+                {
+                  "id": "r-c1-p5-s3",
+                  "en": "Importantly, there were also some promising effects of the new intervention on actual behavior."
+                },
+                {
+                  "id": "r-c1-p5-s4",
+                  "en": "A day later the students were offered a choice of snacks and drinks in a seemingly unrelated context."
+                },
+                {
+                  "id": "r-c1-p5-s5",
+                  "en": "The teens chose healthy snacks and drinks (such as fruit or water) more often over unhealthy options (like biscuits and soda)."
+                },
+                {
+                  "id": "r-c1-p5-s6",
+                  "en": "Apparently associating a healthy diet with teenagers' own values seems to be a promising avenue to prevent obesity."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q46",
+              "number": 46,
+              "prompt": "What do we learn about advertising campaigns from the snack food companies?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They convey the idea that their products are ok if consumers exercise more."
+                },
+                {
+                  "key": "B",
+                  "text": "They send the message that bad diets are responsible for Americans' obesity."
+                },
+                {
+                  "key": "C",
+                  "text": "They usually feature sports stars to emphasize the benefits of their snack foods."
+                },
+                {
+                  "key": "D",
+                  "text": "They claim that lack of exercise is to blame for the increasing obesity rates."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q47",
+              "number": 47,
+              "prompt": "What does the passage say about health education?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It has shed light on teens' instinct for rebellion and autonomy."
+                },
+                {
+                  "key": "B",
+                  "text": "It has placed much more emphasis on cure than on prevention."
+                },
+                {
+                  "key": "C",
+                  "text": "It has contributed little to the campaigns against obesity."
+                },
+                {
+                  "key": "D",
+                  "text": "It has largely failed to turn teens away from junk food."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q48",
+              "number": 48,
+              "prompt": "What is a major flaw in previous interventions to help reduce junk food consumption?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They motivated teens to stay away from junk food only temporarily."
+                },
+                {
+                  "key": "B",
+                  "text": "They focused on the benefits young people would reap in the future."
+                },
+                {
+                  "key": "C",
+                  "text": "They were based on the assumption that motivation was the only key."
+                },
+                {
+                  "key": "D",
+                  "text": "They were incapable of appealing to teens' instinct for rebelliousness."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q49",
+              "number": 49,
+              "prompt": "In what way is the new intervention innovative?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It emphasizes people's sense of social responsibility."
+                },
+                {
+                  "key": "B",
+                  "text": "It cleverly exploits teenagers' personal weaknesses."
+                },
+                {
+                  "key": "C",
+                  "text": "It takes advantage of teenagers' natural inclination."
+                },
+                {
+                  "key": "D",
+                  "text": "It promises immediate rather than future benefits."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q50",
+              "number": 50,
+              "prompt": "What conclusion can be drawn from the new research?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A totally different approach could be adopted to combat advertising campaigns for snack food."
+                },
+                {
+                  "key": "B",
+                  "text": "An effective intervention has to be found to persuade teenagers to switch to a healthier lifestyle."
+                },
+                {
+                  "key": "C",
+                  "text": "Obesity can be hopefully prevented by building links between teenagers' values and healthy eating."
+                },
+                {
+                  "key": "D",
+                  "text": "An innovative way to beat obesity is to expose food companies' manipulative and deceptive practices."
+                }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "id": "r-sec-c-2",
+          "type": "careful_reading",
+          "sectionLabel": "Section C · 仔细阅读 · Passage Two",
+          "title": "Careful Reading · Passage Two",
+          "directions": "Read Passage Two carefully and choose the best answer (A, B, C, or D) for Questions 51 to 55.",
+          "paragraphs": [
+            {
+              "id": "r-c2-p1",
+              "sentences": [
+                {
+                  "id": "r-c2-p1-s1",
+                  "en": "Adults dream during REM (rapid eye movement) sleep and infants have loads of REM."
+                },
+                {
+                  "id": "r-c2-p1-s2",
+                  "en": "So, it might be fair to assume that babies have tons of dreams."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p2",
+              "sentences": [
+                {
+                  "id": "r-c2-p2-s1",
+                  "en": "But scientists believe REM serves a completely different purpose for newborns and infants than dreaming."
+                },
+                {
+                  "id": "r-c2-p2-s2",
+                  "en": "When babies are in REM, it allows their brain to develop pathways, connections, and eventually, learn languages."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p3",
+              "sentences": [
+                {
+                  "id": "r-c2-p3-s1",
+                  "en": "Since your baby doesn't dream at this stage of brain development, it's safe to assume babies do not have nightmares, either."
+                },
+                {
+                  "id": "r-c2-p3-s2",
+                  "en": "Nightmares stem from exposure to trauma(创伤), an overactive imagination, and the normal stresses of everyday life."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p4",
+              "sentences": [
+                {
+                  "id": "r-c2-p4-s1",
+                  "en": "Are you wondering, what do babies dream about?"
+                },
+                {
+                  "id": "r-c2-p4-s2",
+                  "en": "Good question, but the answer is nothing!"
+                },
+                {
+                  "id": "r-c2-p4-s3",
+                  "en": "So, when do babies start dreaming?"
+                },
+                {
+                  "id": "r-c2-p4-s4",
+                  "en": "The general consensus is that they start dreaming around the age of two."
+                },
+                {
+                  "id": "r-c2-p4-s5",
+                  "en": "Psychologist David Foulkes studies children (from very small kids to teens) to bring the secrets of their dreams to the light of day."
+                },
+                {
+                  "id": "r-c2-p4-s6",
+                  "en": "In his lab, he lets kids fall asleep and then wakes them 3 times a night and asks them to describe what they recall."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p5",
+              "sentences": [
+                {
+                  "id": "r-c2-p5-s1",
+                  "en": "Foulkes' findings are unsurprising."
+                },
+                {
+                  "id": "r-c2-p5-s2",
+                  "en": "Basically, little kids have little dreams."
+                },
+                {
+                  "id": "r-c2-p5-s3",
+                  "en": "But exactly what kids see while dreaming depends on their age."
+                },
+                {
+                  "id": "r-c2-p5-s4",
+                  "en": "As children develop and grow, their dreams do too."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p6",
+              "sentences": [
+                {
+                  "id": "r-c2-p6-s1",
+                  "en": "Dreams of very small kids are usually just snapshots(快照), looking much more like a slideshow than a movie, when compared to the dreams of adults."
+                },
+                {
+                  "id": "r-c2-p6-s2",
+                  "en": "They heavily feature animals and other familiar sights, like images of people eating."
+                },
+                {
+                  "id": "r-c2-p6-s3",
+                  "en": "According to Foulkes, \"Children's dream life…seems to be similar to their waking imagination and narration.\""
+                },
+                {
+                  "id": "r-c2-p6-s4",
+                  "en": "Kids ages 5 – 9 begin seeing moving images and characters in action."
+                },
+                {
+                  "id": "r-c2-p6-s5",
+                  "en": "Dreams now include multiple events strung together, one after the other."
+                },
+                {
+                  "id": "r-c2-p6-s6",
+                  "en": "They also start developing greater ability to remember dreams."
+                },
+                {
+                  "id": "r-c2-p6-s7",
+                  "en": "Still, that's not always the case: When roused during REM sleep, 25% of the kids in Foulkes' studies had no recollection of dreaming, a trend that continues through age 9."
+                }
+              ]
+            },
+            {
+              "id": "r-c2-p7",
+              "sentences": [
+                {
+                  "id": "r-c2-p7-s1",
+                  "en": "So, if your baby seems to be in a stressful state while sleeping or is upset upon waking, there may be other factors at play."
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q51",
+              "number": 51,
+              "prompt": "What do scientists think of REM?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It is a sign of dreaming in adults and infants alike."
+                },
+                {
+                  "key": "B",
+                  "text": "It is essential to human beings' language learning."
+                },
+                {
+                  "key": "C",
+                  "text": "It determines the formation of connections in the brain."
+                },
+                {
+                  "key": "D",
+                  "text": "It performs a different function in babies than in adults."
+                }
+              ],
+              "answer": "D"
+            },
+            {
+              "id": "q52",
+              "number": 52,
+              "prompt": "What can we infer about nightmares from the passage?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They occur often in people with an active imagination."
+                },
+                {
+                  "key": "B",
+                  "text": "They occur in people suffering from emotional stress."
+                },
+                {
+                  "key": "C",
+                  "text": "They vary in different stages of brain development."
+                },
+                {
+                  "key": "D",
+                  "text": "They appear in the sleep of both adults and infants."
+                }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q53",
+              "number": 53,
+              "prompt": "What is the aim of psychologist David Foulkes' study?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To reveal the secrets of children's dreams."
+                },
+                {
+                  "key": "B",
+                  "text": "To see if children start dreaming at age two."
+                },
+                {
+                  "key": "C",
+                  "text": "To solve the mystery of dreaming and brain growth."
+                },
+                {
+                  "key": "D",
+                  "text": "To confirm the general consensus on when kids dream."
+                }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q54",
+              "number": 54,
+              "prompt": "What are Foulkes' findings about kids' dreams?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They feature strange animals."
+                },
+                {
+                  "key": "B",
+                  "text": "They are unsurprising to adults."
+                },
+                {
+                  "key": "C",
+                  "text": "They grow and evolve with age."
+                },
+                {
+                  "key": "D",
+                  "text": "They reflect kids' waking life."
+                }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q55",
+              "number": 55,
+              "prompt": "What can we assume about babies who appear upset upon waking?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "They have been roused against their will."
+                },
+                {
+                  "key": "B",
+                  "text": "They have been disturbed by a nightmare."
+                },
+                {
+                  "key": "C",
+                  "text": "They have trouble recollecting the images of their dreams."
+                },
+                {
+                  "key": "D",
+                  "text": "They have been affected by something other than dreaming."
+                }
+              ],
+              "answer": "D"
+            }
+          ]
+        }
+      ]
+    },
+    "translation": {
+      "id": "part4-translation",
+      "title": "Part IV Translation",
+      "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+      "timeLimitMinutes": 30,
+      "sourceZh": "近年来，“城市漫步(city walk)”在中国的年轻人中悄然兴起，已成为一种旅游新潮流。与传统旅游不同，城市漫步不追求在短时间内游览尽可能多的景点，而是随意行走或按照主题路线漫步在城市的大街小巷。漫步者品尝地道小吃，欣赏特色建筑，了解当地生活方式。他们还用相机或手机记录城市的风景和人物。这种旅游方式能让城市漫步者更深入了解城市的历史与文化。"
+    }
+  }
+}
