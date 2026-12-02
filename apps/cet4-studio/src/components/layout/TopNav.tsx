@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpenCheck, BookmarkCheck, Library } from "lucide-react";
@@ -10,6 +11,18 @@ interface TopNavProps {
 
 export function TopNav({ defaultPaperId }: TopNavProps) {
   const pathname = usePathname();
+  const [recentPaperId, setRecentPaperId] = useState(defaultPaperId);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("cet4-last-paper");
+      if (saved && /^[a-zA-Z0-9_-]+$/.test(saved)) {
+        setRecentPaperId(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [pathname]);
 
   const items = [
     {
@@ -19,7 +32,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
       active: pathname === "/",
     },
     {
-      href: `/practice/${defaultPaperId}`,
+      href: `/practice/${recentPaperId}`,
       label: "刷题台",
       icon: BookOpenCheck,
       active: pathname.startsWith("/practice"),

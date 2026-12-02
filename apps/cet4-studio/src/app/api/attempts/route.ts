@@ -82,8 +82,13 @@ export async function POST(req: Request) {
     submittedAt: now,
   });
 
-  // Sync wrong questions: wrong -> upsert unresolved; previously wrong & now right -> resolved
+  // Sync wrong questions: ONLY genuinely attempted wrong answers enter wrong_questions
+  // (skip unanswered items so partial/single-unit practice never floods the wrong book!)
   for (const item of report.items) {
+    if (item.userAnswer === "未答") {
+      continue;
+    }
+
     const existing = await db
       .select()
       .from(wrongQuestions)

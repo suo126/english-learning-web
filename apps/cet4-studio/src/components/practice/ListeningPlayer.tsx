@@ -87,10 +87,18 @@ export function ListeningPlayer({
     unit.audioStartMs === undefined &&
     unit.audioEndMs === undefined;
 
-  const sliceStartSec = isStandaloneUnitAudio
+  // Shared full-paper continuous audio (e.g., 25-min MP3 shared across 8 units without offsets):
+  // switching between listening units MUST preserve playback progress & play state!
+  const isSharedContinuousTrack =
+    !unit.audioFile?.trim() &&
+    Boolean(defaultAudioFile?.trim()) &&
+    unit.audioStartMs === undefined &&
+    unit.audioEndMs === undefined;
+
+  const sliceStartSec = isStandaloneUnitAudio || isSharedContinuousTrack
     ? 0
     : (unit.audioStartMs ?? 0) / 1000;
-  const sliceEndSec = isStandaloneUnitAudio
+  const sliceEndSec = isStandaloneUnitAudio || isSharedContinuousTrack
     ? null
     : unit.audioEndMs !== undefined
       ? unit.audioEndMs / 1000
@@ -102,6 +110,7 @@ export function ListeningPlayer({
     ? `/api/papers/${encodeURIComponent(paperId)}/audio?file=${encodeURIComponent(audioFile)}`
     : "";
 
+  const prevAudioSrcRef = useRef<string>(audioSrc);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSec, setCurrentSec] = useState(sliceStartSec);
   const [totalDurationSec, setTotalDurationSec] = useState(0);
@@ -125,31 +134,45 @@ export function ListeningPlayer({
     []
   );
 
-  // Reset duration & error when switching to a different audio file
+  // Reset duration & audio playback ONLY when switching to a genuinely different audio file
   useEffect(() => {
-    setTotalDurationSec(0);
-    setAudioError(null);
-  }, [audioSrc]);
+    if (prevAudioSrcRef.current !== audioSrc) {
+      prevAudioSrcRef.current = audioSrc;
+      setTotalDurationSec(0);
+      setAudioError(null);
+      setIsPlaying(false);
+      setCurrentSec(sliceStartSec);
+      setPointA(null);
+      setPointB(null);
+      setAbLoopActive(false);
+    }
+  }, [audioSrc, sliceStartSec]);
 
-  // Reset controls cleanly when unit changes
+  // Reset per-unit transcript UI when unit changes; keep continuous shared audio playing!
   useEffect(() => {
     const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      if (audio.readyState >= 1) {
-        audio.currentTime = sliceStartSec;
+    if (!isSharedContinuousTrack) {
+      if (audio) {
+        audio.pause();
+        if (audio.readyState >= 1) {
+          audio.currentTime = sliceStartSec;
+        }
       }
+      setIsPlaying(false);
+      setCurrentSec(sliceStartSec);
+      setPointA(null);
+      setPointB(null);
+      setAbLoopActive(false);
     }
-    setIsPlaying(false);
-    setCurrentSec(sliceStartSec);
     setLoopSentenceId(null);
-    setPointA(null);
-    setPointB(null);
-    setAbLoopActive(false);
     setPeekedIds({});
     setHighlightedSentenceIds([]);
+  }, [unit.id, isSharedContinuousTrack, sliceStartSec]);
+
+  // Sync default blind mask when toggling review/practice without interrupting shared audio
+  useEffect(() => {
     setBlindMask(hasAudio && !isReview);
-  }, [unit.id, audioSrc, sliceStartSec, isReview, hasAudio]);
+  }, [isReview, hasAudio]);
 
   // Keep playbackRate synced
   useEffect(() => {
@@ -172,8 +195,9 @@ export function ListeningPlayer({
     }
   }, [focusedQuestionId, isReview, unit.questions]);
 
+  const durationReady = sliceEndSec !== null || totalDurationSec > 0;
   const effectiveEndSec =
-    sliceEndSec ?? (totalDurationSec > 0 ? totalDurationSec : sliceStartSec + 60);
+    sliceEndSec ?? (totalDurationSec > 0 ? totalDurationSec : sliceStartSec + 1);
   const unitDurationSec = Math.max(1, effectiveEndSec - sliceStartSec);
   const relativeSec = Math.max(
     0,
@@ -239,17 +263,27 @@ export function ListeningPlayer({
       audio.pause();
       setIsPlaying(false);
     } else {
+      if (audio.readyState === 0) {
+        audio.load();
+      }
       if (
-        audio.currentTime < sliceStartSec ||
-        (sliceEndSec !== null && audio.currentTime >= sliceEndSec - 0.1)
+        !isSharedContinuousTrack &&
+        (audio.currentTime < sliceStartSec ||
+          (sliceEndSec !== null && audio.currentTime >= sliceEndSec - 0.1))
       ) {
         audio.currentTime = sliceStartSec;
       }
       audio.playbackRate = speed;
       audio
         .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+        .then(() => {
+          setIsPlaying(true);
+          setAudioError(null);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+          setAudioError("浏览器未能开始播放，请再次点击播放或检查音量设置。");
+        });
     }
   };
 
@@ -401,6 +435,11 @@ export function ListeningPlayer({
                       ? "句级同步 · 点句跳转与单句循环"
                       : "手动 A-B 复读模式"}
                 </span>
+                {hasAudio && isSharedContinuousTrack && (
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+                    整卷连续音轨 · 切篇不断播
+                  </span>
+                )}
                 {hasAudio && isStandaloneUnitAudio && (
                   <span className="rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
                     {audioFile}
@@ -557,8 +596,8 @@ export function ListeningPlayer({
                 aria-label="音频进度条"
               />
             </div>
-            <span className="w-10 font-mono text-xs text-[var(--ink-muted)]">
-              {formatSec(unitDurationSec)}
+            <span className="w-11 font-mono text-xs text-[var(--ink-muted)]">
+              {durationReady ? formatSec(unitDurationSec) : "--:--"}
             </span>
           </div>
         </div>

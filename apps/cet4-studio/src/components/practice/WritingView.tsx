@@ -8,6 +8,7 @@ import { TokenizedText } from "./TokenizedText";
 interface WritingViewProps {
   section: WritingSection;
   isReview: boolean;
+  isExamMode: boolean;
   value: string;
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
@@ -21,6 +22,7 @@ function countEnglishWords(text: string): number {
 export function WritingView({
   section,
   isReview,
+  isExamMode,
   value,
   onChange,
   onWordClick,
@@ -28,6 +30,7 @@ export function WritingView({
   const [showZh, setShowZh] = useState(false);
   const words = countEnglishWords(value);
   const inRange = words >= section.minWords && words <= section.maxWords;
+  const allowWordLookup = !isExamMode || isReview;
   const outlinePoints = section.outlinePoints ?? [];
   const modelEssay = section.modelEssay ?? [];
   const hasEssayZh = modelEssay.some((p) =>
@@ -63,7 +66,7 @@ export function WritingView({
         <div className="rounded-xl bg-[var(--paper-subtle)]/70 p-4 font-reading text-sm leading-relaxed text-[var(--ink)]">
           <TokenizedText
             text={section.directions}
-            allowWordLookup={true}
+            allowWordLookup={allowWordLookup}
             onWordClick={onWordClick}
           />
         </div>
@@ -113,7 +116,7 @@ export function WritingView({
           <div className="space-y-5">
             {outlinePoints.length === 0 && modelEssay.length === 0 && (
               <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                当前试卷为 Core 层入库数据，未预置审题要点与参考范文；你可以在上方完成写作草稿，后续接入 AI 批改即可按需生成讲评并缓存。
+                本篇真题未附带固定范文。建议重点自检：① 是否紧扣题干要求；② 词数是否落在 {section.minWords}–{section.maxWords} 词区间；③ 段落衔接与主谓一致是否清晰。
               </div>
             )}
 
@@ -173,7 +176,7 @@ export function WritingView({
             <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                二期规划：将在此接入四级 15 分制分档 AI 批改与逐句润色（带 SQLite `ai_cache` 缓存）。
+                写作自检提示：可将草稿保留在本地记录中，后续接入作文 15 分制 AI 批改后可直接评分与逐句润色。
               </span>
             </div>
           </div>

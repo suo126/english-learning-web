@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Crosshair,
   Languages,
   MousePointerClick,
   Strikethrough,
+  X,
   XCircle,
 } from "lucide-react";
 import type { ReadingUnit } from "@/lib/schema/paper";
@@ -46,6 +49,9 @@ export function TokenReader({
   const [highlightedSentenceIds, setHighlightedSentenceIds] = useState<string[]>(
     []
   );
+  const [quickPickQuestionId, setQuickPickQuestionId] = useState<string | null>(
+    null
+  );
   const sentenceRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -53,7 +59,22 @@ export function TokenReader({
   useEffect(() => {
     setHighlightedSentenceIds([]);
     setOpenParaZh({});
+    setQuickPickQuestionId(null);
   }, [unit.id]);
+
+  // Close inline Banked Cloze picker on Escape or when entering review mode
+  useEffect(() => {
+    if (isReview) {
+      setQuickPickQuestionId(null);
+      return;
+    }
+    if (!quickPickQuestionId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setQuickPickQuestionId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isReview, quickPickQuestionId]);
 
   // Auto-scroll to focused question when deep-linked or clicked from answer sheet
   useEffect(() => {
@@ -86,16 +107,38 @@ export function TokenReader({
   );
 
   // Map questionNumber -> question for Banked Cloze inline blanks
-  const questionByNumber = new Map(unit.questions.map((q) => [q.number, q]));
-
-  // Set of used keys for Banked Cloze word bank dimming
-  const usedBankKeys = new Set(
-    unit.type === "banked_cloze"
-      ? unit.questions
-          .map((q) => answers[q.id])
-          .filter((v): v is string => Boolean(v))
-      : []
+  const questionByNumber = useMemo(
+    () => new Map(unit.questions.map((q) => [q.number, q])),
+    [unit.questions]
   );
+
+  // Map wordBank key -> question numbers using it (for Banked Cloze dimming & badges)
+  const usedBankByNumbers = useMemo(() => {
+    const map = new Map<string, number[]>();
+    if (unit.type !== "banked_cloze") return map;
+    for (const q of unit.questions) {
+      const val = answers[q.id];
+      if (!val) continue;
+      const list = map.get(val) ?? [];
+      list.push(q.number);
+      map.set(val, list);
+    }
+    return map;
+  }, [unit.type, unit.questions, answers]);
+
+  // Map paragraph label -> question numbers using it (for Long Reading visual hint)
+  const usedParagraphByNumbers = useMemo(() => {
+    const map = new Map<string, number[]>();
+    if (unit.type !== "long_reading") return map;
+    for (const q of unit.questions) {
+      const val = answers[q.id];
+      if (!val) continue;
+      const list = map.get(val) ?? [];
+      list.push(q.number);
+      map.set(val, list);
+    }
+    return map;
+  }, [unit.type, unit.questions, answers]);
 
   // Paragraph labels for Long Reading matching choices
   const paragraphLabels =
@@ -104,6 +147,42 @@ export function TokenReader({
           .map((p) => p.label)
           .filter((l): l is string => Boolean(l))
       : [];
+
+  const quickPickQuestion = useMemo(
+    () =>
+      quickPickQuestionId
+        ? unit.questions.find((q) => q.id === quickPickQuestionId) ?? null
+        : null,
+    [quickPickQuestionId, unit.questions]
+  );
+
+  const activeBankTargetQuestion = useMemo(() => {
+    if (unit.type !== "banked_cloze" || isReview) return null;
+    return (
+      unit.questions.find((q) => q.id === focusedQuestionId) ??
+      unit.questions.find((q) => !answers[q.id]) ??
+      unit.questions[0] ??
+      null
+    );
+  }, [unit.type, unit.questions, focusedQuestionId, answers, isReview]);
+
+  const handleOpenBlankPicker = (questionId: string) => {
+    onFocusQuestion(questionId);
+    if (!isReview) {
+      setQuickPickQuestionId((prev) => (prev === questionId ? null : questionId));
+    }
+  };
+
+  const handleStepQuickPick = (delta: -1 | 1) => {
+    if (!quickPickQuestion) return;
+    const idx = unit.questions.findIndex((q) => q.id === quickPickQuestion.id);
+    if (idx < 0) return;
+    const next = unit.questions[idx + delta];
+    if (next) {
+      setQuickPickQuestionId(next.id);
+      onFocusQuestion(next.id);
+    }
+  };
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
@@ -194,8 +273,10 @@ export function TokenReader({
                                     correctKey: q.answer,
                                     wordBank: unit.wordBank,
                                     isReview,
-                                    isActive: focusedQuestionId === q.id,
-                                    onSelectBlank: onFocusQuestion,
+                                    isActive:
+                                      focusedQuestionId === q.id ||
+                                      quickPickQuestionId === q.id,
+                                    onSelectBlank: handleOpenBlankPicker,
                                   };
                                 }
                               : undefined
@@ -238,7 +319,7 @@ export function TokenReader({
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-[11px] text-[var(--ink-muted)]">
           <span>
             {unit.type === "banked_cloze"
-              ? "点击下方题号选择词库对应字母"
+              ? "点击原文空格直接选词，或在下方词库点击填入当前空"
               : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
           </span>
           <div className="flex items-center gap-2">
@@ -264,32 +345,74 @@ export function TokenReader({
 
         {/* Sticky Word Bank for Banked Cloze */}
         {unit.type === "banked_cloze" && (
-          <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
-            <div className="mb-2.5 text-xs font-semibold text-[var(--ink)]">
-              备选词库（A–O）
+          <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-4 shadow-sm backdrop-blur lg:sticky lg:top-0 lg:z-10">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[var(--ink)]">
+                备选词库（A–O）
+              </span>
+              {activeBankTargetQuestion && (
+                <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+                  点击词条填入第 {activeBankTargetQuestion.number} 空
+                </span>
+              )}
             </div>
             <div className="grid grid-cols-3 gap-1.5 text-xs">
               {unit.wordBank.map((item) => {
-                const used = usedBankKeys.has(item.key);
+                const usedNums = usedBankByNumbers.get(item.key) ?? [];
+                const used = usedNums.length > 0;
+                const isSelectedForActive =
+                  activeBankTargetQuestion &&
+                  answers[activeBankTargetQuestion.id] === item.key;
+
                 return (
-                  <div
+                  <button
                     key={item.key}
-                    className={`rounded-lg border px-2 py-1.5 transition ${
-                      used
-                        ? "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] line-through opacity-70"
-                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)]"
+                    type="button"
+                    disabled={isReview}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (!activeBankTargetQuestion) return;
+                      onSelectAnswer(activeBankTargetQuestion.id, item.key);
+                      // Auto-advance to next unanswered blank
+                      const nextEmpty = unit.questions.find(
+                        (q) =>
+                          q.id !== activeBankTargetQuestion.id && !answers[q.id]
+                      );
+                      if (nextEmpty) {
+                        onFocusQuestion(nextEmpty.id);
+                      }
+                    }}
+                    className={`rounded-lg border px-2 py-1.5 text-left transition disabled:cursor-default ${
+                      isSelectedForActive
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/40"
+                        : used
+                          ? "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] opacity-75 hover:border-[var(--accent)]/40"
+                          : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/40"
                     }`}
                   >
-                    <span className="mr-1 font-bold text-[var(--accent)]">
-                      {item.key})
-                    </span>
-                    <span className="font-reading">{item.text}</span>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="truncate">
+                        <span className="mr-1 font-bold text-[var(--accent)]">
+                          {item.key})
+                        </span>
+                        <span
+                          className={`font-reading ${used && !isSelectedForActive ? "line-through" : ""}`}
+                        >
+                          {item.text}
+                        </span>
+                      </span>
+                      {used && (
+                        <span className="shrink-0 rounded bg-white/80 px-1 text-[10px] font-semibold text-[var(--ink-muted)]">
+                          {usedNums.join(",")}
+                        </span>
+                      )}
+                    </div>
                     {isReview && item.zh && (
                       <div className="mt-0.5 text-[10px] text-[var(--ink-muted)] no-underline">
                         {item.zh}
                       </div>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -466,11 +589,15 @@ export function TokenReader({
               )}
 
               {unit.type === "long_reading" && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-3 grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap">
                   {paragraphLabels.map((label) => {
                     const isPicked = selected === label;
                     const isElim = elimList.includes(label);
                     const isRightOpt = label === q.answer;
+                    const usedByOtherNums = (
+                      usedParagraphByNumbers.get(label) ?? []
+                    ).filter((num) => num !== q.number);
+                    const usedElsewhere = usedByOtherNums.length > 0;
 
                     let pillCls =
                       "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]";
@@ -485,6 +612,9 @@ export function TokenReader({
                     } else if (isPicked) {
                       pillCls =
                         "border-[var(--accent)] bg-[var(--accent)] text-white";
+                    } else if (usedElsewhere) {
+                      pillCls =
+                        "border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 text-[var(--ink-muted)] hover:border-[var(--accent)]";
                     }
 
                     return (
@@ -505,12 +635,22 @@ export function TokenReader({
                           e.stopPropagation();
                           onToggleEliminate(q.id, label);
                         }}
-                        className={`h-8 w-9 rounded-lg border text-xs font-bold transition ${pillCls} ${
+                        className={`relative h-8 rounded-lg border text-xs font-bold transition sm:w-9 ${pillCls} ${
                           isElim && !isReview ? "opacity-35 line-through" : ""
                         }`}
-                        title="左键选择 · 右键划掉排除"
+                        title={
+                          usedElsewhere
+                            ? `已被第 ${usedByOtherNums.join("、")} 题选用 · 左键选择 / 右键排除`
+                            : "左键选择 · 右键划掉排除"
+                        }
                       >
                         {label}
+                        {!isReview && !isPicked && usedElsewhere && (
+                          <span
+                            className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--accent)]/60"
+                            aria-hidden="true"
+                          />
+                        )}
                       </button>
                     );
                   })}
@@ -555,6 +695,127 @@ export function TokenReader({
           );
         })}
       </section>
+
+      {/* Inline Banked Cloze Quick-Picker Drawer (opens when clicking {{26}}–{{35}} in passage) */}
+      {unit.type === "banked_cloze" && !isReview && quickPickQuestion && (
+        <div
+          role="dialog"
+          aria-label={`第 ${quickPickQuestion.number} 空快速选词`}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-x-3 bottom-[4.75rem] z-40 mx-auto max-w-xl rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl ring-1 ring-black/5"
+        >
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--accent)] px-1.5 text-xs font-bold text-white">
+                {quickPickQuestion.number}
+              </span>
+              <span className="text-xs font-semibold text-[var(--ink)]">
+                快速选择第 {quickPickQuestion.number} 空答案
+              </span>
+              {answers[quickPickQuestion.id] && (
+                <button
+                  type="button"
+                  onClick={() => onSelectAnswer(quickPickQuestion.id, "")}
+                  className="rounded-md border border-[var(--paper-border)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)] hover:border-[var(--wrong)] hover:text-[var(--wrong)]"
+                >
+                  清除已选
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => handleStepQuickPick(-1)}
+                className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                title="上一空"
+                aria-label="上一空"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStepQuickPick(1)}
+                className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                title="下一空"
+                aria-label="下一空"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setQuickPickQuestionId(null)}
+                className="ml-1 rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                aria-label="关闭快速选词"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5 text-xs sm:grid-cols-5">
+            {unit.wordBank.map((item) => {
+              const isCurrent = answers[quickPickQuestion.id] === item.key;
+              const usedNums = (usedBankByNumbers.get(item.key) ?? []).filter(
+                (num) => num !== quickPickQuestion.number
+              );
+              const usedElsewhere = usedNums.length > 0;
+
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => {
+                    onSelectAnswer(quickPickQuestion.id, item.key);
+                    const idx = unit.questions.findIndex(
+                      (q) => q.id === quickPickQuestion.id
+                    );
+                    const nextQ =
+                      unit.questions
+                        .slice(idx + 1)
+                        .find((q) => !answers[q.id]) ??
+                      unit.questions[idx + 1];
+                    if (nextQ) {
+                      setQuickPickQuestionId(nextQ.id);
+                      onFocusQuestion(nextQ.id);
+                    } else {
+                      setQuickPickQuestionId(null);
+                    }
+                  }}
+                  className={`rounded-lg border px-2 py-1.5 text-left transition ${
+                    isCurrent
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      : usedElsewhere
+                        ? "border-[var(--paper-border)] bg-[var(--paper-subtle)] text-[var(--ink-muted)] opacity-70 hover:border-[var(--accent)]/50"
+                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="truncate">
+                      <span
+                        className={`mr-1 font-bold ${
+                          isCurrent ? "text-white" : "text-[var(--accent)]"
+                        }`}
+                      >
+                        {item.key})
+                      </span>
+                      <span
+                        className={`font-reading ${usedElsewhere && !isCurrent ? "line-through" : ""}`}
+                      >
+                        {item.text}
+                      </span>
+                    </span>
+                    {usedElsewhere && (
+                      <span className="shrink-0 text-[10px] opacity-75">
+                        {usedNums[0]}
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { TokenizedText } from "./TokenizedText";
 interface TranslationViewProps {
   section: TranslationSection;
   isReview: boolean;
+  isExamMode: boolean;
   value: string;
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
@@ -15,11 +16,13 @@ interface TranslationViewProps {
 export function TranslationView({
   section,
   isReview,
+  isExamMode,
   value,
   onChange,
   onWordClick,
 }: TranslationViewProps) {
   const sentenceBreakdown = section.sentenceBreakdown ?? [];
+  const allowWordLookup = !isExamMode || isReview;
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
@@ -81,14 +84,14 @@ export function TranslationView({
                 <p className="font-reading text-sm leading-relaxed text-[var(--ink)]">
                   <TokenizedText
                     text={section.referenceEn}
-                    allowWordLookup={true}
+                    allowWordLookup={allowWordLookup}
                     onWordClick={onWordClick}
                   />
                 </p>
               </div>
             ) : (
               <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                当前试卷为 Core 层入库数据，未预置参考译文与逐句拆解；二期接入 AI 批改后可一键生成参考译文与润色并写入本地缓存。
+                本篇真题未附带固定参考译文。建议按句拆解主谓宾与时态（注意中国文化高频词与非谓语衔接），完成草稿后对照复盘。
               </div>
             )}
 
@@ -125,7 +128,7 @@ export function TranslationView({
             <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                二期规划：将接入四级翻译 15 分制 AI 批改与地道表达润色建议。
+                翻译复盘提示：草稿已自动保存在本地，后续可一键接入四级翻译 15 分制 AI 批改与地道表达润色。
               </span>
             </div>
           </div>

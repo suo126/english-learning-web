@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -8,14 +8,18 @@ import {
   BookMarked,
   Check,
   CheckCircle2,
+  ChevronDown,
   Download,
   ExternalLink,
   Eye,
   EyeOff,
   Plus,
   Save,
+  Search,
+  Sparkles,
   Trash2,
   Volume2,
+  X,
 } from "lucide-react";
 import type { VocabEntryRow, WrongQuestionRow } from "@/lib/db/schema";
 
@@ -35,13 +39,20 @@ export function ReviewClient({
   const [wrongs, setWrongs] = useState<WrongQuestionRow[]>(initialWrongs);
   const [vocabs, setVocabs] = useState<VocabEntryRow[]>(initialVocab);
 
-  // Filters
+  // Filters & Pagination
   const [wrongFilter, setWrongFilter] = useState<"all" | "unresolved" | "resolved">(
     "all"
   );
+  const [wrongPaperFilter, setWrongPaperFilter] = useState<string>("all");
+  const [wrongSearch, setWrongSearch] = useState("");
+  const [wrongVisibleLimit, setWrongVisibleLimit] = useState(20);
+  const [cleaningUnanswered, setCleaningUnanswered] = useState(false);
+
   const [vocabFilter, setVocabFilter] = useState<"all" | "learning" | "mastered">(
     "all"
   );
+  const [vocabSearch, setVocabSearch] = useState("");
+  const [vocabVisibleLimit, setVocabVisibleLimit] = useState(20);
   const [maskMeanings, setMaskMeanings] = useState(false);
   const [revealedVocabIds, setRevealedVocabIds] = useState<Record<number, boolean>>(
     {}
@@ -110,6 +121,29 @@ export function ReviewClient({
     }
   };
 
+  const handleCleanupUnanswered = async () => {
+    const unansweredCount = wrongs.filter((w) => w.userAnswer === "未答").length;
+    if (unansweredCount === 0) return;
+    if (
+      !window.confirm(
+        `确定一键清理 ${unansweredCount} 条「未答」历史占位记录吗？（真正做错的题目会完整保留）`
+      )
+    ) {
+      return;
+    }
+    setCleaningUnanswered(true);
+    try {
+      const res = await fetch("/api/review/wrong?cleanup=unanswered", {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setWrongs((prev) => prev.filter((w) => w.userAnswer !== "未答"));
+      }
+    } finally {
+      setCleaningUnanswered(false);
+    }
+  };
+
   const handleAddVocab = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newWord.trim() || !newMeaning.trim()) return;
@@ -166,15 +200,51 @@ export function ReviewClient({
     }
   };
 
-  const filteredWrongs = wrongs.filter((w) =>
-    wrongFilter === "all" ? true : w.status === wrongFilter
+  const paperOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const w of wrongs) {
+      if (!map.has(w.paperId)) {
+        map.set(w.paperId, w.paperTitle);
+      }
+    }
+    return Array.from(map.entries()).map(([id, title]) => ({ id, title }));
+  }, [wrongs]);
+
+  const legacyUnansweredCount = useMemo(
+    () => wrongs.filter((w) => w.userAnswer === "未答").length,
+    [wrongs]
   );
 
-  const filteredVocabs = vocabs.filter((v) => {
-    if (vocabFilter === "learning") return v.mastered === 0;
-    if (vocabFilter === "mastered") return v.mastered === 1;
-    return true;
-  });
+  const filteredWrongs = useMemo(() => {
+    const q = wrongSearch.trim().toLowerCase();
+    return wrongs.filter((w) => {
+      if (wrongFilter !== "all" && w.status !== wrongFilter) return false;
+      if (wrongPaperFilter !== "all" && w.paperId !== wrongPaperFilter)
+        return false;
+      if (q) {
+        const text = `${w.paperTitle} ${w.unitTitle} 第${w.questionNumber}题 ${w.promptSnapshot} ${w.note}`.toLowerCase();
+        if (!text.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [wrongs, wrongFilter, wrongPaperFilter, wrongSearch]);
+
+  const visibleWrongs = filteredWrongs.slice(0, wrongVisibleLimit);
+
+  const filteredVocabs = useMemo(() => {
+    const q = vocabSearch.trim().toLowerCase();
+    return vocabs.filter((v) => {
+      if (vocabFilter === "learning" && v.mastered !== 0) return false;
+      if (vocabFilter === "mastered" && v.mastered !== 1) return false;
+      if (q) {
+        const text = `${v.word} ${v.meaning} ${v.contextSentence}`.toLowerCase();
+        if (!text.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [vocabs, vocabFilter, vocabSearch]);
+
+  const visibleVocabs = filteredVocabs.slice(0, vocabVisibleLimit);
 
   const unresolvedCount = wrongs.filter((w) => w.status === "unresolved").length;
   const learningVocabCount = vocabs.filter((v) => v.mastered === 0).length;
@@ -188,7 +258,7 @@ export function ReviewClient({
             错题与生词本
           </h1>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            所有记录持久化在本地 SQLite · 待攻克错题 {unresolvedCount} 道 · 复习中生词{" "}
+            所有记录自动保存在本地 · 待攻克错题 {unresolvedCount} 道 · 复习中生词{" "}
             {learningVocabCount} 个
           </p>
         </div>
@@ -204,7 +274,7 @@ export function ReviewClient({
       </div>
 
       {/* Main Switch Tabs */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1 text-xs">
           <button
             type="button"
@@ -233,7 +303,7 @@ export function ReviewClient({
         </div>
 
         {tab === "wrong" ? (
-          <div className="flex items-center gap-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             {(
               [
                 { id: "all", label: "全部" },
@@ -247,7 +317,10 @@ export function ReviewClient({
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setWrongFilter(f.id)}
+                onClick={() => {
+                  setWrongFilter(f.id);
+                  setWrongVisibleLimit(20);
+                }}
                 className={`rounded-lg border px-2.5 py-1 font-medium transition ${
                   wrongFilter === f.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -257,6 +330,17 @@ export function ReviewClient({
                 {f.label}
               </button>
             ))}
+            {legacyUnansweredCount > 0 && (
+              <button
+                type="button"
+                disabled={cleaningUnanswered}
+                onClick={handleCleanupUnanswered}
+                className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-medium text-amber-900 transition hover:bg-amber-100 disabled:opacity-50"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>清理历史「未答」({legacyUnansweredCount})</span>
+              </button>
+            )}
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -297,7 +381,10 @@ export function ReviewClient({
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setVocabFilter(f.id)}
+                onClick={() => {
+                  setVocabFilter(f.id);
+                  setVocabVisibleLimit(20);
+                }}
                 className={`rounded-lg border px-2.5 py-1 font-medium transition ${
                   vocabFilter === f.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -314,120 +401,189 @@ export function ReviewClient({
       {/* Wrong Questions Tab */}
       {tab === "wrong" && (
         <div className="space-y-3">
+          {/* Paper Filter + Search */}
+          {wrongs.length > 0 && (
+            <div className="flex flex-col gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xs sm:flex-row sm:items-center">
+              {paperOptions.length > 1 && (
+                <select
+                  value={wrongPaperFilter}
+                  onChange={(e) => {
+                    setWrongPaperFilter(e.target.value);
+                    setWrongVisibleLimit(20);
+                  }}
+                  aria-label="按试卷筛选错题"
+                  className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:max-w-xs"
+                >
+                  <option value="all">全部试卷（{paperOptions.length} 套）</option>
+                  {paperOptions.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+                <input
+                  type="text"
+                  value={wrongSearch}
+                  onChange={(e) => {
+                    setWrongSearch(e.target.value);
+                    setWrongVisibleLimit(20);
+                  }}
+                  placeholder="搜索题干、笔记、题号或试卷名..."
+                  className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-1.5 pl-8 pr-8 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+                />
+                {wrongSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setWrongSearch("")}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    aria-label="清空错题搜索"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+              <span className="shrink-0 text-xs text-[var(--ink-muted)]">
+                共匹配 {filteredWrongs.length} 条
+              </span>
+            </div>
+          )}
+
           {filteredWrongs.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
               当前筛选下暂无错题记录。去{" "}
               <Link href="/" className="text-[var(--accent)] underline">
                 卷库刷题
               </Link>{" "}
-              交卷后，错题会自动归集到这里。
+              交卷后，做错的题目会自动归集到这里。
             </div>
           ) : (
-            filteredWrongs.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                          item.status === "resolved"
-                            ? "bg-[var(--correct-soft)] text-[var(--correct)]"
-                            : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
-                        }`}
+            <>
+              {visibleWrongs.map((item) => (
+                <article
+                  key={item.id}
+                  className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 font-semibold ${
+                            item.status === "resolved"
+                              ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                              : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
+                          }`}
+                        >
+                          {item.status === "resolved" ? "已改对" : "待攻克"}
+                        </span>
+                        <span className="font-semibold text-[var(--ink)]">
+                          第 {item.questionNumber} 题
+                        </span>
+                        <span className="text-[var(--ink-muted)]">
+                          {item.paperTitle} · {item.unitTitle}
+                        </span>
+                      </div>
+
+                      <p className="font-reading pt-1 text-sm font-medium text-[var(--ink)]">
+                        {item.promptSnapshot}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+                        <span className="text-[var(--wrong)]">
+                          我的误选：<strong>{item.userAnswer}</strong>
+                        </span>
+                        <span className="text-[var(--correct)]">
+                          正确答案：<strong>{item.correctAnswer}</strong>
+                        </span>
+                        <span className="text-[var(--ink-muted)]">
+                          累计错 {item.wrongCount} 次
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Link
+                        href={`/practice/${item.paperId}?unit=${encodeURIComponent(item.unitId)}&q=${encodeURIComponent(item.questionId)}&mode=review`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
-                        {item.status === "resolved" ? "已改对" : "待攻克"}
-                      </span>
-                      <span className="font-semibold text-[var(--ink)]">
-                        第 {item.questionNumber} 题
-                      </span>
-                      <span className="text-[var(--ink-muted)]">
-                        {item.paperTitle} · {item.unitTitle}
-                      </span>
-                    </div>
-
-                    <p className="font-reading pt-1 text-sm font-medium text-[var(--ink)]">
-                      {item.promptSnapshot}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
-                      <span className="text-[var(--wrong)]">
-                        我的误选：<strong>{item.userAnswer}</strong>
-                      </span>
-                      <span className="text-[var(--correct)]">
-                        正确答案：<strong>{item.correctAnswer}</strong>
-                      </span>
-                      <span className="text-[var(--ink-muted)]">
-                        累计错 {item.wrongCount} 次
-                      </span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span>回看原题</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleWrongStatus(item)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--correct)] hover:text-[var(--correct)]"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span>
+                          {item.status === "resolved" ? "标为待攻克" : "标为已改对"}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteWrong(item.id)}
+                        className="rounded-lg p-1.5 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
+                        title="删除此条错题"
+                        aria-label="删除此条错题"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <Link
-                      href={`/practice/${item.paperId}?unit=${encodeURIComponent(item.unitId)}&q=${encodeURIComponent(item.questionId)}&mode=review`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      <span>回看原题</span>
-                    </Link>
+                  {/* Personal Note Editor */}
+                  <div className="mt-3 flex flex-col gap-2 border-t border-[var(--paper-border)] pt-3 sm:flex-row">
+                    <input
+                      type="text"
+                      value={wrongNotes[item.id] ?? ""}
+                      onChange={(e) =>
+                        setWrongNotes((prev) => ({
+                          ...prev,
+                          [item.id]: e.target.value,
+                        }))
+                      }
+                      placeholder="记录错因笔记（如：生词障碍 / 同义替换没听出 / 偷换概念）..."
+                      className="flex-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+                    />
                     <button
                       type="button"
-                      onClick={() => handleToggleWrongStatus(item)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--correct)] hover:text-[var(--correct)]"
+                      onClick={() => handleSaveWrongNote(item.id)}
+                      className="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>
-                        {item.status === "resolved" ? "标为待攻克" : "标为已改对"}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteWrong(item.id)}
-                      className="rounded-lg p-1.5 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
-                      title="删除此条错题"
-                    >
-                      <Trash2 className="h-4 w-4" />
+                      {savedNoticeId === item.id ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[var(--correct)]" />
+                          <span className="text-[var(--correct)]">已保存</span>
+                        </>
+                      ) : (
+                        <>
+                          <Save className="h-3.5 w-3.5" />
+                          <span>保存笔记</span>
+                        </>
+                      )}
                     </button>
                   </div>
-                </div>
+                </article>
+              ))}
 
-                {/* Personal Note Editor */}
-                <div className="mt-3 flex flex-col gap-2 border-t border-[var(--paper-border)] pt-3 sm:flex-row">
-                  <input
-                    type="text"
-                    value={wrongNotes[item.id] ?? ""}
-                    onChange={(e) =>
-                      setWrongNotes((prev) => ({
-                        ...prev,
-                        [item.id]: e.target.value,
-                      }))
-                    }
-                    placeholder="记录错因笔记（如：生词障碍 / 同义替换没听出 / 偷换概念）..."
-                    className="flex-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
-                  />
+              {filteredWrongs.length > visibleWrongs.length && (
+                <div className="flex justify-center pt-2">
                   <button
                     type="button"
-                    onClick={() => handleSaveWrongNote(item.id)}
-                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    onClick={() => setWrongVisibleLimit((n) => n + 20)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
-                    {savedNoticeId === item.id ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[var(--correct)]" />
-                        <span className="text-[var(--correct)]">已保存</span>
-                      </>
-                    ) : (
-                      <>
-                        <Save className="h-3.5 w-3.5" />
-                        <span>保存笔记</span>
-                      </>
-                    )}
+                    <ChevronDown className="h-4 w-4" />
+                    <span>
+                      加载更多错题（剩余 {filteredWrongs.length - visibleWrongs.length}{" "}
+                      条）
+                    </span>
                   </button>
                 </div>
-              </article>
-            ))
+              )}
+            </>
           )}
         </div>
       )}
@@ -473,106 +629,150 @@ export function ReviewClient({
             </button>
           </form>
 
+          {vocabs.length > 0 && (
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+              <input
+                type="text"
+                value={vocabSearch}
+                onChange={(e) => {
+                  setVocabSearch(e.target.value);
+                  setVocabVisibleLimit(20);
+                }}
+                placeholder="搜索生词、释义或例句..."
+                className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] py-2 pl-8 pr-8 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              />
+              {vocabSearch && (
+                <button
+                  type="button"
+                  onClick={() => setVocabSearch("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  aria-label="清空生词搜索"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+
           {filteredVocabs.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
               暂无生词记录。在阅读或听力页面点击任意英文单词即可弹出释义并一键加入生词本。
             </div>
           ) : (
-            <div className="grid gap-3 md:grid-cols-2">
-              {filteredVocabs.map((v) => {
-                const isHidden = maskMeanings && !revealedVocabIds[v.id];
-                return (
-                  <article
-                    key={v.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-reading text-lg font-bold text-[var(--ink)]">
-                            {v.word}
-                          </span>
-                          {v.phonetic && (
-                            <span className="text-xs text-[var(--ink-muted)]">
-                              {v.phonetic}
+            <>
+              <div className="grid gap-3 md:grid-cols-2">
+                {visibleVocabs.map((v) => {
+                  const isHidden = maskMeanings && !revealedVocabIds[v.id];
+                  return (
+                    <article
+                      key={v.id}
+                      className="flex flex-col justify-between rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-reading text-lg font-bold text-[var(--ink)]">
+                              {v.word}
                             </span>
+                            {v.phonetic && (
+                              <span className="text-xs text-[var(--ink-muted)]">
+                                {v.phonetic}
+                              </span>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => speakWord(v.word)}
+                              className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
+                              title="朗读发音"
+                            >
+                              <Volume2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleVocabMastered(v)}
+                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                                v.mastered
+                                  ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--correct)]"
+                              }`}
+                            >
+                              {v.mastered ? "已掌握" : "复习中"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteVocab(v.id)}
+                              className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
+                              title="删除生词"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="mt-2.5">
+                          {isHidden ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRevealedVocabIds((prev) => ({
+                                  ...prev,
+                                  [v.id]: true,
+                                }))
+                              }
+                              className="w-full rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-left text-xs text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                            >
+                              点击显示释义（自测模式）
+                            </button>
+                          ) : (
+                            <p className="text-sm leading-relaxed text-[var(--ink)]">
+                              {v.meaning}
+                            </p>
                           )}
-                          <button
-                            type="button"
-                            onClick={() => speakWord(v.word)}
-                            className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
-                            title="朗读发音"
-                          >
-                            <Volume2 className="h-3.5 w-3.5" />
-                          </button>
                         </div>
 
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleVocabMastered(v)}
-                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
-                              v.mastered
-                                ? "bg-[var(--correct-soft)] text-[var(--correct)]"
-                                : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--correct)]"
-                            }`}
-                          >
-                            {v.mastered ? "已掌握" : "复习中"}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteVocab(v.id)}
-                            className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
-                            title="删除生词"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="mt-2.5">
-                        {isHidden ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setRevealedVocabIds((prev) => ({
-                                ...prev,
-                                [v.id]: true,
-                              }))
-                            }
-                            className="w-full rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-left text-xs text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                          >
-                            点击显示释义（自测模式）
-                          </button>
-                        ) : (
-                          <p className="text-sm leading-relaxed text-[var(--ink)]">
-                            {v.meaning}
+                        {v.contextSentence && (
+                          <p className="font-reading mt-2 rounded-lg bg-[var(--paper-bg)] px-3 py-2 text-xs italic leading-relaxed text-[var(--ink-muted)]">
+                            “{v.contextSentence}”
                           </p>
                         )}
                       </div>
 
-                      {v.contextSentence && (
-                        <p className="font-reading mt-2 rounded-lg bg-[var(--paper-bg)] px-3 py-2 text-xs italic leading-relaxed text-[var(--ink-muted)]">
-                          “{v.contextSentence}”
-                        </p>
+                      {v.paperId && v.unitId && (
+                        <div className="mt-3 flex justify-end border-t border-[var(--paper-border)] pt-2">
+                          <Link
+                            href={`/practice/${v.paperId}?unit=${encodeURIComponent(v.unitId)}&mode=review`}
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--accent)]"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                            <span>回到出处篇目</span>
+                          </Link>
+                        </div>
                       )}
-                    </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-                    {v.paperId && v.unitId && (
-                      <div className="mt-3 flex justify-end border-t border-[var(--paper-border)] pt-2">
-                        <Link
-                          href={`/practice/${v.paperId}?unit=${encodeURIComponent(v.unitId)}&mode=review`}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--accent)]"
-                        >
-                          <ExternalLink className="h-3 w-3" />
-                          <span>回到出处篇目</span>
-                        </Link>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
+              {filteredVocabs.length > visibleVocabs.length && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVocabVisibleLimit((n) => n + 20)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                    <span>
+                      加载更多生词（剩余 {filteredVocabs.length - visibleVocabs.length}{" "}
+                      个）
+                    </span>
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}

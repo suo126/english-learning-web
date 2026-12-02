@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BookmarkPlus,
   Check,
@@ -32,6 +32,7 @@ export function WordPopover({
   unitId,
   onClose,
 }: WordPopoverProps) {
+  const popoverRef = useRef<HTMLDivElement | null>(null);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<DictLookupResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -72,25 +73,29 @@ export function WordPopover({
     };
   }, [selected]);
 
+  // Close on Escape or when the outer page/pane scrolls (ignore scrolls inside popover itself)
   useEffect(() => {
     if (!selected) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const onScroll = (e: Event) => {
+      const target = e.target as Node | null;
+      if (target && popoverRef.current?.contains(target)) return;
+      // On desktop floating mode, dismiss on scroll so it never detaches from the clicked word
+      if (window.innerWidth >= 640) {
+        onClose();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll, true);
+    };
   }, [selected, onClose]);
 
   if (!selected) return null;
-
-  const playPronunciation = () => {
-    if (data?.audioUrl) {
-      const audio = new Audio(data.audioUrl);
-      audio.play().catch(() => speakFallback(selected.word));
-    } else {
-      speakFallback(selected.word);
-    }
-  };
 
   const speakFallback = (w: string) => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -98,6 +103,15 @@ export function WordPopover({
       utter.lang = "en-US";
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
+    }
+  };
+
+  const playPronunciation = () => {
+    if (data?.audioUrl) {
+      const audio = new Audio(data.audioUrl);
+      audio.play().catch(() => speakFallback(selected.word));
+    } else {
+      speakFallback(selected.word);
     }
   };
 
@@ -127,16 +141,19 @@ export function WordPopover({
     }
   };
 
-  // Clamp popover inside viewport cleanly
+  // Clamp desktop floating popover inside viewport; on mobile (<640px) CSS docks it cleanly as a bottom card
   const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
   const width = 336;
   const left = Math.max(12, Math.min(selected.x - width / 2, vw - width - 12));
-  const top = selected.y + 280 > vh ? Math.max(12, selected.y - 260) : selected.y + 14;
+  const top =
+    selected.y + 300 > vh ? Math.max(64, selected.y - 280) : selected.y + 12;
 
   return (
     <div
-      className="fixed z-50 w-[336px] rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xl"
+      ref={popoverRef}
+      onClick={(e) => e.stopPropagation()}
+      className="fixed z-50 w-[336px] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl max-sm:!bottom-20 max-sm:!left-3 max-sm:!right-3 max-sm:!top-auto max-sm:!w-auto"
       style={{ left, top }}
       role="dialog"
       aria-label="点词释义"
@@ -150,7 +167,7 @@ export function WordPopover({
             <button
               type="button"
               onClick={playPronunciation}
-              className="rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
+              className="rounded-md p-1.5 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
               title="朗读发音"
             >
               <Volume2 className="h-4 w-4" />
@@ -171,8 +188,8 @@ export function WordPopover({
               }`}
               title={
                 data.fromCache
-                  ? "已命中本地 SQLite 离线缓存"
-                  : "外部词典查询并已写入本地缓存"
+                  ? "已命中本地离线缓存"
+                  : "在线词典查询并已写入本地缓存"
               }
             >
               {data.fromCache ? (
@@ -191,7 +208,7 @@ export function WordPopover({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)]"
+            className="rounded-md p-1.5 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)]"
             aria-label="关闭"
           >
             <X className="h-4 w-4" />
@@ -199,11 +216,11 @@ export function WordPopover({
         </div>
       </div>
 
-      <div className="mt-3 max-h-48 space-y-2 overflow-y-auto pr-1 text-xs">
+      <div className="mt-3 max-h-44 space-y-2 overflow-y-auto pr-1 text-xs">
         {loading && (
           <div className="flex items-center gap-2 py-4 text-[var(--ink-muted)]">
             <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-            <span>正在查词（首次查询将自动缓存至本地 SQLite）...</span>
+            <span>正在查词（首次查询将自动缓存在本地）...</span>
           </div>
         )}
 
@@ -236,7 +253,7 @@ export function WordPopover({
               </div>
             ) : !data.zhSummary ? (
               <div className="space-y-1.5 text-[var(--ink-muted)]">
-                <p>当前离线或外部词典未收录该变形词，可手动填写释义加入生词本：</p>
+                <p>当前未收录该变形词，可手动填写释义加入生词本：</p>
                 <input
                   type="text"
                   value={customMeaning}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, RefreshCw, Sparkles } from "lucide-react";
 
 interface AiExplainBoxProps {
@@ -24,6 +24,25 @@ export function AiExplainBox({
     null
   );
   const [notice, setNotice] = useState<string | null>(null);
+
+  // Auto-load previously cached AI explanation from SQLite (zero LLM cost)
+  useEffect(() => {
+    let cancelled = false;
+    fetch(
+      `/api/ai/explain?paperId=${encodeURIComponent(paperId)}&questionId=${encodeURIComponent(questionId)}`
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { cached?: boolean; content?: string | null; model?: string } | null) => {
+        if (!cancelled && json?.cached && json.content) {
+          setAiContent(json.content);
+          setAiMeta({ cached: true, model: json.model || "cached" });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [paperId, questionId]);
 
   const requestAiExplain = async (forceRefresh = false) => {
     setLoading(true);
