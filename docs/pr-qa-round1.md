@@ -52,6 +52,10 @@
   - 新增 `GET /api/ai/explain?paperId=...&questionId=...`，组件挂载自动读取已有缓存，避免零成本复用还要重新点击。
 - **写作/翻译页考试模式查词管控与去技术黑话**（`WritingView.tsx`、`TranslationView.tsx`、`app/page.tsx`、`ReviewClient.tsx`）
   - 传入 `isExamMode` 统一管控考试模式查词；清理页面中 `动静分离 / Core 层 / 二期规划 / ai_cache / 本地 SQLite` 等开发术语，替换为面向四级考生的清晰文案。
+- **移动端窄屏专项打磨**（`TopNav.tsx`、`ListeningPlayer.tsx`、`ReviewClient.tsx`）
+  - 顶栏导航在 `< sm` 窄屏自动切换紧凑单行短文案（`卷库 / 刷题 / 错题本` + `whitespace-nowrap`），彻底消除 430px 视口下的两行折断；
+  - 听力播控栏支持 `sticky top-14` 吸顶，且进度条在移动端独占一整行（全宽易拖），下滑看题/看原文时随时可暂停与 ±5 秒微调；
+  - 生词本「手动添加」表单默认折叠为快捷按钮，释放移动端首屏高度，并增大卡片朗读与删除图标热区。
 
 ---
 
