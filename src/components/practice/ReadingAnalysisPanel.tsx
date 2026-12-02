@@ -3,29 +3,25 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
-  ArrowRight,
   BookOpenCheck,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Compass,
-  Crosshair,
   History,
   Loader2,
   MapPin,
-  Pin,
   RefreshCw,
   Sparkles,
   Star,
   Tag,
-  XCircle,
 } from "lucide-react";
+import { CoachReviewCard } from "./CoachReviewCard";
 import type { UnitAttemptRecord } from "./ListeningAnalysisPanel";
 import { TokenizedText } from "./TokenizedText";
 import type {
+  ReadingOptionCoachAnalysis,
+  ReadingOptionPolarity,
   ReadingPolarity,
   ReadingQuestionAnalysis,
-  ReadingSentenceAnatomy,
   ReadingUnitAnalysis,
 } from "@/lib/ai/reading-analysis-schema";
 import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
@@ -34,7 +30,6 @@ import type {
   ObjectiveQuestion,
   Paragraph,
   ReadingUnit,
-  Sentence,
 } from "@/lib/schema/paper";
 
 export interface ReadingWrongRecord {
@@ -95,6 +90,28 @@ const POLARITY_META: Record<
     badgeClass:
       "border-[var(--paper-border)] bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
     dotClass: "bg-[var(--ink-muted)]",
+  },
+};
+
+const OPTION_POLARITY_META: Record<
+  ReadingOptionPolarity,
+  { label: string; emoji: string; badgeClass: string }
+> = {
+  positive: {
+    label: "正向",
+    emoji: "🟢",
+    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  },
+  negative: {
+    label: "负向",
+    emoji: "🔴",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
+  },
+  neutral: {
+    label: "中性",
+    emoji: "⚪",
+    badgeClass:
+      "border-[var(--paper-border)] bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
   },
 };
 
@@ -246,6 +263,18 @@ function PolarityBadge({
   );
 }
 
+function OptionPolarityBadge({ polarity }: { polarity: ReadingOptionPolarity }) {
+  const meta = OPTION_POLARITY_META[polarity] ?? OPTION_POLARITY_META.neutral;
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}
+    >
+      <span aria-hidden="true">{meta.emoji}</span>
+      <span>{meta.label}</span>
+    </span>
+  );
+}
+
 export function ReadingAnalysisPanel({
   paperId,
   unit,
@@ -276,8 +305,10 @@ export function ReadingAnalysisPanel({
         ? focusedQuestionId
         : unit.questions[0]?.id) ?? ""
   );
-  // Block 3 (Options Breakdown) defaults to collapsed so students practice pre-prediction first
-  const [showOptionsBreakdown, setShowOptionsBreakdown] = useState(false);
+  const [showStemZh, setShowStemZh] = useState(false);
+  const [expandedOptionZh, setExpandedOptionZh] = useState<
+    Record<string, boolean>
+  >({});
 
   // Single-question bookmark stars (persisted locally per paper)
   const starStorageKey = `cet4-starred-questions:${paperId}`;
@@ -321,34 +352,20 @@ export function ReadingAnalysisPanel({
     }
   }, [focusedQuestionId, unit.id, unit.questions, selectedQId]);
 
-  // Reset Block 3 collapsed state when switching questions or units
+  // Reset lightweight translation toggles when switching questions or units
   useEffect(() => {
-    setShowOptionsBreakdown(false);
+    setShowStemZh(false);
+    setExpandedOptionZh({});
   }, [selectedQId, unit.id]);
 
-  // Fast lookups for sentences, paragraphs, and anatomy
-  const { sentenceLookup, paragraphLookup } = useMemo(() => {
-    const sMap = new Map<
-      string,
-      { sentence: Sentence; paragraph: Paragraph; paragraphIdx: number }
-    >();
+  // Fast lookups for paragraphs
+  const { paragraphLookup } = useMemo(() => {
     const pMap = new Map<string, Paragraph>();
-    unit.paragraphs.forEach((p, pIdx) => {
+    unit.paragraphs.forEach((p) => {
       pMap.set(p.id, p);
-      p.sentences.forEach((s) => {
-        sMap.set(s.id, { sentence: s, paragraph: p, paragraphIdx: pIdx });
-      });
     });
-    return { sentenceLookup: sMap, paragraphLookup: pMap };
+    return { paragraphLookup: pMap };
   }, [unit.paragraphs]);
-
-  const anatomyBySentenceId = useMemo(() => {
-    const map = new Map<string, ReadingSentenceAnatomy>();
-    for (const item of analysis?.sentenceAnatomy ?? []) {
-      map.set(item.sentenceId, item);
-    }
-    return map;
-  }, [analysis]);
 
   const activeQuestion: ObjectiveQuestion | null = useMemo(
     () =>
@@ -381,23 +398,6 @@ export function ReadingAnalysisPanel({
     ? wrongByQuestionId.get(activeQuestion.id) ?? null
     : null;
 
-  // Effective evidence sentence IDs (AI overrides static fallback; for banked_cloze fallback to {{N}} sentence)
-  const effectiveEvidenceIds = useMemo(() => {
-    if (!activeQuestion) return [] as string[];
-    const aiIds = activeQAnalysis?.evidenceSentenceIds ?? [];
-    if (aiIds.length > 0) return aiIds;
-    const staticIds = activeQuestion.evidenceSentenceIds ?? [];
-    if (staticIds.length > 0) return staticIds;
-    if (unit.type === "banked_cloze") {
-      const token = `{{${activeQuestion.number}}}`;
-      for (const p of unit.paragraphs) {
-        const hit = p.sentences.find((s) => s.en.includes(token));
-        if (hit) return [hit.id];
-      }
-    }
-    return [] as string[];
-  }, [activeQuestion, activeQAnalysis, unit.type, unit.paragraphs]);
-
   // Matched paragraph for long_reading
   const matchedLongParagraph = useMemo(() => {
     if (unit.type !== "long_reading" || !activeQuestion) return null;
@@ -426,17 +426,39 @@ export function ReadingAnalysisPanel({
       const hit = p.sentences.find((s) => s.en.includes(token));
       if (hit) return hit;
     }
-    if (effectiveEvidenceIds[0]) {
-      return sentenceLookup.get(effectiveEvidenceIds[0])?.sentence ?? null;
+    const fallbackSid =
+      activeQAnalysis?.evidenceSentenceIds[0] ||
+      activeQuestion.evidenceSentenceIds?.[0];
+    if (fallbackSid) {
+      for (const p of unit.paragraphs) {
+        const hit = p.sentences.find((s) => s.id === fallbackSid);
+        if (hit) return hit;
+      }
     }
     return null;
-  }, [
-    unit.type,
-    unit.paragraphs,
-    activeQuestion,
-    effectiveEvidenceIds,
-    sentenceLookup,
-  ]);
+  }, [unit.type, unit.paragraphs, activeQuestion, activeQAnalysis]);
+
+  const optionAnalysisMap = useMemo(() => {
+    const map = new Map<string, ReadingOptionCoachAnalysis>();
+    for (const opt of activeQAnalysis?.optionsAnalysis ?? []) {
+      map.set(opt.label.trim().toUpperCase(), opt);
+    }
+    return map;
+  }, [activeQAnalysis]);
+
+  const legacyDistractorMap = useMemo(() => {
+    const map = new Map<
+      string,
+      { isOriginalWordTrap: boolean; trapLabel: string }
+    >();
+    for (const d of activeQAnalysis?.distractors ?? []) {
+      map.set(d.key.trim().toUpperCase(), {
+        isOriginalWordTrap: d.isOriginalWordTrap,
+        trapLabel: d.trapLabel,
+      });
+    }
+    return map;
+  }, [activeQAnalysis]);
 
   // Tab 1: Historical attempts relevant to this unit
   const unitRecords = useMemo(() => {
@@ -522,12 +544,17 @@ export function ReadingAnalysisPanel({
     return { items, totalTaggedMarks, maxCount };
   }, [unitWrongs]);
 
-  // Tab 4: Static methodology topics matched against AI trap tags + user wrong tags
+  // Tab 4: Static methodology topics matched against AI trap tags (including optionsAnalysis[].trapTags) + user wrong tags
   const matchedMethods = useMemo(() => {
     const hitTags: string[] = [];
     if (analysis) {
       for (const q of analysis.questions) {
         hitTags.push(...q.trapTags);
+        for (const opt of q.optionsAnalysis ?? []) {
+          if (opt.trapTags?.length) {
+            hitTags.push(...opt.trapTags);
+          }
+        }
         for (const d of q.distractors) {
           if (d.trapLabel) hitTags.push(d.trapLabel);
           if (d.isOriginalWordTrap) hitTags.push("原词诱饵");
@@ -553,186 +580,6 @@ export function ReadingAnalysisPanel({
   const selectQuestion = (questionId: string) => {
     setSelectedQId(questionId);
     onFocusQuestion(questionId);
-  };
-
-  const renderSentenceAnatomyCard = (sid: string) => {
-    const anatomy = anatomyBySentenceId.get(sid);
-    const lookup = sentenceLookup.get(sid);
-    const sentenceText = lookup?.sentence.en;
-    const sentenceZh =
-      analysis?.sentenceTranslations?.[sid] || lookup?.sentence.zh;
-    const pLabel =
-      lookup?.paragraph.label ||
-      (lookup ? `P${lookup.paragraphIdx + 1}` : undefined);
-
-    if (!anatomy && !sentenceText) return null;
-
-    return (
-      <div
-        key={sid}
-        className="space-y-2 rounded-xl border border-[var(--paper-border)] bg-white p-3 text-xs"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {pLabel && (
-              <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)]">
-                {pLabel} 段
-              </span>
-            )}
-            {anatomy && (
-              <PolarityBadge
-                polarity={anatomy.polarity}
-                note={anatomy.polarityNote}
-              />
-            )}
-          </div>
-          {onPinSentence && (
-            <button
-              type="button"
-              onClick={() => onPinSentence(sid)}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              title="钉住此句到参考栏"
-            >
-              <Pin className="h-3 w-3" />
-              <span>📌 钉住</span>
-            </button>
-          )}
-        </div>
-
-        {sentenceText && (
-          <p className="font-reading rounded-lg bg-[var(--paper-bg)] px-2.5 py-2 text-[13px] leading-relaxed text-[var(--ink)]">
-            <TokenizedText
-              text={
-                unit.type === "banked_cloze"
-                  ? sentenceText.replace(/\{\{(\d+)\}\}/g, "[$1 ____]")
-                  : sentenceText
-              }
-              allowWordLookup={allowWordLookup}
-              onWordClick={onWordClick}
-            />
-          </p>
-        )}
-
-        {anatomy && (
-          <>
-            {(anatomy.subject || anatomy.predicate || anatomy.object) && (
-              <div className="grid gap-1.5 sm:grid-cols-3">
-                {anatomy.subject && (
-                  <div className="rounded-lg border border-sky-200/80 bg-sky-50/70 px-2.5 py-1.5">
-                    <div className="text-[10px] font-bold text-sky-800">
-                      主语 S
-                    </div>
-                    <div className="font-reading mt-0.5 text-xs font-medium text-[var(--ink)]">
-                      {anatomy.subject}
-                    </div>
-                  </div>
-                )}
-                {anatomy.predicate && (
-                  <div className="rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)]/70 px-2.5 py-1.5">
-                    <div className="text-[10px] font-bold text-[var(--accent)]">
-                      核心谓语 V
-                    </div>
-                    <div className="font-reading mt-0.5 text-xs font-medium text-[var(--ink)]">
-                      {anatomy.predicate}
-                    </div>
-                  </div>
-                )}
-                {anatomy.object && (
-                  <div className="rounded-lg border border-emerald-200/80 bg-[var(--correct-soft)]/70 px-2.5 py-1.5">
-                    <div className="text-[10px] font-bold text-[var(--correct)]">
-                      宾语/表语 O
-                    </div>
-                    <div className="font-reading mt-0.5 text-xs font-medium text-[var(--ink)]">
-                      {anatomy.object}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {anatomy.turnWords.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-amber-900">
-                  转折/否定信号：
-                </span>
-                {anatomy.turnWords.map((tw, i) => (
-                  <span
-                    key={`${tw}-${i}`}
-                    className="rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-amber-900"
-                  >
-                    {tw}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {anatomy.modifiers.length > 0 && (
-              <div className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                <span className="font-semibold text-[var(--ink)]">
-                  可先跳读修饰：
-                </span>
-                {anatomy.modifiers.join(" / ")}
-              </div>
-            )}
-
-            {anatomy.backboneZh && (
-              <div className="rounded-lg bg-[var(--paper-subtle)]/70 px-2.5 py-1.5 text-[11px] leading-relaxed text-[var(--ink)]">
-                <span className="font-semibold text-[var(--accent)]">
-                  主干直译：
-                </span>
-                {anatomy.backboneZh}
-              </div>
-            )}
-
-            {!anatomy.backboneZh && sentenceZh && (
-              <div className="rounded-lg bg-[var(--paper-subtle)]/70 px-2.5 py-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                {sentenceZh}
-              </div>
-            )}
-
-            {anatomy.referents.length > 0 && (
-              <div className="space-y-1 rounded-lg border border-violet-200/80 bg-violet-50/50 p-2">
-                <div className="text-[10px] font-bold text-violet-900">
-                  空壳主语 / 代词指代回溯
-                </div>
-                {anatomy.referents.map((ref, idx) => (
-                  <div
-                    key={`${ref.pronoun}-${idx}`}
-                    className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]"
-                  >
-                    <div className="flex flex-wrap items-center gap-1 text-[var(--ink)]">
-                      <span className="font-reading rounded bg-white px-1.5 py-0.5 font-bold text-violet-800 ring-1 ring-violet-200">
-                        {ref.pronoun}
-                      </span>
-                      <ArrowRight className="h-3 w-3 text-violet-500" />
-                      <span>{ref.refersTo}</span>
-                    </div>
-                    {ref.targetSentenceId && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onLocateAndDissect([ref.targetSentenceId!])
-                        }
-                        className="inline-flex items-center gap-1 rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-violet-800 ring-1 ring-violet-200 hover:bg-violet-100"
-                      >
-                        <Crosshair className="h-2.5 w-2.5" />
-                        <span>定位前指句</span>
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-
-        {!anatomy && sentenceZh && (
-          <div className="rounded-lg bg-[var(--paper-subtle)]/70 px-2.5 py-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
-            {sentenceZh}
-          </div>
-        )}
-      </div>
-    );
   };
 
   const renderGenerateCTA = (subtitle: string) => (
@@ -778,6 +625,22 @@ export function ReadingAnalysisPanel({
   ];
 
   const isBusy = analysisLoading || analysisGenerating;
+
+  const activeStemZh =
+    activeQAnalysis?.stemZh || activeQuestion?.promptZh || "";
+  const activeClozeSentenceZh = bankedClozeSentence
+    ? analysis?.sentenceTranslations?.[bankedClozeSentence.id] ||
+      bankedClozeSentence.zh ||
+      ""
+    : "";
+  const activeAnswerKey = (
+    activeQAnalysis?.correctKey ||
+    activeQuestion?.answer ||
+    ""
+  )
+    .trim()
+    .toUpperCase();
+  const activeClozeAnswerWord = wordBankMap.get(activeAnswerKey);
 
   return (
     <div className="space-y-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
@@ -1069,7 +932,343 @@ export function ReadingAnalysisPanel({
             </button>
           </div>
 
-          {/* 错因打标 Bar (only when active question is in unitWrongs and onToggleErrorTag is provided) */}
+          {/* Read-Only Question & Options Card (ALWAYS visible above CoachReviewCard) */}
+          <div className="space-y-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
+            {/* Stem / Statement / Cloze Sentence */}
+            {unit.type === "banked_cloze" ? (
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-[var(--accent-soft)] px-1.5 text-[11px] font-bold text-[var(--accent)]">
+                      {activeQuestion.number}
+                    </span>
+                    <span className="font-bold text-[var(--ink)]">
+                      选词填空原句与正解
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--correct-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--correct)]">
+                      <CheckCircle2 className="h-3 w-3" />
+                      <span>正解 {activeAnswerKey}</span>
+                      {activeClozeAnswerWord && (
+                        <span className="font-reading">
+                          ·{" "}
+                          <TokenizedText
+                            text={activeClozeAnswerWord}
+                            allowWordLookup={allowWordLookup}
+                            onWordClick={onWordClick}
+                          />
+                        </span>
+                      )}
+                    </span>
+                    {bankedClozeSentence && (
+                      <button
+                        type="button"
+                        onClick={() => setShowStemZh((v) => !v)}
+                        className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold transition ${
+                          showStemZh
+                            ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                            : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        }`}
+                        title="查看/收起整句中文翻译"
+                      >
+                        译
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {bankedClozeSentence ? (
+                  <div className="space-y-1.5 rounded-xl bg-white p-3 ring-1 ring-[var(--paper-border)]">
+                    <p className="font-reading text-[13px] leading-relaxed text-[var(--ink)]">
+                      <ClozeSentencePreview
+                        text={bankedClozeSentence.en}
+                        activeNumber={activeQuestion.number}
+                        allowWordLookup={allowWordLookup}
+                        onWordClick={onWordClick}
+                      />
+                    </p>
+                    {showStemZh && (
+                      <div className="rounded-lg bg-[var(--paper-bg)] px-2.5 py-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                        {activeClozeSentenceZh ? (
+                          <span>{activeClozeSentenceZh}</span>
+                        ) : (
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span>暂无本句中文翻译，点击生成 AI 精析即可补全。</span>
+                            <button
+                              type="button"
+                              disabled={analysisGenerating}
+                              onClick={() => onGenerateAnalysis(false)}
+                              className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white hover:brightness-95 disabled:opacity-50"
+                            >
+                              {analysisGenerating ? (
+                                <Loader2 className="h-3 w-3 animate-spin" />
+                              ) : (
+                                <Sparkles className="h-3 w-3" />
+                              )}
+                              <span>生成精析补全译文</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            ) : (
+              /* careful_reading or long_reading stem */
+              <div className="space-y-2">
+                <div className="flex items-start justify-between gap-2 rounded-xl bg-white p-3 ring-1 ring-[var(--paper-border)]">
+                  <div className="flex min-w-0 flex-1 items-start gap-2">
+                    <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded bg-[var(--accent-soft)] px-1 text-[11px] font-bold text-[var(--accent)]">
+                      {activeQuestion.number}
+                    </span>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      {activeQuestion.prompt ? (
+                        <p className="font-reading text-[13px] font-semibold leading-relaxed text-[var(--ink)]">
+                          <HighlightedStemText
+                            text={activeQuestion.prompt}
+                            keywords={activeQAnalysis?.stemKeywords ?? []}
+                            allowWordLookup={allowWordLookup}
+                            onWordClick={onWordClick}
+                          />
+                        </p>
+                      ) : (
+                        <p className="font-medium text-[var(--ink-muted)]">
+                          第 {activeQuestion.number} 题
+                        </p>
+                      )}
+
+                      {showStemZh && (
+                        <div className="rounded-lg bg-[var(--paper-bg)] px-2.5 py-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                          {activeStemZh ? (
+                            <span>{activeStemZh}</span>
+                          ) : (
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span>
+                                暂无题干译文，点击生成 AI 精析即可自动补全。
+                              </span>
+                              <button
+                                type="button"
+                                disabled={analysisGenerating}
+                                onClick={() => onGenerateAnalysis(false)}
+                                className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white hover:brightness-95 disabled:opacity-50"
+                              >
+                                {analysisGenerating ? (
+                                  <Loader2 className="h-3 w-3 animate-spin" />
+                                ) : (
+                                  <Sparkles className="h-3 w-3" />
+                                )}
+                                <span>生成译文</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowStemZh((v) => !v)}
+                    className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[11px] font-bold transition ${
+                      showStemZh
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    }`}
+                    title="查看/收起题干中文翻译"
+                  >
+                    译
+                  </button>
+                </div>
+
+                {/* long_reading matched paragraph badge + 1-click jump */}
+                {unit.type === "long_reading" && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-[var(--correct-soft)]/70 px-3 py-2">
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[var(--correct)]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      <span>匹配段落：{activeQuestion.answer} 段</span>
+                    </span>
+                    {matchedLongParagraph && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onLocateParagraph(matchedLongParagraph.id)
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs transition hover:brightness-95"
+                      >
+                        <MapPin className="h-3 w-3" />
+                        <span>跳至该段</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* careful_reading: ALL A/B/C/D options clearly rendered */}
+                {unit.type === "careful_reading" &&
+                  activeQuestion.options &&
+                  activeQuestion.options.length > 0 && (
+                    <div className="space-y-1.5">
+                      {activeQuestion.options.map((opt) => {
+                        const optKey = opt.key.trim().toUpperCase();
+                        const isAnswer =
+                          optKey === activeQuestion.answer.trim().toUpperCase();
+                        const optAnalysis = optionAnalysisMap.get(optKey);
+                        const legacyDist = legacyDistractorMap.get(optKey);
+                        const optZh = optAnalysis?.optionZh || opt.zh || "";
+                        const isZhOpen = Boolean(expandedOptionZh[optKey]);
+
+                        const trapTags =
+                          optAnalysis?.trapTags && optAnalysis.trapTags.length > 0
+                            ? optAnalysis.trapTags
+                            : legacyDist
+                              ? [
+                                  ...(legacyDist.isOriginalWordTrap
+                                    ? ["原词诱饵"]
+                                    : []),
+                                  ...(legacyDist.trapLabel &&
+                                  legacyDist.trapLabel !== "原词诱饵"
+                                    ? [legacyDist.trapLabel]
+                                    : []),
+                                ]
+                              : [];
+
+                        return (
+                          <div
+                            key={opt.key}
+                            className={`space-y-1.5 rounded-xl border p-2.5 transition ${
+                              isAnswer
+                                ? "border-emerald-300 bg-emerald-50/70"
+                                : "border-[var(--paper-border)] bg-white"
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex min-w-0 flex-1 items-start gap-2">
+                                <span
+                                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                                    isAnswer
+                                      ? "bg-[var(--correct)] text-white"
+                                      : "bg-[var(--paper-subtle)] text-[var(--ink)]"
+                                  }`}
+                                >
+                                  {optKey}
+                                </span>
+
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <p className="font-reading text-[13px] leading-relaxed text-[var(--ink)]">
+                                    <TokenizedText
+                                      text={opt.text}
+                                      allowWordLookup={allowWordLookup}
+                                      onWordClick={onWordClick}
+                                    />
+                                  </p>
+
+                                  {(isAnswer ||
+                                    optAnalysis ||
+                                    trapTags.length > 0) && (
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      {isAnswer && (
+                                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[var(--correct)] px-2 py-0.5 text-[10px] font-bold text-white">
+                                          正解 ✓
+                                        </span>
+                                      )}
+                                      {optAnalysis && (
+                                        <OptionPolarityBadge
+                                          polarity={optAnalysis.polarity}
+                                        />
+                                      )}
+                                      {!isAnswer &&
+                                        trapTags.map((tag) => (
+                                          <span
+                                            key={tag}
+                                            className="rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--wrong)] ring-1 ring-rose-200/70"
+                                          >
+                                            {tag}
+                                          </span>
+                                        ))}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedOptionZh((prev) => ({
+                                    ...prev,
+                                    [optKey]: !prev[optKey],
+                                  }))
+                                }
+                                className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[11px] font-bold transition ${
+                                  isZhOpen
+                                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                                }`}
+                                title={`查看/收起选项 ${optKey} 中文翻译`}
+                              >
+                                译
+                              </button>
+                            </div>
+
+                            {isZhOpen && (
+                              <div className="ml-7 rounded-lg bg-[var(--paper-bg)] px-2.5 py-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                                {optZh ? (
+                                  <span>{optZh}</span>
+                                ) : (
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span>
+                                      暂无选项 {optKey} 译文，点击生成 AI 精析即可补全。
+                                    </span>
+                                    <button
+                                      type="button"
+                                      disabled={analysisGenerating}
+                                      onClick={() => onGenerateAnalysis(false)}
+                                      className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white hover:brightness-95 disabled:opacity-50"
+                                    >
+                                      {analysisGenerating ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : (
+                                        <Sparkles className="h-3 w-3" />
+                                      )}
+                                      <span>生成译文</span>
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+              </div>
+            )}
+          </div>
+
+          {/* Loading state or CoachReviewCard directly below */}
+          {analysisLoading && !analysis ? (
+            <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-8 text-xs text-[var(--ink-muted)]">
+              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
+              <span>正在读取本篇阅读精析缓存...</span>
+            </div>
+          ) : (
+            <CoachReviewCard
+              unit={unit}
+              question={activeQuestion}
+              questionAnalysis={activeQAnalysis}
+              allowWordLookup={allowWordLookup}
+              onWordClick={onWordClick}
+              onLocateAndDissect={onLocateAndDissect}
+              onLocateParagraph={onLocateParagraph}
+              onPinSentence={onPinSentence}
+              onGenerateAnalysis={() => onGenerateAnalysis(false)}
+              analysisGenerating={analysisGenerating}
+              llmConfigured={llmConfigured}
+            />
+          )}
+
+          {/* Compact 错因打标 Bar (when active question is in unitWrongs) */}
           {activeWrong && onToggleErrorTag && (
             <div className="rounded-xl border border-rose-200/80 bg-[var(--wrong-soft)]/45 p-3 text-xs">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
@@ -1100,691 +1299,6 @@ export function ReadingAnalysisPanel({
                   );
                 })}
               </div>
-            </div>
-          )}
-
-          {/* Loading State */}
-          {analysisLoading && !analysis ? (
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-8 text-xs text-[var(--ink-muted)]">
-              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-              <span>正在读取本篇阅读精析缓存...</span>
-            </div>
-          ) : activeQAnalysis ? (
-            /* Differentiated Layout by unit.type */
-            unit.type === "careful_reading" ? (
-              <div className="space-y-3">
-                {/* Block 1 · 审题与定位 */}
-                <div className="space-y-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-[var(--ink)]">
-                      Block 1 · 审题与定位
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {activeQAnalysis.questionType && (
-                        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-                          {activeQAnalysis.questionType}
-                        </span>
-                      )}
-                      {activeQAnalysis.paragraphRange && (
-                        <span className="rounded-full border border-[var(--paper-border)] bg-white px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]">
-                          {activeQAnalysis.paragraphRange}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2 rounded-lg bg-white p-2.5 ring-1 ring-[var(--paper-border)]">
-                    <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded bg-[var(--accent-soft)] px-1 text-[11px] font-bold text-[var(--accent)]">
-                      {activeQuestion.number}
-                    </span>
-                    <div className="min-w-0 flex-1 space-y-1">
-                      {activeQuestion.prompt ? (
-                        <p className="font-reading text-[13px] font-semibold leading-relaxed text-[var(--ink)]">
-                          <HighlightedStemText
-                            text={activeQuestion.prompt}
-                            keywords={activeQAnalysis.stemKeywords}
-                            allowWordLookup={allowWordLookup}
-                            onWordClick={onWordClick}
-                          />
-                        </p>
-                      ) : (
-                        <p className="text-[var(--ink-muted)]">
-                          第 {activeQuestion.number} 题
-                        </p>
-                      )}
-                      {activeQuestion.promptZh && (
-                        <p className="text-[11px] text-[var(--ink-muted)]">
-                          {activeQuestion.promptZh}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {activeQAnalysis.stemKeywords.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] font-semibold text-[var(--ink-muted)]">
-                        题干定位词：
-                      </span>
-                      {activeQAnalysis.stemKeywords.map((kw, i) => (
-                        <span
-                          key={`${kw}-${i}`}
-                          className="rounded-md bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-950"
-                        >
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <button
-                      type="button"
-                      disabled={effectiveEvidenceIds.length === 0}
-                      onClick={() => onLocateAndDissect(effectiveEvidenceIds)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-40"
-                    >
-                      <Crosshair className="h-3.5 w-3.5" />
-                      <span>定位并扒骨</span>
-                    </button>
-                    {onPinSentence && effectiveEvidenceIds[0] && (
-                      <button
-                        type="button"
-                        onClick={() => onPinSentence(effectiveEvidenceIds[0])}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      >
-                        <Pin className="h-3.5 w-3.5" />
-                        <span>📌 钉住</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Block 2 · 定位句扒骨与预判 */}
-                <div className="space-y-2.5 rounded-xl border border-amber-200/80 bg-amber-50/35 p-3.5 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[var(--ink)]">
-                      Block 2 · 定位句扒骨与预判
-                    </span>
-                    <span className="text-[10px] text-[var(--ink-muted)]">
-                      先抓主谓宾与极性，再看选项
-                    </span>
-                  </div>
-
-                  {effectiveEvidenceIds.length > 0 ? (
-                    <div className="space-y-2">
-                      {effectiveEvidenceIds.map((sid) =>
-                        renderSentenceAnatomyCard(sid)
-                      )}
-                    </div>
-                  ) : (
-                    <div className="rounded-lg border border-dashed border-[var(--paper-border)] bg-white px-3 py-2 text-[11px] text-[var(--ink-muted)]">
-                      暂未标注精确证据句编号，可结合下方预判与段落提示回看原文。
-                    </div>
-                  )}
-
-                  {activeQAnalysis.prePrediction && (
-                    <div className="rounded-xl border-2 border-[var(--accent)]/50 bg-[var(--accent-soft)]/80 px-3 py-2.5 text-xs leading-relaxed text-[var(--ink)] shadow-xs">
-                      <div className="mb-0.5 text-[11px] font-bold text-[var(--accent)]">
-                        🎯 看选项前预判答案
-                      </div>
-                      <p className="font-medium">
-                        {activeQAnalysis.prePrediction}
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Block 3 · 选项排雷 (Default Collapsed) */}
-                <div className="space-y-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setShowOptionsBreakdown((v) => !v)}
-                    className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--accent)]/40 bg-white px-3 py-2.5 text-left font-bold text-[var(--accent)] shadow-xs transition hover:bg-[var(--accent-soft)]/40"
-                  >
-                    <span>
-                      {showOptionsBreakdown
-                        ? "收起选项排雷"
-                        : "展开选项排雷（先看预判再对照）"}
-                    </span>
-                    {showOptionsBreakdown ? (
-                      <ChevronUp className="h-4 w-4 shrink-0" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0" />
-                    )}
-                  </button>
-
-                  {showOptionsBreakdown && (
-                    <div className="space-y-3 pt-1">
-                      {/* Correct Option Card */}
-                      <div className="space-y-2 rounded-xl border border-emerald-200 bg-white p-3">
-                        <div className="flex items-center gap-1.5 font-bold text-[var(--correct)]">
-                          <CheckCircle2 className="h-4 w-4 shrink-0" />
-                          <span>
-                            正确选项 {activeQAnalysis.correctKey} · 同义改写对照
-                          </span>
-                        </div>
-
-                        {(() => {
-                          const correctOpt = activeQuestion.options?.find(
-                            (o) =>
-                              o.key.toUpperCase() ===
-                              activeQAnalysis.correctKey.toUpperCase()
-                          );
-                          return correctOpt ? (
-                            <p className="font-reading rounded-lg bg-[var(--correct-soft)]/50 px-2.5 py-1.5 text-[13px] leading-relaxed text-[var(--ink)]">
-                              <TokenizedText
-                                text={correctOpt.text}
-                                allowWordLookup={allowWordLookup}
-                                onWordClick={onWordClick}
-                              />
-                            </p>
-                          ) : null;
-                        })()}
-
-                        {activeQAnalysis.synonymPairs.length > 0 && (
-                          <div className="space-y-1.5">
-                            {activeQAnalysis.synonymPairs.map((pair, i) => (
-                              <div
-                                key={i}
-                                className="flex flex-wrap items-center gap-1.5 rounded-lg border border-emerald-200/70 bg-[var(--correct-soft)]/40 px-2.5 py-1.5 text-[11px]"
-                              >
-                                <span className="font-reading font-medium text-[var(--ink)]">
-                                  {pair.passagePhrase}
-                                </span>
-                                <span className="font-bold text-[var(--correct)]">
-                                  ↔
-                                </span>
-                                <span className="font-reading font-semibold text-[var(--correct)]">
-                                  {pair.optionPhrase}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                        {activeQAnalysis.correctReasoning && (
-                          <p className="leading-relaxed text-[var(--ink-muted)]">
-                            {activeQAnalysis.correctReasoning}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Distractors */}
-                      {activeQAnalysis.distractors.length > 0 && (
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-1.5 font-semibold text-[var(--wrong)]">
-                            <XCircle className="h-3.5 w-3.5" />
-                            <span>干扰项排雷</span>
-                          </div>
-                          {activeQAnalysis.distractors.map((dist) => {
-                            const optObj = activeQuestion.options?.find(
-                              (o) =>
-                                o.key.toUpperCase() === dist.key.toUpperCase()
-                            );
-                            return (
-                              <div
-                                key={dist.key}
-                                className="space-y-1.5 rounded-xl border border-rose-200/80 bg-white p-3"
-                              >
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--wrong-soft)] text-[11px] font-bold text-[var(--wrong)]">
-                                    {dist.key}
-                                  </span>
-                                  {dist.isOriginalWordTrap && (
-                                    <span className="rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-950">
-                                      原词诱饵
-                                    </span>
-                                  )}
-                                  {dist.trapLabel &&
-                                    (!dist.isOriginalWordTrap ||
-                                      dist.trapLabel !== "原词诱饵") && (
-                                      <span className="rounded-md bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-[var(--wrong)]">
-                                        {dist.trapLabel}
-                                      </span>
-                                    )}
-                                </div>
-                                {optObj && (
-                                  <p className="font-reading text-[12px] leading-relaxed text-[var(--ink-muted)]">
-                                    <TokenizedText
-                                      text={optObj.text}
-                                      allowWordLookup={allowWordLookup}
-                                      onWordClick={onWordClick}
-                                    />
-                                  </p>
-                                )}
-                                <p className="leading-relaxed text-[var(--ink)]">
-                                  {dist.reason}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ) : unit.type === "long_reading" ? (
-              /* Layout B: long_reading (长篇阅读匹配) */
-              <div className="space-y-3">
-                {/* 题干定位词 & 段落直达 */}
-                <div className="space-y-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-[var(--ink)]">
-                      题干定位词 → 段落匹配
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-                        {activeQAnalysis.questionType || "段落信息匹配"}
-                      </span>
-                      <span className="rounded-full bg-[var(--correct-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--correct)]">
-                        命中 {activeQAnalysis.correctKey} 段
-                      </span>
-                    </div>
-                  </div>
-
-                  {activeQuestion.prompt && (
-                    <div className="rounded-lg bg-white p-2.5 ring-1 ring-[var(--paper-border)]">
-                      <p className="font-reading text-[13px] font-semibold leading-relaxed text-[var(--ink)]">
-                        <HighlightedStemText
-                          text={activeQuestion.prompt}
-                          keywords={activeQAnalysis.stemKeywords}
-                          allowWordLookup={allowWordLookup}
-                          onWordClick={onWordClick}
-                        />
-                      </p>
-                    </div>
-                  )}
-
-                  {activeQAnalysis.stemKeywords.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] font-semibold text-[var(--ink-muted)]">
-                        核心定位词：
-                      </span>
-                      {activeQAnalysis.stemKeywords.map((kw, i) => (
-                        <span
-                          key={`${kw}-${i}`}
-                          className="rounded-md bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-950"
-                        >
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <button
-                      type="button"
-                      disabled={
-                        !matchedLongParagraph &&
-                        effectiveEvidenceIds.length === 0
-                      }
-                      onClick={() => {
-                        if (matchedLongParagraph) {
-                          onLocateParagraph(matchedLongParagraph.id);
-                        }
-                        if (effectiveEvidenceIds.length > 0) {
-                          onLocateAndDissect(effectiveEvidenceIds);
-                        }
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-40"
-                    >
-                      <MapPin className="h-3.5 w-3.5" />
-                      <span>跳至该段并定位</span>
-                    </button>
-
-                    {onPinSentence &&
-                      (effectiveEvidenceIds[0] ||
-                        matchedLongParagraph?.sentences[0]?.id) && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onPinSentence(
-                              effectiveEvidenceIds[0] ??
-                                matchedLongParagraph!.sentences[0].id
-                            )
-                          }
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                        >
-                          <Pin className="h-3.5 w-3.5" />
-                          <span>📌 钉住</span>
-                        </button>
-                      )}
-                  </div>
-                </div>
-
-                {/* 预判与定位句拆解 */}
-                {(activeQAnalysis.prePrediction ||
-                  effectiveEvidenceIds.length > 0) && (
-                  <div className="space-y-2.5 rounded-xl border border-amber-200/80 bg-amber-50/35 p-3.5 text-xs">
-                    {activeQAnalysis.prePrediction && (
-                      <div className="rounded-lg border-l-2 border-[var(--accent)] bg-[var(--accent-soft)]/70 px-3 py-2 text-xs leading-relaxed text-[var(--ink)]">
-                        <strong className="text-[var(--accent)]">
-                          匹配预判：
-                        </strong>
-                        {activeQAnalysis.prePrediction}
-                      </div>
-                    )}
-                    {effectiveEvidenceIds.map((sid) =>
-                      renderSentenceAnatomyCard(sid)
-                    )}
-                  </div>
-                )}
-
-                {/* 原文与题干同义替换对 + 匹配推理 */}
-                <div className="space-y-2.5 rounded-xl border border-emerald-200 bg-white p-3.5 text-xs">
-                  <div className="flex items-center gap-1.5 font-bold text-[var(--correct)]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    <span>原文 ↔ 题干同义替换与推理</span>
-                  </div>
-                  {activeQAnalysis.synonymPairs.length > 0 && (
-                    <div className="space-y-1.5">
-                      {activeQAnalysis.synonymPairs.map((pair, i) => (
-                        <div
-                          key={i}
-                          className="flex flex-wrap items-center gap-1.5 rounded-lg border border-emerald-200/70 bg-[var(--correct-soft)]/45 px-2.5 py-1.5 text-[11px]"
-                        >
-                          <span className="font-reading font-medium text-[var(--ink)]">
-                            {pair.passagePhrase}
-                          </span>
-                          <span className="font-bold text-[var(--correct)]">
-                            ↔
-                          </span>
-                          <span className="font-reading font-semibold text-[var(--correct)]">
-                            {pair.optionPhrase}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {activeQAnalysis.correctReasoning && (
-                    <p className="leading-relaxed text-[var(--ink-muted)]">
-                      {activeQAnalysis.correctReasoning}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ) : (
-              /* Layout C: banked_cloze (选词填空) */
-              <div className="space-y-3">
-                {/* 空格所在句主干缺口 */}
-                <div className="space-y-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-[var(--ink)]">
-                      空格所在句主干缺口
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {activeQAnalysis.questionType && (
-                        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-                          {activeQAnalysis.questionType}
-                        </span>
-                      )}
-                      {activeQAnalysis.paragraphRange && (
-                        <span className="rounded-full border border-[var(--paper-border)] bg-white px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]">
-                          {activeQAnalysis.paragraphRange}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {bankedClozeSentence && (
-                    <p className="font-reading rounded-lg bg-white p-2.5 text-[13px] leading-relaxed text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
-                      <ClozeSentencePreview
-                        text={bankedClozeSentence.en}
-                        activeNumber={activeQuestion.number}
-                        allowWordLookup={allowWordLookup}
-                        onWordClick={onWordClick}
-                      />
-                    </p>
-                  )}
-
-                  {activeQAnalysis.clozeGap && (
-                    <div className="grid gap-2 sm:grid-cols-3">
-                      <div className="rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-2">
-                        <div className="text-[10px] font-semibold text-[var(--ink-muted)]">
-                          所需词性
-                        </div>
-                        <div className="mt-0.5 font-bold text-[var(--accent)]">
-                          {activeQAnalysis.clozeGap.requiredPos || "待判定"}
-                        </div>
-                      </div>
-                      <div className="rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-2">
-                        <div className="text-[10px] font-semibold text-[var(--ink-muted)]">
-                          句法成分
-                        </div>
-                        <div className="mt-0.5 font-medium text-[var(--ink)]">
-                          {activeQAnalysis.clozeGap.syntaxRole || "结合主干判断"}
-                        </div>
-                      </div>
-                      <div className="rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-2">
-                        <div className="text-[10px] font-semibold text-[var(--ink-muted)]">
-                          语境极性
-                        </div>
-                        <div className="mt-1">
-                          <PolarityBadge
-                            polarity={activeQAnalysis.clozeGap.contextPolarity}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={effectiveEvidenceIds.length === 0}
-                      onClick={() => onLocateAndDissect(effectiveEvidenceIds)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-40"
-                    >
-                      <Crosshair className="h-3.5 w-3.5" />
-                      <span>定位空格所在句并扒骨</span>
-                    </button>
-                    {onPinSentence && effectiveEvidenceIds[0] && (
-                      <button
-                        type="button"
-                        onClick={() => onPinSentence(effectiveEvidenceIds[0])}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      >
-                        <Pin className="h-3.5 w-3.5" />
-                        <span>📌 钉住</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {effectiveEvidenceIds.some((sid) =>
-                    anatomyBySentenceId.has(sid)
-                  ) && (
-                    <div className="space-y-2 pt-1">
-                      {effectiveEvidenceIds
-                        .filter((sid) => anatomyBySentenceId.has(sid))
-                        .map((sid) => renderSentenceAnatomyCard(sid))}
-                    </div>
-                  )}
-
-                  {activeQAnalysis.prePrediction && (
-                    <div className="rounded-lg border-l-2 border-[var(--accent)] bg-[var(--accent-soft)]/70 px-3 py-2 text-xs leading-relaxed text-[var(--ink)]">
-                      <strong className="text-[var(--accent)]">
-                        语境预判：
-                      </strong>
-                      {activeQAnalysis.prePrediction}
-                    </div>
-                  )}
-                </div>
-
-                {/* 标准答案词条 */}
-                <div className="space-y-2 rounded-xl border border-emerald-200 bg-white p-3.5 text-xs">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
-                    <span className="font-bold text-[var(--correct)]">
-                      标准答案：
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--correct-soft)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--correct)]">
-                      <span>{activeQAnalysis.correctKey}</span>
-                      {wordBankMap.get(
-                        activeQAnalysis.correctKey.toUpperCase()
-                      ) && (
-                        <span className="font-reading">
-                          ·{" "}
-                          {wordBankMap.get(
-                            activeQAnalysis.correctKey.toUpperCase()
-                          )}
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                  {activeQAnalysis.correctReasoning && (
-                    <p className="leading-relaxed text-[var(--ink-muted)]">
-                      {activeQAnalysis.correctReasoning}
-                    </p>
-                  )}
-                </div>
-
-                {/* 同词性备选词排雷表 */}
-                {activeQAnalysis.clozeGap &&
-                  activeQAnalysis.clozeGap.samePosCandidates.length > 0 && (
-                    <div className="space-y-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
-                      <div className="font-bold text-[var(--ink)]">
-                        同词性备选词排雷表
-                      </div>
-                      <div className="space-y-1.5">
-                        {activeQAnalysis.clozeGap.samePosCandidates.map(
-                          (cand) => {
-                            const isWinner =
-                              cand.key.toUpperCase() ===
-                              activeQAnalysis.correctKey.toUpperCase();
-                            return (
-                              <div
-                                key={`${cand.key}-${cand.word}`}
-                                className={`rounded-xl border px-3 py-2 ${
-                                  isWinner
-                                    ? "border-emerald-300 bg-[var(--correct-soft)]/60"
-                                    : "border-[var(--paper-border)] bg-white"
-                                }`}
-                              >
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <div className="flex flex-wrap items-center gap-1.5">
-                                    <span
-                                      className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-                                        isWinner
-                                          ? "bg-[var(--correct)] text-white"
-                                          : "bg-[var(--paper-subtle)] text-[var(--ink)]"
-                                      }`}
-                                    >
-                                      {cand.key}
-                                    </span>
-                                    <span className="font-reading text-[13px] font-bold text-[var(--ink)]">
-                                      {cand.word}
-                                    </span>
-                                    {cand.pos && (
-                                      <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
-                                        {cand.pos}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <span
-                                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                      isWinner
-                                        ? "bg-[var(--correct)] text-white"
-                                        : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
-                                    }`}
-                                  >
-                                    {isWinner ? "✓ 最佳匹配" : "✗ 排除"}
-                                  </span>
-                                </div>
-                                <p className="mt-1 leading-relaxed text-[var(--ink-muted)]">
-                                  {cand.verdict}
-                                </p>
-                              </div>
-                            );
-                          }
-                        )}
-                      </div>
-                    </div>
-                  )}
-              </div>
-            )
-          ) : (
-            /* Fallback when analysis is null or question analysis not yet generated */
-            <div className="space-y-3">
-              <div className="space-y-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold text-[var(--ink)]">
-                    第 {activeQuestion.number} 题 · 基础定位与解析
-                  </span>
-                  <span className="rounded-full bg-[var(--correct-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--correct)]">
-                    参考答案：{activeQuestion.answer}
-                    {unit.type === "banked_cloze" &&
-                    wordBankMap.get(activeQuestion.answer.toUpperCase())
-                      ? ` · ${wordBankMap.get(activeQuestion.answer.toUpperCase())}`
-                      : ""}
-                  </span>
-                </div>
-
-                {activeQuestion.prompt && (
-                  <p className="font-reading rounded-lg bg-white p-2.5 text-[13px] leading-relaxed text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
-                    <TokenizedText
-                      text={activeQuestion.prompt}
-                      allowWordLookup={allowWordLookup}
-                      onWordClick={onWordClick}
-                    />
-                  </p>
-                )}
-
-                {bankedClozeSentence && (
-                  <p className="font-reading rounded-lg bg-white p-2.5 text-[13px] leading-relaxed text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
-                    <ClozeSentencePreview
-                      text={bankedClozeSentence.en}
-                      activeNumber={activeQuestion.number}
-                      allowWordLookup={allowWordLookup}
-                      onWordClick={onWordClick}
-                    />
-                  </p>
-                )}
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {effectiveEvidenceIds.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => onLocateAndDissect(effectiveEvidenceIds)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
-                    >
-                      <Crosshair className="h-3.5 w-3.5" />
-                      <span>定位证据句</span>
-                    </button>
-                  )}
-                  {matchedLongParagraph && (
-                    <button
-                      type="button"
-                      onClick={() => onLocateParagraph(matchedLongParagraph.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
-                    >
-                      <MapPin className="h-3.5 w-3.5" />
-                      <span>跳至 {activeQuestion.answer} 段</span>
-                    </button>
-                  )}
-                  {onPinSentence && effectiveEvidenceIds[0] && (
-                    <button
-                      type="button"
-                      onClick={() => onPinSentence(effectiveEvidenceIds[0])}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    >
-                      <Pin className="h-3.5 w-3.5" />
-                      <span>📌 钉住</span>
-                    </button>
-                  )}
-                </div>
-
-                {activeQuestion.explanation && (
-                  <p className="rounded-lg bg-white p-3 leading-relaxed text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
-                    <strong className="text-[var(--accent)]">基础解析：</strong>
-                    {activeQuestion.explanation}
-                  </p>
-                )}
-              </div>
-
-              {renderGenerateCTA(
-                "整篇阅读仅需调用 1 次模型并永久缓存至本地，一次性解锁长难句主干扒骨、极性指代、预判与原词诱饵排雷。"
-              )}
             </div>
           )}
         </div>
@@ -1889,7 +1403,10 @@ export function ReadingAnalysisPanel({
                   </div>
                   <ul className="space-y-1.5 text-amber-950">
                     {analysis.corePitfalls.map((pitfall, idx) => (
-                      <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 leading-relaxed"
+                      >
                         <span className="mt-0.5 font-mono text-[11px] font-bold text-amber-700">
                           {idx + 1}.
                         </span>
@@ -1912,7 +1429,8 @@ export function ReadingAnalysisPanel({
       {activeTab === "methods" && (
         <div className="space-y-3">
           <div className="rounded-lg bg-[var(--paper-subtle)]/70 px-3 py-2 text-[11px] text-[var(--ink-muted)]">
-            已结合本篇题型与错因自动匹配 {matchedMethods.length} 项四级阅读防坑专题（本地知识库，零模型消耗）。
+            已结合本篇题型与错因自动匹配 {matchedMethods.length}{" "}
+            项四级阅读防坑专题（本地知识库，零模型消耗）。
           </div>
           {matchedMethods.map((topic) => (
             <article

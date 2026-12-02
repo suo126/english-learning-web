@@ -9,6 +9,14 @@ export const ReadingPolaritySchema = z.enum([
 
 export type ReadingPolarity = z.infer<typeof ReadingPolaritySchema>;
 
+export const ReadingOptionPolaritySchema = z.enum([
+  "positive",
+  "negative",
+  "neutral",
+]);
+
+export type ReadingOptionPolarity = z.infer<typeof ReadingOptionPolaritySchema>;
+
 export const ReadingReferentSchema = z.object({
   /** Exact token or short phrase in the sentence, e.g. "it", "this", "that drop", "the move" */
   pronoun: z.string().min(1),
@@ -74,6 +82,59 @@ export const ReadingDistractorSchema = z.object({
 
 export type ReadingDistractor = z.infer<typeof ReadingDistractorSchema>;
 
+// ---------------------------------------------------------------------------
+// V2 Coach Analysis Primitives (砍废话·串词珠 + 红绿信号灯 + 靶向错因复盘)
+// ---------------------------------------------------------------------------
+
+export const ReadingWordBeadTypeSchema = z.enum([
+  "normal",
+  "vocab_blank",
+  "green_light",
+  "red_light",
+  "yellow_light",
+]);
+
+export type ReadingWordBeadType = z.infer<typeof ReadingWordBeadTypeSchema>;
+
+export const ReadingWordBeadSchema = z.object({
+  text: z.string().min(1),
+  zh: z.string().default(""),
+  type: ReadingWordBeadTypeSchema.default("normal"),
+});
+
+export type ReadingWordBead = z.infer<typeof ReadingWordBeadSchema>;
+
+export const ReadingCutFluffItemSchema = z.object({
+  text: z.string().min(1),
+  reason: z.string().default("修饰废话，考场跳过"),
+});
+
+export type ReadingCutFluffItem = z.infer<typeof ReadingCutFluffItemSchema>;
+
+export const ReadingOptionCoachAnalysisSchema = z.object({
+  label: z.string().min(1),
+  optionZh: z.string().default(""),
+  polarity: ReadingOptionPolaritySchema.default("neutral"),
+  trapTags: z.array(z.string()).default([]),
+  isCorrect: z.boolean().default(false),
+  /** Required for distractors: second-person psychological diagnosis of why a student picked it */
+  whyPickedPsych: z.string().default(""),
+  /** Required for distractors: one-sentence kill takeaway */
+  oneLineKill: z.string().default(""),
+});
+
+export type ReadingOptionCoachAnalysis = z.infer<
+  typeof ReadingOptionCoachAnalysisSchema
+>;
+
+export const ReadingParaphrasePairSchema = z.object({
+  original: z.string().min(1),
+  optionText: z.string().min(1),
+  meaningZh: z.string().default(""),
+});
+
+export type ReadingParaphrasePair = z.infer<typeof ReadingParaphrasePairSchema>;
+
 export const ReadingClozeGapSchema = z.object({
   /** Required part of speech, e.g. "形容词 (adj.)", "动词原形 (v.)", "不可数名词 (n.)" */
   requiredPos: z.string().default(""),
@@ -109,6 +170,24 @@ export const ReadingQuestionAnalysisSchema = z.object({
   evidenceSentenceIds: z.array(z.string()).default([]),
   /** Trap / method topic IDs for auto-pinning in Tab 4 (防坑专题) */
   trapTags: z.array(z.string()).default([]),
+
+  // --- V2 Coach Fields ---
+  /** Chinese translation of the question stem */
+  stemZh: z.string().default(""),
+  /** One-sentence coach tip on locating the evidence sentence (keywords + question-order sandwich + empty-subject/contrast note) */
+  locateMethod: z.string().default(""),
+  /** Fluff modifier phrases in the evidence sentence that can be skipped during exam */
+  cutFluff: z.array(ReadingCutFluffItemSchema).default([]),
+  /** Word-bead chain breaking the core sentence into meaning chunks with traffic lights & vocab desensitization */
+  wordBeads: z.array(ReadingWordBeadSchema).default([]),
+  /** Overall sentence signal conclusion, e.g. "🔴 负向否定" / "🟢 正向肯定" / "🟡 谨慎推测" / "➡️ 逻辑箭头：A → B" */
+  sentenceSignalSummary: z.string().default(""),
+  /** Per-option coach analysis for A/B/C/D (careful reading) */
+  optionsAnalysis: z.array(ReadingOptionCoachAnalysisSchema).default([]),
+  /** Locking paraphrase table for the correct answer */
+  paraphrasePairs: z.array(ReadingParaphrasePairSchema).default([]),
+
+  // --- Compatible Fields (used by long_reading / banked_cloze / fallback) ---
   /** Pre-option prediction before looking at choices */
   prePrediction: z.string().default(""),
   /** Correct answer letter */
@@ -117,7 +196,7 @@ export const ReadingQuestionAnalysisSchema = z.object({
   synonymPairs: z.array(ReadingSynonymPairSchema).default([]),
   /** Complete reasoning for the correct option */
   correctReasoning: z.string().default(""),
-  /** Per-distractor breakdown (for careful_reading) */
+  /** Legacy per-distractor breakdown */
   distractors: z.array(ReadingDistractorSchema).default([]),
   /** Specialized gap & POS breakdown (for banked_cloze) */
   clozeGap: ReadingClozeGapSchema.optional(),

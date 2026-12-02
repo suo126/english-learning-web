@@ -206,6 +206,38 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q26",
         questionNumber: 26,
+        stemZh:
+          "第 26 空所在句：许多大学生抱怨，自己的注意力在聊天软件、短视频和紧迫的课程截止日期之间被撕扯得（分散）。",
+        locateMethod:
+          "选词填空不靠定位，靠语法位置夹逼：空格在系动词 feels 后、介词 across 前，先锁形容词；across 后并列三个平台，语义只能是「被撕成几瓣」，直接锁定 scattered。",
+        cutFluff: [
+          {
+            text: "messaging apps, short videos, and urgent course deadlines",
+            reason: "三个并列平台只是举例，考场抓 across「分散到多处」即可",
+          },
+        ],
+        wordBeads: [
+          { text: "Many university students", zh: "许多大学生", type: "normal" },
+          { text: "complain", zh: "抱怨", type: "normal" },
+          { text: "their attention", zh: "他们的注意力", type: "normal" },
+          { text: "feels scattered", zh: "感觉被分散", type: "vocab_blank" },
+          {
+            text: "across messaging apps, short videos, and urgent course deadlines",
+            zh: "横跨聊天软件、短视频和紧急课程截止",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🔴 负向描述：complain + across 多平台 = 注意力被撕扯分散",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original:
+              "attention feels scattered across messaging apps, short videos, and urgent deadlines",
+            optionText: "scattered（分散的）",
+            meaningZh: "注意力横跨多个平台被撕扯 → 分散的",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["attention feels", "across messaging apps"],
         paragraphRange: "第 1 段",
@@ -262,6 +294,49 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q27",
         questionNumber: 27,
+        stemZh:
+          "第 27 空所在句：面对（接连不断的）通知，连有动力的学习者也常常在晚上身心俱疲地收场，一章都没读完。",
+        locateMethod:
+          "空格直接修饰复数名词 notifications，先锁形容词；后半句 even ... mentally drained 把语境钉死在「通知太多太密」，选表示「接连不断」的词。",
+        cutFluff: [
+          {
+            text: "When faced with",
+            reason: "时间状语外壳，考场直接跳过，只看空后的名词",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "constant notifications",
+            zh: "接连不断的通知",
+            type: "vocab_blank",
+          },
+          {
+            text: "even motivated learners",
+            zh: "连有动力的学习者（even 让步强调）",
+            type: "normal",
+          },
+          { text: "end the evening", zh: "结束夜晚", type: "normal" },
+          {
+            text: "feeling mentally drained",
+            zh: "感到身心俱疲",
+            type: "red_light",
+          },
+          {
+            text: "without finishing a single chapter",
+            zh: "一章都没读完",
+            type: "red_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🔴 负向结果：even 让步 + without finishing 双重否定，通知太多把人榨干",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "even motivated learners ... feeling mentally drained",
+            optionText: "constant（接连不断的）",
+            meaningZh: "连有动力的人都扛不住 → 通知是接连不断的",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["___ notifications", "even motivated learners"],
         paragraphRange: "第 1 段",
@@ -318,6 +393,40 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q28",
         questionNumber: 28,
+        stemZh:
+          "第 28 空所在句：行为研究人员指出，单纯依赖意志力很快就会导致（精疲力竭）。",
+        locateMethod:
+          "leads to 后必须接名词作宾语，先锁名词；「只靠意志力」的结果在语境里只能是负向的，并与下一句 smarter strategy 形成对照。",
+        cutFluff: [
+          {
+            text: "Behavioral researchers",
+            reason: "研究来源，考场只需知道「研究说」，重点看 that 从句",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Behavioral researchers suggest",
+            zh: "行为研究人员指出",
+            type: "normal",
+          },
+          {
+            text: "relying solely on willpower",
+            zh: "只靠意志力（solely 限定，暗示不够）",
+            type: "red_light",
+          },
+          { text: "quickly leads to", zh: "很快导致", type: "normal" },
+          { text: "exhaustion", zh: "精疲力竭", type: "vocab_blank" },
+        ],
+        sentenceSignalSummary:
+          "🔴 负向因果：solely on willpower → exhaustion，意志力单打独斗必翻车",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "relying solely on willpower quickly leads to exhaustion",
+            optionText: "exhaustion（精疲力竭）",
+            meaningZh: "只靠意志力 → 很快精疲力竭",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["leads to", "relying solely on willpower"],
         paragraphRange: "第 2 段",
@@ -367,6 +476,45 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q29",
         questionNumber: 29,
+        stemZh:
+          "第 29 空所在句：更聪明的策略是给分心习惯增加一点（阻力）——比如把手机放到另一个房间——同时让学习工具在书桌上随手（可见）。",
+        locateMethod:
+          "small amounts of 后接不可数名词；破折号里的例子「把手机放另一个房间」就是在给坏习惯使绊子，填 friction（阻力）。",
+        cutFluff: [
+          {
+            text: "—such as leaving a phone in another room—",
+            reason: "破折号举例，读懂「给坏习惯添堵」即可，细节跳过",
+          },
+        ],
+        wordBeads: [
+          { text: "A smarter strategy", zh: "更聪明的策略", type: "green_light" },
+          { text: "is to add", zh: "是给……增加", type: "normal" },
+          {
+            text: "small amounts of friction",
+            zh: "一点点阻力",
+            type: "vocab_blank",
+          },
+          {
+            text: "to distracting habits",
+            zh: "给定不下心的习惯（负向对象）",
+            type: "red_light",
+          },
+          {
+            text: "while making study tools immediately visible on the desk",
+            zh: "同时让学习工具在桌上随手可见",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向对策：smarter strategy + while 并列两条行为设计，绿灯一路",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "add small amounts of friction to distracting habits",
+            optionText: "friction（阻力）",
+            meaningZh: "给分心习惯增加一点阻力",
+          },
+        ],
         questionType: "选词填空·搭配语境",
         stemKeywords: ["small amounts of", "distracting habits"],
         paragraphRange: "第 2 段",
@@ -417,6 +565,36 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q30",
         questionNumber: 30,
+        stemZh:
+          "第 30 空所在句：更聪明的策略是给分心习惯增加一点阻力，同时让学习工具在书桌上立刻（可见）。",
+        locateMethod:
+          "make sth. + adj. 宾补结构，空格必须是形容词；与前半句「把手机放远」对照，学习工具要「一眼看见」，选 visible。",
+        cutFluff: [
+          {
+            text: "—such as leaving a phone in another room—",
+            reason: "举例插入语，跳过，只看 make 结构",
+          },
+        ],
+        wordBeads: [
+          { text: "A smarter strategy", zh: "更聪明的策略", type: "green_light" },
+          {
+            text: "while making study tools",
+            zh: "同时让学习工具",
+            type: "normal",
+          },
+          { text: "immediately visible", zh: "立刻可见", type: "vocab_blank" },
+          { text: "on the desk", zh: "在书桌上", type: "normal" },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向对照：给坏习惯加阻力 ↔ 给好工具开绿灯，visible 是正面落点",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "making study tools immediately visible on the desk",
+            optionText: "visible（可见的）",
+            meaningZh: "让学习工具在桌上立刻可见",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["making study tools immediately ___", "on the desk"],
         paragraphRange: "第 2 段",
@@ -465,6 +643,44 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q31",
         questionNumber: 31,
+        stemZh:
+          "第 31 空所在句：把五分钟的单词复习绑定到（可预期的）日常流程上——比如泡早茶——就能把这段日常变成可靠的心理（触发点）。",
+        locateMethod:
+          "空格修饰 daily routine，先锁形容词；like pouring morning tea 是每天固定上演的动作，提示「固定、可预期」。",
+        cutFluff: [
+          {
+            text: ", like pouring morning tea,",
+            reason: "插入举例，考场扫一眼「每天固定动作」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Linking a five-minute vocabulary review",
+            zh: "把五分钟单词复习绑定",
+            type: "normal",
+          },
+          {
+            text: "to a predictable daily routine",
+            zh: "到可预期的日常流程",
+            type: "vocab_blank",
+          },
+          { text: "turns that routine", zh: "把这段日常变成", type: "normal" },
+          {
+            text: "into a reliable mental trigger",
+            zh: "可靠的心理触发点",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向转化：routine → reliable mental trigger，绑定即启动",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "a predictable daily routine, like pouring morning tea",
+            optionText: "predictable（可预期的）",
+            meaningZh: "像泡早茶一样每天固定、可预期的日常",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["a ___ daily routine", "like pouring morning tea"],
         paragraphRange: "第 2 段",
@@ -514,6 +730,48 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q32",
         questionNumber: 32,
+        stemZh:
+          "第 32 空所在句：把五分钟单词复习绑定到固定的日常流程上，就能把这段日常变成可靠的心理（触发点）。",
+        locateMethod:
+          "a reliable mental + 空格，必须是单数可数名词；turns A into B 的 B 是「启动开关」，即 trigger。",
+        cutFluff: [
+          {
+            text: ", like pouring morning tea,",
+            reason: "插入语例子，跳过",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Linking a five-minute vocabulary review to a predictable daily routine",
+            zh: "把五分钟单词复习绑定到固定日常",
+            type: "normal",
+          },
+          {
+            text: "like pouring morning tea",
+            zh: "比如倒早茶",
+            type: "normal",
+          },
+          {
+            text: "turns that routine into",
+            zh: "把这段日常转化为",
+            type: "green_light",
+          },
+          {
+            text: "a reliable mental trigger",
+            zh: "可靠的心理触发点",
+            type: "vocab_blank",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向因果：绑定固定日常 → 获得可靠心理触发点",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "turns that routine into a reliable mental trigger",
+            optionText: "trigger（触发点）",
+            meaningZh: "把日常转化为可靠的心理触发点",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["a reliable mental ___"],
         paragraphRange: "第 2 段",
@@ -563,6 +821,48 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q33",
         questionNumber: 33,
+        stemZh:
+          "第 33 空所在句：与其追求周末突击式的学习马拉松，每天保持（连贯一致）十五分钟的学习者反而能建立更深的记忆通路。",
+        locateMethod:
+          "stay 是系动词，空格锁形容词；Rather than 把「周末突击」和「每天十五分钟」摆成对比，空格必须体现「持续、连贯」。",
+        cutFluff: [
+          {
+            text: "dramatic weekend study marathons",
+            reason: "夸张比喻，抓「周末突击」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Rather than chasing dramatic weekend study marathons",
+            zh: "与其搞周末突击马拉松",
+            type: "red_light",
+          },
+          {
+            text: "learners who stay consistent",
+            zh: "保持连贯的学习者",
+            type: "vocab_blank",
+          },
+          {
+            text: "for fifteen minutes each day",
+            zh: "每天十五分钟",
+            type: "normal",
+          },
+          {
+            text: "build deeper memory pathways",
+            zh: "建立更深的记忆通路",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "➡️ 逻辑箭头：Rather than 周末突击 → 每天十五分钟 = deeper memory pathways",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "learners who stay consistent for fifteen minutes each day",
+            optionText: "consistent（连贯一致的）",
+            meaningZh: "每天稳定坚持十五分钟",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["learners who stay ___", "for fifteen minutes each day"],
         paragraphRange: "第 3 段",
@@ -612,6 +912,40 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q34",
         questionNumber: 34,
+        stemZh:
+          "第 34 空所在句：经过数周，这些温和的小步骤会（逐渐地）重建信心，并帮助学生在漫长的考试中保持沉着的专注。",
+        locateMethod:
+          "空格在动词 rebuild 前，锁副词；Over several weeks 明确是「慢慢积累」的时间跨度，选 gradually。",
+        cutFluff: [
+          {
+            text: "during long exam sessions",
+            reason: "时间状语，抓「考试中」即可",
+          },
+        ],
+        wordBeads: [
+          { text: "Over several weeks", zh: "经过数周", type: "normal" },
+          { text: "these modest steps", zh: "这些温和的小步骤", type: "normal" },
+          {
+            text: "gradually rebuild confidence",
+            zh: "逐渐重建信心",
+            type: "vocab_blank",
+          },
+          {
+            text: "and help students maintain calm concentration",
+            zh: "并帮助学生维持沉着专注",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向渐进：Over several weeks → gradually rebuild confidence，慢就是快",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "Over several weeks ... gradually rebuild confidence",
+            optionText: "gradually（逐渐地）",
+            meaningZh: "数周时间里一点点重建信心",
+          },
+        ],
         questionType: "选词填空·词性语境",
         stemKeywords: ["Over several weeks", "___ rebuild confidence"],
         paragraphRange: "第 3 段",
@@ -662,6 +996,36 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q35",
         questionNumber: 35,
+        stemZh:
+          "第 35 空所在句：……并帮助学生在漫长的考试中（维持）沉着的专注力。",
+        locateMethod:
+          "help sb. do sth. 结构，空格必须是动词原形；maintain calm concentration 是自然搭配，表示「维持沉着专注」。",
+        cutFluff: [
+          {
+            text: "during long exam sessions",
+            reason: "时间状语，知道「考试时」即可",
+          },
+        ],
+        wordBeads: [
+          { text: "help students", zh: "帮助学生", type: "green_light" },
+          { text: "maintain", zh: "维持", type: "vocab_blank" },
+          { text: "calm concentration", zh: "沉着的专注力", type: "normal" },
+          {
+            text: "during long exam sessions",
+            zh: "在漫长考试中",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向结果：help students maintain calm concentration，小步骤的长期回报",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "help students maintain calm concentration",
+            optionText: "maintain（维持）",
+            meaningZh: "帮助学生维持沉着的专注力",
+          },
+        ],
         questionType: "选词填空·搭配语境",
         stemKeywords: ["help students ___ calm concentration"],
         paragraphRange: "第 3 段",
@@ -1033,6 +1397,74 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q36",
         questionNumber: 36,
+        stemZh:
+          "在同一个地区停留更久，能把旅游收入分散给当地小商户，并缓解主要地标的人流拥堵。",
+        locateMethod:
+          "题干三块信息「停留更久 / 小商户受益 / 地标不挤」一起扫 C 段：第一句 family-run guesthouses 对应小商户，第二句 distribute spending 与 ease crowd pressure 对应收入分散和地标减压，两条都核对上才敢锁 C 段。",
+        cutFluff: [
+          {
+            text: "more evenly",
+            reason: "程度副词，考场抓「分布更均匀」即可",
+          },
+          {
+            text: "on famous historic squares",
+            reason: "地点状语，抓「著名地标」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Small family-run guesthouses and neighborhood bakeries",
+            zh: "家庭小旅馆与社区面包店",
+            type: "green_light",
+          },
+          { text: "benefit directly", zh: "直接受益", type: "green_light" },
+          {
+            text: "when visitors linger for a week",
+            zh: "当游客停留一周",
+            type: "normal",
+          },
+          {
+            text: "instead of passing through for an afternoon",
+            zh: "而不是路过一下午",
+            type: "red_light",
+          },
+          {
+            text: "longer stays distribute spending more evenly",
+            zh: "更长停留让消费分布更均匀",
+            type: "green_light",
+          },
+          {
+            text: "and ease crowd pressure",
+            zh: "并缓解人流压力",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向双收益：linger for a week → 小商户受益 + 地标减压",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "visitors linger for a week",
+            optionText: "Staying longer in one area",
+            meaningZh: "游客在同一个地方待得更久",
+          },
+          {
+            original:
+              "Small family-run guesthouses and neighborhood bakeries benefit directly",
+            optionText: "spreads tourist revenue to small local businesses",
+            meaningZh: "家庭旅馆与社区面包店直接受益 → 收入流向小商户",
+          },
+          {
+            original: "distribute spending more evenly across rural districts",
+            optionText: "spreads tourist revenue",
+            meaningZh: "消费更均匀地流向乡村 → 旅游收入分散",
+          },
+          {
+            original: "ease crowd pressure on famous historic squares",
+            optionText: "reduces congestion at major landmarks",
+            meaningZh: "缓解历史广场人流压力 → 地标不再拥挤",
+          },
+        ],
         questionType: "段落信息匹配",
         stemKeywords: [
           "Staying longer",
@@ -1074,6 +1506,67 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q37",
         questionNumber: 37,
+        stemZh:
+          "对许多家庭来说，坐白天的火车是一种奢侈，因为他们一年只有五天假期。",
+        locateMethod:
+          "题干关键词 five vacation days 和 daytime train 直接扫 E 段：第一句点出 many families find daytime rail travel，第二句 when they only get five vacation days a year 把「假期太少」这条原因坐实，两句一合就是答案。",
+        cutFluff: [
+          {
+            text: "for many families",
+            reason: "范围状语，不影响「是奢侈」的判断",
+          },
+          {
+            text: "a year",
+            reason: "时间状语，抓「一年只有五天」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "many families find daytime rail travel",
+            zh: "许多家庭觉得白天坐火车",
+            type: "normal",
+          },
+          {
+            text: "is a luxury they cannot afford",
+            zh: "是他们负担不起的奢侈",
+            type: "red_light",
+          },
+          {
+            text: "when they only get five vacation days a year",
+            zh: "因为他们一年只有五天假期",
+            type: "red_light",
+          },
+          {
+            text: "and cannot afford to spend one of them",
+            zh: "舍不得把其中一天花在",
+            type: "red_light",
+          },
+          {
+            text: "sitting on a train in daylight",
+            zh: "白天坐在火车上",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🔴 负向门槛：only five vacation days + cannot afford → 白天火车是奢侈",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "daytime rail travel is a luxury they cannot afford",
+            optionText: "Traveling by train during the day is a luxury",
+            meaningZh: "白天坐火车是他们负担不起的奢侈",
+          },
+          {
+            original: "when they only get five vacation days a year",
+            optionText: "most families have very few vacation days",
+            meaningZh: "一年只有五天假期 → 假期极少",
+          },
+          {
+            original: "cannot afford to spend one of them sitting on a train in daylight",
+            optionText: "because most families have very few vacation days",
+            meaningZh: "舍不得拿一天白天坐火车 → 因为假期太少",
+          },
+        ],
         questionType: "段落信息匹配",
         stemKeywords: [
           "very few annual vacation days",
@@ -1108,6 +1601,62 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q38",
         questionNumber: 38,
+        stemZh:
+          "用电力火车替代短途航班，能把这段旅程的碳足迹削减大约百分之八十。",
+        locateMethod:
+          "题干关键词 electric train、short-haul flight、carbon footprint 三个一起扫 D 段，正好命中 replacing a short-haul flight with an electric train cuts the carbon footprint，再核对 by roughly eighty percent 数字，锁 D 段。",
+        cutFluff: [
+          {
+            text: "on this route",
+            reason: "路线状语，抓「这条线路上」即可",
+          },
+          {
+            text: "of the journey",
+            reason: "范围限定，抓「这段旅程」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "replacing a short-haul flight",
+            zh: "用短途航班替换掉（被替换的是飞机）",
+            type: "normal",
+          },
+          {
+            text: "with an electric train",
+            zh: "换成电力火车",
+            type: "green_light",
+          },
+          {
+            text: "cuts the carbon footprint",
+            zh: "削减碳足迹",
+            type: "green_light",
+          },
+          {
+            text: "by roughly eighty percent",
+            zh: "大约百分之八十",
+            type: "yellow_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向减排：electric train 替代 short-haul flight → 碳足迹降约 80%",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "replacing a short-haul flight with an electric train",
+            optionText: "Switching from a short flight to an electric train",
+            meaningZh: "把短途飞机换成电力火车",
+          },
+          {
+            original: "cuts the carbon footprint of the journey",
+            optionText: "reduces the trip's carbon footprint",
+            meaningZh: "削减旅程碳足迹 → 降低碳排放",
+          },
+          {
+            original: "by roughly eighty percent",
+            optionText: "by about 80 percent",
+            meaningZh: "大约百分之八十",
+          },
+        ],
         questionType: "段落信息匹配",
         stemKeywords: [
           "electric train",
@@ -1139,6 +1688,67 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q39",
         questionNumber: 39,
+        stemZh:
+          "卧铺列车让乘客既能去远方旅行，又不用损失一个工作日。",
+        locateMethod:
+          "题干关键词 sleeper train、lose a workday 扫 F 段，命中 without losing a workday；注意 without 是红灯词，必须反向读成「不丢工作日」，直接锁 F 段。",
+        cutFluff: [
+          {
+            text: "for passengers",
+            reason: "对象状语，抓「对乘客来说」即可",
+          },
+          {
+            text: "at the destination",
+            reason: "地点状语，抓「目的地」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "The sleeper train allows passengers",
+            zh: "卧铺列车让乘客",
+            type: "green_light",
+          },
+          {
+            text: "to travel long distances",
+            zh: "长途旅行",
+            type: "normal",
+          },
+          {
+            text: "without losing a workday",
+            zh: "不损失一个工作日（without = 不用丢）",
+            type: "red_light",
+          },
+          {
+            text: "and arrive rested",
+            zh: "到达时精神饱满",
+            type: "green_light",
+          },
+          {
+            text: "at the destination",
+            zh: "在目的地",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向方案（含否定词）：without losing a workday = 不丢工作日，红灯词要反向读",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "The sleeper train allows passengers to travel long distances",
+            optionText: "The sleeper train lets people travel far",
+            meaningZh: "卧铺列车让乘客长途旅行",
+          },
+          {
+            original: "without losing a workday",
+            optionText: "without taking time off work",
+            meaningZh: "不丢工作日 → 不用请假",
+          },
+          {
+            original: "arrive rested at the destination",
+            optionText: "arrive refreshed",
+            meaningZh: "到达时精神饱满",
+          },
+        ],
         questionType: "段落信息匹配",
         stemKeywords: [
           "Night sleeper trains",
@@ -1172,6 +1782,57 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q40",
         questionNumber: 40,
+        stemZh:
+          "卧铺列车越来越受欢迎，连续三个夏天它的票卖得比短途航班套餐还好。",
+        locateMethod:
+          "题干关键词 sleeper train、out sold、three summers 扫 B 段，命中 passes outsold flight bundles for three summers running，数字和「连续三年」都吻合，锁 B 段。",
+        cutFluff: [
+          {
+            text: "for three summers running",
+            reason: "时间状语，抓「连续三个夏天」即可",
+          },
+          {
+            text: "on this route",
+            reason: "路线状语，不影响「卖得更好」的判断",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Sleeper-train passes",
+            zh: "卧铺列车通票",
+            type: "green_light",
+          },
+          {
+            text: "have outsold flight bundles",
+            zh: "销量超过机票套餐",
+            type: "green_light",
+          },
+          {
+            text: "for three summers running",
+            zh: "连续三个夏天",
+            type: "normal",
+          },
+          {
+            text: "on this route",
+            zh: "在这条线路上",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向趋势：passes outsold flight bundles 连续三个夏季，数据说话",
+        optionsAnalysis: [],
+        paraphrasePairs: [
+          {
+            original: "Sleeper-train passes have outsold flight bundles",
+            optionText: "The sleeper train has become increasingly popular",
+            meaningZh: "卧铺通票销量超过机票套餐 → 越来越受欢迎",
+          },
+          {
+            original: "for three summers running",
+            optionText: "over the past three summers",
+            meaningZh: "连续三个夏天 → 过去三个夏季",
+          },
+        ],
         questionType: "段落信息匹配",
         stemKeywords: [
           "Multi-day regional rail passes",
@@ -1481,6 +2142,103 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q46",
         questionNumber: 46,
+        stemZh: "根据第一段，如今人们通常如何对待短暂的无聊时刻？",
+        locateMethod:
+          "题干锁定 Paragraph 1 + treat brief moments of boredom，扫 P1 两句：第一句「十秒电梯就本能掏手机」，第二句把无聊定性为 must be fixed immediately 的小故障，两句合起来就是「视为要用手机立刻消除的烦恼」。",
+        cutFluff: [
+          {
+            text: "Whenever an elevator ride lasts more than ten seconds",
+            reason: "时间状语举例，抓「一有空隙」即可",
+          },
+          {
+            text: "Modern entertainment feeds",
+            reason: "主语背景，抓「娱乐内容」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "instinctively",
+            zh: "本能地",
+            type: "vocab_blank",
+          },
+          {
+            text: "reach for a smartphone",
+            zh: "伸手拿手机",
+            type: "normal",
+          },
+          { text: "to fill the silence", zh: "填补沉默", type: "normal" },
+          {
+            text: "a minor technical failure",
+            zh: "一个小的技术故障",
+            type: "red_light",
+          },
+          {
+            text: "that must be fixed immediately",
+            zh: "必须立刻修复",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🔴 负向定性：boredom = minor technical failure → 必须立刻用手机「修掉」",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "欢迎它们，视为反思日常目标的机会。",
+            polarity: "positive",
+            trapTags: ["正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "你一看到 welcome、reflect on goals 这种正能量词就心动——可原文通篇在说我们逃避无聊，态度正好相反。",
+            oneLineKill: "原文是本能逃避，不是欢迎反思；正负态度被调包。",
+          },
+          {
+            label: "B",
+            optionZh: "将其视为需要立刻用手机消除的小故障/烦恼。",
+            polarity: "negative",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "C",
+            optionZh: "抱怨高楼里的电梯运行太慢。",
+            polarity: "neutral",
+            trapTags: ["原词诱饵", "无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "elevator 是 P1 原词，你扫到熟词就放心选了，却没核对「抱怨电梯太慢」这句原文根本没写。",
+            oneLineKill: "原词只负责勾引你，句子内容才是判据。",
+          },
+          {
+            label: "D",
+            optionZh: "宁愿和陌生人聊天也不愿保持沉默。",
+            polarity: "neutral",
+            trapTags: ["无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "你把「填补沉默」脑补成「找人聊天」，可原文的填补工具是手机，不是陌生人。",
+            oneLineKill: "原文没说聊天，比较对象是凭空加的。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original: "instinctively reach for a smartphone",
+            optionText: "erase immediately with phones",
+            meaningZh: "本能掏手机 → 立刻用手机消除",
+          },
+          {
+            original:
+              "boredom feel like a minor technical failure that must be fixed immediately",
+            optionText: "view them as an annoyance to erase immediately",
+            meaningZh: "无聊=必须立刻修复的小故障 → 需要立刻消除的烦恼",
+          },
+          {
+            original: "to fill the silence",
+            optionText: "brief moments of boredom",
+            meaningZh: "填补沉默 → 短暂无聊时刻",
+          },
+        ],
         questionType: "细节事实题",
         stemKeywords: [
           "people today",
@@ -1537,6 +2295,104 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q47",
         questionNumber: 47,
+        stemZh: "当大脑停止对持续的外界提醒作出反应时会发生什么？",
+        locateMethod:
+          "题干 stops reacting to constant external alerts 是 P2 第二句 no longer forced to react to external alerts 的同义改写；注意 it 指代 the brain，往后读 shifts into default mode network / linking distant memories 就是答案。",
+        cutFluff: [
+          {
+            text: "what neuroscientists call",
+            reason: "插入语，抓「默认模式网络」即可",
+          },
+          {
+            text: "closely",
+            reason: "程度副词，抓「与…相关」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "no longer forced to react",
+            zh: "不再被迫反应",
+            type: "red_light",
+          },
+          {
+            text: "to external alerts",
+            zh: "对外界提醒",
+            type: "normal",
+          },
+          { text: "shifts into", zh: "切换到", type: "green_light" },
+          {
+            text: "the default mode network",
+            zh: "默认模式网络",
+            type: "vocab_blank",
+          },
+          {
+            text: "linking distant memories",
+            zh: "联结遥远记忆",
+            type: "green_light",
+          },
+          { text: "daydreaming", zh: "白日梦", type: "normal" },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向切换：no longer react → brain shifts into default mode network（联结遥远记忆）",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "进入有助于联结遥远记忆的默认模式网络。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "B",
+            optionZh: "迅速丧失处理口语的能力。",
+            polarity: "negative",
+            trapTags: ["无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "spoken language 听起来很学术，你就默认它对——原文只字未提语言处理。",
+            oneLineKill: "学术感不等于原文有据。",
+          },
+          {
+            label: "C",
+            optionZh: "迫使身体立刻进入深度睡眠。",
+            polarity: "neutral",
+            trapTags: ["无中生有", "过度绝对化"],
+            isCorrect: false,
+            whyPickedPsych:
+              "deep sleep 和休息沾边，你就顺手选了；原文说的是白日梦式的漫游，不是深度睡眠。",
+            oneLineKill: "把「放松」升级成「立刻深睡」，原文没这门课。",
+          },
+          {
+            label: "D",
+            optionZh: "遗忘老师或主管最近的指示。",
+            polarity: "negative",
+            trapTags: ["主体错位", "无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "teachers or managers 让你联想到背单词场景，但原文没有遗忘指示这回事。",
+            oneLineKill: "主体和场景都是外加的。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "shifts into what neuroscientists call the default mode network",
+            optionText: "enters a network",
+            meaningZh: "进入神经科学家所说的默认模式网络",
+          },
+          {
+            original: "linking distant memories",
+            optionText: "helps connect unrelated memories",
+            meaningZh: "联结遥远记忆 → 帮助连接不相关记忆",
+          },
+          {
+            original: "no longer forced to react to external alerts",
+            optionText: "stops reacting to constant external alerts",
+            meaningZh: "不再被迫回应外界提醒",
+          },
+        ],
         questionType: "细节事实题",
         stemKeywords: [
           "brain stops reacting",
@@ -1593,6 +2449,114 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q48",
         questionNumber: 48,
+        stemZh: "电话簿抄写实验揭示了什么？",
+        locateMethod:
+          "题干 phone-directory experiment 直接锁 P3 第一句；实验组抄电话簿后 produced significantly more original uses，对照组反而被允许 browse engaging websites，结论句 dull tasks freed the mind to wander productively 再确认「单调任务→更有创造力」。",
+        cutFluff: [
+          {
+            text: "In a well-known laboratory experiment",
+            reason: "实验背景，抓「实验发现」即可",
+          },
+          {
+            text: "for everyday objects",
+            reason: "对象限定，抓「物品用途」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "spent fifteen minutes copying phone numbers",
+            zh: "花十五分钟抄电话号码",
+            type: "normal",
+          },
+          {
+            text: "produced significantly more original uses",
+            zh: "想出明显更多原创用途",
+            type: "green_light",
+          },
+          {
+            text: "than a control group",
+            zh: "比对照组",
+            type: "red_light",
+          },
+          {
+            text: "allowed to browse engaging websites",
+            zh: "被允许浏览有趣网站",
+            type: "normal",
+          },
+          {
+            text: "dull, low-effort tasks",
+            zh: "单调、低耗的任务",
+            type: "vocab_blank",
+          },
+          {
+            text: "freed the mind to wander productively",
+            zh: "让大脑高效地漫游",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向结论：dull task 组 original uses 显著更多 → 短暂单调任务反而提升创造力",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "浏览娱乐网站能提高记忆准确率。",
+            polarity: "positive",
+            trapTags: ["原词诱饵", "正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "engaging websites 是原文原词，你记得它出现过就选了，但那是对照组的待遇，结论正好相反。",
+            oneLineKill: "原词出现在对照组，不是实验结论。",
+          },
+          {
+            label: "B",
+            optionZh: "短暂从事单调任务有助于提升随后的创造力。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "C",
+            optionZh: "抄写号码比散步更能缓解压力。",
+            polarity: "neutral",
+            trapTags: ["无中生有", "比较错位"],
+            isCorrect: false,
+            whyPickedPsych:
+              "copying numbers 和 walking 都在文中出现，你把两件事拼成比较，原文根本没让它们比减压。",
+            oneLineKill: "两个原词硬拼比较，原文没有这场比赛。",
+          },
+          {
+            label: "D",
+            optionZh: "只要人感到无聊，警觉度就会降为零。",
+            polarity: "negative",
+            trapTags: ["正负极性误读", "过度绝对化"],
+            isCorrect: false,
+            whyPickedPsych:
+              "bored 让你觉得「肯定掉线」，可原文明说 without completely shutting down alertness——警觉度并没归零。",
+            oneLineKill: "原文专门否定「完全关闭」，别把话说死。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "participants who spent fifteen minutes copying phone numbers",
+            optionText: "Performing a dull task briefly",
+            meaningZh: "抄电话簿十五分钟 → 短暂做单调任务",
+          },
+          {
+            original: "produced significantly more original uses",
+            optionText: "can boost subsequent creativity",
+            meaningZh: "想出更多原创用途 → 提升后续创造力",
+          },
+          {
+            original:
+              "dull, low-effort tasks freed the mind to wander productively",
+            optionText:
+              "Performing a dull task briefly can boost subsequent creativity",
+            meaningZh: "单调任务让大脑高效漫游",
+          },
+        ],
         questionType: "实验结论题",
         stemKeywords: ["phone-directory experiment", "reveal"],
         paragraphRange: "第 3 段",
@@ -1643,6 +2607,118 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q49",
         questionNumber: 49,
+        stemZh: "第四段如何区分长期无聊与短暂放空？",
+        locateMethod:
+          "题干 distinguish chronic boredom from brief idleness 锁 P4；第二句 whereas 把两边摆开：左边 persistent lack of meaning → anxiety and impulsive behavior，右边 brief quiet idleness → mental reset button；抓 whereas 前后的正负对照即可。",
+        cutFluff: [
+          {
+            text: "in school or work",
+            reason: "范围状语，抓「学习或工作」即可",
+          },
+          {
+            text: "quiet",
+            reason: "修饰词，抓「短暂放空」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "That does not mean",
+            zh: "这并不意味着",
+            type: "red_light",
+          },
+          {
+            text: "chronic boredom is healthy",
+            zh: "长期无聊是健康的",
+            type: "normal",
+          },
+          {
+            text: "Persistent lack of meaning",
+            zh: "持续缺乏意义",
+            type: "vocab_blank",
+          },
+          {
+            text: "is associated with anxiety and impulsive behavior",
+            zh: "与焦虑和冲动行为相关",
+            type: "red_light",
+          },
+          {
+            text: "whereas",
+            zh: "而（转折对比）",
+            type: "red_light",
+          },
+          {
+            text: "brief moments of quiet idleness",
+            zh: "短暂安静放空",
+            type: "normal",
+          },
+          {
+            text: "act as a mental reset button",
+            zh: "像心理重启键",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🔴🟢 对照结构：chronic boredom → anxiety/impulsive（红灯）；brief idleness → mental reset（绿灯），whereas 是分界线",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "长期无聊培养自律，短暂放空引发焦虑。",
+            polarity: "neutral",
+            trapTags: ["正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "discipline 听着像好事，你就把 chronic 那边美化了；原文恰恰说长期无聊带来焦虑和冲动。",
+            oneLineKill: "长期与短暂的利弊被整体调换。",
+          },
+          {
+            label: "B",
+            optionZh: "长期无聊损害心理健康，短暂放空则起到心理重启作用。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "C",
+            optionZh: "两种形式都应从课堂中彻底清除。",
+            polarity: "neutral",
+            trapTags: ["无中生有", "过度绝对化"],
+            isCorrect: false,
+            whyPickedPsych:
+              "completely eliminated 这种绝对化口号很顺耳，但原文只反对慢性无聊，还提倡短暂放空。",
+            oneLineKill: "原文要给放空留门，不是一刀切清除。",
+          },
+          {
+            label: "D",
+            optionZh: "只有老年人才能从安静放空中受益。",
+            polarity: "neutral",
+            trapTags: ["主体错位", "无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "older adults 让你觉得「这题在说老年人」，可原文从未限定年龄。",
+            oneLineKill: "受益人群被无端限定为老年人。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "Persistent lack of meaning in school or work is associated with anxiety and impulsive behavior",
+            optionText: "Chronic boredom harms mental health",
+            meaningZh: "长期缺乏意义→焦虑冲动 → 损害心理健康",
+          },
+          {
+            original:
+              "brief moments of quiet idleness act as a mental reset button",
+            optionText: "brief idleness refreshes the mind",
+            meaningZh: "短暂放空=心理重启键",
+          },
+          {
+            original: "whereas",
+            optionText: "while",
+            meaningZh: "对比连接词：而/然而",
+          },
+        ],
         questionType: "段落对比题",
         stemKeywords: [
           "distinguish chronic boredom",
@@ -1700,6 +2776,110 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q50",
         questionNumber: 50,
+        stemZh: "一些教育者和设计师正在尝试什么实用做法？",
+        locateMethod:
+          "题干 practical step + educators and designers 直接锁 P5 第一句 short phone-free walks before brainstorming sessions；第二句 ten minutes to drift without stimulation 再确认「无手机短散步」，选项里只有 C 同时含 walk + phone-free + before brainstorming。",
+        cutFluff: [
+          {
+            text: "therefore",
+            reason: "逻辑词，抓「因此」即可",
+          },
+          {
+            text: "already within reach",
+            reason: "结尾评价，抓「触手可及」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Designers and educators",
+            zh: "设计师与教育者",
+            type: "normal",
+          },
+          { text: "experimenting with", zh: "正在尝试", type: "vocab_blank" },
+          {
+            text: "short phone-free walks",
+            zh: "短暂无手机散步",
+            type: "green_light",
+          },
+          {
+            text: "before brainstorming sessions",
+            zh: "在头脑风暴之前",
+            type: "normal",
+          },
+          {
+            text: "ten minutes to drift without stimulation",
+            zh: "十分钟无刺激地放空",
+            type: "green_light",
+          },
+          {
+            text: "the simplest creative tool",
+            zh: "最简单的创意工具",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向对策：phone-free walks before brainstorming → 给大脑十分钟无刺激放空",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "在大学图书馆永久禁用笔记本电脑。",
+            polarity: "neutral",
+            trapTags: ["无中生有", "过度绝对化"],
+            isCorrect: false,
+            whyPickedPsych:
+              "laptops 和学习场景沾边，banning 又有力度，但原文说的是散步，不是永久禁用电脑。",
+            oneLineKill: "原文没提电脑禁令，别自己加戏。",
+          },
+          {
+            label: "B",
+            optionZh: "用独自抄电话簿替代小组讨论。",
+            polarity: "neutral",
+            trapTags: ["原词诱饵", "正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "phone-book copying 是 P3 实验原词，你看到熟词就选了，可那是实验室任务，不是教育者的实践方案，更不是替代讨论。",
+            oneLineKill: "实验原词≠现实对策，主体和场景都错位。",
+          },
+          {
+            label: "C",
+            optionZh: "在头脑风暴前进行短暂的无手机散步。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "D",
+            optionZh: "把头脑风暴会议延长两小时。",
+            polarity: "neutral",
+            trapTags: ["数字错位", "无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "two hours 听起来很具体，你就信了；原文给的是 ten minutes，而且是散步不是延长会议。",
+            oneLineKill: "数字和动作全被换掉。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "experimenting with short phone-free walks before brainstorming sessions",
+            optionText:
+              "Taking short walks without phones prior to brainstorming",
+            meaningZh: "头脑风暴前尝试无手机短散步",
+          },
+          {
+            original:
+              "Allowing the mind ten minutes to drift without stimulation",
+            optionText: "Taking short walks without phones",
+            meaningZh: "给大脑十分钟无刺激放空 → 无手机短散步",
+          },
+          {
+            original: "the simplest creative tool already within reach",
+            optionText: "practical step",
+            meaningZh: "触手可及的最简单创意工具 → 实用做法",
+          },
+        ],
         questionType: "细节事实题",
         stemKeywords: [
           "practical step",
@@ -1987,6 +3167,113 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q51",
         questionNumber: 51,
+        stemZh: "为何退役的电动汽车电池在最终回收前仍然有用？",
+        locateMethod:
+          "题干 retired batteries still useful before final recycling 锁 P2；第一句 70–80% capacity 对应 keep most of their capacity，第二句 remain well suited for stationary energy storage 对应 work well for stationary power storage，两半都命中才是 A。",
+        cutFluff: [
+          {
+            text: "Even after eight to ten years of highway driving",
+            reason: "时间让步状语，抓「开了八到十年后」即可",
+          },
+          {
+            text: "for residential buildings or backup microgrids",
+            reason: "举例，抓「住宅/微电网」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Even after eight to ten years",
+            zh: "即使八到十年之后",
+            type: "normal",
+          },
+          {
+            text: "still retain seventy to eighty percent",
+            zh: "仍保留七到八成",
+            type: "green_light",
+          },
+          {
+            text: "of their original storage capacity",
+            zh: "原始储能容量",
+            type: "normal",
+          },
+          {
+            text: "While that drop may shorten a vehicle's driving range",
+            zh: "虽然容量下降会缩短续航",
+            type: "red_light",
+          },
+          {
+            text: "remain well suited for stationary energy storage",
+            zh: "仍很适合固定式储能",
+            type: "green_light",
+          },
+          {
+            text: "stationary",
+            zh: "固定的、不移动的",
+            type: "vocab_blank",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向余热：still retain 70–80% capacity + well suited for stationary storage → 退役≠报废",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "它们仍保留大部分容量，很适合用于固定式储能。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "B",
+            optionZh: "它们可以在普通家用熔炉中轻松熔化。",
+            polarity: "neutral",
+            trapTags: ["无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "melted down 听起来像回收常识，但原文的回收是化学提取，不是家用熔炉，household furnaces 纯属编造。",
+            oneLineKill: "把工业回收降级成家用熔炉，原文没这句。",
+          },
+          {
+            label: "C",
+            optionZh: "静置一年后它们会自动恢复满额续航。",
+            polarity: "positive",
+            trapTags: ["原词诱饵", "正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "driving range 是原文原词，可原文说容量下降会缩短续航，选项却说静置一年自动满血，方向反了。",
+            oneLineKill: "原词在，结论反；续航不会自己回满。",
+          },
+          {
+            label: "D",
+            optionZh: "从汽车拆下后就不再需要安全外壳。",
+            polarity: "neutral",
+            trapTags: ["无中生有", "过度绝对化"],
+            isCorrect: false,
+            whyPickedPsych:
+              "removed from cars 让你顺着想「拆下来就随便放」，但原文没讨论安全外壳。",
+            oneLineKill: "安全要求是原文空白区，别脑补。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "retain seventy to eighty percent of their original storage capacity",
+            optionText: "keep most of their capacity",
+            meaningZh: "保留七到八成容量 → 保留大部分容量",
+          },
+          {
+            original: "remain well suited for stationary energy storage",
+            optionText: "work well for stationary power storage",
+            meaningZh: "适合固定式储能",
+          },
+          {
+            original:
+              "holding daytime solar power for residential buildings or backup microgrids",
+            optionText: "stationary power storage",
+            meaningZh: "白天太阳能储存 → 固定式储能",
+          },
+        ],
         questionType: "细节事实题",
         stemKeywords: [
           "retired electric vehicle batteries",
@@ -2043,6 +3330,104 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q52",
         questionNumber: 52,
+        stemZh: "电池回收工厂目前面临的首要障碍是什么？",
+        locateMethod:
+          "题干 primary obstacle / currently 锁 P3 第二句 the biggest bottleneck today；注意 not chemistry but mechanical disassembly，冒号后 glued modules / incompatible casing / take apart slowly by hand 就是障碍本体，选 B。",
+        cutFluff: [
+          {
+            text: "today",
+            reason: "时间词，抓「当前」即可",
+          },
+          {
+            text: "dozens of",
+            reason: "数量修饰，抓「多种外壳」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "the biggest bottleneck today",
+            zh: "当今最大的瓶颈",
+            type: "red_light",
+          },
+          {
+            text: "is not chemistry but mechanical disassembly",
+            zh: "不是化学而是机械拆解",
+            type: "red_light",
+          },
+          { text: "glued modules", zh: "胶合模组", type: "vocab_blank" },
+          {
+            text: "dozens of incompatible casing designs",
+            zh: "数十种不兼容外壳设计",
+            type: "vocab_blank",
+          },
+          {
+            text: "force technicians to take packs apart slowly by hand",
+            zh: "迫使技术人员手工慢拆",
+            type: "red_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🔴 负向瓶颈：not chemistry but mechanical disassembly → 胶合+外壳不统一，只能手工慢拆",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "化工厂无法回收超过一半的锂。",
+            polarity: "negative",
+            trapTags: ["原词诱饵", "正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "lithium 和 chemical 都是原文原词，你就以为在说化学回收不行；原文恰恰说化学回收能提取九成以上金属。",
+            oneLineKill: "原词在，方向反；化学不是瓶颈。",
+          },
+          {
+            label: "B",
+            optionZh: "胶粘部件和多样化外壳导致拆解只能缓慢手工进行。",
+            polarity: "negative",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "C",
+            optionZh: "全球范围内缺乏退役电动汽车。",
+            polarity: "neutral",
+            trapTags: ["无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "retired electric vehicles 看着很贴题，但原文没有「全球短缺」这回事。",
+            oneLineKill: "缺车是编的，原文愁的是拆车慢。",
+          },
+          {
+            label: "D",
+            optionZh: "太阳能供应商缺乏兴趣。",
+            polarity: "negative",
+            trapTags: ["原词诱饵", "主体错位"],
+            isCorrect: false,
+            whyPickedPsych:
+              "solar power 是 P2 原词，你跨段抓词就选了，可太阳能供应商的态度和 P3 的拆解瓶颈无关。",
+            oneLineKill: "跨段原词，主体错位。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original: "the biggest bottleneck today",
+            optionText: "currently the primary obstacle",
+            meaningZh: "当今最大瓶颈 → 当前首要障碍",
+          },
+          {
+            original:
+              "glued modules and dozens of incompatible casing designs still force technicians to take packs apart slowly by hand",
+            optionText:
+              "Slow manual disassembly caused by glued parts and varied casings",
+            meaningZh: "胶合模组+不兼容外壳 → 手工慢拆",
+          },
+          {
+            original: "not chemistry but mechanical disassembly",
+            optionText: "mechanical disassembly (not chemical recovery)",
+            meaningZh: "不是化学而是机械拆解",
+          },
+        ],
         questionType: "原因细节题",
         stemKeywords: [
           "currently",
@@ -2100,6 +3485,108 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q53",
         questionNumber: 53,
+        stemZh: "数字电池护照将如何帮助回收设施？",
+        locateMethod:
+          "题干 digital battery passports / help recycling facilities 锁 P4；第二句 By scanning a QR code... robots will soon identify the exact chemical mix 就是机制，unbolt modules in minutes rather than hours 补充提速，B 全中。",
+        cutFluff: [
+          {
+            text: "on the casing",
+            reason: "位置状语，抓「外壳上的二维码」即可",
+          },
+          {
+            text: "in minutes rather than hours",
+            reason: "时间对比，抓「几分钟搞定」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "digital battery passports and standardized fasteners",
+            zh: "数字电池护照与标准化紧固件",
+            type: "green_light",
+          },
+          {
+            text: "By scanning a QR code on the casing",
+            zh: "扫描外壳二维码",
+            type: "normal",
+          },
+          {
+            text: "automated robots",
+            zh: "自动化机器人",
+            type: "green_light",
+          },
+          {
+            text: "identify the exact chemical mix inside",
+            zh: "识别内部精确化学成分",
+            type: "vocab_blank",
+          },
+          {
+            text: "unbolt modules in minutes rather than hours",
+            zh: "几分钟而非几小时拆下模组",
+            type: "green_light",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向方案：QR code → robots identify chemical mix → unbolt in minutes",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "让车主免缴登记费交易车辆。",
+            polarity: "neutral",
+            trapTags: ["无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "drivers / registration fees 是汽车场景的惯性联想，原文讲的是回收厂，不是车辆交易。",
+            oneLineKill: "交易场景是外加的，原文没提。",
+          },
+          {
+            label: "B",
+            optionZh: "让机器人通过二维码快速识别内部化学成分。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "C",
+            optionZh: "将公路质保期延长至二十年。",
+            polarity: "neutral",
+            trapTags: ["原词诱饵", "时间/主体错位"],
+            isCorrect: false,
+            whyPickedPsych:
+              "highway 是 P2 原词，twenty years 又很唬人，但原文根本没提质保，是硬拼出来的。",
+            oneLineKill: "原词+编造时间，主体全错。",
+          },
+          {
+            label: "D",
+            optionZh: "用再生塑料纤维替代锂。",
+            polarity: "neutral",
+            trapTags: ["原词诱饵"],
+            isCorrect: false,
+            whyPickedPsych:
+              "lithium 是原文原词，recycled plastic fibers 听着也环保，可原文没有「塑料替代锂」这回事。",
+            oneLineKill: "环保词堆砌，原文无据。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "By scanning a QR code on the casing, automated robots will soon identify the exact chemical mix inside",
+            optionText:
+              "letting robots quickly identify internal chemistry via QR codes",
+            meaningZh: "扫码 → 机器人识别内部化学",
+          },
+          {
+            original: "unbolt modules in minutes rather than hours",
+            optionText: "help recycling facilities (speed up)",
+            meaningZh: "几分钟拆完 → 帮助回收设施提速",
+          },
+          {
+            original: "digital battery passports and standardized fasteners",
+            optionText: "digital battery passports",
+            meaningZh: "数字护照与标准紧固件",
+          },
+        ],
         questionType: "细节事实题",
         stemKeywords: [
           "digital battery passports",
@@ -2152,6 +3639,93 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q54",
         questionNumber: 54,
+        stemZh: "现代化学回收工艺能回收多少钴、镍等关键金属？",
+        locateMethod:
+          "题干 cobalt / nickel / chemical recovery 直接锁 P3 第一句 extract over ninety percent；同时警惕 P2 的 70–80% 是电池剩余容量，不是金属回收率，别跨段嫁接。",
+        cutFluff: [
+          {
+            text: "such as lithium, cobalt, and nickel",
+            reason: "举例，抓「钴镍等金属」即可",
+          },
+          {
+            text: "valuable",
+            reason: "评价词，抓「金属」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "modern chemical recovery plants",
+            zh: "现代化学回收厂",
+            type: "normal",
+          },
+          {
+            text: "can extract over ninety percent",
+            zh: "能提取超过九成",
+            type: "green_light",
+          },
+          { text: "of valuable metals", zh: "有价金属", type: "normal" },
+          {
+            text: "such as lithium, cobalt, and nickel",
+            zh: "如锂、钴、镍",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟢 正向数字：over ninety percent（金属回收率）；⚠️ 别和第 2 段 70–80% 容量数字混淆",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "大约百分之三十。",
+            polarity: "neutral",
+            trapTags: ["数字错位"],
+            isCorrect: false,
+            whyPickedPsych:
+              "thirty percent 看着像个稳妥数字，但原文根本没出现，纯编。",
+            oneLineKill: "数字要回原文对，不能凭感觉。",
+          },
+          {
+            label: "B",
+            optionZh: "大约百分之七十。",
+            polarity: "neutral",
+            trapTags: ["原词诱饵", "数字错位"],
+            isCorrect: false,
+            whyPickedPsych:
+              "70–80% 你绝对见过——在 P2 讲电池剩余容量，不是金属回收率，跨段数字被你嫁接了。",
+            oneLineKill: "同一个百分号，不同的对象。",
+          },
+          {
+            label: "C",
+            optionZh: "超过百分之九十。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "D",
+            optionZh: "不到百分之十。",
+            polarity: "negative",
+            trapTags: ["正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "less than ten 和 over ninety 都是极端数字，你记混了方向。",
+            oneLineKill: "九成以上被读成不到一成，方向反了。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "extract over ninety percent of valuable metals such as lithium, cobalt, and nickel",
+            optionText: "Over ninety percent",
+            meaningZh: "提取九成以上金属 → 超过 90%",
+          },
+          {
+            original: "modern chemical recovery plants",
+            optionText: "modern chemical recovery",
+            meaningZh: "现代化学回收厂",
+          },
+        ],
         questionType: "数字细节题",
         stemKeywords: ["How much", "cobalt and nickel", "chemical recovery"],
         paragraphRange: "第 3 段",
@@ -2196,6 +3770,113 @@ const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
       {
         questionId: "q55",
         questionNumber: 55,
+        stemZh: "作者对电动汽车电池回收的未来持什么总体态度？",
+        locateMethod:
+          "态度题看全文信号：P1 用 Contrary to a common fear + rarely belong in a landfill 定调（红灯词反向读=基本不进填埋场），P2 给 70–80% 容量与储能用途，P3 承认 bottleneck，P4 给 QR+机器人方案；有数据、有瓶颈、有对策=务实乐观。",
+        cutFluff: [
+          {
+            text: "Contrary to a common fear",
+            reason: "让步引入，抓「与常见担忧相反」即可",
+          },
+          {
+            text: "overall",
+            reason: "题干限定，抓「总体」即可",
+          },
+        ],
+        wordBeads: [
+          {
+            text: "Contrary to a common fear",
+            zh: "与常见担忧相反",
+            type: "red_light",
+          },
+          {
+            text: "rarely belong in a landfill",
+            zh: "很少该进填埋场",
+            type: "red_light",
+          },
+          {
+            text: "still retain seventy to eighty percent",
+            zh: "仍保留七到八成",
+            type: "green_light",
+          },
+          {
+            text: "the biggest bottleneck today",
+            zh: "当前最大瓶颈",
+            type: "red_light",
+          },
+          {
+            text: "automated robots will soon identify",
+            zh: "机器人很快能识别",
+            type: "green_light",
+          },
+          {
+            text: "Pragmatically optimistic",
+            zh: "务实乐观",
+            type: "normal",
+          },
+        ],
+        sentenceSignalSummary:
+          "🟡 务实乐观：rarely landfill + 梯次储能（绿）＋ bottleneck（红）＋ 机器人方案（绿）——承认问题但给出路径",
+        optionsAnalysis: [
+          {
+            label: "A",
+            optionZh: "极度悲观。",
+            polarity: "negative",
+            trapTags: ["原词诱饵", "正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "bottleneck 是原文原词，你抓住一个负面词就定调，忽略了后面整段对策。",
+            oneLineKill: "只见瓶颈不见方案，态度读偏。",
+          },
+          {
+            label: "B",
+            optionZh: "务实乐观。",
+            polarity: "positive",
+            trapTags: [],
+            isCorrect: true,
+            whyPickedPsych: "",
+            oneLineKill: "",
+          },
+          {
+            label: "C",
+            optionZh: "冷漠旁观。",
+            polarity: "neutral",
+            trapTags: ["无中生有"],
+            isCorrect: false,
+            whyPickedPsych:
+              "学术文章看着冷静，你就选 indifferent；可作者一直在给数据、提方案，投入得很。",
+            oneLineKill: "冷静≠冷漠，作者立场鲜明。",
+          },
+          {
+            label: "D",
+            optionZh: "强烈反对。",
+            polarity: "negative",
+            trapTags: ["正负极性误读"],
+            isCorrect: false,
+            whyPickedPsych:
+              "你把「指出问题」当成「反对回收」，可作者通篇在推动回收。",
+            oneLineKill: "批评瓶颈是为了解决问题，不是反对。",
+          },
+        ],
+        paraphrasePairs: [
+          {
+            original:
+              "Contrary to a common fear, retired automotive packs rarely belong in a landfill",
+            optionText: "Pragmatically optimistic",
+            meaningZh: "与担忧相反，退役电池很少进填埋场",
+          },
+          {
+            original:
+              "automated robots will soon identify the exact chemical mix",
+            optionText: "optimistic about the future",
+            meaningZh: "机器人方案 → 对未来乐观",
+          },
+          {
+            original: "the biggest bottleneck today is ...",
+            optionText: "pragmatic（承认瓶颈）",
+            meaningZh: "承认瓶颈 → 务实",
+          },
+        ],
         questionType: "态度推断题",
         stemKeywords: [
           "author's overall attitude",
