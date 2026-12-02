@@ -37,6 +37,7 @@ export const wrongQuestions = sqliteTable(
     wrongCount: integer("wrong_count").notNull().default(1),
     status: text("status").notNull().default("unresolved"), // "unresolved" | "resolved"
     note: text("note").notNull().default(""),
+    errorTags: text("error_tags").notNull().default("[]"),
     updatedAt: text("updated_at").notNull(),
   },
   (table) => [

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { and, desc, eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { PracticeWorkspace } from "@/components/practice/PracticeWorkspace";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
@@ -20,7 +20,7 @@ export default async function PracticePaperPage({
   }
 
   const db = await ensureDbReady();
-  const [attemptRows, unresolvedWrongRows] = await Promise.all([
+  const [attemptRows, paperWrongRows] = await Promise.all([
     db
       .select()
       .from(attempts)
@@ -29,19 +29,23 @@ export default async function PracticePaperPage({
       .limit(20),
     db
       .select({
+        id: wrongQuestions.id,
         questionId: wrongQuestions.questionId,
         unitId: wrongQuestions.unitId,
+        status: wrongQuestions.status,
+        errorTags: wrongQuestions.errorTags,
       })
       .from(wrongQuestions)
-      .where(
-        and(
-          eq(wrongQuestions.paperId, paperId),
-          eq(wrongQuestions.status, "unresolved")
-        )
-      ),
+      .where(eq(wrongQuestions.paperId, paperId)),
   ]);
 
   const latestAttempt = attemptRows[0] ?? null;
+  const unresolvedWrongRows = paperWrongRows
+    .filter((row) => row.status === "unresolved")
+    .map((row) => ({
+      questionId: row.questionId,
+      unitId: row.unitId,
+    }));
 
   return (
     <Suspense
@@ -56,6 +60,7 @@ export default async function PracticePaperPage({
         latestAttempt={latestAttempt}
         paperAttempts={attemptRows}
         initialUnresolvedWrongs={unresolvedWrongRows}
+        initialPaperWrongs={paperWrongRows}
       />
     </Suspense>
   );

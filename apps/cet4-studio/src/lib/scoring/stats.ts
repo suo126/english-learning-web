@@ -1,4 +1,5 @@
 import type { AttemptRow, VocabEntryRow, WrongQuestionRow } from "@/lib/db/schema";
+import { parseErrorTags } from "@/lib/knowledge/reading-error-tags";
 import { loadPaperById } from "@/lib/papers/loader";
 
 export type QuestionSectionCategory =
@@ -26,6 +27,12 @@ export interface ScoreTrendPoint {
   accuracyPercent: number;
 }
 
+export interface ErrorTagStat {
+  tag: string;
+  count: number;
+  percent: number;
+}
+
 export interface StudyStatsSummary {
   totalAttempts: number;
   totalDurationMinutes: number;
@@ -40,6 +47,8 @@ export interface StudyStatsSummary {
   recommendedPracticeHref: string;
   recommendedPracticeLabel: string;
   scoreTrend: ScoreTrendPoint[];
+  readingErrorTagStats: ErrorTagStat[];
+  totalTaggedReadingWrongs: number;
 }
 
 const CATEGORY_LABELS: Record<QuestionSectionCategory, string> = {
@@ -242,6 +251,29 @@ export function computeStudyStats(
     }
   }
 
+  // Reading error-tag distribution across wrong reading questions
+  const tagCounts = new Map<string, number>();
+  let totalTaggedReadingWrongs = 0;
+  let totalTagMarks = 0;
+  for (const w of allWrongs) {
+    if (w.partType !== "reading") continue;
+    const tags = parseErrorTags(w.errorTags);
+    if (tags.length === 0) continue;
+    totalTaggedReadingWrongs += 1;
+    for (const tag of tags) {
+      totalTagMarks += 1;
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+  const readingErrorTagStats: ErrorTagStat[] = Array.from(tagCounts.entries())
+    .map(([tag, count]) => ({
+      tag,
+      count,
+      percent:
+        totalTagMarks > 0 ? Math.round((count / totalTagMarks) * 100) : 0,
+    }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+
   let recommendedPracticeHref = `/practice/${defaultPaperId}?part=reading`;
   let recommendedPracticeLabel = "去最新真题刷一篇阅读";
   if (weakestCategory) {
@@ -274,5 +306,7 @@ export function computeStudyStats(
     recommendedPracticeHref,
     recommendedPracticeLabel,
     scoreTrend: scoreTrend.slice(-10),
+    readingErrorTagStats,
+    totalTaggedReadingWrongs,
   };
 }

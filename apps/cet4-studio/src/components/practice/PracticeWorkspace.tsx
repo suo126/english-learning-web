@@ -21,6 +21,7 @@ import {
   Send,
   X,
 } from "lucide-react";
+import { parseErrorTags } from "@/lib/knowledge/reading-error-tags";
 import {
   getUnitModeStorageKey,
   isValidStudyMode,
@@ -32,6 +33,7 @@ import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import type { ScoreReport } from "@/lib/scoring/cet4";
 import type { UnitAttemptRecord } from "./ListeningAnalysisPanel";
 import { ListeningPlayer } from "./ListeningPlayer";
+import type { ReadingWrongRecord } from "./ReadingAnalysisPanel";
 import { TokenReader } from "./TokenReader";
 import { TranslationView } from "./TranslationView";
 import { WordPopover, type SelectedWordState } from "./WordPopover";
@@ -48,11 +50,20 @@ export interface UnresolvedWrongItem {
   unitId: string;
 }
 
+export interface InitialPaperWrongItem {
+  id?: number;
+  questionId: string;
+  unitId: string;
+  status: string;
+  errorTags: string | string[];
+}
+
 interface PracticeWorkspaceProps {
   paper: Paper;
   latestAttempt: SavedAttemptSummary | null;
   paperAttempts?: UnitAttemptRecord[];
   initialUnresolvedWrongs?: UnresolvedWrongItem[];
+  initialPaperWrongs?: InitialPaperWrongItem[];
 }
 
 interface FlatNavQuestion {
@@ -82,6 +93,7 @@ export function PracticeWorkspace({
   latestAttempt,
   paperAttempts: initialPaperAttempts = [],
   initialUnresolvedWrongs = [],
+  initialPaperWrongs = [],
 }: PracticeWorkspaceProps) {
   const searchParams = useSearchParams();
 
@@ -223,6 +235,9 @@ export function PracticeWorkspace({
   // Main draft state (strictly preserved across all mode switches)
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [eliminated, setEliminated] = useState<Record<string, string[]>>({});
+  const [readingHighlights, setReadingHighlights] = useState<
+    Record<string, string[]>
+  >({});
   const [writingText, setWritingText] = useState("");
   const [translationText, setTranslationText] = useState("");
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -231,9 +246,28 @@ export function PracticeWorkspace({
   const [paperAttempts, setPaperAttempts] = useState<UnitAttemptRecord[]>(
     initialPaperAttempts
   );
+  const [paperWrongs, setPaperWrongs] = useState<ReadingWrongRecord[]>(() =>
+    initialPaperWrongs.map((w) => ({
+      id: w.id,
+      questionId: w.questionId,
+      unitId: w.unitId,
+      status: w.status,
+      errorTags: Array.isArray(w.errorTags)
+        ? w.errorTags
+        : parseErrorTags(w.errorTags),
+    }))
+  );
+  const paperWrongsRef = useRef<ReadingWrongRecord[]>(paperWrongs);
+  paperWrongsRef.current = paperWrongs;
   const [unresolvedWrongs, setUnresolvedWrongs] = useState<
     UnresolvedWrongItem[]
-  >(initialUnresolvedWrongs);
+  >(() =>
+    initialUnresolvedWrongs.length > 0
+      ? initialUnresolvedWrongs
+      : initialPaperWrongs
+          .filter((w) => w.status === "unresolved")
+          .map((w) => ({ questionId: w.questionId, unitId: w.unitId }))
+  );
   const [wrongModeAnswers, setWrongModeAnswers] = useState<
     Record<string, string>
   >({});
@@ -273,6 +307,7 @@ export function PracticeWorkspace({
   const latestDraftRef = useRef({
     answers,
     eliminated,
+    readingHighlights,
     writingText,
     translationText,
     elapsedSec,
@@ -280,6 +315,7 @@ export function PracticeWorkspace({
   latestDraftRef.current = {
     answers,
     eliminated,
+    readingHighlights,
     writingText,
     translationText,
     elapsedSec,
@@ -435,6 +471,7 @@ export function PracticeWorkspace({
         const parsed = JSON.parse(savedRaw) as {
           answers?: Record<string, string>;
           eliminated?: Record<string, string[]>;
+          readingHighlights?: Record<string, string[]>;
           writingText?: string;
           translationText?: string;
           elapsedSec?: number;
@@ -442,6 +479,12 @@ export function PracticeWorkspace({
         };
         if (parsed.answers) setAnswers(parsed.answers);
         if (parsed.eliminated) setEliminated(parsed.eliminated);
+        if (
+          parsed.readingHighlights &&
+          typeof parsed.readingHighlights === "object"
+        ) {
+          setReadingHighlights(parsed.readingHighlights);
+        }
         if (typeof parsed.writingText === "string")
           setWritingText(parsed.writingText);
         if (typeof parsed.translationText === "string")
@@ -489,7 +532,15 @@ export function PracticeWorkspace({
   // Persist draft locally only AFTER hydration completes
   useEffect(() => {
     saveDraftNow();
-  }, [saveDraftNow, answers, eliminated, writingText, translationText, elapsedSec]);
+  }, [
+    saveDraftNow,
+    answers,
+    eliminated,
+    readingHighlights,
+    writingText,
+    translationText,
+    elapsedSec,
+  ]);
 
   // Flush draft (including latest listeningTimes) on pagehide
   useEffect(() => {
@@ -551,6 +602,115 @@ export function PracticeWorkspace({
       });
     },
     []
+  );
+
+  const handleToggleReadingHighlight = useCallback(
+    (unitId: string, key: string) => {
+      setReadingHighlights((prev) => {
+        const current = prev[unitId] ?? [];
+        const exists = current.includes(key);
+        const nextList = exists
+          ? current.filter((item) => item !== key)
+          : [...current, key];
+        if (nextList.length === 0) {
+          const next = { ...prev };
+          delete next[unitId];
+          return next;
+        }
+        return { ...prev, [unitId]: nextList };
+      });
+    },
+    []
+  );
+
+  const handleClearReadingHighlights = useCallback((unitId: string) => {
+    setReadingHighlights((prev) => {
+      if (!(unitId in prev)) return prev;
+      const next = { ...prev };
+      delete next[unitId];
+      return next;
+    });
+  }, []);
+
+  const handleToggleWrongErrorTag = useCallback(
+    async (questionId: string, tag: string) => {
+      const existing = paperWrongsRef.current.find(
+        (w) => w.questionId === questionId
+      );
+      const prevTags = existing?.errorTags ?? [];
+      const nextTags = prevTags.includes(tag)
+        ? prevTags.filter((t) => t !== tag)
+        : [...prevTags, tag];
+
+      setPaperWrongs((prev) => {
+        const idx = prev.findIndex((w) => w.questionId === questionId);
+        if (idx >= 0) {
+          const copy = [...prev];
+          copy[idx] = { ...copy[idx], errorTags: nextTags };
+          return copy;
+        }
+        return [
+          ...prev,
+          {
+            questionId,
+            unitId: activeUnitId,
+            status: "unresolved",
+            errorTags: nextTags,
+          },
+        ];
+      });
+
+      try {
+        const payload =
+          typeof existing?.id === "number"
+            ? { id: existing.id, errorTags: nextTags }
+            : { paperId: paper.id, questionId, errorTags: nextTags };
+        const res = await fetch("/api/review/wrong", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Failed to update error tags");
+        const json = (await res.json()) as {
+          item?: {
+            id?: number;
+            questionId: string;
+            unitId: string;
+            status?: string;
+            errorTags?: string;
+          };
+        };
+        if (json.item) {
+          const saved = json.item;
+          setPaperWrongs((prev) => {
+            const idx = prev.findIndex((w) => w.questionId === questionId);
+            const updatedRec: ReadingWrongRecord = {
+              id: saved.id,
+              questionId: saved.questionId,
+              unitId: saved.unitId,
+              status: saved.status ?? "unresolved",
+              errorTags: parseErrorTags(saved.errorTags),
+            };
+            if (idx >= 0) {
+              const copy = [...prev];
+              copy[idx] = updatedRec;
+              return copy;
+            }
+            return [...prev, updatedRec];
+          });
+        }
+      } catch {
+        setPaperWrongs((prev) => {
+          if (!existing) {
+            return prev.filter((w) => w.questionId !== questionId);
+          }
+          return prev.map((w) =>
+            w.questionId === questionId ? { ...w, errorTags: prevTags } : w
+          );
+        });
+      }
+    },
+    [activeUnitId, paper.id]
   );
 
   const handleWordClick = useCallback(
@@ -740,7 +900,7 @@ export function PracticeWorkspace({
     const encodedId = encodeURIComponent(paper.id);
     const [attemptsRes, wrongRes] = await Promise.all([
       fetch(`/api/attempts?paperId=${encodedId}`, { cache: "no-store" }),
-      fetch(`/api/review/wrong?paperId=${encodedId}&status=unresolved`, {
+      fetch(`/api/review/wrong?paperId=${encodedId}`, {
         cache: "no-store",
       }),
     ]);
@@ -754,14 +914,30 @@ export function PracticeWorkspace({
     }
     if (wrongRes.ok) {
       const data = (await wrongRes.json()) as {
-        items?: Array<{ questionId: string; unitId: string }>;
+        items?: Array<{
+          id?: number;
+          questionId: string;
+          unitId: string;
+          status?: string;
+          errorTags?: string;
+        }>;
       };
       if (Array.isArray(data.items)) {
+        const mappedWrongs: ReadingWrongRecord[] = data.items.map((item) => ({
+          id: item.id,
+          questionId: item.questionId,
+          unitId: item.unitId,
+          status: item.status ?? "unresolved",
+          errorTags: parseErrorTags(item.errorTags),
+        }));
+        setPaperWrongs(mappedWrongs);
         setUnresolvedWrongs(
-          data.items.map((item) => ({
-            questionId: item.questionId,
-            unitId: item.unitId,
-          }))
+          mappedWrongs
+            .filter((item) => item.status === "unresolved")
+            .map((item) => ({
+              questionId: item.questionId,
+              unitId: item.unitId,
+            }))
         );
       }
     }
@@ -946,6 +1122,7 @@ export function PracticeWorkspace({
     }
     setAnswers({});
     setEliminated({});
+    setReadingHighlights({});
     setWritingText("");
     setTranslationText("");
     setWrongModeAnswers({});
@@ -1336,6 +1513,11 @@ export function PracticeWorkspace({
           answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
           focusedQuestionId={focusedQuestionId}
+          paperAttempts={paperAttempts}
+          unitWrongs={paperWrongs.filter(
+            (w) => w.unitId === activeReadingUnit.id
+          )}
+          readingHighlights={readingHighlights}
           onSelectAnswer={
             studyMode === "wrong"
               ? handleSelectWrongAnswer
@@ -1344,6 +1526,9 @@ export function PracticeWorkspace({
           onToggleEliminate={handleToggleEliminate}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
+          onToggleReadingHighlight={handleToggleReadingHighlight}
+          onClearReadingHighlights={handleClearReadingHighlights}
+          onToggleWrongErrorTag={handleToggleWrongErrorTag}
         />
       )}
 
