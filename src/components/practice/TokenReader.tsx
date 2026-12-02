@@ -373,13 +373,18 @@ export function TokenReader({
                       e.stopPropagation();
                       if (!activeBankTargetQuestion) return;
                       onSelectAnswer(activeBankTargetQuestion.id, item.key);
-                      // Auto-advance to next unanswered blank
+                      // Auto-advance to next unanswered blank & keep inline picker synced
                       const nextEmpty = unit.questions.find(
                         (q) =>
                           q.id !== activeBankTargetQuestion.id && !answers[q.id]
                       );
                       if (nextEmpty) {
                         onFocusQuestion(nextEmpty.id);
+                        if (quickPickQuestionId) {
+                          setQuickPickQuestionId(nextEmpty.id);
+                        }
+                      } else if (quickPickQuestionId) {
+                        setQuickPickQuestionId(null);
                       }
                     }}
                     className={`rounded-lg border px-2 py-1.5 text-left transition disabled:cursor-default ${
