@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  BookOpenCheck,
   CheckCircle2,
+  ClipboardList,
   Crosshair,
   Eye,
   EyeOff,
@@ -15,25 +17,48 @@ import {
   RotateCcw,
   RotateCw,
   Strikethrough,
+  Volume2,
   XCircle,
 } from "lucide-react";
-import type { ListeningUnit, Sentence } from "@/lib/schema/paper";
+import type { ListeningUnitAnalysis } from "@/lib/ai/listening-analysis-schema";
+import type { StudyMode } from "@/lib/practice/modes";
+import type {
+  ListeningUnit,
+  ObjectiveQuestion,
+  Sentence,
+} from "@/lib/schema/paper";
 import { AiExplainBox } from "./AiExplainBox";
+import {
+  ListeningAnalysisPanel,
+  type UnitAttemptRecord,
+} from "./ListeningAnalysisPanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface ListeningPlayerProps {
   paperId: string;
   defaultAudioFile?: string;
   unit: ListeningUnit;
-  isReview: boolean;
-  isExamMode: boolean;
+  studyMode: StudyMode;
+  unitSubmitted: boolean;
+  visibleQuestions?: ObjectiveQuestion[];
+  paperAttempts: UnitAttemptRecord[];
   answers: Record<string, string>;
   eliminated: Record<string, string[]>;
   focusedQuestionId: string | null;
+  savedTimeSec?: number;
+  onTimePersist?: (unitId: string, sec: number) => void;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onFocusQuestion: (questionId: string) => void;
+}
+
+interface ActiveReplayRange {
+  startSec: number;
+  endSec: number;
+  loop: boolean;
+  label: string;
+  sentenceIds: string[];
 }
 
 const SPEEDS = [0.75, 1.0, 1.25, 1.5];
@@ -49,11 +74,15 @@ export function ListeningPlayer({
   paperId,
   defaultAudioFile,
   unit,
-  isReview,
-  isExamMode,
+  studyMode,
+  unitSubmitted,
+  visibleQuestions,
+  paperAttempts,
   answers,
   eliminated,
   focusedQuestionId,
+  savedTimeSec,
+  onTimePersist,
   onSelectAnswer,
   onToggleEliminate,
   onWordClick,
@@ -61,6 +90,9 @@ export function ListeningPlayer({
 }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const sentenceRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const questionsToRender = visibleQuestions ?? unit.questions;
 
   const allSentences = useMemo<Sentence[]>(
     () => unit.transcript.flatMap((p) => p.sentences),
@@ -76,10 +108,51 @@ export function ListeningPlayer({
     [allSentences]
   );
 
+  // Unit analysis synced from ListeningAnalysisPanel (unlocks AI translations & precise evidence)
+  const [unitAnalysis, setUnitAnalysis] =
+    useState<ListeningUnitAnalysis | null>(null);
+
   const hasAnyZh = useMemo(
-    () => allSentences.some((s) => Boolean(s.zh)),
-    [allSentences]
+    () =>
+      allSentences.some(
+        (s) =>
+          Boolean(s.zh) ||
+          Boolean(unitAnalysis?.sentenceTranslations?.[s.id])
+      ),
+    [allSentences, unitAnalysis]
   );
+
+  // Mode-derived permissions
+  const isStrictBlindExam =
+    (studyMode === "exam" || studyMode === "wrong") && !unitSubmitted;
+  const isReadingOnly = studyMode === "reading";
+  const isAnalysisMode = studyMode === "analysis";
+  const canShowAnswersMarks =
+    (studyMode === "study" || studyMode === "exam" || studyMode === "wrong") &&
+    unitSubmitted;
+  const canShowAnalysisPanel =
+    studyMode === "analysis" ||
+    studyMode === "study" ||
+    ((studyMode === "exam" || studyMode === "wrong") && unitSubmitted);
+  const canInteractAnswer =
+    (studyMode === "study" || studyMode === "exam" || studyMode === "wrong") &&
+    !unitSubmitted;
+  const allowWordLookup = !isStrictBlindExam;
+  const allowShowZh = !isStrictBlindExam;
+  const hideScriptCompletely = isStrictBlindExam;
+
+  // Right pane tab switcher when both questions and analysis are available
+  const [rightPaneView, setRightPaneView] = useState<"questions" | "analysis">(
+    studyMode === "analysis" ? "analysis" : "questions"
+  );
+
+  useEffect(() => {
+    if (studyMode === "analysis") {
+      setRightPaneView("analysis");
+    } else if (studyMode === "exam" || studyMode === "wrong") {
+      setRightPaneView("questions");
+    }
+  }, [studyMode, unit.id]);
 
   // Unit-level standalone audio plays from 0ms to natural end unless explicit offsets are given
   const isStandaloneUnitAudio =
@@ -87,22 +160,23 @@ export function ListeningPlayer({
     unit.audioStartMs === undefined &&
     unit.audioEndMs === undefined;
 
-  // Shared full-paper continuous audio (e.g., 25-min MP3 shared across 8 units without offsets):
-  // switching between listening units MUST preserve playback progress & play state!
+  // Shared full-paper continuous audio without offsets
   const isSharedContinuousTrack =
     !unit.audioFile?.trim() &&
     Boolean(defaultAudioFile?.trim()) &&
     unit.audioStartMs === undefined &&
     unit.audioEndMs === undefined;
 
-  const sliceStartSec = isStandaloneUnitAudio || isSharedContinuousTrack
-    ? 0
-    : (unit.audioStartMs ?? 0) / 1000;
-  const sliceEndSec = isStandaloneUnitAudio || isSharedContinuousTrack
-    ? null
-    : unit.audioEndMs !== undefined
-      ? unit.audioEndMs / 1000
-      : null;
+  const sliceStartSec =
+    isStandaloneUnitAudio || isSharedContinuousTrack
+      ? 0
+      : (unit.audioStartMs ?? 0) / 1000;
+  const sliceEndSec =
+    isStandaloneUnitAudio || isSharedContinuousTrack
+      ? null
+      : unit.audioEndMs !== undefined
+        ? unit.audioEndMs / 1000
+        : null;
 
   const audioFile = unit.audioFile?.trim() || defaultAudioFile?.trim() || "";
   const hasAudio = audioFile.length > 0;
@@ -110,22 +184,47 @@ export function ListeningPlayer({
     ? `/api/papers/${encodeURIComponent(paperId)}/audio?file=${encodeURIComponent(audioFile)}`
     : "";
 
+  // Compute safe initial time (restore savedTimeSec across main-tab switches!)
+  const resolveRestoredTime = useCallback(
+    (candidate?: number) => {
+      if (
+        typeof candidate === "number" &&
+        Number.isFinite(candidate) &&
+        candidate >= sliceStartSec &&
+        (sliceEndSec === null || candidate < sliceEndSec - 0.5)
+      ) {
+        return candidate;
+      }
+      return sliceStartSec;
+    },
+    [sliceStartSec, sliceEndSec]
+  );
+
   const prevAudioSrcRef = useRef<string>(audioSrc);
+  const currentSecRef = useRef<number>(resolveRestoredTime(savedTimeSec));
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentSec, setCurrentSec] = useState(sliceStartSec);
+  const [currentSec, setCurrentSec] = useState(() =>
+    resolveRestoredTime(savedTimeSec)
+  );
   const [totalDurationSec, setTotalDurationSec] = useState(0);
   const [audioError, setAudioError] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1.0);
 
-  // Blind listening mask: default ON during practice/exam ONLY when audio exists
-  const [blindMask, setBlindMask] = useState(hasAudio && !isReview);
+  // Blind listening mask: off in analysis/reading, optional in study
+  const [blindMask, setBlindMask] = useState(
+    hasAudio && studyMode === "study" && !unitSubmitted
+  );
   const [peekedIds, setPeekedIds] = useState<Record<string, boolean>>({});
   const [showZh, setShowZh] = useState(false);
 
-  // Sentence-loop state (when hasSentenceTimestamps is true)
+  // Sentence-loop & 3-level replay range state
   const [loopSentenceId, setLoopSentenceId] = useState<string | null>(null);
+  const [replayRange, setReplayRange] = useState<ActiveReplayRange | null>(null);
+  const [stemSpeakingNotice, setStemSpeakingNotice] = useState<string | null>(
+    null
+  );
 
-  // Manual A-B loop state (graceful fallback when timestamps are missing)
+  // Manual A-B loop state (fallback when timestamps are missing)
   const [pointA, setPointA] = useState<number | null>(null);
   const [pointB, setPointB] = useState<number | null>(null);
   const [abLoopActive, setAbLoopActive] = useState(false);
@@ -134,6 +233,21 @@ export function ListeningPlayer({
     []
   );
 
+  // Persist current listening timestamp on unmount or unit change so switching main tabs preserves progress!
+  const onTimePersistRef = useRef(onTimePersist);
+  onTimePersistRef.current = onTimePersist;
+  const unitIdRef = useRef(unit.id);
+  unitIdRef.current = unit.id;
+
+  useEffect(() => {
+    return () => {
+      onTimePersistRef.current?.(unitIdRef.current, currentSecRef.current);
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
   // Reset duration & audio playback ONLY when switching to a genuinely different audio file
   useEffect(() => {
     if (prevAudioSrcRef.current !== audioSrc) {
@@ -141,38 +255,51 @@ export function ListeningPlayer({
       setTotalDurationSec(0);
       setAudioError(null);
       setIsPlaying(false);
-      setCurrentSec(sliceStartSec);
+      const start = resolveRestoredTime(savedTimeSec);
+      setCurrentSec(start);
+      currentSecRef.current = start;
       setPointA(null);
       setPointB(null);
       setAbLoopActive(false);
     }
-  }, [audioSrc, sliceStartSec]);
+  }, [audioSrc, resolveRestoredTime, savedTimeSec]);
 
-  // Reset per-unit transcript UI when unit changes; keep continuous shared audio playing!
+  // When unit changes, restore saved progress for the target unit (or sliceStartSec)
   useEffect(() => {
     const audio = audioRef.current;
     if (!isSharedContinuousTrack) {
+      const targetTime = resolveRestoredTime(savedTimeSec);
       if (audio) {
         audio.pause();
         if (audio.readyState >= 1) {
-          audio.currentTime = sliceStartSec;
+          audio.currentTime = targetTime;
         }
       }
       setIsPlaying(false);
-      setCurrentSec(sliceStartSec);
+      setCurrentSec(targetTime);
+      currentSecRef.current = targetTime;
       setPointA(null);
       setPointB(null);
       setAbLoopActive(false);
     }
     setLoopSentenceId(null);
+    setReplayRange(null);
     setPeekedIds({});
     setHighlightedSentenceIds([]);
+    setUnitAnalysis(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unit.id, isSharedContinuousTrack, sliceStartSec]);
 
-  // Sync default blind mask when toggling review/practice without interrupting shared audio
+  // Sync default blind mask when studyMode / submission changes
   useEffect(() => {
-    setBlindMask(hasAudio && !isReview);
-  }, [isReview, hasAudio]);
+    if (isReadingOnly || isAnalysisMode || unitSubmitted) {
+      setBlindMask(false);
+    } else if (studyMode === "study") {
+      setBlindMask(false);
+    } else {
+      setBlindMask(hasAudio);
+    }
+  }, [studyMode, unitSubmitted, hasAudio, isReadingOnly, isAnalysisMode]);
 
   // Keep playbackRate synced
   useEffect(() => {
@@ -186,14 +313,23 @@ export function ListeningPlayer({
     if (!focusedQuestionId) return;
     const el = questionRefs.current[focusedQuestionId];
     if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (isReview) {
+    if (isAnalysisMode || canShowAnswersMarks) {
       const q = unit.questions.find((item) => item.id === focusedQuestionId);
-      const evIds = q?.evidenceSentenceIds ?? [];
+      const aiEv =
+        unitAnalysis?.questions.find((item) => item.questionId === focusedQuestionId)
+          ?.location.answerSentenceIds ?? [];
+      const evIds = aiEv.length > 0 ? aiEv : q?.evidenceSentenceIds ?? [];
       if (evIds.length > 0) {
         setHighlightedSentenceIds(evIds);
       }
     }
-  }, [focusedQuestionId, isReview, unit.questions]);
+  }, [
+    focusedQuestionId,
+    isAnalysisMode,
+    canShowAnswersMarks,
+    unit.questions,
+    unitAnalysis,
+  ]);
 
   const durationReady = sliceEndSec !== null || totalDurationSec > 0;
   const effectiveEndSec =
@@ -222,6 +358,23 @@ export function ListeningPlayer({
     if (!audio) return;
     const t = audio.currentTime;
     setCurrentSec(t);
+    currentSecRef.current = t;
+    onTimePersistRef.current?.(unit.id, t);
+
+    // 0. 3-level precision replay range (answer sentence / context window)
+    if (replayRange) {
+      if (t >= replayRange.endSec) {
+        if (replayRange.loop) {
+          audio.currentTime = replayRange.startSec;
+          return;
+        } else {
+          audio.pause();
+          setIsPlaying(false);
+          setReplayRange(null);
+          return;
+        }
+      }
+    }
 
     // 1. Single-sentence loop (timestamped mode)
     if (hasSentenceTimestamps && loopSentenceId) {
@@ -252,6 +405,8 @@ export function ListeningPlayer({
     if (sliceEndSec !== null && t >= sliceEndSec) {
       audio.pause();
       audio.currentTime = sliceStartSec;
+      currentSecRef.current = sliceStartSec;
+      setCurrentSec(sliceStartSec);
       setIsPlaying(false);
     }
   };
@@ -269,7 +424,7 @@ export function ListeningPlayer({
       if (
         !isSharedContinuousTrack &&
         (audio.currentTime < sliceStartSec ||
-          (sliceEndSec !== null && audio.currentTime >= sliceEndSec - 0.1))
+          (sliceEndSec !== null && audio.currentTime >= sliceEndSec))
       ) {
         audio.currentTime = sliceStartSec;
       }
@@ -281,69 +436,148 @@ export function ListeningPlayer({
           setAudioError(null);
         })
         .catch(() => {
-          setIsPlaying(false);
-          setAudioError("浏览器未能开始播放，请再次点击播放或检查音量设置。");
+          setAudioError(
+            "浏览器未能播放该音频，请再次点击播放或检查音频文件是否完整。"
+          );
         });
     }
   };
 
-  const seekRelativeToUnit = (relSec: number) => {
+  const seekRelativeToUnit = (nextRelativeSec: number) => {
     const audio = audioRef.current;
-    if (!audio) return;
-    const clamped = Math.max(0, Math.min(unitDurationSec, relSec));
-    audio.currentTime = sliceStartSec + clamped;
-    setCurrentSec(sliceStartSec + clamped);
+    const clamped = Math.max(0, Math.min(unitDurationSec, nextRelativeSec));
+    const absolute = sliceStartSec + clamped;
+    setCurrentSec(absolute);
+    currentSecRef.current = absolute;
+    onTimePersistRef.current?.(unit.id, absolute);
+    setReplayRange(null);
+    if (audio) {
+      audio.currentTime = absolute;
+    }
   };
 
   const nudgeSec = (delta: number) => {
     seekRelativeToUnit(relativeSec + delta);
   };
 
-  const playSentence = (sentence: Sentence, loop = false) => {
-    if (sentence.startMs === undefined) return;
+  const playSentence = (sentence: Sentence, enableLoop = false) => {
     const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = sentence.startMs / 1000;
-    setCurrentSec(sentence.startMs / 1000);
-    setLoopSentenceId(loop ? sentence.id : null);
+    if (!audio || sentence.startMs === undefined) return;
+    setReplayRange(null);
+    const targetSec = sentence.startMs / 1000;
+    audio.currentTime = targetSec;
     audio.playbackRate = speed;
+    setCurrentSec(targetSec);
+    currentSecRef.current = targetSec;
+    setLoopSentenceId(enableLoop ? sentence.id : null);
     audio
       .play()
       .then(() => setIsPlaying(true))
       .catch(() => {});
   };
 
-  const replayEvidence = (sentenceIds: string[]) => {
-    setHighlightedSentenceIds(sentenceIds);
-    if (!hasSentenceTimestamps || sentenceIds.length === 0) return;
-    const target = allSentences.find((s) => s.id === sentenceIds[0]);
-    if (target && target.startMs !== undefined) {
-      // Reveal if masked so user can study the evidence sentence
-      setPeekedIds((prev) => ({ ...prev, [target.id]: true }));
-      playSentence(target, false);
+  const scrollToSentence = (sentenceId: string) => {
+    const el = sentenceRefs.current[sentenceId];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
+  /**
+   * 3-level Precision Replay:
+   * - "answer": jump to exact answerSentenceIds range (optional loop)
+   * - "context": jump to contextSentenceIds range (answer + surrounding sentences)
+   */
+  const handleReplaySentences = useCallback(
+    (sentenceIds: string[], tier: "answer" | "context", loop: boolean) => {
+      if (sentenceIds.length === 0) return;
+      setBlindMask(false);
+      setHighlightedSentenceIds(sentenceIds);
+      scrollToSentence(sentenceIds[0]);
+
+      const timed = sentenceIds
+        .map((id) => allSentences.find((s) => s.id === id))
+        .filter(
+          (s): s is Sentence =>
+            Boolean(s) && s!.startMs !== undefined && s!.endMs !== undefined
+        );
+
+      const audio = audioRef.current;
+      if (!audio || timed.length === 0) return;
+
+      const minStartSec = Math.min(...timed.map((s) => s.startMs! / 1000));
+      const maxEndSec = Math.max(...timed.map((s) => s.endMs! / 1000));
+
+      setLoopSentenceId(null);
+      setReplayRange({
+        startSec: minStartSec,
+        endSec: Math.max(minStartSec + 0.5, maxEndSec + 0.15),
+        loop,
+        label: tier === "answer" ? "答案句" : "答案范围（含上下文）",
+        sentenceIds,
+      });
+
+      audio.currentTime = minStartSec;
+      audio.playbackRate = speed;
+      setCurrentSec(minStartSec);
+      currentSecRef.current = minStartSec;
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          setAudioError(null);
+        })
+        .catch(() => {});
+    },
+    [allSentences, speed]
+  );
+
+  /**
+   * Tier 3 Replay: Stem replay via Web Speech API (en-US) fallback when no stem audio timestamp exists.
+   */
+  const handleReplayStem = useCallback((question: ObjectiveQuestion) => {
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
+
+    const speakText =
+      question.prompt?.trim() ||
+      `Question ${question.number}. Please choose the best answer from the four options.`;
+
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(speakText);
+      utter.lang = "en-US";
+      utter.rate = 0.96;
+      utter.onstart = () =>
+        setStemSpeakingNotice(`正在朗读第 ${question.number} 题题干（en-US）...`);
+      utter.onend = () => setStemSpeakingNotice(null);
+      utter.onerror = () => setStemSpeakingNotice(null);
+      window.speechSynthesis.speak(utter);
+    } else {
+      setStemSpeakingNotice("当前浏览器不支持语音合成朗读题干。");
+      setTimeout(() => setStemSpeakingNotice(null), 2500);
+    }
+  }, []);
+
   const handleSetPointA = () => {
-    const abs = sliceStartSec + relativeSec;
-    setPointA(abs);
-    if (pointB !== null && pointB <= abs) {
+    setPointA(currentSec);
+    if (pointB !== null && pointB <= currentSec) {
       setPointB(null);
       setAbLoopActive(false);
     }
   };
 
   const handleSetPointB = () => {
-    const abs = sliceStartSec + relativeSec;
-    if (pointA === null) {
-      setPointA(sliceStartSec);
-    }
-    const effectiveA = pointA ?? sliceStartSec;
-    if (abs > effectiveA + 0.3) {
-      setPointB(abs);
-      setAbLoopActive(true);
-      if (audioRef.current) {
-        audioRef.current.currentTime = effectiveA;
+    const a = pointA ?? sliceStartSec;
+    if (currentSec <= a + 0.3) return;
+    setPointA(a);
+    setPointB(currentSec);
+    setAbLoopActive(true);
+    if (audioRef.current) {
+      audioRef.current.currentTime = a;
+      if (!isPlaying) {
         audioRef.current
           .play()
           .then(() => setIsPlaying(true))
@@ -358,16 +592,19 @@ export function ListeningPlayer({
     setAbLoopActive(false);
   };
 
-  const allowWordLookup = !isExamMode || isReview;
-  const hideScriptCompletely = hasAudio && isExamMode && !isReview;
-
   const pointAPercent =
     pointA !== null
-      ? Math.max(0, Math.min(100, ((pointA - sliceStartSec) / unitDurationSec) * 100))
+      ? Math.max(
+          0,
+          Math.min(100, ((pointA - sliceStartSec) / unitDurationSec) * 100)
+        )
       : null;
   const pointBPercent =
     pointB !== null
-      ? Math.max(0, Math.min(100, ((pointB - sliceStartSec) / unitDurationSec) * 100))
+      ? Math.max(
+          0,
+          Math.min(100, ((pointB - sliceStartSec) / unitDurationSec) * 100)
+        )
       : null;
 
   return (
@@ -385,8 +622,10 @@ export function ListeningPlayer({
               setTotalDurationSec(el.duration);
             }
             el.playbackRate = speed;
-            if (sliceStartSec > 0) {
-              el.currentTime = sliceStartSec;
+            const restoreTarget = resolveRestoredTime(currentSecRef.current);
+            if (restoreTarget > 0) {
+              el.currentTime = restoreTarget;
+              setCurrentSec(restoreTarget);
             }
             setAudioError(null);
           }}
@@ -400,6 +639,7 @@ export function ListeningPlayer({
           onEnded={() => {
             setIsPlaying(false);
             setCurrentSec(sliceStartSec);
+            currentSecRef.current = sliceStartSec;
           }}
           onError={() => {
             setIsPlaying(false);
@@ -408,7 +648,7 @@ export function ListeningPlayer({
         />
       )}
 
-      {/* Audio Control Bar (sticky so controls stay reachable while scrolling questions) */}
+      {/* Audio Control Bar (sticky so controls stay reachable while scrolling) */}
       <section className="sticky top-14 z-20 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-3.5 shadow-sm backdrop-blur sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -440,11 +680,6 @@ export function ListeningPlayer({
                     整卷连续音轨 · 切篇不断播
                   </span>
                 )}
-                {hasAudio && isStandaloneUnitAudio && (
-                  <span className="rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
-                    {audioFile}
-                  </span>
-                )}
               </div>
               <h2 className="text-base font-bold text-[var(--ink)]">
                 {unit.title}
@@ -473,7 +708,7 @@ export function ListeningPlayer({
               </div>
             )}
 
-            {hasAudio && !hideScriptCompletely && (
+            {hasAudio && !hideScriptCompletely && !isReadingOnly && (
               <button
                 type="button"
                 onClick={() => {
@@ -500,14 +735,14 @@ export function ListeningPlayer({
               </button>
             )}
 
-            {isReview && hasAnyZh && (
+            {allowShowZh && hasAnyZh && (
               <button
                 type="button"
                 onClick={() => setShowZh((v) => !v)}
                 className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                   showZh
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 <Languages className="h-3.5 w-3.5" />
@@ -519,11 +754,7 @@ export function ListeningPlayer({
 
         {!hasAudio && (
           <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-900">
-            暂无音频，仅显示原文/题目。后续将 MP3 放入{" "}
-            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px]">
-              content/papers/{paperId}/
-            </code>{" "}
-            并在对应单元补上 <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px]">audioFile</code> 即可启用播放。
+            暂无音频，仅显示原文与题目。
           </div>
         )}
 
@@ -533,149 +764,216 @@ export function ListeningPlayer({
           </div>
         )}
 
+        {stemSpeakingNotice && (
+          <div className="mt-2.5 flex items-center justify-between rounded-lg bg-sky-50 px-3 py-1.5 text-xs text-sky-900">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Volume2 className="h-3.5 w-3.5" />
+              {stemSpeakingNotice}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== "undefined" && "speechSynthesis" in window) {
+                  window.speechSynthesis.cancel();
+                }
+                setStemSpeakingNotice(null);
+              }}
+              className="font-semibold underline"
+            >
+              停止朗读
+            </button>
+          </div>
+        )}
+
         {/* Transport & Progress Bar */}
         {hasAudio && (
           <>
             <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => nudgeSec(-5)}
-              className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-              title="后退 5 秒"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={togglePlay}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-white shadow-xs transition hover:brightness-95"
-              aria-label={isPlaying ? "暂停" : "播放"}
-            >
-              {isPlaying ? (
-                <Pause className="h-4 w-4" />
-              ) : (
-                <Play className="h-4 w-4 translate-x-[1px]" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => nudgeSec(5)}
-              className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-              title="快进 5 秒"
-            >
-              <RotateCw className="h-4 w-4" />
-            </button>
-          </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => nudgeSec(-5)}
+                  className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                  title="后退 5 秒"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-white shadow-xs transition hover:brightness-95"
+                  aria-label={isPlaying ? "暂停" : "播放"}
+                >
+                  {isPlaying ? (
+                    <Pause className="h-4 w-4" />
+                  ) : (
+                    <Play className="h-4 w-4 translate-x-[1px]" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nudgeSec(5)}
+                  className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                  title="快进 5 秒"
+                >
+                  <RotateCw className="h-4 w-4" />
+                </button>
+              </div>
 
-          {/* Scrubber with optional A-B visual range */}
-          <div className="relative flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
-            <span className="w-10 text-right font-mono text-xs text-[var(--ink-muted)]">
-              {formatSec(relativeSec)}
-            </span>
-            <div className="relative flex-1">
-              {!hasSentenceTimestamps &&
-                pointAPercent !== null &&
-                pointBPercent !== null && (
-                  <div
-                    className="pointer-events-none absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-[var(--accent)]/35"
-                    style={{
-                      left: `${pointAPercent}%`,
-                      width: `${Math.max(1, pointBPercent - pointAPercent)}%`,
-                    }}
+              {/* Scrubber with optional A-B visual range */}
+              <div className="relative flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
+                <span className="w-10 text-right font-mono text-xs text-[var(--ink-muted)]">
+                  {formatSec(relativeSec)}
+                </span>
+                <div className="relative flex-1">
+                  {!hasSentenceTimestamps &&
+                    pointAPercent !== null &&
+                    pointBPercent !== null && (
+                      <div
+                        className="pointer-events-none absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-[var(--accent)]/35"
+                        style={{
+                          left: `${pointAPercent}%`,
+                          width: `${Math.max(1, pointBPercent - pointAPercent)}%`,
+                        }}
+                      />
+                    )}
+                  <input
+                    type="range"
+                    min={0}
+                    max={unitDurationSec}
+                    step={0.1}
+                    value={relativeSec}
+                    onChange={(e) => seekRelativeToUnit(Number(e.target.value))}
+                    className="relative z-10 w-full cursor-pointer accent-[var(--accent)]"
+                    aria-label="音频进度条"
                   />
-                )}
-              <input
-                type="range"
-                min={0}
-                max={unitDurationSec}
-                step={0.1}
-                value={relativeSec}
-                onChange={(e) => seekRelativeToUnit(Number(e.target.value))}
-                className="relative z-10 w-full accent-[var(--accent)] cursor-pointer"
-                aria-label="音频进度条"
-              />
+                </div>
+                <span className="w-11 font-mono text-xs text-[var(--ink-muted)]">
+                  {durationReady ? formatSec(unitDurationSec) : "--:--"}
+                </span>
+              </div>
             </div>
-            <span className="w-11 font-mono text-xs text-[var(--ink-muted)]">
-              {durationReady ? formatSec(unitDurationSec) : "--:--"}
-            </span>
-          </div>
-        </div>
 
-        {/* Mode-specific secondary bar: Sentence loop indicator OR Manual A-B Loop controls */}
-        {hasSentenceTimestamps ? (
-          loopSentenceId && (
-            <div className="mt-3 flex items-center justify-between rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs text-[var(--accent)]">
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <Repeat1 className="h-3.5 w-3.5" />
-                正在单句循环精听（点击右侧取消）
-              </span>
-              <button
-                type="button"
-                onClick={() => setLoopSentenceId(null)}
-                className="font-semibold underline"
-              >
-                取消单句循环
-              </button>
-            </div>
-          )
-        ) : (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-amber-900">
-                手动 A-B 复读：
-              </span>
-              <button
-                type="button"
-                onClick={handleSetPointA}
-                className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
-              >
-                设 A 点{pointA !== null ? ` (${formatSec(pointA - sliceStartSec)})` : ""}
-              </button>
-              <button
-                type="button"
-                onClick={handleSetPointB}
-                className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
-              >
-                设 B 点{pointB !== null ? ` (${formatSec(pointB - sliceStartSec)})` : ""}
-              </button>
-              {pointA !== null && pointB !== null && (
-                <>
+            {/* Active 3-Level Replay Banner */}
+            {replayRange && (
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-950 ring-1 ring-amber-200">
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <Crosshair className="h-3.5 w-3.5 text-amber-700" />
+                  <span>
+                    正在精准回听「{replayRange.label}」
+                    {replayRange.loop ? "（循环中）" : ""}
+                  </span>
+                </span>
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setAbLoopActive((v) => !v)}
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
-                      abLoopActive
-                        ? "bg-[var(--accent)] text-white"
-                        : "border border-amber-300 bg-white text-amber-950"
-                    }`}
+                    onClick={() =>
+                      setReplayRange((prev) =>
+                        prev ? { ...prev, loop: !prev.loop } : null
+                      )
+                    }
+                    className="inline-flex items-center gap-1 font-semibold text-amber-800 underline"
                   >
-                    <Repeat className="h-3.5 w-3.5" />
-                    <span>{abLoopActive ? "A-B 循环中" : "开启 A-B 循环"}</span>
+                    <Repeat className="h-3 w-3" />
+                    <span>{replayRange.loop ? "关闭循环" : "开启循环"}</span>
                   </button>
                   <button
                     type="button"
-                    onClick={clearAbLoop}
-                    className="text-amber-800 underline hover:text-amber-950"
+                    onClick={() => setReplayRange(null)}
+                    className="font-semibold underline"
                   >
-                    清除
+                    退出回听
                   </button>
-                </>
-              )}
-            </div>
-            <span className="text-[11px] text-amber-800">
-              播放到想反复听的起点按「设 A 点」，终点按「设 B 点」即自动循环
-            </span>
-          </div>
-        )}
+                </div>
+              </div>
+            )}
+
+            {/* Mode-specific secondary bar: Sentence loop OR Manual A-B Loop */}
+            {hasSentenceTimestamps ? (
+              loopSentenceId && (
+                <div className="mt-2.5 flex items-center justify-between rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs text-[var(--accent)]">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <Repeat1 className="h-3.5 w-3.5" />
+                    正在单句循环精听（点击右侧取消）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLoopSentenceId(null)}
+                    className="font-semibold underline"
+                  >
+                    取消单句循环
+                  </button>
+                </div>
+              )
+            ) : (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold text-amber-900">
+                    手动 A-B 复读：
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleSetPointA}
+                    className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
+                  >
+                    设 A 点
+                    {pointA !== null
+                      ? ` (${formatSec(pointA - sliceStartSec)})`
+                      : ""}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSetPointB}
+                    className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
+                  >
+                    设 B 点
+                    {pointB !== null
+                      ? ` (${formatSec(pointB - sliceStartSec)})`
+                      : ""}
+                  </button>
+                  {pointA !== null && pointB !== null && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setAbLoopActive((v) => !v)}
+                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
+                          abLoopActive
+                            ? "bg-[var(--accent)] text-white"
+                            : "border border-amber-300 bg-white text-amber-950"
+                        }`}
+                      >
+                        <Repeat className="h-3.5 w-3.5" />
+                        <span>{abLoopActive ? "A-B 循环中" : "开启 A-B 循环"}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={clearAbLoop}
+                        className="text-amber-800 underline hover:text-amber-950"
+                      >
+                        清除
+                      </button>
+                    </>
+                  )}
+                </div>
+                <span className="text-[11px] text-amber-800">
+                  播放到起点按「设 A 点」，终点按「设 B 点」即自动循环
+                </span>
+              </div>
+            )}
           </>
         )}
       </section>
 
-      {/* Split Workspace: Transcript (left) + Questions (right) */}
+      {/* Split Workspace: Transcript (left) + Questions / Analysis Panel (right) */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left: Transcript */}
-        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-7 lg:max-h-[calc(100vh-20rem)] lg:overflow-y-auto">
+        <section
+          className={`rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs ${
+            isReadingOnly
+              ? "lg:col-span-12"
+              : "lg:col-span-6 lg:max-h-[calc(100vh-19rem)] lg:overflow-y-auto"
+          }`}
+        >
           {unit.directions && (
             <p className="mb-4 rounded-xl bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-xs italic text-[var(--ink-muted)]">
               {unit.directions}
@@ -686,10 +984,12 @@ export function ListeningPlayer({
             <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-6 py-16 text-center">
               <EyeOff className="h-8 w-8 text-[var(--ink-muted)]" />
               <p className="mt-3 text-sm font-semibold text-[var(--ink)]">
-                考试模式已隐藏听力原文
+                {studyMode === "wrong"
+                  ? "错题重考模式已强制盲听"
+                  : "考试模式已隐藏听力原文"}
               </p>
               <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                交卷进入复盘态后，将自动展示完整听力原文、中文译文与定位句回听。
+                提交后将自动恢复完整听力原文、中文译文、深度精析与三级精准回听。
               </p>
             </div>
           ) : (
@@ -711,51 +1011,59 @@ export function ListeningPlayer({
                   sentence.id
                 );
                 const isMasked = blindMask && !peekedIds[sentence.id];
+                const zhText =
+                  sentence.zh ||
+                  unitAnalysis?.sentenceTranslations?.[sentence.id] ||
+                  "";
 
                 return (
                   <div
                     key={sentence.id}
+                    ref={(el) => {
+                      sentenceRefs.current[sentence.id] = el;
+                    }}
                     className={`rounded-xl border p-3 transition ${
                       isHighlighted
-                        ? "border-amber-400 bg-amber-50/80"
+                        ? "border-amber-400 bg-amber-50/80 ring-1 ring-amber-300"
                         : isActive
                           ? "border-[var(--accent)]/60 bg-[var(--accent-soft)]/60"
                           : "border-[var(--paper-border)] bg-[var(--paper-bg)]/50"
                     }`}
                   >
                     <div className="flex items-start gap-2.5">
-                      {hasSentenceTimestamps && sentence.startMs !== undefined && (
-                        <div className="mt-0.5 flex shrink-0 items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => playSentence(sentence, false)}
-                            className={`rounded-md p-1.5 transition ${
-                              isActive
-                                ? "bg-[var(--accent)] text-white"
-                                : "bg-white text-[var(--ink-muted)] ring-1 ring-[var(--paper-border)] hover:text-[var(--accent)]"
-                            }`}
-                            title={`跳转到 ${formatSec(sentence.startMs / 1000 - sliceStartSec)}`}
-                          >
-                            <Play className="h-3 w-3" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              isLooping
-                                ? setLoopSentenceId(null)
-                                : playSentence(sentence, true)
-                            }
-                            className={`rounded-md p-1.5 transition ${
-                              isLooping
-                                ? "bg-[var(--accent)] text-white"
-                                : "bg-white text-[var(--ink-muted)] ring-1 ring-[var(--paper-border)] hover:text-[var(--accent)]"
-                            }`}
-                            title={isLooping ? "取消单句循环" : "单句循环精听"}
-                          >
-                            <Repeat1 className="h-3 w-3" />
-                          </button>
-                        </div>
-                      )}
+                      {hasSentenceTimestamps &&
+                        sentence.startMs !== undefined && (
+                          <div className="mt-0.5 flex shrink-0 items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => playSentence(sentence, false)}
+                              className={`rounded-md p-1.5 transition ${
+                                isActive
+                                  ? "bg-[var(--accent)] text-white"
+                                  : "bg-white text-[var(--ink-muted)] ring-1 ring-[var(--paper-border)] hover:text-[var(--accent)]"
+                              }`}
+                              title={`跳转到 ${formatSec(sentence.startMs / 1000 - sliceStartSec)}`}
+                            >
+                              <Play className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                isLooping
+                                  ? setLoopSentenceId(null)
+                                  : playSentence(sentence, true)
+                              }
+                              className={`rounded-md p-1.5 transition ${
+                                isLooping
+                                  ? "bg-[var(--accent)] text-white"
+                                  : "bg-white text-[var(--ink-muted)] ring-1 ring-[var(--paper-border)] hover:text-[var(--accent)]"
+                              }`}
+                              title={isLooping ? "取消单句循环" : "单句循环精听"}
+                            >
+                              <Repeat1 className="h-3 w-3" />
+                            </button>
+                          </div>
+                        )}
 
                       <div className="min-w-0 flex-1">
                         {isMasked ? (
@@ -791,9 +1099,9 @@ export function ListeningPlayer({
                                 onWordClick={onWordClick}
                               />
                             </p>
-                            {isReview && showZh && sentence.zh && (
+                            {allowShowZh && showZh && zhText && (
                               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                                {sentence.zh}
+                                {zhText}
                               </p>
                             )}
                           </>
@@ -807,190 +1115,277 @@ export function ListeningPlayer({
           )}
         </section>
 
-        {/* Right: Listening Questions */}
-        <section className="space-y-4 lg:col-span-5 lg:max-h-[calc(100vh-20rem)] lg:overflow-y-auto lg:pr-1">
-          <div className="flex items-center justify-between rounded-xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-[11px] text-[var(--ink-muted)]">
-            <span>点击选答案 · 右键或点右侧划线图标可排除干扰项</span>
-            <span className="font-semibold text-[var(--ink)]">
-              共 {unit.questions.length} 题
-            </span>
-          </div>
+        {/* Right: Questions & Deep Analysis Panel (hidden in Reading Mode) */}
+        {!isReadingOnly && (
+          <section className="space-y-3 lg:col-span-6 lg:max-h-[calc(100vh-19rem)] lg:overflow-y-auto lg:pr-1">
+            {/* Segmented Switcher between 题目作答 & 本篇解析 when both are unlocked */}
+            {canShowAnalysisPanel && !isAnalysisMode && (
+              <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1 text-xs shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setRightPaneView("questions")}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold transition ${
+                    rightPaneView === "questions"
+                      ? "bg-[var(--ink)] text-white"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  <ClipboardList className="h-3.5 w-3.5" />
+                  <span>
+                    {studyMode === "wrong"
+                      ? `错题重考 (${questionsToRender.length}题)`
+                      : `题目作答 (${questionsToRender.length}题)`}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRightPaneView("analysis")}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold transition ${
+                    rightPaneView === "analysis"
+                      ? "bg-[var(--accent)] text-white"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  <BookOpenCheck className="h-3.5 w-3.5" />
+                  <span>本篇深度精析</span>
+                </button>
+              </div>
+            )}
 
-          {unit.questions.map((q) => {
-            const selected = answers[q.id] ?? "";
-            const elimList = eliminated[q.id] ?? [];
-            const isCorrect = selected === q.answer;
-            const isFocused = focusedQuestionId === q.id;
-
-            return (
-              <div
-                key={q.id}
-                ref={(el) => {
-                  questionRefs.current[q.id] = el;
-                }}
-                onClick={() => onFocusQuestion(q.id)}
-                className={`rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition ${
-                  isFocused
-                    ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/15"
-                    : "border-[var(--paper-border)]"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-start gap-2">
-                    <span
-                      className={`mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold ${
-                        isReview
-                          ? isCorrect
-                            ? "bg-[var(--correct-soft)] text-[var(--correct)]"
-                            : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
-                          : selected
-                            ? "bg-[var(--accent)] text-white"
-                            : "bg-[var(--paper-subtle)] text-[var(--ink)]"
-                      }`}
-                    >
-                      {q.number}
-                    </span>
-                    <div>
-                      {q.prompt && (
-                        <p className="text-sm font-medium leading-snug text-[var(--ink)]">
-                          <TokenizedText
-                            text={q.prompt}
-                            allowWordLookup={allowWordLookup}
-                            onWordClick={onWordClick}
-                          />
-                        </p>
-                      )}
-                      {isReview && q.promptZh && (
-                        <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                          {q.promptZh}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {isReview && (
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      {isCorrect ? (
-                        <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
-                      ) : (
-                        <XCircle className="h-4 w-4 text-[var(--wrong)]" />
-                      )}
-                      {(q.evidenceSentenceIds?.length ?? 0) > 0 && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            replayEvidence(q.evidenceSentenceIds ?? []);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
-                        >
-                          <Crosshair className="h-3 w-3" />
-                          {hasSentenceTimestamps ? "回听定位句" : "高亮定位句"}
-                        </button>
-                      )}
-                    </div>
-                  )}
+            {/* Deep Analysis Panel */}
+            {canShowAnalysisPanel &&
+            (isAnalysisMode || rightPaneView === "analysis") ? (
+              <ListeningAnalysisPanel
+                paperId={paperId}
+                unit={unit}
+                allSentences={allSentences}
+                hasSentenceTimestamps={hasSentenceTimestamps}
+                focusedQuestionId={focusedQuestionId}
+                paperAttempts={paperAttempts}
+                allowWordLookup={allowWordLookup}
+                onFocusQuestion={onFocusQuestion}
+                onWordClick={onWordClick}
+                onReplaySentences={handleReplaySentences}
+                onReplayStem={handleReplayStem}
+                onAnalysisLoaded={setUnitAnalysis}
+              />
+            ) : (
+              /* Interactive Question Cards (study / exam / wrong) */
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between rounded-xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-[11px] text-[var(--ink-muted)]">
+                  <span>
+                    {studyMode === "wrong"
+                      ? "错题重考：仅列出本篇未解决错题，提交做对后自动标为已攻克"
+                      : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
+                  </span>
+                  <span className="shrink-0 font-semibold text-[var(--ink)]">
+                    共 {questionsToRender.length} 题
+                  </span>
                 </div>
 
-                {q.options && (
-                  <div className="mt-3 space-y-2">
-                    {q.options.map((opt) => {
-                      const isPicked = selected === opt.key;
-                      const isElim = elimList.includes(opt.key);
-                      const isRightOpt = opt.key === q.answer;
+                {questionsToRender.map((q) => {
+                  const selected = answers[q.id] ?? "";
+                  const elimList = eliminated[q.id] ?? [];
+                  const isCorrect = selected === q.answer;
+                  const isFocused = focusedQuestionId === q.id;
+                  const showPerQReview =
+                    canShowAnswersMarks ||
+                    (studyMode === "study" && unitSubmitted);
+                  const aiEvIds =
+                    unitAnalysis?.questions.find(
+                      (item) => item.questionId === q.id
+                    )?.location.answerSentenceIds ?? [];
+                  const evIds =
+                    aiEvIds.length > 0 ? aiEvIds : q.evidenceSentenceIds ?? [];
 
-                      let btnCls =
-                        "border-[var(--paper-border)] bg-[var(--paper-bg)] hover:border-[var(--accent)]/50";
-                      if (isReview) {
-                        if (isRightOpt) {
-                          btnCls =
-                            "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]";
-                        } else if (isPicked && !isRightOpt) {
-                          btnCls =
-                            "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)]";
-                        }
-                      } else if (isPicked) {
-                        btnCls =
-                          "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]";
-                      }
-
-                      return (
-                        <div
-                          key={opt.key}
-                          onContextMenu={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            if (!isReview) onToggleEliminate(q.id, opt.key);
-                          }}
-                          className={`flex w-full items-stretch rounded-xl border transition ${btnCls}`}
-                        >
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (!isReview) onSelectAnswer(q.id, opt.key);
-                            }}
-                            className={`flex flex-1 items-start gap-2.5 px-3 py-2 text-left text-xs ${
-                              isElim && !isReview ? "opacity-45 line-through" : ""
+                  return (
+                    <div
+                      key={q.id}
+                      ref={(el) => {
+                        questionRefs.current[q.id] = el;
+                      }}
+                      onClick={() => onFocusQuestion(q.id)}
+                      className={`rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition ${
+                        isFocused
+                          ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/15"
+                          : "border-[var(--paper-border)]"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2">
+                          <span
+                            className={`mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold ${
+                              showPerQReview
+                                ? isCorrect
+                                  ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                                  : "bg-[var(--wrong-soft)] text-[var(--wrong)]"
+                                : selected
+                                  ? "bg-[var(--accent)] text-white"
+                                  : "bg-[var(--paper-subtle)] text-[var(--ink)]"
                             }`}
                           >
-                            <span
-                              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-                                isPicked
-                                  ? "bg-[var(--accent)] text-white"
-                                  : "bg-white text-[var(--ink)] ring-1 ring-[var(--paper-border)]"
-                              }`}
-                            >
-                              {opt.key}
-                            </span>
-                            <span className="flex-1 leading-relaxed">
-                              <span className="block font-reading text-[13px]">
-                                {opt.text}
-                              </span>
-                              {isReview && opt.zh && (
-                                <span className="mt-0.5 block text-[11px] text-[var(--ink-muted)]">
-                                  {opt.zh}
-                                </span>
-                              )}
-                            </span>
-                          </button>
-                          {!isReview && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onToggleEliminate(q.id, opt.key);
-                              }}
-                              className={`flex shrink-0 items-center justify-center border-l border-[var(--paper-border)]/70 px-2.5 transition ${
-                                isElim
-                                  ? "text-[var(--wrong)]"
-                                  : "text-[var(--ink-muted)]/60 hover:text-[var(--ink)]"
-                              }`}
-                              title={isElim ? "取消划掉排除" : "划掉排除此选项"}
-                              aria-label={isElim ? "取消划掉排除" : "划掉排除此选项"}
-                            >
-                              <Strikethrough className="h-3.5 w-3.5" />
-                            </button>
-                          )}
+                            {q.number}
+                          </span>
+                          <div>
+                            {q.prompt && (
+                              <p className="text-sm font-medium leading-snug text-[var(--ink)]">
+                                <TokenizedText
+                                  text={q.prompt}
+                                  allowWordLookup={allowWordLookup}
+                                  onWordClick={onWordClick}
+                                />
+                              </p>
+                            )}
+                            {allowShowZh && showZh && q.promptZh && (
+                              <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                                {q.promptZh}
+                              </p>
+                            )}
+                          </div>
                         </div>
-                      );
-                    })}
-                  </div>
-                )}
 
-                {isReview && (
-                  <AiExplainBox
-                    paperId={paperId}
-                    unitId={unit.id}
-                    questionId={q.id}
-                    userAnswer={selected || undefined}
-                    staticExplanation={q.explanation}
-                  />
-                )}
+                        {(showPerQReview || studyMode === "study") && (
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {showPerQReview &&
+                              (isCorrect ? (
+                                <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
+                              ) : (
+                                <XCircle className="h-4 w-4 text-[var(--wrong)]" />
+                              ))}
+                            {evIds.length > 0 &&
+                              (showPerQReview || studyMode === "study") && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleReplaySentences(
+                                      evIds,
+                                      "answer",
+                                      false
+                                    );
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                                >
+                                  <Crosshair className="h-3 w-3" />
+                                  {hasSentenceTimestamps
+                                    ? "回听定位句"
+                                    : "高亮定位句"}
+                                </button>
+                              )}
+                          </div>
+                        )}
+                      </div>
+
+                      {q.options && (
+                        <div className="mt-3 space-y-2">
+                          {q.options.map((opt) => {
+                            const isPicked = selected === opt.key;
+                            const isElim = elimList.includes(opt.key);
+                            const isRightOpt = opt.key === q.answer;
+
+                            let btnCls =
+                              "border-[var(--paper-border)] bg-[var(--paper-bg)] hover:border-[var(--accent)]/50";
+                            if (showPerQReview) {
+                              if (isRightOpt) {
+                                btnCls =
+                                  "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]";
+                              } else if (isPicked && !isRightOpt) {
+                                btnCls =
+                                  "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)]";
+                              }
+                            } else if (isPicked) {
+                              btnCls =
+                                "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]";
+                            }
+
+                            return (
+                              <div
+                                key={opt.key}
+                                onContextMenu={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  if (canInteractAnswer)
+                                    onToggleEliminate(q.id, opt.key);
+                                }}
+                                className={`flex w-full items-stretch rounded-xl border transition ${btnCls}`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (canInteractAnswer)
+                                      onSelectAnswer(q.id, opt.key);
+                                  }}
+                                  className={`flex flex-1 items-start gap-2.5 px-3 py-2 text-left text-xs ${
+                                    isElim && canInteractAnswer
+                                      ? "opacity-45 line-through"
+                                      : ""
+                                  }`}
+                                >
+                                  <span
+                                    className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                                      isPicked
+                                        ? "bg-[var(--accent)] text-white"
+                                        : "bg-white text-[var(--ink)] ring-1 ring-[var(--paper-border)]"
+                                    }`}
+                                  >
+                                    {opt.key}
+                                  </span>
+                                  <span className="flex-1 leading-relaxed">
+                                    <span className="block font-reading text-[13px]">
+                                      {opt.text}
+                                    </span>
+                                    {allowShowZh && showZh && opt.zh && (
+                                      <span className="mt-0.5 block text-[11px] text-[var(--ink-muted)]">
+                                        {opt.zh}
+                                      </span>
+                                    )}
+                                  </span>
+                                </button>
+                                {canInteractAnswer && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      onToggleEliminate(q.id, opt.key);
+                                    }}
+                                    className={`flex shrink-0 items-center justify-center border-l border-[var(--paper-border)]/70 px-2.5 transition ${
+                                      isElim
+                                        ? "text-[var(--wrong)]"
+                                        : "text-[var(--ink-muted)]/60 hover:text-[var(--ink)]"
+                                    }`}
+                                    title={
+                                      isElim ? "取消划掉排除" : "划掉排除此选项"
+                                    }
+                                    aria-label={
+                                      isElim ? "取消划掉排除" : "划掉排除此选项"
+                                    }
+                                  >
+                                    <Strikethrough className="h-3.5 w-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {(showPerQReview || studyMode === "study") && (
+                        <AiExplainBox
+                          paperId={paperId}
+                          unitId={unit.id}
+                          questionId={q.id}
+                          userAnswer={selected || undefined}
+                          staticExplanation={q.explanation}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </section>
+            )}
+          </section>
+        )}
       </div>
     </div>
   );
