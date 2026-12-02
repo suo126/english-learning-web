@@ -335,6 +335,8 @@ export async function POST(req: Request) {
         "[api/ai/listening-unit-analysis] schema validation failed:",
         valid.error.flatten()
       );
+      const db = await ensureDbReady();
+      await db.delete(aiCache).where(eq(aiCache.cacheKey, cacheKey));
       return NextResponse.json(
         {
           configured: true,
@@ -379,6 +381,8 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.warn("[api/ai/listening-unit-analysis] JSON parse error:", err);
+    const db = await ensureDbReady();
+    await db.delete(aiCache).where(eq(aiCache.cacheKey, cacheKey));
     return NextResponse.json(
       {
         configured: true,
