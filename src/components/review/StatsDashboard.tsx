@@ -6,6 +6,7 @@ import {
   Award,
   BarChart3,
   Clock,
+  Tag,
   Target,
   TrendingUp,
 } from "lucide-react";
@@ -305,6 +306,61 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
           )}
         </section>
       </div>
+
+      {/* Reading Error Tag Distribution */}
+      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
+            <Tag className="h-4 w-4 text-[var(--accent)]" />
+            <span>阅读高频错因分布</span>
+          </h3>
+          <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+            已标注 {stats.totalTaggedReadingWrongs} 道阅读错题
+          </span>
+        </div>
+
+        {stats.readingErrorTagStats.length === 0 ? (
+          <div className="mt-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-4 py-5 text-center text-xs leading-relaxed text-[var(--ink-muted)]">
+            还没有带错因标签的阅读错题。在练习页复盘或错题本里给做错的阅读题点选错因，这里会自动汇总出你的高频错因排行榜。
+          </div>
+        ) : (
+          <div className="mt-4 space-y-3">
+            {stats.readingErrorTagStats.map((t, idx) => {
+              const topCount = stats.readingErrorTagStats[0]?.count ?? 0;
+              const width =
+                topCount > 0 ? Math.max(6, Math.round((t.count / topCount) * 100)) : 0;
+              return (
+                <div key={t.tag}>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="w-5 shrink-0 text-[11px] font-bold text-amber-600">
+                        #{idx + 1}
+                      </span>
+                      <span className="truncate font-semibold text-[var(--ink)]">
+                        {t.tag}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-[11px] text-[var(--ink-muted)]">
+                      <strong className="text-[var(--ink)]">{t.count}</strong> 次
+                      <span className="ml-1.5 text-rose-500">{t.percent}%</span>
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--paper-subtle)]">
+                    <div
+                      className={`h-full rounded-full transition-all ${
+                        idx === 0
+                          ? "bg-gradient-to-r from-rose-500 to-amber-400"
+                          : "bg-gradient-to-r from-rose-400/80 to-amber-300/80"
+                      }`}
+                      style={{ width: `${width}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

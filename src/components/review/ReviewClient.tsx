@@ -20,12 +20,17 @@ import {
   Save,
   Search,
   Sparkles,
+  Tag,
   Trash2,
   Volume2,
   X,
 } from "lucide-react";
 import type { VocabEntryRow, WrongQuestionRow } from "@/lib/db/schema";
 import type { StudyStatsSummary } from "@/lib/scoring/stats";
+import {
+  READING_ERROR_TAGS,
+  parseErrorTags,
+} from "@/lib/knowledge/reading-error-tags";
 import { isVocabDue } from "@/lib/vocab/sm2";
 import { StatsDashboard } from "./StatsDashboard";
 import { VocabStudyPanel, type VocabStudyMode } from "./VocabStudyPanel";
@@ -55,6 +60,8 @@ export function ReviewClient({
     "all"
   );
   const [wrongPaperFilter, setWrongPaperFilter] = useState<string>("all");
+  const [wrongErrorTagFilter, setWrongErrorTagFilter] = useState<string>("all");
+  const [taggingWrongId, setTaggingWrongId] = useState<number | null>(null);
   const [wrongSearch, setWrongSearch] = useState("");
   const [wrongVisibleLimit, setWrongVisibleLimit] = useState(20);
   const [cleaningUnanswered, setCleaningUnanswered] = useState(false);
@@ -124,6 +131,48 @@ export function ReviewClient({
           prev.map((w) => (w.id === item.id ? json.item! : w))
         );
       }
+    }
+  };
+
+  const handleToggleWrongErrorTag = async (
+    item: WrongQuestionRow,
+    tag: string
+  ) => {
+    const current = parseErrorTags(item.errorTags);
+    const nextTags = current.includes(tag)
+      ? current.filter((t) => t !== tag)
+      : [...current, tag];
+
+    // Optimistic local update so the pill responds immediately
+    setWrongs((prev) =>
+      prev.map((w) =>
+        w.id === item.id ? { ...w, errorTags: JSON.stringify(nextTags) } : w
+      )
+    );
+    setTaggingWrongId(item.id);
+    try {
+      const res = await fetch("/api/review/wrong", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id, errorTags: nextTags }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { item: WrongQuestionRow | null };
+        if (json.item) {
+          setWrongs((prev) =>
+            prev.map((w) => (w.id === item.id ? json.item! : w))
+          );
+        }
+      } else {
+        // Revert on failure
+        setWrongs((prev) =>
+          prev.map((w) =>
+            w.id === item.id ? { ...w, errorTags: item.errorTags } : w
+          )
+        );
+      }
+    } finally {
+      setTaggingWrongId(null);
     }
   };
 
@@ -228,19 +277,35 @@ export function ReviewClient({
     [wrongs]
   );
 
+  const wrongErrorTagCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const w of wrongs) {
+      for (const tag of parseErrorTags(w.errorTags)) {
+        counts[tag] = (counts[tag] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }, [wrongs]);
+
   const filteredWrongs = useMemo(() => {
     const q = wrongSearch.trim().toLowerCase();
     return wrongs.filter((w) => {
       if (wrongFilter !== "all" && w.status !== wrongFilter) return false;
       if (wrongPaperFilter !== "all" && w.paperId !== wrongPaperFilter)
         return false;
+      if (
+        wrongErrorTagFilter !== "all" &&
+        !parseErrorTags(w.errorTags).includes(wrongErrorTagFilter)
+      )
+        return false;
       if (q) {
-        const text = `${w.paperTitle} ${w.unitTitle} 第${w.questionNumber}题 ${w.promptSnapshot} ${w.note}`.toLowerCase();
+        const text =
+          `${w.paperTitle} ${w.unitTitle} 第${w.questionNumber}题 ${w.promptSnapshot} ${w.note} ${parseErrorTags(w.errorTags).join(" ")}`.toLowerCase();
         if (!text.includes(q)) return false;
       }
       return true;
     });
-  }, [wrongs, wrongFilter, wrongPaperFilter, wrongSearch]);
+  }, [wrongs, wrongFilter, wrongPaperFilter, wrongErrorTagFilter, wrongSearch]);
 
   const visibleWrongs = filteredWrongs.slice(0, wrongVisibleLimit);
 
@@ -481,6 +546,56 @@ export function ReviewClient({
             </div>
           )}
 
+          {/* Error-tag quick filter pills */}
+          {wrongs.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-2 shadow-xs">
+              <span className="mr-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                <Tag className="h-3 w-3" />
+                <span>错因筛选</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setWrongErrorTagFilter("all");
+                  setWrongVisibleLimit(20);
+                }}
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                  wrongErrorTagFilter === "all"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)]"
+                }`}
+              >
+                全部错因
+              </button>
+              {READING_ERROR_TAGS.map((tag) => {
+                const count = wrongErrorTagCounts[tag] ?? 0;
+                const active = wrongErrorTagFilter === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => {
+                      setWrongErrorTagFilter(active ? "all" : tag);
+                      setWrongVisibleLimit(20);
+                    }}
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                      active
+                        ? "border-rose-300 bg-amber-100 text-rose-700"
+                        : count > 0
+                          ? "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-rose-300 hover:text-rose-600"
+                          : "border-dashed border-[var(--paper-border)] bg-transparent text-[var(--ink-muted)] hover:border-rose-300 hover:text-rose-600"
+                    }`}
+                  >
+                    {tag}
+                    {count > 0 && (
+                      <span className="ml-1 font-semibold opacity-70">{count}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {filteredWrongs.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
               当前筛选下暂无错题记录。去{" "}
@@ -491,7 +606,9 @@ export function ReviewClient({
             </div>
           ) : (
             <>
-              {visibleWrongs.map((item) => (
+              {visibleWrongs.map((item) => {
+                const itemTags = parseErrorTags(item.errorTags);
+                return (
                 <article
                   key={item.id}
                   className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs"
@@ -563,6 +680,33 @@ export function ReviewClient({
                     </div>
                   </div>
 
+                  {/* Quick reading error-tag tagging */}
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--paper-border)] pt-3">
+                    <span className="mr-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                      <Tag className="h-3 w-3" />
+                      <span>错因标注</span>
+                    </span>
+                    {READING_ERROR_TAGS.map((tag) => {
+                      const active = itemTags.includes(tag);
+                      return (
+                        <button
+                          key={tag}
+                          type="button"
+                          disabled={taggingWrongId === item.id}
+                          onClick={() => handleToggleWrongErrorTag(item, tag)}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition disabled:opacity-60 ${
+                            active
+                              ? "border-rose-300 bg-amber-100 text-rose-700"
+                              : "border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-rose-300 hover:text-rose-600"
+                          }`}
+                        >
+                          {active && <Check className="h-3 w-3" />}
+                          <span>{tag}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   {/* Personal Note Editor */}
                   <div className="mt-3 flex flex-col gap-2 border-t border-[var(--paper-border)] pt-3 sm:flex-row">
                     <input
@@ -596,7 +740,8 @@ export function ReviewClient({
                     </button>
                   </div>
                 </article>
-              ))}
+                );
+              })}
 
               {filteredWrongs.length > visibleWrongs.length && (
                 <div className="flex justify-center pt-2">

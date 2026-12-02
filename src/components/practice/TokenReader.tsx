@@ -1,20 +1,43 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  BookOpenCheck,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ClipboardList,
   Crosshair,
+  Eraser,
+  Highlighter,
   Languages,
   MousePointerClick,
+  Network,
+  Pin,
   Strikethrough,
+  Tag,
   X,
   XCircle,
 } from "lucide-react";
+import type {
+  ReadingPolarity,
+  ReadingUnitAnalysis,
+} from "@/lib/ai/reading-analysis-schema";
+import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
 import type { StudyMode } from "@/lib/practice/modes";
-import type { ObjectiveQuestion, ReadingUnit } from "@/lib/schema/paper";
+import type {
+  ObjectiveQuestion,
+  ReadingUnit,
+  Sentence,
+} from "@/lib/schema/paper";
 import { AiExplainBox } from "./AiExplainBox";
+import type { UnitAttemptRecord } from "./ListeningAnalysisPanel";
+import {
+  ReadingAnalysisPanel,
+  type ReadingWrongRecord,
+} from "./ReadingAnalysisPanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface TokenReaderProps {
@@ -26,11 +49,35 @@ interface TokenReaderProps {
   answers: Record<string, string>;
   eliminated: Record<string, string[]>;
   focusedQuestionId: string | null;
+  paperAttempts?: UnitAttemptRecord[];
+  unitWrongs?: ReadingWrongRecord[];
+  readingHighlights?: Record<string, string[]>;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onFocusQuestion: (questionId: string) => void;
+  onToggleReadingHighlight?: (unitId: string, key: string) => void;
+  onClearReadingHighlights?: (unitId: string) => void;
+  onToggleWrongErrorTag?: (questionId: string, tag: string) => void;
 }
+
+const POLARITY_BADGE: Record<
+  Exclude<ReadingPolarity, "neutral">,
+  { label: string; cls: string }
+> = {
+  positive: {
+    label: "正向",
+    cls: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  },
+  negative: {
+    label: "负向/否定",
+    cls: "border-rose-200 bg-rose-50 text-rose-700",
+  },
+  contrast: {
+    label: "转折",
+    cls: "border-amber-200 bg-amber-50 text-amber-800",
+  },
+};
 
 export function TokenReader({
   paperId,
@@ -41,10 +88,16 @@ export function TokenReader({
   answers,
   eliminated,
   focusedQuestionId,
+  paperAttempts = [],
+  unitWrongs = [],
+  readingHighlights,
   onSelectAnswer,
   onToggleEliminate,
   onWordClick,
   onFocusQuestion,
+  onToggleReadingHighlight,
+  onClearReadingHighlights,
+  onToggleWrongErrorTag,
 }: TokenReaderProps) {
   const [showAllZh, setShowAllZh] = useState(false);
   const [openParaZh, setOpenParaZh] = useState<Record<string, boolean>>({});
@@ -55,7 +108,29 @@ export function TokenReader({
   const [quickPickQuestionId, setQuickPickQuestionId] = useState<string | null>(
     null
   );
+
+  // Reading AI Unit Analysis state
+  const [analysis, setAnalysis] = useState<ReadingUnitAnalysis | null>(null);
+  const [analysisLoading, setAnalysisLoading] = useState(false);
+  const [analysisGenerating, setAnalysisGenerating] = useState(false);
+  const [analysisSource, setAnalysisSource] = useState<string | null>(null);
+  const [analysisModel, setAnalysisModel] = useState("");
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [llmConfigured, setLlmConfigured] = useState(true);
+
+  // Passage enhancement controls
+  const [showBackbone, setShowBackbone] = useState(false);
+  const [interactionTool, setInteractionTool] = useState<"lookup" | "highlight">(
+    "lookup"
+  );
+  const [pinnedSentenceId, setPinnedSentenceId] = useState<string | null>(null);
+  const [pinnedExpanded, setPinnedExpanded] = useState(false);
+  const [rightPaneView, setRightPaneView] = useState<"questions" | "analysis">(
+    studyMode === "analysis" ? "analysis" : "questions"
+  );
+
   const sentenceRefs = useRef<Record<string, HTMLSpanElement | null>>({});
+  const paragraphRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const questionsToRender = useMemo(
@@ -78,21 +153,126 @@ export function TokenReader({
   const canInteractAnswer =
     (studyMode === "study" || studyMode === "exam" || studyMode === "wrong") &&
     !unitSubmitted;
+  const canShowAnalysisPanel =
+    studyMode === "analysis" ||
+    studyMode === "study" ||
+    ((studyMode === "exam" || studyMode === "wrong") && unitSubmitted);
   const allowWordLookup = !isStrictBlindExam;
   const allowShowZh = !isStrictBlindExam;
   const showExplainAndLocate = !isReadingOnly && !isStrictBlindExam;
+  const effectiveTool: "lookup" | "highlight" = isStrictBlindExam
+    ? "highlight"
+    : interactionTool;
 
-  // Reset local highlights when switching units
+  // Fetch cached / builtin Reading AI Unit Analysis on mount or unit change (0 LLM cost)
+  useEffect(() => {
+    let cancelled = false;
+    setAnalysisLoading(true);
+    setAnalysisError(null);
+    setAnalysis(null);
+    setAnalysisSource(null);
+    setAnalysisModel("");
+
+    fetch(
+      `/api/ai/reading-unit-analysis?paperId=${encodeURIComponent(paperId)}&unitId=${encodeURIComponent(unit.id)}`
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            configured?: boolean;
+            cached?: boolean;
+            source?: string | null;
+            model?: string;
+            analysis?: ReadingUnitAnalysis | null;
+          } | null
+        ) => {
+          if (cancelled || !data) return;
+          setLlmConfigured(data.configured ?? true);
+          if (data.analysis) {
+            setAnalysis(data.analysis);
+            setAnalysisSource(data.source ?? "ai_cache");
+            setAnalysisModel(data.model ?? "");
+          }
+        }
+      )
+      .catch(() => {
+        // ignore passive preload failure
+      })
+      .finally(() => {
+        if (!cancelled) setAnalysisLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [paperId, unit.id]);
+
+  const handleGenerateAnalysis = useCallback(
+    async (forceRefresh = false) => {
+      setAnalysisGenerating(true);
+      setAnalysisError(null);
+      try {
+        const res = await fetch("/api/ai/reading-unit-analysis", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ paperId, unitId: unit.id, forceRefresh }),
+        });
+        const data = (await res.json()) as {
+          configured?: boolean;
+          source?: string | null;
+          model?: string;
+          analysis?: ReadingUnitAnalysis | null;
+          error?: string;
+        };
+        if (data.configured === false) {
+          setLlmConfigured(false);
+          setAnalysisError(
+            data.error ??
+              "尚未配置 LLM_API_KEY。请在 apps/cet4-studio/.env.local 中配置后重启服务。"
+          );
+          return;
+        }
+        if (!res.ok || !data.analysis) {
+          setAnalysisError(data.error ?? "生成本篇精析失败，请稍后重试。");
+          return;
+        }
+        setAnalysis(data.analysis);
+        setAnalysisSource(data.source ?? "ai_cache");
+        setAnalysisModel(data.model ?? "");
+      } catch {
+        setAnalysisError("网络请求失败，请检查本地服务状态。");
+      } finally {
+        setAnalysisGenerating(false);
+      }
+    },
+    [paperId, unit.id]
+  );
+
+  // Sync right pane view when studyMode or unit changes
+  useEffect(() => {
+    if (studyMode === "analysis") {
+      setRightPaneView("analysis");
+    } else if (studyMode === "exam" || studyMode === "wrong") {
+      setRightPaneView("questions");
+    }
+  }, [studyMode, unit.id]);
+
+  // Reset local highlights & pinned state when switching units
   useEffect(() => {
     setHighlightedSentenceIds([]);
     setOpenParaZh({});
     setQuickPickQuestionId(null);
+    setShowBackbone(false);
+    setPinnedSentenceId(null);
+    setPinnedExpanded(false);
   }, [unit.id]);
 
-  // Clear evidence highlights when entering strict exam / wrong blind mode
+  // Clear evidence highlights and backbone when entering strict exam / wrong blind mode
   useEffect(() => {
     if (isStrictBlindExam) {
       setHighlightedSentenceIds([]);
+      setShowBackbone(false);
     }
   }, [isStrictBlindExam]);
 
@@ -110,6 +290,35 @@ export function TokenReader({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [canInteractAnswer, quickPickQuestionId]);
 
+  const aiEvidenceMap = useMemo(() => {
+    const map = new Map<string, string[]>();
+    if (!analysis) return map;
+    for (const qItem of analysis.questions) {
+      if (qItem.evidenceSentenceIds.length > 0) {
+        map.set(qItem.questionId, qItem.evidenceSentenceIds);
+      }
+    }
+    return map;
+  }, [analysis]);
+
+  const anatomyBySentenceId = useMemo(() => {
+    const map = new Map(
+      (analysis?.sentenceAnatomy ?? []).map((a) => [a.sentenceId, a])
+    );
+    return map;
+  }, [analysis]);
+
+  const hasBackboneAnatomy = (analysis?.sentenceAnatomy.length ?? 0) > 0;
+  const canUseBackbone = !isStrictBlindExam && hasBackboneAnatomy;
+
+  const wrongByQuestionId = useMemo(() => {
+    const map = new Map<string, ReadingWrongRecord>();
+    for (const w of unitWrongs) {
+      map.set(w.questionId, w);
+    }
+    return map;
+  }, [unitWrongs]);
+
   // Auto-scroll to focused question when deep-linked or clicked from answer sheet
   useEffect(() => {
     if (!focusedQuestionId || isReadingOnly) return;
@@ -119,7 +328,9 @@ export function TokenReader({
     }
     if (showExplainAndLocate) {
       const q = questionsToRender.find((item) => item.id === focusedQuestionId);
-      const evIds = q?.evidenceSentenceIds ?? [];
+      const evIds = q
+        ? aiEvidenceMap.get(q.id) ?? q.evidenceSentenceIds ?? []
+        : [];
       if (evIds.length > 0) {
         setHighlightedSentenceIds(evIds);
       }
@@ -129,19 +340,118 @@ export function TokenReader({
     isReadingOnly,
     showExplainAndLocate,
     questionsToRender,
+    aiEvidenceMap,
   ]);
+
+  const jumpToSentences = useCallback(
+    (sentenceIds: string[]) => {
+      if (isStrictBlindExam || sentenceIds.length === 0) return;
+      setHighlightedSentenceIds(sentenceIds);
+      const first = sentenceRefs.current[sentenceIds[0]];
+      if (first) {
+        first.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    },
+    [isStrictBlindExam]
+  );
 
   const locateEvidence = (sentenceIds: string[]) => {
     if (!showExplainAndLocate || sentenceIds.length === 0) return;
-    setHighlightedSentenceIds(sentenceIds);
-    const first = sentenceRefs.current[sentenceIds[0]];
-    if (first) {
-      first.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    jumpToSentences(sentenceIds);
   };
 
-  const hasAnyZh = unit.paragraphs.some((p) =>
-    p.sentences.some((s) => Boolean(s.zh))
+  const handleLocateAndDissect = useCallback(
+    (sentenceIds: string[]) => {
+      if (isStrictBlindExam) return;
+      if (hasBackboneAnatomy) {
+        setShowBackbone(true);
+      }
+      if (sentenceIds.length > 0) {
+        jumpToSentences(sentenceIds);
+      }
+    },
+    [isStrictBlindExam, hasBackboneAnatomy, jumpToSentences]
+  );
+
+  const handleLocateParagraph = useCallback(
+    (paragraphId: string) => {
+      if (isStrictBlindExam) return;
+      const para = unit.paragraphs.find((p) => p.id === paragraphId);
+      if (!para) return;
+      const ids = para.sentences.map((s) => s.id);
+      setHighlightedSentenceIds(ids);
+      const pEl = paragraphRefs.current[paragraphId];
+      if (pEl) {
+        pEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (ids[0]) {
+        sentenceRefs.current[ids[0]]?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+    },
+    [isStrictBlindExam, unit.paragraphs]
+  );
+
+  const handlePinSentence = useCallback(
+    (sentenceId: string) => {
+      setPinnedSentenceId((prev) => (prev === sentenceId ? null : sentenceId));
+      setPinnedExpanded(false);
+      if (!isStrictBlindExam) {
+        setHighlightedSentenceIds((prev) =>
+          prev.includes(sentenceId) ? prev : [sentenceId]
+        );
+      }
+    },
+    [isStrictBlindExam]
+  );
+
+  const getSentenceZh = useCallback(
+    (s: Sentence) =>
+      s.zh || analysis?.sentenceTranslations?.[s.id] || "",
+    [analysis]
+  );
+
+  const hasAnyZh = useMemo(
+    () =>
+      unit.paragraphs.some((p) =>
+        p.sentences.some((s) => Boolean(getSentenceZh(s)))
+      ),
+    [unit.paragraphs, getSentenceZh]
+  );
+
+  const pinnedSentenceInfo = useMemo(() => {
+    if (!pinnedSentenceId) return null;
+    for (let pIdx = 0; pIdx < unit.paragraphs.length; pIdx++) {
+      const para = unit.paragraphs[pIdx];
+      const hit = para.sentences.find((s) => s.id === pinnedSentenceId);
+      if (hit) {
+        return {
+          sentence: hit,
+          paraLabel: para.label ? `${para.label} 段` : `第 ${pIdx + 1} 段`,
+        };
+      }
+    }
+    return null;
+  }, [pinnedSentenceId, unit.paragraphs]);
+
+  // User paper highlights (per unit)
+  const unitHighlightKeys = useMemo(
+    () => readingHighlights?.[unit.id] ?? [],
+    [readingHighlights, unit.id]
+  );
+  const highlightedTokens = useMemo(
+    () => new Set(unitHighlightKeys.filter((k) => k.startsWith("tok:"))),
+    [unitHighlightKeys]
+  );
+  const highlightedUserSentenceIds = useMemo(
+    () =>
+      new Set(
+        unitHighlightKeys
+          .filter((k) => k.startsWith("sent:"))
+          .map((k) => k.slice(5))
+      ),
+    [unitHighlightKeys]
   );
 
   // Map questionNumber -> question for Banked Cloze inline blanks
@@ -251,13 +561,72 @@ export function TokenReader({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
-            {allowWordLookup && (
-              <span className="hidden items-center gap-1 rounded-full bg-[var(--paper-subtle)] px-2.5 py-1 text-[11px] text-[var(--ink-muted)] sm:inline-flex">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Lookup vs Highlighter Segmented Toggle */}
+            <div className="inline-flex items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] p-0.5 text-[11px]">
+              <button
+                type="button"
+                disabled={isStrictBlindExam}
+                onClick={() => setInteractionTool("lookup")}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                  isStrictBlindExam
+                    ? "cursor-not-allowed text-[var(--ink-muted)]/55"
+                    : effectiveTool === "lookup"
+                      ? "bg-[var(--ink)] text-white"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+                title={
+                  isStrictBlindExam
+                    ? "考试模式下禁用查词"
+                    : "点击任意英文单词查词"
+                }
+              >
                 <MousePointerClick className="h-3 w-3" />
-                点击英文单词查词
-              </span>
+                <span>{isStrictBlindExam ? "考试禁查词" : "点词查词"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setInteractionTool("highlight")}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                  effectiveTool === "highlight"
+                    ? "bg-amber-400/90 text-amber-950 font-semibold"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+                title="点击单词或句末标记进行纸面荧光笔划痕"
+              >
+                <Highlighter className="h-3 w-3" />
+                <span>划重点</span>
+              </button>
+            </div>
+
+            {unitHighlightKeys.length > 0 && onClearReadingHighlights && (
+              <button
+                type="button"
+                onClick={() => onClearReadingHighlights(unit.id)}
+                className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                title="清除本篇所有荧光笔划痕"
+              >
+                <Eraser className="h-3 w-3" />
+                <span>清除划痕</span>
+              </button>
             )}
+
+            {canUseBackbone && (
+              <button
+                type="button"
+                onClick={() => setShowBackbone((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                  showBackbone
+                    ? "border-emerald-500 bg-emerald-50 text-emerald-800"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+                title="高亮句子主干（主谓宾与转折词）并淡化修饰语"
+              >
+                <Network className="h-3.5 w-3.5" />
+                <span>显主干</span>
+              </button>
+            )}
+
             {allowShowZh && hasAnyZh && (
               <button
                 type="button"
@@ -275,6 +644,83 @@ export function TokenReader({
           </div>
         </div>
 
+        {/* Backbone Legend Strip */}
+        {canUseBackbone && showBackbone && (
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-[11px]">
+            <span className="font-semibold text-[var(--ink)]">句法扒骨：</span>
+            <span className="rounded bg-sky-100/90 px-1.5 py-0.5 font-semibold text-sky-950">
+              主语
+            </span>
+            <span className="rounded bg-emerald-100/95 px-1.5 py-0.5 font-bold text-emerald-950 underline decoration-emerald-500 decoration-2 underline-offset-2">
+              核心谓语
+            </span>
+            <span className="rounded bg-indigo-100/80 px-1.5 py-0.5 font-medium text-indigo-950">
+              宾语
+            </span>
+            <span className="rounded bg-rose-100 px-1.5 py-0.5 font-bold text-rose-800 ring-1 ring-rose-300/70">
+              转折/否定
+            </span>
+            <span className="text-[var(--ink-muted)]/70 underline decoration-dotted underline-offset-2">
+              修饰淡化
+            </span>
+          </div>
+        )}
+
+        {/* Mobile < lg Sticky Pinned Sentence Card */}
+        {pinnedSentenceInfo && (
+          <div className="sticky top-14 z-30 mb-3 rounded-xl border border-amber-300 bg-amber-50/95 p-3 shadow-md backdrop-blur lg:hidden">
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
+                <Pin className="h-3.5 w-3.5" />
+                <span>已钉住定位句 · {pinnedSentenceInfo.paraLabel}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setPinnedExpanded((v) => !v)}
+                  className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-900"
+                >
+                  {pinnedExpanded ? (
+                    <>
+                      <ChevronUp className="h-3 w-3" />
+                      收起
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="h-3 w-3" />
+                      展开
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPinnedSentenceId(null);
+                    setPinnedExpanded(false);
+                  }}
+                  className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-900 hover:bg-amber-100"
+                  title="取消钉住"
+                >
+                  <X className="h-3 w-3" />
+                  取消钉住
+                </button>
+              </div>
+            </div>
+            <p
+              className={`font-reading text-xs leading-relaxed text-amber-950 ${
+                pinnedExpanded ? "" : "line-clamp-3"
+              }`}
+            >
+              {pinnedSentenceInfo.sentence.en.replace(/\{\{(\d+)\}\}/g, "___")}
+            </p>
+            {allowShowZh && getSentenceZh(pinnedSentenceInfo.sentence) && (
+              <p className="mt-1 border-t border-amber-200/80 pt-1 text-[11px] leading-relaxed text-amber-900/85">
+                {getSentenceZh(pinnedSentenceInfo.sentence)}
+              </p>
+            )}
+          </div>
+        )}
+
         {unit.directions && (
           <p className="mb-5 rounded-xl bg-[var(--paper-subtle)]/70 px-3.5 py-2.5 text-xs italic leading-relaxed text-[var(--ink-muted)]">
             {unit.directions}
@@ -285,10 +731,20 @@ export function TokenReader({
           {unit.paragraphs.map((para) => {
             const paraZhVisible =
               allowShowZh && (showAllZh || openParaZh[para.id]);
-            const hasZh = para.sentences.some((s) => Boolean(s.zh));
+            const paraZhText = para.sentences
+              .map((s) => getSentenceZh(s))
+              .filter(Boolean)
+              .join("");
+            const hasZh = paraZhText.length > 0;
 
             return (
-              <div key={para.id} className="group space-y-2">
+              <div
+                key={para.id}
+                ref={(el) => {
+                  paragraphRefs.current[para.id] = el;
+                }}
+                className="group space-y-2"
+              >
                 <p className="font-reading text-[16px] leading-[1.85] text-[var(--ink)]">
                   {para.label && (
                     <span className="mr-2 inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--ink)] px-1.5 font-sans text-xs font-bold text-white align-middle">
@@ -296,9 +752,22 @@ export function TokenReader({
                     </span>
                   )}
                   {para.sentences.map((sentence, sIdx) => {
-                    const isHighlighted = highlightedSentenceIds.includes(
+                    const isLocateHighlighted = highlightedSentenceIds.includes(
                       sentence.id
                     );
+                    const isUserSentHighlighted =
+                      highlightedUserSentenceIds.has(sentence.id);
+                    const sentenceAnatomy =
+                      anatomyBySentenceId.get(sentence.id) ?? null;
+                    const polarityMeta =
+                      canUseBackbone &&
+                      showBackbone &&
+                      sentenceAnatomy &&
+                      sentenceAnatomy.polarity !== "neutral"
+                        ? POLARITY_BADGE[sentenceAnatomy.polarity]
+                        : null;
+                    const isPinned = pinnedSentenceId === sentence.id;
+
                     return (
                       <span
                         key={sentence.id}
@@ -306,14 +775,36 @@ export function TokenReader({
                           sentenceRefs.current[sentence.id] = el;
                         }}
                         className={`rounded transition-colors duration-300 ${
-                          isHighlighted
+                          isLocateHighlighted
                             ? "bg-amber-200/75 px-1 py-0.5 ring-1 ring-amber-400/70"
-                            : ""
+                            : isUserSentHighlighted
+                              ? "bg-amber-100/85 px-0.5"
+                              : ""
                         }`}
                       >
                         <TokenizedText
                           text={sentence.en}
+                          sentenceId={sentence.id}
                           allowWordLookup={allowWordLookup}
+                          interactionTool={effectiveTool}
+                          highlightedTokens={highlightedTokens}
+                          onToggleTokenHighlight={
+                            onToggleReadingHighlight
+                              ? (tokKey) =>
+                                  onToggleReadingHighlight(unit.id, tokKey)
+                              : undefined
+                          }
+                          anatomy={
+                            !isStrictBlindExam ? sentenceAnatomy : null
+                          }
+                          showBackbone={canUseBackbone && showBackbone}
+                          showReferents={
+                            !isStrictBlindExam &&
+                            Boolean(sentenceAnatomy?.referents.length)
+                          }
+                          onJumpToReferent={(targetId) =>
+                            jumpToSentences([targetId])
+                          }
                           onWordClick={onWordClick}
                           blankResolver={
                             unit.type === "banked_cloze"
@@ -373,6 +864,57 @@ export function TokenReader({
                               : undefined
                           }
                         />
+                        {polarityMeta && (
+                          <span
+                            className={`ml-1 inline-flex items-center rounded border px-1 py-0 font-sans text-[10px] font-semibold align-middle ${polarityMeta.cls}`}
+                            title={
+                              sentenceAnatomy?.polarityNote || polarityMeta.label
+                            }
+                          >
+                            {polarityMeta.label}
+                          </span>
+                        )}
+                        {effectiveTool === "highlight" &&
+                          onToggleReadingHighlight && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleReadingHighlight(
+                                  unit.id,
+                                  `sent:${sentence.id}`
+                                );
+                              }}
+                              className={`ml-1 inline-flex items-center rounded px-1 py-0.5 font-sans text-[10px] align-middle transition ${
+                                isUserSentHighlighted
+                                  ? "bg-amber-300/90 text-amber-950 font-semibold"
+                                  : "text-[var(--ink-muted)]/60 hover:bg-amber-100 hover:text-amber-900"
+                              }`}
+                              title={
+                                isUserSentHighlighted
+                                  ? "取消整句荧光划痕"
+                                  : "整句划重点"
+                              }
+                            >
+                              <Highlighter className="h-2.5 w-2.5" />
+                            </button>
+                          )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handlePinSentence(sentence.id);
+                          }}
+                          className={`ml-1 inline-flex items-center rounded px-1 py-0.5 font-sans text-[10px] align-middle lg:hidden ${
+                            isPinned
+                              ? "bg-amber-300 text-amber-950"
+                              : "text-[var(--ink-muted)]/55 hover:bg-amber-100 hover:text-amber-900"
+                          }`}
+                          title={isPinned ? "取消吸顶钉住" : "吸顶钉住此句"}
+                          aria-label={isPinned ? "取消吸顶钉住" : "吸顶钉住此句"}
+                        >
+                          <Pin className="h-2.5 w-2.5" />
+                        </button>
                         {sIdx < para.sentences.length - 1 ? " " : ""}
                       </span>
                     );
@@ -396,7 +938,7 @@ export function TokenReader({
 
                 {paraZhVisible && hasZh && (
                   <p className="rounded-lg border-l-2 border-[var(--accent)]/50 bg-[var(--paper-bg)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-                    {para.sentences.map((s) => s.zh).filter(Boolean).join("")}
+                    {paraZhText}
                   </p>
                 )}
               </div>
@@ -405,10 +947,68 @@ export function TokenReader({
         </div>
       </section>
 
-      {/* Right Pane: Questions (hidden in Reading Mode) */}
+      {/* Right Pane: Questions & Deep Analysis Panel (hidden in Reading Mode) */}
       {!isReadingOnly && (
         <section className="space-y-4 lg:col-span-5 lg:max-h-[calc(100vh-14.5rem)] lg:overflow-y-auto lg:pr-1">
-          {questionsToRender.length === 0 ? (
+          {/* Segmented Switcher between 题目作答 & 本篇深度精析 when both are unlocked */}
+          {canShowAnalysisPanel && !isAnalysisMode && (
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1 text-xs shadow-xs">
+              <button
+                type="button"
+                onClick={() => setRightPaneView("questions")}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold transition ${
+                  rightPaneView === "questions"
+                    ? "bg-[var(--ink)] text-white"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <ClipboardList className="h-3.5 w-3.5" />
+                <span>
+                  {studyMode === "wrong"
+                    ? `错题重考 (${questionsToRender.length}题)`
+                    : `题目作答 (${questionsToRender.length}题)`}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightPaneView("analysis")}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold transition ${
+                  rightPaneView === "analysis"
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <BookOpenCheck className="h-3.5 w-3.5" />
+                <span>本篇深度精析</span>
+              </button>
+            </div>
+          )}
+
+          {canShowAnalysisPanel &&
+          (isAnalysisMode || rightPaneView === "analysis") ? (
+            <ReadingAnalysisPanel
+              paperId={paperId}
+              unit={unit}
+              focusedQuestionId={focusedQuestionId}
+              paperAttempts={paperAttempts}
+              unitWrongs={unitWrongs}
+              allowWordLookup={allowWordLookup}
+              analysis={analysis}
+              analysisLoading={analysisLoading}
+              analysisGenerating={analysisGenerating}
+              analysisSource={analysisSource}
+              analysisModel={analysisModel}
+              analysisError={analysisError}
+              llmConfigured={llmConfigured}
+              onGenerateAnalysis={handleGenerateAnalysis}
+              onFocusQuestion={onFocusQuestion}
+              onWordClick={onWordClick}
+              onLocateAndDissect={handleLocateAndDissect}
+              onLocateParagraph={handleLocateParagraph}
+              onPinSentence={handlePinSentence}
+              onToggleErrorTag={onToggleWrongErrorTag}
+            />
+          ) : questionsToRender.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] px-6 py-14 text-center shadow-xs">
               <CheckCircle2 className="h-9 w-9 text-[var(--correct)]" />
               <p className="mt-3 text-sm font-bold text-[var(--ink)]">
@@ -426,13 +1026,11 @@ export function TokenReader({
             <>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/70 px-3.5 py-2 text-[11px] text-[var(--ink-muted)]">
                 <span>
-                  {isAnalysisMode
-                    ? "解析模式 · 不展示作答态，直接标出标准答案与解析定位"
-                    : studyMode === "wrong"
-                      ? "错题重考 · 仅列出本篇未解决错题，提交做对后自动标为已攻克"
-                      : unit.type === "banked_cloze"
-                        ? "点击原文空格直接选词，或在下方词库点击填入当前空"
-                        : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
+                  {studyMode === "wrong"
+                    ? "错题重考 · 仅列出本篇未解决错题，提交做对后自动标为已攻克"
+                    : unit.type === "banked_cloze"
+                      ? "点击原文空格直接选词，或在下方词库点击填入当前空"
+                      : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
                 </span>
                 <div className="flex items-center gap-2">
                   {unit.type === "long_reading" && canInteractAnswer && (
@@ -557,6 +1155,10 @@ export function TokenReader({
                 const showItemZh =
                   allowShowZh &&
                   (showAllZh || isAnalysisMode || showResultMarks);
+                const evIds =
+                  aiEvidenceMap.get(q.id) ?? q.evidenceSentenceIds ?? [];
+                const wrongRec = wrongByQuestionId.get(q.id);
+                const activeErrorTags = wrongRec?.errorTags ?? [];
 
                 return (
                   <div
@@ -618,13 +1220,13 @@ export function TokenReader({
                             ) : (
                               <XCircle className="h-4 w-4 text-[var(--wrong)]" />
                             ))}
-                          {showExplainAndLocate &&
-                            (q.evidenceSentenceIds?.length ?? 0) > 0 && (
+                          {showExplainAndLocate && evIds.length > 0 && (
+                            <>
                               <button
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  locateEvidence(q.evidenceSentenceIds ?? []);
+                                  locateEvidence(evIds);
                                 }}
                                 className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
                                 title="在左侧原文高亮定位句"
@@ -632,7 +1234,26 @@ export function TokenReader({
                                 <Crosshair className="h-3 w-3" />
                                 定位原文
                               </button>
-                            )}
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setPinnedSentenceId((prev) =>
+                                    prev === evIds[0] ? null : evIds[0]
+                                  );
+                                  setPinnedExpanded(false);
+                                }}
+                                className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-medium lg:hidden ${
+                                  pinnedSentenceId === evIds[0]
+                                    ? "border-amber-400 bg-amber-300 text-amber-950"
+                                    : "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100"
+                                }`}
+                                title="将定位句吸顶钉住到手机屏幕顶部"
+                              >
+                                <Pin className="h-3 w-3" />
+                              </button>
+                            </>
+                          )}
                         </div>
                       )}
                     </div>
@@ -884,6 +1505,43 @@ export function TokenReader({
                         )}
                       </div>
                     )}
+
+                    {/* Post-submit Wrong Question Error Tagging Row */}
+                    {showResultMarks &&
+                      selected !== q.answer &&
+                      onToggleWrongErrorTag && (
+                        <div
+                          onClick={(e) => e.stopPropagation()}
+                          className="mt-3 rounded-xl border border-rose-200/80 bg-rose-50/60 px-3 py-2"
+                        >
+                          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-rose-800">
+                            <Tag className="h-3 w-3" />
+                            <span>错因标签（点击打标同步错题本）</span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {READING_ERROR_TAGS.map((tag) => {
+                              const active = activeErrorTags.includes(tag);
+                              return (
+                                <button
+                                  key={tag}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onToggleWrongErrorTag(q.id, tag);
+                                  }}
+                                  className={`rounded-full border px-2 py-0.5 text-[11px] font-medium transition ${
+                                    active
+                                      ? "border-rose-500 bg-rose-600 text-white shadow-xs"
+                                      : "border-rose-200 bg-white text-rose-800 hover:border-rose-400 hover:bg-rose-100/70"
+                                  }`}
+                                >
+                                  {tag}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
 
                     {/* Explanation + AI Deep Explain */}
                     {showExplainAndLocate && (

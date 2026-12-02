@@ -1,0 +1,2258 @@
+import type { ReadingUnitAnalysis } from "@/lib/ai/reading-analysis-schema";
+
+/**
+ * Built-in, schema-valid deep analysis for every reading unit of
+ * `content/papers/sample-cet4/paper.json`.
+ *
+ * Every subject / predicate / object / modifier / turnWord / referent pronoun
+ * below is an exact, case-matching contiguous substring of the corresponding
+ * sentence in the paper JSON, so the token highlighter can match it directly.
+ */
+const SAMPLE_CET4_READING_ANALYSES: Record<string, ReadingUnitAnalysis> = {
+  "r-sec-a": {
+    paperId: "sample-cet4",
+    unitId: "r-sec-a",
+    unitType: "banked_cloze",
+    passageMap: [
+      {
+        paragraphId: "r-a-p1",
+        paragraphLabel: "第 1 段",
+        mainIdea:
+          "现象引入：大学生的注意力被聊天软件、短视频与课程截止日期撕扯分散，晚间精力被通知耗尽。",
+        toneShift: "引出现象",
+        polarity: "negative",
+      },
+      {
+        paragraphId: "r-a-p2",
+        paragraphLabel: "第 2 段",
+        mainIdea:
+          "方法转折：单靠意志力会走向精疲力竭，更聪明的做法是给分心习惯增加阻力、让学习工具随手可见，并把复习绑定到固定日常。",
+        toneShift: "提出对策",
+        polarity: "positive",
+      },
+      {
+        paragraphId: "r-a-p3",
+        paragraphLabel: "第 3 段",
+        mainIdea:
+          "结论升华：每天十五分钟持续小步胜过周末突击，数周后这些小步骤会逐渐重建信心并维持考试中的沉着专注。",
+        toneShift: "结论展望",
+        polarity: "positive",
+      },
+    ],
+    questionZones: [
+      {
+        questionRange: "第 26–28 题",
+        paragraphHint: "第 1–2 段",
+        focus:
+          "先判词性再看语境：feels 后接形容词、notifications 前缺形容词、leads to 后缺名词，且三空都偏负向。",
+      },
+      {
+        questionRange: "第 29–32 题",
+        paragraphHint: "第 2 段",
+        focus:
+          "搭配硬约束：small amounts of 后接不可数名词、make sth. + adj.、a reliable mental + 单数可数名词。",
+      },
+      {
+        questionRange: "第 33–35 题",
+        paragraphHint: "第 3 段",
+        focus:
+          "stay + adj. 表状态、副词修饰 rebuild、help sb. do sth. 接动词原形，注意与 Rather than 的对比关系。",
+      },
+    ],
+    corePitfalls: [
+      "先判词性再选词：feels / stay / make 后的空格必须填形容词，leads to / small amounts of 后必须填名词。",
+      "同词性近义词要用上下文极性排除：constant 强调「不断」，scattered 强调「分散」，只有 across 多平台语境才选 scattered。",
+      "固定搭配是硬约束：small amounts of 后接不可数名词 friction；help sb. do sth. 后接动词原形 maintain。",
+      "不要被词库中生僻词吓住，先用词性、单复数与可数性把 15 个词缩到 2–3 个候选。",
+    ],
+    sentenceTranslations: {
+      "r-a-s1":
+        "许多大学生抱怨，自己的注意力被聊天软件、短视频和紧迫的课程截止日期撕扯得支离破碎。",
+      "r-a-s2":
+        "面对接连不断的通知，即便是有动力的学习者也常常在晚上感到身心俱疲，却连一章都没读完。",
+      "r-a-s3": "行为研究人员指出，单纯依靠意志力很快会导致精疲力竭。",
+      "r-a-s4":
+        "更聪明的策略是给分心习惯增加一点阻力——比如把手机放在另一个房间——同时让学习工具在书桌上一眼可见。",
+      "r-a-s5":
+        "把五分钟的单词复习与每天可预期的固定日常（如泡早茶）绑定，就能把这个习惯变成可靠的心理触发点。",
+      "r-a-s6":
+        "与其追求周末突击式的学习马拉松，每天坚持十五分钟保持连贯的学习者反而能建立更稳固的记忆通路。",
+      "r-a-s7":
+        "经过几周时间，这些温和的小步骤会逐渐重建信心，帮助学生在漫长的考试中维持沉着的专注力。",
+    },
+    sentenceAnatomy: [
+      {
+        sentenceId: "r-a-s1",
+        subject: "Many university students",
+        predicate: "complain",
+        object:
+          "that their attention feels {{26}} across messaging apps, short videos, and urgent course deadlines",
+        modifiers: [
+          "across messaging apps, short videos, and urgent course deadlines",
+        ],
+        turnWords: [],
+        polarity: "negative",
+        polarityNote:
+          "complain + 注意力被多平台撕扯，整体为负向描述，为后文提出对策铺垫。",
+        referents: [
+          {
+            pronoun: "their",
+            refersTo: "指代句首的 Many university students（许多大学生）",
+          },
+        ],
+        backboneZh: "许多大学生抱怨：自己的注意力被多个应用与截止日期撕扯分散。",
+      },
+      {
+        sentenceId: "r-a-s2",
+        subject: "even motivated learners",
+        predicate: "end",
+        object: "the evening",
+        modifiers: [
+          "When faced with {{27}} notifications",
+          "feeling mentally drained",
+          "without finishing a single chapter",
+        ],
+        turnWords: ["even", "without"],
+        polarity: "negative",
+        polarityNote:
+          "even 强调让步、without finishing 明确否定结果，整句落在「身心俱疲却没读完」的负向结果。",
+        referents: [],
+        backboneZh: "面对接连不断的通知，连有动力的学习者也身心俱疲地结束夜晚。",
+      },
+      {
+        sentenceId: "r-a-s3",
+        subject: "Behavioral researchers",
+        predicate: "suggest",
+        object:
+          "that relying solely on willpower quickly leads to {{28}}",
+        modifiers: ["solely"],
+        turnWords: ["solely"],
+        polarity: "negative",
+        polarityNote:
+          "solely 限定「只靠意志力」，与 quickly leads to 共同指向负向结果（精疲力竭）。",
+        referents: [],
+        backboneZh: "行为研究人员指出，只靠意志力会很快导致精疲力竭。",
+      },
+      {
+        sentenceId: "r-a-s4",
+        subject: "A smarter strategy",
+        predicate: "is",
+        object: "to add small amounts of {{29}} to distracting habits",
+        modifiers: [
+          "—such as leaving a phone in another room—",
+          "while making study tools immediately {{30}} on the desk",
+        ],
+        turnWords: ["while"],
+        polarity: "positive",
+        polarityNote:
+          "smarter strategy 表明作者推崇的正面做法；while 连接两个并行的行为设计。",
+        referents: [],
+        backboneZh: "更聪明的策略是给分心习惯加阻力，同时让学习工具在桌上可见。",
+      },
+      {
+        sentenceId: "r-a-s5",
+        subject:
+          "Linking a five-minute vocabulary review to a {{31}} daily routine",
+        predicate: "turns",
+        object: "that routine into a reliable mental {{32}}",
+        modifiers: [", like pouring morning tea,"],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "把复习绑定到固定日常并转化为心理触发点，是正向的习惯设计。",
+        referents: [
+          {
+            pronoun: "that routine",
+            refersTo:
+              "回指前半句的 a {{31}} daily routine（每天固定、可预期的日常流程）",
+          },
+        ],
+        backboneZh: "把五分钟单词复习绑定到固定日常，就能把日常变成可靠的心理触发点。",
+      },
+      {
+        sentenceId: "r-a-s6",
+        subject: "learners",
+        predicate: "build",
+        object: "deeper memory pathways",
+        modifiers: [
+          "Rather than chasing dramatic weekend study marathons",
+          "who stay {{33}} for fifteen minutes each day",
+        ],
+        turnWords: ["Rather than"],
+        polarity: "contrast",
+        polarityNote:
+          "Rather than 对比「周末突击」与「每天十五分钟」，作者肯定后者，属转折后正向。",
+        referents: [],
+        backboneZh: "与其周末突击，每天坚持十五分钟的学习者能建立更深的记忆通路。",
+      },
+      {
+        sentenceId: "r-a-s7",
+        subject: "these modest steps",
+        predicate: "rebuild",
+        object: "confidence",
+        modifiers: [
+          "Over several weeks",
+          "and help students {{35}} calm concentration during long exam sessions",
+        ],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "rebuild confidence 与 maintain calm concentration 都是长期正向结果。",
+        referents: [],
+        backboneZh: "数周后这些小步骤会逐渐重建信心，并帮助学生维持沉着专注。",
+      },
+    ],
+    questions: [
+      {
+        questionId: "q26",
+        questionNumber: 26,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["attention feels", "across messaging apps"],
+        paragraphRange: "第 1 段",
+        evidenceSentenceIds: ["r-a-s1"],
+        trapTags: ["banked_cloze_pos", "original_word_trap"],
+        prePrediction:
+          "空格在系动词 feels 后、介词 across 前，先锁定形容词；across 引出多个并列平台，语义应指向「分散」，可排除 constant / predictable。",
+        correctKey: "M",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "attention feels ___ across messaging apps, short videos, and urgent deadlines",
+            optionPhrase: "scattered（分散到多个平台）",
+          },
+        ],
+        correctReasoning:
+          "feels 是系动词，后接形容词作表语；across 引出多个并列对象，说明注意力被「分散」到各处，M scattered 最贴合。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "形容词 (adj.)",
+          syntaxRole: "系动词 feels 后作表语，说明 attention 的状态",
+          contextPolarity: "negative",
+          samePosCandidates: [
+            {
+              key: "C",
+              word: "constant",
+              pos: "adj.",
+              verdict:
+                "constant 强调「持续不断」，多修饰 notifications / effort，不能表达 across 多平台「分散」。",
+            },
+            {
+              key: "K",
+              word: "predictable",
+              pos: "adj.",
+              verdict:
+                "predictable 指「可预测的」，与注意力被撕扯的语境无关。",
+            },
+            {
+              key: "O",
+              word: "visible",
+              pos: "adj.",
+              verdict: "visible 指「可见的」，无法与 across ... apps 形成搭配。",
+            },
+            {
+              key: "M",
+              word: "scattered",
+              pos: "adj.",
+              verdict:
+                "✔ 正确：scattered 表示「分散的」，与 across messaging apps, short videos, and deadlines 精准呼应。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q27",
+        questionNumber: 27,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["___ notifications", "even motivated learners"],
+        paragraphRange: "第 1 段",
+        evidenceSentenceIds: ["r-a-s2"],
+        trapTags: ["banked_cloze_pos", "polarity_negation"],
+        prePrediction:
+          "空格修饰复数名词 notifications，先锁定形容词；后文 mentally drained 提示负向，constant 表示「接连不断」的通知。",
+        correctKey: "C",
+        synonymPairs: [
+          {
+            passagePhrase: "{{27}} notifications",
+            optionPhrase: "constant（接连不断的）",
+          },
+        ],
+        correctReasoning:
+          "空格位于复数名词 notifications 前，需形容词；后文 even motivated learners ... mentally drained 说明通知「接连不断」，C constant 最符合。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "形容词 (adj.)",
+          syntaxRole: "前置定语修饰复数名词 notifications",
+          contextPolarity: "negative",
+          samePosCandidates: [
+            {
+              key: "B",
+              word: "consistent",
+              pos: "adj.",
+              verdict:
+                "consistent 强调「前后一致的」，多形容表现或习惯，不修饰 notifications 的频率。",
+            },
+            {
+              key: "K",
+              word: "predictable",
+              pos: "adj.",
+              verdict:
+                "predictable 指「可预测的」，与「被通知淹没」的负向语境不符。",
+            },
+            {
+              key: "J",
+              word: "overwhelmed",
+              pos: "adj.",
+              verdict:
+                "overwhelmed 多作表语形容人，不能前置修饰 notifications。",
+            },
+            {
+              key: "C",
+              word: "constant",
+              pos: "adj.",
+              verdict:
+                "✔ 正确：constant notifications 表示「接连不断的通知」，与 even ... mentally drained 呼应。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q28",
+        questionNumber: 28,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["leads to", "relying solely on willpower"],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-a-s3"],
+        trapTags: ["banked_cloze_pos", "logic_mismatch"],
+        prePrediction:
+          "leads to 后需名词作宾语；「只靠意志力」的结果应是负向名词，exhaustion 最贴合。",
+        correctKey: "F",
+        synonymPairs: [
+          {
+            passagePhrase: "relying solely on willpower quickly leads to ___",
+            optionPhrase: "exhaustion（精疲力竭）",
+          },
+        ],
+        correctReasoning:
+          "leads to 后接名词作宾语；句意「只靠意志力很快导致……」，与后文行为设计形成对照，F exhaustion 表示精疲力竭，语义与词性均吻合。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "名词 (n.)",
+          syntaxRole: "leads to 后作宾语，表示结果",
+          contextPolarity: "negative",
+          samePosCandidates: [
+            {
+              key: "G",
+              word: "friction",
+              pos: "n.",
+              verdict:
+                "friction 是「阻力」，是后文主动增加的手段，不是意志力耗尽的结果。",
+            },
+            {
+              key: "N",
+              word: "trigger",
+              pos: "n.",
+              verdict:
+                "trigger 是「触发点」，可数名词，与 leads to 的「结果」语义不符。",
+            },
+            {
+              key: "F",
+              word: "exhaustion",
+              pos: "n.",
+              verdict:
+                "✔ 正确：exhaustion 表示「精疲力竭」，正是单纯依赖意志力的负向结果。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q29",
+        questionNumber: 29,
+        questionType: "选词填空·搭配语境",
+        stemKeywords: ["small amounts of", "distracting habits"],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-a-s4"],
+        trapTags: ["banked_cloze_pos", "original_word_trap"],
+        prePrediction:
+          "small amounts of 后接不可数名词；破折号举例「把手机放另一个房间」，说明是给坏习惯增加「阻力」。",
+        correctKey: "G",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "add small amounts of ___ to distracting habits—such as leaving a phone in another room",
+            optionPhrase: "friction（阻力）",
+          },
+        ],
+        correctReasoning:
+          "small amounts of 后需不可数名词；such as leaving a phone in another room 是对「增加阻力」的具体说明，G friction 最贴合。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "不可数名词 (n.)",
+          syntaxRole: "small amounts of 后作介词宾语",
+          contextPolarity: "neutral",
+          samePosCandidates: [
+            {
+              key: "F",
+              word: "exhaustion",
+              pos: "n.",
+              verdict:
+                "exhaustion 是不可数名词，但「增加精疲力竭」与后文「更聪明策略」矛盾。",
+            },
+            {
+              key: "N",
+              word: "trigger",
+              pos: "n.",
+              verdict:
+                "trigger 可数，不能用于 small amounts of，且语义指向「触发点」。",
+            },
+            {
+              key: "G",
+              word: "friction",
+              pos: "n.",
+              verdict:
+                "✔ 正确：friction 为不可数名词，表示「阻力」，与把手机放远的例子完全对应。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q30",
+        questionNumber: 30,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["making study tools immediately ___", "on the desk"],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-a-s4"],
+        trapTags: ["banked_cloze_pos", "polarity_negation"],
+        prePrediction:
+          "make sth. + adj. 结构，空格需形容词；与「把手机放另一个房间」形成对比，学习工具应在桌上「可见」。",
+        correctKey: "O",
+        synonymPairs: [
+          {
+            passagePhrase: "making study tools immediately ___ on the desk",
+            optionPhrase: "visible（可见的）",
+          },
+        ],
+        correctReasoning:
+          "make + 宾语 + 形容词作宾补；与前半句「给分心习惯加阻力」形成对照，学习工具应「一眼可见」，O visible 正确。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "形容词 (adj.)",
+          syntaxRole: "make sth. + adj. 的宾语补足语",
+          contextPolarity: "positive",
+          samePosCandidates: [
+            {
+              key: "B",
+              word: "consistent",
+              pos: "adj.",
+              verdict:
+                "consistent 形容习惯或表现，不能作 study tools 的宾补表示「可见」。",
+            },
+            {
+              key: "M",
+              word: "scattered",
+              pos: "adj.",
+              verdict: "scattered 与「工具应集中可见」的语境相反。",
+            },
+            {
+              key: "O",
+              word: "visible",
+              pos: "adj.",
+              verdict:
+                "✔ 正确：visible 表示「可见的」，与 immediately on the desk 搭配自然。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q31",
+        questionNumber: 31,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["a ___ daily routine", "like pouring morning tea"],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-a-s5"],
+        trapTags: ["banked_cloze_pos", "original_word_trap"],
+        prePrediction:
+          "空格修饰 daily routine，需形容词；like pouring morning tea 说明这个日常「固定可预期」。",
+        correctKey: "K",
+        synonymPairs: [
+          {
+            passagePhrase: "a ___ daily routine, like pouring morning tea",
+            optionPhrase: "predictable（可预期的）",
+          },
+        ],
+        correctReasoning:
+          "空格修饰 daily routine；like pouring morning tea 是每天固定发生的例行动作，强调「可预期」，K predictable 最准确。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "形容词 (adj.)",
+          syntaxRole: "前置定语修饰 daily routine",
+          contextPolarity: "positive",
+          samePosCandidates: [
+            {
+              key: "B",
+              word: "consistent",
+              pos: "adj.",
+              verdict:
+                "consistent 强调「持续一致」，但这里更强调每天固定可预期的时间点。",
+            },
+            {
+              key: "C",
+              word: "constant",
+              pos: "adj.",
+              verdict:
+                "constant 强调「不间断」，与「每天固定一次」的 routine 不完全吻合。",
+            },
+            {
+              key: "K",
+              word: "predictable",
+              pos: "adj.",
+              verdict:
+                "✔ 正确：predictable daily routine 表示「可预期的固定日常」，与泡早茶的例子吻合。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q32",
+        questionNumber: 32,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["a reliable mental ___"],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-a-s5"],
+        trapTags: ["banked_cloze_pos", "empty_subject_ref"],
+        prePrediction:
+          "a + 形容词 + 单数可数名词，空格需名词；把固定日常变成启动学习的「触发点」。",
+        correctKey: "N",
+        synonymPairs: [
+          {
+            passagePhrase: "turns that routine into a reliable mental ___",
+            optionPhrase: "trigger（触发点）",
+          },
+        ],
+        correctReasoning:
+          "a reliable mental + 单数可数名词；句意是把固定日常转化为启动学习的心理「触发点」，N trigger 正确。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "可数名词单数 (n.)",
+          syntaxRole: "into 后作介词宾语，a reliable mental 作前置定语",
+          contextPolarity: "positive",
+          samePosCandidates: [
+            {
+              key: "F",
+              word: "exhaustion",
+              pos: "n.",
+              verdict:
+                "exhaustion 不可数且为负向，与 reliable mental 的正面语境冲突。",
+            },
+            {
+              key: "G",
+              word: "friction",
+              pos: "n.",
+              verdict:
+                "friction 不可数，且「心理阻力」与「可靠触发点」语义相反。",
+            },
+            {
+              key: "N",
+              word: "trigger",
+              pos: "n.",
+              verdict:
+                "✔ 正确：trigger 作名词表示「触发点」，与 turns ... into 的转化逻辑吻合。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q33",
+        questionNumber: 33,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["learners who stay ___", "for fifteen minutes each day"],
+        paragraphRange: "第 3 段",
+        evidenceSentenceIds: ["r-a-s6"],
+        trapTags: ["banked_cloze_pos", "polarity_negation"],
+        prePrediction:
+          "stay 后接形容词；与 Rather than 周末突击形成对比，强调每天十五分钟「持续连贯」。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase: "learners who stay ___ for fifteen minutes each day",
+            optionPhrase: "consistent（持续连贯的）",
+          },
+        ],
+        correctReasoning:
+          "stay 是系动词，后接形容词；Rather than 对比周末突击，强调每天坚持十五分钟的「连贯性」，B consistent 正确。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "形容词 (adj.)",
+          syntaxRole: "系动词 stay 后作表语",
+          contextPolarity: "positive",
+          samePosCandidates: [
+            {
+              key: "K",
+              word: "predictable",
+              pos: "adj.",
+              verdict:
+                "predictable 形容 routine 可以，但形容 learners「可预测」不符合语境。",
+            },
+            {
+              key: "C",
+              word: "constant",
+              pos: "adj.",
+              verdict:
+                "constant 强调频率不间断，与「每天十五分钟」的节奏相比，consistent 更强调坚持的连贯一致。",
+            },
+            {
+              key: "B",
+              word: "consistent",
+              pos: "adj.",
+              verdict:
+                "✔ 正确：stay consistent 表示「保持连贯一致」，与 Rather than 周末突击形成对照。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q34",
+        questionNumber: 34,
+        questionType: "选词填空·词性语境",
+        stemKeywords: ["Over several weeks", "___ rebuild confidence"],
+        paragraphRange: "第 3 段",
+        evidenceSentenceIds: ["r-a-s7"],
+        trapTags: ["banked_cloze_pos", "logic_mismatch"],
+        prePrediction:
+          "空格修饰动词 rebuild，需副词；Over several weeks 提示过程是「逐渐地」。",
+        correctKey: "H",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "Over several weeks, these modest steps ___ rebuild confidence",
+            optionPhrase: "gradually（逐渐地）",
+          },
+        ],
+        correctReasoning:
+          "空格位于动词 rebuild 前，需副词；Over several weeks 明确时间跨度，说明信心是「逐渐」重建的，H gradually 正确。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "副词 (adv.)",
+          syntaxRole: "修饰动词 rebuild，作方式状语",
+          contextPolarity: "positive",
+          samePosCandidates: [
+            {
+              key: "A",
+              word: "briefly",
+              pos: "adv.",
+              verdict:
+                "briefly 表示「短暂地」，与 Over several weeks 的长期过程矛盾。",
+            },
+            {
+              key: "E",
+              word: "deliberately",
+              pos: "adv.",
+              verdict:
+                "deliberately 强调「刻意地」，原文强调的是时间推移带来的渐进变化。",
+            },
+            {
+              key: "H",
+              word: "gradually",
+              pos: "adv.",
+              verdict:
+                "✔ 正确：gradually 表示「逐渐地」，与 Over several weeks 精准呼应。",
+            },
+          ],
+        },
+      },
+      {
+        questionId: "q35",
+        questionNumber: 35,
+        questionType: "选词填空·搭配语境",
+        stemKeywords: ["help students ___ calm concentration"],
+        paragraphRange: "第 3 段",
+        evidenceSentenceIds: ["r-a-s7"],
+        trapTags: ["banked_cloze_pos", "original_word_trap"],
+        prePrediction:
+          "help sb. do sth. 需动词原形；与 concentration 搭配表示「维持」沉着专注。",
+        correctKey: "I",
+        synonymPairs: [
+          {
+            passagePhrase: "help students ___ calm concentration",
+            optionPhrase: "maintain（维持）",
+          },
+        ],
+        correctReasoning:
+          "help sb. do sth. 后接动词原形；maintain calm concentration 是自然搭配，表示「维持沉着的专注力」，I 正确。",
+        distractors: [],
+        clozeGap: {
+          requiredPos: "动词原形 (v.)",
+          syntaxRole: "help sb. do sth. 的宾语补足语",
+          contextPolarity: "positive",
+          samePosCandidates: [
+            {
+              key: "D",
+              word: "convert",
+              pos: "v.",
+              verdict: "convert 表示「转化」，与 concentration 搭配不自然。",
+            },
+            {
+              key: "L",
+              word: "restore",
+              pos: "v.",
+              verdict:
+                "restore 表示「恢复」，但原文是长期维持专注，而非恢复到某个状态。",
+            },
+            {
+              key: "I",
+              word: "maintain",
+              pos: "v.",
+              verdict:
+                "✔ 正确：maintain calm concentration 表示「维持沉着的专注力」，搭配与语义均吻合。",
+            },
+          ],
+        },
+      },
+    ],
+  },
+
+  "r-sec-b": {
+    paperId: "sample-cet4",
+    unitId: "r-sec-b",
+    unitType: "long_reading",
+    passageMap: [
+      {
+        paragraphId: "r-b-pA",
+        paragraphLabel: "A",
+        mainIdea:
+          "以近二十年「五天四国」的特价机票旅行开篇，指出安检、排队与打卡清单让游客回家时比出发更累。",
+        toneShift: "引出旧模式",
+        polarity: "negative",
+      },
+      {
+        paragraphId: "r-b-pB",
+        paragraphLabel: "B",
+        mainIdea:
+          "年轻职场人转向慢旅行：选一个区域落脚，乘地方火车或骑行探索周边；多日区域通票销量连续三个夏季超过短途机票套餐。",
+        toneShift: "出现新趋势",
+        polarity: "positive",
+      },
+      {
+        paragraphId: "r-b-pC",
+        paragraphLabel: "C",
+        mainIdea:
+          "慢旅行的经济收益：家庭旅馆与社区面包店直接受益，消费更均匀地流向乡村，并缓解热门历史广场的拥挤。",
+        toneShift: "经济佐证",
+        polarity: "positive",
+      },
+      {
+        paragraphId: "r-b-pD",
+        paragraphLabel: "D",
+        mainIdea:
+          "环境动因：用电力城际列车替代一次 500 公里短途飞行，可把乘客碳足迹减少约八成。",
+        toneShift: "环境佐证",
+        polarity: "positive",
+      },
+      {
+        paragraphId: "r-b-pE",
+        paragraphLabel: "E",
+        mainIdea:
+          "让步转折：慢旅行并非对所有劳动者平等可及；年假有限的员工认为白天坐观光火车换乘是负担不起的奢侈。",
+        toneShift: "转折指出局限",
+        polarity: "negative",
+      },
+      {
+        paragraphId: "r-b-pF",
+        paragraphLabel: "F",
+        mainIdea:
+          "对策：雇主与旅游平台推广夕发朝至卧铺列车，把在途时间变成休息时间，弥合可及性差距。",
+        toneShift: "提出对策",
+        polarity: "positive",
+      },
+    ],
+    questionZones: [
+      {
+        questionRange: "第 36 题",
+        paragraphHint: "C 段",
+        focus:
+          "「停留更久—小商户受益—缓解地标拥挤」两条信息需在同一段合并核对，注意 family-run / neighborhood 的同义改写。",
+      },
+      {
+        questionRange: "第 37 题",
+        paragraphHint: "E 段",
+        focus:
+          "only get five vacation days 与 very few annual vacation days、spending an entire day 与 too time-consuming 的同义改写。",
+      },
+      {
+        questionRange: "第 38 题",
+        paragraphHint: "D 段",
+        focus:
+          "electric train / short-haul flight / eighty percent 的数字与主体核对，注意「替代一次航班」的比较对象。",
+      },
+      {
+        questionRange: "第 39 题",
+        paragraphHint: "F 段",
+        focus:
+          "overnight sleeper / rest time / without losing a workday 的跨句同义合并。",
+      },
+      {
+        questionRange: "第 40 题",
+        paragraphHint: "B 段",
+        focus:
+          "multi-day regional passes / outsold / three consecutive summers 的原词与数字核对。",
+      },
+    ],
+    corePitfalls: [
+      "长篇匹配不是逐词对应：题干往往把原文两句合并改写，必须跨句核对，不能只凭一个原词锁段。",
+      "警惕「原词所在段」陷阱：flight / train / vacation 等词在多段出现，需核对完整信息与主体。",
+      "E 段是全文唯一让步段，Still + not 提示局限；F 段用 that gap 回指 E 段，阅读时不要割裂两段。",
+      "数字题先记「数字 + 对象」：500-kilometer、eighty percent、five vacation days、three consecutive summers 各有归属。",
+    ],
+    sentenceTranslations: {
+      "r-b-pA-s1":
+        "近二十年来，周末特价机票促使游客把四个欧洲首都塞进短短五天的行程里。",
+      "r-b-pA-s2":
+        "然而，机场安检长队、匆忙的博物馆排队和没完没了的打卡清单，让许多度假者回家时比出发前更疲惫。",
+      "r-b-pB-s1":
+        "作为回应，越来越多年轻职场人开始拥抱慢旅行——选定一个区域落脚点，乘地方火车或骑行探索周边城镇。",
+      "r-b-pB-s2":
+        "多国铁路运营商报告称，灵活的多日区域通票已连续三个夏季在销量上超过短途假日机票套餐。",
+      "r-b-pC-s1":
+        "当游客停留一周而不是匆匆路过一下午时，家庭经营的小旅馆和社区面包店将直接受益。",
+      "r-b-pC-s2":
+        "旅游经济学家指出，更长的停留时间能让消费更均匀地分布在乡村地区，并缓解著名历史广场的人流压力。",
+      "r-b-pD-s1": "环境考量也是人们告别快节奏多城打卡的重要推手。",
+      "r-b-pD-s2":
+        "根据交通部估算，用电力城际列车替代一次 500 公里的短途飞行，可将乘客的碳足迹减少约百分之八十。",
+      "r-b-pE-s1": "不过，慢旅行并非对每位劳动者都同等触手可及。",
+      "r-b-pE-s2":
+        "带薪休假有限的员工常常表示，当一年只有五天年假时，花一整天坐观光火车换乘是他们负担不起的奢侈。",
+      "r-b-pF-s1":
+        "为弥合这一差距，一些雇主和旅游平台开始推广夕发朝至的卧铺列车，把在途时间转化为休息时间。",
+      "r-b-pF-s2":
+        "乘客晚饭后登车，在紧凑的独立包厢里安睡，醒来即可探索新城市，而无需牺牲工作日。",
+    },
+    sentenceAnatomy: [
+      {
+        sentenceId: "r-b-pA-s1",
+        subject: "weekend airfare deals",
+        predicate: "encouraged",
+        object:
+          "travelers to pack four European capitals into a single five-day itinerary",
+        modifiers: ["For nearly two decades"],
+        turnWords: [],
+        polarity: "neutral",
+        polarityNote:
+          "客观回顾特价机票时代的旅行方式，为下句转折提供背景。",
+        referents: [],
+        backboneZh: "近二十年，周末特价机票促使游客五天塞进四个欧洲首都。",
+      },
+      {
+        sentenceId: "r-b-pA-s2",
+        subject:
+          "airport security lines, rushed museum queues, and endless photo checklists",
+        predicate: "left",
+        object:
+          "many holidaymakers returning home more tired than when they departed",
+        modifiers: ["more tired than when they departed"],
+        turnWords: ["Yet"],
+        polarity: "contrast",
+        polarityNote:
+          "Yet 转折：快节奏旅行带来的不是满足，而是「回家比出发更累」的负面结果。",
+        referents: [],
+        backboneZh: "然而安检、排队与打卡清单让许多游客回家时比出发更疲惫。",
+      },
+      {
+        sentenceId: "r-b-pB-s1",
+        subject: "a growing number of younger professionals",
+        predicate: "are embracing",
+        object: "slow travel",
+        modifiers: [
+          "In response",
+          "choosing one regional base and exploring surrounding towns by local train or bicycle",
+        ],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "In response 承接上段问题，embracing slow travel 是主动的正面转向。",
+        referents: [],
+        backboneZh: "作为回应，越来越多年轻职场人开始拥抱慢旅行。",
+      },
+      {
+        sentenceId: "r-b-pB-s2",
+        subject: "Rail operators",
+        predicate: "report",
+        object:
+          "that flexible multi-day regional passes have outsold short-haul holiday flight bundles for three consecutive summers",
+        modifiers: ["across several countries", "for three consecutive summers"],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "outsold ... for three consecutive summers 用销量数据正面佐证慢旅行趋势。",
+        referents: [],
+        backboneZh: "多国铁路运营商报告：多日区域通票连续三个夏季销量超过短途机票套餐。",
+      },
+      {
+        sentenceId: "r-b-pC-s1",
+        subject:
+          "Small family-run guesthouses and neighborhood bakeries",
+        predicate: "benefit",
+        object: "directly",
+        modifiers: [
+          "when visitors linger for a week instead of passing through for an afternoon",
+        ],
+        turnWords: ["instead of"],
+        polarity: "positive",
+        polarityNote:
+          "benefit directly 为正向结果；instead of 对比「停留一周」与「路过一下午」。",
+        referents: [],
+        backboneZh: "游客停留一周而非路过一下午时，家庭旅馆与社区面包店直接受益。",
+      },
+      {
+        sentenceId: "r-b-pC-s2",
+        subject: "Tourism economists",
+        predicate: "note",
+        object:
+          "that longer stays distribute spending more evenly across rural districts and ease crowd pressure on famous historic squares",
+        modifiers: [
+          "more evenly",
+          "across rural districts",
+          "on famous historic squares",
+        ],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "distribute ... evenly 与 ease crowd pressure 都是正向经济与客流效果。",
+        referents: [],
+        backboneZh: "旅游经济学家指出：更长的停留让消费更均匀地流向乡村，并缓解历史广场拥挤。",
+      },
+      {
+        sentenceId: "r-b-pD-s1",
+        subject: "Environmental concerns",
+        predicate: "weigh",
+        object: "",
+        modifiers: ["heavily", "in the shift away from rapid city-hopping"],
+        turnWords: ["away from"],
+        polarity: "neutral",
+        polarityNote:
+          "说明环境考量是转向慢旅行的动因之一，本身为中性陈述。",
+        referents: [],
+        backboneZh: "环境考量也是人们告别快节奏多城打卡的重要推手。",
+      },
+      {
+        sentenceId: "r-b-pD-s2",
+        subject: "replacing a single 500-kilometer short-haul flight",
+        predicate: "cuts",
+        object: "a passenger's carbon footprint",
+        modifiers: [
+          "According to transport ministry estimates",
+          "with an electric intercity train",
+          "by roughly eighty percent",
+        ],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "cuts ... by roughly eighty percent 用具体估算正面说明减排效果。",
+        referents: [],
+        backboneZh: "据交通部估算，电力城际列车替代 500 公里短途飞行可减排约八成。",
+      },
+      {
+        sentenceId: "r-b-pE-s1",
+        subject: "slow travel",
+        predicate: "is",
+        object: "not equally accessible to every worker",
+        modifiers: ["equally", "to every worker"],
+        turnWords: ["Still", "not"],
+        polarity: "negative",
+        polarityNote:
+          "Still + not 双重提示：慢旅行存在可及性门槛，是本篇的让步转折。",
+        referents: [],
+        backboneZh: "不过，慢旅行并非对每位劳动者都同等可及。",
+      },
+      {
+        sentenceId: "r-b-pE-s2",
+        subject: "Employees with limited paid leave",
+        predicate: "argue",
+        object:
+          "that spending an entire day on scenic rail connections is a luxury they cannot afford when they only get five vacation days a year",
+        modifiers: [
+          "with limited paid leave",
+          "often",
+          "when they only get five vacation days a year",
+        ],
+        turnWords: ["cannot"],
+        polarity: "negative",
+        polarityNote:
+          "cannot afford 明确否定：对年假有限的员工而言，白天坐火车是奢侈。",
+        referents: [
+          {
+            pronoun: "they",
+            refersTo:
+              "指代句首的 Employees with limited paid leave（带薪假有限的员工）",
+          },
+        ],
+        backboneZh: "带薪假有限的员工认为：一年只有五天假时，花一整天坐火车太奢侈。",
+      },
+      {
+        sentenceId: "r-b-pF-s1",
+        subject: "some employers and travel platforms",
+        predicate: "have begun promoting",
+        object: "overnight sleeper trains",
+        modifiers: [
+          "To bridge that gap",
+          "that turn travel hours into rest time",
+        ],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "To bridge that gap 引出针对上段局限的正面对策。",
+        referents: [
+          {
+            pronoun: "that gap",
+            refersTo:
+              "回指 E 段所述的可及性差距：慢旅行对年假有限的员工并不平等可及",
+            targetSentenceId: "r-b-pE-s2",
+          },
+        ],
+        backboneZh: "为弥合差距，一些雇主与旅游平台开始推广夕发朝至的卧铺列车。",
+      },
+      {
+        sentenceId: "r-b-pF-s2",
+        subject: "Passengers",
+        predicate: "board",
+        object: "",
+        modifiers: [
+          "after dinner",
+          "in compact private cabins",
+          "ready to explore a new city",
+          "without losing a workday",
+        ],
+        turnWords: ["without"],
+        polarity: "positive",
+        polarityNote:
+          "without losing a workday 是正向结果：卧铺列车把在途时间变成休息，不占用工作日。",
+        referents: [],
+        backboneZh: "乘客晚饭后登车、在包厢安睡，醒来即可探索新城市且不损失工作日。",
+      },
+    ],
+    questions: [
+      {
+        questionId: "q36",
+        questionNumber: 36,
+        questionType: "段落信息匹配",
+        stemKeywords: [
+          "Staying longer",
+          "spreads tourist revenue",
+          "small local businesses",
+          "reduces congestion",
+          "major landmarks",
+        ],
+        paragraphRange: "C 段",
+        evidenceSentenceIds: ["r-b-pC-s1", "r-b-pC-s2"],
+        trapTags: ["long_matching_paraphrase", "original_word_trap"],
+        prePrediction:
+          "题干同时出现「小商户受益」与「缓解地标拥挤」两条信息，预判答案段必须同时覆盖经济收益与客流压力，优先扫 C 段。",
+        correctKey: "C",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "Small family-run guesthouses and neighborhood bakeries benefit directly",
+            optionPhrase: "small local businesses",
+          },
+          {
+            passagePhrase:
+              "distribute spending more evenly across rural districts",
+            optionPhrase: "spreads tourist revenue",
+          },
+          {
+            passagePhrase: "ease crowd pressure on famous historic squares",
+            optionPhrase: "reduces congestion at major landmarks",
+          },
+          {
+            passagePhrase: "visitors linger for a week",
+            optionPhrase: "Staying longer in one area",
+          },
+        ],
+        correctReasoning:
+          "C 段第一句说明家庭旅馆与社区面包店直接受益，第二句说明更长停留让消费更均匀地流向乡村并缓解历史广场人流压力，两条信息与题干完全对应。",
+        distractors: [],
+      },
+      {
+        questionId: "q37",
+        questionNumber: 37,
+        questionType: "段落信息匹配",
+        stemKeywords: [
+          "very few annual vacation days",
+          "daytime train journeys",
+          "too time-consuming",
+        ],
+        paragraphRange: "E 段",
+        evidenceSentenceIds: ["r-b-pE-s2"],
+        trapTags: ["long_matching_paraphrase", "polarity_negation"],
+        prePrediction:
+          "题干核心是「年假少 + 白天火车太耗时」，预判定位 E 段的 only get five vacation days 与 spending an entire day，注意 cannot afford 的负向态度。",
+        correctKey: "E",
+        synonymPairs: [
+          {
+            passagePhrase: "only get five vacation days a year",
+            optionPhrase: "very few annual vacation days",
+          },
+          {
+            passagePhrase:
+              "spending an entire day on scenic rail connections",
+            optionPhrase: "daytime train journeys too time-consuming",
+          },
+          {
+            passagePhrase: "a luxury they cannot afford",
+            optionPhrase: "may find ... too time-consuming",
+          },
+        ],
+        correctReasoning:
+          "E 段第二句明确说带薪假有限的员工认为，一年只有五天假时花一整天坐观光火车换乘是负担不起的奢侈，与题干「年假少、白天火车耗时」完全同义。",
+        distractors: [],
+      },
+      {
+        questionId: "q38",
+        questionNumber: 38,
+        questionType: "段落信息匹配",
+        stemKeywords: [
+          "electric train",
+          "short domestic flight",
+          "lowers carbon emissions",
+        ],
+        paragraphRange: "D 段",
+        evidenceSentenceIds: ["r-b-pD-s2"],
+        trapTags: ["long_matching_paraphrase", "original_word_trap"],
+        prePrediction:
+          "题干有 electric train / short domestic flight / lowers carbon emissions 三要素，预判 D 段的 500-kilometer short-haul flight 与 cuts carbon footprint by roughly eighty percent。",
+        correctKey: "D",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "replacing a single 500-kilometer short-haul flight with an electric intercity train",
+            optionPhrase:
+              "Choosing an electric train over a short domestic flight",
+          },
+          {
+            passagePhrase: "cuts a passenger's carbon footprint by roughly eighty percent",
+            optionPhrase: "dramatically lowers carbon emissions per traveler",
+          },
+        ],
+        correctReasoning:
+          "D 段第二句给出交通部估算：用电力城际列车替代一次 500 公里短途飞行，可把乘客碳足迹减少约八成，正是题干「电力火车替代短途航班、显著减排」的原文依据。",
+        distractors: [],
+      },
+      {
+        questionId: "q39",
+        questionNumber: 39,
+        questionType: "段落信息匹配",
+        stemKeywords: [
+          "Night sleeper trains",
+          "cover long distances while resting",
+          "do not waste leave days",
+        ],
+        paragraphRange: "F 段",
+        evidenceSentenceIds: ["r-b-pF-s1", "r-b-pF-s2"],
+        trapTags: ["long_matching_paraphrase"],
+        prePrediction:
+          "题干关键词 night sleeper / resting / not waste leave days 指向 F 段的 overnight sleeper trains 与 without losing a workday，需跨两句合并。",
+        correctKey: "F",
+        synonymPairs: [
+          {
+            passagePhrase: "overnight sleeper trains",
+            optionPhrase: "Night sleeper trains",
+          },
+          {
+            passagePhrase: "turn travel hours into rest time",
+            optionPhrase: "cover long distances while resting",
+          },
+          {
+            passagePhrase: "without losing a workday",
+            optionPhrase: "do not waste leave days",
+          },
+        ],
+        correctReasoning:
+          "F 段第一句说卧铺列车把在途时间转化为休息时间，第二句说乘客醒来即可探索新城市而无需牺牲工作日，两句合并正好对应题干。",
+        distractors: [],
+      },
+      {
+        questionId: "q40",
+        questionNumber: 40,
+        questionType: "段落信息匹配",
+        stemKeywords: [
+          "Multi-day regional rail passes",
+          "more popular than short-haul flight packages",
+          "three summers in a row",
+        ],
+        paragraphRange: "B 段",
+        evidenceSentenceIds: ["r-b-pB-s2"],
+        trapTags: ["long_matching_paraphrase", "original_word_trap"],
+        prePrediction:
+          "题干含 multi-day regional passes / outsold / three consecutive summers，数字与对象都很独特，直接定位 B 段第二句。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase: "flexible multi-day regional passes",
+            optionPhrase: "Multi-day regional rail passes",
+          },
+          {
+            passagePhrase:
+              "have outsold short-haul holiday flight bundles",
+            optionPhrase: "more popular than short-haul flight packages",
+          },
+          {
+            passagePhrase: "for three consecutive summers",
+            optionPhrase: "for three summers in a row",
+          },
+        ],
+        correctReasoning:
+          "B 段第二句明确说多国铁路运营商报告，多日区域通票已连续三个夏季在销量上超过短途假日机票套餐，与题干逐项对应。",
+        distractors: [],
+      },
+    ],
+  },
+
+  "r-sec-c-1": {
+    paperId: "sample-cet4",
+    unitId: "r-sec-c-1",
+    unitType: "careful_reading",
+    passageMap: [
+      {
+        paragraphId: "r-c1-p1",
+        paragraphLabel: "第 1 段",
+        mainIdea:
+          "现象：人们一遇电梯里的十秒空白就本能掏手机，把无聊当成必须立刻修复的小故障。",
+        toneShift: "引出日常现象",
+        polarity: "negative",
+      },
+      {
+        paragraphId: "r-c1-p2",
+        paragraphLabel: "第 2 段",
+        mainIdea:
+          "转折：认知心理学家指出，消灭所有未安排的空隙有隐性代价；大脑会切换到与白日梦、联结遥远记忆相关的默认模式网络。",
+        toneShift: "转折提出观点",
+        polarity: "contrast",
+      },
+      {
+        paragraphId: "r-c1-p3",
+        paragraphLabel: "第 3 段",
+        mainIdea:
+          "实验佐证：先抄十五分钟电话簿的受试者随后想出更多原创用途；单调低耗能任务让思绪富有成效地漫游，又不完全关闭警觉。",
+        toneShift: "实验佐证",
+        polarity: "positive",
+      },
+      {
+        paragraphId: "r-c1-p4",
+        paragraphLabel: "第 4 段",
+        mainIdea:
+          "边界澄清：长期无聊有害，短暂安静放空才是心理重启键，不能把实验结论无限外推。",
+        toneShift: "划定边界",
+        polarity: "contrast",
+      },
+      {
+        paragraphId: "r-c1-p5",
+        paragraphLabel: "第 5 段",
+        mainIdea:
+          "应用：设计师与教育者在头脑风暴前安排短暂无手机散步；十分钟自由漫游就是触手可及的最简单创意工具。",
+        toneShift: "对策展望",
+        polarity: "positive",
+      },
+    ],
+    questionZones: [
+      {
+        questionRange: "第 46 题",
+        paragraphHint: "第 1 段",
+        focus:
+          "instinctively reach for a smartphone 与 minor technical failure that must be fixed immediately 的同义改写。",
+      },
+      {
+        questionRange: "第 47 题",
+        paragraphHint: "第 2 段",
+        focus:
+          "it 指代 the brain；default mode network 与 linking distant memories 是答案核心。",
+      },
+      {
+        questionRange: "第 48 题",
+        paragraphHint: "第 3 段",
+        focus:
+          "实验组与对照组的比较方向：more original uses ... than a control group，注意不是对照组更好。",
+      },
+      {
+        questionRange: "第 49 题",
+        paragraphHint: "第 4 段",
+        focus:
+          "whereas 前后的正负对比：chronic boredom 与 anxiety 相关，brief idleness 是 mental reset button。",
+      },
+      {
+        questionRange: "第 50 题",
+        paragraphHint: "第 5 段",
+        focus:
+          "short phone-free walks before brainstorming sessions 的原词对应。",
+      },
+    ],
+    corePitfalls: [
+      "第 2 段 however 才是作者观点所在，第 1 段的「掏手机」只是被批判的现象。",
+      "第 2 段 it 指代 the brain，不是最近的 external alerts；指代错位会直接导致第 47 题失分。",
+      "第 4 段 That 回指第 3 段实验结论，does not mean 是让步澄清，不能理解成作者否定实验。",
+      "第 48 题注意比较方向：实验组比对照组产生更多原创用途，不要被「浏览有趣网站」的原词带偏。",
+    ],
+    sentenceTranslations: {
+      "r-c1-p1-s1":
+        "每当乘电梯超过十秒，我们大多数人都会本能地掏出手机填补这份沉默。",
+      "r-c1-p1-s2": "现代娱乐信息流让无聊显得像一个必须立刻修复的小故障。",
+      "r-c1-p2-s1":
+        "然而，认知心理学家认为，消灭每一段未被安排的空隙都会带来隐性代价。",
+      "r-c1-p2-s2":
+        "当大脑不再被迫对外界提醒作出反应时，它会切换到神经科学家所说的“默认模式网络”——一种与白日梦和联结遥远记忆密切相关的状态。",
+      "r-c1-p3-s1":
+        "在一项著名实验室实验中，先花十五分钟抄写电话簿号码的受试者，随后在“为日常物品想出新用途”的任务中，产生的原创点子明显多于被允许浏览有趣网页的对照组。",
+      "r-c1-p3-s2":
+        "研究人员指出，单调且低耗能的任务既解放了思绪进行富有成效的漫游，又不会让警觉度完全关闭。",
+      "r-c1-p4-s1": "这并不意味着长期无聊是健康的。",
+      "r-c1-p4-s2":
+        "学习或工作中长期缺乏意义感与焦虑和冲动行为有关，而短暂的安静放空则扮演着心理重启键的角色。",
+      "r-c1-p5-s1":
+        "因此，设计师和教育者正尝试在头脑风暴会议前加入短暂的无手机散步。",
+      "r-c1-p5-s2":
+        "让大脑在没有外界刺激的情况下自由漫游十分钟，或许就是触手可及的最简单创意工具。",
+    },
+    sentenceAnatomy: [
+      {
+        sentenceId: "r-c1-p1-s1",
+        subject: "most of us",
+        predicate: "reach for",
+        object: "a smartphone",
+        modifiers: [
+          "Whenever an elevator ride lasts more than ten seconds",
+          "instinctively",
+          "to fill the silence",
+        ],
+        turnWords: [],
+        polarity: "neutral",
+        polarityNote:
+          "客观描述本能反应，为第 2 段的转折批判提供日常现象。",
+        referents: [],
+        backboneZh: "电梯超过十秒，大多数人就本能掏手机填补沉默。",
+      },
+      {
+        sentenceId: "r-c1-p1-s2",
+        subject: "Modern entertainment feeds",
+        predicate: "have made",
+        object:
+          "boredom feel like a minor technical failure that must be fixed immediately",
+        modifiers: ["that must be fixed immediately"],
+        turnWords: [],
+        polarity: "negative",
+        polarityNote:
+          "把无聊定义为「必须立刻修复的小故障」，含明显贬义，是作者要批判的认知。",
+        referents: [],
+        backboneZh: "现代娱乐信息流把无聊变成了必须立刻修复的小故障。",
+      },
+      {
+        sentenceId: "r-c1-p2-s1",
+        subject: "Cognitive psychologists",
+        predicate: "argue",
+        object:
+          "that eliminating every unscheduled pause comes at a hidden cost",
+        modifiers: [", however,"],
+        turnWords: ["however"],
+        polarity: "contrast",
+        polarityNote:
+          "however 转折：指出消除所有空白会带来隐性代价，正式提出作者观点。",
+        referents: [],
+        backboneZh: "然而认知心理学家认为：消灭每段空白都有隐性代价。",
+      },
+      {
+        sentenceId: "r-c1-p2-s2",
+        subject: "it",
+        predicate: "shifts",
+        object:
+          "into what neuroscientists call the default mode network",
+        modifiers: [
+          "When the brain is no longer forced to react to external alerts",
+          "—a state closely linked to daydreaming and linking distant memories",
+        ],
+        turnWords: ["no longer"],
+        polarity: "positive",
+        polarityNote:
+          "不再被外界提醒牵着走，进入有利于联想与记忆整合的默认模式网络。",
+        referents: [
+          {
+            pronoun: "it",
+            refersTo: "指代前半句的 the brain（大脑）",
+            targetSentenceId: "r-c1-p2-s2",
+          },
+        ],
+        backboneZh: "当大脑不再被迫回应外界提醒，它会进入默认模式网络。",
+      },
+      {
+        sentenceId: "r-c1-p3-s1",
+        subject: "participants",
+        predicate: "produced",
+        object: "significantly more original uses for everyday objects",
+        modifiers: [
+          "In a well-known laboratory experiment",
+          "who spent fifteen minutes copying phone numbers from a directory",
+          "than a control group allowed to browse engaging websites",
+        ],
+        turnWords: ["than"],
+        polarity: "positive",
+        polarityNote:
+          "实验组比对照组产生显著更多原创用途，正向支持「无聊促进创意」的观点。",
+        referents: [],
+        backboneZh: "实验中，先抄电话簿的受试者随后想出的原创用途显著多于对照组。",
+      },
+      {
+        sentenceId: "r-c1-p3-s2",
+        subject: "Researchers",
+        predicate: "noted",
+        object:
+          "that dull, low-effort tasks freed the mind to wander productively without completely shutting down alertness",
+        modifiers: [
+          "dull, low-effort",
+          "without completely shutting down alertness",
+        ],
+        turnWords: ["without"],
+        polarity: "positive",
+        polarityNote:
+          "without shutting down alertness 限定条件：放松但保持警觉，是正向机制解释。",
+        referents: [],
+        backboneZh: "研究者指出：单调低耗能任务让思绪富有成效地漫游，又不关闭警觉。",
+      },
+      {
+        sentenceId: "r-c1-p4-s1",
+        subject: "That",
+        predicate: "does not mean",
+        object: "chronic boredom is healthy",
+        modifiers: [],
+        turnWords: ["not"],
+        polarity: "negative",
+        polarityNote:
+          "does not mean 否定「长期无聊健康」的误读，起澄清边界的作用。",
+        referents: [
+          {
+            pronoun: "That",
+            refersTo:
+              "指代上一句 r-c1-p3-s2 的实验结论：单调低耗能任务能解放思绪、促进创意漫游",
+            targetSentenceId: "r-c1-p3-s2",
+          },
+        ],
+        backboneZh: "这并不意味着长期无聊是健康的。",
+      },
+      {
+        sentenceId: "r-c1-p4-s2",
+        subject: "Persistent lack of meaning in school or work",
+        predicate: "is associated with",
+        object: "anxiety and impulsive behavior",
+        modifiers: [
+          "in school or work",
+          "whereas brief moments of quiet idleness act as a mental reset button",
+        ],
+        turnWords: ["whereas"],
+        polarity: "contrast",
+        polarityNote:
+          "whereas 对比长期无聊的负向后果与短暂放空的正面作用，是第 49 题的核心。",
+        referents: [],
+        backboneZh: "长期缺乏意义感与焦虑、冲动相关，而短暂放空是心理重启键。",
+      },
+      {
+        sentenceId: "r-c1-p5-s1",
+        subject: "Designers and educators",
+        predicate: "experimenting with",
+        object: "short phone-free walks",
+        modifiers: ["therefore", "before brainstorming sessions"],
+        turnWords: ["therefore"],
+        polarity: "positive",
+        polarityNote:
+          "therefore 引出基于前文实验的应用建议，整体为正向实践。",
+        referents: [],
+        backboneZh: "因此设计师与教育者尝试在头脑风暴前安排无手机散步。",
+      },
+      {
+        sentenceId: "r-c1-p5-s2",
+        subject:
+          "Allowing the mind ten minutes to drift without stimulation",
+        predicate: "may be",
+        object: "the simplest creative tool already within reach",
+        modifiers: ["without stimulation", "already within reach"],
+        turnWords: ["without"],
+        polarity: "positive",
+        polarityNote:
+          "may be the simplest creative tool 是正面评价，呼应全文「无聊有价值」的主旨。",
+        referents: [],
+        backboneZh: "让大脑无刺激地漫游十分钟，或许就是最简单的创意工具。",
+      },
+    ],
+    questions: [
+      {
+        questionId: "q46",
+        questionNumber: 46,
+        questionType: "细节事实题",
+        stemKeywords: [
+          "people today",
+          "treat brief moments of boredom",
+          "Paragraph 1",
+        ],
+        paragraphRange: "第 1 段",
+        evidenceSentenceIds: ["r-c1-p1-s1", "r-c1-p1-s2"],
+        trapTags: ["original_word_trap", "empty_subject_ref"],
+        prePrediction:
+          "题干问「如今人们如何对待短暂无聊」；预判答案在 P1 的「掏手机 / 必须立刻修复」表述，选项应含 phone 或 immediately 的同义替换。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase: "instinctively reach for a smartphone",
+            optionPhrase: "erase immediately with phones",
+          },
+          {
+            passagePhrase:
+              "a minor technical failure that must be fixed immediately",
+            optionPhrase: "an annoyance to erase immediately",
+          },
+          {
+            passagePhrase: "to fill the silence",
+            optionPhrase: "annoyance",
+          },
+        ],
+        correctReasoning:
+          "第 1 段说人们一遇十秒空白就本能掏手机，并把无聊视为必须立刻修复的小故障；B 项「视为需要用手机立刻消除的烦恼」正是这两句的同义整合。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: false,
+            trapLabel: "正负极性误读",
+            reason:
+              "原文是本能逃避无聊，不是「欢迎它并借机反思目标」，正负态度被反转。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "elevator 是原文原词，但「抱怨电梯太慢」在原文无据，属于原词加无中生有。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文说的是用手机填补沉默，并未提到与陌生人聊天，比较对象是凭空添加的。",
+          },
+        ],
+      },
+      {
+        questionId: "q47",
+        questionNumber: 47,
+        questionType: "细节事实题",
+        stemKeywords: [
+          "brain stops reacting",
+          "constant external alerts",
+        ],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-c1-p2-s2"],
+        trapTags: ["empty_subject_ref", "backbone_predicate"],
+        prePrediction:
+          "题干问「大脑停止对外界提醒反应后会发生什么」，预判定位 default mode network 与 linking distant memories，注意 it 指代 the brain。",
+        correctKey: "A",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "shifts into what neuroscientists call the default mode network",
+            optionPhrase: "enters a network",
+          },
+          {
+            passagePhrase: "linking distant memories",
+            optionPhrase: "helps connect unrelated memories",
+          },
+          {
+            passagePhrase:
+              "no longer forced to react to external alerts",
+            optionPhrase: "stops reacting to constant external alerts",
+          },
+        ],
+        correctReasoning:
+          "第 2 段第二句说，大脑不再被迫回应外界提醒时，会切换到默认模式网络——一种与白日梦和联结遥远记忆相关的状态，A 项完整覆盖该机制。",
+        distractors: [
+          {
+            key: "B",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文没有提到语言处理能力下降，spoken language 是凭空加入的信息。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文说的是进入默认模式网络，并未说迫使身体立刻进入深度睡眠。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: false,
+            trapLabel: "主体错位",
+            reason:
+              "原文讨论大脑与记忆联结，没有「遗忘老师或主管指示」这一主体与场景。",
+          },
+        ],
+      },
+      {
+        questionId: "q48",
+        questionNumber: 48,
+        questionType: "实验结论题",
+        stemKeywords: ["phone-directory experiment", "reveal"],
+        paragraphRange: "第 3 段",
+        evidenceSentenceIds: ["r-c1-p3-s1", "r-c1-p3-s2"],
+        trapTags: ["original_word_trap", "logic_mismatch"],
+        prePrediction:
+          "题干问「抄电话簿实验揭示了什么」，预判实验组比对照组产生更多原创用途，答案应含 dull task / creativity 的同义表达。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "participants who spent fifteen minutes copying phone numbers ... produced significantly more original uses",
+            optionPhrase:
+              "Performing a dull task briefly can boost subsequent creativity",
+          },
+          {
+            passagePhrase:
+              "dull, low-effort tasks freed the mind to wander productively",
+            optionPhrase: "boost subsequent creativity",
+          },
+        ],
+        correctReasoning:
+          "第 3 段实验中，先花十五分钟抄电话簿的受试者随后为日常物品想出的原创用途显著多于浏览有趣网页的对照组；研究者解释单调低耗能任务让思绪富有成效地漫游，B 项准确概括该结论。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "browse engaging websites 是原文原词，但原文说浏览有趣网站的是对照组、表现更差，选项把结果说反。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "实验中并没有「散步」这一条件，也没有比较抄号码与散步的减压效果。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: true,
+            trapLabel: "正负极性误读",
+            reason:
+              "alertness 是原文原词，但原文说 without completely shutting down alertness（并未完全关闭），选项夸大成降为零。",
+          },
+        ],
+      },
+      {
+        questionId: "q49",
+        questionNumber: 49,
+        questionType: "段落对比题",
+        stemKeywords: [
+          "distinguish chronic boredom",
+          "brief idleness",
+          "Paragraph 4",
+        ],
+        paragraphRange: "第 4 段",
+        evidenceSentenceIds: ["r-c1-p4-s1", "r-c1-p4-s2"],
+        trapTags: ["polarity_negation", "logic_mismatch"],
+        prePrediction:
+          "题干问第 4 段如何区分长期无聊与短暂放空，预判 whereas 前后一负一正：长期无聊与焦虑相关，短暂放空是心理重启键。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "Persistent lack of meaning in school or work is associated with anxiety and impulsive behavior",
+            optionPhrase: "Chronic boredom harms mental health",
+          },
+          {
+            passagePhrase:
+              "brief moments of quiet idleness act as a mental reset button",
+            optionPhrase: "brief idleness refreshes the mind",
+          },
+          {
+            passagePhrase: "whereas",
+            optionPhrase: "while",
+          },
+        ],
+        correctReasoning:
+          "第 4 段用 whereas 形成对比：长期缺乏意义感与焦虑、冲动行为相关；短暂安静放空则像心理重启键。B 项「长期无聊损害心理健康，短暂放空让头脑 refresh」完整保留该对比。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: true,
+            trapLabel: "正负极性误读",
+            reason:
+              "chronic boredom / brief idleness / anxiety 都是原文原词，但选项把两者的正负作用完全对调。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文主张短暂放空有益，并未说两种形式都应从课堂彻底清除。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: false,
+            trapLabel: "主体错位",
+            reason:
+              "原文没有按年龄区分受益人群，older adults 是凭空添加的主体。",
+          },
+        ],
+      },
+      {
+        questionId: "q50",
+        questionNumber: 50,
+        questionType: "细节事实题",
+        stemKeywords: [
+          "practical step",
+          "educators and designers",
+          "testing",
+        ],
+        paragraphRange: "第 5 段",
+        evidenceSentenceIds: ["r-c1-p5-s1"],
+        trapTags: ["original_word_trap"],
+        prePrediction:
+          "题干问教育者与设计师在尝试什么实际做法，预判定位 short phone-free walks before brainstorming sessions。",
+        correctKey: "C",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "short phone-free walks before brainstorming sessions",
+            optionPhrase:
+              "Taking short walks without phones prior to brainstorming",
+          },
+        ],
+        correctReasoning:
+          "第 5 段首句明确说设计师与教育者正尝试在头脑风暴会议前加入短暂的无手机散步，C 项与原句逐项对应。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文没有提到大学图书馆或禁用笔记本电脑，属于完全无关的信息。",
+          },
+          {
+            key: "B",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "phone-book copying 借用了第 3 段实验的原词，但原文并未主张用它替代小组讨论。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "brainstorming 是原文原词，但「延长两小时」在原文无据，是数字层面的无中生有。",
+          },
+        ],
+      },
+    ],
+  },
+
+  "r-sec-c-2": {
+    paperId: "sample-cet4",
+    unitId: "r-sec-c-2",
+    unitType: "careful_reading",
+    passageMap: [
+      {
+        paragraphId: "r-c2-p1",
+        paragraphLabel: "第 1 段",
+        mainIdea:
+          "背景：电动车走向主流，工程师开始关注电池「退役」后的去向；与常见担忧相反，退役电池几乎不该进填埋场。",
+        toneShift: "引出话题并纠偏",
+        polarity: "contrast",
+      },
+      {
+        paragraphId: "r-c2-p2",
+        paragraphLabel: "第 2 段",
+        mainIdea:
+          "事实：服役八到十年后电池仍保留七到八成容量；虽然续航缩短，却很适合固定式储能。",
+        toneShift: "数据佐证",
+        polarity: "positive",
+      },
+      {
+        paragraphId: "r-c2-p3",
+        paragraphLabel: "第 3 段",
+        mainIdea:
+          "瓶颈：化学回收可提取九成以上金属，真正卡点是胶合模组与不兼容外壳导致的手工慢拆。",
+        toneShift: "转折指出瓶颈",
+        polarity: "contrast",
+      },
+      {
+        paragraphId: "r-c2-p4",
+        paragraphLabel: "第 4 段",
+        mainIdea:
+          "对策：数字电池护照与标准化紧固件，让机器人扫码识别化学配方并在分钟级完成拆解。",
+        toneShift: "提出对策",
+        polarity: "positive",
+      },
+    ],
+    questionZones: [
+      {
+        questionRange: "第 51 题",
+        paragraphHint: "第 2 段",
+        focus:
+          "retain seventy to eighty percent of capacity 与 stationary energy storage 的同义改写。",
+      },
+      {
+        questionRange: "第 52 题",
+        paragraphHint: "第 3 段",
+        focus:
+          "not chemistry but mechanical disassembly；glued modules 与 incompatible casing designs 是瓶颈核心。",
+      },
+      {
+        questionRange: "第 53 题",
+        paragraphHint: "第 4 段",
+        focus:
+          "QR code + identify chemical mix + unbolt in minutes 的跨句合并。",
+      },
+      {
+        questionRange: "第 54 题",
+        paragraphHint: "第 3 段",
+        focus:
+          "over ninety percent 的数字与 valuable metals 的对象核对，警惕 70–80% 的原词干扰。",
+      },
+      {
+        questionRange: "第 55 题",
+        paragraphHint: "全文（第 1、4 段）",
+        focus:
+          "作者既指出 bottleneck，又肯定梯次储能、标准化与机器人拆解前景，整体务实乐观。",
+      },
+    ],
+    corePitfalls: [
+      "第 1 段 Contrary to a common fear + rarely 是对常见担忧的否定，不要读成「电池确实会进填埋场」。",
+      "第 2 段 While 是让步：续航缩短不等于电池无用，主句 remain well suited 才是重点。",
+      "第 3 段 not ... but 结构：瓶颈是机械拆解，不是化学工艺；第 52 题的原词诱饵正来自 chemistry。",
+      "第 4 段 this problem 回指第 3 段的拆解瓶颈，不是指「金属回收率低」。",
+      "第 55 题态度题：承认瓶颈并给出可行方案，属于务实乐观，不是悲观也不是冷漠。",
+    ],
+    sentenceTranslations: {
+      "r-c2-p1-s1":
+        "随着电动汽车从小众尝鲜走向主流交通工具，工程师们越来越关注汽车电池结束行车寿命后的去向。",
+      "r-c2-p1-s2":
+        "与常见的担忧相反，退役的车载电池包几乎不该进入垃圾填埋场。",
+      "r-c2-p2-s1":
+        "即便经过八到十年的公路行驶，大多数锂离子电池包仍保留着原始储电容量的百分之七十到八十。",
+      "r-c2-p2-s2":
+        "虽然容量下降会缩短汽车续航，但这些电池依然非常适合固定式储能——为住宅楼或备用微电网储存白天的太阳能电力。",
+      "r-c2-p3-s1":
+        "当电池最终彻底报废时，现代化学回收工厂可以提取超过百分之九十的锂、钴、镍等高价值金属。",
+      "r-c2-p3-s2":
+        "然而，当前最大的瓶颈不是化学工艺而是机械拆解：胶水粘合的模组和数十种互不兼容的外壳设计，仍迫使技术人员缓慢地手工拆包。",
+      "r-c2-p4-s1":
+        "为解决这一难题，监管机构与车企正在推动“数字电池护照”和标准化紧固件。",
+      "r-c2-p4-s2":
+        "通过扫描外壳上的二维码，自动化机器人很快就能识别内部的精确化学配方，并在几分钟而非数小时内拆解模组。",
+    },
+    sentenceAnatomy: [
+      {
+        sentenceId: "r-c2-p1-s1",
+        subject: "engineers",
+        predicate: "are paying",
+        object:
+          "closer attention to what happens when a car battery reaches the end of its road life",
+        modifiers: [
+          "As electric vehicles move from niche curiosity to mainstream transport",
+          "closer",
+          "when a car battery reaches the end of its road life",
+        ],
+        turnWords: [],
+        polarity: "neutral",
+        polarityNote:
+          "交代背景与关注对象，为后文「退役电池仍有价值」的纠偏作铺垫。",
+        referents: [],
+        backboneZh: "随着电动车走向主流，工程师更关注电池结束行车寿命后的去向。",
+      },
+      {
+        sentenceId: "r-c2-p1-s2",
+        subject: "retired automotive packs",
+        predicate: "belong",
+        object: "in a landfill",
+        modifiers: ["Contrary to a common fear"],
+        turnWords: ["Contrary to", "rarely"],
+        polarity: "contrast",
+        polarityNote:
+          "Contrary to 与 rarely 双重否定常见担忧：退役电池几乎不该进填埋场。",
+        referents: [],
+        backboneZh: "与常见担忧相反，退役电池几乎不该进填埋场。",
+      },
+      {
+        sentenceId: "r-c2-p2-s1",
+        subject: "most lithium-ion packs",
+        predicate: "retain",
+        object:
+          "seventy to eighty percent of their original storage capacity",
+        modifiers: ["Even after eight to ten years of highway driving"],
+        turnWords: ["Even after"],
+        polarity: "positive",
+        polarityNote:
+          "让步后仍保留大部分容量，结果偏正面，是「梯次利用」的事实基础。",
+        referents: [],
+        backboneZh: "即便服役八到十年，多数电池仍保留七到八成原始容量。",
+      },
+      {
+        sentenceId: "r-c2-p2-s2",
+        subject: "the batteries",
+        predicate: "remain",
+        object: "well suited for stationary energy storage",
+        modifiers: [
+          "While that drop may shorten a vehicle's driving range",
+          "—holding daytime solar power for residential buildings or backup microgrids",
+        ],
+        turnWords: ["While"],
+        polarity: "contrast",
+        polarityNote:
+          "While 让步转折：续航变短，但电池更适合固定式储能。",
+        referents: [
+          {
+            pronoun: "that drop",
+            refersTo:
+              "回指上一句 r-c2-p2-s1 中容量从 100% 降至 70–80% 的下降",
+            targetSentenceId: "r-c2-p2-s1",
+          },
+        ],
+        backboneZh: "虽然容量下降缩短续航，但这些电池仍很适合固定式储能。",
+      },
+      {
+        sentenceId: "r-c2-p3-s1",
+        subject: "modern chemical recovery plants",
+        predicate: "can extract",
+        object: "over ninety percent of valuable metals",
+        modifiers: [
+          "Once batteries finally wear out completely",
+          "such as lithium, cobalt, and nickel",
+        ],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "over ninety percent 用高回收率正面说明化学回收的能力。",
+        referents: [],
+        backboneZh: "电池彻底报废后，现代化学回收厂可提取九成以上高价值金属。",
+      },
+      {
+        sentenceId: "r-c2-p3-s2",
+        subject: "the biggest bottleneck today",
+        predicate: "is",
+        object: "not chemistry but mechanical disassembly",
+        modifiers: [
+          "However",
+          "glued modules and dozens of incompatible casing designs still force technicians to take packs apart slowly by hand",
+        ],
+        turnWords: ["However", "not chemistry but mechanical disassembly"],
+        polarity: "contrast",
+        polarityNote:
+          "However + not ... but：真正瓶颈是机械拆解，而非化学工艺。",
+        referents: [],
+        backboneZh: "然而最大瓶颈不是化学而是机械拆解：胶合模组与不兼容外壳仍要手工慢拆。",
+      },
+      {
+        sentenceId: "r-c2-p4-s1",
+        subject: "regulators and automakers",
+        predicate: "are pushing for",
+        object: "digital battery passports and standardized fasteners",
+        modifiers: ["To solve this problem"],
+        turnWords: [],
+        polarity: "positive",
+        polarityNote:
+          "To solve this problem 引出针对拆解瓶颈的正面对策。",
+        referents: [
+          {
+            pronoun: "this problem",
+            refersTo:
+              "回指 r-c2-p3-s2 指出的机械拆解瓶颈：胶合模组、外壳互不兼容、只能手工慢拆",
+            targetSentenceId: "r-c2-p3-s2",
+          },
+        ],
+        backboneZh: "为解决这一难题，监管机构与车企推动数字电池护照和标准化紧固件。",
+      },
+      {
+        sentenceId: "r-c2-p4-s2",
+        subject: "automated robots",
+        predicate: "will soon identify",
+        object: "the exact chemical mix inside",
+        modifiers: [
+          "By scanning a QR code on the casing",
+          "and unbolt modules in minutes",
+          "rather than hours",
+        ],
+        turnWords: ["rather than"],
+        polarity: "positive",
+        polarityNote:
+          "rather than hours 强调分钟级拆解，正面展望技术前景。",
+        referents: [],
+        backboneZh: "机器人扫码即可识别内部化学配方，并在几分钟内拆解模组。",
+      },
+    ],
+    questions: [
+      {
+        questionId: "q51",
+        questionNumber: 51,
+        questionType: "细节事实题",
+        stemKeywords: [
+          "retired electric vehicle batteries",
+          "still useful",
+          "before final recycling",
+        ],
+        paragraphRange: "第 2 段",
+        evidenceSentenceIds: ["r-c2-p2-s1", "r-c2-p2-s2"],
+        trapTags: ["original_word_trap", "logic_mismatch"],
+        prePrediction:
+          "题干问退役电池在最终回收前为何仍有用，预判定位第 2 段的「保留 70–80% 容量」与「适合固定式储能」，答案应含 stationary storage 的同义表达。",
+        correctKey: "A",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "retain seventy to eighty percent of their original storage capacity",
+            optionPhrase: "keep most of their capacity",
+          },
+          {
+            passagePhrase: "remain well suited for stationary energy storage",
+            optionPhrase: "work well for stationary power storage",
+          },
+          {
+            passagePhrase: "Even after eight to ten years of highway driving",
+            optionPhrase: "retired ... before final recycling",
+          },
+        ],
+        correctReasoning:
+          "第 2 段指出，退役电池仍保留七到八成原始容量，虽然续航缩短，但很适合为住宅或微电网做固定式储能；A 项「保留大部分容量且适合固定储能」完整对应。",
+        distractors: [
+          {
+            key: "B",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文讲的是化学回收工厂专业处理，并未说家用熔炉可以轻松熔化电池。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: true,
+            trapLabel: "正负极性误读",
+            reason:
+              "driving range 是原文原词，但原文说容量下降会缩短续航，选项却说静置一年后自动恢复满额续航，正负与事实相反。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文没有讨论拆下后是否需要安全外壳，该信息完全未出现。",
+          },
+        ],
+      },
+      {
+        questionId: "q52",
+        questionNumber: 52,
+        questionType: "原因细节题",
+        stemKeywords: [
+          "currently",
+          "primary obstacle",
+          "battery recycling plants",
+        ],
+        paragraphRange: "第 3 段",
+        evidenceSentenceIds: ["r-c2-p3-s2"],
+        trapTags: ["original_word_trap", "polarity_negation"],
+        prePrediction:
+          "题干问当前回收厂的主要障碍，预判定位 not chemistry but mechanical disassembly 与 glued modules / incompatible casings，答案应含 manual disassembly。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase: "the biggest bottleneck today",
+            optionPhrase: "currently the primary obstacle",
+          },
+          {
+            passagePhrase:
+              "glued modules and dozens of incompatible casing designs still force technicians to take packs apart slowly by hand",
+            optionPhrase:
+              "Slow manual disassembly caused by glued parts and varied casings",
+          },
+          {
+            passagePhrase: "not chemistry but mechanical disassembly",
+            optionPhrase: "not chemical recovery",
+          },
+        ],
+        correctReasoning:
+          "第 3 段第二句用 not ... but 明确说，当前最大瓶颈不是化学工艺而是机械拆解：胶合模组和数十种不兼容外壳迫使技术人员手工慢拆，B 项精准概括。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: true,
+            trapLabel: "正负极性误读",
+            reason:
+              "lithium 与 chemical 都是原文原词，但原文说化学回收可提取九成以上金属，选项反过来说无法回收超过一半。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文讨论的是退役电池的处理，并未说全球缺乏退役电动车。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "solar power 是第 2 段原词，但太阳能供应商是否感兴趣与第 3 段的拆解瓶颈无关。",
+          },
+        ],
+      },
+      {
+        questionId: "q53",
+        questionNumber: 53,
+        questionType: "细节事实题",
+        stemKeywords: [
+          "digital battery passports",
+          "help recycling facilities",
+        ],
+        paragraphRange: "第 4 段",
+        evidenceSentenceIds: ["r-c2-p4-s1", "r-c2-p4-s2"],
+        trapTags: ["original_word_trap", "logic_mismatch"],
+        prePrediction:
+          "题干问数字电池护照如何帮助回收，预判定位 QR code / identify chemical mix / unbolt in minutes，答案应含机器人快速识别化学成分。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "By scanning a QR code on the casing, automated robots will soon identify the exact chemical mix inside",
+            optionPhrase:
+              "letting robots quickly identify internal chemistry via QR codes",
+          },
+          {
+            passagePhrase: "unbolt modules in minutes rather than hours",
+            optionPhrase: "quickly ... recycling facilities",
+          },
+        ],
+        correctReasoning:
+          "第 4 段说，通过扫描外壳二维码，自动化机器人很快能识别内部精确化学配方，并在几分钟而非数小时内拆解模组；B 项准确覆盖这一机制。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "原文讨论的是回收拆解，不是车辆交易或登记费，交易场景是凭空添加的。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: true,
+            trapLabel: "时间/主体错位",
+            reason:
+              "highway 是第 2 段原词，但「把公路质保延长到二十年」在原文无据，时间与主体都被偷换。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "lithium 是原文原词，但原文说的是回收金属，不是用再生塑料纤维替代锂。",
+          },
+        ],
+      },
+      {
+        questionId: "q54",
+        questionNumber: 54,
+        questionType: "数字细节题",
+        stemKeywords: ["How much", "cobalt and nickel", "chemical recovery"],
+        paragraphRange: "第 3 段",
+        evidenceSentenceIds: ["r-c2-p3-s1"],
+        trapTags: ["original_word_trap", "logic_mismatch"],
+        prePrediction:
+          "题干问钴、镍等金属的回收比例，预判定位 over ninety percent；同时警惕第 2 段 70–80% 容量数字的跨段干扰。",
+        correctKey: "C",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "extract over ninety percent of valuable metals such as lithium, cobalt, and nickel",
+            optionPhrase: "Over ninety percent",
+          },
+        ],
+        correctReasoning:
+          "第 3 段首句明确说，现代化学回收厂可提取超过百分之九十的锂、钴、镍等高价值金属，C 项与原文数字一致。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: false,
+            trapLabel: "数字错位",
+            reason:
+              "原文没有出现 30% 这一回收比例，属于凭空编造的数字。",
+          },
+          {
+            key: "B",
+            isOriginalWordTrap: true,
+            trapLabel: "原词诱饵",
+            reason:
+              "70–80% 是第 2 段电池剩余容量的数字，不是金属回收率，属于跨段数字嫁接。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: false,
+            trapLabel: "正负极性误读",
+            reason:
+              "原文强调回收率超过九成，选项说不到一成，方向完全相反。",
+          },
+        ],
+      },
+      {
+        questionId: "q55",
+        questionNumber: 55,
+        questionType: "态度推断题",
+        stemKeywords: [
+          "author's overall attitude",
+          "future",
+          "EV battery recycling",
+        ],
+        paragraphRange: "全文（第 1、4 段）",
+        evidenceSentenceIds: ["r-c2-p1-s2", "r-c2-p4-s2"],
+        trapTags: ["polarity_negation", "logic_mismatch"],
+        prePrediction:
+          "题干问作者对电池回收前景的整体态度；预判作者既承认拆解瓶颈，又肯定梯次储能与机器人拆解方案，应选「务实乐观」而非极端态度。",
+        correctKey: "B",
+        synonymPairs: [
+          {
+            passagePhrase:
+              "retired automotive packs rarely belong in a landfill ... automated robots will soon identify the exact chemical mix",
+            optionPhrase: "Pragmatically optimistic",
+          },
+          {
+            passagePhrase: "the biggest bottleneck today is ...",
+            optionPhrase: "pragmatic（承认现实瓶颈）",
+          },
+        ],
+        correctReasoning:
+          "作者一方面用数据说明退役电池可梯次储能、化学回收率超过九成，另一方面直言机械拆解仍是瓶颈，并介绍电池护照与机器人拆解的对策；既看到问题又肯定可行路径，属于务实乐观。",
+        distractors: [
+          {
+            key: "A",
+            isOriginalWordTrap: true,
+            trapLabel: "正负极性误读",
+            reason:
+              "bottleneck 是原文原词，但作者随即给出数字护照与机器人拆解方案，不能据此推出极度悲观。",
+          },
+          {
+            key: "C",
+            isOriginalWordTrap: false,
+            trapLabel: "无中生有",
+            reason:
+              "全文持续给出数据、问题与对策，态度明显投入，并非冷漠旁观。",
+          },
+          {
+            key: "D",
+            isOriginalWordTrap: false,
+            trapLabel: "正负极性误读",
+            reason:
+              "作者支持回收与标准化，不存在强烈反对的立场。",
+          },
+        ],
+      },
+    ],
+  },
+};
+
+export function getBuiltinReadingAnalysis(
+  paperId: string,
+  unitId: string
+): ReadingUnitAnalysis | null {
+  if (paperId !== "sample-cet4") return null;
+  return SAMPLE_CET4_READING_ANALYSES[unitId] ?? null;
+}

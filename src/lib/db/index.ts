@@ -59,6 +59,7 @@ const INIT_STATEMENTS = [
     wrong_count INTEGER NOT NULL DEFAULT 1,
     status TEXT NOT NULL DEFAULT 'unresolved',
     note TEXT NOT NULL DEFAULT '',
+    error_tags TEXT NOT NULL DEFAULT '[]',
     updated_at TEXT NOT NULL
   );`,
   `CREATE UNIQUE INDEX IF NOT EXISTS wrong_paper_question_idx
@@ -117,6 +118,13 @@ const VOCAB_SM2_MIGRATIONS: Array<{ col: string; sql: string }> = [
   },
 ];
 
+const WRONG_ERROR_TAGS_MIGRATIONS: Array<{ col: string; sql: string }> = [
+  {
+    col: "error_tags",
+    sql: "ALTER TABLE wrong_questions ADD COLUMN error_tags TEXT NOT NULL DEFAULT '[]';",
+  },
+];
+
 export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
   const client = getClient();
   if (!globalForDb.__cet4ReadyPromise) {
@@ -131,6 +139,19 @@ export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
       );
       for (const mig of VOCAB_SM2_MIGRATIONS) {
         if (!existingCols.has(mig.col)) {
+          await client.execute(mig.sql);
+        }
+      }
+
+      // Idempotent migration for error tags on existing wrong_questions tables
+      const wrongInfo = await client.execute(
+        "PRAGMA table_info(wrong_questions);"
+      );
+      const existingWrongCols = new Set(
+        wrongInfo.rows.map((r) => String(r.name ?? r[1] ?? ""))
+      );
+      for (const mig of WRONG_ERROR_TAGS_MIGRATIONS) {
+        if (!existingWrongCols.has(mig.col)) {
           await client.execute(mig.sql);
         }
       }

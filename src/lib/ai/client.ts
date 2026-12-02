@@ -33,7 +33,8 @@ export async function getCachedOrChatCompletion(params: {
     | "grade_writing"
     | "grade_translation"
     | "word_context"
-    | "listening_analysis";
+    | "listening_analysis"
+    | "reading_analysis";
   systemPrompt: string;
   userPrompt: string;
   forceRefresh?: boolean;

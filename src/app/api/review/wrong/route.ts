@@ -3,23 +3,43 @@ import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { ensureDbReady } from "@/lib/db";
 import { wrongQuestions } from "@/lib/db/schema";
+import {
+  parseErrorTags,
+  serializeErrorTags,
+} from "@/lib/knowledge/reading-error-tags";
 
 export const dynamic = "force-dynamic";
 
-const PatchWrongSchema = z.object({
-  id: z.number().int().positive(),
-  note: z.string().optional(),
-  status: z.enum(["unresolved", "resolved"]).optional(),
-});
+const PatchWrongSchema = z
+  .object({
+    id: z.number().int().positive().optional(),
+    paperId: z.string().min(1).optional(),
+    questionId: z.string().min(1).optional(),
+    note: z.string().optional(),
+    status: z.enum(["unresolved", "resolved"]).optional(),
+    errorTags: z.array(z.string()).optional(),
+  })
+  .refine(
+    (data) =>
+      typeof data.id === "number" ||
+      (typeof data.paperId === "string" && typeof data.questionId === "string"),
+    {
+      message: "Either id or both paperId and questionId are required",
+      path: ["id"],
+    }
+  );
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId")?.trim();
+  const unitId = url.searchParams.get("unitId")?.trim();
   const status = url.searchParams.get("status")?.trim();
+  const errorTag = url.searchParams.get("errorTag")?.trim();
 
   const db = await ensureDbReady();
   const conditions = [];
   if (paperId) conditions.push(eq(wrongQuestions.paperId, paperId));
+  if (unitId) conditions.push(eq(wrongQuestions.unitId, unitId));
   if (status === "unresolved" || status === "resolved") {
     conditions.push(eq(wrongQuestions.status, status));
   }
@@ -36,7 +56,11 @@ export async function GET(req: Request) {
           .from(wrongQuestions)
           .orderBy(desc(wrongQuestions.updatedAt));
 
-  return NextResponse.json({ items: rows });
+  const items = errorTag
+    ? rows.filter((row) => parseErrorTags(row.errorTags).includes(errorTag))
+    : rows;
+
+  return NextResponse.json({ items });
 }
 
 export async function PATCH(req: Request) {
@@ -52,16 +76,24 @@ export async function PATCH(req: Request) {
   };
   if (parsed.data.note !== undefined) updates.note = parsed.data.note;
   if (parsed.data.status !== undefined) updates.status = parsed.data.status;
+  if (parsed.data.errorTags !== undefined) {
+    updates.errorTags = serializeErrorTags(parsed.data.errorTags);
+  }
 
-  await db
-    .update(wrongQuestions)
-    .set(updates)
-    .where(eq(wrongQuestions.id, parsed.data.id));
+  const whereCondition =
+    typeof parsed.data.id === "number"
+      ? eq(wrongQuestions.id, parsed.data.id)
+      : and(
+          eq(wrongQuestions.paperId, parsed.data.paperId as string),
+          eq(wrongQuestions.questionId, parsed.data.questionId as string)
+        );
+
+  await db.update(wrongQuestions).set(updates).where(whereCondition);
 
   const updated = await db
     .select()
     .from(wrongQuestions)
-    .where(eq(wrongQuestions.id, parsed.data.id))
+    .where(whereCondition)
     .limit(1);
 
   if (updated.length === 0) {
