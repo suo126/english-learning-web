@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Languages, PenTool, Sparkles } from "lucide-react";
+import { Languages, PenTool } from "lucide-react";
 import type { WritingSection } from "@/lib/schema/paper";
+import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface WritingViewProps {
+  paperId: string;
   section: WritingSection;
   isReview: boolean;
   isExamMode: boolean;
@@ -20,6 +22,7 @@ function countEnglishWords(text: string): number {
 }
 
 export function WritingView({
+  paperId,
   section,
   isReview,
   isExamMode,
@@ -108,15 +111,23 @@ export function WritingView({
           )}
         </div>
 
+        <SubjectiveGradePanel
+          paperId={paperId}
+          kind="writing"
+          text={value}
+          disabled={isExamMode && !isReview}
+          onWordClick={onWordClick}
+        />
+
         {!isReview ? (
-          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-6 text-center text-xs text-[var(--ink-muted)]">
-            完成写作并点击底部「交卷并判分」或切换至「复盘态」后，可查看审题立意要点与参考范文。
+          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">
+            完成写作并点击底部「整卷交卷」或切换至「复盘态」后，可查看审题立意要点与参考范文。
           </div>
         ) : (
           <div className="space-y-5">
             {outlinePoints.length === 0 && modelEssay.length === 0 && (
               <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                本篇真题未附带固定范文。建议重点自检：① 是否紧扣题干要求；② 词数是否落在 {section.minWords}–{section.maxWords} 词区间；③ 段落衔接与主谓一致是否清晰。
+                本篇真题未附带固定范文。可直接使用上方 15 分制智能批改检查词数、段落结构、衔接词与语法规范。
               </div>
             )}
 
@@ -172,13 +183,6 @@ export function WritingView({
                 ))}
               </div>
             )}
-
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-              <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                写作自检提示：可将草稿保留在本地记录中，后续接入作文 15 分制 AI 批改后可直接评分与逐句润色。
-              </span>
-            </div>
           </div>
         )}
       </section>
