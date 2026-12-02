@@ -14,6 +14,8 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Keyboard,
+  Layers,
   Plus,
   Save,
   Search,
@@ -24,7 +26,9 @@ import {
 } from "lucide-react";
 import type { VocabEntryRow, WrongQuestionRow } from "@/lib/db/schema";
 import type { StudyStatsSummary } from "@/lib/scoring/stats";
+import { isVocabDue } from "@/lib/vocab/sm2";
 import { StatsDashboard } from "./StatsDashboard";
+import { VocabStudyPanel, type VocabStudyMode } from "./VocabStudyPanel";
 
 interface ReviewClientProps {
   initialWrongs: WrongQuestionRow[];
@@ -60,6 +64,7 @@ export function ReviewClient({
   );
   const [vocabSearch, setVocabSearch] = useState("");
   const [vocabVisibleLimit, setVocabVisibleLimit] = useState(20);
+  const [studyMode, setStudyMode] = useState<VocabStudyMode | null>(null);
   const [maskMeanings, setMaskMeanings] = useState(false);
   const [revealedVocabIds, setRevealedVocabIds] = useState<Record<number, boolean>>(
     {}
@@ -256,6 +261,8 @@ export function ReviewClient({
 
   const unresolvedCount = wrongs.filter((w) => w.status === "unresolved").length;
   const learningVocabCount = vocabs.filter((v) => v.mastered === 0).length;
+  const dueVocabs = useMemo(() => vocabs.filter((v) => isVocabDue(v)), [vocabs]);
+  const studyQueue = dueVocabs.length > 0 ? dueVocabs : vocabs;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -614,8 +621,47 @@ export function ReviewClient({
       {/* Vocab Book Tab */}
       {tab === "vocab" && (
         <div className="space-y-4">
-          {/* Compact Search + Collapsible Manual Add Toggle */}
+          {/* SM-2 Flashcard / Dictation Study Studio */}
+          {studyMode && (
+            <VocabStudyPanel
+              key={studyMode}
+              mode={studyMode}
+              queue={studyQueue}
+              onRated={(updated) =>
+                setVocabs((prev) =>
+                  prev.map((v) => (v.id === updated.id ? updated : v))
+                )
+              }
+              onSpeak={speakWord}
+              onClose={() => setStudyMode(null)}
+            />
+          )}
+
+          {/* Study Mode Launchers + Search + Collapsible Manual Add Toggle */}
           <div className="flex flex-wrap items-center gap-2">
+            {vocabs.length > 0 && !studyMode && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setStudyMode("flashcard")}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>
+                    SM-2 闪卡复习
+                    {dueVocabs.length > 0 ? ` (${dueVocabs.length} 待背)` : ""}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStudyMode("dictation")}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                >
+                  <Keyboard className="h-3.5 w-3.5" />
+                  <span>听写拼写自测</span>
+                </button>
+              </>
+            )}
             {vocabs.length > 0 && (
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />

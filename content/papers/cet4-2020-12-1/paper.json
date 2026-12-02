@@ -90,7 +90,10 @@
                   "text": "A deadly fish has been spotted in the Mediterranean waters."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s2"
+              ]
             },
             {
               "id": "q2",
@@ -114,7 +117,10 @@
                   "text": "It could add to greenhouse emissions."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s5"
+              ]
             }
           ],
           "audioStartMs": 37330,
@@ -202,7 +208,10 @@
                   "text": "Buses will be the only vehicles allowed on its streets."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -226,7 +235,10 @@
                   "text": "The rising air pollution in Paris."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s3"
+              ]
             }
           ],
           "audioStartMs": 144350,
@@ -310,7 +322,10 @@
                   "text": "His fishing boat got wrecked on a rock."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -334,7 +349,10 @@
                   "text": "Spend a few nights on a small island."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s4"
+              ]
             },
             {
               "id": "q7",
@@ -358,7 +376,10 @@
                   "text": "A New York museum has the world's biggest pearl."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s4"
+              ]
             }
           ],
           "audioStartMs": 255600,
@@ -571,7 +592,10 @@
                   "text": "It produces construction materials."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s7"
+              ]
             },
             {
               "id": "q9",
@@ -595,7 +619,10 @@
                   "text": "It is a family business."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             },
             {
               "id": "q10",
@@ -619,7 +646,10 @@
                   "text": "Legal disputes in many countries."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s24"
+              ]
             },
             {
               "id": "q11",
@@ -643,7 +673,10 @@
                   "text": "Conducting a financial analysis for it."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s27"
+              ]
             }
           ],
           "audioStartMs": 426020,
@@ -882,7 +915,10 @@
                   "text": "She is attracted by the color of the sitting room."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -906,7 +942,10 @@
                   "text": "From a professional interior designer."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             },
             {
               "id": "q14",
@@ -930,7 +969,10 @@
                   "text": "The effect was unexpected."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s25"
+              ]
             },
             {
               "id": "q15",
@@ -954,7 +996,10 @@
                   "text": "She wants him to share his renovation experience with her."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s30"
+              ]
             }
           ],
           "audioStartMs": 615370,
@@ -1092,7 +1137,10 @@
                   "text": "Providing routine care for small children."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1116,7 +1164,10 @@
                   "text": "Many children like to smell things they find or play with."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s5"
+              ]
             },
             {
               "id": "q18",
@@ -1140,7 +1191,10 @@
                   "text": "They are curious about these body parts."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s6"
+              ]
             }
           ],
           "audioStartMs": 836820,
@@ -1270,7 +1324,10 @@
                   "text": "It provided her with physical therapy."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s4"
+              ]
             },
             {
               "id": "q20",
@@ -1294,7 +1351,10 @@
                   "text": "Asking local people for donations."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             },
             {
               "id": "q21",
@@ -1318,7 +1378,10 @@
                   "text": "It is a charity organization."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             }
           ],
           "audioStartMs": 1020040,
@@ -1444,7 +1507,10 @@
                   "text": "How mice imitate human behavior in space."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1468,7 +1534,10 @@
                   "text": "They were not sensitive to the changed environment."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s6"
+              ]
             },
             {
               "id": "q24",
@@ -1492,7 +1561,10 @@
                   "text": "They tried everything possible to escape from the cage."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s11"
+              ]
             },
             {
               "id": "q25",
@@ -1516,7 +1588,10 @@
                   "text": "They repeated their activities every day."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s13"
+              ]
             }
           ],
           "audioStartMs": 1179130,
@@ -1690,52 +1765,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s6"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             }
           ]
         },
@@ -1986,61 +2091,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "According to some people living in San Jose, it has become much harder for the poor to get ahead due to the increased inequality.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "In American history, immigrants used to have a good chance to move upward in society.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "If the problems of San Jose can't be solved, one of America's fundamental beliefs about itself can be shaken.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s2"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "San Jose was among the best cities in America for poor kids to move up the social ladder.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Whether poor kids in San Jose today still have the chance to move upward is questionable.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "San Jose's officials are resolved to give poor kids access to the resources necessary for success in life.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "San Jose appears to manifest some of the best features of America.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "As far as social mobility is concerned, San Jose beat many other progressive cities in America.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Due to some changes like increases in housing prices in San Jose, the prospects for its poor people have dimmed.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Researchers do not have a clear idea why poor children in San Jose achieved such great success several decades ago.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             }
           ]
         },
@@ -2169,7 +2304,10 @@
                   "text": "They lack the necessary resources to address pupils' mental problems."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s3"
+              ]
             },
             {
               "id": "q47",
@@ -2193,7 +2331,10 @@
                   "text": "They cover preventative care for the local resident."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2217,7 +2358,10 @@
                   "text": "In communities."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2241,7 +2385,10 @@
                   "text": "Young people benefit from various kinds of outdoor activities."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s3"
+              ]
             },
             {
               "id": "q50",
@@ -2265,7 +2412,10 @@
                   "text": "A change in the conception of what schools are."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s2"
+              ]
             }
           ]
         },
@@ -2405,7 +2555,10 @@
                   "text": "To show how popular snacks are among movie fans."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2429,7 +2582,10 @@
                   "text": "To make customers believe they are getting a bargain."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q53",
@@ -2453,7 +2609,10 @@
                   "text": "More readers choose the digital over the print edition."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2477,7 +2636,10 @@
                   "text": "To provide customers with a greater variety of goods."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s5"
+              ]
             },
             {
               "id": "q55",
@@ -2501,7 +2663,10 @@
                   "text": "By examining its value equation."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             }
           ]
         }

@@ -128,7 +128,10 @@
                   "text": "They will experience the coldest winter in four decades."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -152,7 +155,10 @@
                   "text": "Decided on this year's energy assistance package of $8 billion in total."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s10"
+              ]
             }
           ],
           "audioStartMs": 39520,
@@ -248,7 +254,10 @@
                   "text": "They pay insufficient attention to their choice of food."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s2"
+              ]
             },
             {
               "id": "q4",
@@ -272,7 +281,10 @@
                   "text": "Those who rated their diet as poor."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s9"
+              ]
             }
           ],
           "audioStartMs": 165840,
@@ -362,7 +374,10 @@
                   "text": "They found an elephant wandering around a well."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -386,7 +401,10 @@
                   "text": "To get food for the elephant."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -410,7 +428,10 @@
                   "text": "The elephant was given medical treatment for many days."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             }
           ],
           "audioStartMs": 287260,
@@ -585,7 +606,10 @@
                   "text": "He wanted to be less dependent on his phone."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s4"
+              ]
             },
             {
               "id": "q9",
@@ -609,7 +633,10 @@
                   "text": "Impulse purchasing."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s8"
+              ]
             },
             {
               "id": "q10",
@@ -633,7 +660,10 @@
                   "text": "Pay either in cash or with his phone."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s12"
+              ]
             },
             {
               "id": "q11",
@@ -657,7 +687,10 @@
                   "text": "Thinking twice before buying something."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             }
           ],
           "audioStartMs": 441460,
@@ -825,7 +858,10 @@
                   "text": "He is not up to anything challenging."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -849,7 +885,10 @@
                   "text": "Basketball."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             },
             {
               "id": "q14",
@@ -873,7 +912,10 @@
                   "text": "The odds of becoming a professional sportsman someday."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             },
             {
               "id": "q15",
@@ -897,7 +939,10 @@
                   "text": "It is completely different from other outdoor games."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s18"
+              ]
             }
           ],
           "audioStartMs": 627690,
@@ -1029,7 +1074,10 @@
                   "text": "It proves to be the most complicated stage of space missions."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1053,7 +1101,10 @@
                   "text": "They are treated as expendable."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s12"
+              ]
             },
             {
               "id": "q18",
@@ -1077,7 +1128,10 @@
                   "text": "The technology for effectively protecting ozone from being destroyed."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s15"
+              ]
             }
           ],
           "audioStartMs": 847990,
@@ -1191,7 +1245,10 @@
                   "text": "It can boost children's interest in communication."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             },
             {
               "id": "q20",
@@ -1215,7 +1272,10 @@
                   "text": "By showing children how to acquire knowledge about healthy pets."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s6"
+              ]
             },
             {
               "id": "q21",
@@ -1239,7 +1299,10 @@
                   "text": "By visiting friends who have household pets."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s12"
+              ]
             }
           ],
           "audioStartMs": 1036540,
@@ -1371,7 +1434,10 @@
                   "text": "Answer questions raised by applicants and their parents."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1395,7 +1461,10 @@
                   "text": "Regulate public institutions by law."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q24",
@@ -1419,7 +1488,10 @@
                   "text": "They appeal most to students from other states in the U.S."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s10"
+              ]
             },
             {
               "id": "q25",
@@ -1443,7 +1515,10 @@
                   "text": "Some students may lack adequate access."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s14"
+              ]
             }
           ],
           "audioStartMs": 1199870,
@@ -1594,52 +1669,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             }
           ]
         },
@@ -1972,61 +2077,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Judging from the slowing rate of sales growth, there is still hope to combat bottled water.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Bottled water manufacturers base their arguments against bans of plastic bottles on health concerns rather than on profits.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Sales of bottled water in Britain hit a record high last year even though people are increasingly aware that plastics are environmentally unfriendly.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s4"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "It often happens that people can lack reason when faced with skillful marketing.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "One city on the west coast of America has banned single-use bottles from its property and events.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s10"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Manufacturing and shipping of plastic water bottles consume a tremendous amount of fossil fuels.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s5"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "One large beverage company has adapted its operations when confronted with challenges from health and environmental advocates.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Bottled water is considerably more expensive than tap water.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Fountains could be seen in cities before bottled water became popular.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s4"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "More people have taken to bottled water because of their health awareness.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s2"
+              ]
             }
           ]
         },
@@ -2158,7 +2293,10 @@
                   "text": "It is unrealistic to give all Australian youth a financial education."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2182,7 +2320,10 @@
                   "text": "Overwhelmed by the resources online."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2206,7 +2347,10 @@
                   "text": "Financial courses were as unpopular as compulsory English classes."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2230,7 +2374,10 @@
                   "text": "It should be integrated into high school education."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2254,7 +2401,10 @@
                   "text": "Help them become familiar with the world of money."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p9-s1"
+              ]
             }
           ]
         },
@@ -2391,7 +2541,10 @@
                   "text": "Relieve them of heart trouble."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s3"
+              ]
             },
             {
               "id": "q52",
@@ -2415,7 +2568,10 @@
                   "text": "They could become unavailable in less than 30 years."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2439,7 +2595,10 @@
                   "text": "The quality of cocoa beans would suffer greatly."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s3"
+              ]
             },
             {
               "id": "q54",
@@ -2463,7 +2622,10 @@
                   "text": "They have benefited by raising prices of cocoa beans."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2487,7 +2649,10 @@
                   "text": "Transplant the genes of tougher plants to cacao seedlings."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s1"
+              ]
             }
           ]
         }

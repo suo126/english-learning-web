@@ -114,7 +114,10 @@
                   "text": "Particles emitted by power plants."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s3"
+              ]
             },
             {
               "id": "q2",
@@ -138,7 +141,10 @@
                   "text": "They may be affecting the world's climate."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s3"
+              ]
             }
           ],
           "audioStartMs": 35980,
@@ -234,7 +240,10 @@
                   "text": "To dismiss the bad-tempered supervisor."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s3"
+              ]
             },
             {
               "id": "q4",
@@ -258,7 +267,10 @@
                   "text": "It was seeking help from the police."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s7"
+              ]
             }
           ],
           "audioStartMs": 154850,
@@ -354,7 +366,10 @@
                   "text": "The road was covered with spilled gas."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -378,7 +393,10 @@
                   "text": "A truck hit a barrier and overturned."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s2"
+              ]
             },
             {
               "id": "q7",
@@ -402,7 +420,10 @@
                   "text": "It was difficult to contact the manufacturer."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             }
           ],
           "audioStartMs": 284210,
@@ -596,7 +617,10 @@
                   "text": "She had been cheated using phone apps."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s4"
+              ]
             },
             {
               "id": "q9",
@@ -620,7 +644,10 @@
                   "text": "They are less aware of the value of their money."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s10"
+              ]
             },
             {
               "id": "q10",
@@ -644,7 +671,10 @@
                   "text": "Electronic devices."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s12"
+              ]
             },
             {
               "id": "q11",
@@ -668,7 +698,10 @@
                   "text": "It appeals more to younger people."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             }
           ],
           "audioStartMs": 468860,
@@ -957,7 +990,10 @@
                   "text": "He wanted the furniture store to give him a refund."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -981,7 +1017,10 @@
                   "text": "Buy another brand of furniture."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             },
             {
               "id": "q14",
@@ -1005,7 +1044,10 @@
                   "text": "Give the money back."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s15"
+              ]
             },
             {
               "id": "q15",
@@ -1029,7 +1071,10 @@
                   "text": "She checked all the items with the man."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s41"
+              ]
             }
           ],
           "audioStartMs": 654270,
@@ -1161,7 +1206,10 @@
                   "text": "Donating to charity."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q17",
@@ -1185,7 +1233,10 @@
                   "text": "Things that cost a lot of money."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q18",
@@ -1209,7 +1260,10 @@
                   "text": "It did little business because of the unusual cold weather."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s14"
+              ]
             }
           ],
           "audioStartMs": 882250,
@@ -1327,7 +1381,10 @@
                   "text": "Call for change in the local government."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s3"
+              ]
             },
             {
               "id": "q20",
@@ -1351,7 +1408,10 @@
                   "text": "Following his example."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s13"
+              ]
             },
             {
               "id": "q21",
@@ -1375,7 +1435,10 @@
                   "text": "Sending him hand-made bags."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             }
           ],
           "audioStartMs": 1054400,
@@ -1489,7 +1552,10 @@
                   "text": "To install some audio equipment in a lab."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1513,7 +1579,10 @@
                   "text": "They asked their experimenter to hang up the phone."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             },
             {
               "id": "q24",
@@ -1537,7 +1606,10 @@
                   "text": "A decline in academic performance."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s9"
+              ]
             },
             {
               "id": "q25",
@@ -1561,7 +1633,10 @@
                   "text": "Ensure they have sufficient sleep every day."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             }
           ],
           "audioStartMs": 1224190,
@@ -1719,52 +1794,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             }
           ]
         },
@@ -2057,61 +2162,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Increased use of digital devices steals away children's playtime.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Since the beginning of this century, an increasing amount of time has been shifted in public schools from recess to academic activities.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "It has been acknowledged that while kids may welcome pediatricians' recommendation, their parents may doubt its feasibility.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "According to some professionals, deprivation of young children's playtime will do harm not only to children themselves but to the country and the world.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "By playing with children, parents can prevent them from being harmed by stress.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Playing with digital devices discourages kids from active discovery, according to pediatrician Dr. Michael Yogman.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s4"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "The suggestion of letting children simply play may sound like going backwards to parents who want to help build their children's skills.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Dr. Michael Yogman believes the idea that parents should carefully schedule children's time may not be helpful to their growth.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "One quarter of teachers in an American city said that children in kindergartens had no time for playing freely.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "According to a pediatrician, no matter what kind of play children engage in, they are learning how to create things.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             }
           ]
         },
@@ -2263,7 +2398,10 @@
                   "text": "Attempting to meet society's expectation of appearance."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q47",
@@ -2287,7 +2425,10 @@
                   "text": "They may not be equal to people's contributions."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q48",
@@ -2311,7 +2452,10 @@
                   "text": "How bosses' perception of body image impacts employees' advancement."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             },
             {
               "id": "q49",
@@ -2335,7 +2479,10 @@
                   "text": "Gender inequality continues to frustrate a lot of female employees."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             },
             {
               "id": "q50",
@@ -2359,7 +2506,10 @@
                   "text": "Excluding body shape as a category in the labor contract."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             }
           ]
         },
@@ -2478,7 +2628,10 @@
                   "text": "The concept of work-life balance contributes little to a fulfilling life."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2502,7 +2655,10 @@
                   "text": "It differs from person to person."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s4"
+              ]
             },
             {
               "id": "q53",
@@ -2526,7 +2682,10 @@
                   "text": "We do demanding work that brings our capacity into full play."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s2"
+              ]
             },
             {
               "id": "q54",
@@ -2550,7 +2709,10 @@
                   "text": "It is risky."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2574,7 +2736,10 @@
                   "text": "Strive for a more fulfilling life."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             }
           ]
         }

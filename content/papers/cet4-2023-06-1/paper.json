@@ -97,7 +97,10 @@
                   "text": "She was accused of violating a city law."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -121,7 +124,10 @@
                   "text": "No one should go unpunished for violating law."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s6"
+              ]
             }
           ],
           "audioStartMs": 31820,
@@ -198,7 +204,10 @@
                   "text": "Send in applications before Friday."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s2"
+              ]
             },
             {
               "id": "q4",
@@ -222,7 +231,10 @@
                   "text": "Potatoes mostly."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s3"
+              ]
             }
           ],
           "audioStartMs": 142430,
@@ -305,7 +317,10 @@
                   "text": "He attracted public attention at a media event."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -329,7 +344,10 @@
                   "text": "Pay for the cost of a new medal."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s4"
+              ]
             },
             {
               "id": "q7",
@@ -353,7 +371,10 @@
                   "text": "Keep them in a safe place."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s6"
+              ]
             }
           ],
           "audioStartMs": 284680,
@@ -457,7 +478,10 @@
                   "text": "She bought some new software for it."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s2"
+              ]
             },
             {
               "id": "q9",
@@ -481,7 +505,10 @@
                   "text": "It induces people to fall asleep."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s4"
+              ]
             },
             {
               "id": "q10",
@@ -505,7 +532,10 @@
                   "text": "He has been burdened with excessive work."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s7"
+              ]
             },
             {
               "id": "q11",
@@ -529,7 +559,10 @@
                   "text": "Overuse of electronic devices may cause heart disease."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s8"
+              ]
             }
           ],
           "audioStartMs": 462210,
@@ -633,7 +666,10 @@
                   "text": "What they liked to do most after school."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s1"
+              ]
             },
             {
               "id": "q13",
@@ -657,7 +693,10 @@
                   "text": "A basketball player."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q14",
@@ -681,7 +720,10 @@
                   "text": "Practical."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q15",
@@ -705,7 +747,10 @@
                   "text": "Dismiss their high expectations of their kids."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s9"
+              ]
             }
           ],
           "audioStartMs": 648020,
@@ -776,7 +821,10 @@
                   "text": "Promote Internet-ready phones."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q17",
@@ -800,7 +848,10 @@
                   "text": "They boast the longest battery life."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s4"
+              ]
             },
             {
               "id": "q18",
@@ -824,7 +875,10 @@
                   "text": "A digitally-designed system."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s5"
+              ]
             }
           ],
           "audioStartMs": 868880,
@@ -913,7 +967,10 @@
                   "text": "It satisfied consumer demands on the whole."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -937,7 +994,10 @@
                   "text": "A rapid increase in U.S. petroleum chemical production."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s3"
+              ]
             },
             {
               "id": "q21",
@@ -961,7 +1021,10 @@
                   "text": "Take measures to promote the use of recycled plastic."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s6"
+              ]
             }
           ],
           "audioStartMs": 1057310,
@@ -1020,7 +1083,10 @@
                   "text": "It is a nap research institute."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1044,7 +1110,10 @@
                   "text": "To feel how difficult it is to get his idea across."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q24",
@@ -1068,7 +1137,10 @@
                   "text": "They are affected by the overuse of social media."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             },
             {
               "id": "q25",
@@ -1092,7 +1164,10 @@
                   "text": "Many of his friends daydream in the office."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             }
           ],
           "audioStartMs": 1245730,
@@ -1245,52 +1320,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p1-s4"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p1-s4"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p1-s5"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             }
           ]
         },
@@ -1613,61 +1718,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "According to Francis Dittoh, their speech-based weather information service was meant to be inexpensive and easy to use.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s6"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Using voice instead of typing enables doctors to spend more time taking care of patients.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "It is extremely difficult to convert voice into text because of different pronunciations.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "African farmers unable to read often don't have access to important information conveyed online.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Some phone users worry advertisers will take advantage of voice assistants to send ads directly to them.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s8"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "The spoken web is helpful when one's hands are occupied.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Some people believe online interaction would soon depend mainly on voice.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Setting up a spoken web is by no means an easy task.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Weather information is extremely important to farmers.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Some people are concerned about privacy because their phones are constantly collecting their personal information.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s7"
+              ]
             }
           ]
         },
@@ -1807,7 +1942,10 @@
                   "text": "An absolute necessity for happiness."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s3"
+              ]
             },
             {
               "id": "q47",
@@ -1831,7 +1969,10 @@
                   "text": "Many Americans' private life has been negatively affected."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -1855,7 +1996,10 @@
                   "text": "Questions concerning housing development."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q49",
@@ -1879,7 +2023,10 @@
                   "text": "One in which the affluent enjoy a more comfortable life at the expense of the poor."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             },
             {
               "id": "q50",
@@ -1903,7 +2050,10 @@
                   "text": "All amenities made accessible to the rich and the poor alike."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s2"
+              ]
             }
           ]
         },
@@ -2062,7 +2212,10 @@
                   "text": "They have more positive qualities than most of us."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             },
             {
               "id": "q52",
@@ -2086,7 +2239,10 @@
                   "text": "Entrepreneurs are more naturally driven to success."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2110,7 +2266,10 @@
                   "text": "Avoiding radical change in one's career direction."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q54",
@@ -2134,7 +2293,10 @@
                   "text": "It will result in a slow recovery."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2158,7 +2320,10 @@
                   "text": "Prioritize health and happiness over material success."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s3"
+              ]
             }
           ]
         }

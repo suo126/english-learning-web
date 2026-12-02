@@ -122,7 +122,10 @@
                   "text": "They have the same ethnic background."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s2"
+              ]
             },
             {
               "id": "q2",
@@ -146,7 +149,10 @@
                   "text": "It resembles family ties."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 42400,
@@ -236,7 +242,10 @@
                   "text": "See whether they are actually related."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s5"
+              ]
             },
             {
               "id": "q4",
@@ -260,7 +269,10 @@
                   "text": "They were both 60 years of age."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s2"
+              ]
             }
           ],
           "audioStartMs": 169470,
@@ -362,7 +374,10 @@
                   "text": "The kilometer-long beach was practically deserted."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             },
             {
               "id": "q6",
@@ -386,7 +401,10 @@
                   "text": "One of the five tourists."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             },
             {
               "id": "q7",
@@ -410,7 +428,10 @@
                   "text": "It was tourists not natives who were cleaning up the beach."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s9"
+              ]
             }
           ],
           "audioStartMs": 276320,
@@ -630,7 +651,10 @@
                   "text": "He is physically unfit for it."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s1"
+              ]
             },
             {
               "id": "q9",
@@ -654,7 +678,10 @@
                   "text": "To give her little nephew a treat."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s12"
+              ]
             },
             {
               "id": "q10",
@@ -678,7 +705,10 @@
                   "text": "He spends most of his time in the gym."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s17"
+              ]
             },
             {
               "id": "q11",
@@ -702,7 +732,10 @@
                   "text": "Planning Christmas celebrations."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s3"
+              ]
             }
           ],
           "audioStartMs": 439670,
@@ -896,7 +929,10 @@
                   "text": "It argues for postponing retirement."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -920,7 +956,10 @@
                   "text": "One should start saving as early as possible."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s8"
+              ]
             },
             {
               "id": "q14",
@@ -944,7 +983,10 @@
                   "text": "It is the way to quit a job one hates."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             },
             {
               "id": "q15",
@@ -968,7 +1010,10 @@
                   "text": "By following the counsel of financial planners."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s20"
+              ]
             }
           ],
           "audioStartMs": 612840,
@@ -1094,7 +1139,10 @@
                   "text": "They were influenced by the presence of someone from an outsider group."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1118,7 +1166,10 @@
                   "text": "When they were offered both candy and fruit as a snack."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             },
             {
               "id": "q18",
@@ -1142,7 +1193,10 @@
                   "text": "By maintaining its positive image."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s14"
+              ]
             }
           ],
           "audioStartMs": 844770,
@@ -1274,7 +1328,10 @@
                   "text": "The work universities are doing to help students succeed academically"
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1298,7 +1355,10 @@
                   "text": "Their leadership capacities."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s5"
+              ]
             },
             {
               "id": "q21",
@@ -1322,7 +1382,10 @@
                   "text": "Help students with mental issues pull through."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             }
           ],
           "audioStartMs": 1025980,
@@ -1454,7 +1517,10 @@
                   "text": "Remain optimistic even in difficulty."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s2"
+              ]
             },
             {
               "id": "q23",
@@ -1478,7 +1544,10 @@
                   "text": "Being willing to experiment with novel ideas."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s6"
+              ]
             },
             {
               "id": "q24",
@@ -1502,7 +1571,10 @@
                   "text": "Examine our strategies and find out weaknesses."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s9"
+              ]
             },
             {
               "id": "q25",
@@ -1526,7 +1598,10 @@
                   "text": "Less competition."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s10"
+              ]
             }
           ],
           "audioStartMs": 1208440,
@@ -1677,52 +1752,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p5-s3"
+              ]
             }
           ]
         },
@@ -1983,61 +2088,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "One consequence of climate change is that some people may not have adequate access to certain foods.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s4"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "People around the world are eating foods more similar than what they used to eat.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "A recent news report talked about scientific efforts to help crops survive droughts through genetic engineering.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s2"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "It is predicted that climate change will affect the availability and price of quality chocolate.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s4"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "People wonder if certain crops and foodstuffs could disappear like some animal species due to climate change.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Although farms in the US can move a bit northward, crop yields may decrease.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "One possible solution to the food security problem is diversification of diet.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "It remains unsettled whether the global food supply problem can be solved by creating heat-tolerant crops through genetic engineering.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s1"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Poor people may have to give up eating certain foods because of their high prices.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "A number of existing farming technologies could be used to reduce the negative effect of climate change on food production.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s2"
+              ]
             }
           ]
         },
@@ -2177,7 +2312,10 @@
                   "text": "He believes busyness ensures accomplishments."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2201,7 +2339,10 @@
                   "text": "We find few people of high status have time for leisure."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s3"
+              ]
             },
             {
               "id": "q48",
@@ -2225,7 +2366,10 @@
                   "text": "It does much harm to many busy employees' well-being."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q49",
@@ -2249,7 +2393,10 @@
                   "text": "One is simply enjoying their time off work."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             },
             {
               "id": "q50",
@@ -2273,7 +2420,10 @@
                   "text": "To encourage both employers and employees to answer emails promptly."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             }
           ]
         },
@@ -2403,7 +2553,10 @@
                   "text": "It is due to the fact that women care more about their company's money."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s3"
+              ]
             },
             {
               "id": "q52",
@@ -2427,7 +2580,10 @@
                   "text": "What accounted for the gender gap in airfares."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2451,7 +2607,10 @@
                   "text": "The gender gap tended to narrow to a significant degree."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s4"
+              ]
             },
             {
               "id": "q54",
@@ -2475,7 +2634,10 @@
                   "text": "It can result in increasing labor-management conflicts."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2499,7 +2661,10 @@
                   "text": "It can enhance large multinational companies' competitiveness."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s1"
+              ]
             }
           ]
         }

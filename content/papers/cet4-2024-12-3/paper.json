@@ -176,52 +176,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p6-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p7-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p7-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p8-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p8-s1"
+              ]
             }
           ]
         },
@@ -532,61 +562,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Acquisition of new knowledge may not guarantee the progress that you aim to make.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Your current situation in life is built on the beliefs and habits you have been practicing daily.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Knowing the best way to learn a foreign language will not enable you to speak it without actual practice.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s7"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "People may find it demanding to create a goal which will take a long time to achieve.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s5"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Learning and practicing seem to be very much alike, but the two processes can lead to quite different outcomes.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Absorbing new information is helpful in making better decisions prior to action.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s5"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Sometimes we may feel like we are making progress by doing some research or making preparations, but actually we are staying at the starting point.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "We are inclined to think that a lack of knowledge prevents us from advancing to a better future.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Learning can benefit you by itself, but only practice can turn what you learn into meaningful contributions.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Practice involves repeating a process intentionally to attain a particular objective.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             }
           ]
         },
@@ -726,7 +786,10 @@
                   "text": "There is a long way to go before humans can interact with driverless vehicles."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -750,7 +813,10 @@
                   "text": "Most end users do not understand the terms after reading them through."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q48",
@@ -774,7 +840,10 @@
                   "text": "Take note of the message though fatigued."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q49",
@@ -798,7 +867,10 @@
                   "text": "It will probably not provide manufacturers adequate protection from legal responsibilities."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q50",
@@ -822,7 +894,10 @@
                   "text": "Facilitating their access to the information provided by the seller."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             }
           ]
         },
@@ -971,7 +1046,10 @@
                   "text": "It has been funded by food companies and health experts."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q52",
@@ -995,7 +1073,10 @@
                   "text": "Americans can rely on food supplements to prevent protein deficiency."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q53",
@@ -1019,7 +1100,10 @@
                   "text": "How serious their protein deficiency is and what remedies they use."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1043,7 +1127,10 @@
                   "text": "Sugary and fatty foods."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p7-s1"
+              ]
             },
             {
               "id": "q55",
@@ -1067,7 +1154,10 @@
                   "text": "Replace meals with protein bars."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             }
           ]
         }

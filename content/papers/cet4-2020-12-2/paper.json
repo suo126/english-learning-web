@@ -114,7 +114,10 @@
                   "text": "He did an unusual good deed."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s2"
+              ]
             },
             {
               "id": "q2",
@@ -138,7 +141,10 @@
                   "text": "Pay the waiter's school tuition."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 34520,
@@ -252,7 +258,10 @@
                   "text": "What to do about the rising level of the seawater."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -276,7 +285,10 @@
                   "text": "It faces strong opposition from many villagers."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s5"
+              ]
             }
           ],
           "audioStartMs": 137690,
@@ -390,7 +402,10 @@
                   "text": "To find out how people express gratitude."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s2"
+              ]
             },
             {
               "id": "q6",
@@ -414,7 +429,10 @@
                   "text": "They interviewed people who didn't say thank you."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s8"
+              ]
             },
             {
               "id": "q7",
@@ -438,7 +456,10 @@
                   "text": "People are ungrateful when in a bad mood."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 259470,
@@ -672,7 +693,10 @@
                   "text": "To complain about the faulty solar panels."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             },
             {
               "id": "q9",
@@ -696,7 +720,10 @@
                   "text": "He has a large family."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             },
             {
               "id": "q10",
@@ -720,7 +747,10 @@
                   "text": "The quality of the solar panels."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s20"
+              ]
             },
             {
               "id": "q11",
@@ -744,7 +774,10 @@
                   "text": "About five years."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s27"
+              ]
             }
           ],
           "audioStartMs": 437910,
@@ -934,7 +967,10 @@
                   "text": "At a local transportation authority."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -958,7 +994,10 @@
                   "text": "She wanted to spend more time with her family."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s11"
+              ]
             },
             {
               "id": "q14",
@@ -982,7 +1021,10 @@
                   "text": "Two weeks."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s14"
+              ]
             },
             {
               "id": "q15",
@@ -1006,7 +1048,10 @@
                   "text": "Learning more about wine making."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s12"
+              ]
             }
           ],
           "audioStartMs": 629300,
@@ -1132,7 +1177,10 @@
                   "text": "Pay a green tax upon arrival."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s2"
+              ]
             },
             {
               "id": "q17",
@@ -1156,7 +1204,10 @@
                   "text": "It has experienced an overall decline in air quality."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q18",
@@ -1180,7 +1231,10 @@
                   "text": "To impose a penalty on anyone caught littering."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s9"
+              ]
             }
           ],
           "audioStartMs": 834530,
@@ -1306,7 +1360,10 @@
                   "text": "It's population is now showing signs of increase."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             },
             {
               "id": "q20",
@@ -1330,7 +1387,10 @@
                   "text": "Decreasing birthrates."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             },
             {
               "id": "q21",
@@ -1354,7 +1414,10 @@
                   "text": "To seek breeding grounds."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             }
           ],
           "audioStartMs": 1014190,
@@ -1498,7 +1561,10 @@
                   "text": "They buy more milk than the British."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s4"
+              ]
             },
             {
               "id": "q23",
@@ -1522,7 +1588,10 @@
                   "text": "It tends to make people fat."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s4"
+              ]
             },
             {
               "id": "q24",
@@ -1546,7 +1615,10 @@
                   "text": "They have eaten food incompatible with milk."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s17"
+              ]
             },
             {
               "id": "q25",
@@ -1570,7 +1642,10 @@
                   "text": "It supplies the body with enough calories."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s13"
+              ]
             }
           ],
           "audioStartMs": 1186950,
@@ -1752,52 +1827,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s5"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s6"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s5"
+              ]
             }
           ]
         },
@@ -2106,61 +2211,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "One legislative staffer assumed that a woman of color who advocated affordable childcare must be a single mother.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "People from different races, genders and regions all suffer from a lack of financial security.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "According to a survey, while the majority believe too little assistance is given to the poor, more than a third believe too much is spent on welfare.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "A research group has found that Americans who are struggling are thought to be lazy and to have made the wrong decisions.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Under the old system in America, a mother was supposed to stay home and take care of her children.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "It was found that nearly 50% of Americans are poor or receive low pay.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s4"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Americans usually overestimate the number of blacks receiving welfare benefits.",
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-b-pN-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "It is impossible for Americans to lift themselves out of poverty entirely on their own.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Nowadays, it seems none of us can get away from income inequality.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Assumptions about poor people become even more negative when they live on welfare.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s3"
+              ]
             }
           ]
         },
@@ -2308,7 +2443,10 @@
                   "text": "When they engage in some routine activities."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s2"
+              ]
             },
             {
               "id": "q47",
@@ -2332,7 +2470,10 @@
                   "text": "Harmful conduct."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q48",
@@ -2356,7 +2497,10 @@
                   "text": "Many volunteers are unable to resist boredom longer than fifteen minutes."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q49",
@@ -2380,7 +2524,10 @@
                   "text": "It may facilitate independent learning."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2404,7 +2551,10 @@
                   "text": "Allow oneself some time to be bored."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             }
           ]
         },
@@ -2559,7 +2709,10 @@
                   "text": "Rich countries are doing little to address deforestation."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2583,7 +2736,10 @@
                   "text": "Those that provide enormous government subsidies."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2607,7 +2763,10 @@
                   "text": "The green movement."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2631,7 +2790,10 @@
                   "text": "Their stable supply of building materials."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s6"
+              ]
             },
             {
               "id": "q55",
@@ -2655,7 +2817,10 @@
                   "text": "Developed and developing countries are moving in opposite directions."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s3"
+              ]
             }
           ]
         }

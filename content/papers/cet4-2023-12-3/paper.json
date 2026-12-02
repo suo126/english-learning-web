@@ -165,52 +165,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             }
           ]
         },
@@ -533,61 +563,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Research has found the use of digital technology benefits not only teenagers' social lives but also their studies.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "It is urgent that schools teach kids how to verify online information.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Students now write longer and more complex essays than their counterparts in previous decades while the error rates remain unchanged.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Newspaper reports of teenagers give a false picture of their behaviour.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Parents are advised to mind their own digital behaviour and set a good example for their kids.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s5"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Contrary to parents' belief, kids try hard to leave as few traces as possible on the web.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Students' ability to learn formal writing is unlikely to be affected by texting.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Historically, new technologies have always caused great fears among parents.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "The reading culture was seriously affected by cable television some four decades ago.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Teachers say that kids' writing is too casual, using language characteristic of text messages.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s3"
+              ]
             }
           ]
         },
@@ -736,7 +796,10 @@
                   "text": "He owed his great success to several well-known horse trainers."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -760,7 +823,10 @@
                   "text": "It was really a major obstacle hard to overcome on their own."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -784,7 +850,10 @@
                   "text": "He took three Grand National wins in the 1970s."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             },
             {
               "id": "q49",
@@ -808,7 +877,10 @@
                   "text": "He could be expected to repeat his glory in the prime of his career."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             },
             {
               "id": "q50",
@@ -832,7 +904,10 @@
                   "text": "He remained famous and popular."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s3"
+              ]
             }
           ]
         },
@@ -986,7 +1061,10 @@
                   "text": "Rely on instincts in decision-making."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q52",
@@ -1010,7 +1088,10 @@
                   "text": "Personal feelings and business strategies"
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q53",
@@ -1034,7 +1115,10 @@
                   "text": "Prioritize instincts over data."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q54",
@@ -1058,7 +1142,10 @@
                   "text": "Apply definitive criteria."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s2"
+              ]
             },
             {
               "id": "q55",
@@ -1082,7 +1169,10 @@
                   "text": "Refraining from trusting instincts arbitrarily."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             }
           ]
         }

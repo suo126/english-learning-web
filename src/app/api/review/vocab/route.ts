@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ensureDbReady } from "@/lib/db";
 import { vocabEntries } from "@/lib/db/schema";
 import { normalizeWord } from "@/lib/dict/service";
+import { computeNextSm2 } from "@/lib/vocab/sm2";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ const PatchVocabSchema = z.object({
   note: z.string().optional(),
   meaning: z.string().optional(),
   mastered: z.boolean().optional(),
+  rating: z.enum(["again", "hard", "good", "easy"]).optional(),
 });
 
 export async function GET() {
@@ -94,11 +96,30 @@ export async function PATCH(req: Request) {
   }
 
   const db = await ensureDbReady();
+  const existing = await db
+    .select()
+    .from(vocabEntries)
+    .where(eq(vocabEntries.id, parsed.data.id))
+    .limit(1);
+
+  if (existing.length === 0) {
+    return NextResponse.json({ error: "Vocab entry not found" }, { status: 404 });
+  }
+
+  const now = new Date();
   const updates: Partial<typeof vocabEntries.$inferInsert> = {
-    updatedAt: new Date().toISOString(),
+    updatedAt: now.toISOString(),
   };
   if (parsed.data.note !== undefined) updates.note = parsed.data.note;
   if (parsed.data.meaning !== undefined) updates.meaning = parsed.data.meaning;
+  if (parsed.data.rating !== undefined) {
+    const nextSm2 = computeNextSm2(existing[0], parsed.data.rating, now);
+    updates.reviewCount = nextSm2.reviewCount;
+    updates.easeFactor = nextSm2.easeFactor;
+    updates.intervalDays = nextSm2.intervalDays;
+    updates.nextReviewAt = nextSm2.nextReviewAt;
+    updates.mastered = nextSm2.mastered;
+  }
   if (parsed.data.mastered !== undefined) {
     updates.mastered = parsed.data.mastered ? 1 : 0;
   }
@@ -114,7 +135,7 @@ export async function PATCH(req: Request) {
     .where(eq(vocabEntries.id, parsed.data.id))
     .limit(1);
 
-  return NextResponse.json({ item: updated[0] ?? null });
+  return NextResponse.json({ item: updated[0] });
 }
 
 export async function DELETE(req: Request) {

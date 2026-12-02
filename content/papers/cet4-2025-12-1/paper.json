@@ -104,7 +104,10 @@
                   "text": "At the gate of a grade school in Kent."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s2"
+              ]
             },
             {
               "id": "q2",
@@ -128,7 +131,10 @@
                   "text": "It was placed in the care of a UK charity."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s7"
+              ]
             }
           ],
           "audioStartMs": 39220,
@@ -230,7 +236,10 @@
                   "text": "The reunion of this year's Olympic gold medalists."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -254,7 +263,10 @@
                   "text": "Children play in a fun tent and enjoy themselves fully."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s8"
+              ]
             }
           ],
           "audioStartMs": 143350,
@@ -356,7 +368,10 @@
                   "text": "Defend itself in the country's commercial court."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -380,7 +395,10 @@
                   "text": "It could be reused in other products."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             },
             {
               "id": "q7",
@@ -404,7 +422,10 @@
                   "text": "To prevent consumers' possible confusion."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             }
           ],
           "audioStartMs": 251400,
@@ -607,7 +628,10 @@
                   "text": "Meet his sister's boyfriend."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s1"
+              ]
             },
             {
               "id": "q9",
@@ -631,7 +655,10 @@
                   "text": "It doesn't sound practical for her."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s6"
+              ]
             },
             {
               "id": "q10",
@@ -655,7 +682,10 @@
                   "text": "To stick to his religious belief."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s23"
+              ]
             },
             {
               "id": "q11",
@@ -679,7 +709,10 @@
                   "text": "The urgency of joining an animal rights group."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s5"
+              ]
             }
           ],
           "audioStartMs": 426540,
@@ -843,7 +876,10 @@
                   "text": "The part about avoiding sleeping on the plane."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s3"
+              ]
             },
             {
               "id": "q13",
@@ -867,7 +903,10 @@
                   "text": "Try following the advice given by the expert on the show."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s7"
+              ]
             },
             {
               "id": "q14",
@@ -891,7 +930,10 @@
                   "text": "She has been well treated when traveling."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s9"
+              ]
             },
             {
               "id": "q15",
@@ -915,7 +957,10 @@
                   "text": "It affects twenty-five percent of people."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s10"
+              ]
             }
           ],
           "audioStartMs": 602600,
@@ -1035,7 +1080,10 @@
                   "text": "Anticipating actual challenges."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1059,7 +1107,10 @@
                   "text": "Capability."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s6"
+              ]
             },
             {
               "id": "q18",
@@ -1083,7 +1134,10 @@
                   "text": "Follow their own path."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s13"
+              ]
             }
           ],
           "audioStartMs": 813500,
@@ -1197,7 +1251,10 @@
                   "text": "To allow students more freedom in their academic work."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1221,7 +1278,10 @@
                   "text": "Rearranging most traditional chairs and desks."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             },
             {
               "id": "q21",
@@ -1245,7 +1305,10 @@
                   "text": "A change to teachers' opinion of their students."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             }
           ],
           "audioStartMs": 986930,
@@ -1371,7 +1434,10 @@
                   "text": "They didn't wear the shoes required by the school's new policy."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1395,7 +1461,10 @@
                   "text": "Panic."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s5"
+              ]
             },
             {
               "id": "q24",
@@ -1419,7 +1488,10 @@
                   "text": "They rendered the school unique in the district."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s8"
+              ]
             },
             {
               "id": "q25",
@@ -1443,7 +1515,10 @@
                   "text": "Postpone paying her other bills."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s13"
+              ]
             }
           ],
           "audioStartMs": 1151120,
@@ -1592,52 +1667,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             }
           ]
         },
@@ -1968,61 +2073,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "An increasing amount of data indicates that installing bike lanes raises local business revenues.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "According to a magazine writer, some small business owners' resistance to bike lanes arises from cultural factors.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s2"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "A stretch of Skillman Ave witnessed not only a big increase in sales but also the opening of new businesses.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "When people have no way out in crises, they are more likely to embrace changes.",
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-b-pO-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "According to one survey, city design with bike lanes and pedestrian space did not negatively impact local businesses.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Despite increased business activity on Skillman Ave, many store owners insisted the bike lanes were destroying their area.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s3"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "In a war of culture, data does not help much in changing people's minds.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s4"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "A businesswoman said her business dropped sharply when parking space gave way to a bike lane, because most of her customers came by car.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Local business owners on Skillman Ave argued that their businesses would be ruined when parking spots were replaced by bike lanes.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "People may find it more pleasant to wander around streets redesigned for cycling and walking.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s4"
+              ]
             }
           ]
         },
@@ -2163,7 +2298,10 @@
                   "text": "It holds the key to all human body functions."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s3"
+              ]
             },
             {
               "id": "q47",
@@ -2187,7 +2325,10 @@
                   "text": "Their design determines how differently they react to medicines."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2211,7 +2352,10 @@
                   "text": "They tell patients to comply with the directions of drug manufacturers."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2235,7 +2379,10 @@
                   "text": "To guarantee the maximum effect of the drugs."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s5"
+              ]
             },
             {
               "id": "q50",
@@ -2259,7 +2406,10 @@
                   "text": "Finding out the most effective drugs for treating diseases through further research."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             }
           ]
         },
@@ -2389,7 +2539,10 @@
                   "text": "They hold different views about postponing retirement."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2413,7 +2566,10 @@
                   "text": "More and more people in the workplace find it hard to rely on traditional pensions."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2437,7 +2593,10 @@
                   "text": "The higher their educational level, the more likely they are to delay retirement."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2461,7 +2620,10 @@
                   "text": "Increasing social security payments."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2485,7 +2647,10 @@
                   "text": "They tend to anticipate retirement."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s3"
+              ]
             }
           ]
         }

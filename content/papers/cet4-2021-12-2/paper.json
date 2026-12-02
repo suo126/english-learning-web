@@ -114,7 +114,10 @@
                   "text": "She suffered from shock."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s2"
+              ]
             },
             {
               "id": "q2",
@@ -138,7 +141,10 @@
                   "text": "By using traditional Chinese medicine."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s4"
+              ]
             }
           ],
           "audioStartMs": 41740,
@@ -252,7 +258,10 @@
                   "text": "It ran away into a nearby forest."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -276,7 +285,10 @@
                   "text": "They installed a camera to monitor sheep activity."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s6"
+              ]
             }
           ],
           "audioStartMs": 144710,
@@ -372,7 +384,10 @@
                   "text": "The loss of gold from an airplane."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q6",
@@ -396,7 +411,10 @@
                   "text": "It had a crew member fix the problem."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -420,7 +438,10 @@
                   "text": "They took some gold bars and diamonds."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s9"
+              ]
             }
           ],
           "audioStartMs": 263470,
@@ -647,7 +668,10 @@
                   "text": "To ensure information security."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s3"
+              ]
             },
             {
               "id": "q9",
@@ -671,7 +695,10 @@
                   "text": "To make complaints about its customer service."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s7"
+              ]
             },
             {
               "id": "q10",
@@ -695,7 +722,10 @@
                   "text": "She was issued a new card."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s19"
+              ]
             },
             {
               "id": "q11",
@@ -719,7 +749,10 @@
                   "text": "Upload her personal information to the company's website."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s22"
+              ]
             }
           ],
           "audioStartMs": 439440,
@@ -1052,7 +1085,10 @@
                   "text": "He wants to try Asian foods."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s4"
+              ]
             },
             {
               "id": "q13",
@@ -1076,7 +1112,10 @@
                   "text": "Locate a restaurant."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s10"
+              ]
             },
             {
               "id": "q14",
@@ -1100,7 +1139,10 @@
                   "text": "It is too spicy."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s18"
+              ]
             },
             {
               "id": "q15",
@@ -1124,7 +1166,10 @@
                   "text": "She is too eager to please."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s31"
+              ]
             }
           ],
           "audioStartMs": 631120,
@@ -1232,7 +1277,10 @@
                   "text": "More and more people are treating pet cats like their children."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1256,7 +1304,10 @@
                   "text": "Interact with their pets in novel ways."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s8"
+              ]
             },
             {
               "id": "q18",
@@ -1280,7 +1331,10 @@
                   "text": "Further investigation."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s10"
+              ]
             }
           ],
           "audioStartMs": 862160,
@@ -1400,7 +1454,10 @@
                   "text": "Running is the easiest form of exercise for most people."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s3"
+              ]
             },
             {
               "id": "q20",
@@ -1424,7 +1481,10 @@
                   "text": "Accelerating their blood circulation."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s6"
+              ]
             },
             {
               "id": "q21",
@@ -1448,7 +1508,10 @@
                   "text": "They were less affected by sad movies."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             }
           ],
           "audioStartMs": 1046850,
@@ -1580,7 +1643,10 @@
                   "text": "He is the owner of the Hill House."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1604,7 +1670,10 @@
                   "text": "He took a tour of his client's old home."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s5"
+              ]
             },
             {
               "id": "q24",
@@ -1628,7 +1697,10 @@
                   "text": "A house of a unique design."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q25",
@@ -1652,7 +1724,10 @@
                   "text": "They were badly damaged but restored."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s13"
+              ]
             }
           ],
           "audioStartMs": 1227180,
@@ -1815,52 +1890,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p4-s4"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             }
           ]
         },
@@ -2199,61 +2304,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Pirson claims that some ordinary things may often prove to be miraculously interesting.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "To make a conversation interesting, it is important that you listen to the other party attentively.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "A person who is unable to stimulate others' curiosity or make their life enjoyable may appear somewhat boring.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Interesting people usually possess certain unique qualities, according to a TV program producer.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Be interested in others and they are sure to be interested in you.",
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-b-pM-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "The author considers himself usually good at conducting conversations.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Interesting people are always full of curiosity.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Falling into a routine can turn a person into an utter bore.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "One strategy to be a good conversationalist is to motivate your partner to tell their own stories.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s7"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Interesting as it might appear, a made-up conversation will probably turn out to be dull.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             }
           ]
         },
@@ -2364,7 +2499,10 @@
                   "text": "Its dictionary definition should be updated."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q47",
@@ -2388,7 +2526,10 @@
                   "text": "It results from a lack of self-control."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s5"
+              ]
             },
             {
               "id": "q48",
@@ -2412,7 +2553,10 @@
                   "text": "Obese people would be discriminated against."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             },
             {
               "id": "q49",
@@ -2436,7 +2580,10 @@
                   "text": "It matters little to the debate over obesity."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q50",
@@ -2460,7 +2607,10 @@
                   "text": "It may do little good to patients."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             }
           ]
         },
@@ -2589,7 +2739,10 @@
                   "text": "It clearly aims to form children's identity through play."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2613,7 +2766,10 @@
                   "text": "The role of teachers in motivating children to learn."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2637,7 +2793,10 @@
                   "text": "Many of them feel prejudiced against socially and culturally."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2661,7 +2820,10 @@
                   "text": "Better working conditions."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2685,7 +2847,10 @@
                   "text": "Providing male teachers with more opportunities for advancement."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s1"
+              ]
             }
           ]
         }

@@ -96,7 +96,10 @@
                   "text": "Some miners were trapped underground."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -120,7 +123,10 @@
                   "text": "It was followed by two more earthquakes."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s7"
+              ]
             }
           ],
           "audioStartMs": 37540,
@@ -228,7 +234,10 @@
                   "text": "It brought in the most advanced instruments."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s4"
+              ]
             },
             {
               "id": "q4",
@@ -252,7 +261,10 @@
                   "text": "They needed to stay in the hospital for a couple of months."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s8"
+              ]
             }
           ],
           "audioStartMs": 155400,
@@ -366,7 +378,10 @@
                   "text": "It is a perfect tourist destination."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -390,7 +405,10 @@
                   "text": "Its architecture."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s4"
+              ]
             },
             {
               "id": "q7",
@@ -414,7 +432,10 @@
                   "text": "It is an ideal place to meet famous stars."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s11"
+              ]
             }
           ],
           "audioStartMs": 280180,
@@ -656,7 +677,10 @@
                   "text": "She is entitled to a discount on all the gym exercises."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s12"
+              ]
             },
             {
               "id": "q9",
@@ -680,7 +704,10 @@
                   "text": "Offering existing members a discount off two new classes."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s13"
+              ]
             },
             {
               "id": "q10",
@@ -704,7 +731,10 @@
                   "text": "She wasn't so much interested in hot yoga."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s17"
+              ]
             },
             {
               "id": "q11",
@@ -728,7 +758,10 @@
                   "text": "She prefers to have the fee added to her monthly bill."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s25"
+              ]
             }
           ],
           "audioStartMs": 463930,
@@ -968,7 +1001,10 @@
                   "text": "To open a new office."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s4"
+              ]
             },
             {
               "id": "q13",
@@ -992,7 +1028,10 @@
                   "text": "Earl's Court."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s14"
+              ]
             },
             {
               "id": "q14",
@@ -1016,7 +1055,10 @@
                   "text": "Send him a map of the hotel area."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s18"
+              ]
             },
             {
               "id": "q15",
@@ -1040,7 +1082,10 @@
                   "text": "Pay with his credit card."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s28"
+              ]
             }
           ],
           "audioStartMs": 630280,
@@ -1178,7 +1223,10 @@
                   "text": "Whether women's rights are more often overlooked in less-developed countries."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s3"
+              ]
             },
             {
               "id": "q17",
@@ -1202,7 +1250,10 @@
                   "text": "They need to invest more in hospital staff and facilities."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s8"
+              ]
             },
             {
               "id": "q18",
@@ -1226,7 +1277,10 @@
                   "text": "Their positive effect on economic development."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s15"
+              ]
             }
           ],
           "audioStartMs": 857450,
@@ -1346,7 +1400,10 @@
                   "text": "It may result in a crowded beach."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1370,7 +1427,10 @@
                   "text": "High blood pressure."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s4"
+              ]
             },
             {
               "id": "q21",
@@ -1394,7 +1454,10 @@
                   "text": "It provides people with extra energy."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             }
           ],
           "audioStartMs": 1040970,
@@ -1550,7 +1613,10 @@
                   "text": "They have more disadvantages in getting ahead."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s12"
+              ]
             },
             {
               "id": "q23",
@@ -1574,7 +1640,10 @@
                   "text": "Their brain has a stronger connection between its two sides."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s10"
+              ]
             },
             {
               "id": "q24",
@@ -1598,7 +1667,10 @@
                   "text": "They are better at reasoning."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s8"
+              ]
             },
             {
               "id": "q25",
@@ -1622,7 +1694,10 @@
                   "text": "Advise them to choose jobs that require quick reactions."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s18"
+              ]
             }
           ],
           "audioStartMs": 1209800,
@@ -1777,52 +1852,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             }
           ]
         },
@@ -2121,61 +2226,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Students' financial aid remains unchanged even when tuition rises.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s4"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Students may not be able to enjoy their state benefits when they go to college out of the state.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "The financial aid the author receives is supposed to cover all her college expenses.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "When the person who damages dorm facilities is not identified, students are required to share the cost.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Though it is difficult and embarrassing, students should make inquiries about what fees they have to pay and why.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "Today, many Americans have to go to college on student loans.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Receiving education in a private university in the nation's capital may change the author's future life and that of her family's.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s5"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "Students may no longer be qualified for financial aid if they perform poorly in school or if their family income has increased.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s4"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "In addition to tuition, college students have to pay extra fees for the courses they take.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s4"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Some schools charge students a fee to their student accounts for using credit cards to pay bills.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             }
           ]
         },
@@ -2296,7 +2431,10 @@
                   "text": "Naturalness."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q47",
@@ -2320,7 +2458,10 @@
                   "text": "They care about flavors."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s2"
+              ]
             },
             {
               "id": "q48",
@@ -2344,7 +2485,10 @@
                   "text": "Unprocessed ingredients."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s3"
+              ]
             },
             {
               "id": "q49",
@@ -2368,7 +2512,10 @@
                   "text": "They attach great importance to their meals."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q50",
@@ -2392,7 +2539,10 @@
                   "text": "consume a lot more organic food"
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s3"
+              ]
             }
           ]
         },
@@ -2520,7 +2670,10 @@
                   "text": "People who are emotionally stressed may have trouble making friends."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s2"
+              ]
             },
             {
               "id": "q52",
@@ -2544,7 +2697,10 @@
                   "text": "To identify gender differences in emotional intelligence."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -2568,7 +2724,10 @@
                   "text": "People may suffer from having a high emotional intelligence"
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q54",
@@ -2592,7 +2751,10 @@
                   "text": "Some people may lack it and are easily manipulated by others."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             },
             {
               "id": "q55",
@@ -2616,7 +2778,10 @@
                   "text": "Help people to deal with their troubles in life."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s3"
+              ]
             }
           ]
         }

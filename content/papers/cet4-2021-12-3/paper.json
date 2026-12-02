@@ -170,52 +170,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p1-s4"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p6-s3"
+              ]
             }
           ]
         },
@@ -524,61 +554,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Many years' surveys reveal that young people in America are going to the cinema much less often than they used to.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Survey analysis shows American teens now spend their leisure time on digital devices rather than reading printed books.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "The number of senior high schoolers not reading books for pleasure in a year increased three times over 20 years.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Many scholars claim that spending time on electronic devices doesn't necessarily mean a decrease of time for other activities.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Most people spend much more time interacting with digital media than they did ten years ago.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "The author claims that it will be a great loss if we no longer read books and longer articles.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s2"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Over a decade or so, American teens' social media use shifted from an occasional activity to a routine one.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "A more disturbing trend in America today is that teens are spending far less time reading than around four decades ago.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "Some five years ago, high school seniors in America generally spent more than six hours a day on electronic devices.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s5"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "It was found that American youngsters today don't socialize nearly as much as the earlier generations.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s9"
+              ]
             }
           ]
         },
@@ -716,7 +776,10 @@
                   "text": "It might prompt different responses from people of different social backgrounds."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q47",
@@ -740,7 +803,10 @@
                   "text": "How close the communicators' relationships are."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s3"
+              ]
             },
             {
               "id": "q48",
@@ -764,7 +830,10 @@
                   "text": "They tend to be more open in interpersonal relationships."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             },
             {
               "id": "q49",
@@ -788,7 +857,10 @@
                   "text": "People of different ages and genders show affection in different ways."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p6-s1"
+              ]
             },
             {
               "id": "q50",
@@ -812,7 +884,10 @@
                   "text": "Take other people's preference into consideration."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p7-s1"
+              ]
             }
           ]
         },
@@ -932,7 +1007,10 @@
                   "text": "It is witnessing various types of innovations."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -956,7 +1034,10 @@
                   "text": "People of different ages have different mindsets."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             },
             {
               "id": "q53",
@@ -980,7 +1061,10 @@
                   "text": "How a growth mindset of interest can contribute to cross-disciplinary thinking."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s3"
+              ]
             },
             {
               "id": "q54",
@@ -1004,7 +1088,10 @@
                   "text": "Hi-tech products can boost people's integrative thinking."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s2"
+              ]
             },
             {
               "id": "q55",
@@ -1028,7 +1115,10 @@
                   "text": "Knowing their pressing issues."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s1"
+              ]
             }
           ]
         }

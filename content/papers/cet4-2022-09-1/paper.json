@@ -130,7 +130,10 @@
                   "text": "Its finding came as a surprise to the researchers."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s3"
+              ]
             },
             {
               "id": "q2",
@@ -154,7 +157,10 @@
                   "text": "Vegetarian protein may be easier to absorb."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s11"
+              ]
             }
           ],
           "audioStartMs": 37050,
@@ -250,7 +256,10 @@
                   "text": "It was caused by a lorry running into a trailer."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -274,7 +283,10 @@
                   "text": "It is a location frequented by local traffic police."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s7"
+              ]
             }
           ],
           "audioStartMs": 170410,
@@ -382,7 +394,10 @@
                   "text": "Make it affordable to common folk."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s3"
+              ]
             },
             {
               "id": "q6",
@@ -406,7 +421,10 @@
                   "text": "It can get anywhere in the city within 15 minutes."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -430,7 +448,10 @@
                   "text": "Customers in a hurry."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 281320,
@@ -711,7 +732,10 @@
                   "text": "Throw a party."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s1"
+              ]
             },
             {
               "id": "q9",
@@ -735,7 +759,10 @@
                   "text": "Find out different people's tastes."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s13"
+              ]
             },
             {
               "id": "q10",
@@ -759,7 +786,10 @@
                   "text": "It is a good choice for children."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s23"
+              ]
             },
             {
               "id": "q11",
@@ -783,7 +813,10 @@
                   "text": "Ask the man to cut the cheese into slices."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s30"
+              ]
             }
           ],
           "audioStartMs": 471020,
@@ -1006,7 +1039,10 @@
                   "text": "The software has to be constantly upgraded."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s4"
+              ]
             },
             {
               "id": "q13",
@@ -1030,7 +1066,10 @@
                   "text": "It can develop their skills in using electronic devices."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s7"
+              ]
             },
             {
               "id": "q14",
@@ -1054,7 +1093,10 @@
                   "text": "They may get distracted more easily."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s7"
+              ]
             },
             {
               "id": "q15",
@@ -1078,7 +1120,10 @@
                   "text": "It accelerates the exhaustion of rare minerals."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s18"
+              ]
             }
           ],
           "audioStartMs": 668720,
@@ -1204,7 +1249,10 @@
                   "text": "Engage in a variety of psychological activities."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s2"
+              ]
             },
             {
               "id": "q17",
@@ -1228,7 +1276,10 @@
                   "text": "It varies greatly among different social groups."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s6"
+              ]
             },
             {
               "id": "q18",
@@ -1252,7 +1303,10 @@
                   "text": "It can give rise to gender bias."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             }
           ],
           "audioStartMs": 928610,
@@ -1378,7 +1432,10 @@
                   "text": "They are similar in terms of social skills."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s1"
+              ]
             },
             {
               "id": "q20",
@@ -1402,7 +1459,10 @@
                   "text": "Their relations with peers were badly strained."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s10"
+              ]
             },
             {
               "id": "q21",
@@ -1426,7 +1486,10 @@
                   "text": "It may change their children's ethical values."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             }
           ],
           "audioStartMs": 1103930,
@@ -1564,7 +1627,10 @@
                   "text": "It is impracticable."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             },
             {
               "id": "q23",
@@ -1588,7 +1654,10 @@
                   "text": "It is bound to help us achieve greater success."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s8"
+              ]
             },
             {
               "id": "q24",
@@ -1612,7 +1681,10 @@
                   "text": "Give us ideas."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s13"
+              ]
             },
             {
               "id": "q25",
@@ -1636,7 +1708,10 @@
                   "text": "Consuming the world around us."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s16"
+              ]
             }
           ],
           "audioStartMs": 1295360,
@@ -1799,52 +1874,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p4-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             }
           ]
         },
@@ -2119,61 +2224,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "Kelli Harding also distinguishes herself by her literary talent.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Kelli Harding doesn't think America's medical model is sufficient for patients who need help most.",
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-b-pK-s4"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "Kelli Harding differs from those seeking quick and simple solutions to America's medical problems.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "Kelli Harding was a participant in a summer course the author taught.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "According to Kelli Harding, scientific advances have not made Americans healthier, nor prolonged their life.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s2"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "The author was deeply moved by what Kelli Harding wrote about her current life.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "George Engel, in treating his patients, not only looks into their symptoms but also into things like the emotional support they receive.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "According to Kelli Harding, rabbits' health had more to do with humans' kindness to them than their diet or genetics.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s6"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "What Kelli Harding went through in Washington changed her life.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "A social aspect to health has not been taken into account in trying to provide the best medical care.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s4"
+              ]
             }
           ]
         },
@@ -2292,7 +2427,10 @@
                   "text": "Cheating was getting more and more difficult for high school students."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s4"
+              ]
             },
             {
               "id": "q47",
@@ -2316,7 +2454,10 @@
                   "text": "Parents and kids had conflicting ideas over cheating."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s6"
+              ]
             },
             {
               "id": "q48",
@@ -2340,7 +2481,10 @@
                   "text": "They make use of modern technology."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s1"
+              ]
             },
             {
               "id": "q49",
@@ -2364,7 +2508,10 @@
                   "text": "Alert parents to their children's behaviour."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s4"
+              ]
             },
             {
               "id": "q50",
@@ -2388,7 +2535,10 @@
                   "text": "Guard against students' misuse of technology."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             }
           ]
         },
@@ -2525,7 +2675,10 @@
                   "text": "Reflect on its differences from working in the office."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s2"
+              ]
             },
             {
               "id": "q52",
@@ -2549,7 +2702,10 @@
                   "text": "The flexibility of their work schedules."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s3"
+              ]
             },
             {
               "id": "q53",
@@ -2573,7 +2729,10 @@
                   "text": "The ability to work with the least supervision."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s3"
+              ]
             },
             {
               "id": "q54",
@@ -2597,7 +2756,10 @@
                   "text": "To maintain connections with their employees away from office."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             },
             {
               "id": "q55",
@@ -2621,7 +2783,10 @@
                   "text": "Allowing their employees to look for part-time jobs."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p6-s1"
+              ]
             }
           ]
         }

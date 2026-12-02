@@ -177,52 +177,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "M"
+              "answer": "M",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p5-s1"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p5-s2"
+              ]
             }
           ]
         },
@@ -495,61 +525,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "There is opposition to the practice of giving children assignments to take home before extreme weather forces a school closure.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "New policies adopted by many US schools require students to do online learning at home in case of a school closure.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "According to some research, extreme hot weather negatively affects students' performance.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s5"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "There is a time-honoured tradition in the US for school kids to stay at home on \"snow days\".",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s2"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Debates on social media show some parents are opposed to ending the \"snow day\" tradition.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s3"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "In more northern regions of the US, school is less likely to be affected by snowy weather.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s3"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "Research indicates absences from school with permission do not cause as many problems as those without permission.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "There is objection to e-learning days owing to fear that students with no access to the Internet at home will suffer.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s10"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "In a pilot programme, students are given electronic devices to do assignments when schools are closed.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Along-standing debate is going on over the impact of school absences on students' academic performance.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             }
           ]
         },
@@ -673,7 +733,10 @@
                   "text": "It converts fashion into something for deliberation."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1"
+              ]
             },
             {
               "id": "q47",
@@ -697,7 +760,10 @@
                   "text": "By doing a survey of the upper and middle classes"
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1"
+              ]
             },
             {
               "id": "q48",
@@ -721,7 +787,10 @@
                   "text": "To preserve the status of the nobles."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q49",
@@ -745,7 +814,10 @@
                   "text": "It is characteristic of academics in presenting arguments."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s3"
+              ]
             },
             {
               "id": "q50",
@@ -769,7 +841,10 @@
                   "text": "Intellectual depth"
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ]
             }
           ]
         },
@@ -901,7 +976,10 @@
                   "text": "People may view it as both a means to convince others and an art of communication."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q52",
@@ -925,7 +1003,10 @@
                   "text": "They help an organization to broaden its vision effectively."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s4"
+              ]
             },
             {
               "id": "q53",
@@ -949,7 +1030,10 @@
                   "text": "Commit themselves fully to their ideas and plans."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ]
             },
             {
               "id": "q54",
@@ -973,7 +1057,10 @@
                   "text": "When they are convinced they will make achievements together with you."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             },
             {
               "id": "q55",
@@ -997,7 +1084,10 @@
                   "text": "To adapt to employees' ever-changing working styles"
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s3"
+              ]
             }
           ]
         }

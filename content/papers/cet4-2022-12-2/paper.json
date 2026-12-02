@@ -120,7 +120,10 @@
                   "text": "A pipe band contest."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -144,7 +147,10 @@
                   "text": "Entertain people in local communities."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s9"
+              ]
             }
           ],
           "audioStartMs": 38570,
@@ -246,7 +252,10 @@
                   "text": "Record growth of Greenland's ice sheets."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s1"
+              ]
             },
             {
               "id": "q4",
@@ -270,7 +279,10 @@
                   "text": "It ended a month earlier than before."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s3"
+              ]
             }
           ],
           "audioStartMs": 147690,
@@ -360,7 +372,10 @@
                   "text": "A bundle containing thousands of pounds got stolen."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -384,7 +399,10 @@
                   "text": "They place a notice in The Northern Echo."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s5"
+              ]
             },
             {
               "id": "q7",
@@ -408,7 +426,10 @@
                   "text": "They had a strong community spirit."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s7"
+              ]
             }
           ],
           "audioStartMs": 276080,
@@ -586,7 +607,10 @@
                   "text": "Strange."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s4"
+              ]
             },
             {
               "id": "q9",
@@ -610,7 +634,10 @@
                   "text": "Talk about future plans with friends."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s8"
+              ]
             },
             {
               "id": "q10",
@@ -634,7 +661,10 @@
                   "text": "He looks forward to receiving presents from his close friends."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s9"
+              ]
             },
             {
               "id": "q11",
@@ -658,7 +688,10 @@
                   "text": "Make it an occasion to collect donations."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s20"
+              ]
             }
           ],
           "audioStartMs": 452400,
@@ -923,7 +956,10 @@
                   "text": "She got off at the wrong station."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s6"
+              ]
             },
             {
               "id": "q13",
@@ -947,7 +983,10 @@
                   "text": "She is used to taking public transport."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s13"
+              ]
             },
             {
               "id": "q14",
@@ -971,7 +1010,10 @@
                   "text": "They are environmentally friendly."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s14"
+              ]
             },
             {
               "id": "q15",
@@ -995,7 +1037,10 @@
                   "text": "By sharing a ride."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s29"
+              ]
             }
           ],
           "audioStartMs": 621790,
@@ -1121,7 +1166,10 @@
                   "text": "He doesn't use email or text messages."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s6"
+              ]
             },
             {
               "id": "q17",
@@ -1145,7 +1193,10 @@
                   "text": "Transformation in the IT industry."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s7"
+              ]
             },
             {
               "id": "q18",
@@ -1169,7 +1220,10 @@
                   "text": "He can see the speakers' images."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s11"
+              ]
             }
           ],
           "audioStartMs": 850600,
@@ -1295,7 +1349,10 @@
                   "text": "To see cheerful colours all around."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s2"
+              ]
             },
             {
               "id": "q20",
@@ -1319,7 +1376,10 @@
                   "text": "Designing all window frames the same way."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s8"
+              ]
             },
             {
               "id": "q21",
@@ -1343,7 +1403,10 @@
                   "text": "Paint the wooden frameworks and walls the same colour."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s11"
+              ]
             }
           ],
           "audioStartMs": 1014970,
@@ -1463,7 +1526,10 @@
                   "text": "Children should start reading at age 3."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             },
             {
               "id": "q23",
@@ -1487,7 +1553,10 @@
                   "text": "The quality and quantity of time parents spend playing with them."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s4"
+              ]
             },
             {
               "id": "q24",
@@ -1511,7 +1580,10 @@
                   "text": "Books telling very interesting stories."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s9"
+              ]
             },
             {
               "id": "q25",
@@ -1535,7 +1607,10 @@
                   "text": "Create picture books for their children."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s1"
+              ]
             }
           ],
           "audioStartMs": 1174570,
@@ -1701,52 +1776,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "K"
+              "answer": "K",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s4"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-a-p3-s1"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-a-p3-s4"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p4-s1"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p4-s2"
+              ]
             }
           ]
         },
@@ -2057,61 +2162,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "People often grant a request just because they want to appear polite and helpful.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "It's no easy job learning to say \"no\" to opportunities that were once considered worth grasping.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s5"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "When you decline a request, you are saving your future time.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s11"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "People sometimes struggle to do things that are simply a waste of time.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s4"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Doing efficiently what is not worth doing is the most useless effort.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s4"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "It is especially difficult for people to decline to do what their superiors ask them to do.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s3"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "People agree to do too many things they are in fact unwilling to do.",
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-b-pA-s4"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "According to one famous entrepreneur, innovation means refusal to do an enormous number of things.",
-              "answer": "G"
+              "answer": "G",
+              "evidenceSentenceIds": [
+                "r-b-pG-s6"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "It is an essential aspect of life to cooperate with other people.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "Refusing a request is sometimes seen as a privilege not enjoyed by ordinary people.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s3"
+              ]
             }
           ]
         },
@@ -2278,7 +2413,10 @@
                   "text": "They have a longer history than humans."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s3"
+              ]
             },
             {
               "id": "q47",
@@ -2302,7 +2440,10 @@
                   "text": "Expand the scale of fish-farming continuously."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1"
+              ]
             },
             {
               "id": "q48",
@@ -2326,7 +2467,10 @@
                   "text": "It supplies 60% of the world's fish products."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             },
             {
               "id": "q49",
@@ -2350,7 +2494,10 @@
                   "text": "It ensures a balanced healthy diet for people the world over."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p7-s2"
+              ]
             },
             {
               "id": "q50",
@@ -2374,7 +2521,10 @@
                   "text": "Shrimp-farming can become quite expensive."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c1-p8-s1"
+              ]
             }
           ]
         },
@@ -2506,7 +2656,10 @@
                   "text": "It is morally wrong to think helping the poor is not our business."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s1"
+              ]
             },
             {
               "id": "q52",
@@ -2530,7 +2683,10 @@
                   "text": "It is preventing starvation occurring on a global scale."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q53",
@@ -2554,7 +2710,10 @@
                   "text": "The relief effort will be rendered less sustainable."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s3"
+              ]
             },
             {
               "id": "q54",
@@ -2578,7 +2737,10 @@
                   "text": "By building self-respect in people suffering from undernutrition."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s2"
+              ]
             },
             {
               "id": "q55",
@@ -2602,7 +2764,10 @@
                   "text": "World economic institutions should play a bigger role in fighting hunger."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p5-s4"
+              ]
             }
           ]
         }

@@ -110,7 +110,10 @@
                   "text": "He saw the driver changing lanes much too frequently."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s1"
+              ]
             },
             {
               "id": "q2",
@@ -134,7 +137,10 @@
                   "text": "Visit his sister."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-1-s7"
+              ]
             }
           ],
           "audioStartMs": 38280,
@@ -224,7 +230,10 @@
                   "text": "How they affect our communication."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s3"
+              ]
             },
             {
               "id": "q4",
@@ -248,7 +257,10 @@
                   "text": "It softens."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-a-2-s7"
+              ]
             }
           ],
           "audioStartMs": 142980,
@@ -362,7 +374,10 @@
                   "text": "Hold a birthday party for him."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q6",
@@ -386,7 +401,10 @@
                   "text": "He likes to sit on the hairdresser's chair."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s1"
+              ]
             },
             {
               "id": "q7",
@@ -410,7 +428,10 @@
                   "text": "He often seeks food around her pub."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-a-3-s8"
+              ]
             }
           ],
           "audioStartMs": 261200,
@@ -680,7 +701,10 @@
                   "text": "Where to have their lunch."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s1"
+              ]
             },
             {
               "id": "q9",
@@ -704,7 +728,10 @@
                   "text": "At the American restaurant they frequent."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s9"
+              ]
             },
             {
               "id": "q10",
@@ -728,7 +755,10 @@
                   "text": "She will have a photo taken with Brigette Clark."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s17"
+              ]
             },
             {
               "id": "q11",
@@ -752,7 +782,10 @@
                   "text": "She has found the soup smells terrible."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-1-s34"
+              ]
             }
           ],
           "audioStartMs": 441550,
@@ -973,7 +1006,10 @@
                   "text": "A saleswoman."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s4"
+              ]
             },
             {
               "id": "q13",
@@ -997,7 +1033,10 @@
                   "text": "He prefers to stay next door to the children."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s16"
+              ]
             },
             {
               "id": "q14",
@@ -1021,7 +1060,10 @@
                   "text": "To compare prices."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s19"
+              ]
             },
             {
               "id": "q15",
@@ -1045,7 +1087,10 @@
                   "text": "Try her hand-made clothing."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-b-2-s23"
+              ]
             }
           ],
           "audioStartMs": 614030,
@@ -1171,7 +1216,10 @@
                   "text": "They play increasingly more important roles."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s1"
+              ]
             },
             {
               "id": "q17",
@@ -1195,7 +1243,10 @@
                   "text": "Whether it can speed up legal procedures."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s5"
+              ]
             },
             {
               "id": "q18",
@@ -1219,7 +1270,10 @@
                   "text": "Appear to be pleasant."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-1-s14"
+              ]
             }
           ],
           "audioStartMs": 833400,
@@ -1375,7 +1429,10 @@
                   "text": "They were only measurable within seven weeks."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s7"
+              ]
             },
             {
               "id": "q20",
@@ -1399,7 +1456,10 @@
                   "text": "They actually result from eating more fruits and vegetables."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s13"
+              ]
             },
             {
               "id": "q21",
@@ -1423,7 +1483,10 @@
                   "text": "Practice."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-2-s14"
+              ]
             }
           ],
           "audioStartMs": 1014540,
@@ -1579,7 +1642,10 @@
                   "text": "It varies in size."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s3"
+              ]
             },
             {
               "id": "q23",
@@ -1603,7 +1669,10 @@
                   "text": "It causes the bubble around us to vanish."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s7"
+              ]
             },
             {
               "id": "q24",
@@ -1627,7 +1696,10 @@
                   "text": "Over 2 feet away from one another."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s11"
+              ]
             },
             {
               "id": "q25",
@@ -1651,7 +1723,10 @@
                   "text": "When we enter our teens."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "l-sec-c-3-s18"
+              ]
             }
           ],
           "audioStartMs": 1202050,
@@ -1796,52 +1871,82 @@
             {
               "id": "q26",
               "number": 26,
-              "answer": "O"
+              "answer": "O",
+              "evidenceSentenceIds": [
+                "r-a-p1-s2"
+              ]
             },
             {
               "id": "q27",
               "number": 27,
-              "answer": "N"
+              "answer": "N",
+              "evidenceSentenceIds": [
+                "r-a-p1-s3"
+              ]
             },
             {
               "id": "q28",
               "number": 28,
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-a-p2-s1"
+              ]
             },
             {
               "id": "q29",
               "number": 29,
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q30",
               "number": 30,
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-a-p2-s2"
+              ]
             },
             {
               "id": "q31",
               "number": 31,
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-a-p2-s3"
+              ]
             },
             {
               "id": "q32",
               "number": 32,
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-a-p3-s2"
+              ]
             },
             {
               "id": "q33",
               "number": 33,
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q34",
               "number": 34,
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-a-p3-s3"
+              ]
             },
             {
               "id": "q35",
               "number": 35,
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-a-p3-s5"
+              ]
             }
           ]
         },
@@ -2106,61 +2211,91 @@
               "id": "q36",
               "number": 36,
               "prompt": "In the absence of Federal legislation, some states in the US have passed laws concerning paid family leave.",
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ]
             },
             {
               "id": "q37",
               "number": 37,
               "prompt": "Most fathers admitted that even during their paternity leave they actually did much less childcare than the mother.",
-              "answer": "J"
+              "answer": "J",
+              "evidenceSentenceIds": [
+                "r-b-pJ-s3"
+              ]
             },
             {
               "id": "q38",
               "number": 38,
               "prompt": "According to one father, equal parental leave is indispensable to achieving gender equality in the workplace.",
-              "answer": "P"
+              "answer": "P",
+              "evidenceSentenceIds": [
+                "r-b-pP-s2"
+              ]
             },
             {
               "id": "q39",
               "number": 39,
               "prompt": "One survey indicated there is now less objection to paternity leave.",
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-b-pB-s1"
+              ]
             },
             {
               "id": "q40",
               "number": 40,
               "prompt": "Compared to five years ago, according to one researcher, many more people said their organisation gave the same support to men and women taking parental leave.",
-              "answer": "F"
+              "answer": "F",
+              "evidenceSentenceIds": [
+                "r-b-pF-s1"
+              ]
             },
             {
               "id": "q41",
               "number": 41,
               "prompt": "One study finds that even workers who claim to desire gender equality stick to traditional gender roles both at work and at home.",
-              "answer": "I"
+              "answer": "I",
+              "evidenceSentenceIds": [
+                "r-b-pI-s1"
+              ]
             },
             {
               "id": "q42",
               "number": 42,
               "prompt": "The majority of workers surveyed said parental leave policies had improved workplace culture.",
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-b-pC-s1"
+              ]
             },
             {
               "id": "q43",
               "number": 43,
               "prompt": "In spite of progress, the number of women in top positions of big companies remains extremely small.",
-              "answer": "L"
+              "answer": "L",
+              "evidenceSentenceIds": [
+                "r-b-pL-s2"
+              ]
             },
             {
               "id": "q44",
               "number": 44,
               "prompt": "According to one estimate, less than one third of companies in the US provide paid parental leave.",
-              "answer": "E"
+              "answer": "E",
+              "evidenceSentenceIds": [
+                "r-b-pE-s1"
+              ]
             },
             {
               "id": "q45",
               "number": 45,
               "prompt": "A number of lawsuits have pressured companies to formulate gender neutral policies on parental leave.",
-              "answer": "H"
+              "answer": "H",
+              "evidenceSentenceIds": [
+                "r-b-pH-s1"
+              ]
             }
           ]
         },
@@ -2275,7 +2410,10 @@
                   "text": "By helping them to stay goal-oriented."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s3"
+              ]
             },
             {
               "id": "q47",
@@ -2299,7 +2437,10 @@
                   "text": "They may be intently focused on winning at the current market level."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c1-p2-s2"
+              ]
             },
             {
               "id": "q48",
@@ -2323,7 +2464,10 @@
                   "text": "Reflect on what successes are achievable."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p1-s2"
+              ]
             },
             {
               "id": "q49",
@@ -2347,7 +2491,10 @@
                   "text": "By refraining from being too excited about their successes."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c1-p3-s2"
+              ]
             },
             {
               "id": "q50",
@@ -2371,7 +2518,10 @@
                   "text": "By keeping their emotions in check to avoid making poor decisions."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c1-p4-s2"
+              ]
             }
           ]
         },
@@ -2495,7 +2645,10 @@
                   "text": "An efficient person able to perform multiple tasks at the same time."
                 }
               ],
-              "answer": "A"
+              "answer": "A",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s2"
+              ]
             },
             {
               "id": "q52",
@@ -2519,7 +2672,10 @@
                   "text": "Their attention span cannot be expanded."
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p1-s3"
+              ]
             },
             {
               "id": "q53",
@@ -2543,7 +2699,10 @@
                   "text": "People can improve their capabilities by handling multitasking situations."
                 }
               ],
-              "answer": "B"
+              "answer": "B",
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ]
             },
             {
               "id": "q54",
@@ -2567,7 +2726,10 @@
                   "text": "It is a desirable ability that can be developed."
                 }
               ],
-              "answer": "D"
+              "answer": "D",
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1"
+              ]
             },
             {
               "id": "q55",
@@ -2591,7 +2753,10 @@
                   "text": "Increase efficiency"
                 }
               ],
-              "answer": "C"
+              "answer": "C",
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1"
+              ]
             }
           ]
         }
