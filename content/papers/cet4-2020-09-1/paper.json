@@ -580,12 +580,7 @@
               "sentences": [
                 {
                   "id": "l-sec-b-2-s1",
-                  "en": "Hello, Mr.",
-                  "speaker": "W"
-                },
-                {
-                  "id": "l-sec-b-2-s2",
-                  "en": "Brown.",
+                  "en": "Hello, Mr. Brown.",
                   "speaker": "W"
                 },
                 {
@@ -605,12 +600,7 @@
                 },
                 {
                   "id": "l-sec-b-2-s6",
-                  "en": "No, no.",
-                  "speaker": "M"
-                },
-                {
-                  "id": "l-sec-b-2-s7",
-                  "en": "The table is fine.",
+                  "en": "No, no. The table is fine.",
                   "speaker": "M"
                 },
                 {
@@ -660,12 +650,7 @@
                 },
                 {
                   "id": "l-sec-b-2-s17",
-                  "en": "Do you mind describing the chairs that were delivered to your apartment, Mr.",
-                  "speaker": "W"
-                },
-                {
-                  "id": "l-sec-b-2-s18",
-                  "en": "Brown?",
+                  "en": "Do you mind describing the chairs that were delivered to your apartment, Mr. Brown?",
                   "speaker": "W"
                 },
                 {
@@ -715,12 +700,7 @@
                 },
                 {
                   "id": "l-sec-b-2-s28",
-                  "en": "Will tomorrow 9 a.m. be okay, Mr.",
-                  "speaker": "W"
-                },
-                {
-                  "id": "l-sec-b-2-s29",
-                  "en": "Brown?",
+                  "en": "Will tomorrow 9 a.m. be okay, Mr. Brown?",
                   "speaker": "W"
                 },
                 {
@@ -1569,11 +1549,7 @@
               "sentences": [
                 {
                   "id": "r-b-pB-s1",
-                  "en": "\"This may seem old-fashioned, but there are skills to be learned when kids aren't told what to do,\" said Dr."
-                },
-                {
-                  "id": "r-b-pB-s2",
-                  "en": "Michael Yogman, a Harvard Medical School pediatrician who led the drafting of the call to arms."
+                  "en": "\"This may seem old-fashioned, but there are skills to be learned when kids aren't told what to do,\" said Dr. Michael Yogman, a Harvard Medical School pediatrician who led the drafting of the call to arms."
                 },
                 {
                   "id": "r-b-pB-s3",

@@ -1,9 +1,46 @@
 import { NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { getCachedOrChatCompletion } from "@/lib/ai/client";
+import { ensureDbReady } from "@/lib/db";
+import { aiCache } from "@/lib/db/schema";
 import { loadPaperById } from "@/lib/papers/loader";
 
 export const dynamic = "force-dynamic";
+
+export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const paperId = url.searchParams.get("paperId")?.trim();
+  const questionId = url.searchParams.get("questionId")?.trim();
+  if (!paperId || !questionId) {
+    return NextResponse.json({ cached: false, content: null, model: "" });
+  }
+
+  const db = await ensureDbReady();
+  const rows = await db
+    .select()
+    .from(aiCache)
+    .where(eq(aiCache.cacheKey, `explain:${paperId}:${questionId}`))
+    .limit(1);
+
+  if (rows.length === 0) {
+    return NextResponse.json({ cached: false, content: null, model: "" });
+  }
+
+  let text = rows[0].contentJson;
+  try {
+    const parsed = JSON.parse(rows[0].contentJson) as { text?: string };
+    if (typeof parsed.text === "string") text = parsed.text;
+  } catch {
+    // keep raw fallback
+  }
+
+  return NextResponse.json({
+    cached: true,
+    content: text,
+    model: rows[0].model,
+  });
+}
 
 const ExplainRequestSchema = z.object({
   paperId: z.string().min(1),

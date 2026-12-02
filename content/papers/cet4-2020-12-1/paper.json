@@ -330,12 +330,7 @@
               "sentences": [
                 {
                   "id": "l-sec-b-1-s1",
-                  "en": "Mr.",
-                  "speaker": "W"
-                },
-                {
-                  "id": "l-sec-b-1-s2",
-                  "en": "Smith, it's a pleasure meeting you.",
+                  "en": "Mr. Smith, it's a pleasure meeting you.",
                   "speaker": "W"
                 },
                 {
@@ -365,12 +360,7 @@
                 },
                 {
                   "id": "l-sec-b-1-s8",
-                  "en": "Thank you, Mrs.",
-                  "speaker": "M"
-                },
-                {
-                  "id": "l-sec-b-1-s9",
-                  "en": "Houston.",
+                  "en": "Thank you, Mrs. Houston.",
                   "speaker": "M"
                 },
                 {
@@ -400,12 +390,7 @@
                 },
                 {
                   "id": "l-sec-b-1-s15",
-                  "en": "Could I ask you, Mr.",
-                  "speaker": "W"
-                },
-                {
-                  "id": "l-sec-b-1-s16",
-                  "en": "Smith, to tell me a little about your company and the challenges you face?",
+                  "en": "Could I ask you, Mr. Smith, to tell me a little about your company and the challenges you face?",
                   "speaker": "W"
                 },
                 {
@@ -622,12 +607,7 @@
                 },
                 {
                   "id": "l-sec-b-2-s9",
-                  "en": "No.",
-                  "speaker": "M"
-                },
-                {
-                  "id": "l-sec-b-2-s10",
-                  "en": "I did it all by myself with a little help from my brother Greg.",
+                  "en": "No. I did it all by myself with a little help from my brother Greg.",
                   "speaker": "M"
                 },
                 {

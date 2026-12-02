@@ -1,0 +1,472 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  FileCheck2,
+  Headphones,
+  History,
+  Languages,
+  PenTool,
+  Search,
+  X,
+} from "lucide-react";
+import type { PaperSummary } from "@/lib/papers/loader";
+
+export interface PaperProgressMeta {
+  attemptCount: number;
+  latestCorrect: number;
+  latestTotal: number;
+  latestEstimatedScore: number | null;
+  unresolvedWrongs: number;
+}
+
+interface PaperLibraryClientProps {
+  papers: PaperSummary[];
+  progressByPaper: Record<string, PaperProgressMeta>;
+  totalAttempts: number;
+}
+
+const DIFFICULTY_LABEL: Record<string, { text: string; cls: string }> = {
+  easy: {
+    text: "偏易",
+    cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
+  medium: {
+    text: "适中",
+    cls: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  hard: { text: "偏难", cls: "bg-rose-50 text-rose-700 border-rose-200" },
+};
+
+const INITIAL_VISIBLE_COUNT = 12;
+
+export function PaperLibraryClient({
+  papers,
+  progressByPaper,
+  totalAttempts,
+}: PaperLibraryClientProps) {
+  const [query, setQuery] = useState("");
+  const [selectedYear, setSelectedYear] = useState<string>("all");
+  const [selectedType, setSelectedType] = useState<
+    "all" | "full" | "reading_only" | "practiced"
+  >("all");
+  const [showAll, setShowAll] = useState(false);
+  const [lastPaperId, setLastPaperId] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("cet4-last-paper");
+      if (saved) setLastPaperId(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const availableYears = useMemo(() => {
+    const years = Array.from(
+      new Set(
+        papers
+          .filter((p) => p.id !== "sample-cet4")
+          .map((p) => p.year)
+      )
+    ).sort((a, b) => b - a);
+    return years;
+  }, [papers]);
+
+  const counts = useMemo(() => {
+    let full = 0;
+    let readingOnly = 0;
+    let practiced = 0;
+    for (const p of papers) {
+      if (p.counts.listeningQuestions > 0) full += 1;
+      else readingOnly += 1;
+      if ((progressByPaper[p.id]?.attemptCount ?? 0) > 0) practiced += 1;
+    }
+    return { full, readingOnly, practiced };
+  }, [papers, progressByPaper]);
+
+  const lastPaper = useMemo(
+    () => (lastPaperId ? papers.find((p) => p.id === lastPaperId) ?? null : null),
+    [lastPaperId, papers]
+  );
+
+  const filteredPapers = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return papers.filter((p) => {
+      if (selectedYear !== "all") {
+        if (selectedYear === "sample") {
+          if (p.id !== "sample-cet4") return false;
+        } else if (p.id === "sample-cet4" || String(p.year) !== selectedYear) {
+          return false;
+        }
+      }
+
+      if (selectedType === "full" && p.counts.listeningQuestions === 0) {
+        return false;
+      }
+      if (selectedType === "reading_only" && p.counts.listeningQuestions > 0) {
+        return false;
+      }
+      if (
+        selectedType === "practiced" &&
+        (progressByPaper[p.id]?.attemptCount ?? 0) === 0
+      ) {
+        return false;
+      }
+
+      if (q) {
+        const haystack = [
+          p.title,
+          p.id,
+          `${p.year}年${p.month}月`,
+          `${p.year}-${p.month}`,
+          p.description ?? "",
+          ...p.tags,
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    });
+  }, [papers, progressByPaper, query, selectedYear, selectedType]);
+
+  const isFiltering =
+    query.trim().length > 0 || selectedYear !== "all" || selectedType !== "all";
+  const visiblePapers =
+    isFiltering || showAll
+      ? filteredPapers
+      : filteredPapers.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenCount = filteredPapers.length - visiblePapers.length;
+
+  return (
+    <section className="space-y-4">
+      {/* Quick Resume Banner */}
+      {lastPaper && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)]/70 px-4 py-3 sm:px-5">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+            <History className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+            <span className="text-[var(--ink-muted)]">最近练习：</span>
+            <strong className="font-semibold text-[var(--ink)]">
+              {lastPaper.title}
+            </strong>
+          </div>
+          <Link
+            href={`/practice/${lastPaper.id}`}
+            className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-95"
+          >
+            <span>继续上次刷题</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
+
+      {/* Filter & Search Toolbar */}
+      <div className="space-y-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <h2 className="text-base font-semibold text-[var(--ink)]">
+              历年真题卷库
+            </h2>
+            <span className="rounded-full bg-[var(--paper-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+              显示 {filteredPapers.length} / {papers.length} 套
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 sm:w-64 sm:flex-none">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜索年份、考期或关键词..."
+                className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-1.5 pl-8 pr-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  aria-label="清空搜索"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+            <span className="hidden text-xs text-[var(--ink-muted)] md:inline">
+              累计提交 {totalAttempts} 次
+            </span>
+          </div>
+        </div>
+
+        {/* Year Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+            年份：
+          </span>
+          <button
+            type="button"
+            onClick={() => setSelectedYear("all")}
+            className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+              selectedYear === "all"
+                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            全部
+          </button>
+          {availableYears.map((y) => (
+            <button
+              key={y}
+              type="button"
+              onClick={() => setSelectedYear(String(y))}
+              className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                selectedYear === String(y)
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              {y}
+            </button>
+          ))}
+        </div>
+
+        {/* Type / Progress Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+            类型：
+          </span>
+          {(
+            [
+              { id: "all", label: `全部 (${papers.length})` },
+              { id: "full", label: `完整套卷·含听力 (${counts.full})` },
+              {
+                id: "reading_only",
+                label: `阅读专练·30题 (${counts.readingOnly})`,
+              },
+              { id: "practiced", label: `已刷过 (${counts.practiced})` },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSelectedType(item.id)}
+              className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                selectedType === item.id
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Paper Cards Grid */}
+      {filteredPapers.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-10 text-center text-sm text-[var(--ink-muted)]">
+          没有找到匹配的试卷。
+          {isFiltering && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setSelectedYear("all");
+                setSelectedType("all");
+              }}
+              className="ml-2 font-medium text-[var(--accent)] underline"
+            >
+              重置筛选条件
+            </button>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="grid gap-5 md:grid-cols-2">
+            {visiblePapers.map((paper) => {
+              const prog = progressByPaper[paper.id];
+              const diff =
+                DIFFICULTY_LABEL[paper.difficulty] ?? DIFFICULTY_LABEL.medium;
+              const isSample = paper.id === "sample-cet4";
+
+              return (
+                <article
+                  key={paper.id}
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs transition hover:border-[var(--accent)]/40 hover:shadow-sm"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-md bg-[var(--ink)] px-2 py-0.5 text-xs font-semibold uppercase text-white">
+                          {isSample ? "演示卷" : paper.examType}
+                        </span>
+                        <span className="text-xs font-medium text-[var(--ink-muted)]">
+                          {paper.year} 年 {paper.month} 月 · 第 {paper.setNumber}{" "}
+                          套
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {paper.counts.listeningUnits > 0 ? (
+                          <span
+                            className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
+                              paper.audioStatus === "complete"
+                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                : "border-amber-200 bg-amber-50 text-amber-800"
+                            }`}
+                            title={
+                              paper.audioStatus === "complete"
+                                ? "含听力完整音轨"
+                                : "部分或全部听力暂缺 MP3"
+                            }
+                          >
+                            {paper.audioStatus === "complete"
+                              ? "完整卷"
+                              : paper.audioStatus === "partial"
+                                ? "部分缺音频"
+                                : "缺音频"}
+                          </span>
+                        ) : (
+                          <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800">
+                            阅读专练
+                          </span>
+                        )}
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-xs font-medium ${diff.cls}`}
+                        >
+                          难度 {diff.text}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3 className="mt-3 text-lg font-bold text-[var(--ink)]">
+                      {paper.title}
+                    </h3>
+
+                    {paper.description && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                        {paper.description}
+                      </p>
+                    )}
+
+                    {/* Tags */}
+                    {paper.tags.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {paper.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-[var(--paper-subtle)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Quick Section Shortcuts */}
+                    <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                      {paper.counts.readingUnits > 0 && (
+                        <Link
+                          href={`/practice/${paper.id}?part=reading`}
+                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" />
+                          <span>阅读 ({paper.counts.readingQuestions}题)</span>
+                        </Link>
+                      )}
+                      {paper.counts.listeningUnits > 0 && (
+                        <Link
+                          href={`/practice/${paper.id}?part=listening`}
+                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <Headphones className="h-3.5 w-3.5" />
+                          <span>听力 ({paper.counts.listeningQuestions}题)</span>
+                        </Link>
+                      )}
+                      {paper.counts.writing > 0 && (
+                        <Link
+                          href={`/practice/${paper.id}?part=writing`}
+                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <PenTool className="h-3.5 w-3.5" />
+                          <span>写作</span>
+                        </Link>
+                      )}
+                      {paper.counts.translation > 0 && (
+                        <Link
+                          href={`/practice/${paper.id}?part=translation`}
+                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <Languages className="h-3.5 w-3.5" />
+                          <span>翻译</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Footer Progress & Primary Action */}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--paper-border)] pt-4">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)]">
+                      {prog && prog.attemptCount > 0 ? (
+                        <>
+                          <span className="inline-flex items-center gap-1 font-medium text-[var(--correct)]">
+                            <FileCheck2 className="h-3.5 w-3.5" />
+                            上次 {prog.latestCorrect}/{prog.latestTotal} 题
+                            {prog.latestEstimatedScore !== null
+                              ? ` · 估分 ${Math.round(prog.latestEstimatedScore)}`
+                              : ""}
+                          </span>
+                          {prog.unresolvedWrongs > 0 && (
+                            <span className="text-[var(--wrong)]">
+                              待改错 {prog.unresolvedWrongs} 题
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span>
+                          尚未开始 · 共 {paper.counts.totalObjectiveQuestions}{" "}
+                          道客观题
+                        </span>
+                      )}
+                    </div>
+
+                    <Link
+                      href={`/practice/${paper.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-95"
+                    >
+                      <span>
+                        {prog && prog.attemptCount > 0
+                          ? "继续刷题 / 复盘"
+                          : "开始刷题"}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {hiddenCount > 0 && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <ChevronDown className="h-4 w-4" />
+                <span>展开剩余 {hiddenCount} 套真题</span>
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

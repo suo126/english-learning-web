@@ -151,6 +151,10 @@ export function listPaperSummaries(): PaperSummary[] {
   }
 
   return summaries.sort((a, b) => {
+    // Place real past papers ahead of the demo sample paper
+    const aSample = a.id === "sample-cet4" ? 1 : 0;
+    const bSample = b.id === "sample-cet4" ? 1 : 0;
+    if (aSample !== bSample) return aSample - bSample;
     if (b.year !== a.year) return b.year - a.year;
     if (b.month !== a.month) return b.month - a.month;
     return a.setNumber - b.setNumber;

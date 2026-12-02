@@ -74,17 +74,31 @@ def fetch_bytes(url: str, timeout: int = 45, retries: int = 2) -> Optional[bytes
     return None
 
 
+ABBREV_END_RE = re.compile(
+    r"\b(?:Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|No|vs|etc|e\.g|i\.e|U\.S|U\.K|a\.m|p\.m)\.$",
+    re.IGNORECASE,
+)
+
+
 def split_sentences(text: str) -> List[str]:
     cleaned = re.sub(r"\s+", " ", text).strip()
     if not cleaned:
         return []
     # Fixed-width lookbehinds for Python stdlib re
-    parts = re.split(
+    raw_parts = re.split(
         r'(?<=[.!?])\s+(?=[A-Z"“\'‘(\[{])|(?<=[.!?]["”\'])\s+(?=[A-Z"“\'‘(\[{])',
         cleaned,
     )
-    result = [p.strip() for p in parts if p.strip()]
-    return result if result else [cleaned]
+    merged: List[str] = []
+    for part in raw_parts:
+        p = part.strip()
+        if not p:
+            continue
+        if merged and ABBREV_END_RE.search(merged[-1]):
+            merged[-1] = f"{merged[-1]} {p}"
+        else:
+            merged.append(p)
+    return merged if merged else [cleaned]
 
 
 def normalize_blanks(text: str) -> str:

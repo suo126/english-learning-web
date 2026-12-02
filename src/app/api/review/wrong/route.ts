@@ -51,11 +51,20 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   const url = new URL(req.url);
+  const cleanup = url.searchParams.get("cleanup");
+  const db = await ensureDbReady();
+
+  if (cleanup === "unanswered") {
+    await db
+      .delete(wrongQuestions)
+      .where(eq(wrongQuestions.userAnswer, "未答"));
+    return NextResponse.json({ ok: true, cleanup: "unanswered" });
+  }
+
   const id = Number(url.searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
     return NextResponse.json({ error: "Invalid id" }, { status: 400 });
   }
-  const db = await ensureDbReady();
   await db.delete(wrongQuestions).where(eq(wrongQuestions.id, id));
   return NextResponse.json({ ok: true });
 }
