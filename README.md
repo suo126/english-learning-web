@@ -31,7 +31,9 @@
 | 命令 | 说明 |
 | :--- | :--- |
 | `pnpm --filter @vibe/cet4-studio dev` | 启动本地开发服务（默认监听 `0.0.0.0:3000`） |
-| `pnpm --filter @vibe/cet4-studio validate:papers` | 使用 Zod 校验 `content/papers/` 下所有 `paper.json` 与音轨 |
-| `pnpm --filter @vibe/cet4-studio batch:convert` | 扫描 `raw/` 下未转换目录，调用轻量模型转 Core `paper.json` 并校验归档 |
-| `pnpm --filter @vibe/cet4-studio typecheck` | 运行 TypeScript 类型检查 |
 | `pnpm --filter @vibe/cet4-studio build` | 执行 Next.js 生产构建 |
+| `pnpm --filter @vibe/cet4-studio start:bg` | Windows 脱离终端独立后台启动生产服务（配合 `stop:bg` / `restart:bg` / `status:bg`） |
+| `pnpm --filter @vibe/cet4-studio typecheck` | 运行 TypeScript 类型检查 |
+| `pnpm --filter @vibe/cet4-studio validate:papers` | 使用 Zod 校验 `content/papers/` 下所有 `paper.json` 与音轨 |
+| `pnpm --filter @vibe/cet4-studio prewarm:listening` | 批量预热听力整篇深度精析并写入本地 `ai_cache` |
+| `pnpm --filter @vibe/cet4-studio batch:convert` | 扫描 `raw/` 下未转换目录，调用轻量模型转 Core `paper.json` 并校验归档 |
