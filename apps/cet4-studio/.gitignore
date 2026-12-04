@@ -1,3 +1,22 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & build outputs
+.next/
+out/
+dist/
+build/
+tsconfig.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
 # Local SQLite database & background server runtime files
 data/*.db
 data/*.db-shm
@@ -12,7 +31,15 @@ raw/*/
 # Large external MP3 audio tracks (restorable via scripts/batch-ingest-2020-2025.py)
 content/papers/cet4-*/audio.mp3
 
-# Next.js build & local env
-.next/
-.env.local
-tsconfig.tsbuildinfo
+# Logs, caches & OS temp files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.turbo/
+.cache/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+*~
