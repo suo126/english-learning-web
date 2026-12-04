@@ -48,6 +48,10 @@ pnpm-debug.log*
 .vite/
 .DS_Store
 Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+*~
 
 # IDE
 .vscode/*
