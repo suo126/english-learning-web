@@ -1,23 +1,39 @@
 import { NextResponse } from "next/server";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
+import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, vocabEntries, wrongQuestions } from "@/lib/db/schema";
-import { listPaperSummaries } from "@/lib/papers/loader";
+import { getDefaultPaperId } from "@/lib/papers/manifest";
 import { computeStudyStats } from "@/lib/scoring/stats";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const session = await resolveGuestSession(req);
   const db = await ensureDbReady();
-  const [allAttempts, allWrongs, allVocab] = await Promise.all([
-    db.select().from(attempts).orderBy(desc(attempts.submittedAt)),
-    db.select().from(wrongQuestions),
-    db.select().from(vocabEntries),
+  const [userAttempts, userWrongs, userVocab] = await Promise.all([
+    db
+      .select()
+      .from(attempts)
+      .where(eq(attempts.userId, session.userId))
+      .orderBy(desc(attempts.submittedAt)),
+    db
+      .select()
+      .from(wrongQuestions)
+      .where(eq(wrongQuestions.userId, session.userId)),
+    db
+      .select()
+      .from(vocabEntries)
+      .where(eq(vocabEntries.userId, session.userId)),
   ]);
 
-  const papers = listPaperSummaries();
-  const defaultPaperId = papers[0]?.id ?? "sample-cet4";
-  const stats = computeStudyStats(allAttempts, allWrongs, allVocab, defaultPaperId);
+  const defaultPaperId = getDefaultPaperId();
+  const stats = computeStudyStats(
+    userAttempts,
+    userWrongs,
+    userVocab,
+    defaultPaperId
+  );
 
-  return NextResponse.json({ stats });
+  return applyGuestCookie(NextResponse.json({ stats }), session);
 }
