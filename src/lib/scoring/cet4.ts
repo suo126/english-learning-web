@@ -17,13 +17,14 @@ export interface QuestionGradeItem {
 }
 
 export interface ScoreReport {
+  isFullPaperAttempt: boolean;
   objectiveCorrect: number;
   objectiveTotal: number;
   accuracyPercent: number;
   listeningScore248: number | null;
   readingScore248: number | null;
-  estimatedObjective497: number;
-  projectedTotal710: number;
+  estimatedObjective497: number | null;
+  projectedTotal710: number | null;
   items: QuestionGradeItem[];
 }
 
@@ -47,6 +48,8 @@ export function gradeObjectiveSubmission(
       : scope === "listening" || scope === "reading"
         ? all.filter((q) => q.partType === scope)
         : all.filter((q) => q.unitId === scope);
+
+  const isFullPaperAttempt = scope === "full" && scoped.length === all.length && all.length > 0;
 
   const items: QuestionGradeItem[] = [];
 
@@ -102,10 +105,15 @@ export function gradeObjectiveSubmission(
       ? (listeningEarnedW + readingEarnedW) / (listeningTotalW + readingTotalW)
       : 0;
 
-  const estimatedObjective497 = Number((combinedRatio * 497).toFixed(1));
-  const projectedTotal710 = Math.round(combinedRatio * 710);
+  const estimatedObjective497 = isFullPaperAttempt
+    ? Number((combinedRatio * 497).toFixed(1))
+    : null;
+  const projectedTotal710 = isFullPaperAttempt
+    ? Math.round(combinedRatio * 710)
+    : null;
 
   return {
+    isFullPaperAttempt,
     objectiveCorrect: correctCount,
     objectiveTotal: total,
     accuracyPercent,
