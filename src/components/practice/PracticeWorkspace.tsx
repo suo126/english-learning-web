@@ -17,6 +17,7 @@ import {
   LayoutGrid,
   Loader2,
   PenTool,
+  Radio,
   RotateCcw,
   Send,
   X,
@@ -298,6 +299,20 @@ export function PracticeWorkspace({
   const [modeMenuOpen, setModeMenuOpen] = useState(false);
   const [draftVersion, setDraftVersion] = useState(0);
 
+  // Real exam continuous listening session state
+  const [examSessionActive, setExamSessionActive] = useState(false);
+  const [examAudioFinished, setExamAudioFinished] = useState(false);
+  const [examPlayingUnitId, setExamPlayingUnitId] = useState<string | null>(
+    null
+  );
+  const [examManualBrowsing, setExamManualBrowsing] = useState(false);
+  const examManualBrowsingRef = useRef(false);
+  examManualBrowsingRef.current = examManualBrowsing;
+  const examPlayingUnitIdRef = useRef<string | null>(null);
+  examPlayingUnitIdRef.current = examPlayingUnitId;
+  const activeUnitIdRef = useRef<string>(activeUnitId);
+  activeUnitIdRef.current = activeUnitId;
+
   const hydratedRef = useRef(false);
   const listeningTimeMapRef = useRef<Record<string, number>>({});
   const lastListeningSaveAtRef = useRef(0);
@@ -462,6 +477,17 @@ export function PracticeWorkspace({
     };
   }, [modeMenuOpen]);
 
+  // Prevent accidental page reload/close during active exam continuous playback
+  useEffect(() => {
+    if (!examSessionActive) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [examSessionActive]);
+
   // Hydrate answers & listeningTimes from localStorage draft OR latest saved SQLite attempt
   useEffect(() => {
     hydratedRef.current = false;
@@ -578,6 +604,79 @@ export function PracticeWorkspace({
     },
     []
   );
+
+  const resetExamContinuousSession = useCallback(() => {
+    setExamSessionActive(false);
+    setExamAudioFinished(false);
+    setExamPlayingUnitId(null);
+    setExamManualBrowsing(false);
+  }, []);
+
+  // Exam continuous playback callbacks
+  const handleExamSessionStart = useCallback(() => {
+    const firstUnitId =
+      paper.parts.listening?.units[0]?.id ?? activeUnitIdRef.current;
+    setExamSessionActive(true);
+    setExamAudioFinished(false);
+    setExamPlayingUnitId(firstUnitId);
+    setExamManualBrowsing(false);
+    if (firstUnitId && firstUnitId !== activeUnitIdRef.current) {
+      setActivePart("listening");
+      setActiveUnitId(firstUnitId);
+      setFocusedQuestionId(null);
+      syncUrlLocation("listening", firstUnitId);
+    }
+  }, [paper.parts.listening?.units, syncUrlLocation]);
+
+  const handleExamTrackTimeUpdate = useCallback(
+    (_timeSec: number, matchedUnitId: string | null) => {
+      if (!matchedUnitId) return;
+      if (examPlayingUnitIdRef.current !== matchedUnitId) {
+        setExamPlayingUnitId(matchedUnitId);
+      }
+      if (
+        !examManualBrowsingRef.current &&
+        activeUnitIdRef.current !== matchedUnitId
+      ) {
+        setActivePart("listening");
+        setActiveUnitId(matchedUnitId);
+        setFocusedQuestionId(null);
+        syncUrlLocation("listening", matchedUnitId);
+      }
+    },
+    [syncUrlLocation]
+  );
+
+  const handleExamUnitEnded = useCallback(
+    (currentUnitId: string): boolean => {
+      const units = paper.parts.listening?.units ?? [];
+      const idx = units.findIndex((u) => u.id === currentUnitId);
+      if (idx >= 0 && idx + 1 < units.length) {
+        const nextUnit = units[idx + 1];
+        setExamPlayingUnitId(nextUnit.id);
+        if (!examManualBrowsingRef.current) {
+          setActivePart("listening");
+          setActiveUnitId(nextUnit.id);
+          setFocusedQuestionId(null);
+          syncUrlLocation("listening", nextUnit.id);
+        }
+        return true;
+      }
+      return false;
+    },
+    [paper.parts.listening?.units, syncUrlLocation]
+  );
+
+  const handleExamResumeFollow = useCallback(() => {
+    setExamManualBrowsing(false);
+    const targetId = examPlayingUnitIdRef.current;
+    if (targetId && targetId !== activeUnitIdRef.current) {
+      setActivePart("listening");
+      setActiveUnitId(targetId);
+      setFocusedQuestionId(null);
+      syncUrlLocation("listening", targetId);
+    }
+  }, [syncUrlLocation]);
 
   const handleSelectAnswer = useCallback((questionId: string, key: string) => {
     setAnswers((prev) => ({ ...prev, [questionId]: key }));
@@ -764,6 +863,31 @@ export function PracticeWorkspace({
   );
 
   const switchUnitOrPart = (nextPart: ActivePartKey, nextUnitId: string) => {
+    // During active exam continuous playback:
+    // - Leaving listening module requires confirmation and aborts the continuous audio session
+    // - Switching between listening units enters manual pre-read browsing without stopping audio
+    if (examSessionActive) {
+      if (nextPart !== "listening") {
+        if (
+          !window.confirm(
+            "全真模考听力正在连续播放中，离开听力模块将中断本次模考连播。确认离开吗？"
+          )
+        ) {
+          return;
+        }
+        resetExamContinuousSession();
+      } else {
+        setActivePart("listening");
+        setActiveUnitId(nextUnitId);
+        setSelectedWord(null);
+        setFocusedQuestionId(null);
+        setModeMenuOpen(false);
+        setExamManualBrowsing(nextUnitId !== examPlayingUnitIdRef.current);
+        syncUrlLocation("listening", nextUnitId);
+        return;
+      }
+    }
+
     if (nextUnitId !== activeUnitId) {
       cleanupSubmittedWrongSession(activeUnitId);
     }
@@ -801,6 +925,20 @@ export function PracticeWorkspace({
     }
     setModeMenuOpen(false);
     if (nextMode === studyMode) return;
+
+    if (examSessionActive && nextMode !== "exam") {
+      if (
+        !window.confirm(
+          "全真模考听力正在连续播放中，切换学习模式将中断本次模考连播。确认切换吗？"
+        )
+      ) {
+        return;
+      }
+      resetExamContinuousSession();
+    } else if (nextMode !== "exam") {
+      resetExamContinuousSession();
+    }
+
     if (studyMode === "wrong") {
       cleanupSubmittedWrongSession(activeUnitId);
     }
@@ -823,6 +961,28 @@ export function PracticeWorkspace({
   };
 
   const jumpToQuestion = (q: FlatNavQuestion) => {
+    if (examSessionActive) {
+      if (q.part !== "listening") {
+        if (
+          !window.confirm(
+            "全真模考听力正在连续播放中，跳转到非听力题目将中断本次模考连播。确认跳转吗？"
+          )
+        ) {
+          return;
+        }
+        resetExamContinuousSession();
+      } else {
+        setActivePart("listening");
+        setActiveUnitId(q.unitId);
+        setFocusedQuestionId(q.id);
+        setSelectedWord(null);
+        setSheetOpen(false);
+        setExamManualBrowsing(q.unitId !== examPlayingUnitIdRef.current);
+        syncUrlLocation("listening", q.unitId);
+        return;
+      }
+    }
+
     if (q.unitId !== activeUnitId) {
       cleanupSubmittedWrongSession(activeUnitId);
       saveDraftNow();
@@ -943,47 +1103,63 @@ export function PracticeWorkspace({
     }
   }, [paper.id]);
 
-  const handleSubmit = async (targetScope: "full" | "unit") => {
+  const handleSubmit = async (
+    targetScope: "full" | "unit",
+    options?: { skipConfirm?: boolean }
+  ) => {
     const isUnitSubmit = targetScope === "unit" && activeObjectiveUnit !== null;
 
-    if (isUnitSubmit && activeObjectiveUnit) {
-      const unitTotal = currentUnitQuestions.length;
-      const unitUnanswered = unitTotal - currentUnitAnsweredCount;
-      if (currentUnitAnsweredCount === 0) {
-        if (
-          !window.confirm(
-            `本篇（${activeObjectiveUnit.sectionLabel}）尚未勾选任何选项，确认直接提交查看答案与解析吗？`
-          )
-        ) {
-          return;
+    if (!options?.skipConfirm) {
+      if (isUnitSubmit && activeObjectiveUnit) {
+        const unitTotal = currentUnitQuestions.length;
+        const unitUnanswered = unitTotal - currentUnitAnsweredCount;
+        if (currentUnitAnsweredCount === 0) {
+          if (
+            !window.confirm(
+              `本篇（${activeObjectiveUnit.sectionLabel}）尚未勾选任何选项，确认直接提交查看答案与解析吗？`
+            )
+          ) {
+            return;
+          }
+        } else if (unitUnanswered > 0) {
+          if (
+            !window.confirm(
+              `本篇已完成 ${currentUnitAnsweredCount}/${unitTotal} 题，还有 ${unitUnanswered} 题未作答。确认现在提交本篇判分吗？（未作答题目不会计入错题本）`
+            )
+          ) {
+            return;
+          }
         }
-      } else if (unitUnanswered > 0) {
-        if (
-          !window.confirm(
-            `本篇已完成 ${currentUnitAnsweredCount}/${unitTotal} 题，还有 ${unitUnanswered} 题未作答。确认现在提交本篇判分吗？（未作答题目不会计入错题本）`
-          )
-        ) {
-          return;
-        }
-      }
-    } else {
-      const total = allObjectiveQuestions.length;
-      const unanswered = total - answeredCount;
-      if (answeredCount === 0) {
-        if (
-          !window.confirm(
-            "当前尚未勾选任何客观题选项，确认直接整卷交卷判分吗？"
-          )
-        ) {
-          return;
-        }
-      } else if (unanswered > 0) {
-        if (
-          !window.confirm(
-            `当前已完成 ${answeredCount}/${total} 道客观题，还有 ${unanswered} 题未作答。确认现在整卷交卷判分吗？（未作答题目不会计入错题本）`
-          )
-        ) {
-          return;
+      } else {
+        const total = allObjectiveQuestions.length;
+        const unanswered = total - answeredCount;
+        const activeExamPrefix = examSessionActive
+          ? "【全真模考听力仍在播放中】"
+          : "";
+        if (answeredCount === 0) {
+          if (
+            !window.confirm(
+              `${activeExamPrefix}当前尚未勾选任何客观题选项，确认直接整卷交卷判分吗？`
+            )
+          ) {
+            return;
+          }
+        } else if (unanswered > 0) {
+          if (
+            !window.confirm(
+              `${activeExamPrefix}当前已完成 ${answeredCount}/${total} 道客观题，还有 ${unanswered} 题未作答。确认现在整卷交卷判分吗？（未作答题目不会计入错题本）`
+            )
+          ) {
+            return;
+          }
+        } else if (examSessionActive) {
+          if (
+            !window.confirm(
+              "全真模考听力仍在播放中，确认提前交卷并解锁复盘吗？"
+            )
+          ) {
+            return;
+          }
         }
       }
     }
@@ -1024,6 +1200,7 @@ export function PracticeWorkspace({
           for (const id of allUnitIds) next[id] = true;
           return next;
         });
+        resetExamContinuousSession();
       }
 
       setSheetOpen(false);
@@ -1035,6 +1212,35 @@ export function PracticeWorkspace({
       setSubmittingScope(null);
     }
   };
+
+  const handleExamAllAudioFinished = useCallback(() => {
+    setExamSessionActive(false);
+    setExamAudioFinished(true);
+    setExamManualBrowsing(false);
+    const total = allObjectiveQuestions.length;
+    const answered = allObjectiveQuestions.filter((q) =>
+      Boolean(answers[q.id])
+    ).length;
+    const shouldSubmitNow = window.confirm(
+      `整卷听力已播放完毕！当前已完成 ${answered}/${total} 道客观题。\n\n点击「确定」立即整卷交卷并进入复盘解析；点击「取消」留在当前页面手动核对后再交卷。`
+    );
+    if (shouldSubmitNow) {
+      void handleSubmit("full", { skipConfirm: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allObjectiveQuestions, answers]);
+
+  const handleExamForceSubmit = useCallback(() => {
+    if (
+      !window.confirm(
+        "确定放弃继续听音并立即强制交卷吗？交卷后将立即判分并解锁完整原文与解析。"
+      )
+    ) {
+      return;
+    }
+    void handleSubmit("full", { skipConfirm: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, eliminated, writingText, translationText, elapsedSec]);
 
   const handleWrongSubmit = async () => {
     if (!activeObjectiveUnit || wrongQuestionsForUnit.length === 0) return;
@@ -1133,6 +1339,7 @@ export function PracticeWorkspace({
     setLastSubmitMeta(null);
     setElapsedSec(0);
     listeningTimeMapRef.current = {};
+    resetExamContinuousSession();
     setStudyMode("study");
     setSheetOpen(false);
     setModeMenuOpen(false);
@@ -1475,17 +1682,29 @@ export function PracticeWorkspace({
             ).length;
             const uWrongCount = unresolvedIdsByUnit.get(u.id)?.length ?? 0;
             const active = activeListeningUnit?.id === u.id;
+            const isCurrentlyPlayingUnit =
+              examSessionActive && examPlayingUnitId === u.id;
             return (
               <button
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("listening", u.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                  active
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  isCurrentlyPlayingUnit
+                    ? active
+                      ? "border-amber-500 bg-amber-100 text-amber-950 font-semibold ring-2 ring-amber-400/50"
+                      : "border-amber-400 bg-amber-50 text-amber-900 font-semibold"
+                    : active
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
+                {isCurrentlyPlayingUnit && (
+                  <Radio
+                    className="h-3 w-3 shrink-0 animate-pulse text-rose-600"
+                    aria-label="当前正在播放本篇"
+                  />
+                )}
                 <span>
                   {u.sectionLabel} ({uAnswered}/{u.questions.length})
                 </span>
@@ -1537,6 +1756,7 @@ export function PracticeWorkspace({
           key={draftVersion}
           paperId={paper.id}
           defaultAudioFile={paper.parts.listening?.audioFile}
+          allListeningUnits={paper.parts.listening?.units}
           unit={activeListeningUnit}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
@@ -1548,6 +1768,15 @@ export function PracticeWorkspace({
           eliminated={eliminated}
           focusedQuestionId={focusedQuestionId}
           savedTimeSec={listeningTimeMapRef.current[activeListeningUnit.id]}
+          examSessionActive={examSessionActive}
+          examAudioFinished={examAudioFinished}
+          examManualBrowsing={examManualBrowsing}
+          onExamSessionStart={handleExamSessionStart}
+          onExamTrackTimeUpdate={handleExamTrackTimeUpdate}
+          onExamUnitEnded={handleExamUnitEnded}
+          onExamAllAudioFinished={handleExamAllAudioFinished}
+          onExamResumeFollow={handleExamResumeFollow}
+          onExamForceSubmit={handleExamForceSubmit}
           onTimePersist={handleListeningTimePersist}
           onSelectAnswer={
             studyMode === "wrong"
@@ -1825,7 +2054,7 @@ export function PracticeWorkspace({
 
               {/* Right: Dual-scope Submit Buttons */}
               <div className="flex shrink-0 items-center gap-2">
-                {activeObjectiveUnit && hasMultipleObjectiveUnits && (
+                {activeObjectiveUnit && hasMultipleObjectiveUnits && !examSessionActive && (
                   <button
                     type="button"
                     disabled={submitting}
