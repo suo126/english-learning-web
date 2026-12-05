@@ -41,9 +41,6 @@ export interface CoachReviewCardProps {
   onLocateAndDissect: (sentenceIds: string[]) => void;
   onLocateParagraph?: (paragraphId: string) => void;
   onPinSentence?: (sentenceId: string) => void;
-  onGenerateAnalysis?: () => void;
-  analysisGenerating?: boolean;
-  llmConfigured?: boolean;
   compact?: boolean;
 }
 
@@ -152,9 +149,6 @@ export function CoachReviewCard({
   onLocateAndDissect,
   onLocateParagraph,
   onPinSentence,
-  onGenerateAnalysis,
-  analysisGenerating = false,
-  llmConfigured = true,
   compact = false,
 }: CoachReviewCardProps): React.JSX.Element {
   const [expandedPsychKeys, setExpandedPsychKeys] = useState<
@@ -577,7 +571,7 @@ export function CoachReviewCard({
         </div>
       )}
 
-      {/* 3. Main AI Coach Content vs Fallback */}
+      {/* 3. Main coach content vs fallback */}
       {questionAnalysis ? (
         <>
           {/* 砍废话 · 串词珠 · 红绿信号灯 */}
@@ -1030,50 +1024,10 @@ export function CoachReviewCard({
             <div
               className={`rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] text-[11px] text-[var(--ink-muted)] ${blockPadding}`}
             >
-              本题尚未生成教练版深度精析。
+              本题暂无内置教练版深度精析，可结合上方基础解析与防坑专题复盘。
             </div>
           )}
 
-          {onGenerateAnalysis && (
-            <div className="space-y-2 rounded-xl border border-dashed border-[var(--accent)]/40 bg-[var(--accent-soft)]/25 p-3">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-0.5">
-                  <div className="font-bold text-[var(--ink)]">
-                    解锁「砍废话·串词珠·红绿灯」教练复盘
-                  </div>
-                  <p className="text-[11px] text-[var(--ink-muted)]">
-                    一次生成整篇并永久缓存，包含原句生词脱敏、同义替换锁定表与逐项错因诊断。
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  disabled={analysisGenerating}
-                  onClick={onGenerateAnalysis}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
-                >
-                  {analysisGenerating ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Sparkles className="h-3.5 w-3.5" />
-                  )}
-                  <span>
-                    {analysisGenerating
-                      ? "正在生成精析..."
-                      : "一键生成教练版深度精析"}
-                  </span>
-                </button>
-              </div>
-
-              {!llmConfigured && (
-                <div className="flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50/90 px-2.5 py-1.5 text-[11px] text-amber-900">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
-                  <span>
-                    尚未检测到 LLM_API_KEY：请配置后重启服务以生成 AI 教练精析。
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       )}
     </div>

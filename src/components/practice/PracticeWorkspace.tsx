@@ -1562,7 +1562,6 @@ export function PracticeWorkspace({
 
       {activePart === "writing" && paper.parts.writing && (
         <WritingView
-          paperId={paper.id}
           section={paper.parts.writing}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
@@ -1574,7 +1573,6 @@ export function PracticeWorkspace({
 
       {activePart === "translation" && paper.parts.translation && (
         <TranslationView
-          paperId={paper.id}
           section={paper.parts.translation}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
