@@ -1,4 +1,5 @@
 import {
+  index,
   integer,
   real,
   sqliteTable,
@@ -6,24 +7,60 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 
-export const attempts = sqliteTable("attempts", {
-  id: text("id").primaryKey(),
-  paperId: text("paper_id").notNull(),
-  scope: text("scope").notNull(), // "full" | "listening" | "reading" | "writing" | "translation" | unitId
-  mode: text("mode").notNull(), // "practice" | "exam"
-  answersJson: text("answers_json").notNull(),
-  eliminatedJson: text("eliminated_json").notNull().default("{}"),
-  objectiveCorrect: integer("objective_correct").notNull().default(0),
-  objectiveTotal: integer("objective_total").notNull().default(0),
-  estimatedScore: real("estimated_score"),
-  durationSec: integer("duration_sec").notNull().default(0),
-  submittedAt: text("submitted_at").notNull(),
-});
+export const users = sqliteTable(
+  "users",
+  {
+    id: text("id").primaryKey(),
+    kind: text("kind").notNull().default("guest"), // "guest" | "account"
+    email: text("email"),
+    passwordHash: text("password_hash"),
+    guestTokenHash: text("guest_token_hash"),
+    displayName: text("display_name"),
+    targetExamDate: text("target_exam_date"),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+    mergedInto: text("merged_into"),
+  },
+  (table) => [
+    uniqueIndex("users_email_idx").on(table.email),
+    uniqueIndex("users_guest_token_idx").on(table.guestTokenHash),
+  ]
+);
+
+export const attempts = sqliteTable(
+  "attempts",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .default("legacy")
+      .references(() => users.id, { onDelete: "cascade" }),
+    paperId: text("paper_id").notNull(),
+    paperHash: text("paper_hash").notNull().default(""),
+    scope: text("scope").notNull(), // "full" | "listening" | "reading" | "writing" | "translation" | unitId
+    mode: text("mode").notNull(), // "practice" | "exam"
+    answersJson: text("answers_json").notNull(),
+    eliminatedJson: text("eliminated_json").notNull().default("{}"),
+    objectiveCorrect: integer("objective_correct").notNull().default(0),
+    objectiveTotal: integer("objective_total").notNull().default(0),
+    estimatedScore: real("estimated_score"),
+    durationSec: integer("duration_sec").notNull().default(0),
+    submittedAt: text("submitted_at").notNull(),
+  },
+  (table) => [
+    index("attempts_user_time_idx").on(table.userId, table.submittedAt),
+    index("attempts_user_paper_idx").on(table.userId, table.paperId),
+  ]
+);
 
 export const wrongQuestions = sqliteTable(
   "wrong_questions",
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .default("legacy")
+      .references(() => users.id, { onDelete: "cascade" }),
     paperId: text("paper_id").notNull(),
     paperTitle: text("paper_title").notNull(),
     unitId: text("unit_id").notNull(),
@@ -35,33 +72,61 @@ export const wrongQuestions = sqliteTable(
     userAnswer: text("user_answer").notNull(),
     correctAnswer: text("correct_answer").notNull(),
     wrongCount: integer("wrong_count").notNull().default(1),
+    correctStreak: integer("correct_streak").notNull().default(0),
     status: text("status").notNull().default("unresolved"), // "unresolved" | "resolved"
+    nextReviewAt: text("next_review_at"),
+    lastAnsweredAt: text("last_answered_at"),
     note: text("note").notNull().default(""),
     errorTags: text("error_tags").notNull().default("[]"),
     updatedAt: text("updated_at").notNull(),
   },
   (table) => [
-    uniqueIndex("wrong_paper_question_idx").on(table.paperId, table.questionId),
+    uniqueIndex("wrong_user_paper_question_idx").on(
+      table.userId,
+      table.paperId,
+      table.questionId
+    ),
+    index("wrong_user_due_idx").on(
+      table.userId,
+      table.status,
+      table.nextReviewAt
+    ),
   ]
 );
 
-export const vocabEntries = sqliteTable("vocab_entries", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  word: text("word").notNull().unique(),
-  phonetic: text("phonetic").notNull().default(""),
-  meaning: text("meaning").notNull(),
-  contextSentence: text("context_sentence").notNull().default(""),
-  paperId: text("paper_id"),
-  unitId: text("unit_id"),
-  note: text("note").notNull().default(""),
-  mastered: integer("mastered").notNull().default(0),
-  reviewCount: integer("review_count").notNull().default(0),
-  easeFactor: real("ease_factor").notNull().default(2.5),
-  intervalDays: integer("interval_days").notNull().default(0),
-  nextReviewAt: text("next_review_at"),
-  createdAt: text("created_at").notNull(),
-  updatedAt: text("updated_at").notNull(),
-});
+export const vocabEntries = sqliteTable(
+  "vocab_entries",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .default("legacy")
+      .references(() => users.id, { onDelete: "cascade" }),
+    word: text("word").notNull(),
+    phonetic: text("phonetic").notNull().default(""),
+    meaning: text("meaning").notNull(),
+    contextSentence: text("context_sentence").notNull().default(""),
+    paperId: text("paper_id"),
+    unitId: text("unit_id"),
+    sentenceId: text("sentence_id"),
+    note: text("note").notNull().default(""),
+    mastered: integer("mastered").notNull().default(0),
+    reviewCount: integer("review_count").notNull().default(0),
+    easeFactor: real("ease_factor").notNull().default(2.5),
+    intervalDays: integer("interval_days").notNull().default(0),
+    nextReviewAt: text("next_review_at"),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (table) => [
+    uniqueIndex("vocab_user_word_idx").on(table.userId, table.word),
+    index("vocab_user_due_idx").on(
+      table.userId,
+      table.mastered,
+      table.nextReviewAt
+    ),
+  ]
+);
 
 export const dictCache = sqliteTable("dict_cache", {
   word: text("word").primaryKey(),
@@ -73,16 +138,8 @@ export const dictCache = sqliteTable("dict_cache", {
   fetchedAt: text("fetched_at").notNull(),
 });
 
-export const aiCache = sqliteTable("ai_cache", {
-  cacheKey: text("cache_key").primaryKey(),
-  kind: text("kind").notNull(),
-  model: text("model").notNull(),
-  contentJson: text("content_json").notNull(),
-  createdAt: text("created_at").notNull(),
-});
-
+export type UserRow = typeof users.$inferSelect;
 export type AttemptRow = typeof attempts.$inferSelect;
 export type WrongQuestionRow = typeof wrongQuestions.$inferSelect;
 export type VocabEntryRow = typeof vocabEntries.$inferSelect;
 export type DictCacheRow = typeof dictCache.$inferSelect;
-export type AiCacheRow = typeof aiCache.$inferSelect;
