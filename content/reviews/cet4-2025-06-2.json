@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2025-06-2",
+  "contentHash": "c3074643988db4e8",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻开篇指出佛罗里达少年与亚特兰大女子分别夺得七英里桥跑男女子组总冠军，二人即今年该赛事的获胜者，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干人物姓名Vaclav Bursa and Joanna Stephens，预判考查二人的共同身份或赛事成绩。",
+        "原文定位句：定位l-sec-a-1-s1中'A Florida teenager and an Atlanta woman won the overall men's and women's divisions Saturday at the annual 7 Mile Bridge Run.'。",
+        "同义替换/排除依据：后文点明二人即男女组冠军，B项won this year's 7 Mile Bridge Run高度概括新闻首句主旨，其余选项均属张冠李戴或数据错误。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：仅有Joanna来自亚特兰大且28岁，Vaclav是15岁的佛罗里达少年。",
+        "B": "正确：新闻开篇即点明二人分别赢得今年七英里桥跑男女子组总冠军。",
+        "C": "细节错误：二人完赛用时分别为41分01秒和41分12秒，均超过40分钟。",
+        "D": "以偏概全：只有男选手Vaclav是马拉松高中学生，女选手Joanna已28岁。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻明确提到这项四月举办的赛事是美国东南部最受欢迎的跑步活动之一，D项与听力原文表述几乎完全一致，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干时间及事件关键词the April contest，留意听力中对该赛事规模与影响力的描述。",
+        "原文定位句：定位l-sec-a-1-s11中'The April contest is one of the most popular running events in the southeastern United States.'。",
+        "同义替换/排除依据：D项将原文United States缩写为U.S.，其余内容原词重现；A项偷换41个州为40多个国家，C项偷换封闭路段。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文指参赛者来自美国41个州及部分国家，并非40多个国家。",
+        "B": "无中生有：听力仅提及一月开放线上报名后迅速报满，未提全球在线直播。",
+        "C": "偷换地点：封闭交通三小时的是中礁与下礁之间的跨海大桥，而非某座城市。",
+        "D": "正确：原文明确指出这项四月赛事是美国东南部最受欢迎的跑步活动之一。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻介绍英国宇航员Tim Peake在2009年入选欧洲航天局之前曾是英国陆军航空兵直升机飞行员，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干人物姓名Tim Peake，注意选项中涉及的职业履历及关键时间节点。",
+        "原文定位句：定位l-sec-a-2-s3中'The former British Army Air Corps helicopter pilot was selected as a European Space Agency astronaut in 2009.'。",
+        "同义替换/排除依据：D项used to be a helicopter pilot同义替换原文former ... helicopter pilot，A项时态错误，B、C项均与事实不符。"
+      ],
+      "optionNotes": {
+        "A": "时态错误：他即将全职担任科学与空间大使，而非曾经担任过全职大使。",
+        "B": "偷换概念：他永久卸任的是欧洲宇航员一职，而非即将从军队退役。",
+        "C": "时间错配：他于2009年入选宇航员，2015年是前往空间站执行任务。",
+        "D": "正确：原文提到他曾是英国陆军航空兵的一名直升机飞行员。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "蒂姆·皮克回顾过去十三年在欧洲航天局的工作经历时表示，这段经历令人无比兴奋且收获颇丰，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词Tim Peake say、work with the European Space Agency，聚焦直接引语部分。",
+        "原文定位句：定位l-sec-a-2-s8与l-sec-a-2-s9中'during the past 13 years with the agency. It has been incredibly exciting and rewarding.'。",
+        "同义替换/排除依据：A项unbelievably同义替换原文incredibly，exciting and rewarding原词复现，其余三项均属曲解或张冠李戴。"
+      ],
+      "optionNotes": {
+        "A": "正确：蒂姆直接评价在航天局的工作令人难以置信地兴奋且很有收获。",
+        "B": "无中生有：他在引语中充分肯定了工作体验，并未抱怨其艰难或苛刻。",
+        "C": "偷换语境：支持载人航天是他今后担任大使的目标，而非评价过去工作。",
+        "D": "偷换概念：原文说能与优秀团队共事是种荣幸，而非担任大使赋予的特权。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻指出威尔士一家阿斯达超市如今有五只猫几乎每天都会光顾并在过道里惬意休息，它们是超市的常客，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词five cats seen in the Asda store，留意描述这些猫行为特征的句子。",
+        "原文定位句：定位l-sec-a-3-s1与l-sec-a-3-s10中'An Asda store in Wales is now home to five cats'及'five different cats who come almost on a daily basis.'。",
+        "同义替换/排除依据：C项regular visitors同义替换原文visitor与come almost on a daily basis，其余选项均与新闻事实相悖。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：原文以忠实顾客闻名的是这家超市，而非猫对主人的忠诚。",
+        "B": "与原文相反：这些猫是自己溜达进超市的，并非由顾客带入店中。",
+        "C": "正确：文中多次提到这五只猫几乎每天都来，是超市的特殊常客。",
+        "D": "与原文相反：猫有各自的主人，超市员工起初还尽力驱赶它们离开。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻提到大约一年前第一只猫开始频繁光顾超市时，感到困惑的顾客在脸书群组发帖询问这只猫是否走丢了，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词customers think、first cat routinely appear in the store，定位顾客反应。",
+        "原文定位句：定位l-sec-a-3-s4与l-sec-a-3-s5中'when one cat routinely started visiting the store'及'posted on Facebook groups to try to find out if the cat was lost.'。",
+        "同义替换/排除依据：D项might have got lost直接对应原文if the cat was lost，C项将开始时间12 months ago偷换为猫的年龄。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：顾客对猫频繁出现感到困惑与关心，并未认为它骚扰购物者。",
+        "B": "曲解文意：顾客怀疑猫迷路了，猫主人随后澄清它在家备受宠爱且吃得好。",
+        "C": "偷换概念：12个月前是这只猫开始光顾超市的时间，并非猫的年龄。",
+        "D": "正确：困惑的顾客在社交平台发帖打听，怀疑这只猫可能走丢了。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻末尾提到由于猫来得太过频繁，超市员工被迫张贴告示，请求顾客不要给这些猫喂食，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词customers asked not to do，重点听取新闻结尾处店方采取的应对措施。",
+        "原文定位句：定位l-sec-a-3-s11中'staff have been forced to put up signs, asking their customers not to feed them.'。",
+        "同义替换/排除依据：A项Feed the cats直接对应原文not to feed them（them指代前句的cats），其余三项均非告示内容。"
+      ],
+      "optionNotes": {
+        "A": "正确：员工张贴告示明确请求顾客不要给这些频繁光顾的猫喂食。",
+        "B": "无中生有：告示是员工张贴用以提醒顾客的，并未要求顾客不要撕毁告示。",
+        "C": "张冠李戴：在超市过道里趴着休息的是那些猫，而非要求顾客不要坐下。",
+        "D": "曲解文意：店方禁止的是投喂这些溜达进来的猫，未提及顾客自带宠物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "对话开篇女士即向父亲表示自己一直在考虑下学期搬到校外居住，C项中校外居住正是原文的同义转述，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词woman been thinking of doing next semester，留意对话第一句话。",
+        "原文定位句：定位l-sec-b-1-s1中'I've been thinking about moving off campus next semester.'。",
+        "同义替换/排除依据：C项Living off campus同义替换原文moving off campus，A、B为后续解释细节，D项与搬离市中心相反。"
+      ],
+      "optionNotes": {
+        "A": "偷换细节：她是打算和三位室友去校外合租公寓，而非在宿舍合住房间。",
+        "B": "曲解意图：她表示校外合租开销不会比住宿舍高，并非为了削减生活费。",
+        "C": "正确：对话第一句女士就明确提到正考虑下学期搬到校外居住。",
+        "D": "与原文相反：她提到要搬到离市中心足够远的地方以降低房租成本。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士提醒女儿大城市房租高昂且还要承担水电燃气等费用，询问她是否将这些开支全部考虑在内，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词man suggest the woman take into consideration，定位父亲对搬出校园的顾虑。",
+        "原文定位句：定位l-sec-b-1-s9与l-sec-b-1-s10中'Rents in big cities are high, and then there's the cost of electricity and gas. Have you factored those in?'。",
+        "同义替换/排除依据：B项Various costs involved概括了房租、电费和燃气费等多种开销，take into consideration同义替换factored ... in。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：男士全程关注安全、开销与通勤时间，未提及房屋配套设施。",
+        "B": "正确：男士提醒她大城市房租高且有电费燃气费，询问是否已计入预算。",
+        "C": "偏离主旨：居住条件改善是女士自己提到的理由，并非男士提醒考虑的事项。",
+        "D": "曲解原文：男士最初担心她离家太远独居，随后具体询问的是到校园的通勤。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "面对父亲对通勤浪费学习时间的担忧，女士回应说自己完全可以在公交车上学习，且高中时期就是这么做的，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词woman say she did during high school，定位女士回应通勤问题的语句。",
+        "原文定位句：定位l-sec-b-1-s15与l-sec-b-1-s16中'there's no reason I can't study on the bus. After all, I did that during high school'。",
+        "同义替换/排除依据：句中did that指代前句的study on the bus，C项Studied on the bus与原文完全一致，其余三项均偏离文意。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：经历麻烦是父亲质疑她何必费周折搬出校园时使用的表达。",
+        "B": "曲解原因：她提到高中通勤时间更长，并未说当年通勤是为了省钱。",
+        "C": "正确：她明确表示高中时期通勤时间更长，当时就在公交车上学习。",
+        "D": "与原文相反：她高中时每天需要长途通勤上学，并非住在学校宿舍里。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "对话结尾男士表示虽然仍不确定搬出去是否利大于弊，但他会和女士的母亲商量这件事，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词man say he'll do at the end of the conversation，锁定对话最后一句话。",
+        "原文定位句：定位l-sec-b-1-s23中'I'm not convinced that the benefits are greater than the disadvantages, but I'll discuss this with your mother.'。",
+        "同义替换/排除依据：A项Discuss the matter with the woman's mother直接转述原文I'll discuss this with your mother，其余三项均为干扰项。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士在对话最后明确表示会和女士的母亲商量搬出校园一事。",
+        "B": "无中生有：对话结尾男士并未承诺要在几天之内做出最终决定。",
+        "C": "与原文相反：男士自己尚未被说服，不会主动尽力去说服妻子同意。",
+        "D": "偷换动作：男士说目前不认为利大于弊，表示要做的是与妻子商议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "对话开篇女士就向店员表明来意，说自己正在为侄子劳伦斯挑选一份礼物，C项与原文表述完全相符，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词woman doing，重点听取对话开头的场景与人物意图介绍。",
+        "原文定位句：定位l-sec-b-2-s2中'I'm looking for a present for my nephew, Lawrence.'。",
+        "同义替换/排除依据：C项Choosing a present for her nephew同义替换原文looking for a present for my nephew，B项曲解looking for的宾语。"
+      ],
+      "optionNotes": {
+        "A": "场景误判：对话发生在玩具店，女士是前来购物的顾客而非采访者。",
+        "B": "曲解句意：女士是在为侄子劳伦斯挑选礼物，并非在寻找走失的劳伦斯。",
+        "C": "正确：女士一进店就向店员说明自己想给侄子劳伦斯买份礼物。",
+        "D": "角色颠倒：是男性店员在为前来购物的女士提供玩具推荐服务。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "店员在向女士推荐今年最畅销的动作玩偶Bobo Man时，直接形容它非常受欢迎，B项原词复现了该评价，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词man describe Bobo Man, the action figure，定位店员介绍首款玩具的话语。",
+        "原文定位句：定位l-sec-b-2-s9中'It's called Bobo Man, and it's incredibly popular.'。",
+        "同义替换/排除依据：B项Incredibly popular原词复现原文表述；A项是女士随后对其他玩具的要求，C项与原文no batteries相反。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：有教育意义是女士随后提出想找其他玩具时的附加要求。",
+        "B": "正确：店员介绍这款动作玩偶时直接称其今年最畅销且极其受欢迎。",
+        "C": "与原文相反：店员明确说明这款玩偶本身不会动，也没有安装电池。",
+        "D": "无中生有：店员说它是热门动画主角玩偶，从未评价其显得幼稚。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士提到劳伦斯有个年纪稍大的姐姐，因此觉得一款姐弟俩能一起玩的游戏会很不错，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词kind of game does the woman think would be good for Lawrence，聚焦女士的具体诉求。",
+        "原文定位句：定位l-sec-b-2-s23中'Lawrence has a sister who is slightly older, so maybe a game that they can play together would be good.'。",
+        "同义替换/排除依据：句中they指代Lawrence和他的姐姐，B项One he can play together with his sister精准转述原文，D项为店员介绍拼图时的说法。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：锻炼思维是店员推销拼图时的介绍，并非女士提出的标准。",
+        "B": "正确：女士提到劳伦斯有个姐姐，认为姐弟俩能一起玩的游戏很好。",
+        "C": "无中生有：对话中女士从未要求游戏必须具备趣味性和挑战性。",
+        "D": "张冠李戴：既能单人玩也能多人玩是店员描述拼图游戏特点时的原话。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话提到经典游戏海战棋自二十世纪三十年代问世以来风靡至今，如今的孩子们和他们小时候一样喜爱它，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词game Battleships，综合店员与女士对该经典游戏的讨论内容。",
+        "原文定位句：定位l-sec-b-2-s26与l-sec-b-2-s31中'It has been around since the 1930s.'及'kids enjoy it just as much today as you and I did when we were young.'。",
+        "同义替换/排除依据：自1930年代流传至今且代代孩子都爱玩，同义概括为A项enjoyed by kids for decades；C项将下雨天待在室内偷换为室内外皆可。"
+      ],
+      "optionNotes": {
+        "A": "正确：该游戏自1930年代问世，几十年来一直深受一代代孩子喜爱。",
+        "B": "无中生有：尽管游戏名为海战棋，但对话中从未提及它会让人联想到战争。",
+        "C": "偷换概念：女士回忆下雨天待在室内玩这款游戏，并未说可以在户外玩。",
+        "D": "偷换概念：原文只说它是自1930年代以来的经典款，未称其为最古老游戏之一。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "短文开篇解释选择悖论的概念，指出当消费者面对过多的选择时，他们实际购买的可能性反而会降低，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干核心术语paradox of choice，锁定短文开头下定义的句子。",
+        "原文定位句：定位l-sec-c-1-s2中'if a person is presented with too many choices, they are actually less likely to buy.'。",
+        "同义替换/排除依据：B项decrease one's desire to buy同义替换原文less likely to buy，A项为果酱实验具体现象而非悖论定义，C项与原文相反。"
+      ],
+      "optionNotes": {
+        "A": "偏离定义：展示多种产品引发更多兴趣是果酱实验的局部现象，非悖论核心。",
+        "B": "正确：原文明确指出选择过多时人们反而更不可能购买，即降低购买欲。",
+        "C": "与原文相反：原文显示提供更多果酱选择的展台反而导致顾客满意度更低。",
+        "D": "无中生有：文中说明选择过多会降低购买概率与满意度，未提更容易困惑。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "2012年的果酱实验通过对比展示24种和6种果酱的货架，旨在探究哪种展示方式能带来更高的实际销量，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词psychologists want to find out、2012 study about jams，定位实验目的与核心问题。",
+        "原文定位句：定位l-sec-c-1-s3与l-sec-c-1-s6中'In 2012, psychologists published a study about jams.'及'Guess which display table led to more sales?'。",
+        "同义替换/排除依据：A项What kind of display results in more sales同义转述原文which display table led to more sales，其余选项均为伴随观察结果或无中生有。"
+      ],
+      "optionNotes": {
+        "A": "正确：实验对比大小两种果酱展台，核心就是探究哪种展示能带来更多销量。",
+        "B": "偏离目的：吸引更多兴趣是实验顺带发现的伴随现象，并非实验主要探究目标。",
+        "C": "无中生有：文中并未提及实验旨在研究哪种货架展示能吸引更大规模的人群。",
+        "D": "偏离主旨：顾客满意度下降是后文补充的发现，实验直接设问的是销量高低。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "2015年发表的一项大规模研究分析了99项选择实验，总结出减少选择后能激励消费者购买的四条规律，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词finding of an extensive study published in 2015，定位短文后半段研究结论。",
+        "原文定位句：定位l-sec-c-1-s10与l-sec-c-1-s11中'In an extensive study published in 2015'及'They found four rules that motivate consumers to buy'。",
+        "同义替换/排除依据：D项There are rules that motivate customers to buy几乎原词复现原文found four rules that motivate consumers to buy。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：该研究聚焦如何通过减少选择促进销售，未讨论顾客什么都不买。",
+        "B": "偷换概念：2015年研究总结的是促使顾客购买的规律，而非提升满意度的技巧。",
+        "C": "曲解细节：原文只提到当消费者没有明确偏好时减少选择更有效，非预测偏好。",
+        "D": "正确：研究人员通过分析99项研究发现了激励消费者购买的四条规律。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "听力材料引用一项调查指出，尽管实际参与比例不高，但许多美国人都认为从事志愿服务是非常值得的，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词many Americans think of volunteering，定位第一段中的调查数据句。",
+        "原文定位句：定位l-sec-c-2-s4中'despite reports that many Americans view volunteering as worthwhile.'。",
+        "同义替换/排除依据：C项Worthwhile原词复现原文view volunteering as worthwhile，其余三项均非美国民众对志愿服务的看法。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：人们提到时间冲突是参与志愿活动的障碍，并未认为其充满压力。",
+        "B": "与原文相反：民众普遍肯定志愿服务的价值，并未将其视为一种沉重负担。",
+        "C": "正确：原文明确指出调查报告显示许多美国人认为志愿服务是值得做的。",
+        "D": "偷换概念：后文研究提到志愿服务能提升幸福感与健康，而非民众的普遍评价。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "短文指出如果企业将员工志愿服务纳入工作的一部分，允许员工在工作时间参与，雇员和雇主双方都能从中受益，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词companies ensure both employees and employers benefit from volunteering，锁定条件句。",
+        "原文定位句：定位l-sec-c-2-s6中'employees and employers would actually benefit if companies made employee volunteering part of the job.'。",
+        "同义替换/排除依据：D项By making it part of the job原词复现原文made employee volunteering part of the job，其余三项均属无中生有或偏离重点。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文中只提将志愿服务纳入工作时间，从未提及将其与员工薪资挂钩。",
+        "B": "偷换概念：作者建议企业志愿项目可作为2025年新年决心，非双赢保障机制。",
+        "C": "曲解文意：时间与工作安排冲突是个人参与的障碍，企业解决方式是纳入工作。",
+        "D": "正确：原文明确表示若公司把员工志愿服务作为工作一部分，劳资双方都将受益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "短文结尾引用调查数据表明，有百分之七十五的受访员工认为参与志愿服务对他们的身心健康至关重要，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干数字关键词75% of employees say about volunteering，锁定短文最后一句话。",
+        "原文定位句：定位l-sec-c-2-s12中'and 75% said volunteering was critical to their well-being.'。",
+        "同义替换/排除依据：A项very important同义替换原文critical，to their well-being原词重现；D项为89%员工的看法，属张冠李戴。"
+      ],
+      "optionNotes": {
+        "A": "正确：调查显示75%的员工认为志愿服务对自身的幸福健康至关重要。",
+        "B": "曲解细节：前句说工作时间做志愿不占用个人时间，并非75%员工的调查结论。",
+        "C": "张冠李戴：成为个人价值实现的出口是作者的论述，并非75%受访者的原话。",
+        "D": "数据错配：认为公司赞助志愿活动改善工作环境的员工比例是89%而非75%。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "短文开篇即点明英国零售业每年二十万吨食物浪费中的绝大部分都来自各大超市，B项精准概括了这一事实，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词UK's retail sector food waste，重点听取短文第一句话。",
+        "原文定位句：定位l-sec-c-3-s1中'The vast majority of the UK's 200,000 tonnes of retail sector's annual food waste comes from supermarkets.'。",
+        "同义替换/排除依据：B项mostly comes from supermarkets同义替换原文The vast majority ... comes from supermarkets，A、C项数据错误，D项比例极小。"
+      ],
+      "optionNotes": {
+        "A": "数据错误：原文指零售业每年食物浪费总量达20万吨，并非每天浪费2000吨。",
+        "B": "正确：首句明确指出英国零售业绝大部分的食物浪费都源于各大超市。",
+        "C": "数据错误：独立高端食品供应商浪费占比不到1%，原文并未出现11%这一数字。",
+        "D": "曲解程度：高端食品供应商确实受此问题影响，但其浪费量仅占总量的不到1%。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "短文介绍法国创业者Sophie André于2016年搬到伦敦后，创办了一家在全市配送高端手工食品的企业，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干人物及地点关键词Sophie André's business do in London，定位她的创业起步内容。",
+        "原文定位句：定位l-sec-c-3-s8中'In 2016 she moved to London and began by setting up a business delivering luxury hand-made food across the city.'。",
+        "同义替换/排除依据：C项delivers luxury hand-made food直接对应原文delivering luxury hand-made food，A项将骑车送餐偷换为出租自行车。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她是自己骑自行车在伦敦配送食品，并非经营自行车租赁业务。",
+        "B": "断章取义：精品咖啡豆只是前文提及被浪费的高端食材之一，并非其主营销售。",
+        "C": "正确：她2016年移居伦敦后创办的公司最初就在全市配送高端手工食品。",
+        "D": "曲解文意：她采购供应商的余量食材制作商务餐点，并非回收城市厨余垃圾。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "短文指出与近年来涌现的许多食物浪费处理项目不同，她的理念不只是简单重新分配余量食物，而是提供高品质产品，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词differ from many food waste projects，定位Unlike引导的对比句。",
+        "原文定位句：定位l-sec-c-3-s12中'Unlike many food waste projects ... the idea is not simply to redistribute waste food, but to provide a high-quality product.'。",
+        "同义替换/排除依据：D项aims to provide high-quality products同义转述原文the idea is ... to provide a high-quality product，其余三项均非对比点。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：尺寸形状不符是供应商产生余量的原因，而非该公司关注的重点。",
+        "B": "无中生有：文中仅在开头提及当前食品体系存在浪费，未说该公司试图摆脱体系。",
+        "C": "偏离对比：与当地生产商交谈是了解食材余量的背景，并非与其他项目的差异点。",
+        "D": "正确：原文明确指出与其他项目不同，她的理念在于提供高品质的食品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "短文结尾提到与其他余量食物不同，该公司原料供应非常稳定，供应商总会留有一定余量从而确保稳定供应及固定菜单，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词suppliers always have a certain amount of surplus，定位短文末尾关于供应稳定性的表述。",
+        "原文定位句：定位l-sec-c-3-s15与l-sec-c-3-s16中'Perhaps unlike other waste food, the supply is regular. Suppliers will always have a certain amount of surplus.'。",
+        "同义替换/排除依据：依据标答A，s15与s16将供应商稳定的余量与regular supply（稳定供应）直接关联，B项偷换regular为unique，C、D项无中生有。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文将供应商稳定的余量与常规持续的食材供应直接联系在一起。",
+        "B": "与原文相反：末句说的是菜单也得以保持常规固定，而非维持独特菜单。",
+        "C": "无中生有：余量本身就是被采购使用的剩余食材，并非为了弥补废品损失。",
+        "D": "无中生有：文中主要面向商务会议和活动提供餐点，未提及满足紧急需求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格前为副词Famously，后接介词to as，需填入过去分词构成固定搭配referred to as，意为“被称为”，符合希区柯克被称为“悬念大师”的语境，对应选项 J",
+      "steps": [
+        "审题关键词：空格前有副词Famously，后接to as及称号，需判定词性与固定搭配。",
+        "原文定位句：Famously {{26}} to as 'The Master of Suspense,' Hitchcock is one of the most influential filmmakers...",
+        "同义替换/排除依据：refer to...as...为固定搭配，此处用过去分词referred作状语表示被动，意为“被称为”，故选J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于介词of之后，需填入名词作宾语；前文提及希区柯克是英国电影导演，此处指他是电影史上最具影响力的电影人之一，对应选项 B",
+      "steps": [
+        "审题关键词：空格位于介词of之后，需填入名词；结合前文movie director锁定电影行业相关词汇。",
+        "原文定位句：Hitchcock is one of the most influential filmmakers in the history of {{27}} .",
+        "同义替换/排除依据：备选名词中cinema意为“电影，电影业”，in the history of cinema表示“在电影史上”，语义契合，排除incentive与instincts。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格与并列连词and后的形容词gripping共同修饰suspense movies，需填褒义形容词；engaging意为“迷人的”，与句意相符，对应选项 C",
+      "steps": [
+        "审题关键词：空格与and gripping并列修饰suspense movies，需填入描述电影吸引力的形容词。",
+        "原文定位句：He was an extraordinary director who entertained his audience with {{28}} and gripping suspense movies.",
+        "同义替换/排除依据：备选形容词中engaging意为“迷人的，吸引人的”，与gripping（扣人心弦的）构成并列褒义修饰，符合entertained his audience语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格位于was和by his father之间，需填过去分词构成被动语态；后文提到因行为不端被关进监狱几分钟，说明他被父亲惩罚了，对应选项 I",
+      "steps": [
+        "审题关键词：空格处为was {{29}} by结构，需填及物动词的过去分词；后文提示for his misconduct。",
+        "原文定位句：...when he was {{29}} by his father who made him spend a few minutes inside a prison for his misconduct.",
+        "同义替换/排除依据：因行为不端被父亲关进监狱几分钟属于惩罚行为，备选词punished（惩罚）符合被动语态及语义逻辑，排除caught与worshipped。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格位于系动词are和介词of之间，需填入形容词；be symbolic of为固定搭配，意为“象征着”，指电影象征着罪恶与清白，对应选项 L",
+      "steps": [
+        "审题关键词：空格位于are与of之间，需填入能与of搭配的形容词作表语。",
+        "原文定位句：Hence, his movies are {{30}} of the guilt and innocence of the wrongdoer and the victim.",
+        "同义替换/排除依据：备选形容词中symbolic可与of构成固定搭配be symbolic of（象征……），契合电影反映罪恶与无辜主题的句意。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格前有other criminal修饰，需填入复数名词概括前文的欺骗、抢劫、谋杀和腐败；offences意为“罪行”，符合语境，对应选项 H",
+      "steps": [
+        "审题关键词：空格前有other criminal，需填入复数名词以总括前文列举的多种犯罪行为。",
+        "原文定位句：...stories that consisted of deceit, robbery, murder, corruption, and other criminal {{31}}...",
+        "同义替换/排除依据：备选复数名词有instincts和offences，offences意为“罪行，违法行为”，criminal offences（刑事犯罪）准确概括前文列举内容。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格位于名词people之后、介词in之前，需填过去分词作后置定语；caught in为固定搭配，意为“陷入……境地”，对应选项 A",
+      "steps": [
+        "审题关键词：句中已有谓语were，空格处需填非谓语动词修饰ordinary people，且能与介词in搭配。",
+        "原文定位句：The principal characters in his movies were often ordinary people {{32}} in unwanted and unavoidable situations.",
+        "同义替换/排除依据：be caught in意为“陷入，卷入”，此处用过去分词短语caught in...作后置定语，表示普通人陷入无法避免的困境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格位于系动词was与形容词productive之间，需填入程度副词修饰productive；highly意为“高度地，非常”，符合语境，对应选项 E",
+      "steps": [
+        "审题关键词：空格修饰形容词productive，需填入表示程度的副词。",
+        "原文定位句：He was {{33}} productive and his amazing body of work is considered fascinating by the critics.",
+        "同义替换/排除依据：备选副词中highly（非常，高度地）常修饰productive，highly productive意为“极其高产的”，排除graphically与visually。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格位于助动词have之后，需填过去分词构成现在完成时；stand the test of time为固定习语，意为“经受住时间考验”，对应选项 K",
+      "steps": [
+        "审题关键词：空格前有助动词have，后接the test of time，需填入过去分词构成固定搭配。",
+        "原文定位句：Most of his movies have {{34}} the test of time and are considered to be masterpieces.",
+        "同义替换/排除依据：stand the test of time为固定搭配，意为“经受住时间的考验”，stand的过去分词为stood，符合被奉为杰作的语义。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格位于is also和by people之间，需填过去分词构成被动语态；worshipped意为“崇拜，敬仰”，体现全球观众对他的喜爱，对应选项 O",
+      "steps": [
+        "审题关键词：空格处为is also {{35}} by结构，需填及物动词的过去分词；后文提示for his entertaining and exciting stories。",
+        "原文定位句：He is also {{35}} by people around the world for his entertaining and exciting stories.",
+        "同义替换/排除依据：因故事精彩而受世界各地人们敬仰，备选词worshipped（崇拜，敬仰）符合被动结构与褒义语境，排除tuned。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "题干指出果汁与完整水果的不同在于其纤维含量少得多，与C段中果汁去除了大部分纤维的描述一致，对应选项 C",
+      "steps": [
+        "审题关键词：different from whole fruit（与完整水果不同）、contains much less fibre（含纤维少得多）。",
+        "原文定位句：Unlike whole fruit, fruit juice has most of the fibre removed.（C段）",
+        "同义替换/排除依据：Unlike whole fruit对应is different from whole fruit，has most of the fibre removed对应contains much less fibre。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "题干提到有人认为果汁饮食有助于清除体内有害或有毒物质，对应I段中人们认为果汁能排毒但专家予以驳斥的内容，对应选项 I",
+      "steps": [
+        "审题关键词：juice diet（果汁饮食）、rid our body of harmful or poisonous substances（清除体内有害或有毒物质）。",
+        "原文定位句：...the whole concept of a juice diet helping to remove poisonous or harmful substances from the body is completely false...（I段）",
+        "同义替换/排除依据：rid our body of与remove...from the body为同义替换，harmful or poisonous substances原词复现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "题干指出多项研究一致认为果汁若导致热量过剩就会对人体有害，与E段首句许多研究达成共识的内容完全对应，对应选项 E",
+      "steps": [
+        "审题关键词：A lot of research（大量研究）、same conclusion（相同结论）、does harm（有害）、surplus calories（过剩热量）。",
+        "原文定位句：Aside from the link to type 2 diabetes, many studies agree that fruit juice is harmful if it contributes to an excess in calories.（E段）",
+        "同义替换/排除依据：many studies agree对应A lot of research comes to the same conclusion，an excess in calories对应surplus calories。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "题干指出果蔬汁宣称的健康益处使该行业利润丰厚，对应A段中健康宣称使其盈利颇丰且全球果蔬汁市场价值高达1540亿美元的内容，对应选项 A",
+      "steps": [
+        "审题关键词：claimed health benefits（宣称的健康益处）、fruit and vegetable juices（果蔬汁）、very profitable（利润丰厚）。",
+        "原文定位句：All of which, of course, has made it highly profitable. The global fruit and vegetable juices market was valued at $154 billion...（A段）",
+        "同义替换/排除依据：claims that it can...stay healthy对应claimed health benefits，has made it highly profitable对应rendered the industry very profitable。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "题干指出为增强果汁对健康的益处最好选择成熟水果榨汁，与H段中克莱门斯教授建议挑选成熟水果以保留营养的观点一致，对应选项 H",
+      "steps": [
+        "审题关键词：increase the benefits...to our health（增强健康益处）、choose ripe fruit（选择成熟水果）。",
+        "原文定位句：One way we can improve the effects of fruit juice on our health is making sure we select ripe fruit...（H段）",
+        "同义替换/排除依据：improve the effects...on our health对应increase the benefits...to our health，select ripe fruit对应choose ripe fruit。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "题干指出富含纤维的饮食能降低患心脏病、糖尿病等健康风险，与D段中关于高纤维饮食降低多种疾病风险的论述相符，对应选项 D",
+      "steps": [
+        "审题关键词：Diets containing large amounts of fibre（高纤维饮食）、reduce the risk of heart disease, diabetes（降低心脏病和糖尿病风险）。",
+        "原文定位句：Diets high in fibre have been linked to a lower risk of developing heart disease, stroke, high blood pressure and diabetes...（D段）",
+        "同义替换/排除依据：Diets high in fibre对应Diets containing large amounts of fibre，a lower risk of developing对应reduce the risk of。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "题干指出研究论文表明在合理摄入量的前提下喝果汁是有益的，对应F段中每天建议饮用150毫升合理分量且热量不过剩时有益的结论，对应选项 F",
+      "steps": [
+        "审题关键词：research paper（研究论文）、beneficial（有益的）、consumed in reasonable amounts（合理摄入）。",
+        "原文定位句：...when the calories weren't in excess overall, there were some advantages to consuming whole fruit—and even fruit juice.（F段）",
+        "同义替换/排除依据：advantages与benefits对应beneficial，后文recommended 150ml...is reasonable及The paper concluded对应题干前提与出处。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "题干指出一位专家称榨汁会浪费水果中所含的大量营养，与J段医学教授希瑟·费里斯提到榨汁会剔除果皮中大量营养的说法一致，对应选项 J",
+      "steps": [
+        "审题关键词：One expert（一位专家）、juicing wastes a lot of nutrients（榨汁浪费大量营养）。",
+        "原文定位句：...a lot of nutrients contained in the parts of the fruits, such as in apple skins, that are excluded when you juice them...（J段）",
+        "同义替换/排除依据：excluded when you juice them（榨汁时被剔除）对应juicing wastes，a lot of nutrients contained in...原词重现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "题干指出水果细胞被消化及果糖被吸收需要一定时间，对应B段末句消化系统分解细胞并让果糖进入血液需要一段时间的表述，对应选项 B",
+      "steps": [
+        "审题关键词：takes some time（需要时间）、fruit's cells to be digested（水果细胞被消化）、fructose to be absorbed（果糖被吸收）。",
+        "原文定位句：It takes our digestive system a while to break these cells down and for fructose to enter the bloodstream.（B段）",
+        "同义替换/排除依据：takes...a while对应takes some time，break these cells down对应cells to be digested，enter the bloodstream对应be absorbed。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "题干指出大量研究表明喝果汁并不会减少我们日常对其他食物的摄入量，与G段末句众多研究显示的结论完全一致，对应选项 G",
+      "steps": [
+        "审题关键词：A lot of research（大量研究）、drinking fruit juice（喝果汁）、does not reduce...consumption of other foods（不减少其他食物摄入）。",
+        "原文定位句：Numerous studies have shown that drinking fruit juice doesn't make us consume any less of other foods throughout the day.（G段）",
+        "同义替换/排除依据：Numerous studies have shown对应A lot of research has demonstrated，doesn't make us consume any less对应does not reduce。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "首段末句指出研究表明得体的着装能在职业和个人生活中为我们带来额外优势，与A项在工作和生活中增加优势相符，对应选项 A",
+      "steps": [
+        "审题关键词：science suggest（科学研究表明）、right dress（得体的着装）。",
+        "原文定位句：Science now suggests the right dress may give ourselves the extra edge in our professional and personal lives.（第一段）",
+        "同义替换/排除依据：give ourselves the extra edge对应Add to our advantage，professional and personal lives对应work and life。"
+      ],
+      "optionNotes": {
+        "A": "正确：对应原文得体着装在职业与个人生活中带来额外优势的表述。",
+        "B": "无中生有：第一段仅提及看起来不错和带来生活优势，未说让人更有魅力。",
+        "C": "偷换概念：原文指带来额外优势，而非享受更充实的个人生活，且遗漏工作方面。",
+        "D": "偷换概念：原文extra edge意为“额外优势”，而非“额外精力”。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第二段末句明确指出着装影响人际互动是因为我们赋予不同类型服装以象征意义，即不同服装象征性地传递不同信息，对应选项 D",
+      "steps": [
+        "审题关键词：Why（原因）、affect their interaction with others（影响与他人互动）。",
+        "原文定位句：...affect...the way we interact with others because of the symbolic meaning that we assign to different types of clothing.（第二段）",
+        "同义替换/排除依据：because of the symbolic meaning...to different types of clothing同义替换为convey different messages symbolically。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文中未提及服装通常代表一个人的社会和经济地位。",
+        "B": "无中生有：原文仅说服装影响互动方式，未说决定受周围人喜爱的程度。",
+        "C": "偷换概念：原文强调赋予服装象征意义，而非服装明显反映不同性格。",
+        "D": "正确：对应原文我们赋予不同类型服装象征意义这一互动影响原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第三段第三句指出我们根据穿着评估自己，是因为衣服带给我们的感受，即通过影响我们对自身的感觉来左右自我评价，对应选项 B",
+      "steps": [
+        "审题关键词：How（方式）、sway our evaluation of ourselves（影响自我评价）。",
+        "原文定位句：We also evaluate ourselves based on what we are wearing because of the way they make us feel.（第三段）",
+        "同义替换/排除依据：because of the way they make us feel同义替换为By impacting how we feel about ourselves。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：第三段未提及服装对我们的判断力产生影响。",
+        "B": "正确：对应原文衣服带给我们的感受影响自我评价这一因果逻辑。",
+        "C": "偷换概念：所穿衣物本身就是评估依据，而非影响评估依据的选择。",
+        "D": "张冠李戴：象征意义在第二段用于解释人际互动，非自我评价方式。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第四段一、二句指出定制夹克与成功着装相关联的原因在于正式办公装能让我们进入适合开展商务活动的正确心态，对应选项 D",
+      "steps": [
+        "审题关键词：tailored jackets（定制夹克）、dressed for success（成功着装）、Why（原因）。",
+        "原文定位句：It seems that wearing formal office wear puts us in the right frame of mind to conduct business.（第四段）",
+        "同义替换/排除依据：in the right frame of mind to conduct business同义替换为have the right mentality for doing business。"
+      ],
+      "optionNotes": {
+        "A": "过度推断：原文说有助于商务心态，未说定制夹克是正式商务的必需品。",
+        "B": "无中生有：第四段提及增强自信、谈判和抽象思维，未说帮助集中注意力。",
+        "C": "偷换概念：原文说增加展示主导地位的激素，而非保持交易主导地位的关键。",
+        "D": "正确：对应原文正式办公装使人处于开展商务的正确心态这一原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第五、六段指出想社交时穿正装并非好主意，而休闲着装有助于让人更友好、更有创造力，因此建议人们社交时穿着休闲，对应选项 C",
+      "steps": [
+        "审题关键词：advised to do（建议做什么）、want to socialize（想要社交）。",
+        "原文定位句：...wearing formal wear isn't a great idea when we want to socialize. / ...a casual dress helps us become more friendly and creative.（第五、六段）",
+        "同义替换/排除依据：社交时不适合正装，而a casual dress有积极作用，由此得出建议Dress casually。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：第一段提到花时间关注衣着会让人内疚，并非社交建议。",
+        "B": "与原文相反：第五段明确指出社交时穿正装并不是个好主意。",
+        "C": "正确：结合五六段可知社交不宜穿正装，休闲装能让人更友好。",
+        "D": "无中生有：文中未建议人们在社交时打扮得与众不同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "第一段末句通过转折指出有重要迹象表明歌剧和古典音乐在当今依然充满活力，即它们在现代社会仍具存在感和影响力，对应选项 A",
+      "steps": [
+        "审题关键词：author think（作者观点）、classical music and opera（古典音乐和歌剧）、today's world（当今世界）。",
+        "原文定位句：...but there are some major indicators that both opera and classical music are now still quite alive.（第一段）",
+        "同义替换/排除依据：are now still quite alive同义替换为still make their presence felt（依然发挥作用/具有存在感）。"
+      ],
+      "optionNotes": {
+        "A": "正确：对应原文歌剧与古典音乐如今依然充满生机与存在感的观点。",
+        "B": "偷换概念：首句仅说随电子乐等兴起开始淡出公众视野，而非已让位于电子乐。",
+        "C": "与原文相反：首句明确提到两者已开始淡出公众视野，并非不会淡出。",
+        "D": "偷换概念：原文仅说青少年近期不太会听巴赫，未断言与青少年生活无关。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段首句指出当今制作的大部分流行音乐使用了与古典音乐杰作相似的节拍、和声和旋律，即包含与古典名作相似的元素，对应选项 D",
+      "steps": [
+        "审题关键词：much of the popular music currently produced（当前制作的大部分流行音乐）。",
+        "原文定位句：...much of the popular music that is currently being produced uses similar beats, harmonies, and melodies as...classical music's best works.（第二段）",
+        "同义替换/排除依据：uses similar beats, harmonies, and melodies对应contains elements similar to those，best works对应masterpieces。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：原文说不懂乐理的人难看出这种关联，而非古典乐迷难欣赏流行乐。",
+        "B": "偷换概念：原文指这种现象体现古典乐重要性，而非流行乐是对古典乐的改进。",
+        "C": "张冠李戴：第二段说交响乐团对社会品位有微妙影响，非流行乐更微妙迎合品位。",
+        "D": "正确：原文节拍、和声与旋律对应元素，最佳作品对应古典杰作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第三段首句明确指出摇滚歌剧的发明是体现歌剧和古典音乐与现代社会相关性的更好例证，与C项表述完全一致，对应选项 C",
+      "steps": [
+        "审题关键词：Why...mention（为何提及）、invention of the rock opera（摇滚歌剧的发明）。",
+        "原文定位句：A better example for the relevance of opera and classical music can be seen in the invention of the rock opera.（第三段）",
+        "同义替换/排除依据：example for the relevance of opera and classical music直接对应To show the relevance of opera and classical music。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：用音乐讲故事是歌剧的本质定义，并非提及摇滚歌剧的目的。",
+        "B": "张冠李戴：后文顺带给出歌剧最简单的定义，不是举摇滚歌剧例子的原因。",
+        "C": "正确：首句点明摇滚歌剧是体现歌剧与古典乐当代关联性的更好例证。",
+        "D": "偷换概念：后文仅客观陈述有时会用真实乐队，未论证其必要性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第四段一、二句指出很少有音乐类型比古典音乐更具表现力，因此它仍被用作现代电影的背景音乐，即它被认为是最具表现力的音乐，对应选项 B",
+      "steps": [
+        "审题关键词：Why（原因）、classical music pieces...used as background music in modern movies（古典乐用作现代电影背景音乐）。",
+        "原文定位句：...there are few types of music that are more expressive. So...classical music pieces are still used as background music in modern movies.（第四段）",
+        "同义替换/排除依据：there are few types of music that are more expressive（几乎没有更富表现力的音乐）同义替换为most expressive type of music。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说很少有音乐更具表现力，而非电影制片人可选音乐很少。",
+        "B": "正确：原文很少有音乐更具表现力即最高级含义，构成使用背景乐的原因。",
+        "C": "张冠李戴：末句说专为电影创作的交响乐受主流乐迷欢迎，非背景乐原因。",
+        "D": "无中生有：第四段未提及古典乐是电影成为全球最卖座大片的关键。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "末段首句指出古典音乐和歌剧正是现代音乐赖以建立的根基，由此可知没有古典音乐和歌剧作为基础就不会有现代音乐，对应选项 A",
+      "steps": [
+        "审题关键词：learn about our modern music（关于现代音乐能得知什么）。",
+        "原文定位句：Classical music and opera are the very foundation of what our modern music is based upon.（第五段）",
+        "同义替换/排除依据：are the very foundation of what our modern music is based upon正话反说，同义替换为could not have come into being without...as its foundation。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指古典乐与歌剧是现代音乐根基，正话反说即没有它们就没有现代乐。",
+        "B": "无中生有：末段仅说古典乐与歌剧影响巨大，未将其与现代音乐的影响力作比较。",
+        "C": "无中生有：文中未比较现代音乐与古典乐、歌剧在乐迷中的受欢迎程度。",
+        "D": "过度推断：原文说古典乐与歌剧未来几世纪仍重要，未与现代音乐对比重要性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2024-12-3",
+  "contentHash": "5778448cd0cb6335",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空前为不定冠词a且空后为名词face，需填形容词与后文戴面具的人脸形成对比，表示正常的真实面孔，故填normal，对应选项 J",
+      "steps": [
+        "审题关键词：判断空前不定冠词a与空后名词face的修饰关系，确定词性为形容词。",
+        "原文定位句：decide which showed a {{26}} face and which showed a person wearing a mask.",
+        "同义替换/排除依据：后文对比佩戴面具的脸，此处需填表示正常、真实面孔的形容词normal（J），排除表示废弃的deserted和可修复的reparable。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "句中已有谓语underestimates，空格需填过去分词作后置定语修饰error rate，表示研究中观察到的错误率，故填observed，对应选项 K",
+      "steps": [
+        "审题关键词：分析主句主语The 20% error rate与谓语underestimates，判断空格需填非谓语动词作后置定语。",
+        "原文定位句：The 20% error rate {{27}} in the study likely underestimates the extent...",
+        "同义替换/排除依据：错误率是被研究人员在实验中观察到的，应用过去分词observed（K）表被动完成；passed（通过）不符合搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空前为不定冠词an且空后为名词face，需填元音音素开头的形容词与the real thing形成对比，表示人造假脸，故填artificial，对应选项 C",
+      "steps": [
+        "审题关键词：捕捉空前不定冠词an（提示元音音素开头）与后文from the real thing的对比逻辑。",
+        "原文定位句：...struggle to tell an {{28}} face from the real thing outside of the lab.",
+        "同义替换/排除依据：tell A from B意为区分A与B，与real thing相对且以元音音素开头的形容词为artificial（C，人造的），accurate不合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空前为不定式符号to且空后为名词短语any differences，需填及物动词原形表目的，意为查明或确定种族差异，故填establish，对应选项 F",
+      "steps": [
+        "审题关键词：识别不定式符号to与宾语any differences，确定空格需填及物动词原形表示研究目的。",
+        "原文定位句：The researchers collected data from participants from both the UK and Japan to {{29}} any differences according to race.",
+        "同义替换/排除依据：收集两国受试者数据的目的是查明、确定种族差异，establish（F）有查明、确立之意，resolve（解决）与differences搭配不当。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空前为系动词were与程度副词less，需填形容词作表语，说明辨认不同种族面孔时选择的准确率降低了5%，故填accurate，对应选项 A",
+      "steps": [
+        "审题关键词：定位系动词were与比较级副词less，判断空格需填形容词作表语描述selections的特征。",
+        "原文定位句：...response times were slower and selections were 5% less {{30}} .",
+        "同义替换/排除依据：辨认异族面孔时反应更慢、选择准确率低5%，accurate（A，准确的）符合语境，排除词义不符的normal与reparable。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空前为助动词have且空后为themselves off as，构成固定搭配pass oneself off as（冒充），需填过去分词passed，对应选项 L",
+      "steps": [
+        "审题关键词：识别现在完成时助动词have及固定短语搭配... themselves off as，锁定过去分词。",
+        "原文定位句：...in which offenders have {{31}} themselves off as people of a different age, race or gender...",
+        "同义替换/排除依据：pass oneself off as为固定短语，意为冒充他人，此处需填过去分词passed（L），其他过去分词均无此固定用法。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空前为不定冠词an且空后为形容词realistic，需填元音音素开头的副词修饰该形容词，表示极其逼真的面具，故填extremely，对应选项 G",
+      "steps": [
+        "审题关键词：观察空前不定冠词an与空后形容词realistic，判断空格需填元音音素开头的程度副词。",
+        "原文定位句：In one recent case, an international gang used an {{32}} realistic mask to pose as a French minister...",
+        "同义替换/排除依据：修饰形容词realistic且以元音音素开头的副词为extremely（G，极其），immediately与incorrectly语义不通。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "逗号后为伴随状语且搭配out of millions of pounds，构成固定短语cheat sb. out of sth.（骗取某人财物），故填cheating，对应选项 D",
+      "steps": [
+        "审题关键词：分析逗号后伴随结果状语结构及介词搭配... business executives out of millions of pounds。",
+        "原文定位句：...used an extremely realistic mask to pose as a French minister, {{33}} business executives out of millions of pounds.",
+        "同义替换/排除依据：犯罪团伙假扮部长旨在诈骗巨款，cheat sb. out of sth.为固定搭配，主动伴随用现在分词cheating（D），排除reminding。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空前为情态动词may且后接宾语与不定式结构to be ... identified，构成allow sth. to be done句型，故填动词原形allow，对应选项 B",
+      "steps": [
+        "审题关键词：定位情态动词may与后文不定式复合宾语结构... to be identified，锁定及物动词原形。",
+        "原文定位句：...super realistic masks may {{34}} the key characteristics of a person's appearance to be {{35}} identified.",
+        "同义替换/排除依据：allow sb./sth. to do为标准使役句型，意为使面部关键特征被错误识别，allow（B）符合语法，establish与resolve不接此结构。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空前为to be且空后为过去分词identified，需填副词修饰动词；结合未能识别合成面孔的语境，意为被错误识别，故填incorrectly，对应选项 I",
+      "steps": [
+        "审题关键词：识别被动不定式to be ... identified中间修饰动词的副词位置，结合句首Failure to detect判断感情色彩。",
+        "原文定位句：Failure to detect synthetic faces may have important implications... to be {{35}} identified.",
+        "同义替换/排除依据：未能检测出合成面孔会导致个人外貌关键特征被错误识别，副词incorrectly（I，错误地）符合句意，排除immediately。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "题干指出获取新知识未必能保证实现目标进步，与C段首句指出的新知识不一定带来新结果及次句提及的以进步为目标时学习新东西可能浪费时间高度吻合，对应选项 C",
+      "steps": [
+        "审题关键词：提取题干核心词Acquisition of new knowledge、may not guarantee与progress。",
+        "原文定位句：What I'm starting to realize, however, is that new knowledge does not necessarily drive new results.",
+        "同义替换/排除依据：C段首句does not necessarily drive new results及次句goal is to make progress同义替换题干，锁定C段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "题干指出当前的生活状态建立在每日践行的信念与习惯之上，与J段第三句指出的当下生活状态正是每天所践行习惯与信念的结果完全对应，对应选项 J",
+      "steps": [
+        "审题关键词：提取题干定位词current situation in life、beliefs and habits与practicing daily。",
+        "原文定位句：The state of your life right now is a result of the habits and beliefs that you have been practicing each day.",
+        "同义替换/排除依据：J段第三句state of your life right now对应current situation in life，practicing each day对应practicing daily，锁定J段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "题干指出仅知道学外语的最佳方法而不实际练习无法让你开口说外语，与F段以学外语为例说明只读方法书而不实际练习就无法实现说外语的结果相符，对应选项 F",
+      "steps": [
+        "审题关键词：提取题干核心例证词best way to learn a foreign language、speak it与without actual practice。",
+        "原文定位句：Of course, you're not actually practicing the action that would deliver your desired outcome (speaking the foreign language).",
+        "同义替换/排除依据：F段第六至八句以学外语为例，指出只读快速学外语的书却不实际练习就无法开口说外语，与题干完全匹配，锁定F段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "题干指出人们可能觉得设定需要长期努力才能实现的目标很吃力，与A段第三句提到的设定需要多年努力才能实现的可行目标极具挑战性同义对应，对应选项 A",
+      "steps": [
+        "审题关键词：提取题干关键短语demanding、create a goal与take a long time to achieve。",
+        "原文定位句：Even so, trying to set achievable goals that you'll work for over the course of many years can be extremely challenging.",
+        "同义替换/排除依据：A段第三句set achievable goals对应create a goal，over the course of many years对应take a long time，challenging对应demanding，锁定A段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "题干指出学习与练习看似十分相似但两种过程会导致截然不同的结果，与E段首句提到的学习新事物与练习新事物看似相似却会产生截然不同结果高度一致，对应选项 E",
+      "steps": [
+        "审题关键词：提取题干对比信息Learning and practicing、very much alike与quite different outcomes。",
+        "原文定位句：Learning something new and practicing something new may seem very similar, but these two methods can have profoundly different results.",
+        "同义替换/排除依据：E段首句seem very similar同义替换very much alike，profoundly different results同义替换quite different outcomes，锁定E段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "题干指出吸收新信息有助于在采取行动前做出更明智的决定，与K段第五句提到的吸收新信息能帮助你在决定行动时做出更知情的决策完美匹配，对应选项 K",
+      "steps": [
+        "审题关键词：提取题干关键信息Absorbing new information、making better decisions与prior to action。",
+        "原文定位句：Not to mention that soaking up new information can help you make more informed decisions when you do decide to take action.",
+        "同义替换/排除依据：K段第五句soaking up new information同义替换Absorbing new information，more informed decisions对应better decisions，锁定K段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "题干指出有时做研究或准备会让人误以为在前进实则原地踏步，与G段首句提到的声称在准备或研究最佳方法让人感觉在前进实则空转停滞同义替换，对应选项 G",
+      "steps": [
+        "审题关键词：提取题干核心表达feel like we are making progress、research or making preparations与staying at the starting point。",
+        "原文定位句：...we often claim that we are preparing or researching the best method... when we are merely spinning our wheels.",
+        "同义替换/排除依据：G段首句preparing or researching对应research or making preparations，merely spinning our wheels形象对应原地踏步，锁定G段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "题干指出人们倾向于认为缺乏知识阻碍了迈向更美好的未来，与B段第三句提到的容易假设现状与未来期望之间的差距源于缺乏知识高度吻合，对应选项 B",
+      "steps": [
+        "审题关键词：提取题干定位词inclined to think、lack of knowledge与advancing to a better future。",
+        "原文定位句：It can be easy to assume that the gap... is caused by a lack of knowledge.",
+        "同义替换/排除依据：B段第三句easy to assume同义替换inclined to think，a lack of knowledge原词复现，where you want to be in the future对应a better future，锁定B段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "题干指出学习本身有益但唯有实践能将其转化为有意义的贡献，与I段首句及末句指出的唯有实践能用知识做出有意义贡献且学习本身对己有益相对应，对应选项 I",
+      "steps": [
+        "审题关键词：提取题干核心对比Learning can benefit you by itself与only practice、meaningful contributions。",
+        "原文定位句：Even more importantly, practice is the only way to make a meaningful contribution with your knowledge.",
+        "同义替换/排除依据：I段首句make a meaningful contribution原词重现，第三句Learning by itself can be valuable for you对应前半句，锁定I段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "题干指出练习指有意识地重复某一过程以达成特定目标，与D段第三句引用著作指出的练习即带着达成特定目标的意图刻意重复某一过程完全一致，对应选项 D",
+      "steps": [
+        "审题关键词：提取题干定义关键词Practice involves、repeating a process intentionally与attain a particular objective。",
+        "原文定位句：When we practice something, we are involved in the deliberate repetition of a process with the intention of reaching a specific goal.",
+        "同义替换/排除依据：D段第三句deliberate repetition of a process对应repeating a process intentionally，reaching a specific goal对应attain a particular objective，锁定D段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "第一段首句指出人车交互研究表明自动驾驶系统远非不会出错，A项精准同义替换了原文的far from being error-proof，对应选项 A",
+      "steps": [
+        "审题关键词：定位题干research in human-vehicle interaction，回原文第一段首句查找研究结论。",
+        "原文定位句：Research in human-vehicle interaction has shown even systems designed to automate driving are far from being error-proof.",
+        "同义替换/排除依据：A项Automatic driving systems对应systems designed to automate driving，by no means immune to errors同义替换far from being error-proof。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文首句指出自动驾驶系统远非不会出错，与本项表述完全同义替换。",
+        "B": "偷换概念：原文第二句将误用归因于驾驶员对系统能力认知有限，非首句研究结论。",
+        "C": "无中生有：原文仅探讨制造商法律上应如何作为，并未说其缺乏法律意识。",
+        "D": "过度推断：原文末段提及自动驾驶前路并不平坦，并非指人车交互仍遥不可及。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第二段第四、五句明确指出大多数终端用户根本不阅读最终用户许可协议，高达91%的人未读便直接同意签署，与B项表述完全一致，对应选项 B",
+      "steps": [
+        "审题关键词：定位题干problem与end-user license agreements，定位至第二段对EULAs缺陷的论述。",
+        "原文定位句：Further, most end users don't read EULAs. A 2017 study shows 91 percent of people agree to them without reading.",
+        "同义替换/排除依据：B项Most end users sign them without bothering to read the terms直接概括第二段第四、五句核心事实，排除曲解阅读情况的其余选项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文仅给出年轻人不阅读的比例，并未提及各年龄段觉得条款难懂。",
+        "B": "正确：第二段第四、五句指出大多数终端用户不看最终用户许可协议就直接同意。",
+        "C": "偷换概念：原文说协议信息不足致人困惑协议性质与影响，而非条款措辞令人困惑。",
+        "D": "与原文相反：原文明确指出91%的人根本不阅读协议就同意，而非通读后不理解。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第四段第二句明确指出驾驶员在收到连续警告而感到厌烦后，可能会决定直接无视提示信息，即对反复警告不采取任何行动，对应选项 C",
+      "steps": [
+        "审题关键词：定位题干特殊名词warning fatigue，回原文第四段首句及第二句查找驾驶员的具体反应。",
+        "原文定位句：For example, a driver, annoyed after receiving continuous warnings, could decide to just ignore the message.",
+        "同义替换/排除依据：C项Take no action despite repeated warnings同义替换receiving continuous warnings后decide to just ignore the message。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文仅提及车辆行驶时弹出提示会分散注意力，未说抓紧让车保持行驶。",
+        "B": "偷换概念：原文说的是对系统连续警报产生厌烦的警报疲劳，而非身体疲劳驾驶。",
+        "C": "正确：第四段第二句指出驾驶员在收到连续警告感到厌烦后可能会直接无视提示信息。",
+        "D": "与原文相反：原文表明驾驶员会决定直接无视警告信息，而非仍留意该提示信息。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第四段末句明确指出即便继续推进让买家签署许可协议这一获取同意的方式，在系统故障或事故发生时也难以完全保护车企免于法律责任，对应选项 D",
+      "steps": [
+        "审题关键词：定位题干author think与continuing to ask buyers to sign end-user license agreements，定位第四段末句总结评价。",
+        "原文定位句：...even if this mode of obtaining consent is to move forward, it likely won't fully protect automakers from their legal liability...",
+        "同义替换/排除依据：D项provide manufacturers adequate protection from legal responsibilities精准同义替换fully protect automakers from their legal liability。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文讨论的是该方式能否免除车企的法律责任，而非能否保障驾驶员安全。",
+        "B": "无中生有：原文指出系统发生故障时车企仍难免责，并非说协议无法保障系统运转。",
+        "C": "偷换概念：原文指无法保护车企免于事故或故障的法律责任，未提及蓄意欺诈指控。",
+        "D": "正确：第四段末句指出即便推进该同意方式，也难以完全保护车企免除相应法律责任。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第五段首句明确指出针对自动驾驶汽车开展驾驶员培训有助于确保驾驶员全面了解系统的能力与局限，即通过培训使其熟悉系统，对应选项 B",
+      "steps": [
+        "审题关键词：定位题干fully understand system capabilities and limitations，快速锁定原文第五段首句。",
+        "原文定位句：Driver training for self-driving vehicles can help ensure that drivers fully understand system capabilities and limitations.",
+        "同义替换/排除依据：B项Familiarizing them with the systems through training同义替换Driver training... ensure that drivers fully understand system。"
+      ],
+      "optionNotes": {
+        "A": "过度推断：原文只说开展驾驶员培训以了解系统能力与局限，未要求培养成自动化专家。",
+        "B": "正确：第五段首句明确指出对自动驾驶车辆驾驶员进行培训有助于其全面了解系统。",
+        "C": "无中生有：原文未提及拓宽驾驶员关于事故预防机制方面的知识，属于无中生有。",
+        "D": "与原文相反：第五段第三句指出即便依赖销售方提供的信息也无法解答诸多疑问。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "第二段末句与第三段首句指出尽管宣传声称人人都需更多蛋白质，但发达国家民众实则轻信了食品公司和自封健康专家制造的蛋白质缺乏迷思，对应选项 A",
+      "steps": [
+        "审题关键词：定位题干publicity over protein，回原文第二段末句与第三段首句查找关于蛋白质宣传的论述。",
+        "原文定位句：Many of us living in the most developed countries are buying into a myth of protein deficiency created by food companies...",
+        "同义替换/排除依据：结合第二段all the publicity that everyone needs more protein与第三段myth of protein deficiency，可知A项准确概括了宣传制造迷思的作用。"
+      ],
+      "optionNotes": {
+        "A": "正确：第二、三段指出人人都需更多蛋白质的宣传制造了蛋白质缺乏的虚假迷思。",
+        "B": "与原文相反：原文指相关宣传误导公众陷入蛋白质缺乏迷思，而非真正提供有益帮助。",
+        "C": "无中生有：原文第六段才提及高蛋白饮食的健康风险，并非宣传引发了公众健康担忧。",
+        "D": "偷换概念：原文说迷思由食品公司和自封健康专家制造，未提及宣传由其出资赞助。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第四段第二句明确指出美国医生从未真正诊治过蛋白质缺乏症患者，原因在于只要每天摄入足够热量的食物就很可能同时摄取了充足的蛋白质，对应选项 C",
+      "steps": [
+        "审题关键词：定位题干Physicians in the U.S.与never actually examined a patient with protein deficiency，定位第四段第二句because引导的原因状语从句。",
+        "原文定位句：Physicians in the U.S. have never actually examined a patient with protein deficiency because simply by eating an adequate number of daily calories...",
+        "同义替换/排除依据：C项get sufficient protein just by eating adequate foods daily同义替换simply by eating an adequate number of daily calories... getting enough protein。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：第二段首句提到高蛋白产品随处可见，但并非医生未见过患者的原因。",
+        "B": "偷换概念：原文仅说摄入足够的日常卡路里，并未提及食品专家推荐的卡路里数值。",
+        "C": "正确：第四段末句指出只要日常摄入足够热量的食物就很可能获得充足的蛋白质。",
+        "D": "与原文相反：原文强调日常正常饮食即可获得充足蛋白质，而非依赖膳食补充剂预防。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第五段指出最理想的蛋白质摄入量因年龄和活动水平而异，因此人们在决定最佳摄入量时应考虑自身年龄与日常活动，对应选项 B",
+      "steps": [
+        "审题关键词：定位题干most preferable protein intake，回原文第五段查找影响最佳摄入量的关键因素。",
+        "原文定位句：...although the most desirable protein intake may vary depending on age and activity level.",
+        "同义替换/排除依据：B项How old they are and what activities they do精准同义替换原文的age and activity level。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及决定蛋白质摄入量时需考虑健康状况和具体食物种类。",
+        "B": "正确：第五段指出最理想的蛋白质摄入量因年龄和活动水平而有所不同。",
+        "C": "偷换概念：第六段以140磅体重举例说明上限，并非决定最佳摄入量的因素。",
+        "D": "与原文相反：前文指出发达国家民众普遍并不缺乏蛋白质，更无补救措施一说。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第七段指出一个多世纪以来脂肪和糖类轮番遭受抨击，而蛋白质始终备受青睐，因此长期失宠的食物是含糖和高脂食品，对应选项 D",
+      "steps": [
+        "审题关键词：定位题干时间状语for more than a century及out of favor，回原文第七段定位。",
+        "原文定位句：While fats and sugar have taken the beating in turns since over a century ago, protein has managed to remain our red-hot favorite.",
+        "同义替换/排除依据：D项Sugary and fatty foods对应fats and sugar，taken the beating对应out of favor。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：第八段提及无糖零食在七十至九十年代一度成为饮食关注焦点。",
+        "B": "与原文相反：第七段明确指出一个多世纪以来蛋白质始终是人们追捧的宠儿。",
+        "C": "无中生有：原文仅提及脂肪和糖类遭受抨击，并未区分或提到红肉与白肉。",
+        "D": "正确：第七段指出一个多世纪以来脂肪和糖类轮番遭到饮食界的批评与冷落。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "末段指出用蛋白棒或蛋白饮品替代正餐会错失天然食物中的抗氧化剂和维生素等益处，暗示人们应享用天然食物以保持健康，对应选项 A",
+      "steps": [
+        "审题关键词：定位题干imply与people in developed countries，结合末段对替代正餐风险的论述推断作者意图。",
+        "原文定位句：When we replace meals with a protein bar or drink, we also risk missing out on... benefits of real food.",
+        "同义替换/排除依据：末段强调蛋白棒等无法替代real food的多重营养益处，A项Enjoy natural food符合文意。"
+      ],
+      "optionNotes": {
+        "A": "正确：末段指出用蛋白产品代餐会错失天然食物中的抗氧化剂与维生素等益处。",
+        "B": "无中生有：原文全篇探讨蛋白质摄入与天然食物益处，从未提倡纯素食饮食。",
+        "C": "偷换概念：原文指出高收入国家人群蛋白质摄入早已充足甚至过量，无需刻意补充。",
+        "D": "与原文相反：末段明确警告用蛋白棒或蛋白饮品替代正餐会导致营养成分流失。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

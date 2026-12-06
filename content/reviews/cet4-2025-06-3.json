@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2025-06-3",
+  "contentHash": "cab3e6308f9b7d8b",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格位于系动词与形容词 apparent 之间需填副词，结合句意表示该特征在研究中尤为明显，对应选项 G。",
+      "steps": [
+        "审题关键词：判断词性，空格位于系动词 is 与形容词 apparent 之间，应填入副词作状语修饰形容词。",
+        "原文定位句：第一段第三句 'This characteristic is {{26}} apparent in a new study'，指出大脑重塑特征在新研究中表现明显。",
+        "同义替换/排除依据：词库副词有 hardly、particularly 和 still，结合语义可知此处强调尤为明显，故排除 B 和 K，选 G（particularly）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格前有指示代词和形容词 critical 修饰，需填单数名词指代前文大脑这一重要器官，对应选项 F。",
+      "steps": [
+        "审题关键词：判断词性，空格前有 this critical 修饰，应填入可数名词单数形式作介词 of 的宾语。",
+        "原文定位句：第二段首句 'despite missing half of this critical {{27}} , participants could function well.'，指尽管缺失了这一关键部位的一半。",
+        "同义替换/排除依据：前文提到切除一半大脑，词库单数名词有 literature、organ 和 strategy，指代大脑这一重要器官应选 F（organ）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格位于定冠词 the 与名词 half 之间需填形容词，结合语境指切除一半后剩余的半个大脑，对应选项 H。",
+      "steps": [
+        "审题关键词：判断词性，空格位于定冠词 the 与名词 half 之间，应填入形容词作定语修饰 half。",
+        "原文定位句：第二段第二句 'This was because the {{28}} half of their brain strengthened.'，解释术后患者仍能正常生活的原因。",
+        "同义替换/排除依据：前文提到大脑被切除了一半，因此这里指剩下的另一半大脑得到了强化，词库中符合句意的形容词为 H（remaining）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格在主语 This 后作谓语且宾语为 that 从句，需填三单动词表示研究结果所表明的结论，对应选项 C。",
+      "steps": [
+        "审题关键词：判断词性，空格位于单数指示代词 This 之后且后接 that 引导的宾语从句，需填第三人称单数谓语动词。",
+        "原文定位句：第二段末句 'This {{29}} that the brain is able to compensate for loss'，总结前文研究发现所揭示的规律。",
+        "同义替换/排除依据：词库中动词三单形式有 indicates 和 underlines，结合后接 that 从句引出研究结论的语境，表示表明应选 C（indicates）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格前有定冠词和形容词 medical 修饰，需填名词构成医学文献这一常见搭配以引出案例，对应选项 E。",
+      "steps": [
+        "审题关键词：判断词性，空格位于 the medical 之后、定语从句 that document 之前，需填名词作介词 in 的宾语。",
+        "原文定位句：第三段首句 'There are many other cases in the medical {{30}} that document'，引出记录大脑功能的其他医学案例。",
+        "同义替换/排除依据：从句谓语为 document（记录），说明先行词为载体类名词，medical literature（医学文献）为固定搭配，故选 E（literature）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格位于不定式符号 to 后需填动词原形，结合上下文指代大脑惊人的自我适应与调整能力，对应选项 A。",
+      "steps": [
+        "审题关键词：判断词性，空格位于 ability to 之后，构成不定式作后置定语，需填入动词原形。",
+        "原文定位句：第三段首句 'document the brain's amazing ability to {{31}}'，概括大脑在受损后重新建立连接的能力。",
+        "同义替换/排除依据：词库动词原形有 adapt 和 insist，全篇围绕大脑变化与代偿功能展开，表示自我适应应选 A（adapt）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格在名词 brain 后引导后置定语，需填形容词与介词 for 搭配表示负责视觉的脑区，对应选项 I。",
+      "steps": [
+        "审题关键词：判断词性，空格位于名词 the brain 之后、介词 for 之前，需填形容词构成后置定语短语。",
+        "原文定位句：第三段首句后半部分 'which included the part of the brain {{32}} for sight.'，说明被切除脑区原本的功能。",
+        "同义替换/排除依据：be responsible for 为固定搭配，意为对……负责或掌管……功能，词库中符合此搭配的形容词为 I（responsible）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格位于情态动词 could 与实义动词 see 之间需填副词，结合转折语境表示男孩仍能看见，对应选项 K。",
+      "steps": [
+        "审题关键词：判断词性，空格位于情态动词 could 与动词原形 see 之间，应填入副词作状语。",
+        "原文定位句：第三段第二句 'But a few years after his surgery, scientists found that he could {{33}} see.'，描述术后随访结果。",
+        "同义替换/排除依据：句首 But 构成语义转折，尽管切除了负责视力的脑区，男孩术后依然保留视力，表示仍然应选 K（still）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格位于所有格与名词 tasks 之间需填形容词，呼应前文视觉功能表示接管缺失部分的视觉任务，对应选项 O。",
+      "steps": [
+        "审题关键词：判断词性，空格位于名词所有格 missing part's 与复数名词 tasks 之间，需填形容词作定语。",
+        "原文定位句：第三段第三句 'other parts of his brain took over the missing part's {{34}} tasks.'，解释男孩恢复视力的机制。",
+        "同义替换/排除依据：前文刚提到男孩切除了掌管视力（sight）的脑区，此处同义复现视力相关任务，故应选 O（visual）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格在主语 these individuals 后作谓语，需填动词过去式表示这些患者保留了嗅觉能力，对应选项 J。",
+      "steps": [
+        "审题关键词：判断词性，空格位于 how 引导的宾语从句主语 these individuals 之后，需填及物动词作谓语且时态为一般过去时。",
+        "原文定位句：第三段末句 'Though they are not sure how these individuals {{35}} the ability to smell'，探讨缺乏嗅觉脑区者为何仍有嗅觉。",
+        "同义替换/排除依据：前句提到研究对象能够闻到气味，词库过去式动词有 retained 和 transformed，表示保留能力应选 J（retained）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "题干指出幽灵堵车的成因这一长期谜团现已解开，与 C 段首句长期成谜如今已找到原因完全吻合，对应选项 C。",
+      "steps": [
+        "审题关键词：提取题干核心词 age-long mystery、resolved、phantom traffic jams 和 caused。",
+        "原文定位句：C 段前两句 'The exact cause of these phantom traffic jams has long remained a mystery. But now, new research has found the cause'。",
+        "同义替换/排除依据：题干中的 age-long mystery 对应原文 long remained a mystery，resolved 对应 new research has found the cause，故定位 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "题干指出采用双边控制可使每车道每小时通行量近乎翻倍，与 H 段末两句通行能力几乎翻倍对应，对应选项 H。",
+      "steps": [
+        "审题关键词：提取题干核心词 nearly double、hourly throughput per lane 和 bilateral control。",
+        "原文定位句：H 段末两句 'you might get 1,800 cars per lane per hour throughput' 与 'But with bilateral control, you could almost double that.'。",
+        "同义替换/排除依据：题干中的 nearly double 原文原词重现为 almost double，hourly throughput per lane 对应 per lane per hour throughput，故定位 H 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "题干指出司机不断微调以保持车距均等有助于减少幽灵堵车，与 E 段霍恩提出的车距调节方案吻合，对应选项 E。",
+      "steps": [
+        "审题关键词：提取题干核心词 Horn、constant adjustments、equal spacing 和 reduce phantom traffic jams。",
+        "原文定位句：E 段首句及末句 'the spacing of cars in a stream of traffic can act as a damper on phantom traffic jams.' 与 'constantly make adjustments'。",
+        "同义替换/排除依据：原文 act as a damper 对应题干 help reduce，constantly make adjustments 与 keep halfway 对应均等车距调节，故定位 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "题干指出在安装双边控制系统前司机不应跟车过近以减少堵车，与 N 段首句普及前的驾驶建议一致，对应选项 N。",
+      "steps": [
+        "审题关键词：提取题干核心词 Before systems for bilateral control are installed 和 not follow the car in front too closely。",
+        "原文定位句：N 段首句 'But until those systems become standard, human drivers can help reduce phantom traffic jams simply by not following the car in front so closely.'。",
+        "同义替换/排除依据：题干时间状语对应原文 until those systems become standard，not follow too closely 为原词近义重现，故定位 N 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "题干指出对新车现有设备做简单改造即可实现车距双边控制，与 F 段首句改造自适应巡航的表述吻合，对应选项 F。",
+      "steps": [
+        "审题关键词：提取题干核心词 simple modifications、existing equipment in new vehicles 和 bilateral control。",
+        "原文定位句：F 段首句 'it could be achieved with relatively simple modifications to the adaptive cruise control that many new cars already have.'。",
+        "同义替换/排除依据：题干 simple modifications 原词重现，existing equipment in new vehicles 对应自适应巡航系统，accomplished 对应 achieved，故定位 F 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "题干指出陷入幽灵堵车的司机会以为发生事故或道路施工，与 B 段首句霍恩对司机心理的描述一致，对应选项 B。",
+      "steps": [
+        "审题关键词：提取题干核心词 Drivers caught up in phantom traffic jams、accident 和 construction。",
+        "原文定位句：B 段首句 'When caught in such a traffic jam, it is common for drivers to assume that there must be an accident, or construction'。",
+        "同义替换/排除依据：题干 caught up in 对应原文 caught in，likely to think 对应 common for drivers to assume，accident 与 construction 原词重现，故定位 B 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "题干指出将使用两套传感器帮助判断前后车距，与 M 段末两句前向加后向传感器的技术方案相符，对应选项 M。",
+      "steps": [
+        "审题关键词：提取题干核心词 Two sets of sensors 和 determine the distances between cars。",
+        "原文定位句：M 段后两句 'use forward-facing sensors to judge the distance to the vehicle ahead.' 与 'adding rear-facing sensors to determine the distance'。",
+        "同义替换/排除依据：原文前向传感器与后向传感器合起来即题干所称 Two sets of sensors，用途均为测算车距，故定位 M 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "题干指出解决幽灵堵车每年可为美国节省数十亿美元，与 G 段末句节省部分 1210 亿美元损失对应，对应选项 G。",
+      "steps": [
+        "审题关键词：提取题干核心词 Solving the problem of phantom jams、save America billions of dollars 和 every year。",
+        "原文定位句：G 段末句 'solving phantom jams could save at least some of the estimated $121 billion per year that traffic jams are estimated to cost'。",
+        "同义替换/排除依据：原文 $121 billion per year 对应题干 billions of dollars every year，cost the U.S. economy 对应美国经济损失，故定位 G 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "题干指出幽灵堵车中同车道车辆依次减速并形成波浪效应，与 D 段第二句减速如波浪向后扩散对应，对应选项 D。",
+      "steps": [
+        "审题关键词：提取题干核心词 same lane、slow down one after another 和 wave-like effect。",
+        "原文定位句：D 段第二句 'slows down even slightly, which causes the car behind that vehicle to slow even more—and the slowing action spreads backward through the lane of traffic like a wave'。",
+        "同义替换/排除依据：原文前车减速引发后车更大幅度减速对应 one after another，spreads backward like a wave 对应 wave-like effect，故定位 D 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "题干指出霍恩发现某些生物在密集群体移动时用类似策略防撞，与 L 段首句鱼群鸟群蝙蝠的做法吻合，对应选项 L。",
+      "steps": [
+        "审题关键词：提取题干核心词 certain creatures、strategies similar to bilateral control、avoid hitting each other 和 dense crowds。",
+        "原文定位句：L 段首句 'Horn has learned that schools of fish and flocks of birds and bats use similar spacing strategies to avoid hitting each other while swimming or flying in densely packed groups.'。",
+        "同义替换/排除依据：原文鱼群、鸟群和蝙蝠对应 certain creatures，densely packed groups 对应 dense crowds，avoid hitting each other 原词重现，故定位 L 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "首段指出美国社会高度重视外在美且民众在容貌上花费不菲，说明该社会认为外貌非常重要，对应选项 B。",
+      "steps": [
+        "审题关键词：根据题干 American society 和 first paragraph 定位文章第一段。",
+        "原文定位句：第一段首句 'Our society places a high value on physical beauty.'，紧接着举例说明美国人年均花费超 722 美元打扮外貌。",
+        "同义替换/排除依据：题干 B 项 considers one's physical appearance very important 是对 places a high value on physical beauty 的同义改写，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文仅说年均美容花费超七百美元，未称其为浪费收入。",
+        "B": "正确：首段首句明确指出美国社会高度重视外在美，即认为外貌重要。",
+        "C": "偷换概念：原文强调社会重视外在美，而非明星的身体健康状况。",
+        "D": "过度推断：原文仅提十分之一美国人模仿明星，未说社会要求人人如此。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第五段指出人们过度执着于维持完美外表时，往往会忽略培养维系深层关系所需的内在品质，对应选项 C。",
+      "steps": [
+        "审题关键词：根据题干 What happens when people strive to look better 定位文章第三段及第五段。",
+        "原文定位句：第五段第二句 'so focused on maintaining a perfect appearance that we never cultivate the inner qualities necessary to sustain and deepen intimacy'。",
+        "同义替换/排除依据：原文 never cultivate the inner qualities 与 C 项 neglect to cultivate the inner qualities 完全对应，排除其余干扰项，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：怨恨与官司是文中好莱坞女星的例子，非所有追求美者。",
+        "B": "与原文相反：人们误以为外貌能带来爱与联结，实则往往适得其反。",
+        "C": "正确：第五段指出过度追求完美外表会让人忽略培养更重要的内在品质。",
+        "D": "无中生有：原文客观陈述人们耗费时间精力金钱，未提及自感浪费。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第五段首句明确指出外在美既是祝福也可能是诅咒，即它带来的害处可能与益处一样多，对应选项 D。",
+      "steps": [
+        "审题关键词：根据题干 author say about outer beauty 定位文章第五段。",
+        "原文定位句：第五段首句 'Outer beauty can be as much of a curse as a blessing.'，直接点明外在美具有双重属性。",
+        "同义替换/排除依据：原文 a curse 对应弊端与伤害（harm），a blessing 对应益处（good），D 项 do as much harm as good 精准转述原句，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：第五段并未讨论外在美是天生遗传还是后天培养而成的。",
+        "B": "偷换概念：原文仅提及可能养成过度关注外貌的习惯，未提好习惯。",
+        "C": "偷换概念：原文指出深层联结靠内在品质而非外貌，也未提及孤立。",
+        "D": "正确：第五段首句指出外在美既是福也是祸，即弊端与益处同样多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第六段指出持久的亲密感与精神联结源于双方内在世界的交汇，即思想与心灵上的契合，对应选项 A。",
+      "steps": [
+        "审题关键词：根据题干 brings about spiritual connection 定位文章第六段。",
+        "原文定位句：第六段首句 'it is the meeting of our inner worlds that creates the lasting intimacy and spiritual connection for which we long.'。",
+        "同义替换/排除依据：原文 using it is...that 强调句点明原因在于 the meeting of our inner worlds，与 A 项 Meeting of minds 同义替换，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：第六段指出内在世界的交汇即心灵契合能创造持久的精神联结。",
+        "B": "偷换概念：原文提及最初吸引部分源于生理反应，但不会带来精神联结。",
+        "C": "张冠李戴：原文指出生理化学反应仅促成最初吸引，而非精神联结。",
+        "D": "无中生有：第六段并未提及频繁互动是促成双方精神联结的原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第七段末句指出踏上培养内在美之路后，我们最终会遇到欣赏真实自我的志同道合之人，对应选项 C。",
+      "steps": [
+        "审题关键词：根据题干 path toward cultivating inner beauty 定位文章第七段。",
+        "原文定位句：第七段末句 'Eventually we'll find those compatible souls who appreciate us as we are.'，点明坚持展示真我的最终结果。",
+        "同义替换/排除依据：原文 find those compatible souls 对应 C 项 meet people，who appreciate us as we are 对应 value us for who we are，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是找到契合的灵魂，而非找到通往他人灵魂的路径。",
+        "B": "与原文相反：第七段明确指出并非所有人都会看见并欣赏真实的我们。",
+        "C": "正确：第七段末句指出最终会遇见欣赏真实自我的志同道合之人。",
+        "D": "与原文相反：原文鼓励我们勇敢冒险展示真我，而非受阻不敢展示。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "前两段指出植物肉市场预计将暴增且消费群体不再局限于素食者，说明其消费量将大幅增长，对应选项 C。",
+      "steps": [
+        "审题关键词：根据题干 expect of plant-based meats 定位文章第一、二段。",
+        "原文定位句：第一段末句 'predicts the market will skyrocket to $74 billion by 2030—a 957 percent surge.' 及第二段首句 'no longer just for vegetarians.'。",
+        "同义替换/排除依据：市场规模预计暴增 957% 且受众扩大至非素食者，直接表明植物肉消费量将迎来大幅增长，与 C 项完全相符，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是分析师预测市场规模暴增，而非对其分析的兴趣增加。",
+        "B": "无中生有：首段并未提及在推广植物肉方面会投入巨大的宣传力度。",
+        "C": "正确：前两段指出植物肉走向大众餐桌且市场暴增，消费将大幅增长。",
+        "D": "偷换概念：原文仅说新品种模仿肉类口感，激增的是市场规模而非种类。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段末句明确指出购买这两家公司植物肉产品的消费者中超过九成平时也吃肉，即多为非素食者，对应选项 A。",
+      "steps": [
+        "审题关键词：根据题干 consumers buying Beyond Burger and Impossible Foods products 定位文章第二段。",
+        "原文定位句：第二段末句 'More than nine out of ten consumers who buy Beyond Burger and Impossible Foods products also eat meat.'。",
+        "同义替换/排除依据：超过九成（More than nine out of ten）的消费者平时也吃肉（also eat meat），即绝大多数为非素食者，与 A 项一致，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：第二段末句指出购买这两家产品的消费者超九成平时也吃肉。",
+        "B": "以偏概全：动物权利只是部分消费者减少吃肉的动机之一，非大多数。",
+        "C": "曲解文意：原文说他们平时也吃肉且只是想减少食肉，并非戒除肉食。",
+        "D": "以偏概全：环保只是部分消费者的考量因素之一，原文未说占大多数。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第三段中资深素食者记者称该产品逼真到令她难以下咽，说明其产品在感官上极度神似动物肉，对应选项 B。",
+      "steps": [
+        "审题关键词：根据题干 Impossible Foods' products 和 Joan Solsman's remark 定位文章第三段。",
+        "原文定位句：第三段末句 'the best sign that Impossible Foods has cracked the code to realistic fake meat is that I couldn't stand to take another bite'。",
+        "同义替换/排除依据：记者作为长期素食者因口感太像真肉而无法再吃一口，cracked the code to realistic fake meat 对应 B 项极度神似动物肉，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：记者发言重在说明产品逼真令其反胃，未对比食肉者偏好。",
+        "B": "正确：第三段记者称其破解了逼真仿肉密码，说明产品极度神似真肉。",
+        "C": "无中生有：原文仅提及其品尝了一道该公司菜品，未提成为招牌菜。",
+        "D": "偷换概念：原文用语为逼真仿肉，并未提及作为真假肉进行销售。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第五段指出红肉与癌症相关且不吃肉的人血压血糖和胆固醇更低，说明植物饮食可降低吃肉的健康风险，对应选项 D。",
+      "steps": [
+        "审题关键词：根据题干 habit of eating a plant-based diet lead to better health 定位文章第五段。",
+        "原文定位句：第五段第二句 'Not only has red meat been linked to cancer, but studies show that people who ditch meat have lower blood pressure, lower average blood sugar, and lower cholesterol levels.'。",
+        "同义替换/排除依据：第五段通过对比吃红肉的致癌风险与不吃肉带来的三低指标，说明坚持植物饮食能减少食肉引发的各类健康风险，对应 D 项，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "过度推断：原文仅说红肉与癌症相关，未说植物饮食能消除一切患癌关联。",
+        "B": "无中生有：第五段并未提及植物性饮食能提供保持健康的全部营养。",
+        "C": "偷换概念：原文说弃肉者血压血糖和胆固醇更低，非维持正常水平。",
+        "D": "正确：第五段指出远离红肉可降低患癌关联及三高风险，减少食肉危害。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章末段呼吁人们在关注人造肉之余别忘了全谷物蔬菜和豆类，即推荐食用天然出产的食物，对应选项 A。",
+      "steps": [
+        "审题关键词：根据题干 recommend we eat at the end of the passage 定位文章第七段。",
+        "原文定位句：第七段前两句 'don't forget about whole grains and vegetables. Beans are an especially excellent protein substitute.'。",
+        "同义替换/排除依据：全谷物、蔬菜和豆类均属于未经过度加工的天然农产品，与末句批判的加工肉类替代品形成对比，对应 A 项，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：末段推荐在关注人造肉之余别忘了全谷物蔬菜和豆类等天然食物。",
+        "B": "与原文相反：末段指出豆类远胜过市面上任何加工无肉替代品。",
+        "C": "无中生有：末段旨在推荐天然植物食材，并未建议食用传统牛肉。",
+        "D": "与原文相反：作者提醒人们别只盯着新一代人造肉而忽略天然食物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

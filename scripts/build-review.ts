@@ -17,6 +17,9 @@ const RAW_ROOT = path.resolve(process.cwd(), "work", "review-raw");
 const OUT_ROOT = path.resolve(process.cwd(), "content", "reviews");
 const PARTS = ["listening", "reading"] as const;
 
+/** Today's date where the content is reviewed (Asia/Singapore), YYYY-MM-DD. */
+const REVIEW_DATE = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore" }).format(new Date());
+
 function loadPaper(paperId: string): Paper {
   const raw = JSON.parse(fs.readFileSync(path.join(PAPERS_ROOT, paperId, "paper.json"), "utf8"));
   const parsed = PaperSchema.safeParse(raw);
@@ -121,7 +124,7 @@ function main() {
     if (typeof q.summary !== "string" || !q.summary.trim()) problems.push(`${qid}: empty summary`);
     if (!Array.isArray(q.steps) || q.steps.length < 2) problems.push(`${qid}: steps < 2`);
     if (q.source !== "upstream") problems.push(`${qid}: source != upstream`);
-    if (q.reviewedAt !== "2026-12-06") problems.push(`${qid}: bad reviewedAt ${String(q.reviewedAt)}`);
+    if (q.reviewedAt !== REVIEW_DATE) problems.push(`${qid}: bad reviewedAt ${String(q.reviewedAt)} (expected ${REVIEW_DATE})`);
 
     const notes = q.optionNotes as Record<string, string> | undefined;
     if (notes) {
@@ -153,7 +156,7 @@ function main() {
   const reviewFile = {
     paperId,
     contentHash: hash,
-    updatedAt: "2026-12-06",
+    updatedAt: REVIEW_DATE,
     questions,
   };
   const parsedReview = PaperReviewFileSchema.safeParse(reviewFile);

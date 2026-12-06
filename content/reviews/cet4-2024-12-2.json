@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2024-12-2",
+  "contentHash": "babea132327c5e08",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻开篇指出由于能源成本飙升、冬季取暖账单大幅上涨，美国家庭对今年冬天充满担忧，对应选项 C。",
+      "steps": [
+        "审题关键词：families across the U.S.、this winter、fear，锁定美国家庭担忧今年冬天的原因。",
+        "原文定位句：开头提及 U.S. families are looking to the winter with fear as energy costs soar.，随后指出 heating bills will jump 28%。",
+        "同义替换与排除：energy costs soar 与 heating bills will jump 对应 C 项的 a costly bill to pay to heat their homes。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文中涨幅 27% 的是取暖油，天然气取暖账单预计上涨 28%。",
+        "B": "无中生有：原文提到依赖取暖油的家庭负担更重，但未提及取暖油供应不足。",
+        "C": "正确：原文指出能源成本飙升且取暖账单大幅上涨，导致美国家庭冬季取暖开销高昂。",
+        "D": "偷换概念：原文中 four decades 指的是通胀增速创四十年最快，而非最冷冬天。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻结尾提到美国联邦政府上个月为低收入家庭能源援助计划追加了十亿美元资金，对应选项 A。",
+      "steps": [
+        "审题关键词：federal government、last month，定位新闻后半段政府采取的具体举措。",
+        "原文定位句：新闻结尾明确提到 Last month, the federal government added $1 billion in funding to Low Income Home Energy Assistance Program。",
+        "同义替换与排除：added $1 billion in funding 对应 A 项的 Provided additional funding，其余选项均与原文数据或事实不符。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出联邦政府上个月向低收入家庭能源援助计划追加了十亿美元资金。",
+        "B": "无中生有：原文未提及政府向美国公民保证年底前会增加能源供应。",
+        "C": "偷换概念：原文预测电费上涨 10%，且预测主体是能源部而非联邦政府上月举措。",
+        "D": "偷换概念：今年能源援助总额为 48 亿美元，超过 80 亿美元是去年的援助规模。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻指出美国农业部一项新研究的主要发现是许多美国人可能对自身饮食状况过于乐观，对应选项 C。",
+      "steps": [
+        "审题关键词：main finding、new study、many Americans，定位新闻开篇对研究核心结论的概括。",
+        "原文定位句：开篇指出 Many Americans think they make healthy food choices, but they may be viewing their diet too optimistically.，随后说明这就是研究主要发现。",
+        "同义替换与排除：viewing their diet too optimistically 与 C 项 hold too optimistic a view about their diet 高度同义。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未将美国人现在与过去对饮食的关心程度作对比。",
+        "B": "偷换概念：研究发现受访者高估了饮食健康度，而非缺乏健康食品知识。",
+        "C": "正确：原文开篇明确指出许多美国人可能对自己的饮食状况抱有过于乐观的看法。",
+        "D": "无中生有：原文主要讨论对饮食健康程度的自我评估偏差，未提及关注度不足。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻结尾指出在调查中将自己饮食评为较差的人对饮食质量的评估往往准确得多，对应选项 D。",
+      "steps": [
+        "审题关键词：rate their diet more accurately、survey，定位新闻结尾关于评估准确人群的描述。",
+        "原文定位句：新闻末尾提到 Those who rated their diet as poor tended to be far more accurate.。",
+        "原词复现与排除：D 项 Those who rated their diet as poor 与原文主语完全一致，直接锁定正确答案。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：所有受访者都完成了 24 小时饮食问卷，并非该群体评估更准确。",
+        "B": "无中生有：原文未提及受访者是否完全理解评分标准与其评估准确度的关系。",
+        "C": "无中生有：原文没有提到关心食品质量的人在调查中对饮食的评分更准确。",
+        "D": "正确：原文明确指出将自己饮食状况评为较差的人评估结果要准确得多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻开篇报道上周数十名印度救援人员齐心协力、动用起重机营救一头被困深井的大象，对应选项 B。",
+      "steps": [
+        "审题关键词：dozens of Indians、last week，定位新闻开篇的核心事件。",
+        "原文定位句：首句指出 dozens of Indian rescuers rallied together to use a crane in order to save an elephant，并说明发生在 last week。",
+        "同义替换与排除：rallied together... to save an elephant 对应 B 项的 gathered together to rescue an elephant。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文用的是 heartwarming（暖心的），而非 heartbreaking（令人心碎的）。",
+        "B": "正确：原文指出数十名印度救援人员聚集在一起营救一头跌入深井的大象。",
+        "C": "偷换概念：听到井里传来声音的是军官，并非数十名参与营救的印度民众。",
+        "D": "偷换概念：大象是从丛林游荡出来掉进井里，并非被发现在井边游荡。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻提到军官发现大象被困井底后向井里投喂了食物，并致电当地林业部门寻求帮助，对应选项 B。",
+      "steps": [
+        "审题关键词：army officers、call the local forest department，定位军官致电的目的。",
+        "原文定位句：原文中部提到 The officers then threw in some food for the creature and called the local forest department for help.。",
+        "同义替换与排除：called the local forest department for help 直接对应 B 项的 To ask them for help。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文提到救援队使用了起重机，但未说明军官致电是为了借起重机。",
+        "B": "正确：原文明确指出军官们打电话给当地林业部门是为了向他们寻求帮助。",
+        "C": "偷换概念：军官听到声音后已发现井里困着大象，致电是为了求助而非报告怪声。",
+        "D": "偷换概念：军官们自己往井里扔了一些食物，并非打电话向林业部门索要食物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻结尾提到大象在严密看护几天后被成功放归野外，即得以重新回到丛林之中，对应选项 A。",
+      "steps": [
+        "审题关键词：happened finally，定位新闻最后一句交代的最终结局。",
+        "原文定位句：末句指出 The elephant was kept under close supervision for a few days before it was successfully released back into the wild.。",
+        "同义替换与排除：successfully released back into the wild 与前文丛林背景呼应，对应 A 项 return to the jungle。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文结尾提到大象经几天看护后被成功放归野外，得以重返丛林。",
+        "B": "偷换概念：被送去检查伤势的是获救的大象，而不是参与救援的军官。",
+        "C": "无中生有：原文完全没有提及军官因此次救援行动而受到任何奖励。",
+        "D": "偷换概念：大象接受伤势评估后仅被严密看护了几天，并非接受多日医疗治疗。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "长对话中男士解释自己过去三个月停用线上支付，是因为线上支付太方便导致花了很多冤枉钱，对应选项 B。",
+      "steps": [
+        "审题关键词：man、stopped paying online、last three months，定位男士说明停用原因的对话。",
+        "原文定位句：男士提到 I've stopped using online payments for the past three months，随后解释 paying online is too convenient and I spent too much money on things I didn't need.。",
+        "同义替换与排除：spent too much money on things I didn't need 对应 B 项 spend more money than necessary。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：男士认为线上支付太方便（too convenient），而非带来诸多不便。",
+        "B": "正确：原文指出男士觉得线上支付过于便捷，导致他在不需要的东西上花钱过多。",
+        "C": "与原文相反：女士猜测他担心安全问题时，男士明确回答线上支付很安全（safe）。",
+        "D": "无中生有：男士停用线上支付是为了控制过度消费，而非减少对手机的依赖。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "对话中女士回应男士的消费困扰时坦言冲动购物对自己来说也是一个问题，对应选项 D。",
+      "steps": [
+        "审题关键词：problem、woman、also have，定位女士承接男士话题并提及自身问题的句子。",
+        "原文定位句：女士接话道 Oh, impulse purchases can be an issue for me, too.，并举例自己常因打折用手机买不需要的鞋服。",
+        "原词复现与排除：impulse purchases 直接对应 D 项的 Impulse purchasing，其余三项均非女士自述的问题。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：女士只是说会因打折买不需要的衣物，并未提及自己入不敷出。",
+        "B": "与原文相反：女士有每晚复盘支出的预算控制方法，并不缺乏预算策略。",
+        "C": "偷换概念：女士提到买打折的衣服和鞋子只是举例说明冲动消费，并非时尚成瘾。",
+        "D": "正确：原文中女士明确表示冲动购物（impulse purchases）对她来说也是个问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士提到累了饿了时曾用手机点汉堡等垃圾食品，而去食堂本可以花一半的钱吃到更健康的饭菜，对应选项 A。",
+      "steps": [
+        "审题关键词：man、do at the canteen，定位对话中出现 canteen 的细节描述。",
+        "原文定位句：男士在对比点外卖与去食堂时说 going to the canteen, where I could get a healthier meal for half the price.。",
+        "同义替换与排除：get a healthier meal for half the price 对应 A 项的 Eat healthier food with less money。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出男士在食堂可以用一半的价格吃到更健康的饭菜，即花更少钱吃得更健康。",
+        "B": "偷换概念：点汉堡等垃圾食品是男士用手机点外卖的行为，而非在食堂的做法。",
+        "C": "无中生有：原文只比较了食堂饭菜更健康便宜，未提及能避免对垃圾食品上瘾。",
+        "D": "无中生有：原文并未提及男士在食堂可以使用现金或手机两种方式付款。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "对话末尾男士表示自己现在坚决不超预算花钱，而且这已经成为了一种习惯，对应选项 B。",
+      "steps": [
+        "审题关键词：now just a habit、man，定位对话结尾处总结男士当前习惯的句子。",
+        "原文定位句：男士在结尾说道 And after that I refused to spend more than what I had budgeted, and by now it's just a habit.。",
+        "同义替换与排除：refused to spend more than what I had budgeted（拒绝超预算消费）对应 B 项 Sticking to his budget。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：男士提到用笔记本记录开支，原文并未说列购物清单成了他的习惯。",
+        "B": "正确：原文指出男士拒绝超出预算花钱，如今严格遵守预算已成为他的习惯。",
+        "C": "偷换概念：男士是每周去银行取一次现金，而非每个月只取一次现金。",
+        "D": "无中生有：原文强调的是不超预算消费，未提及买东西前再三考虑成了习惯。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "对话中女士反对让儿子参加足球这类运动，原因是儿子有呼吸方面的问题，不宜做强度太大的运动，对应选项 C。",
+      "steps": [
+        "审题关键词：woman opposed、son joining a sport like soccer，定位女士对踢足球的回应。",
+        "原文定位句：男士提议踢足球后，女士回应 I don't think he should be doing something so challenging with all his breathing issues.。",
+        "同义替换与排除：with all his breathing issues 对应 C 项的 He has breathing problems。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：女士后续推荐了羽毛球和排球等球类运动，并非儿子不喜欢球类。",
+        "B": "偷换概念：女士在开头说不想让儿子下午做讨厌的事，即使那能为未来做准备。",
+        "C": "正确：原文中女士明确提到儿子有呼吸问题，认为他不应该从事如此有挑战性的运动。",
+        "D": "偷换概念：女士反对高挑战性运动是因为儿子有呼吸问题，而非他本身无法胜任。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "对话中男士考虑到许多球场都在室内且能培养协作意识，建议儿子尝试篮球来理解团队精神，对应选项 D。",
+      "steps": [
+        "审题关键词：man suggest、understand team spirit，定位男士提出培养团队精神的运动。",
+        "原文定位句：男士在强调团队运动后建议 He could try basketball... it's a sport that could help him understand team spirit while cooperating with others.。",
+        "原词复现与排除：basketball 与 understand team spirit 直接对应，因此选 D 项 Basketball。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：足球是男士最初提议的户外运动，未提及用它来理解团队精神。",
+        "B": "偷换概念：羽毛球是女士建议的室内个人运动，与培养团队精神无关。",
+        "C": "偷换概念：排球是女士后来提出的团队运动，并非男士的建议。",
+        "D": "正确：原文中男士明确建议儿子尝试篮球，认为这项运动能帮助他理解团队精神。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "对话中女士推荐排球时提到它不像某些运动那么热门，儿子将来获得体育奖学金的机会更大，对应选项 C。",
+      "steps": [
+        "审题关键词：woman's considerations、choosing a sport，定位女士分析排球优势时的考量。",
+        "原文定位句：女士谈及排球时指出 It's not as popular as some sports, which means he has better odds of possibly getting an athletic scholarship in the future.。",
+        "同义替换与排除：better odds of possibly getting an athletic scholarship in the future 对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：加入学校运动队是男士谈及篮球时的设想，并非女士的考量。",
+        "B": "偷换概念：赢得比赛甚至冠军是男士阐述团队运动意义时提到的内容。",
+        "C": "正确：原文中女士认为排球竞争相对较小，儿子未来获得体育奖学金的概率更高。",
+        "D": "无中生有：女士考虑的是将来申请体育奖学金，而非成为职业运动员的几率。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话结尾女士提及男士曾是沙滩排球运动员，男士回应称沙滩排球与室内排球完全不同，对应选项 A。",
+      "steps": [
+        "审题关键词：man say、beach volleyball，定位对话最后男士对沙滩排球的评价。",
+        "原文定位句：对话末句男士回应道 As I've said many times before, beach volleyball and indoor volleyball are completely different.。",
+        "同义替换与排除：are completely different 对应 A 项的 differs entirely from indoor volleyball。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文结尾男士明确表示沙滩排球和室内排球完全不同。",
+        "B": "偷换概念：男女混合组队能和男女生社交是女士对室内排球的评价，非沙滩排球。",
+        "C": "偷换概念：不如某些运动热门是女士对排球整体情况的描述，未与室内运动对比。",
+        "D": "偷换概念：原文说沙滩排球与室内排球完全不同，而非与其他户外运动不同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "短文开篇指出航天器发射升空通常是太空任务中对环境危害最大的阶段，短时间内会燃烧大量燃料，对应选项 B。",
+      "steps": [
+        "审题关键词：lift-off of spacecraft，定位篇章首句对火箭发射阶段的描述。",
+        "原文定位句：文章开头明确指出 Lift-off is usually the most environmentally harmful stage of any space mission，并提到短时间内会燃烧大量燃料。",
+        "同义替换与排除：the most environmentally harmful stage 对应 B 项的 does a lot of harm to the environment。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及航天器发射升空通常需要数年的准备工作。",
+        "B": "正确：原文首句指出发射升空通常是任何太空任务中对环境危害最大的阶段。",
+        "C": "偷换概念：猎鹰九号消耗 112 吨精炼燃料并排放约 336 吨二氧化碳，并非燃烧超三百吨燃料。",
+        "D": "偷换概念：原文说发射升空是对环境危害最大的阶段，而非最复杂的阶段。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "短文提到在传统太空飞行中，助推器、燃料箱和其他部件通常被当作一次性消耗品处理，对应选项 D。",
+      "steps": [
+        "审题关键词：traditionally、boosters, fuel tanks and other components，定位文章后半段对传统做法的说明。",
+        "原文定位句：文中在介绍可重复使用火箭时提到 Traditionally, boosters, fuel tanks and other components are treated as expendable.。",
+        "原词复现与排除：D 项 They are treated as expendable 与原文谓语部分完全一致，直接锁定答案。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只说传统部件被视为消耗品，未提及它们在外太空被烧毁。",
+        "B": "偷换概念：受控引导返回地球是新型可重复使用火箭的做法，并非传统方式。",
+        "C": "偷换概念：可重复使用多达一百次的是猎鹰九号的大部分部件，非传统部件。",
+        "D": "正确：原文明确指出传统上助推器、燃料箱和其他部件都被当作一次性消耗品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "短文结尾指出虽然真正环保的太空旅行尚需时日，但我们已经拥有许多限制其对地球影响的技术，对应选项 C。",
+      "steps": [
+        "审题关键词：already have、regarding spaceflight，定位文章末句对现有技术能力的总结。",
+        "原文定位句：文章最后一句指出 But we already have many of the technologies needed to start limiting its impact on our planet.。",
+        "同义替换与排除：limit its impact on our planet 对应 C 项 limit the impact of space travel on Earth。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文中提到引导火箭部件受控返回地球以重复利用，未说回收航天器。",
+        "B": "无中生有：原文提到商业航天发射量未来可能增至每年千次，未说现有技术已满足需求。",
+        "C": "正确：原文末句指出我们已经掌握了许多开始限制太空旅行对地球影响的技术。",
+        "D": "无中生有：原文提到火箭发动机排放破坏臭氧层的颗粒，未说已有有效保护技术。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "短文指出研究表明对着猫狗等忠诚且不带评判的伙伴朗读，可以鼓励不情愿阅读的孩子大声读出来，对应选项 B。",
+      "steps": [
+        "审题关键词：research show、reading to a loyal and nonjudgmental companion，定位文章第二句的研究发现。",
+        "原文定位句：第二句明确指出 Research shows that reading to a loyal and nonjudgmental companion... can encourage reluctant readers to read aloud。",
+        "原词复现与排除：B 项 It can encourage reluctant readers to read aloud 与原文表述完全一致。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说向宠物倾诉感受能让孩子感到安全，而非帮助不熟练的读者。",
+        "B": "正确：原文明确指出向忠诚且不加评判的宠物伙伴朗读能鼓励不情愿阅读的孩子开口。",
+        "C": "偷换概念：大声朗读提升的是孩子自身的自信心，而非增强对他人的信任。",
+        "D": "偷换概念：与宠物倾诉能培养沟通能力，但并非朗读研究直接显示的结论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "短文指出家长可以通过鼓励孩子在图书馆或有监督的网络搜索中了解自己喜欢的宠物，使其成为研究学习的绝佳主题，对应选项 A。",
+      "steps": [
+        "审题关键词：parents、fantastic subject for their children's research and learning，定位文章中段关于宠物学习价值的内容。",
+        "原文定位句：文中提到 Pets also provide a fantastic subject for research and learning.，紧接着说明 Parents can encourage their child to research their favourite pets at the library or during a supervised internet search.。",
+        "同义替换与排除：encourage their child to research their favourite pets 对应 A 项 motivating children to find out about their favourite pets。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出父母可以鼓励孩子在图书馆或受监督上网时研究自己喜欢的宠物。",
+        "B": "偷换概念：原文说鼓励孩子在图书馆研究喜欢的宠物，未说带孩子去借动物书籍。",
+        "C": "与原文相反：原文强调的是在监督下上网搜索（supervised），而非让孩子独自上网。",
+        "D": "无中生有：原文建议让孩子研究自己喜欢的宠物，未提及教孩子获取健康宠物知识。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "短文结尾指出如果孩子自己家里没有养宠物，在拜访养了宠物的朋友时仍然可以从上述各项互动中获益，对应选项 D。",
+      "steps": [
+        "审题关键词：still benefit、family doesn't have a pet，定位文章最后一句话的补充说明。",
+        "原文定位句：末句指出 if a child doesn't have a pet... they can still benefit from all of the above when visiting a friend who does.。",
+        "同义替换与排除：visiting a friend who does 对应 D 项 By visiting friends who have household pets。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文强调通过去有宠物的朋友家互动获益，而非单纯知道养宠物有益。",
+        "B": "偷换概念：原文说拜访养宠物的朋友即可受益，并非仅通过旁观宠物如何被养大。",
+        "C": "无中生有：原文未提及通过听同龄人讲述对宠物的热爱来获得同样的益处。",
+        "D": "正确：原文末句指出家里没养宠物的孩子在拜访养有宠物的朋友时同样能受益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "短文开篇指出俄亥俄州议会的一项新法案将要求州立公立高校向潜在学生发送一份包含费用与薪资等信息的数据包，对应选项 A。",
+      "steps": [
+        "审题关键词：new bill、Ohio legislature、require public colleges and universities，定位篇章首句法案要求。",
+        "原文定位句：首句明确指出 A new bill in the Ohio legislature would require state public colleges and universities to send prospective students a packet of information.。",
+        "同义替换与排除：prospective students（潜在学生）同义替换为 A 项的 would-be students，其余内容原词复现。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文开篇指出新法案要求州立公立高校向潜在学生发送一份信息包。",
+        "B": "偷换概念：目前许多高校已在网站提供类似信息，法案要求的是直接寄送信息包。",
+        "C": "无中生有：信息包包含学费、奖学金、贷款及预期薪资，未提及年度招生人数。",
+        "D": "无中生有：原文并未提及要求公立高校回答申请人及其家长提出的问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "短文引用州众议员亚当·马修斯的话指出，州政府只能通过这种方式依法规范公立院校，对应选项 D。",
+      "steps": [
+        "审题关键词：state can only do、Adam Mathews，定位文章中部州议员关于州政府权限的表述。",
+        "原文定位句：文中提到 He notes that the state can only regulate public institutions in this way，并希望私立院校也能效仿。",
+        "同义替换与排除：the state can only regulate public institutions in this way（通过立法法案规范）对应 D 项。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：州政府无法直接强制私立院校，只能希望它们效仿公布类似信息。",
+        "B": "偷换概念：原文是希望俄亥俄州私立院校效仿州的做法，而非州效仿其他州。",
+        "C": "偷换概念：州政府只能规范公立院校，并不能对所有学校进行统一监管。",
+        "D": "正确：原文指出亚当·马修斯表示州政府只能通过这一法案方式规范公立院校。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "短文后半段明确指出俄亥俄州的高校已经很有竞争力，吸引的外州本科生数量超过本州赴外地就读的学生，对应选项 B。",
+      "steps": [
+        "审题关键词：Ohio's schools，定位文章后半段对俄亥俄州高校现状的描述。",
+        "原文定位句：文中明确提到 Ohio's schools are already competitive.，随后用本科生净流入数据佐证。",
+        "原词复现与排除：B 项 They are competitive 与原文原句完全一致，其余选项均为细节错配或无中生有。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文强调俄亥俄州高校性价比高且具有竞争力，未提及资源丰富。",
+        "B": "正确：原文明确指出俄亥俄州的学校已经具备竞争力，本科生净流入量高于流出。",
+        "C": "偷换概念：给学生匹配梦想的最佳机会是信息包的作用，而非学校本身的特点。",
+        "D": "偷换概念：原文仅说该州吸引的本科生多于送往外州的数量，未说最吸引外州学生。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "短文结尾指出虽然许多高校目前在官网上提供了类似信息，但存在的问题是学生必须自己主动去搜索查找，对应选项 C。",
+      "steps": [
+        "审题关键词：problem、providing information on their websites，定位文章结尾的转折句。",
+        "原文定位句：文中在提到高校网站提供信息后用 But 转折：But students need to search for the information.。",
+        "同义替换与排除：students need to search for the information 对应 C 项 Students have to search for the information。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只说学生需要自己搜索信息，并未提及学生上网浪费大量时间。",
+        "B": "无中生有：原文未提到学生需要访问过多的网站才能获取相关招生与费用信息。",
+        "C": "正确：原文结尾指出虽然高校官网有类似信息，但学生需要自己去搜索查找。",
+        "D": "无中生有：原文没有提及部分学生缺乏足够上网渠道或信息获取途径的问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格作主句谓语，主语为单数名词 research，后接 that 宾语从句，结合语义可知此处表示新研究“揭示”了剥夺视觉的影响，对应选项 L。",
+      "steps": [
+        "判断词性 → 空格前为主语 New research，后接 that 引导的宾语从句，此处缺少谓语动词，需填动词过去式或第三人称单数形式。",
+        "原文定位 → 定位句为“New research from biologists at the University of Maryland {{26}} that sight deprivation also changes...”，句意为新研究表明剥夺视觉还会带来其他改变。",
+        "词义匹配 → 备选动词中 revealed 意为“揭示、显示”，符合研究发现的语境，且过去式时态成立。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于定语从句中作谓语，主语 brain cells 为复数，且后接介词 with，结合语义表示脑细胞彼此“相互作用”，对应选项 D。",
+      "steps": [
+        "判断词性 → 空格位于 the way 后的定语从句中，主语 brain cells 为复数，后接介词 with，需填动词原形构成固定搭配。",
+        "原文定位 → 定位句为“changes the way brain cells {{27}} with one another”，描述剥夺视觉改变了脑细胞之间的作用方式。",
+        "词义匹配 → interact with 意为“与……相互作用”，与 one another 搭配语义通顺，符合神经科学语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格在直接引语中作谓语，主语 This study 为单数，结合后文对既有认知的补充，此处表示这项研究“强化”了我们的认知，对应选项 K。",
+      "steps": [
+        "判断词性 → 空格位于直接引语中，主语 This study 为第三人称单数，后接 what 引导的宾语从句，需填动词第三人称单数形式。",
+        "原文定位 → 定位句为“This study {{28}} what we are learning about how manipulating vision can have...”，说明新研究与已有认知的关系。",
+        "词义匹配 → reinforces 意为“强化、进一步证实”，符合新研究印证并深化现有发现的逻辑。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格位于不定冠词 a 与名词 effect 之间，需填形容词作定语，结合上下文强调视觉操控对听觉能力的“显著”影响，对应选项 M。",
+      "steps": [
+        "判断词性 → 空格位于不定冠词 a 和单数名词 effect 之间，需填入一个以辅音音素开头的形容词作定语。",
+        "原文定位 → 定位句为“manipulating vision can have a {{29}} effect on the ability of an animal to hear”，修饰视觉操控对听觉的影响程度。",
+        "词义匹配 → significant 意为“显著的、重大的”，have a significant effect on 为常见搭配，贴合文意。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格位于不定式完成式 to have 之后，需填动词过去分词，主语为 the window for auditory learning，表示学习窗口已“关闭”，对应选项 B。",
+      "steps": [
+        "判断词性 → 空格位于不定式完成式结构 was thought to have 之后，需填入动词的过去分词形式。",
+        "原文定位 → 定位句为“long after the window for auditory learning was thought to have {{30}}”，意指听觉学习的时间窗口原本被认为已经结束。",
+        "词义匹配 → closed 意为“关闭的、结束”，与 window 搭配构成“窗口关闭”的常见隐喻表达。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格位于系动词 were not 之后作表语，主语为大脑感觉区域，结合下文成年小鼠大脑仍可改变可知此处指过去认为大脑不具“可塑性”，对应选项 A。",
+      "steps": [
+        "判断词性 → 空格位于系动词 were not 之后作表语，描述 the sensory regions of the brain 的特征，需填形容词。",
+        "原文定位 → 定位句为“the sensory regions of the brain were not {{31}} after a critical period in childhood”，说明人们过去对大脑感官区域的看法。",
+        "词义匹配 → adaptable 意为“能适应的、可调节的”，后文提到实验推翻了这一观点，证明大脑感官区域仍具有适应性。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格位于比较级结构 much more ... than 中，修饰动词 learn，需填副词表示儿童比成年人更“轻易地”学习语言，对应选项 I。",
+      "steps": [
+        "判断词性 → 空格位于比较级标志词 much more 之后，修饰动词 learn，需填入副词形式。",
+        "原文定位 → 定位句为“This is why children learn languages much more {{32}} than adults”，解释儿童与成人在语言学习上的差异。",
+        "词义匹配 → readily 意为“轻易地、顺利地”，准确体现儿童学习语言比成年人更轻松的特点。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格位于介词 to 与复数名词 frequencies 之间，需填形容词作定语，表示将听觉皮质区域分配给“特定的”频率，对应选项 N。",
+      "steps": [
+        "判断词性 → 空格位于复数名词 frequencies 之前，需填入形容词作定语进行修饰。",
+        "原文定位 → 定位句为“assigning areas of the auditory cortex to {{33}} frequencies based on what they are used to hearing”，说明大脑皮质区域的分配方式。",
+        "词义匹配 → specific 意为“特定的、具体的”，符合大脑根据常听声音把区域分配给特定频率的科学描述。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格位于定冠词 the 与介词 of 之间，需填名词作宾语，呼应前句的 assigning areas，表示空间对不同频率的“分配”，对应选项 C。",
+      "steps": [
+        "判断词性 → 空格位于定冠词 the 之后、介词 of 之前，需填入名词作动词 changed 的宾语。",
+        "原文定位 → 定位句为“a week in the dark also changed the {{34}} of space to different frequencies”，与前句 assigning areas 形成语义呼应。",
+        "词义匹配 → distribution 意为“分配、分布”，准确对应大脑皮质空间向不同频率重新分配的过程。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格位于主语 We 之后、that 从句之前，需填动词原形作谓语，结合前句不知原因及从句中 may 的推测语气，此处意为“推测”，对应选项 O。",
+      "steps": [
+        "判断词性 → 空格位于复数主语 We 之后，后接 that 引导的宾语从句，需填入动词原形作谓语。",
+        "原文定位 → 定位句为“We {{35}} that it may have to do with what the mice are paying attention to”，紧承前句表示不知道原因。",
+        "词义匹配 → speculate 意为“推测、猜测”，与前句 don't know 及从句中的情态动词 may 高度契合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "题干提到“从销售增速放缓来看，抵制瓶装水仍有希望”，与 E 段第一、二句中希望并非遥不可及以及销售增长率开始放缓的表述一致，对应选项 E。",
+      "steps": [
+        "审题关键词 → 关键词为 slowing rate of sales growth（销售增速放缓）和 still hope（仍有希望）。",
+        "原文定位 → 定位至 E 段第 1–2 句：“Hope is not entirely out of reach. The rate of growth has begun to ease”。",
+        "同义替换 → 题干中的 slowing rate of sales growth 对应原文的 The rate of growth has begun to ease，still hope 对应 Hope is not entirely out of reach。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "题干指出瓶装水制造商反对禁令的理由基于健康担忧而非利润，与 H 段开头瓶装水商不支持禁令并提出健康而非利润率担忧的表述完全吻合，对应选项 H。",
+      "steps": [
+        "审题关键词 → 关键词为 Bottled water manufacturers、against bans、health concerns rather than on profits。",
+        "原文定位 → 定位至 H 段第 1–2 句：“Water bottlers, unsurprisingly, don't support bans. But they raise concerns about health rather than profit margins.”。",
+        "同义替换 → 题干中的 Bottled water manufacturers 对应 Water bottlers，health concerns rather than on profits 对应 concerns about health rather than profit margins。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "题干指出尽管人们日益意识到塑料破坏环境，英国去年瓶装水销售额仍创历史新高，这与 B 段第二、三句的描述高度一致，对应选项 B。",
+      "steps": [
+        "审题关键词 → 关键词为 Sales ... in Britain、hit a record high、increasingly aware、plastics are environmentally unfriendly。",
+        "原文定位 → 定位至 B 段第 2–3 句：“It defies our increasing awareness of the harm plastics do to the environment... Sales in the UK were worth a record £558.4 million”。",
+        "同义替换 → 题干中的 hit a record high 对应 were worth a record £558.4 million，increasingly aware 对应 increasing awareness。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "题干提到人们面对高明的营销时往往会缺乏理性，这与 L 段首句“巧妙的营销往往能战胜理性”的表述完全对应，对应选项 L。",
+      "steps": [
+        "审题关键词 → 关键词为 often happens、lack reason、skillful marketing。",
+        "原文定位 → 定位至 L 段第 1 句：“As is so often the case, clever marketing can beat reason; awareness is rarely enough.”。",
+        "同义替换 → 题干中的 It often happens 对应 As is so often the case，lack reason when faced with skillful marketing 对应 clever marketing can beat reason。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "题干提到美国西海岸的一座城市已禁止在其市政财产和活动中使用一次性塑料瓶，与 G 段第十句旧金山颁布该禁令的信息一致，对应选项 G。",
+      "steps": [
+        "审题关键词 → 关键词为 city on the west coast of America、banned single-use bottles、property and events。",
+        "原文定位 → 定位至 G 段第 10 句：“San Francisco has banned them from city property and events.”。",
+        "同义替换 → 题干中的 city on the west coast of America 指代原文的 San Francisco（旧金山），banned ... from its property and events 为原词复现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "题干指出生产和运输塑料水瓶消耗大量化石燃料，与 C 段第五句中塑料水瓶在制造和运输过程中需要海量化石燃料的描述完全一致，对应选项 C。",
+      "steps": [
+        "审题关键词 → 关键词为 Manufacturing and shipping、plastic water bottles、tremendous amount of fossil fuels。",
+        "原文定位 → 定位至 C 段第 5 句：“Plastic water bottles require oceans of fossil fuels to make and ship.”。",
+        "同义替换 → 题干中的 Manufacturing and shipping 对应 to make and ship，tremendous amount of fossil fuels 对应 oceans of fossil fuels。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "题干提到一家大型饮料公司在面临健康和环保方面的挑战时调整了业务，与 K 段百事公司应对健康和环境挑战并收购 SodaStream 的内容相符，对应选项 K。",
+      "steps": [
+        "审题关键词 → 关键词为 large beverage company、adapted its operations、challenges from health and environmental。",
+        "原文定位 → 定位至 K 段第 1–2 句：“PepsiCo is facing challenges on health and environmental fronts. Last year, the company bought SodaStream...”。",
+        "同义替换 → 题干中的 large beverage company 指代 PepsiCo（百事公司），challenges from health and environmental advocates 对应 challenges on health and environmental fronts。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "题干指出瓶装水比自来水贵得多，与 A 段第二、三句对比一升自来水不到半便士而一升瓶装水超过一英镑的描述相吻合，对应选项 A。",
+      "steps": [
+        "审题关键词 → 关键词为 Bottled water、considerably more expensive、tap water。",
+        "原文定位 → 定位至 A 段第 2–3 句：“A litre of tap water... costs less than half a penny. A litre of bottled water can cost well over a pound”。",
+        "同义替换 → 原文通过 less than half a penny 与 well over a pound 的价格悬殊对比，印证了题干中的 considerably more expensive。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "题干指出在瓶装水流行之前城市里随处可见公共饮水机，这与 I 段第四句“在塑料和营销让人们以为需要瓶装水之前，饮水机曾是城市标配”一致，对应选项 I。",
+      "steps": [
+        "审题关键词 → 关键词为 Fountains、seen in cities、before bottled water became popular。",
+        "原文定位 → 定位至 I 段第 4 句：“Before plastic and the marketing that made people think they needed bottled water in the first place, fountains were an urban fixture.”。",
+        "同义替换 → 题干中的 could be seen in cities 对应 were an urban fixture，before bottled water became popular 对应 Before plastic and the marketing...。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "题干指出更多人因健康意识而开始选择瓶装水，与 F 段第二句中“糖税”促使更多人转向瓶装水且健康意识提升了其吸引力的表述一致，对应选项 F。",
+      "steps": [
+        "审题关键词 → 关键词为 More people、taken to bottled water、health awareness。",
+        "原文定位 → 定位至 F 段第 2 句：“The introduction of the 'sugar tax'... has pushed more people to bottled water, while health awareness has boosted its desirability.”。",
+        "同义替换 → 题干中的 More people have taken to bottled water 对应 pushed more people to bottled water，health awareness 为原词复现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "作者在第一段第一句明确表示，作为大学生自己逐渐意识到对金钱的了解是多么匮乏，即极度缺乏金融素养，对应选项 B。",
+      "steps": [
+        "审题关键词 → 题干询问作者进入大学后意识到了什么，关键词为 come to realise 和 entering university。",
+        "原文定位 → 定位至第一段第 1 句：“As a university student, I've come to realise just how little I know about money.”。",
+        "同义替换 → 原文中的 just how little I know about money（对金钱知之甚少）同义替换为 B 项中的 very much lacking in financial literacy（极度缺乏金融素养）。"
+      ],
+      "optionNotes": {
+        "A": "细节干扰：第二段提到刚上大学就像进入速成班并学习金融术语，并非第一段刚意识到的问题。",
+        "B": "正确：原文对金钱知之甚少同义替换为极度缺乏金融素养，完全符合第一段首句文意。",
+        "C": "偷换概念：第一段第二句强调青年因缺乏持续金融教育而受损，并未提及财务独立。",
+        "D": "与原文相反：作者主张在高中普及金融教育，并未认为给澳大利亚青年提供该教育不切实际。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第四段第二句作者用“毫无技能、没有救生衣地在金融海洋中航行”来形容自己的感受，说明其缺乏应对现代金融世界的装备与能力，对应选项 A。",
+      "steps": [
+        "审题关键词 → 题干询问作者在当今金钱世界中的感受，关键词为 How did the author feel 和 money world。",
+        "原文定位 → 定位至第四段第 2 句：“I felt that I was sailing the financial seas with no skills and no life jacket!”。",
+        "同义替换 → 原文中的 with no skills and no life jacket（没有技能也没有救生衣）形象地对应 A 项中的 Badly equipped to survive（缺乏生存所需的装备/能力）。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文用没有技能与救生衣的比喻，生动体现作者在金融世界中缺乏生存装备与能力。",
+        "B": "偷换概念：第三段提到作者读过一些金融书籍，并非对金融读物一无所知。",
+        "C": "曲解文意：原文强调自己缺乏技能和保障，而非仅仅勉强能够向前推进。",
+        "D": "无中生有：第四段提到网上有很多好资源，但未说作者被这些资源压得喘不过气。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第五段指出作者和有同感的朋友交谈后意识到，造成困境的不是个人无知，而是学校教育体系中金融教育的缺失，对应选项 B。",
+      "steps": [
+        "审题关键词 → 题干询问作者与朋友交谈后意识到了什么，关键词为 realise 和 talking to his friends。",
+        "原文定位 → 定位至第五段第 1 句：“...after talking to my friends who felt the same, I quickly realised that it wasn't my ignorance but the lack of financial education in our schooling system...”。",
+        "同义替换 → 原文指出问题根源在于 the lack of financial education in our schooling system，同义替换为 B 项中的 The schooling system was to blame for his trouble。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文仅说朋友们有同感，并未提及他们对金融事务同样十分热衷。",
+        "B": "正确：原文明确指出问题根源在于学校教育体系缺乏金融教育，而非个人无知。",
+        "C": "过度绝对：原文说高中生在现代金融世界中严重落后，而非对其一无所知。",
+        "D": "偷换概念：第六段假设将金融课与英语课对比，并非作者和朋友交流后的发现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第七段第二句作者提出金融教育不应只是一天的活动，而应是一门融入整个高中阶段的课程，以逐步提升学生的金融素养，对应选项 D。",
+      "steps": [
+        "审题关键词 → 题干询问作者对金融教育课程的设想，关键词为 idea of a financial education course。",
+        "原文定位 → 定位至第七段第 2 句：“It shouldn't be just a one-day event but a course integrated throughout the whole of high school...”。",
+        "同义替换 → 原文中的 a course integrated throughout the whole of high school 直接对应 D 项中的 integrated into high school education。"
+      ],
+      "optionNotes": {
+        "A": "偏离重点：原文说该课程能避免毕业后补课，而非去预见学生毕业后的需求。",
+        "B": "以偏概全：原文强调贯穿整个高中的渐进式培养，而非仅提供一些基础常识。",
+        "C": "偷换概念：第六、七段是类比英语课的持续性安排，而非指具体教学方法相同。",
+        "D": "正确：原文明确提出这应该是一门融入整个高中阶段的课程，与该项完全一致。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "文章最后一段指出，让年轻人熟悉金钱世界能使他们带着自信和安全感步入成年，从而能够管理好自己的财务并照顾好自己，对应选项 C。",
+      "steps": [
+        "审题关键词 → 题干询问金融素养能给年轻人带来什么，关键词为 financial literacy 和 young people。",
+        "原文定位 → 定位至第九段第 1 句：“...provide them with a great advantage to enter adulthood with confidence and security so that they are able to manage their own money...”。",
+        "同义替换 → 原文中的 with confidence and security 及 manage their own money 同义替换为 C 项中的 confident and secure in terms of money management。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：原文同时提到自信与安全感并能管理个人财务，该项遗漏关键信息。",
+        "B": "无中生有：原文仅说能管理自己的钱并照顾自己，并未提及不用再担心钱的问题。",
+        "C": "正确：原文指出使年轻人带着自信与安全感步入成年并能管理个人财务，完全吻合。",
+        "D": "因果倒置：原文是先有机会熟悉金钱世界，进而才能获得步入成年的诸多优势。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "第一段结尾明确指出，人们都深信巧克力具有在瞬间让人开心愉悦的魔力，即能够立刻使人振作高兴起来，对应选项 A。",
+      "steps": [
+        "审题关键词 → 题干询问人们相信巧克力能做什么，关键词为 believe 和 chocolates can do。",
+        "原文定位 → 定位至第一段第 3 句：“We all have faith in chocolates to delight us in an instant!”。",
+        "同义替换 → 原文中的 have faith in 对应题干的 believe，delight us in an instant（瞬间让我们高兴）同义替换为 A 项的 Cheer them up instantly。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文中瞬间让我们高兴与该项中立刻使人振作高兴起来形成精准同义替换。",
+        "B": "偷换概念：第二句说巧克力向体内输送快乐卡路里，而非指巧克力制造快乐卡路里。",
+        "C": "偷换概念：第一句说巧克力把我们从情绪困扰中拯救出来，而非掩盖情绪困扰。",
+        "D": "曲解文意：原文平复加速的心跳是指缓解紧张情绪，而非指治疗心脏方面的疾病。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段第一句提到科学家最近声称巧克力到 2050 年可能会灭绝，即在不到三十年的时间里就会消失而无法获得，对应选项 D。",
+      "steps": [
+        "审题关键词 → 题干询问科学家最近对巧克力的断言是什么，关键词为 scientists' recent assertion 和 chocolates。",
+        "原文定位 → 定位至第二段第 1 句：“Recently, chocolate lovers were heartbroken as scientists claimed that they can become extinct by 2050!”。",
+        "同义替换 → 原文中的 claimed that they can become extinct by 2050（声称到 2050 年可能灭绝）同义替换为 D 项的 become unavailable in less than 30 years。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是巧克力可能面临灭绝，而非仅仅在不久的将来变成稀有美食。",
+        "B": "张冠李戴：在危机时刻让人稍微平静是第一段提到的巧克力作用，并非最近断言。",
+        "C": "曲解文意：原文说巧克力爱好者因科学家的断言而心碎，而非巧克力能防止人心碎。",
+        "D": "正确：原文声称巧克力到2050年可能灭绝，即在不到三十年内就会消失无法获得。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第三段第三、四句指出，若可可农场被迫迁往凉爽的山区，将会侵占野生动物的自然栖息地，导致在种植巧克力与保护野生动物之间做出艰难抉择，对应选项 A。",
+      "steps": [
+        "审题关键词 → 题干询问如果可可农场迁往较凉爽的山区会发生什么，关键词为 cacao farms 和 shifted to cooler mountainous areas。",
+        "原文定位 → 定位至第三段第 3–4 句：“These farms will then have to be shifted to cooler mountainous areas, which are the natural habitat of wildlife. This will lead to some tough decisions: whether to grow chocolate or save wildlife.”。",
+        "同义替换 → 农场迁入野生动物栖息地并迫使人们在种巧克力与救野生动物间二选一，说明当地野生动物的栖息地将被破坏，对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：农场迁入野生动物栖息地并迫使人们二选一，说明当地栖息地将会遭到破坏。",
+        "B": "偷换概念：原文说的是人类面临艰难抉择，而非可可种植户在适应环境上有困难。",
+        "C": "偷换概念：原文说雨林中的农场受变暖威胁而迁移，并未提及热带雨林会大幅缩减。",
+        "D": "无中生有：文中并未提及可可农场迁往较凉爽山区会导致可可豆品质大幅下降。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第四段指出，全球变暖危机已经对可可农场的产量造成了严重的负面影响，即农场因农产品减产而遭受重创，对应选项 C。",
+      "steps": [
+        "审题关键词 → 题干询问关于全球变暖危机中的可可农场我们能了解到什么，关键词为 cacao farms 和 crisis of global warming。",
+        "原文定位 → 定位至第四段第 1 句：“Unfortunately, the crisis of global warming has already had a serious negative impact on cacao farms' yields...”。",
+        "同义替换 → 原文中的 had a serious negative impact on cacao farms' yields（对可可农场产量造成严重负面影响）同义替换为 C 项的 suffered a lot due to a decrease in produce。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：第五段表明是科学家主动寻找解决方案，而非可可农场向科学家求助。",
+        "B": "时态偷换：第三段说的是未来变暖后将不得不迁移，而非现在已经决定进行迁移。",
+        "C": "正确：原文指出全球变暖已对可可农场产量造成严重负面影响，即因减产而受创。",
+        "D": "曲解文意：原文说减产导致巧克力价格暴涨，并未说明可可农场因此而从中获益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "第六段说明在加州大学新的生物科学大楼里，科学家正利用 CRISPR 基因编辑技术精确改造可可幼苗的 DNA，使其能在更干燥炎热的气候中生存，对应选项 B。",
+      "steps": [
+        "审题关键词 → 题干询问科学家在加州大学新生物科学大楼里试图做什么，关键词为 scientists 和 University of California's new bio-sciences building。",
+        "原文定位 → 定位至第六段第 1 句及第 3 句：“...in the University of California's new bio-sciences building, tiny green cacao seedlings are lined up... using a technology called CRISPR.”及“...make tiny, precise changes to the DNA of the seedlings to make the cocoa crops survive in warmer and drier climates.”。",
+        "同义替换 → 原文中的 using a technology called CRISPR 和 make... changes to the DNA of the seedlings to... survive in warmer and drier climates 同义替换为 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说可可幼苗排放在冷藏温室中进行基因编辑实验，重点并非建温室。",
+        "B": "正确：原文指出科学家利用基因编辑技术修改幼苗DNA，使其适应更干热的气候。",
+        "C": "偷换概念：科学家进行基因编辑的对象是可可幼苗，而非直接生产出巧克力产品。",
+        "D": "无中生有：原文说对幼苗自身的DNA进行微小精确修改，未提移植其他植物基因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
