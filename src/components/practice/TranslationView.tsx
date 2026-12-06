@@ -7,7 +7,6 @@ import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface TranslationViewProps {
-  paperId: string;
   section: TranslationSection;
   studyMode: StudyMode;
   unitSubmitted: boolean;
@@ -17,7 +16,6 @@ interface TranslationViewProps {
 }
 
 export function TranslationView({
-  paperId,
   section,
   studyMode,
   unitSubmitted,
@@ -181,7 +179,7 @@ export function TranslationView({
 
         {showGradePanel && (
           <SubjectiveGradePanel
-            paperId={paperId}
+            section={section}
             kind="translation"
             text={value}
             disabled={isStrictBlindExam}

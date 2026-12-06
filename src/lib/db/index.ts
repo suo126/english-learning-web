@@ -16,9 +16,19 @@ const globalForDb = globalThis as unknown as {
 
 function getClient(): Client {
   if (!globalForDb.__cet4Client) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const fileUrl = pathToFileURL(DB_PATH).href;
-    globalForDb.__cet4Client = createClient({ url: fileUrl });
+    const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
+    const tursoAuthToken = process.env.TURSO_AUTH_TOKEN?.trim();
+
+    if (tursoUrl) {
+      globalForDb.__cet4Client = createClient({
+        url: tursoUrl,
+        ...(tursoAuthToken ? { authToken: tursoAuthToken } : {}),
+      });
+    } else {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      const fileUrl = pathToFileURL(DB_PATH).href;
+      globalForDb.__cet4Client = createClient({ url: fileUrl });
+    }
   }
   return globalForDb.__cet4Client;
 }
@@ -31,9 +41,27 @@ export function getDb(): LibSQLDatabase<typeof schema> {
 }
 
 const INIT_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL DEFAULT 'guest',
+    email TEXT,
+    password_hash TEXT,
+    guest_token_hash TEXT,
+    display_name TEXT,
+    target_exam_date TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    merged_into TEXT
+  );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_email_idx ON users(email);`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_guest_token_idx ON users(guest_token_hash);`,
+  `INSERT OR IGNORE INTO users (id, kind, display_name, created_at, updated_at)
+    VALUES ('legacy', 'account', '本地历史数据', datetime('now'), datetime('now'));`,
   `CREATE TABLE IF NOT EXISTS attempts (
     id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL DEFAULT 'legacy' REFERENCES users(id) ON DELETE CASCADE,
     paper_id TEXT NOT NULL,
+    paper_hash TEXT NOT NULL DEFAULT '',
     scope TEXT NOT NULL,
     mode TEXT NOT NULL,
     answers_json TEXT NOT NULL,
@@ -46,6 +74,7 @@ const INIT_STATEMENTS = [
   );`,
   `CREATE TABLE IF NOT EXISTS wrong_questions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL DEFAULT 'legacy' REFERENCES users(id) ON DELETE CASCADE,
     paper_id TEXT NOT NULL,
     paper_title TEXT NOT NULL,
     unit_id TEXT NOT NULL,
@@ -57,21 +86,24 @@ const INIT_STATEMENTS = [
     user_answer TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
     wrong_count INTEGER NOT NULL DEFAULT 1,
+    correct_streak INTEGER NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'unresolved',
+    next_review_at TEXT,
+    last_answered_at TEXT,
     note TEXT NOT NULL DEFAULT '',
     error_tags TEXT NOT NULL DEFAULT '[]',
     updated_at TEXT NOT NULL
   );`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS wrong_paper_question_idx
-    ON wrong_questions(paper_id, question_id);`,
   `CREATE TABLE IF NOT EXISTS vocab_entries (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    word TEXT NOT NULL UNIQUE,
+    user_id TEXT NOT NULL DEFAULT 'legacy' REFERENCES users(id) ON DELETE CASCADE,
+    word TEXT NOT NULL,
     phonetic TEXT NOT NULL DEFAULT '',
     meaning TEXT NOT NULL,
     context_sentence TEXT NOT NULL DEFAULT '',
     paper_id TEXT,
     unit_id TEXT,
+    sentence_id TEXT,
     note TEXT NOT NULL DEFAULT '',
     mastered INTEGER NOT NULL DEFAULT 0,
     review_count INTEGER NOT NULL DEFAULT 0,
@@ -79,7 +111,8 @@ const INIT_STATEMENTS = [
     interval_days INTEGER NOT NULL DEFAULT 0,
     next_review_at TEXT,
     created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL
+    updated_at TEXT NOT NULL,
+    UNIQUE(user_id, word)
   );`,
   `CREATE TABLE IF NOT EXISTS dict_cache (
     word TEXT PRIMARY KEY,
@@ -90,40 +123,29 @@ const INIT_STATEMENTS = [
     source TEXT NOT NULL,
     fetched_at TEXT NOT NULL
   );`,
-  `CREATE TABLE IF NOT EXISTS ai_cache (
-    cache_key TEXT PRIMARY KEY,
-    kind TEXT NOT NULL,
-    model TEXT NOT NULL,
-    content_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
-  );`,
 ];
 
-const VOCAB_SM2_MIGRATIONS: Array<{ col: string; sql: string }> = [
-  {
-    col: "review_count",
-    sql: "ALTER TABLE vocab_entries ADD COLUMN review_count INTEGER NOT NULL DEFAULT 0;",
-  },
-  {
-    col: "ease_factor",
-    sql: "ALTER TABLE vocab_entries ADD COLUMN ease_factor REAL NOT NULL DEFAULT 2.5;",
-  },
-  {
-    col: "interval_days",
-    sql: "ALTER TABLE vocab_entries ADD COLUMN interval_days INTEGER NOT NULL DEFAULT 0;",
-  },
-  {
-    col: "next_review_at",
-    sql: "ALTER TABLE vocab_entries ADD COLUMN next_review_at TEXT;",
-  },
-];
+async function getTableColumns(
+  client: Client,
+  tableName: string
+): Promise<Set<string>> {
+  const info = await client.execute(`PRAGMA table_info(${tableName});`);
+  return new Set(info.rows.map((r) => String(r.name ?? r[1] ?? "")));
+}
 
-const WRONG_ERROR_TAGS_MIGRATIONS: Array<{ col: string; sql: string }> = [
-  {
-    col: "error_tags",
-    sql: "ALTER TABLE wrong_questions ADD COLUMN error_tags TEXT NOT NULL DEFAULT '[]';",
-  },
-];
+async function getTableIndexes(
+  client: Client,
+  tableName: string
+): Promise<Map<string, boolean>> {
+  const info = await client.execute(`PRAGMA index_list(${tableName});`);
+  const map = new Map<string, boolean>();
+  for (const r of info.rows) {
+    const name = String(r.name ?? r[1] ?? "");
+    const unique = Number(r.unique ?? r[2] ?? 0) === 1;
+    if (name) map.set(name, unique);
+  }
+  return map;
+}
 
 export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
   const client = getClient();
@@ -132,29 +154,142 @@ export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
       for (const sql of INIT_STATEMENTS) {
         await client.execute(sql);
       }
-      // Idempotent column migration for existing studio.db files
-      const info = await client.execute("PRAGMA table_info(vocab_entries);");
-      const existingCols = new Set(
-        info.rows.map((r) => String(r.name ?? r[1] ?? ""))
+
+      // 1) Migrate attempts table if upgrading from legacy single-user DB
+      const attemptCols = await getTableColumns(client, "attempts");
+      if (!attemptCols.has("user_id")) {
+        await client.execute(
+          "ALTER TABLE attempts ADD COLUMN user_id TEXT NOT NULL DEFAULT 'legacy';"
+        );
+      }
+      if (!attemptCols.has("paper_hash")) {
+        await client.execute(
+          "ALTER TABLE attempts ADD COLUMN paper_hash TEXT NOT NULL DEFAULT '';"
+        );
+      }
+      await client.execute(
+        "CREATE INDEX IF NOT EXISTS attempts_user_time_idx ON attempts(user_id, submitted_at);"
       );
-      for (const mig of VOCAB_SM2_MIGRATIONS) {
-        if (!existingCols.has(mig.col)) {
-          await client.execute(mig.sql);
-        }
+      await client.execute(
+        "CREATE INDEX IF NOT EXISTS attempts_user_paper_idx ON attempts(user_id, paper_id);"
+      );
+
+      // 2) Migrate wrong_questions table and replace legacy global unique index
+      const wrongCols = await getTableColumns(client, "wrong_questions");
+      if (!wrongCols.has("user_id")) {
+        await client.execute(
+          "ALTER TABLE wrong_questions ADD COLUMN user_id TEXT NOT NULL DEFAULT 'legacy';"
+        );
+      }
+      if (!wrongCols.has("correct_streak")) {
+        await client.execute(
+          "ALTER TABLE wrong_questions ADD COLUMN correct_streak INTEGER NOT NULL DEFAULT 0;"
+        );
+      }
+      if (!wrongCols.has("next_review_at")) {
+        await client.execute(
+          "ALTER TABLE wrong_questions ADD COLUMN next_review_at TEXT;"
+        );
+      }
+      if (!wrongCols.has("last_answered_at")) {
+        await client.execute(
+          "ALTER TABLE wrong_questions ADD COLUMN last_answered_at TEXT;"
+        );
+      }
+      if (!wrongCols.has("error_tags")) {
+        await client.execute(
+          "ALTER TABLE wrong_questions ADD COLUMN error_tags TEXT NOT NULL DEFAULT '[]';"
+        );
+      }
+      await client.execute("DROP INDEX IF EXISTS wrong_paper_question_idx;");
+      await client.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS wrong_user_paper_question_idx ON wrong_questions(user_id, paper_id, question_id);"
+      );
+      await client.execute(
+        "CREATE INDEX IF NOT EXISTS wrong_user_due_idx ON wrong_questions(user_id, status, next_review_at);"
+      );
+
+      // 3) Migrate vocab_entries: if user_id is missing or old autoindex on (word) exists, rebuild table
+      const vocabCols = await getTableColumns(client, "vocab_entries");
+      const vocabIndexes = await getTableIndexes(client, "vocab_entries");
+      const hasLegacyWordUnique = Array.from(vocabIndexes.entries()).some(
+        ([idxName, isUnique]) =>
+          isUnique && idxName.startsWith("sqlite_autoindex_vocab_entries") && !vocabCols.has("user_id")
+      );
+
+      if (!vocabCols.has("user_id") || hasLegacyWordUnique) {
+        const hasReviewCount = vocabCols.has("review_count");
+        const hasEaseFactor = vocabCols.has("ease_factor");
+        const hasIntervalDays = vocabCols.has("interval_days");
+        const hasNextReviewAt = vocabCols.has("next_review_at");
+        const hasSentenceId = vocabCols.has("sentence_id");
+
+        await client.execute("DROP TABLE IF EXISTS vocab_entries_new;");
+        await client.execute(`CREATE TABLE vocab_entries_new (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id TEXT NOT NULL DEFAULT 'legacy' REFERENCES users(id) ON DELETE CASCADE,
+          word TEXT NOT NULL,
+          phonetic TEXT NOT NULL DEFAULT '',
+          meaning TEXT NOT NULL,
+          context_sentence TEXT NOT NULL DEFAULT '',
+          paper_id TEXT,
+          unit_id TEXT,
+          sentence_id TEXT,
+          note TEXT NOT NULL DEFAULT '',
+          mastered INTEGER NOT NULL DEFAULT 0,
+          review_count INTEGER NOT NULL DEFAULT 0,
+          ease_factor REAL NOT NULL DEFAULT 2.5,
+          interval_days INTEGER NOT NULL DEFAULT 0,
+          next_review_at TEXT,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL,
+          UNIQUE(user_id, word)
+        );`);
+
+        await client.execute(`INSERT OR IGNORE INTO vocab_entries_new (
+          id, user_id, word, phonetic, meaning, context_sentence, paper_id, unit_id,
+          sentence_id, note, mastered, review_count, ease_factor, interval_days,
+          next_review_at, created_at, updated_at
+        )
+        SELECT
+          id,
+          ${vocabCols.has("user_id") ? "user_id" : "'legacy'"},
+          word,
+          phonetic,
+          meaning,
+          context_sentence,
+          paper_id,
+          unit_id,
+          ${hasSentenceId ? "sentence_id" : "NULL"},
+          note,
+          mastered,
+          ${hasReviewCount ? "review_count" : "0"},
+          ${hasEaseFactor ? "ease_factor" : "2.5"},
+          ${hasIntervalDays ? "interval_days" : "0"},
+          ${hasNextReviewAt ? "next_review_at" : "NULL"},
+          created_at,
+          updated_at
+        FROM vocab_entries;`);
+
+        await client.execute("DROP TABLE vocab_entries;");
+        await client.execute(
+          "ALTER TABLE vocab_entries_new RENAME TO vocab_entries;"
+        );
+      } else if (!vocabCols.has("sentence_id")) {
+        await client.execute(
+          "ALTER TABLE vocab_entries ADD COLUMN sentence_id TEXT;"
+        );
       }
 
-      // Idempotent migration for error tags on existing wrong_questions tables
-      const wrongInfo = await client.execute(
-        "PRAGMA table_info(wrong_questions);"
+      await client.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS vocab_user_word_idx ON vocab_entries(user_id, word);"
       );
-      const existingWrongCols = new Set(
-        wrongInfo.rows.map((r) => String(r.name ?? r[1] ?? ""))
+      await client.execute(
+        "CREATE INDEX IF NOT EXISTS vocab_user_due_idx ON vocab_entries(user_id, mastered, next_review_at);"
       );
-      for (const mig of WRONG_ERROR_TAGS_MIGRATIONS) {
-        if (!existingWrongCols.has(mig.col)) {
-          await client.execute(mig.sql);
-        }
-      }
+
+      // 4) Remove obsolete runtime AI cache table
+      await client.execute("DROP TABLE IF EXISTS ai_cache;");
     })().catch((err) => {
       globalForDb.__cet4ReadyPromise = undefined;
       throw err;

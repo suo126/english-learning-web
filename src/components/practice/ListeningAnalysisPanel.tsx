@@ -9,18 +9,17 @@ import {
   Crosshair,
   History,
   Lightbulb,
-  Loader2,
   Play,
-  RefreshCw,
   Repeat,
   Sparkles,
   Star,
   Volume2,
   XCircle,
 } from "lucide-react";
-import type {
-  ListeningQuestionAnalysis,
-  ListeningUnitAnalysis,
+import {
+  getBuiltinListeningAnalysis,
+  type ListeningQuestionAnalysis,
+  type ListeningUnitAnalysis,
 } from "@/lib/ai/listening-analysis-schema";
 import { matchListeningMethods } from "@/lib/knowledge/listening-methods";
 import type { ListeningUnit, ObjectiveQuestion, Sentence } from "@/lib/schema/paper";
@@ -93,14 +92,10 @@ export function ListeningAnalysisPanel({
         : unit.questions[0]?.id) ?? ""
   );
 
-  // Analysis data state
-  const [analysis, setAnalysis] = useState<ListeningUnitAnalysis | null>(null);
-  const [analysisSource, setAnalysisSource] = useState<string | null>(null);
-  const [analysisModel, setAnalysisModel] = useState<string>("");
-  const [loading, setLoading] = useState(false);
-  const [generating, setGenerating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [llmConfigured, setLlmConfigured] = useState<boolean>(true);
+  // Offline built-in deep analysis (ships with the app, no network / no AI)
+  const [analysis, setAnalysis] = useState<ListeningUnitAnalysis | null>(() =>
+    getBuiltinListeningAnalysis(paperId, unit.id)
+  );
 
   // Lightbulb toggles & replay dropdown
   const [openPromptTip, setOpenPromptTip] = useState(false);
@@ -182,92 +177,13 @@ export function ListeningAnalysisPanel({
     };
   }, [replayMenuOpen]);
 
-  // Auto-check cached / builtin unit analysis on mount or unit change (0 LLM cost)
+  // Load the built-in deep analysis for this unit (sample paper only; no network)
   useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setAnalysis(null);
-    setAnalysisSource(null);
-    setAnalysisModel("");
-
-    fetch(
-      `/api/ai/listening-unit-analysis?paperId=${encodeURIComponent(paperId)}&unitId=${encodeURIComponent(unit.id)}`
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            configured?: boolean;
-            cached?: boolean;
-            source?: string | null;
-            model?: string;
-            analysis?: ListeningUnitAnalysis | null;
-          } | null
-        ) => {
-          if (cancelled || !data) return;
-          setLlmConfigured(data.configured ?? true);
-          if (data.analysis) {
-            setAnalysis(data.analysis);
-            setAnalysisSource(data.source ?? "ai_cache");
-            setAnalysisModel(data.model ?? "");
-            onAnalysisLoaded?.(data.analysis);
-          } else {
-            onAnalysisLoaded?.(null);
-          }
-        }
-      )
-      .catch(() => {
-        if (!cancelled) onAnalysisLoaded?.(null);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    const builtin = getBuiltinListeningAnalysis(paperId, unit.id);
+    setAnalysis(builtin);
+    onAnalysisLoaded?.(builtin);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paperId, unit.id]);
-
-  const handleGenerate = async (forceRefresh = false) => {
-    setGenerating(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/ai/listening-unit-analysis", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ paperId, unitId: unit.id, forceRefresh }),
-      });
-      const data = (await res.json()) as {
-        configured?: boolean;
-        source?: string | null;
-        model?: string;
-        analysis?: ListeningUnitAnalysis | null;
-        error?: string;
-      };
-      if (data.configured === false) {
-        setLlmConfigured(false);
-        setError(
-          data.error ??
-            "尚未配置 LLM_API_KEY。请在 apps/cet4-studio/.env.local 中配置后重启服务。"
-        );
-        return;
-      }
-      if (!res.ok || !data.analysis) {
-        setError(data.error ?? "生成本篇精析失败，请稍后重试。");
-        return;
-      }
-      setAnalysis(data.analysis);
-      setAnalysisSource(data.source ?? "ai_cache");
-      setAnalysisModel(data.model ?? "");
-      onAnalysisLoaded?.(data.analysis);
-    } catch {
-      setError("网络请求失败，请检查本地服务状态。");
-    } finally {
-      setGenerating(false);
-    }
-  };
 
   const activeQuestion = useMemo(
     () =>
@@ -288,7 +204,7 @@ export function ListeningAnalysisPanel({
     );
   }, [analysis, activeQuestion]);
 
-  // Compute effective answerSentenceIds and contextSentenceIds (AI overrides heuristic fallback)
+  // Compute effective answerSentenceIds and contextSentenceIds (builtin analysis overrides heuristic fallback)
   const effectiveLocation = useMemo(() => {
     if (!activeQuestion) {
       return { answerIds: [] as string[], contextIds: [] as string[] };
@@ -398,29 +314,12 @@ export function ListeningAnalysisPanel({
             <span className="text-sm font-bold text-[var(--ink)]">
               本篇解析
             </span>
-            {analysisSource && (
+            {analysis && (
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
-                {analysisSource === "builtin-demo"
-                  ? "内置演示精析"
-                  : `AI 精析已缓存${analysisModel ? ` · ${analysisModel}` : ""}`}
+                内置演示精析
               </span>
             )}
           </div>
-
-          {analysis && analysisSource !== "builtin-demo" && (
-            <button
-              type="button"
-              disabled={generating}
-              onClick={() => handleGenerate(true)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] px-2 py-1 text-[11px] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
-              title="忽略缓存重新生成本篇 AI 精析"
-            >
-              <RefreshCw
-                className={`h-3 w-3 ${generating ? "animate-spin" : ""}`}
-              />
-              <span>重生成</span>
-            </button>
-          )}
         </div>
 
         <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-1 text-xs sm:grid-cols-4">
@@ -807,13 +706,8 @@ export function ListeningAnalysisPanel({
             )}
           </div>
 
-          {/* Structured 5-Module Deep Analysis OR Generate CTA */}
-          {loading ? (
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-8 text-xs text-[var(--ink-muted)]">
-              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-              <span>正在读取本篇精析缓存...</span>
-            </div>
-          ) : activeQAnalysis ? (
+          {/* Structured 5-Module Deep Analysis OR Basic Explanation */}
+          {activeQAnalysis ? (
             <div className="space-y-3">
               {/* 1. 考查能力 */}
               <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/60 p-3.5">
@@ -1033,45 +927,21 @@ export function ListeningAnalysisPanel({
               </div>
             </div>
           ) : (
-            /* Not Yet Generated: Show Generate CTA + Static Fallback */
+            /* No built-in analysis for this unit: show basic explanation */
             <div className="space-y-3 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-xs">
-              {activeQuestion.explanation && (
+              {activeQuestion.explanation ? (
                 <p className="rounded-lg bg-white p-3 leading-relaxed text-[var(--ink)]">
                   <strong className="text-[var(--accent)]">基础解析：</strong>
                   {activeQuestion.explanation}
                 </p>
+              ) : (
+                <p className="leading-relaxed text-[var(--ink-muted)]">
+                  本篇暂无内置深度精析。可结合下方「考查能力 / 预读 / 定位句」与通法专题复盘。
+                </p>
               )}
-
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-0.5">
-                  <div className="font-semibold text-[var(--ink)]">
-                    一键生成整篇 AI 深度精析（5 模块 + 逐句译文 + 精准定位句）
-                  </div>
-                  <p className="text-[11px] text-[var(--ink-muted)]">
-                    整篇听力仅调用 1 次模型并永久缓存至本地，后续零成本秒开。
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  disabled={generating}
-                  onClick={() => handleGenerate(false)}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
-                >
-                  {generating ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Sparkles className="h-3.5 w-3.5" />
-                  )}
-                  <span>{generating ? "正在生成精析..." : "生成本篇精析"}</span>
-                </button>
-              </div>
-
-              {(!llmConfigured || error) && (
-                <div className="rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-[11px] leading-relaxed text-amber-900">
-                  {error ||
-                    "提示：当前未检测到 LLM_API_KEY。请在 apps/cet4-studio/.env.local 中配置 LLM_BASE_URL、LLM_API_KEY 与 LLM_MODEL 后重启服务即可启用；你也可以直接打开卷库末尾的「2026 四级原创示例模拟卷」体验完整内置深度精析与三级精准回听。"}
-                </div>
-              )}
+              <p className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                深度精析（5 模块 + 逐句译文 + 精准定位句）为本地内置内容，仅随「2026 四级原创示例模拟卷」提供。
+              </p>
             </div>
           )}
         </div>
@@ -1106,24 +976,8 @@ export function ListeningAnalysisPanel({
           ) : (
             <div className="space-y-3 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center">
               <p className="text-[var(--ink-muted)]">
-                尚未生成本篇整体解题思路。点击下方按钮一次性生成整篇精析（同步解锁逐句译文与 5 模块逐题解析）。
+                本篇暂无内置整体解题思路。可先按「逐题解析」中的定位句与通法专题复盘，再回到音频做三级精准回听。
               </p>
-              <button
-                type="button"
-                disabled={generating}
-                onClick={() => handleGenerate(false)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50"
-              >
-                {generating ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <Sparkles className="h-3.5 w-3.5" />
-                )}
-                <span>生成本篇解题思路与精析</span>
-              </button>
-              {error && (
-                <p className="text-[11px] text-amber-900">{error}</p>
-              )}
             </div>
           )}
         </div>
@@ -1133,7 +987,7 @@ export function ListeningAnalysisPanel({
       {activeTab === "methods" && (
         <div className="space-y-3">
           <div className="rounded-lg bg-[var(--paper-subtle)]/70 px-3 py-2 text-[11px] text-[var(--ink-muted)]">
-            已根据本篇题型自动匹配 {matchedMethods.length} 项四级听力核心通法（本地离线知识库，无需消耗 AI 额度）。
+            已根据本篇题型自动匹配 {matchedMethods.length} 项四级听力核心通法（本地离线知识库）。
           </div>
           {matchedMethods.map((topic) => (
             <article

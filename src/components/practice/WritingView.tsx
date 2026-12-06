@@ -8,7 +8,6 @@ import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface WritingViewProps {
-  paperId: string;
   section: WritingSection;
   studyMode: StudyMode;
   unitSubmitted: boolean;
@@ -23,7 +22,6 @@ function countEnglishWords(text: string): number {
 }
 
 export function WritingView({
-  paperId,
   section,
   studyMode,
   unitSubmitted,
@@ -243,7 +241,7 @@ export function WritingView({
 
         {showGradePanel && (
           <SubjectiveGradePanel
-            paperId={paperId}
+            section={section}
             kind="writing"
             text={value}
             disabled={isStrictBlindExam}

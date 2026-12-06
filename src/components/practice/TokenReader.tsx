@@ -14,11 +14,9 @@ import {
   Highlighter,
   Languages,
   Lightbulb,
-  Loader2,
   MousePointerClick,
   Network,
   Pin,
-  Sparkles,
   Strikethrough,
   Tag,
   X,
@@ -29,6 +27,7 @@ import type {
   ReadingQuestionAnalysis,
   ReadingUnitAnalysis,
 } from "@/lib/ai/reading-analysis-schema";
+import { getBuiltinReadingAnalysis } from "@/lib/ai/reading-analysis-demo";
 import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
 import type { StudyMode } from "@/lib/practice/modes";
 import type {
@@ -113,14 +112,10 @@ export function TokenReader({
     null
   );
 
-  // Reading AI Unit Analysis state
-  const [analysis, setAnalysis] = useState<ReadingUnitAnalysis | null>(null);
-  const [analysisLoading, setAnalysisLoading] = useState(false);
-  const [analysisGenerating, setAnalysisGenerating] = useState(false);
-  const [analysisSource, setAnalysisSource] = useState<string | null>(null);
-  const [analysisModel, setAnalysisModel] = useState("");
-  const [analysisError, setAnalysisError] = useState<string | null>(null);
-  const [llmConfigured, setLlmConfigured] = useState(true);
+  // Offline built-in reading analysis (ships with the app, no network / no AI)
+  const [analysis, setAnalysis] = useState<ReadingUnitAnalysis | null>(() =>
+    getBuiltinReadingAnalysis(paperId, unit.id)
+  );
 
   // Passage enhancement controls
   const [showBackbone, setShowBackbone] = useState(false);
@@ -169,90 +164,10 @@ export function TokenReader({
     ? "highlight"
     : interactionTool;
 
-  // Fetch cached / builtin Reading AI Unit Analysis on mount or unit change (0 LLM cost)
+  // Load the built-in deep analysis for this unit (sample paper only; no network)
   useEffect(() => {
-    let cancelled = false;
-    setAnalysisLoading(true);
-    setAnalysisError(null);
-    setAnalysis(null);
-    setAnalysisSource(null);
-    setAnalysisModel("");
-
-    fetch(
-      `/api/ai/reading-unit-analysis?paperId=${encodeURIComponent(paperId)}&unitId=${encodeURIComponent(unit.id)}`
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            configured?: boolean;
-            cached?: boolean;
-            source?: string | null;
-            model?: string;
-            analysis?: ReadingUnitAnalysis | null;
-          } | null
-        ) => {
-          if (cancelled || !data) return;
-          setLlmConfigured(data.configured ?? true);
-          if (data.analysis) {
-            setAnalysis(data.analysis);
-            setAnalysisSource(data.source ?? "ai_cache");
-            setAnalysisModel(data.model ?? "");
-          }
-        }
-      )
-      .catch(() => {
-        // ignore passive preload failure
-      })
-      .finally(() => {
-        if (!cancelled) setAnalysisLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    setAnalysis(getBuiltinReadingAnalysis(paperId, unit.id));
   }, [paperId, unit.id]);
-
-  const handleGenerateAnalysis = useCallback(
-    async (forceRefresh = false) => {
-      setAnalysisGenerating(true);
-      setAnalysisError(null);
-      try {
-        const res = await fetch("/api/ai/reading-unit-analysis", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ paperId, unitId: unit.id, forceRefresh }),
-        });
-        const data = (await res.json()) as {
-          configured?: boolean;
-          source?: string | null;
-          model?: string;
-          analysis?: ReadingUnitAnalysis | null;
-          error?: string;
-        };
-        if (data.configured === false) {
-          setLlmConfigured(false);
-          setAnalysisError(
-            data.error ??
-              "尚未配置 LLM_API_KEY。请在 apps/cet4-studio/.env.local 中配置后重启服务。"
-          );
-          return;
-        }
-        if (!res.ok || !data.analysis) {
-          setAnalysisError(data.error ?? "生成本篇精析失败，请稍后重试。");
-          return;
-        }
-        setAnalysis(data.analysis);
-        setAnalysisSource(data.source ?? "ai_cache");
-        setAnalysisModel(data.model ?? "");
-      } catch {
-        setAnalysisError("网络请求失败，请检查本地服务状态。");
-      } finally {
-        setAnalysisGenerating(false);
-      }
-    },
-    [paperId, unit.id]
-  );
 
   // Reset local highlights, checked questions, hints, Zh toggles & pinned state when switching units
   useEffect(() => {
@@ -1027,13 +942,6 @@ export function TokenReader({
               unitWrongs={unitWrongs}
               allowWordLookup={allowWordLookup}
               analysis={analysis}
-              analysisLoading={analysisLoading}
-              analysisGenerating={analysisGenerating}
-              analysisSource={analysisSource}
-              analysisModel={analysisModel}
-              analysisError={analysisError}
-              llmConfigured={llmConfigured}
-              onGenerateAnalysis={handleGenerateAnalysis}
               onFocusQuestion={onFocusQuestion}
               onWordClick={onWordClick}
               onLocateAndDissect={handleLocateAndDissect}
@@ -1093,47 +1001,6 @@ export function TokenReader({
                   </span>
                 </div>
               </div>
-
-              {/* Compact Study-Mode Helper Banner for Preloading AI Translations & Coach Analysis */}
-              {studyMode === "study" && (
-                <>
-                  {!analysis && !analysisLoading && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-3.5 py-2 text-xs">
-                      <div className="flex min-w-0 items-center gap-2 text-indigo-950">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
-                        <span className="text-[11px] leading-snug">
-                          {analysisError
-                            ? analysisError
-                            : "预加载后可解锁「译」单句译文、「显主干」与核对复盘"}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        disabled={analysisGenerating || !llmConfigured}
-                        onClick={() => handleGenerateAnalysis(false)}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-55"
-                      >
-                        {analysisGenerating ? (
-                          <Loader2 className="h-3 w-3 animate-spin" />
-                        ) : (
-                          <Sparkles className="h-3 w-3" />
-                        )}
-                        <span>
-                          {analysisGenerating
-                            ? "正在生成精析…"
-                            : "预加载整篇 AI 译文与精析"}
-                        </span>
-                      </button>
-                    </div>
-                  )}
-                  {analysisLoading && (
-                    <div className="flex items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 py-1.5 text-[11px] text-[var(--ink-muted)]">
-                      <Loader2 className="h-3 w-3 animate-spin" />
-                      <span>正在检查本篇 AI 译文与精析缓存…</span>
-                    </div>
-                  )}
-                </>
-              )}
 
               {/* Sticky Word Bank for Banked Cloze */}
               {unit.type === "banked_cloze" && (
@@ -1321,21 +1188,7 @@ export function TokenReader({
                                 onClick={(e) => e.stopPropagation()}
                                 className="flex flex-wrap items-center gap-1 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1.5 text-[11px] text-[var(--ink-muted)]"
                               >
-                                <span>暂无此句译文，</span>
-                                <button
-                                  type="button"
-                                  disabled={analysisGenerating}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleGenerateAnalysis(false);
-                                  }}
-                                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline disabled:opacity-60"
-                                >
-                                  {analysisGenerating && (
-                                    <Loader2 className="h-3 w-3 animate-spin" />
-                                  )}
-                                  <span>一键生成整篇精析解锁</span>
-                                </button>
+                                <span>本题暂无内置题干译文，可先自行翻译后核对原文。</span>
                               </div>
                             ))}
                         </div>
@@ -1495,21 +1348,8 @@ export function TokenReader({
                             ) : (
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="text-amber-900/85">
-                                  暂无定位提示数据，生成本篇精析后可获取段落区间与关键词。
+                                  暂无段落区间与关键词提示，可结合题干与原文自行定位。
                                 </span>
-                                {!analysis && (
-                                  <button
-                                    type="button"
-                                    disabled={analysisGenerating || !llmConfigured}
-                                    onClick={() => handleGenerateAnalysis(false)}
-                                    className="inline-flex items-center gap-1 rounded-md bg-amber-600 px-2 py-0.5 text-[11px] font-semibold text-white hover:bg-amber-700 disabled:opacity-55"
-                                  >
-                                    {analysisGenerating && (
-                                      <Loader2 className="h-3 w-3 animate-spin" />
-                                    )}
-                                    <span>生成精析</span>
-                                  </button>
-                                )}
                               </div>
                             )}
                           </div>
@@ -1666,21 +1506,7 @@ export function TokenReader({
                                         onClick={(e) => e.stopPropagation()}
                                         className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[var(--ink-muted)]"
                                       >
-                                        <span>暂无此句译文，</span>
-                                        <button
-                                          type="button"
-                                          disabled={analysisGenerating}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleGenerateAnalysis(false);
-                                          }}
-                                          className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline disabled:opacity-60"
-                                        >
-                                          {analysisGenerating && (
-                                            <Loader2 className="h-3 w-3 animate-spin" />
-                                          )}
-                                          <span>一键生成整篇精析解锁</span>
-                                        </button>
+                                        <span>本选项暂无内置译文，可先在原文中定位其出处。</span>
                                       </span>
                                     ))}
                                 </div>
@@ -1909,11 +1735,6 @@ export function TokenReader({
                           onLocateAndDissect={handleLocateAndDissect}
                           onLocateParagraph={handleLocateParagraph}
                           onPinSentence={handlePinSentence}
-                          onGenerateAnalysis={() =>
-                            handleGenerateAnalysis(false)
-                          }
-                          analysisGenerating={analysisGenerating}
-                          llmConfigured={llmConfigured}
                           compact
                         />
                       </div>

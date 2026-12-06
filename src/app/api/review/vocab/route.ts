@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
 import { ensureDbReady } from "@/lib/db";
 import { vocabEntries } from "@/lib/db/schema";
 import { normalizeWord } from "@/lib/dict/service";
@@ -15,6 +16,7 @@ const CreateVocabSchema = z.object({
   contextSentence: z.string().default(""),
   paperId: z.string().optional(),
   unitId: z.string().optional(),
+  sentenceId: z.string().optional(),
   note: z.string().default(""),
 });
 
@@ -26,28 +28,37 @@ const PatchVocabSchema = z.object({
   rating: z.enum(["again", "hard", "good", "easy"]).optional(),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
+  const session = await resolveGuestSession(req);
   const db = await ensureDbReady();
   const rows = await db
     .select()
     .from(vocabEntries)
+    .where(eq(vocabEntries.userId, session.userId))
     .orderBy(desc(vocabEntries.updatedAt));
-  return NextResponse.json({ items: rows });
+  return applyGuestCookie(NextResponse.json({ items: rows }), session);
 }
 
 export async function POST(req: Request) {
+  const session = await resolveGuestSession(req);
   const body = await req.json().catch(() => null);
   const parsed = CreateVocabSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Invalid vocab payload", details: parsed.error.issues },
-      { status: 400 }
+    return applyGuestCookie(
+      NextResponse.json(
+        { error: "Invalid vocab payload", details: parsed.error.issues },
+        { status: 400 }
+      ),
+      session
     );
   }
 
   const normalized = normalizeWord(parsed.data.word);
   if (!normalized) {
-    return NextResponse.json({ error: "Invalid English word" }, { status: 400 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Invalid English word" }, { status: 400 }),
+      session
+    );
   }
 
   const db = await ensureDbReady();
@@ -56,25 +67,29 @@ export async function POST(req: Request) {
   await db
     .insert(vocabEntries)
     .values({
+      userId: session.userId,
       word: normalized,
       phonetic: parsed.data.phonetic,
       meaning: parsed.data.meaning,
       contextSentence: parsed.data.contextSentence,
       paperId: parsed.data.paperId ?? null,
       unitId: parsed.data.unitId ?? null,
+      sentenceId: parsed.data.sentenceId ?? null,
       note: parsed.data.note,
       mastered: 0,
       createdAt: now,
       updatedAt: now,
     })
     .onConflictDoUpdate({
-      target: vocabEntries.word,
+      target: [vocabEntries.userId, vocabEntries.word],
       set: {
         phonetic: parsed.data.phonetic || undefined,
         meaning: parsed.data.meaning,
         contextSentence: parsed.data.contextSentence || undefined,
         paperId: parsed.data.paperId ?? undefined,
         unitId: parsed.data.unitId ?? undefined,
+        sentenceId: parsed.data.sentenceId ?? undefined,
+        mastered: 0,
         updatedAt: now,
       },
     });
@@ -82,28 +97,48 @@ export async function POST(req: Request) {
   const saved = await db
     .select()
     .from(vocabEntries)
-    .where(eq(vocabEntries.word, normalized))
+    .where(
+      and(
+        eq(vocabEntries.userId, session.userId),
+        eq(vocabEntries.word, normalized)
+      )
+    )
     .limit(1);
 
-  return NextResponse.json({ item: saved[0] ?? null }, { status: 201 });
+  return applyGuestCookie(
+    NextResponse.json({ item: saved[0] ?? null }, { status: 201 }),
+    session
+  );
 }
 
 export async function PATCH(req: Request) {
+  const session = await resolveGuestSession(req);
   const body = await req.json().catch(() => null);
   const parsed = PatchVocabSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Invalid payload" }, { status: 400 }),
+      session
+    );
   }
 
   const db = await ensureDbReady();
   const existing = await db
     .select()
     .from(vocabEntries)
-    .where(eq(vocabEntries.id, parsed.data.id))
+    .where(
+      and(
+        eq(vocabEntries.id, parsed.data.id),
+        eq(vocabEntries.userId, session.userId)
+      )
+    )
     .limit(1);
 
   if (existing.length === 0) {
-    return NextResponse.json({ error: "Vocab entry not found" }, { status: 404 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Vocab entry not found" }, { status: 404 }),
+      session
+    );
   }
 
   const now = new Date();
@@ -127,24 +162,42 @@ export async function PATCH(req: Request) {
   await db
     .update(vocabEntries)
     .set(updates)
-    .where(eq(vocabEntries.id, parsed.data.id));
+    .where(
+      and(
+        eq(vocabEntries.id, parsed.data.id),
+        eq(vocabEntries.userId, session.userId)
+      )
+    );
 
   const updated = await db
     .select()
     .from(vocabEntries)
-    .where(eq(vocabEntries.id, parsed.data.id))
+    .where(
+      and(
+        eq(vocabEntries.id, parsed.data.id),
+        eq(vocabEntries.userId, session.userId)
+      )
+    )
     .limit(1);
 
-  return NextResponse.json({ item: updated[0] });
+  return applyGuestCookie(NextResponse.json({ item: updated[0] }), session);
 }
 
 export async function DELETE(req: Request) {
+  const session = await resolveGuestSession(req);
   const url = new URL(req.url);
   const id = Number(url.searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Invalid id" }, { status: 400 }),
+      session
+    );
   }
   const db = await ensureDbReady();
-  await db.delete(vocabEntries).where(eq(vocabEntries.id, id));
-  return NextResponse.json({ ok: true });
+  await db
+    .delete(vocabEntries)
+    .where(
+      and(eq(vocabEntries.id, id), eq(vocabEntries.userId, session.userId))
+    );
+  return applyGuestCookie(NextResponse.json({ ok: true }), session);
 }
