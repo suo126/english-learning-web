@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2025-12-1",
+  "contentHash": "35efb9c5c26802d0",
+  "updatedAt": "2026-12-06",
+  "questions": {
+    "q1": {
+      "summary": "报道指出这只黑猫被发现蜷缩在男子大卫·金汽车的引擎盖下方，并未在邻居家车内或校门口，对应选项 C。",
+      "steps": [
+        "审题抓地点关键词：Where was the black cat found? 询问黑猫被发现的具体位置。",
+        "听音定位细节句：The black cat was found curled up under the engine cover of David King's car.",
+        "同义替换锁定答案：under the engine cover of David King's car 对应 Under the engine cover of a man's car，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：慈善机构负责后续救援，并非发现黑猫的地点。",
+        "B": "张冠李戴：猫属于邻居，但发现地点是大卫·金的车引擎盖下。",
+        "C": "正确：精准对应原文中黑猫被发现于男子汽车引擎盖下的描述。",
+        "D": "偷换概念：肯特郡的学校是送孙子上学地点，非发现猫的位置。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q2": {
+      "summary": "报道结尾提到经过英国猫咪保护慈善机构救援后，这只四岁的猫最终与主人（金先生的邻居）团聚，对应选项 A。",
+      "steps": [
+        "审题锁定结尾信息：What do we learn about the cat at the end of the news report? 关注报道结尾猫的结局。",
+        "听音定位末句原话：Following a rescue by UK charity Cats Protection, the four-year-old cat was later reunited with its owner.",
+        "原词复现锁定答案：reunited with its owner 与选项 A 的 got reunited with its owner 完全一致，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确指出黑猫获救后最终与主人（邻居）团聚。",
+        "B": "无中生有：原文只说猫受惊吓卡住，未提及救援过程中受伤。",
+        "C": "无中生有：报道未提及猫成为金先生孙子的宠物，猫已归还邻居。",
+        "D": "偷换概念：英国慈善机构只是实施了救援，并未长期收养该猫。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q3": {
+      "summary": "报道开篇说明不到一个月后，特奥会春季运动会将时隔五年重返费耶特维尔举行，对应选项 C。",
+      "steps": [
+        "审题抓时间与地点：What will Fayetteville witness in less than a month? 关注不到一个月后该地发生的事件。",
+        "听音定位导语首句：In less than a month, the Special Olympics Spring Games will make a return to Fayetteville.",
+        "同义转换锁定答案：Special Olympics Spring Games will make a return 对应特奥会春季运动会开幕，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：卫理公会大学是比赛举办地，原文未提百年校庆。",
+        "B": "偷换概念：原文说时隔五年再次举办体育赛事，并非政治活动。",
+        "C": "正确：精准对应不到一个月后特奥会春季运动会回归费耶特维尔。",
+        "D": "无中生有：报道说的是特奥会运动员参赛，非奥运金牌得主重聚。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q4": {
+      "summary": "赛事组织者本杰明·科瓦尔奇克表示，看到有特殊需求的运动员在比赛中取得胜利很有意义，对应选项 B。",
+      "steps": [
+        "审题抓人名与评价词：What did Benjamin Kowalczyk say is rewarding to see? 定位 rewarding 后的内容。",
+        "听音定位细节句：Kowalczyk said it's rewarding to see athletes with special needs triumph in the Games.",
+        "原词复现锁定答案：athletes with special needs triumph in the Games 与选项 B 完全一致，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换对象：访问官网报名是组织者对志愿者的鼓励，非该评价。",
+        "B": "正确：原文明确指出看到特殊需求运动员在赛事中获胜很值得。",
+        "C": "无中生有：原文未提及组织者投入时间精力这一表述。",
+        "D": "偷换概念：现场设有儿童趣味帐篷，但未说这是最有意义的事。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q5": {
+      "summary": "报道指出一家德国超市在与瑞士巧克力制造商的版权官司败诉后，被勒令销毁其仿制巧克力兔，对应选项 A。",
+      "steps": [
+        "审题抓主体与动作：What has the German supermarket been ordered to do? 关注德国超市收到的法院命令。",
+        "听音定位判决句：A German supermarket has been ordered to destroy its chocolate rabbits... all the imitation rabbits be destroyed.",
+        "原词复现锁定答案：destroy its imitation chocolate rabbits 与选项 A 完全吻合，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确指出德国超市被法院勒令销毁所有仿制巧克力兔。",
+        "B": "无中生有：法院命令直接销毁仿制兔子，未要求更换商品包装。",
+        "C": "无中生有：报道未提及德国超市需向瑞士厂商赔偿经济损失。",
+        "D": "偷换概念：商事法院去年曾判超市胜诉，并非命令其现在去辩护。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q6": {
+      "summary": "瑞士最高法院建议这些涉案巧克力不必浪费，可以融化后重新用于制作其他产品，对应选项 D。",
+      "steps": [
+        "审题抓建议与对象：What did Switzerland's highest court suggest about the chocolate in question? 关注法院对涉案巧克力的建议。",
+        "听音定位建议句：suggested the chocolate needn't be wasted. It could be melted for use in other products.",
+        "同义替换锁定答案：melted for use in other products 对应 reused in other products，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：法院勒令销毁仿制产品，不允许超市重新包装出售。",
+        "B": "无中生有：原文只说融化用于其他产品，未提重塑成其他动物造型。",
+        "C": "无中生有：原文提议融化再利用以避免浪费，而非低价转售。",
+        "D": "正确：精准对应原文中巧克力可融化后用于其他产品的建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q7": {
+      "summary": "瑞士最高法院推翻商事法院裁决的原因在于两款产品虽有差异，但仍可能造成消费者混淆，对应选项 D。",
+      "steps": [
+        "审题抓原因提问：Why did Switzerland's highest court overturn the commercial court's ruling? 询问推翻原判的原因。",
+        "听音定位法院理由：even though there are some differences between the two products, there was still the possibility of confusion for consumers.",
+        "同义替换锁定答案：possibility of confusion for consumers 对应 prevent consumers' possible confusion，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：最高法院推翻了此前偏袒德国超市的商事法院裁决。",
+        "B": "偷换概念：裁决旨在保护瑞士制造商版权，而非泛指巧克力零售商。",
+        "C": "无中生有：原文未提及推翻裁决是为了促进整个巧克力行业发展。",
+        "D": "正确：精准对应两款包装相似仍可能导致消费者混淆的判决理由。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q8": {
+      "summary": "对话开头男士请求女士把那边那本包含冬季豆子沙拉食谱的书递给他，对应选项 C。",
+      "steps": [
+        "审题抓请求动作：What does the man request the woman to do? 关注对话开篇男士的请求。",
+        "听音定位首句原话：Can you please hand me that book over there?",
+        "同义替换锁定答案：hand me that book 同义替换为 Pass a book to him，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：男士请求把书递过来，并非要求女士归还手册。",
+        "B": "张冠李戴：准备素菜是男士自己为招待客人要做的事，非请求女士。",
+        "C": "正确：精准对应男士请女士递过来那本书的开篇请求。",
+        "D": "无中生有：男士只提到妹妹男友要来吃晚饭，未请女士去见他。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q9": {
+      "summary": "女士听到妹妹男友只吃蔬菜不吃肉后，认为这听起来不太像均衡的饮食，对应选项 A。",
+      "steps": [
+        "审题抓评价对象：What does the woman say about eating vegetables only? 定位女士对纯吃素的看法。",
+        "听音定位女士回应：He only eats vegetables, no meat? That doesn't sound like a very balanced diet.",
+        "同义替换锁定答案：doesn't sound like a very balanced diet 对应 doesn't seem to be a balanced diet，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应女士评价纯吃素听起来不像均衡饮食的原话。",
+        "B": "偷换概念：女士只是发问如何获取足够蛋白质，未断言会减少摄入。",
+        "C": "偷换概念：女士询问他怎么强健肌肉，并未说吃素会伤害肌肉。",
+        "D": "无中生有：女士后续说素食听起来有点难，未说对自己不切实际。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q10": {
+      "summary": "男士说明妹妹男友是一名动物保护主义者及当地动物权利组织发言人，吃素是为保护动物权利，对应选项 B。",
+      "steps": [
+        "审题抓原因提问：Why does the boyfriend of the man's sister choose to be a vegetarian? 询问吃素原因。",
+        "听音定位关键身份：He's an animal activist... He's the spokesperson for his local animal rights group.",
+        "归纳推理锁定答案：身为动物权利保护者并同情动物，吃素是为了保护动物权利，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "干扰项排除：健康状况是女士猜测的三个选项之一，男士并未肯定。",
+        "B": "正确：原文指出他是动物保护主义者及动物权利组织发言人。",
+        "C": "干扰项排除：生活方式只是女士提出的猜测之一，并非实际原因。",
+        "D": "干扰项排除：宗教信仰同样是女士的猜测，男士明确给出其他原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q11": {
+      "summary": "对话末尾女士表示需要动物园来了解动物且自己无法放弃吃热狗，男士对此明确表示赞同，对应选项 B。",
+      "steps": [
+        "审题抓结尾共识：On what point does the man agree with the woman at the end of the conversation? 关注对话末尾男士赞同的观点。",
+        "听音定位双方对话：without them it just wouldn't be feasible to learn about animals... give up a good hot dog... Honestly, I agree.",
+        "归纳概括锁定答案：动物园的必要性以及无法放弃吃肉（热狗）概括为 necessity of having zoos and eating meat，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：海洋公园海豚受折磨是妹妹男友写信抗议的观点，非女士观点。",
+        "B": "正确：准确概括女士认为需要动物园认识动物且离不开热狗的观点。",
+        "C": "偷换概念：男士评价男友的说法听起来有点阴郁，并非指动物园环境。",
+        "D": "无中生有：对话末尾未提及加入动物权利组织的紧迫性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q12": {
+      "summary": "对话开头男士明确提到昨晚航空旅行电视节目中关于克服时差的部分很有趣，对应选项 A。",
+      "steps": [
+        "审题抓评价词：What part of the TV program does the man say was interesting? 定位 interesting 对应的节目片段。",
+        "听音定位开篇原话：The part about overcoming jetlag was interesting.",
+        "同义替换锁定答案：overcoming jetlag 同义替换为 getting over jetlag，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应男士原话中关于克服时差反应部分很有趣的表述。",
+        "B": "偷换概念：女士提到过去读过相关文章，节目并未讲过去的航空旅行。",
+        "C": "以偏概全：不吃东西只是专家建议的细节之一，男士感到惊讶而非有趣。",
+        "D": "以偏概全：避免在飞机上睡觉同样只是专家的具体建议，非总体评价。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q13": {
+      "summary": "男士表示节目中的专家引用了研究来支持其建议，因此下次长途飞行时他打算尝试照做，对应选项 D。",
+      "steps": [
+        "审题抓时间状语：What does the man say he will do next time he flies a long distance? 关注男士下次长途飞行的打算。",
+        "听音定位计划句：so I guess I'll give it a try next time I fly a long distance.",
+        "同义替换锁定答案：give it a try 结合前文 her recommendations 对应尝试遵循节目专家的建议，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：在飞机上打盹是女士过去读到的文章观点，专家建议相反。",
+        "B": "张冠李戴：按时吃饭同样是旧文章的建议，专家建议全程不进食。",
+        "C": "无中生有：男士未提及要专注阅读专家推荐的文章。",
+        "D": "正确：精准对应男士打算下次长途飞行时尝试专家建议的决定。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q14": {
+      "summary": "女士表示自己仍然能很好地适应不同时区，不受时差问题的困扰，因此觉得自己很幸运，对应选项 C。",
+      "steps": [
+        "审题抓情感词：Why does the woman think she is lucky? 定位女士说 lucky 时的原因。",
+        "听音定位原因从句：so I guess I'm lucky that I can still adjust to different time zones well.",
+        "同义替换锁定答案：adjust to different time zones well 意为无需担心时差问题，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：女士紧接着说明自己害怕坐飞机，飞行全程都很紧张。",
+        "B": "无中生有：女士提到全家度假坐车或火车，未说有很多时间度假。",
+        "C": "正确：精准对应女士仍能很好适应不同时区、不愁时差的描述。",
+        "D": "无中生有：对话未提及女士在旅行途中受到良好待遇。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q15": {
+      "summary": "女士纠正男士的数据，指出实际上有四分之一（即 25%）的人害怕坐飞机，问题普遍且值得关注，对应选项 D。",
+      "steps": [
+        "审题抓原因与对象：Why does the woman think the problem of being afraid to fly deserves attention? 关注女士在结尾的总结。",
+        "听音定位末句原话：Actually, it was a quarter of people, so the problem really is widespread and deserves attention.",
+        "同义替换锁定答案：a quarter of people 换算为 twenty-five percent of people，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话未提及飞行恐惧症给航空公司造成重大经济损失。",
+        "B": "无中生有：原文未比较飞行恐惧对女性和男性旅客的影响程度。",
+        "C": "无中生有：女士只说节目片段太简短，未说长期被许多专家忽视。",
+        "D": "正确：精准对应女士提到的四分之一人群受恐飞问题困扰的事实。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q16": {
+      "summary": "说话者开篇及结尾反复强调，进入用户体验设计领域没有任何东西能替代实战经验，对应选项 B。",
+      "steps": [
+        "审题抓核心问题：What does the speaker think is the best way to get started in user experience design? 询问入门最佳途径。",
+        "听音定位首句及复现句：my response is always that nothing can substitute real-world experience.",
+        "同义替换锁定答案：nothing can substitute real-world experience 对应 Obtaining real-world experience，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文提到在团队中担任能学习成长的角色，未提向资深设计师学习。",
+        "B": "正确：精准对应说话者两次强调没有任何事物能替代实战经验的观点。",
+        "C": "与原文相反：原文明确指出六个月训练营更学不到实际工作所需的应变力。",
+        "D": "偷换概念：原文说高等教育无法让你应对客户工作中的实际挑战，非提前预判。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q17": {
+      "summary": "说话者明确指出要想在工作中高效胜任，需要具备适应能力（adaptability），对应选项 C。",
+      "steps": [
+        "审题抓动词搭配：What does the speaker say being effective requires? 定位 requires 的宾语。",
+        "听音定位原句：Being effective requires adaptability — something you don't really learn in school.",
+        "原词复现锁定答案：requires adaptability 与选项 C 的 Adaptability 完全一致，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：核心技能可通过高等教育获得，但非此处所指高效工作所需特质。",
+        "B": "偷换概念：原文说高等教育提供部分核心技能，但教不会真正的适应能力。",
+        "C": "正确：原文原词复现指出高效胜任工作需要具备适应能力。",
+        "D": "偷换概念：原文强调的是根据项目需求调整的适应力，而非笼统的能力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q18": {
+      "summary": "说话者在篇末指出，只要清楚自己的最终目标并积极追求学习成长机会，人们可以从任何地方起步，对应选项 A。",
+      "steps": [
+        "审题抓条件状语：What can people do as long as they know their end goal and strive for it? 定位 as long as 所在主句。",
+        "听音定位末句原话：You can start anywhere as long as you know your end goal and you commit to actively pursuing opportunities.",
+        "原词复现锁定答案：You can start anywhere 与选项 A 的 Start anywhere 完全一致，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应末句中只要明确最终目标就能从任何地方起步的原话。",
+        "B": "偷换概念：面对挑战出现在前文谈论高等教育局限时，非末句条件结果。",
+        "C": "偷换概念：在团队中寻找角色是说话者个人经历，并非条件从句结论。",
+        "D": "偷换概念：原文说自己的路径并非唯一，但末句明确结论是可以从任何地方开始。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q19": {
+      "summary": "文章开篇指出校长在规划本学年工作时询问需要做出哪些改变，目的是让学生更投入学习，对应选项 B。",
+      "steps": [
+        "审题抓人物与目的：Why did the school principal ask what needed to change? 定位校长发问的目的不定式。",
+        "听音定位首句原话：our principal asked what needed to change to engage students more in their learning.",
+        "原词复现锁定答案：to engage students more in their learning 与选项 B 完全一致，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及校长此举是为了回应学生的请求。",
+        "B": "正确：精准复现开篇中校长旨在让学生更积极投入学习的目的。",
+        "C": "无中生有：原文强调从以教师为中心转向以学生为中心，非增加师生互动。",
+        "D": "偷换概念：灵活座位给予学生空间自主权，而非学业任务上的更多自由。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q20": {
+      "summary": "说话者解释在他们学校，灵活座位意味着撤掉大部分传统桌椅并引入多种不同的座位选择，对应选项 C。",
+      "steps": [
+        "审题抓校内含义：What has flexible seating meant at the speaker's school? 定位 For us, flexible seating has meant 后的内容。",
+        "听音定位细节句：For us, flexible seating has meant removing most of the traditional chairs and desks and introducing a variety of different seating options.",
+        "同义替换锁定答案：introducing a variety of different seating options 对应 Adopting a variety of different seating options，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：定义中说用可移动家具营造有吸引力的环境，而非舒适环境。",
+        "B": "偷换概念：原文说从以教师为中心转向以学生为中心，非任务型学习。",
+        "C": "正确：精准对应学校引入多样化座位选择以提升参与度的做法。",
+        "D": "与原文相反：原文说撤掉大部分传统桌椅，而不是重新排列它们。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q21": {
+      "summary": "文章结尾总结灵活座位提升了学生的空间归属感和学习参与度，对所有相关人员来说都是双赢，对应选项 A。",
+      "steps": [
+        "审题抓结果影响：What has flexible seating brought about at the speaker's school? 定位结尾总结句。",
+        "听音定位末句原话：It is a win for all concerned.",
+        "同义替换锁定答案：a win for all concerned 同义替换为 A win for all people involved，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应末句中这对所有相关方都是多赢局面的总结。",
+        "B": "与原文相反：原文指出灵活座位减少了纪律处分，而非强化纪律效果。",
+        "C": "无中生有：原文未提及灵活座位促进了学生之间的和谐关系。",
+        "D": "无中生有：文中未提到教师对学生看法发生改变。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q22": {
+      "summary": "文章开篇说明数十名英国学生周二开学第一天被遣返回家，原因是所穿鞋子不符合学校新的校服规定，对应选项 D。",
+      "steps": [
+        "审题抓时间与事件：Why were dozens of British students sent home on Tuesday? 定位首句遣返原因。",
+        "听音定位首句与政策句：Dozens of British students arriving for their first day of school on Tuesday were sent home over their shoes.",
+        "综合归纳锁定答案：因鞋子不符合更新后的校服规定被拒入校，对应选项 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：校长确认已在六月份通过电子邮件向家长通知了新规。",
+        "B": "偷换概念：学生是周二开学第一天到校，原文并未说他们迟到。",
+        "C": "无中生有：原文未提及学生以不礼貌的方式回复校长邮件。",
+        "D": "正确：精准对应学生因未穿符合校服新规的鞋子而被遣返回家。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q23": {
+      "summary": "文章指出校服的高昂价格会在生活成本压力较大的经济困难家庭中引发恐慌，对应选项 D。",
+      "steps": [
+        "审题抓动词搭配：What can the price of school uniforms spark among families in financial difficulty? 定位 spark 的宾语。",
+        "听音定位原句：The price of school uniforms can spark panic among families struggling with the high cost of living.",
+        "原词复现锁定答案：spark panic 与选项 D 的 Panic 完全一致，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文用词为恐慌（panic），并非暴乱（riots）。",
+        "B": "偷换概念：家长认为规定是不必要负担，但原文说价格引发恐慌而非愤怒。",
+        "C": "无中生有：原文未用争端（disputes）描述校服价格引发的反应。",
+        "D": "正确：原文原词复现校服价格会在困难家庭中引发恐慌（panic）。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q24": {
+      "summary": "校长哈里斯认为，加强校服方面的管理规定能够改善学生的学习成绩和行为表现，对应选项 B。",
+      "steps": [
+        "审题抓人物观点：What did the headteacher think of the school's new uniform rules? 定位校长 Harris held that 后的内容。",
+        "听音定位观点句：Harris held that strengthened rules around school uniforms improved student outcomes and behavior.",
+        "同义替换锁定答案：improved student outcomes and behavior 对应 improved student behavior and performance，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是加强校服规定（strengthened rules），而非强化纪律秩序。",
+        "B": "正确：精准对应校长认为严格校服规定能提升学生成绩与行为的观点。",
+        "C": "无中生有：原文要求穿适合职场的黑皮鞋，未提提升学校正面形象。",
+        "D": "无中生有：文章未提及该校服规定使学校在本地区显得与众不同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q25": {
+      "summary": "学生家长露辛达·梅表示，为了给孩子买符合规定的鞋，她不得不向自己的父母求助要了 65 英镑，对应选项 A。",
+      "steps": [
+        "审题抓人名与动作：What did Lucinda May have to do to buy her child the correct pair of shoes? 定位该家长的做法。",
+        "听音定位末段原话：she had to ask her parents for £65 to buy her child the correct pair of shoes.",
+        "同义替换锁定答案：ask her parents for £65 同义替换为 Turn to her parents for help，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应她不得不向父母开口要 65 英镑买鞋的经历。",
+        "B": "张冠李戴：前文提到许多家庭预算紧张，并非她的具体购鞋做法。",
+        "C": "偷换对象：她是向自己的父母求助要 65 英镑，并非向朋友借钱。",
+        "D": "偷换概念：前文提到能源账单飙升加剧困境，未说她推迟支付其他账单。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q26": {
+      "summary": "空格位于形容词性物主代词 their 之后需填名词，结合语境表示最大化做出最佳决定的机会，对应选项 C。",
+      "steps": [
+        "词性判断与搭配：空格前为 their，后为 of making，需填名词构成 maximize one's chance of doing 搭配。",
+        "原文定位句：They believe this will maximize their chance of making the best decision.",
+        "语义核对：人们想要尽可能多的选择，是为了增大做出最佳决定的可能性，C 项 chance（机会）最契合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q27": {
+      "summary": "空格前有不定冠词 a 且后接 from all of these choices，需填单数可数名词表示做出选择，对应选项 N。",
+      "steps": [
+        "词性判断与结构：空格位于不定冠词 a 之后，需填单数可数名词作 making 的宾语。",
+        "原文定位句：when it comes to actually making a selection from all of these choices.",
+        "语义与排除：备选名词中 selection（选择）与 from all of these choices 搭配自然，排除 case、chance、range。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q28": {
+      "summary": "空格位于系动词 become 后描述人的心理状态，需填形容词表示面对过多选项时变得困惑，对应选项 D。",
+      "steps": [
+        "词性判断：空格位于系动词 become 之后，与 avoid 并列说明人们的反应，需填形容词作表语。",
+        "原文定位句：people can become confused and avoid making a decision altogether.",
+        "语义辨析：选项过多使人陷入困惑从而回避决定，D 项 confused（困惑的）修饰人最恰当。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q29": {
+      "summary": "空格在主语 they 后作谓语且与 in the decision 搭配，需填动词原形表示在决定中投入更多，对应选项 H。",
+      "steps": [
+        "词性判断与搭配：句子缺少谓语动词，主语为复数 they，且后接介词 in，构成 invest in 搭配。",
+        "原文定位句：when people choose from many options, they invest more in the decision.",
+        "语义排除：在众多选项中挑选需要投入更多精力，H 项 invest（投入）符合句意，排除 enter、matter、seize。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q30": {
+      "summary": "空格位于助动词 are 与介词 with 之间构成被动搭配，表示当我们面对更多选择时，对应选项 J。",
+      "steps": [
+        "词性判断与固定搭配：空格前为助动词 are，后为介词 with，需填过去分词构成 be presented with 结构。",
+        "原文定位句：when we are presented with more choices, making the right or correct decision begins to feel...",
+        "语义核对：J 项 presented 与 with 搭配表示面临或面对更多选择，与前文 choose from many options 呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q31": {
+      "summary": "空格前有比较级标志词 more 且与 more difficult 并列，需填形容词表示决定显得更加关键，对应选项 E。",
+      "steps": [
+        "词性判断：空格位于系动词 feel 和 more 之后，与 more difficult 并列，需填形容词原级。",
+        "原文定位句：making the right or correct decision begins to feel more crucial and, at the same time, more difficult to do.",
+        "语义衔接：后文提到害怕做错决定的深层恐惧，可见人们把做对决定看得愈发至关重要，E 项 crucial 恰当。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q32": {
+      "summary": "空格位于助动词 will not 之后且受程度副词 much 修饰，需填不及物动词表示在未来并不重要，对应选项 I。",
+      "steps": [
+        "词性判断：空格位于 will not 之后，后接副词 much 作状语，需填不及物动词原形。",
+        "原文定位句：many of the choices you make, such as what to have for lunch, will not matter much in the future.",
+        "语义辨析：午饭吃什么这类日常选择在未来影响不大，I 项 matter（要紧、有重大影响）符合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q33": {
+      "summary": "空格位于情态动词 can 与被动结构 be changed 之间，需填副词表示重要决定最终仍可更改，对应选项 O。",
+      "steps": [
+        "词性判断：空格位于情态动词 can 和 be changed 之间，需填副词修饰谓语动词。",
+        "原文定位句：even more important choices, like accepting a new job, can ultimately be changed.",
+        "语义排除：备选副词有 approximately 和 ultimately，此处强调即便接受新工作这类大事最终也能调整，选 O 项 ultimately。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q34": {
+      "summary": "空格位于不定式符号 to 之后且后接宾语 these situations，需填及物动词原形表示面对这些情境，对应选项 G。",
+      "steps": [
+        "词性判断与搭配：空格位于 help to 之后，后接名词短语 these situations 作宾语，需填及物动词原形。",
+        "原文定位句：It could also help to enter these situations with clear guidelines and ideas.",
+        "语义排除：剩余动词中 enter（进入、开始处理）与 situations 搭配表示带着明确准则应对选择情境，选 G 项。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q35": {
+      "summary": "空格位于定冠词 the 与 of options 之间，需填名词构成固定搭配表示一系列选项范围，对应选项 K。",
+      "steps": [
+        "词性判断与搭配：空格位于定冠词 the 之后、of options 之前，需填名词构成 the ... of options 结构。",
+        "原文定位句：ideas of what you want from the range of options, which can narrow the possible choices.",
+        "语义核对：the range of options 表示一系列可选范围，与后文缩小可能的选择范围相呼应，锁定 K 项。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q36": {
+      "summary": "题干指出越来越多数据显示修建自行车道能增加当地商业收入，与 E 段第二句高度同义复现，对应选项 E。",
+      "steps": [
+        "审题抓关键词：increasing amount of data、installing bike lanes、raises local business revenues。",
+        "回文定位 E 段：There's a rising amount of data showing that installing bike lanes... boosts the economic fortunes of a place.",
+        "同义替换核对：rising amount of data 对应 increasing amount of data，boosts the economic fortunes 对应 raises revenues，锁定 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q37": {
+      "summary": "题干提到杂志撰稿人认为部分小企业主抵制自行车道源于文化因素，与 K 段首句观点完全一致，对应选项 K。",
+      "steps": [
+        "审题抓关键词：magazine writer、small business owners' resistance、cultural factors。",
+        "回文定位 K 段：For others, the pushback is cultural, says Henry Grabar, a writer for the Slate Magazine.",
+        "同义替换核对：pushback 对应 resistance，cultural 对应 cultural factors，随后段落解释小企业主习惯驾车的文化背景，锁定 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q38": {
+      "summary": "题干指出斯基尔曼大道某路段不仅销售额大幅增长还有新店开业，对应 C 段对车道建成后商业数据的描述，对应选项 C。",
+      "steps": [
+        "审题抓关键词：Skillman Ave、big increase in sales、opening of new businesses。",
+        "回文定位 C 段：businesses on Skillman saw sales rise by 12 percent... that section of road saw new businesses open.",
+        "同义替换核对：sales rise by 12 percent 对应 big increase in sales，saw new businesses open 原词复现，锁定 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q39": {
+      "summary": "题干说明人们在危机中无路可走时更可能接受改变，对应 O 段以疫情期间餐饮业开设路边户外座位的分析，对应选项 O。",
+      "steps": [
+        "审题抓关键词：no way out in crises、more likely to embrace changes。",
+        "回文定位 O 段：Crises, after all, have a way of opening people's eyes to possibilities... shop owners didn't see any way around it.",
+        "同义替换核对：didn't see any way around it 对应 have no way out，opening people's eyes to possibilities 对应 embrace changes，锁定 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q40": {
+      "summary": "题干指出一项调查显示设有自行车道与步行空间的城市设计未对当地商户造成负面影响，与 G 段首句吻合，对应选项 G。",
+      "steps": [
+        "审题抓关键词：one survey、bike lanes and pedestrian space、did not negatively impact local businesses。",
+        "回文定位 G 段：a survey of research from 23 cities found that bike lanes and pedestrian-friendly design didn't hurt local retail and food stores.",
+        "同义替换核对：pedestrian-friendly design 对应 pedestrian space，didn't hurt local retail and food stores 对应 did not negatively impact local businesses，锁定 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q41": {
+      "summary": "题干指出尽管斯基尔曼大道商业表现向好，许多店主仍坚称自行车道正在毁掉当地街区，与 D 段内容一致，对应选项 D。",
+      "steps": [
+        "审题抓关键词：Skillman Ave、many store owners insisted、destroying their area。",
+        "回文定位 D 段：only a few store owners admitted the lanes had helped. Many still insisted the lanes were killing their part of the city.",
+        "同义替换核对：killing their part of the city 对应 destroying their area，前文数据向好而店主仍不信服，锁定 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q42": {
+      "summary": "题干说明在文化战争中数据对于改变人们的想法作用不大，与 L 段末句几乎逐字同义对应，对应选项 L。",
+      "steps": [
+        "审题抓关键词：war of culture、data does not help much、changing people's minds。",
+        "回文定位 L 段：If we've learned anything about culture wars, it's that data isn't much good at changing minds.",
+        "同义替换核对：culture wars 对应 war of culture，isn't much good at changing minds 对应 does not help much in changing people's minds，锁定 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q43": {
+      "summary": "题干提到一位女店主称取消停车位改建自行车道后生意大跌且多数顾客开车前往，对应 J 段理发师的采访，对应选项 J。",
+      "steps": [
+        "审题抓关键词：businesswoman、business dropped sharply、parking space、most of her customers came by car。",
+        "回文定位 J 段：She said business fell by at least 40 percent when the city removed nearby parking... The majority of her customers drive.",
+        "同义替换核对：fell by at least 40 percent 对应 dropped sharply，The majority of her customers drive 对应 most of her customers came by car，锁定 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q44": {
+      "summary": "题干指出斯基尔曼大道当地商户主张用自行车道取代停车位会毁掉他们的生意，与 A 段抗议内容吻合，对应选项 A。",
+      "steps": [
+        "审题抓关键词：Local business owners on Skillman Ave、argued、businesses would be ruined、parking spots。",
+        "回文定位 A 段：Taking out those parking spots, as they argued at protests and in letters to the city council, would ruin stores and restaurants along Skillman.",
+        "同义替换核对：argued ... would ruin stores and restaurants 与 argued that their businesses would be ruined 完全对应，锁定 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q45": {
+      "summary": "题干说明人们可能会觉得在为骑行和步行重新设计的街道上闲逛更加惬意，与 H 段第四句同义复现，对应选项 H。",
+      "steps": [
+        "审题抓关键词：more pleasant to wander around、streets redesigned for cycling and walking。",
+        "回文定位 H 段：Plus, streets redesigned for bikes and pedestrians tend to become more pleasant places to hang around.",
+        "同义替换核对：bikes and pedestrians 对应 cycling and walking，more pleasant places to hang around 对应 more pleasant to wander around，锁定 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q46": {
+      "summary": "第一段明确指出运动或进食等行为的时间安排会显著影响人体健康，对应选项 A。",
+      "steps": [
+        "审题抓关键词：timing of our behaviors，定位首段谈论行为时间安排的句子。",
+        "回文定位第一段：the timing of behaviors like exercise or food intake can significantly influence your health.",
+        "同义替换锁定答案：significantly influence your health 同义替换为 has a considerable impact on our health，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出行为时间会显著影响健康，与 considerable impact 同义。",
+        "B": "因果倒置：是 24 小时昼夜节律支配人体机能，而非行为时间限制我们。",
+        "C": "偷换概念：原文说人体机能本身遵循昼夜节律，未说行为时间要求如此。",
+        "D": "过度夸大：原文仅称行为时间显著影响健康，未说是所有机能的关键。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q47": {
+      "summary": "第二段说明药物所作用的特定蛋白质在 24 小时昼夜周期内对药物的反应会发生变化，对应选项 C。",
+      "steps": [
+        "审题抓核心名词：proteins in our body，定位第二段提及蛋白质与药物反应的句子。",
+        "回文定位第二段：the specific proteins a drug is designed to modify can react differently to the medicine over the course of a 24-hour time period.",
+        "同义替换锁定答案：react differently ... over the course of a 24-hour time period 对应 reaction to medicines changes during the day-night cycle，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "主被动颠倒：原文是药物旨在调节特定蛋白质，而非蛋白质调节药效。",
+        "B": "张冠李戴：减少副作用是按特定时间服药的效果，而非蛋白质本身的作用。",
+        "C": "正确：精准对应特定蛋白质在 24 小时周期内对药物反应不同的描述。",
+        "D": "偷换概念：原文未提及蛋白质自身的设计决定其对药物的反应差异。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q48": {
+      "summary": "第三段开篇指出医生在给患者开药时很少考虑最佳服药时间以发挥最大药效，对应选项 A。",
+      "steps": [
+        "审题抓场景关键词：doctors、prescribing medicine，定位第三段首句。",
+        "回文定位第三段：When doctors prescribe medicine for people, they rarely consider the best time to take it.",
+        "同义替换锁定答案：rarely consider the best time to take it 同义替换为 give little thought to the time of taking it，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：rarely consider the best time 与 give little thought to the time 高度同义。",
+        "B": "偷换概念：原文说医生很少考虑最佳服药时间，而非哪种药更适合哪位患者。",
+        "C": "无中生有：第三段未提及医生会告知患者 24 小时内可能出现的副作用。",
+        "D": "偷换概念：早晚服药是为保证依从性，并非要求遵照制药商的说明书。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q49": {
+      "summary": "第三段末句说明医生指导患者在早晚服药主要是为了确保患者按嘱咐坚持服药，对应选项 B。",
+      "steps": [
+        "审题抓时间与目的：Why、in the morning or in the evening，定位第三段末句。",
+        "回文定位第三段：patients are directed to take most drugs during the morning or evening primarily to ensure compliance.",
+        "同义替换锁定答案：ensure compliance（确保依从性）同义替换为 ensure they take the drugs as instructed，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "形近词干扰：原文是 compliance（依从性），并非 complaints（抱怨、投诉）。",
+        "B": "正确：ensure compliance 意为确保患者遵医嘱按时服药，与选项完全一致。",
+        "C": "无中生有：前文刚指出多数药物尚未做过昼夜周期差异研究，非遵照新研究。",
+        "D": "与原文相反：医生并未考虑最佳药效时间，早晚服药仅图方便患者坚持。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q50": {
+      "summary": "文章末段开头指出需要开展更多研究以确定针对不同疾病的最佳给药治疗时间，对应选项 C。",
+      "steps": [
+        "审题抓位置提示：near the end of the passage，定位文章最后一段首句。",
+        "回文定位第六段：More research is needed to determine the best times to administer treatments for different diseases.",
+        "同义替换锁定答案：More research is needed 对应 Conducting more studies，determine the best times 对应 find out the best timing，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：作者认为考虑服药时间能提高疗效，但末段首句直接建议开展更多研究。",
+        "B": "无中生有：原文只说考虑给药时间能使治疗更有效，未提及让治疗变得不那么复杂。",
+        "C": "正确：精准对应末段首句开展更多研究以确定不同疾病最佳治疗时间的呼吁。",
+        "D": "偷换概念：研究目的是确定最佳给药时间，而非寻找治疗疾病最有效的药物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q51": {
+      "summary": "首段指出经济学教授继续工作是出于个人意愿，而理发师则是因为需要钱，两人原因不同，对应选项 A。",
+      "steps": [
+        "审题抓人物对比：economics professor and her hairdresser，定位文章第一段。",
+        "回文定位第一段：she plans to continue working because she wants to. The hairdresser agreed but for a different reason: She needs the money.",
+        "同义替换锁定答案：agreed but for a different reason 对应 differ in their reasons for continuing to work，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：教授出于兴趣意愿继续工作，理发师为生计所需，两人原因截然不同。",
+        "B": "偷换概念：第二段才提到美国七十多岁仍在工作的人增多，首段未说两人如此。",
+        "C": "与原文相反：理发师继续工作是因为需要钱，并非对当前财务状况感到满意。",
+        "D": "与原文相反：两人对继续工作持一致态度（agreed），只是背后的原因不同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q52": {
+      "summary": "第三段指出实际工资多年来增长缓慢等财务因素是人们推迟退休的原因之一，对应选项 C。",
+      "steps": [
+        "审题抓因果关系：reason for people to delay retirement，定位第三段列举原因的句子。",
+        "回文定位第三段：a combination of financial considerations such as years of slow rise in real wages... are some of the reasons people delay retirement.",
+        "同义替换锁定答案：years of slow rise in real wages（实际工资多年增长缓慢）对应选项 C 中按购买力衡量的工资增速放缓，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说体力劳动强度较低的岗位增加，并非智力挑战更少的工作。",
+        "B": "偷换概念：原文提到私营部门逐渐取消传统养老金，未说适合老人的岗位增多。",
+        "C": "正确：real wages 即剔除通胀后的实际购买力工资，slow rise 对应增速放缓。",
+        "D": "偷换概念：原文是私营部门不再提供传统养老金，而非职场人士觉得难以依赖。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q53": {
+      "summary": "第五段数据显示本科学历者七十多岁仍在工作的比例接近 20%，高于大专和高中及以下学历者，即学历越高越可能推迟退休，对应选项 D。",
+      "steps": [
+        "审题抓趋势特征：general trend in people delaying retirement，定位第五段按受教育程度划分的数据。",
+        "回文定位第五段：bachelor's degrees... nearly 20%... high school degree or less... around 10%, while those with some college education were in the middle at around 15%.",
+        "归纳比较锁定答案：受教育程度从高中及以下、大学肄业到本科学历，延迟退休比例依次从 10%、15% 升至 20%，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：第五段按受教育程度对比延迟退休比例，并未按收入高低比较。",
+        "B": "以偏概全：第六段仅提及高学历专业人士更享受工作，并非全文总结的总体趋势。",
+        "C": "偷换概念：第六段只说男性辞职后更易感到孤独，未比较男女延迟退休的比例。",
+        "D": "正确：数据表明本科学历延迟退休比例最高、高中及以下最低，学历与比例正相关。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q54": {
+      "summary": "第六段经济学家贝利指出，许多受过大学教育的劳动者选择继续工作更多是出于社交益处而非经济原因，对应选项 B。",
+      "steps": [
+        "审题抓群体与主因：chief reason、college-educated workers、economist，定位第六段第二句。",
+        "回文定位第六段：many college-educated workers are choosing to stay in the labor force more for social benefits than for financial reasons.",
+        "同义替换锁定答案：more for social benefits（更多为了社交益处）同义替换为 Staying connected socially，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文明确表示高学历者继续工作更多出于社交益处，而非经济原因。",
+        "B": "正确：for social benefits 与前文避免脱离职场后的孤独感均指向保持社交联系。",
+        "C": "偷换概念：下文只说他们从事专业工作更享受工作本身，未说为做出更多专业贡献。",
+        "D": "无中生有：原文未提及为了增加社会保障金而推迟退休。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q55": {
+      "summary": "末段指出从事体力劳动的工人可能更盼望退休，即便继续工作也多半是出于经济原因，对应选项 D。",
+      "steps": [
+        "审题抓群体关键词：people doing manual work，定位末段提及 physical jobs 的句子。",
+        "回文定位第七段：Workers in more physical jobs, meanwhile, may be more likely to look forward to retiring.",
+        "同义替换锁定答案：physical jobs 对应 manual work，more likely to look forward to retiring 对应 tend to anticipate retirement，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文仅说他们更盼望退休，未提及迫切享受退休后的生活。",
+        "B": "过度推断：原文只说留下继续工作的人多出于经济原因，并非所有人都有财务困难。",
+        "C": "偷换概念：上段说专业人士更享受工作，但未直接断言体力劳动者普遍讨厌工作。",
+        "D": "正确：look forward to retiring（盼望退休）与 anticipate retirement 完全同义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    }
+  }
+}
