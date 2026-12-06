@@ -14,9 +14,13 @@ import {
   Search,
   X,
 } from "lucide-react";
-import type { PaperSummary } from "@/lib/papers/loader";
+import type {
+  MissingPaperPart,
+  PaperCompleteness,
+  PaperManifestEntry,
+} from "@/lib/papers/types";
 
-export interface PaperProgressMeta {
+interface PaperProgressMeta {
   attemptCount: number;
   latestCorrect: number;
   latestTotal: number;
@@ -24,10 +28,24 @@ export interface PaperProgressMeta {
   unresolvedWrongs: number;
 }
 
+interface PaperStatsResponse {
+  papers: Array<{
+    id: string;
+    stats: {
+      attemptCount: number;
+      bestScore: number | null;
+      unresolvedWrong: number;
+      latestAttempt: {
+        objectiveCorrect: number;
+        objectiveTotal: number;
+        estimatedScore: number | null;
+      } | null;
+    };
+  }>;
+}
+
 interface PaperLibraryClientProps {
-  papers: PaperSummary[];
-  progressByPaper: Record<string, PaperProgressMeta>;
-  totalAttempts: number;
+  papers: PaperManifestEntry[];
 }
 
 const DIFFICULTY_LABEL: Record<string, { text: string; cls: string }> = {
@@ -42,20 +60,69 @@ const DIFFICULTY_LABEL: Record<string, { text: string; cls: string }> = {
   hard: { text: "偏难", cls: "bg-rose-50 text-rose-700 border-rose-200" },
 };
 
+const COMPLETENESS_BADGE: Record<
+  PaperCompleteness,
+  { text: string; cls: string; hint: string }
+> = {
+  full: {
+    text: "完整卷",
+    cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    hint: "听力、阅读、写作、翻译齐全",
+  },
+  no_audio: {
+    text: "无音频",
+    cls: "bg-amber-50 text-amber-800 border-amber-200",
+    hint: "本卷暂无音频，可做阅读/写作/翻译",
+  },
+  partial_audio: {
+    text: "部分缺音频",
+    cls: "bg-amber-50 text-amber-800 border-amber-200",
+    hint: "部分听力暂无音频",
+  },
+  reading_only: {
+    text: "仅阅读 30 题",
+    cls: "bg-sky-50 text-sky-800 border-sky-200",
+    hint: "本卷无听力，只能测阅读（约 40 分钟）",
+  },
+  no_writing: {
+    text: "缺写作/翻译",
+    cls: "bg-violet-50 text-violet-700 border-violet-200",
+    hint: "部分主观题暂缺",
+  },
+  skeleton: {
+    text: "内容待补",
+    cls: "bg-rose-50 text-rose-700 border-rose-200",
+    hint: "本卷内容尚不完整",
+  },
+};
+
+const MISSING_PART_LABEL: Record<MissingPaperPart, string> = {
+  listening: "无听力",
+  audio: "无音频",
+  writing: "缺写作",
+  translation: "缺翻译",
+};
+
 const INITIAL_VISIBLE_COUNT = 12;
 
-export function PaperLibraryClient({
-  papers,
-  progressByPaper,
-  totalAttempts,
-}: PaperLibraryClientProps) {
+type LibraryFilter =
+  | "all"
+  | "full"
+  | "with_audio"
+  | "reading_only"
+  | "incomplete"
+  | "practiced";
+
+export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const [query, setQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("all");
-  const [selectedType, setSelectedType] = useState<
-    "all" | "full" | "reading_only" | "practiced"
-  >("all");
+  const [selectedType, setSelectedType] = useState<LibraryFilter>("all");
   const [showAll, setShowAll] = useState(false);
   const [lastPaperId, setLastPaperId] = useState<string | null>(null);
+  const [progressByPaper, setProgressByPaper] = useState<
+    Record<string, PaperProgressMeta>
+  >({});
+  const [totalAttempts, setTotalAttempts] = useState<number | null>(null);
 
   useEffect(() => {
     try {
@@ -66,12 +133,44 @@ export function PaperLibraryClient({
     }
   }, []);
 
+  // Personal progress lives behind the guest cookie, so it is fetched after the
+  // static page paints instead of being read from the database during render.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/papers", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: PaperStatsResponse | null) => {
+        if (!alive || !data?.papers) return;
+        const next: Record<string, PaperProgressMeta> = {};
+        let attempts = 0;
+        for (const item of data.papers) {
+          attempts += item.stats.attemptCount;
+          if (item.stats.attemptCount > 0 || item.stats.unresolvedWrong > 0) {
+            next[item.id] = {
+              attemptCount: item.stats.attemptCount,
+              latestCorrect: item.stats.latestAttempt?.objectiveCorrect ?? 0,
+              latestTotal: item.stats.latestAttempt?.objectiveTotal ?? 0,
+              latestEstimatedScore:
+                item.stats.latestAttempt?.estimatedScore ?? null,
+              unresolvedWrongs: item.stats.unresolvedWrong,
+            };
+          }
+        }
+        setProgressByPaper(next);
+        setTotalAttempts(attempts);
+      })
+      .catch(() => {
+        // progress badges stay empty when the API is unreachable
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const availableYears = useMemo(() => {
     const years = Array.from(
       new Set(
-        papers
-          .filter((p) => p.id !== "sample-cet4")
-          .map((p) => p.year)
+        papers.filter((p) => p.id !== "sample-cet4").map((p) => p.year)
       )
     ).sort((a, b) => b - a);
     return years;
@@ -79,14 +178,18 @@ export function PaperLibraryClient({
 
   const counts = useMemo(() => {
     let full = 0;
+    let withAudio = 0;
     let readingOnly = 0;
+    let incomplete = 0;
     let practiced = 0;
     for (const p of papers) {
-      if (p.counts.listeningQuestions > 0) full += 1;
-      else readingOnly += 1;
+      if (p.completeness === "full") full += 1;
+      if (p.audio.status === "ok") withAudio += 1;
+      if (p.counts.listeningQuestions === 0) readingOnly += 1;
+      if (p.completeness !== "full") incomplete += 1;
       if ((progressByPaper[p.id]?.attemptCount ?? 0) > 0) practiced += 1;
     }
-    return { full, readingOnly, practiced };
+    return { full, withAudio, readingOnly, incomplete, practiced };
   }, [papers, progressByPaper]);
 
   const lastPaper = useMemo(
@@ -105,10 +208,15 @@ export function PaperLibraryClient({
         }
       }
 
-      if (selectedType === "full" && p.counts.listeningQuestions === 0) {
+      if (selectedType === "full" && p.completeness !== "full") return false;
+      if (selectedType === "with_audio" && p.audio.status !== "ok") return false;
+      if (
+        selectedType === "reading_only" &&
+        p.counts.listeningQuestions > 0
+      ) {
         return false;
       }
-      if (selectedType === "reading_only" && p.counts.listeningQuestions > 0) {
+      if (selectedType === "incomplete" && p.completeness === "full") {
         return false;
       }
       if (
@@ -200,7 +308,7 @@ export function PaperLibraryClient({
               )}
             </div>
             <span className="hidden text-xs text-[var(--ink-muted)] md:inline">
-              累计提交 {totalAttempts} 次
+              {totalAttempts === null ? "累计提交 —" : `累计提交 ${totalAttempts} 次`}
             </span>
           </div>
         </div>
@@ -237,7 +345,7 @@ export function PaperLibraryClient({
           ))}
         </div>
 
-        {/* Type / Progress Filter Pills */}
+        {/* Type / Completeness / Progress Filter Pills */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
             类型：
@@ -245,11 +353,13 @@ export function PaperLibraryClient({
           {(
             [
               { id: "all", label: `全部 (${papers.length})` },
-              { id: "full", label: `完整套卷·含听力 (${counts.full})` },
+              { id: "full", label: `完整卷 (${counts.full})` },
+              { id: "with_audio", label: `有音频 (${counts.withAudio})` },
               {
                 id: "reading_only",
-                label: `阅读专练·30题 (${counts.readingOnly})`,
+                label: `仅阅读 30 题 (${counts.readingOnly})`,
               },
+              { id: "incomplete", label: `内容待补 (${counts.incomplete})` },
               { id: "practiced", label: `已刷过 (${counts.practiced})` },
             ] as const
           ).map((item) => (
@@ -294,6 +404,9 @@ export function PaperLibraryClient({
               const prog = progressByPaper[paper.id];
               const diff =
                 DIFFICULTY_LABEL[paper.difficulty] ?? DIFFICULTY_LABEL.medium;
+              const badge =
+                COMPLETENESS_BADGE[paper.completeness] ??
+                COMPLETENESS_BADGE.skeleton;
               const isSample = paper.id === "sample-cet4";
 
               return (
@@ -313,30 +426,12 @@ export function PaperLibraryClient({
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        {paper.counts.listeningUnits > 0 ? (
-                          <span
-                            className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
-                              paper.audioStatus === "complete"
-                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                : "border-amber-200 bg-amber-50 text-amber-800"
-                            }`}
-                            title={
-                              paper.audioStatus === "complete"
-                                ? "含听力完整音轨"
-                                : "部分或全部听力暂缺 MP3"
-                            }
-                          >
-                            {paper.audioStatus === "complete"
-                              ? "完整卷"
-                              : paper.audioStatus === "partial"
-                                ? "部分缺音频"
-                                : "缺音频"}
-                          </span>
-                        ) : (
-                          <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800">
-                            阅读专练
-                          </span>
-                        )}
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-xs font-medium ${badge.cls}`}
+                          title={badge.hint}
+                        >
+                          {badge.text}
+                        </span>
                         <span
                           className={`rounded-full border px-2 py-0.5 text-xs font-medium ${diff.cls}`}
                         >
@@ -352,6 +447,16 @@ export function PaperLibraryClient({
                     {paper.description && (
                       <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                         {paper.description}
+                      </p>
+                    )}
+
+                    {/* Missing-part note */}
+                    {paper.missingParts.length > 0 && (
+                      <p className="mt-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                        缺失：
+                        {paper.missingParts
+                          .map((part) => MISSING_PART_LABEL[part])
+                          .join(" · ")}
                       </p>
                     )}
 
