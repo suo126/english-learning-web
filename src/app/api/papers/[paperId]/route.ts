@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
+import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
 import { ensureDbReady } from "@/lib/db";
-import { attempts } from "@/lib/db/schema";
+import { attempts, wrongQuestions } from "@/lib/db/schema";
 import { loadPaperById } from "@/lib/papers/loader";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ paperId: string }> }
 ) {
   const { paperId } = await context.params;
@@ -16,13 +17,44 @@ export async function GET(
     return NextResponse.json({ error: "Paper not found" }, { status: 404 });
   }
 
+  const session = await resolveGuestSession(req);
   const db = await ensureDbReady();
-  const recentAttempts = await db
-    .select()
-    .from(attempts)
-    .where(eq(attempts.paperId, paperId))
-    .orderBy(desc(attempts.submittedAt))
-    .limit(5);
+  const [recentAttempts, paperWrongs] = await Promise.all([
+    db
+      .select()
+      .from(attempts)
+      .where(
+        and(
+          eq(attempts.userId, session.userId),
+          eq(attempts.paperId, paperId)
+        )
+      )
+      .orderBy(desc(attempts.submittedAt))
+      .limit(20),
+    db
+      .select({
+        id: wrongQuestions.id,
+        questionId: wrongQuestions.questionId,
+        unitId: wrongQuestions.unitId,
+        status: wrongQuestions.status,
+        errorTags: wrongQuestions.errorTags,
+      })
+      .from(wrongQuestions)
+      .where(
+        and(
+          eq(wrongQuestions.userId, session.userId),
+          eq(wrongQuestions.paperId, paperId)
+        )
+      ),
+  ]);
 
-  return NextResponse.json({ paper, recentAttempts });
+  return applyGuestCookie(
+    NextResponse.json({
+      paper,
+      recentAttempts,
+      unresolvedWrongs: paperWrongs.filter((w) => w.status === "unresolved"),
+      paperWrongs,
+    }),
+    session
+  );
 }

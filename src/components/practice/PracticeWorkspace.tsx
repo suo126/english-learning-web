@@ -65,6 +65,7 @@ interface PracticeWorkspaceProps {
   paperAttempts?: UnitAttemptRecord[];
   initialUnresolvedWrongs?: UnresolvedWrongItem[];
   initialPaperWrongs?: InitialPaperWrongItem[];
+  contentHash?: string;
 }
 
 interface FlatNavQuestion {
@@ -95,6 +96,7 @@ export function PracticeWorkspace({
   paperAttempts: initialPaperAttempts = [],
   initialUnresolvedWrongs = [],
   initialPaperWrongs = [],
+  contentHash,
 }: PracticeWorkspaceProps) {
   const searchParams = useSearchParams();
 
@@ -317,7 +319,11 @@ export function PracticeWorkspace({
   const listeningTimeMapRef = useRef<Record<string, number>>({});
   const lastListeningSaveAtRef = useRef(0);
   const modeMenuRef = useRef<HTMLDivElement | null>(null);
-  const storageKey = `cet4-draft:${paper.id}`;
+  // Content-versioned draft key: a re-imported paper with different content
+  // starts from a clean draft instead of inheriting answers for old questions.
+  const storageKey = contentHash
+    ? `cet4-draft:${paper.id}:${contentHash}`
+    : `cet4-draft:${paper.id}`;
 
   const latestDraftRef = useRef({
     answers,
