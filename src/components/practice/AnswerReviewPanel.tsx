@@ -1,0 +1,478 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertCircle, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
+  Crosshair, Loader2, NotebookPen, RefreshCw, Tag, Volume2, XCircle,
+} from "lucide-react";
+import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
+import type { AnswerCheckAudioRange, AnswerCheckResponse } from "@/lib/papers/types";
+
+export interface AnswerReviewPanelProps {
+  paperId: string;
+  contentHash?: string;
+  partType: "reading" | "listening";
+  questionId: string;
+  questionNumber: number;
+  userAnswer?: string;
+  questionIndex?: number;
+  totalQuestions?: number;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onHighlightEvidence?: (sentenceIds: string[]) => void;
+  onReplayAudio?: (
+    audioRange: AnswerCheckAudioRange | null,
+    evidenceSentenceIds: string[]
+  ) => void;
+  onResultLoaded?: (questionId: string, result: AnswerCheckResponse) => void;
+  onToggleWrongErrorTag?: (questionId: string, tag: string) => void;
+  compact?: boolean;
+}
+
+interface StoredQuestionNote {
+  tags: string[];
+  note: string;
+  updatedAt: string;
+}
+
+const answerCheckCache = new Map<string, AnswerCheckResponse>();
+
+const normalizeAnswerKey = (val: string | undefined): string =>
+  (val ?? "").trim().replace(/\s+/g, "").toUpperCase();
+
+const getNoteStorageKey = (
+  paperId: string,
+  contentHash: string | undefined,
+  questionId: string
+): string => `cet4-review-note:${paperId}:${contentHash || "default"}:${questionId}`;
+
+function readStoredNote(key: string): StoredQuestionNote {
+  if (typeof window === "undefined") return { tags: [], note: "", updatedAt: "" };
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return { tags: [], note: "", updatedAt: "" };
+    const parsed = JSON.parse(raw) as Partial<StoredQuestionNote>;
+    return {
+      tags: Array.isArray(parsed.tags)
+        ? parsed.tags.filter((t): t is string => typeof t === "string")
+        : [],
+      note: typeof parsed.note === "string" ? parsed.note : "",
+      updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+    };
+  } catch {
+    return { tags: [], note: "", updatedAt: "" };
+  }
+}
+
+function writeStoredNote(key: string, value: StoredQuestionNote): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore localStorage quota or private-mode errors
+  }
+}
+
+function formatMs(ms: number): string {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, "0")}`;
+}
+
+export function AnswerReviewPanel({
+  paperId,
+  contentHash,
+  partType,
+  questionId,
+  questionNumber,
+  userAnswer,
+  questionIndex,
+  totalQuestions,
+  hasPrev = false,
+  hasNext = false,
+  onPrev,
+  onNext,
+  onHighlightEvidence,
+  onReplayAudio,
+  onResultLoaded,
+  onToggleWrongErrorTag,
+  compact = false,
+}: AnswerReviewPanelProps) {
+  const normalizedUserAnswer = normalizeAnswerKey(userAnswer);
+  const cacheKey = `${paperId}::${questionId}::${normalizedUserAnswer}`;
+  const noteKey = getNoteStorageKey(paperId, contentHash, questionId);
+
+  const [result, setResult] = useState<AnswerCheckResponse | null>(() => answerCheckCache.get(cacheKey) ?? null);
+  const [loading, setLoading] = useState(() => !answerCheckCache.has(cacheKey));
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
+  const [errorTags, setErrorTags] = useState<string[]>([]);
+  const [noteText, setNoteText] = useState("");
+  const [optionNotesOpen, setOptionNotesOpen] = useState(false);
+  const [noteSectionOpen, setNoteSectionOpen] = useState(false);
+
+  const onHighlightEvidenceRef = useRef(onHighlightEvidence);
+  onHighlightEvidenceRef.current = onHighlightEvidence;
+  const onResultLoadedRef = useRef(onResultLoaded);
+  onResultLoadedRef.current = onResultLoaded;
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    setOptionNotesOpen(isDesktop);
+    setNoteSectionOpen(isDesktop);
+  }, []);
+
+  useEffect(() => {
+    const stored = readStoredNote(noteKey);
+    setErrorTags(stored.tags);
+    setNoteText(stored.note);
+  }, [noteKey]);
+
+  useEffect(() => {
+    const cached = answerCheckCache.get(cacheKey);
+    if (cached && retryToken === 0) {
+      setResult(cached);
+      setLoading(false);
+      setErrorMsg(null);
+      onResultLoadedRef.current?.(questionId, cached);
+      if (partType === "reading" && cached.evidenceSentenceIds.length > 0) {
+        onHighlightEvidenceRef.current?.(cached.evidenceSentenceIds);
+      }
+      return;
+    }
+
+    const controller = new AbortController();
+    let alive = true;
+    setLoading(true);
+    setErrorMsg(null);
+
+    fetch("/api/answer-check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paperId, questionId, answer: normalizedUserAnswer }),
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (res) => {
+        if (res.status === 429) {
+          const retryAfter = res.headers.get("Retry-After");
+          throw new Error(retryAfter ? `请求过于频繁，请在 ${retryAfter} 秒后重试。` : "请求过于频繁，请稍后重试。");
+        }
+        if (!res.ok) {
+          const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+          throw new Error(body?.error?.message || `解析加载失败 (HTTP ${res.status})`);
+        }
+        return (await res.json()) as AnswerCheckResponse;
+      })
+      .then((data) => {
+        if (!alive) return;
+        answerCheckCache.set(cacheKey, data);
+        setResult(data);
+        setLoading(false);
+        setErrorMsg(null);
+        onResultLoadedRef.current?.(questionId, data);
+        if (partType === "reading" && data.evidenceSentenceIds.length > 0) {
+          onHighlightEvidenceRef.current?.(data.evidenceSentenceIds);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!alive || controller.signal.aborted) return;
+        setLoading(false);
+        setErrorMsg(err instanceof Error ? err.message : "判分与解析加载失败，请重试。");
+      });
+
+    return () => {
+      alive = false;
+      controller.abort();
+    };
+  }, [cacheKey, paperId, partType, questionId, normalizedUserAnswer, retryToken]);
+
+  const handleToggleTag = useCallback(
+    (tag: string) => {
+      setErrorTags((prev) => {
+        const next = prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag];
+        writeStoredNote(noteKey, { tags: next, note: noteText, updatedAt: new Date().toISOString() });
+        return next;
+      });
+      onToggleWrongErrorTag?.(questionId, tag);
+    },
+    [noteKey, noteText, onToggleWrongErrorTag, questionId]
+  );
+
+  const handleNoteChange = useCallback(
+    (nextNote: string) => {
+      setNoteText(nextNote);
+      writeStoredNote(noteKey, { tags: errorTags, note: nextNote, updatedAt: new Date().toISOString() });
+    },
+    [errorTags, noteKey]
+  );
+
+  const sortedOptionNotes = useMemo(() => {
+    if (!result?.review?.optionNotes) return [];
+    return Object.entries(result.review.optionNotes).sort(([a], [b]) => a.localeCompare(b));
+  }, [result?.review?.optionNotes]);
+
+  const hasUserAnswer = normalizedUserAnswer.length > 0;
+  const canHighlightEvidence = partType === "reading" && Boolean(onHighlightEvidence) && (result?.evidenceSentenceIds.length ?? 0) > 0;
+  const canReplayListening = partType === "listening" && Boolean(onReplayAudio) && (Boolean(result?.audioRange) || (result?.evidenceSentenceIds.length ?? 0) > 0);
+  const showFooterNav = Boolean(onPrev || onNext);
+
+  return (
+    <div
+      className={`rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-xs ${
+        compact ? "p-3.5" : "p-4 sm:p-5"
+      }`}
+    >
+      {/* Top: Verdict + Correct/User Answer + Evidence Highlight / Listening Replay */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-border)] pb-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--ink)] px-1.5 font-bold text-white">
+            第 {questionNumber} 题
+          </span>
+          {loading ? (
+            <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              正在判分与加载解析…
+            </span>
+          ) : result ? (
+            <>
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${
+                  result.isCorrect
+                    ? "bg-[var(--correct-soft)] text-[var(--correct)]"
+                    : hasUserAnswer
+                      ? "bg-[var(--wrong-soft)] text-[var(--wrong)]"
+                      : "bg-[var(--paper-subtle)] text-[var(--ink-muted)]"
+                }`}
+              >
+                {result.isCorrect ? (
+                  <>
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    回答正确
+                  </>
+                ) : hasUserAnswer ? (
+                  <>
+                    <XCircle className="h-3.5 w-3.5" />
+                    回答错误
+                  </>
+                ) : (
+                  <>未作答</>
+                )}
+              </span>
+              <span className="rounded-md bg-[var(--correct-soft)] px-2 py-0.5 font-semibold text-[var(--correct)]">
+                正确答案：{result.correctAnswer}
+              </span>
+              <span className="rounded-md bg-[var(--paper-bg)] px-2 py-0.5 font-medium text-[var(--ink-muted)]">
+                你的答案：{hasUserAnswer ? normalizedUserAnswer : "未答"}
+              </span>
+            </>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {canHighlightEvidence && result && (
+            <button
+              type="button"
+              onClick={() => onHighlightEvidence?.(result.evidenceSentenceIds)}
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 transition hover:bg-amber-100"
+            >
+              <Crosshair className="h-3.5 w-3.5" />
+              <span>高亮定位句</span>
+            </button>
+          )}
+          {canReplayListening && result && (
+            <button
+              type="button"
+              onClick={() =>
+                onReplayAudio?.(result.audioRange, result.evidenceSentenceIds)
+              }
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+              <span>
+                回放答案句
+                {result.audioRange
+                  ? ` (${formatMs(result.audioRange.startMs)}–${formatMs(result.audioRange.endMs)})`
+                  : ""}
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Non-blocking Error + Retry */}
+      {errorMsg && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2.5 text-xs text-rose-800">
+          <span className="inline-flex items-center gap-1.5">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setRetryToken((v) => v + 1)}
+            className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-white px-2.5 py-1 font-semibold text-rose-800 hover:bg-rose-100"
+          >
+            <RefreshCw className="h-3 w-3" />
+            <span>重试</span>
+          </button>
+        </div>
+      )}
+
+      {/* Middle: Static Review or Empty Hint */}
+      {!loading && !errorMsg && result && (
+        <div className="mt-3 space-y-3">
+          {result.review ? (
+            <>
+              <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3">
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[var(--ink-muted)]">
+                  <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+                    <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    精析结论
+                  </span>
+                  <span>
+                    {result.review.source === "human" ? "人工精析" : "上游精析"}{" "}
+                    · {result.review.reviewedAt}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-[var(--ink)]">
+                  {result.review.summary}
+                </p>
+              </div>
+
+              {result.review.steps.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-xs font-semibold text-[var(--ink)]">解题步骤</div>
+                  <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+                    {result.review.steps.map((step, idx) => (
+                      <li key={idx} className="pl-1">{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {sortedOptionNotes.length > 0 && (
+                <details
+                  open={optionNotesOpen}
+                  onToggle={(e) => setOptionNotesOpen(e.currentTarget.open)}
+                  className="group rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/60"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-semibold text-[var(--ink)] select-none">
+                    <span>逐项解析 ({sortedOptionNotes.length})</span>
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)] transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="space-y-1.5 border-t border-[var(--paper-border)] px-3 py-2.5 text-xs">
+                    {sortedOptionNotes.map(([optKey, optNote]) => {
+                      const isRight = optKey === result.correctAnswer;
+                      const isPicked = optKey === normalizedUserAnswer;
+                      return (
+                        <div
+                          key={optKey}
+                          className={`rounded-lg border px-2.5 py-1.5 leading-relaxed ${
+                            isRight
+                              ? "border-[var(--correct)]/40 bg-[var(--correct-soft)]/55 text-[var(--ink)]"
+                              : isPicked
+                                ? "border-[var(--wrong)]/40 bg-[var(--wrong-soft)]/55 text-[var(--ink)]"
+                                : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
+                          }`}
+                        >
+                          <span className="mr-1.5 font-bold text-[var(--ink)]">{optKey}.</span>
+                          <span>{optNote}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </details>
+              )}
+            </>
+          ) : (
+            <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 py-3 text-center text-xs text-[var(--ink-muted)]">
+              本卷暂无精析
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Error Tags (6 tags) & Local Note (collapsed on mobile) */}
+      <details
+        open={noteSectionOpen}
+        onToggle={(e) => setNoteSectionOpen(e.currentTarget.open)}
+        className="group mt-3 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/60"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-semibold text-[var(--ink)] select-none">
+          <span className="inline-flex items-center gap-1.5">
+            <NotebookPen className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>
+              错因标签与笔记{errorTags.length > 0 ? `（已选 ${errorTags.length}）` : ""}
+            </span>
+          </span>
+          <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)] transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="space-y-2.5 border-t border-[var(--paper-border)] px-3 py-2.5">
+          <div>
+            <div className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              <Tag className="h-3 w-3" />
+              <span>点选错因（自动写入本题笔记）</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {READING_ERROR_TAGS.map((tag) => {
+                const active = errorTags.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => handleToggleTag(tag)}
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                      active
+                        ? "border-rose-500 bg-rose-600 text-white shadow-xs"
+                        : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-rose-400 hover:text-rose-700"
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <textarea
+            value={noteText}
+            onChange={(e) => handleNoteChange(e.target.value)}
+            rows={2}
+            placeholder="记录本题错因、同义替换或易错词汇（自动保存在本地）…"
+            className="w-full rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+          />
+        </div>
+      </details>
+
+      {/* Bottom: Prev / Next */}
+      {showFooterNav && (
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--paper-border)] pt-3">
+          <button
+            type="button"
+            disabled={!hasPrev || !onPrev}
+            onClick={onPrev}
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            <span>上一题</span>
+          </button>
+          {questionIndex !== undefined && totalQuestions !== undefined && (
+            <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+              {questionIndex + 1} / {totalQuestions}
+            </span>
+          )}
+          <button
+            type="button"
+            disabled={!hasNext || !onNext}
+            onClick={onNext}
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span>下一题</span>
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

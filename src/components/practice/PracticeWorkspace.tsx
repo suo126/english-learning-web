@@ -34,10 +34,12 @@ import {
 } from "@/lib/practice/modes";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import type { ScoreReport, SkippablePaperPart } from "@/lib/scoring/cet4";
-import type { UnitAttemptRecord } from "./ListeningAnalysisPanel";
+import type {
+  ReadingWrongRecord,
+  UnitAttemptRecord,
+} from "@/lib/practice/types";
 import { ListeningPlayer } from "./ListeningPlayer";
 import type { PaperAudioInfo } from "./PracticePaperClient";
-import type { ReadingWrongRecord } from "./ReadingAnalysisPanel";
 import { TokenReader } from "./TokenReader";
 import { TranslationView } from "./TranslationView";
 import { WordPopover, type SelectedWordState } from "./WordPopover";
@@ -2002,6 +2004,7 @@ export function PracticeWorkspace({
       {activePart === "reading" && activeReadingUnit && (
         <TokenReader
           paperId={paper.id}
+          contentHash={contentHash}
           unit={activeReadingUnit}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
@@ -2034,6 +2037,7 @@ export function PracticeWorkspace({
         <ListeningPlayer
           key={draftVersion}
           paperId={paper.id}
+          contentHash={contentHash}
           defaultAudioFile={paper.parts.listening?.audioFile}
           audioStatus={resolvedAudioStatus}
           audioUrl={audio?.audioUrl ?? null}
@@ -2074,6 +2078,7 @@ export function PracticeWorkspace({
           onToggleEliminate={handleToggleEliminate}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
+          onToggleWrongErrorTag={handleToggleWrongErrorTag}
         />
       )}
 

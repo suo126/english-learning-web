@@ -24,22 +24,21 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
-import type { ListeningUnitAnalysis } from "@/lib/ai/listening-analysis-schema";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
+import type { AnswerCheckAudioRange } from "@/lib/papers/types";
 import type { StudyMode } from "@/lib/practice/modes";
+import type { UnitAttemptRecord } from "@/lib/practice/types";
 import type {
   ListeningUnit,
   ObjectiveQuestion,
   Sentence,
 } from "@/lib/schema/paper";
-import {
-  ListeningAnalysisPanel,
-  type UnitAttemptRecord,
-} from "./ListeningAnalysisPanel";
+import { AnswerReviewPanel } from "./AnswerReviewPanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface ListeningPlayerProps {
   paperId: string;
+  contentHash?: string;
   defaultAudioFile?: string;
   audioStatus?: PaperAudioRuntimeStatus;
   audioUrl?: string | null;
@@ -73,6 +72,7 @@ interface ListeningPlayerProps {
   onToggleEliminate: (questionId: string, key: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onFocusQuestion: (questionId: string) => void;
+  onToggleWrongErrorTag?: (questionId: string, tag: string) => void;
 }
 
 export type AudioPlaybackState =
@@ -145,6 +145,7 @@ function formatSec(sec: number): string {
 
 export function ListeningPlayer({
   paperId,
+  contentHash,
   defaultAudioFile,
   audioStatus,
   audioUrl,
@@ -154,7 +155,6 @@ export function ListeningPlayer({
   studyMode,
   unitSubmitted,
   visibleQuestions,
-  paperAttempts,
   answers,
   eliminated,
   focusedQuestionId,
@@ -175,6 +175,7 @@ export function ListeningPlayer({
   onToggleEliminate,
   onWordClick,
   onFocusQuestion,
+  onToggleWrongErrorTag,
 }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const transcriptSectionRef = useRef<HTMLElement | null>(null);
@@ -197,18 +198,17 @@ export function ListeningPlayer({
     [allSentences]
   );
 
-  // Unit analysis synced from ListeningAnalysisPanel (unlocks builtin translations & precise evidence)
-  const [unitAnalysis, setUnitAnalysis] =
-    useState<ListeningUnitAnalysis | null>(null);
+  // Per-question on-demand AnswerReviewPanel visibility (no /api/answer-check until clicked or submitted)
+  const [checkedQuestionIds, setCheckedQuestionIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [openReviewQuestionIds, setOpenReviewQuestionIds] = useState<
+    Set<string>
+  >(() => new Set());
 
   const hasAnyZh = useMemo(
-    () =>
-      allSentences.some(
-        (s) =>
-          Boolean(s.zh) ||
-          Boolean(unitAnalysis?.sentenceTranslations?.[s.id])
-      ),
-    [allSentences, unitAnalysis]
+    () => allSentences.some((s) => Boolean(s.zh)),
+    [allSentences]
   );
 
   // Mode-derived permissions
@@ -456,7 +456,8 @@ export function ListeningPlayer({
       setReplayRange(null);
       setPeekedIds({});
       setHighlightedSentenceIds([]);
-      setUnitAnalysis(null);
+      setCheckedQuestionIds(new Set());
+      setOpenReviewQuestionIds(new Set());
       return;
     }
 
@@ -500,9 +501,22 @@ export function ListeningPlayer({
     setReplayRange(null);
     setPeekedIds({});
     setHighlightedSentenceIds([]);
-    setUnitAnalysis(null);
+    setCheckedQuestionIds(new Set());
+    setOpenReviewQuestionIds(new Set());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unit.id, isSharedContinuousTrack, sliceStartSec]);
+
+  // Auto-open AnswerReviewPanel for active question after unit submission
+  useEffect(() => {
+    if (!unitSubmitted || questionsToRender.length === 0) return;
+    setOpenReviewQuestionIds((prev) => {
+      if (prev.size > 0) return prev;
+      const target =
+        questionsToRender.find((q) => q.id === focusedQuestionId) ??
+        questionsToRender[0];
+      return target ? new Set([target.id]) : prev;
+    });
+  }, [unitSubmitted, focusedQuestionId, questionsToRender]);
 
   // Enforce 1.0x speed and clear any active loop when exam continuous session starts
   useEffect(() => {
@@ -544,10 +558,7 @@ export function ListeningPlayer({
     if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
     if (isAnalysisMode || canShowAnswersMarks) {
       const q = unit.questions.find((item) => item.id === focusedQuestionId);
-      const aiEv =
-        unitAnalysis?.questions.find((item) => item.questionId === focusedQuestionId)
-          ?.location.answerSentenceIds ?? [];
-      const evIds = aiEv.length > 0 ? aiEv : q?.evidenceSentenceIds ?? [];
+      const evIds = q?.evidenceSentenceIds ?? [];
       if (evIds.length > 0) {
         setHighlightedSentenceIds(evIds);
       }
@@ -557,7 +568,6 @@ export function ListeningPlayer({
     isAnalysisMode,
     canShowAnswersMarks,
     unit.questions,
-    unitAnalysis,
   ]);
 
   const durationReady =
@@ -963,6 +973,55 @@ export function ListeningPlayer({
         .catch(() => {});
     },
     [allSentences, speed, isExamLocked, safeSeekAudio]
+  );
+
+  /**
+   * Replay answer sentence using audioRange from /api/answer-check (or fallback to sentenceIds).
+   */
+  const handleReplayAudioRange = useCallback(
+    (
+      audioRange: AnswerCheckAudioRange | null,
+      evidenceSentenceIds: string[]
+    ) => {
+      if (isExamLocked) return;
+      setBlindMask(false);
+      if (evidenceSentenceIds.length > 0) {
+        setHighlightedSentenceIds(evidenceSentenceIds);
+        scrollToSentence(evidenceSentenceIds[0]);
+      }
+      const audio = audioRef.current;
+      if (audioRange && audio) {
+        const startSec = audioRange.startMs / 1000;
+        const endSec = Math.max(startSec + 0.5, audioRange.endMs / 1000 + 0.15);
+        setLoopSentenceId(null);
+        activeSentenceReplayEndSecRef.current = null;
+        setReplayRange({
+          startSec,
+          endSec,
+          loop: false,
+          label: "答案句",
+          sentenceIds: evidenceSentenceIds,
+        });
+        if (!safeSeekAudio(audio, startSec)) {
+          pendingSeekSecRef.current = startSec;
+        }
+        audio.playbackRate = speed;
+        setCurrentSec(startSec);
+        currentSecRef.current = startSec;
+        audio
+          .play()
+          .then(() => {
+            setIsPlaying(true);
+            setAudioError(null);
+          })
+          .catch(() => {});
+        return;
+      }
+      if (evidenceSentenceIds.length > 0) {
+        handleReplaySentences(evidenceSentenceIds, "answer", false);
+      }
+    },
+    [handleReplaySentences, isExamLocked, safeSeekAudio, speed]
   );
 
   /**
@@ -1709,10 +1768,7 @@ export function ListeningPlayer({
                   sentence.id
                 );
                 const isMasked = blindMask && !peekedIds[sentence.id];
-                const zhText =
-                  sentence.zh ||
-                  unitAnalysis?.sentenceTranslations?.[sentence.id] ||
-                  "";
+                const zhText = sentence.zh || "";
 
                 return (
                   <div
@@ -1850,23 +1906,76 @@ export function ListeningPlayer({
               </div>
             )}
 
-            {/* Deep Analysis Panel */}
+            {/* AnswerReviewPanel (replaces ListeningAnalysisPanel) */}
             {canShowAnalysisPanel &&
             (isAnalysisMode || rightPaneView === "analysis") ? (
-              <ListeningAnalysisPanel
-                paperId={paperId}
-                unit={unit}
-                allSentences={allSentences}
-                hasSentenceTimestamps={hasSentenceTimestamps}
-                focusedQuestionId={focusedQuestionId}
-                paperAttempts={paperAttempts}
-                allowWordLookup={allowWordLookup}
-                onFocusQuestion={onFocusQuestion}
-                onWordClick={onWordClick}
-                onReplaySentences={handleReplaySentences}
-                onReplayStem={handleReplayStem}
-                onAnalysisLoaded={setUnitAnalysis}
-              />
+              (() => {
+                const activeIdx = Math.max(
+                  0,
+                  questionsToRender.findIndex((q) => q.id === focusedQuestionId)
+                );
+                const activeQ = questionsToRender[activeIdx] ?? null;
+                if (!activeQ) {
+                  return (
+                    <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-6 text-center text-xs text-[var(--ink-muted)]">
+                      本篇暂无题目。
+                    </div>
+                  );
+                }
+                return (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xs">
+                      {questionsToRender.map((q) => {
+                        const active = q.id === activeQ.id;
+                        return (
+                          <button
+                            key={q.id}
+                            type="button"
+                            onClick={() => onFocusQuestion(q.id)}
+                            className={`inline-flex h-7 min-w-7 items-center justify-center rounded-lg border px-2 text-xs font-bold transition ${
+                              active
+                                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                                : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
+                            }`}
+                          >
+                            {q.number}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <AnswerReviewPanel
+                      paperId={paperId}
+                      contentHash={contentHash}
+                      partType="listening"
+                      questionId={activeQ.id}
+                      questionNumber={activeQ.number}
+                      userAnswer={answers[activeQ.id]}
+                      questionIndex={activeIdx}
+                      totalQuestions={questionsToRender.length}
+                      hasPrev={activeIdx > 0}
+                      hasNext={activeIdx < questionsToRender.length - 1}
+                      onPrev={
+                        activeIdx > 0
+                          ? () =>
+                              onFocusQuestion(
+                                questionsToRender[activeIdx - 1].id
+                              )
+                          : undefined
+                      }
+                      onNext={
+                        activeIdx < questionsToRender.length - 1
+                          ? () =>
+                              onFocusQuestion(
+                                questionsToRender[activeIdx + 1].id
+                              )
+                          : undefined
+                      }
+                      onReplayAudio={handleReplayAudioRange}
+                      onToggleWrongErrorTag={onToggleWrongErrorTag}
+                    />
+                  </div>
+                );
+              })()
             ) : (
               /* Interactive Question Cards (study / exam / wrong) */
               <div className="space-y-3.5">
@@ -1881,20 +1990,18 @@ export function ListeningPlayer({
                   </span>
                 </div>
 
-                {questionsToRender.map((q) => {
+                {questionsToRender.map((q, qIdx) => {
                   const selected = answers[q.id] ?? "";
                   const elimList = eliminated[q.id] ?? [];
                   const isCorrect = selected === q.answer;
                   const isFocused = focusedQuestionId === q.id;
                   const showPerQReview =
                     canShowAnswersMarks ||
-                    (studyMode === "study" && unitSubmitted);
-                  const aiEvIds =
-                    unitAnalysis?.questions.find(
-                      (item) => item.questionId === q.id
-                    )?.location.answerSentenceIds ?? [];
-                  const evIds =
-                    aiEvIds.length > 0 ? aiEvIds : q.evidenceSentenceIds ?? [];
+                    (studyMode === "study" &&
+                      (unitSubmitted || checkedQuestionIds.has(q.id)));
+                  const evIds = q.evidenceSentenceIds ?? [];
+                  const isReviewOpen =
+                    showPerQReview && openReviewQuestionIds.has(q.id);
 
                   return (
                     <div
@@ -2068,17 +2175,117 @@ export function ListeningPlayer({
                         </div>
                       )}
 
-                      {(showPerQReview || studyMode === "study") &&
-                        q.explanation && (
-                          <div className="mt-3 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 text-xs">
-                            <span className="font-semibold text-[var(--ink)]">
-                              解析：
-                            </span>
-                            <span className="leading-relaxed text-[var(--ink-muted)]">
-                              {q.explanation}
-                            </span>
-                          </div>
-                        )}
+                      {/* Study-mode on-demand check button (no /api/answer-check while answering) */}
+                      {studyMode === "study" && !showPerQReview && (
+                        <div
+                          onClick={(e) => e.stopPropagation()}
+                          className="mt-3 flex justify-end"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCheckedQuestionIds((prev) => {
+                                const next = new Set(prev);
+                                next.add(q.id);
+                                return next;
+                              });
+                              setOpenReviewQuestionIds((prev) => {
+                                const next = new Set(prev);
+                                next.add(q.id);
+                                return next;
+                              });
+                              onFocusQuestion(q.id);
+                            }}
+                            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                              selected
+                                ? "bg-[var(--accent)] text-white shadow-xs hover:brightness-95"
+                                : "border border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                            }`}
+                          >
+                            <BookOpenCheck className="h-3.5 w-3.5" />
+                            <span>查看解析</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {showPerQReview && (
+                        <div
+                          onClick={(e) => e.stopPropagation()}
+                          className="mt-3"
+                        >
+                          {isReviewOpen ? (
+                            <AnswerReviewPanel
+                              paperId={paperId}
+                              contentHash={contentHash}
+                              partType="listening"
+                              questionId={q.id}
+                              questionNumber={q.number}
+                              userAnswer={selected || undefined}
+                              questionIndex={qIdx}
+                              totalQuestions={questionsToRender.length}
+                              hasPrev={qIdx > 0}
+                              hasNext={qIdx < questionsToRender.length - 1}
+                              onPrev={
+                                qIdx > 0
+                                  ? () => {
+                                      const prevQ = questionsToRender[qIdx - 1];
+                                      setCheckedQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(prevQ.id);
+                                        return next;
+                                      });
+                                      setOpenReviewQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(prevQ.id);
+                                        return next;
+                                      });
+                                      onFocusQuestion(prevQ.id);
+                                    }
+                                  : undefined
+                              }
+                              onNext={
+                                qIdx < questionsToRender.length - 1
+                                  ? () => {
+                                      const nextQ = questionsToRender[qIdx + 1];
+                                      setCheckedQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(nextQ.id);
+                                        return next;
+                                      });
+                                      setOpenReviewQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(nextQ.id);
+                                        return next;
+                                      });
+                                      onFocusQuestion(nextQ.id);
+                                    }
+                                  : undefined
+                              }
+                              onReplayAudio={handleReplayAudioRange}
+                              onToggleWrongErrorTag={onToggleWrongErrorTag}
+                              compact
+                            />
+                          ) : (
+                            <div className="flex justify-end">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenReviewQuestionIds((prev) => {
+                                    const next = new Set(prev);
+                                    next.add(q.id);
+                                    return next;
+                                  });
+                                  onFocusQuestion(q.id);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                              >
+                                <BookOpenCheck className="h-3.5 w-3.5" />
+                                <span>查看解析</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
