@@ -1983,7 +1983,9 @@ export function ListeningPlayer({
                   <span>
                     {studyMode === "wrong"
                       ? "错题重考：仅列出本篇未解决错题，提交做对后自动标为已攻克"
-                      : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
+                      : isExamMode
+                        ? "模拟考场 · 点击选项作答；题干在录音末尾朗读"
+                        : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
                   </span>
                   <span className="shrink-0 font-semibold text-[var(--ink)]">
                     共 {questionsToRender.length} 题
@@ -2032,14 +2034,20 @@ export function ListeningPlayer({
                             {q.number}
                           </span>
                           <div>
-                            {q.prompt && (
-                              <p className="text-sm font-medium leading-snug text-[var(--ink)]">
-                                <TokenizedText
-                                  text={q.prompt}
-                                  allowWordLookup={allowWordLookup}
-                                  onWordClick={onWordClick}
-                                />
+                            {isExamMode ? (
+                              <p className="text-sm font-medium leading-snug text-[var(--ink-muted)]">
+                                第 {q.number} 题 · 题干在录音中朗读
                               </p>
+                            ) : (
+                              q.prompt && (
+                                <p className="text-sm font-medium leading-snug text-[var(--ink)]">
+                                  <TokenizedText
+                                    text={q.prompt}
+                                    allowWordLookup={allowWordLookup}
+                                    onWordClick={onWordClick}
+                                  />
+                                </p>
+                              )
                             )}
                             {allowShowZh && showZh && q.promptZh && (
                               <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
