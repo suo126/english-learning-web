@@ -4,7 +4,7 @@ import {
   resolvePreferredMode,
 } from "../src/lib/practice/modes";
 
-// Four-layer priority: URL > legacy unit > paper > global default > study.
+// Four-layer priority: URL > paper > global default > legacy unit > study.
 assert.equal(
   resolvePreferredMode({
     urlMode: "study",
@@ -23,8 +23,8 @@ assert.equal(
     paperMode: "exam",
     defaultMode: "study",
   }),
-  "wrong",
-  "legacy per-unit key stays readable above the per-paper preference"
+  "exam",
+  "per-paper preference must beat the legacy per-unit key"
 );
 
 assert.equal(
@@ -58,6 +58,17 @@ assert.equal(
   }),
   "study",
   "first-time visitors land on study"
+);
+
+assert.equal(
+  resolvePreferredMode({
+    urlMode: null,
+    unitMode: "analysis",
+    paperMode: null,
+    defaultMode: null,
+  }),
+  "analysis",
+  "legacy per-unit key only fills in when paper/global records are absent"
 );
 
 // Explicit fallback when a remembered mode cannot be served by this paper.

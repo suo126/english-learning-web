@@ -11,7 +11,10 @@ import {
   LogOut,
   UserCircle2,
 } from "lucide-react";
-import { readLastPracticePosition } from "@/lib/practice/last-position";
+import {
+  buildResumeHref,
+  readLastPracticePosition,
+} from "@/lib/practice/last-position";
 
 interface TopNavProps {
   defaultPaperId: string;
@@ -27,7 +30,9 @@ interface AuthUser {
 export function TopNav({ defaultPaperId }: TopNavProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [recentPaperId, setRecentPaperId] = useState(defaultPaperId);
+  const [resumeHref, setResumeHref] = useState(
+    `/practice/${defaultPaperId}`
+  );
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authLoaded, setAuthLoaded] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -35,9 +40,11 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
   useEffect(() => {
     const position = readLastPracticePosition();
     if (position?.paperId && /^[a-zA-Z0-9_-]+$/.test(position.paperId)) {
-      setRecentPaperId(position.paperId);
+      setResumeHref(buildResumeHref(position.paperId, position));
+    } else {
+      setResumeHref(`/practice/${defaultPaperId}`);
     }
-  }, [pathname]);
+  }, [pathname, defaultPaperId]);
 
   const loadAuthUser = useCallback(() => {
     let alive = true;
@@ -93,7 +100,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
       active: pathname === "/",
     },
     {
-      href: `/practice/${recentPaperId}`,
+      href: resumeHref,
       label: "刷题台",
       shortLabel: "刷题",
       icon: BookOpenCheck,

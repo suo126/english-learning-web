@@ -285,13 +285,17 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     let raf2 = 0;
     raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
+        if (restoredScrollYRef.current > 0) {
+          window.scrollTo({ top: restoredScrollYRef.current });
+        }
         const target = targetId
           ? document.getElementById(`paper-${targetId}`)
           : null;
         if (target) {
-          target.scrollIntoView({ block: "center" });
-        } else if (restoredScrollYRef.current > 0) {
-          window.scrollTo({ top: restoredScrollYRef.current });
+          const rect = target.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            target.scrollIntoView({ block: "center" });
+          }
         }
         scrollYRef.current = window.scrollY;
       });

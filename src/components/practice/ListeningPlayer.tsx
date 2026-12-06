@@ -1996,8 +1996,10 @@ export function ListeningPlayer({
                   <span>
                     {studyMode === "wrong"
                       ? "错题重考：仅列出本篇未解决错题，提交做对后自动标为已攻克"
-                      : isExamMode
-                        ? "模拟考场 · 点击选项作答；题干在录音末尾朗读"
+                      : studyMode === "exam"
+                        ? isExamMode
+                          ? "模拟考场 · 点击选项作答；题干在录音末尾朗读"
+                          : "模拟考场 · 交卷后复盘：题干与解析已恢复"
                         : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
                   </span>
                   <span className="shrink-0 font-semibold text-[var(--ink)]">

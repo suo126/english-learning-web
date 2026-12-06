@@ -80,14 +80,15 @@ export interface PreferredModeSources {
 
 /**
  * Four-layer mode preference priority:
- * URL ?mode= > legacy per-unit key > per-paper preference > global default > study.
+ * URL ?mode= > per-paper preference > global default > legacy per-unit key > study.
+ * The legacy per-unit key only acts as a fallback when no paper/global record exists.
  */
 export function resolvePreferredMode(sources: PreferredModeSources): StudyMode {
   return (
     sources.urlMode ??
-    sources.unitMode ??
     sources.paperMode ??
     sources.defaultMode ??
+    sources.unitMode ??
     "study"
   );
 }
