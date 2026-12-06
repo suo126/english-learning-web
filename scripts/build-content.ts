@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { resolvePaperAudio } from "../src/lib/papers/audio";
 import { computePaperContentHash } from "../src/lib/papers/hash";
+import { parseReviewFile } from "../src/lib/papers/reviews";
 import type {
   ClientListeningPart,
   ClientListeningUnit,
@@ -281,24 +282,21 @@ function main() {
     const reviewPath = path.join(REVIEWS_DIR, `${paper.id}.json`);
     let hasReviews = false;
     if (fs.existsSync(reviewPath)) {
-      hasReviews = true;
-      try {
-        const reviewJson = JSON.parse(
-          fs.readFileSync(reviewPath, "utf8").replace(/^\uFEFF/, "")
-        ) as { contentHash?: string };
-        if (
-          reviewJson.contentHash &&
-          reviewJson.contentHash !== contentHash
-        ) {
-          console.warn(
-            `[build-content] Warning: review contentHash mismatch for "${paper.id}" (review=${reviewJson.contentHash}, paper=${contentHash})`
-          );
-        }
-      } catch (err) {
+      const parsedReview = parseReviewFile(reviewPath);
+      if (!parsedReview.ok) {
         console.warn(
-          `[build-content] Warning: failed to parse review file ${reviewPath}:`,
-          err
+          `[build-content] Warning: ignoring invalid review file ${reviewPath} (${parsedReview.reason}): ${parsedReview.detail ?? ""}`
         );
+      } else if (parsedReview.review.paperId !== paper.id) {
+        console.warn(
+          `[build-content] Warning: review paperId mismatch for "${paper.id}" (file has "${parsedReview.review.paperId}")`
+        );
+      } else if (parsedReview.review.contentHash !== contentHash) {
+        console.warn(
+          `[build-content] Warning: review contentHash mismatch for "${paper.id}" (review=${parsedReview.review.contentHash}, paper=${contentHash})`
+        );
+      } else {
+        hasReviews = true;
       }
     }
 

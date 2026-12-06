@@ -1,0 +1,55 @@
+{
+  "paperId": "sample-cet4",
+  "contentHash": "779f3d6ab137366e",
+  "updatedAt": "2026-12-06",
+  "questions": {
+    "q1": {
+      "summary": "馆长说明修建太阳能阅读舱的原因是调查发现夜班工作者与大学生在晚上九点后缺少安静空间，对应选项 B。",
+      "steps": [
+        "审题抓原因关键词：Why did the municipal library decide to build the solar-powered reading pods?",
+        "听音定位转述句：Library director Helen Zhou explained that the pods were built after surveys showed night-shift workers and university students lacked quiet spaces after nine p.m.",
+        "同义替换核对：after nine p.m. → late-night；lacked quiet spaces → offer quiet ... study spaces，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换动机：原文只提到使用太阳能供电，未提及为降低主楼电费。",
+        "B": "正确：精准对应夜班工作者与大学生的深夜安静学习空间需求。",
+        "C": "无中生有：地铁站仅出现在下文的扩建计划中，并非取代候车区。",
+        "D": "与原文相反：原文明确表示免费开放使用，不按小时收费。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q46": {
+      "summary": "第一段指出人们乘电梯超十秒就本能掏手机，把无聊视作必须立即修复的小故障，对应选项 B。",
+      "steps": [
+        "审题定位段落：题干明确指向 Paragraph 1，询问如今人们对待短暂无聊的态度。",
+        "精读定位句：reach for a smartphone to fill the silence 与 feel like a minor technical failure that must be fixed immediately。",
+        "匹配选项：annoyance to erase immediately with phones 同义概括掏手机消除无聊的行为，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "正负极性相反：第一段呈现的是排斥和逃避无聊，而非欢迎反思。",
+        "B": "正确：完整对应立刻用手机消除无聊这一核心细节。",
+        "C": "原词诱饵：原文借电梯超过十秒举例，并未抱怨电梯运行缓慢。",
+        "D": "无中生有：第一段未提及与陌生人聊天。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q47": {
+      "summary": "第二段说明大脑不再被迫响应外部提醒时会切入默认模式网络，有助于白日梦并联结遥远记忆，对应选项 A。",
+      "steps": [
+        "审题抓条件：when the brain stops reacting to constant external alerts。",
+        "回文定位第二段：When the brain is no longer forced to react to external alerts, it shifts into what neuroscientists call the default mode network—a state closely linked to daydreaming and linking distant memories。",
+        "同义替换：linking distant memories → connect unrelated memories，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：与进入默认模式网络并联结遥远记忆直接对应。",
+        "B": "无中生有：原文未提到丧失口语处理能力。",
+        "C": "偷换概念：原文说的是白日梦（daydreaming），并非立刻进入深度睡眠。",
+        "D": "无中生有：第二段未提及遗忘老师或主管的指示。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    }
+  }
+}
