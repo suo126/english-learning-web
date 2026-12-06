@@ -25,6 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import type { ListeningUnitAnalysis } from "@/lib/ai/listening-analysis-schema";
+import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
 import type { StudyMode } from "@/lib/practice/modes";
 import type {
   ListeningUnit,
@@ -40,6 +41,9 @@ import { TokenizedText } from "./TokenizedText";
 interface ListeningPlayerProps {
   paperId: string;
   defaultAudioFile?: string;
+  audioStatus?: PaperAudioRuntimeStatus;
+  audioUrl?: string | null;
+  manifestDurationSec?: number | null;
   allListeningUnits?: ListeningUnit[];
   unit: ListeningUnit;
   studyMode: StudyMode;
@@ -62,11 +66,64 @@ interface ListeningPlayerProps {
   onExamAllAudioFinished?: () => void;
   onExamResumeFollow?: () => void;
   onExamForceSubmit?: () => void;
+  onReadTranscript?: () => void;
+  onSkipListeningExam?: () => void;
   onTimePersist?: (unitId: string, sec: number) => void;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onFocusQuestion: (questionId: string) => void;
+}
+
+export type AudioPlaybackState =
+  | "idle"
+  | "loading"
+  | "ready"
+  | "buffering"
+  | "playing"
+  | "ended"
+  | "error";
+
+export type AudioPlaybackEvent =
+  | "loadstart"
+  | "loadedmetadata"
+  | "waiting"
+  | "stalled"
+  | "playing"
+  | "pause"
+  | "seeked"
+  | "ended"
+  | "error"
+  | "reset";
+
+const STALL_TIMEOUT_MS = 15_000;
+
+function reduceAudioPlaybackState(
+  state: AudioPlaybackState,
+  event: AudioPlaybackEvent,
+  context?: { isPaused?: boolean }
+): AudioPlaybackState {
+  switch (event) {
+    case "reset":
+      return "idle";
+    case "loadstart":
+      return "loading";
+    case "loadedmetadata":
+      return state === "playing" ? "playing" : "ready";
+    case "waiting":
+    case "stalled":
+      return "buffering";
+    case "playing":
+      return "playing";
+    case "pause":
+      return state === "error" || state === "ended" ? state : "ready";
+    case "seeked":
+      return context?.isPaused === false ? "playing" : "ready";
+    case "ended":
+      return "ended";
+    case "error":
+      return "error";
+  }
 }
 
 interface ActiveReplayRange {
@@ -89,6 +146,9 @@ function formatSec(sec: number): string {
 export function ListeningPlayer({
   paperId,
   defaultAudioFile,
+  audioStatus,
+  audioUrl,
+  manifestDurationSec,
   allListeningUnits,
   unit,
   studyMode,
@@ -108,6 +168,8 @@ export function ListeningPlayer({
   onExamAllAudioFinished,
   onExamResumeFollow,
   onExamForceSubmit,
+  onReadTranscript,
+  onSkipListeningExam,
   onTimePersist,
   onSelectAnswer,
   onToggleEliminate,
@@ -115,6 +177,7 @@ export function ListeningPlayer({
   onFocusQuestion,
 }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const transcriptSectionRef = useRef<HTMLElement | null>(null);
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const sentenceRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -213,9 +276,13 @@ export function ListeningPlayer({
         : null;
 
   const audioFile = unit.audioFile?.trim() || defaultAudioFile?.trim() || "";
-  const hasAudio = audioFile.length > 0;
+  const hasAudio =
+    audioStatus !== undefined
+      ? audioStatus === "ok" && Boolean(audioUrl)
+      : audioFile.length > 0;
   const audioSrc = hasAudio
-    ? `/api/papers/${encodeURIComponent(paperId)}/audio?file=${encodeURIComponent(audioFile)}`
+    ? (audioUrl ??
+      `/api/papers/${encodeURIComponent(paperId)}/audio?file=${encodeURIComponent(audioFile)}`)
     : "";
 
   // Compute safe initial time (restore savedTimeSec across main-tab switches!)
@@ -236,13 +303,82 @@ export function ListeningPlayer({
 
   const prevAudioSrcRef = useRef<string>(audioSrc);
   const currentSecRef = useRef<number>(resolveRestoredTime(savedTimeSec));
+  const pendingSeekSecRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackState, setPlaybackState] = useState<AudioPlaybackState>("idle");
+  const [stallTimedOut, setStallTimedOut] = useState(false);
+  const stallTimerRef = useRef<number | null>(null);
   const [currentSec, setCurrentSec] = useState(() =>
     resolveRestoredTime(savedTimeSec)
   );
-  const [totalDurationSec, setTotalDurationSec] = useState(0);
+  const [dragPreviewRelSec, setDragPreviewRelSec] = useState<number | null>(null);
+  const dragPreviewRelSecRef = useRef<number | null>(null);
+  const isScrubbingRef = useRef(false);
+  const [totalDurationSec, setTotalDurationSec] = useState(() =>
+    typeof manifestDurationSec === "number" && manifestDurationSec > 0
+      ? manifestDurationSec
+      : 0
+  );
   const [audioError, setAudioError] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1.0);
+
+  const dispatchAudioEvent = useCallback(
+    (event: AudioPlaybackEvent, context?: { isPaused?: boolean }) => {
+      setPlaybackState((prev) => reduceAudioPlaybackState(prev, event, context));
+    },
+    []
+  );
+
+  const clearStallTimer = useCallback(() => {
+    if (stallTimerRef.current !== null) {
+      window.clearTimeout(stallTimerRef.current);
+      stallTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (playbackState === "buffering") {
+      if (stallTimerRef.current === null) {
+        stallTimerRef.current = window.setTimeout(() => {
+          stallTimerRef.current = null;
+          setStallTimedOut(true);
+        }, STALL_TIMEOUT_MS);
+      }
+    } else {
+      clearStallTimer();
+      if (
+        playbackState === "playing" ||
+        playbackState === "ready" ||
+        playbackState === "idle" ||
+        playbackState === "ended"
+      ) {
+        setStallTimedOut(false);
+      }
+    }
+  }, [playbackState, clearStallTimer]);
+
+  useEffect(() => {
+    return () => clearStallTimer();
+  }, [clearStallTimer]);
+
+  const safeSeekAudio = useCallback(
+    (audio: HTMLAudioElement | null, targetSec: number): boolean => {
+      if (!audio || audio.seekable.length === 0) return false;
+      const minSeek = audio.seekable.start(0);
+      const maxSeek = audio.seekable.end(audio.seekable.length - 1);
+      if (
+        !Number.isFinite(minSeek) ||
+        !Number.isFinite(maxSeek) ||
+        maxSeek <= minSeek
+      ) {
+        return false;
+      }
+      const clamped = Math.max(minSeek, Math.min(maxSeek, targetSec));
+      audio.currentTime = clamped;
+      return true;
+    },
+    []
+  );
 
   // Blind listening mask: off in analysis/reading, optional in study
   const [blindMask, setBlindMask] = useState(
@@ -253,6 +389,7 @@ export function ListeningPlayer({
 
   // Sentence-loop & 3-level replay range state
   const [loopSentenceId, setLoopSentenceId] = useState<string | null>(null);
+  const activeSentenceReplayEndSecRef = useRef<number | null>(null);
   const [replayRange, setReplayRange] = useState<ActiveReplayRange | null>(null);
   const [stemSpeakingNotice, setStemSpeakingNotice] = useState<string | null>(
     null
@@ -286,17 +423,28 @@ export function ListeningPlayer({
   useEffect(() => {
     if (prevAudioSrcRef.current !== audioSrc) {
       prevAudioSrcRef.current = audioSrc;
-      setTotalDurationSec(0);
+      setTotalDurationSec(
+        typeof manifestDurationSec === "number" && manifestDurationSec > 0
+          ? manifestDurationSec
+          : 0
+      );
       setAudioError(null);
+      setStallTimedOut(false);
+      dispatchAudioEvent("reset");
       setIsPlaying(false);
+      pendingSeekSecRef.current = null;
+      activeSentenceReplayEndSecRef.current = null;
       const start = resolveRestoredTime(savedTimeSec);
       setCurrentSec(start);
       currentSecRef.current = start;
+      setDragPreviewRelSec(null);
+      dragPreviewRelSecRef.current = null;
+      isScrubbingRef.current = false;
       setPointA(null);
       setPointB(null);
       setAbLoopActive(false);
     }
-  }, [audioSrc, resolveRestoredTime, savedTimeSec]);
+  }, [audioSrc, manifestDurationSec, resolveRestoredTime, savedTimeSec, dispatchAudioEvent]);
 
   // When unit changes, restore saved progress for the target unit (or sliceStartSec)
   useEffect(() => {
@@ -304,6 +452,7 @@ export function ListeningPlayer({
     // In active exam continuous mode with a single paper-level track, never pause or seek on unit switches
     if (isExamLocked && isSinglePaperTrack) {
       setLoopSentenceId(null);
+      activeSentenceReplayEndSecRef.current = null;
       setReplayRange(null);
       setPeekedIds({});
       setHighlightedSentenceIds([]);
@@ -316,7 +465,7 @@ export function ListeningPlayer({
       if (audio) {
         if (isExamLocked && !isSinglePaperTrack) {
           // Multi-MP3 exam continuous mode: load next unit's audio and auto-play from start
-          audio.currentTime = 0;
+          safeSeekAudio(audio, 0);
           audio.playbackRate = 1.0;
           audio
             .play()
@@ -330,7 +479,7 @@ export function ListeningPlayer({
         } else {
           audio.pause();
           if (audio.readyState >= 1) {
-            audio.currentTime = targetTime;
+            safeSeekAudio(audio, targetTime);
           }
           setIsPlaying(false);
         }
@@ -339,11 +488,15 @@ export function ListeningPlayer({
       }
       setCurrentSec(isExamLocked ? 0 : targetTime);
       currentSecRef.current = isExamLocked ? 0 : targetTime;
+      setDragPreviewRelSec(null);
+      dragPreviewRelSecRef.current = null;
+      isScrubbingRef.current = false;
       setPointA(null);
       setPointB(null);
       setAbLoopActive(false);
     }
     setLoopSentenceId(null);
+    activeSentenceReplayEndSecRef.current = null;
     setReplayRange(null);
     setPeekedIds({});
     setHighlightedSentenceIds([]);
@@ -494,7 +647,7 @@ export function ListeningPlayer({
     if (replayRange) {
       if (t >= replayRange.endSec) {
         if (replayRange.loop) {
-          audio.currentTime = replayRange.startSec;
+          safeSeekAudio(audio, replayRange.startSec);
           return;
         } else {
           audio.pause();
@@ -510,10 +663,20 @@ export function ListeningPlayer({
       const target = allSentences.find((s) => s.id === loopSentenceId);
       if (target?.startMs !== undefined && target?.endMs !== undefined) {
         if (t >= target.endMs / 1000) {
-          audio.currentTime = target.startMs / 1000;
+          safeSeekAudio(audio, target.startMs / 1000);
           return;
         }
       }
+    } else if (
+      hasSentenceTimestamps &&
+      activeSentenceReplayEndSecRef.current !== null &&
+      t >= activeSentenceReplayEndSecRef.current
+    ) {
+      // Single-sentence non-loop replay stops cleanly at sentence endMs
+      audio.pause();
+      setIsPlaying(false);
+      activeSentenceReplayEndSecRef.current = null;
+      return;
     }
 
     // 2. Manual A-B loop (fallback mode)
@@ -525,7 +688,7 @@ export function ListeningPlayer({
       pointB > pointA
     ) {
       if (t >= pointB || t < pointA - 0.25) {
-        audio.currentTime = pointA;
+        safeSeekAudio(audio, pointA);
         return;
       }
     }
@@ -533,7 +696,7 @@ export function ListeningPlayer({
     // 3. Respect unit audio slice end (non-exam modes only)
     if (sliceEndSec !== null && t >= sliceEndSec) {
       audio.pause();
-      audio.currentTime = sliceStartSec;
+      safeSeekAudio(audio, sliceStartSec);
       currentSecRef.current = sliceStartSec;
       setCurrentSec(sliceStartSec);
       setIsPlaying(false);
@@ -542,6 +705,8 @@ export function ListeningPlayer({
 
   const handleAudioEnded = () => {
     setIsPlaying(false);
+    activeSentenceReplayEndSecRef.current = null;
+    setReplayRange(null);
     if (isExamLocked) {
       // Multi-unit standalone MP3s: auto-advance to next unit and keep playing
       if (!isSinglePaperTrack && onExamUnitEnded) {
@@ -554,6 +719,7 @@ export function ListeningPlayer({
       onExamAllAudioFinished?.();
       return;
     }
+    setLoopSentenceId(null);
     setCurrentSec(sliceStartSec);
     currentSecRef.current = sliceStartSec;
   };
@@ -565,7 +731,9 @@ export function ListeningPlayer({
       audio.load();
     }
     const startSec = isSinglePaperTrack ? 0 : sliceStartSec;
-    audio.currentTime = startSec;
+    if (!safeSeekAudio(audio, startSec) && startSec > 0) {
+      pendingSeekSecRef.current = startSec;
+    }
     audio.playbackRate = 1.0;
     setSpeed(1.0);
     setCurrentSec(startSec);
@@ -597,6 +765,7 @@ export function ListeningPlayer({
     if (!audio) return;
     if (isPlaying) {
       audio.pause();
+      activeSentenceReplayEndSecRef.current = null;
       setIsPlaying(false);
     } else {
       if (audio.readyState === 0) {
@@ -607,7 +776,9 @@ export function ListeningPlayer({
         (audio.currentTime < sliceStartSec ||
           (sliceEndSec !== null && audio.currentTime >= sliceEndSec))
       ) {
-        audio.currentTime = sliceStartSec;
+        if (!safeSeekAudio(audio, sliceStartSec) && sliceStartSec > 0) {
+          pendingSeekSecRef.current = sliceStartSec;
+        }
       }
       audio.playbackRate = speed;
       audio
@@ -624,19 +795,47 @@ export function ListeningPlayer({
     }
   };
 
-  const seekRelativeToUnit = (nextRelativeSec: number) => {
-    if (isExamLocked) return;
-    const audio = audioRef.current;
-    const clamped = Math.max(0, Math.min(unitDurationSec, nextRelativeSec));
-    const absolute = sliceStartSec + clamped;
-    setCurrentSec(absolute);
-    currentSecRef.current = absolute;
-    onTimePersistRef.current?.(unit.id, absolute);
-    setReplayRange(null);
-    if (audio) {
-      audio.currentTime = absolute;
+  const seekRelativeToUnit = useCallback(
+    (nextRelativeSec: number) => {
+      if (isExamLocked) return;
+      const audio = audioRef.current;
+      const clamped = Math.max(0, Math.min(unitDurationSec, nextRelativeSec));
+      const absolute = sliceStartSec + clamped;
+      setReplayRange(null);
+      activeSentenceReplayEndSecRef.current = null;
+      if (audio) {
+        if (!safeSeekAudio(audio, absolute)) {
+          return;
+        }
+      }
+      setCurrentSec(absolute);
+      currentSecRef.current = absolute;
+      onTimePersistRef.current?.(unit.id, absolute);
+    },
+    [isExamLocked, unitDurationSec, sliceStartSec, safeSeekAudio, unit.id]
+  );
+
+  const commitScrubPreview = useCallback(() => {
+    const preview = dragPreviewRelSecRef.current;
+    if (!isScrubbingRef.current && preview === null) return;
+    isScrubbingRef.current = false;
+    dragPreviewRelSecRef.current = null;
+    setDragPreviewRelSec(null);
+    if (preview !== null) {
+      seekRelativeToUnit(preview);
     }
-  };
+  }, [seekRelativeToUnit]);
+
+  useEffect(() => {
+    if (dragPreviewRelSec === null) return;
+    const handlePointerFinish = () => commitScrubPreview();
+    window.addEventListener("pointerup", handlePointerFinish);
+    window.addEventListener("pointercancel", handlePointerFinish);
+    return () => {
+      window.removeEventListener("pointerup", handlePointerFinish);
+      window.removeEventListener("pointercancel", handlePointerFinish);
+    };
+  }, [dragPreviewRelSec, commitScrubPreview]);
 
   const nudgeSec = (delta: number) => {
     if (isExamLocked) return;
@@ -649,15 +848,62 @@ export function ListeningPlayer({
     if (!audio || sentence.startMs === undefined) return;
     setReplayRange(null);
     const targetSec = sentence.startMs / 1000;
-    audio.currentTime = targetSec;
+    if (audio.readyState === 0) {
+      audio.load();
+    }
+    if (!safeSeekAudio(audio, targetSec)) {
+      pendingSeekSecRef.current = targetSec;
+    }
     audio.playbackRate = speed;
     setCurrentSec(targetSec);
     currentSecRef.current = targetSec;
-    setLoopSentenceId(enableLoop ? sentence.id : null);
+    if (enableLoop) {
+      setLoopSentenceId(sentence.id);
+      activeSentenceReplayEndSecRef.current = null;
+    } else {
+      setLoopSentenceId(null);
+      activeSentenceReplayEndSecRef.current =
+        sentence.endMs !== undefined ? sentence.endMs / 1000 : null;
+    }
     audio
       .play()
-      .then(() => setIsPlaying(true))
+      .then(() => {
+        setIsPlaying(true);
+        setAudioError(null);
+      })
       .catch(() => {});
+  };
+
+  const handleRetryAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    setStallTimedOut(false);
+    setAudioError(null);
+    dispatchAudioEvent("loadstart");
+    if (currentSecRef.current > sliceStartSec) {
+      pendingSeekSecRef.current = currentSecRef.current;
+    }
+    audio.load();
+    audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setAudioError(null);
+      })
+      .catch(() => {
+        setIsPlaying(false);
+      });
+  };
+
+  const handleReadTranscriptAction = () => {
+    setBlindMask(false);
+    onReadTranscript?.();
+    window.requestAnimationFrame(() => {
+      transcriptSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
   };
 
   const scrollToSentence = (sentenceId: string) => {
@@ -693,6 +939,7 @@ export function ListeningPlayer({
       const maxEndSec = Math.max(...timed.map((s) => s.endMs! / 1000));
 
       setLoopSentenceId(null);
+      activeSentenceReplayEndSecRef.current = null;
       setReplayRange({
         startSec: minStartSec,
         endSec: Math.max(minStartSec + 0.5, maxEndSec + 0.15),
@@ -701,7 +948,9 @@ export function ListeningPlayer({
         sentenceIds,
       });
 
-      audio.currentTime = minStartSec;
+      if (!safeSeekAudio(audio, minStartSec)) {
+        pendingSeekSecRef.current = minStartSec;
+      }
       audio.playbackRate = speed;
       setCurrentSec(minStartSec);
       currentSecRef.current = minStartSec;
@@ -713,7 +962,7 @@ export function ListeningPlayer({
         })
         .catch(() => {});
     },
-    [allSentences, speed, isExamLocked]
+    [allSentences, speed, isExamLocked, safeSeekAudio]
   );
 
   /**
@@ -766,7 +1015,7 @@ export function ListeningPlayer({
     setPointB(currentSec);
     setAbLoopActive(true);
     if (audioRef.current) {
-      audioRef.current.currentTime = a;
+      safeSeekAudio(audioRef.current, a);
       if (!isPlaying) {
         audioRef.current
           .play()
@@ -797,27 +1046,40 @@ export function ListeningPlayer({
         )
       : null;
 
+  const displayedRelativeSec = dragPreviewRelSec ?? relativeSec;
   const progressPercent = durationReady
-    ? Math.max(0, Math.min(100, (relativeSec / unitDurationSec) * 100))
+    ? Math.max(0, Math.min(100, (displayedRelativeSec / unitDurationSec) * 100))
     : 0;
 
   return (
     <div className="space-y-4">
-      {/* Hidden native audio element — mounted only when audioFile exists */}
+      {/* Hidden native audio element — mounted only when audioUrl is playable */}
       {hasAudio && (
         <audio
           key={audioSrc}
           ref={audioRef}
           src={audioSrc}
           preload="metadata"
+          onLoadStart={() => {
+            setStallTimedOut(false);
+            setAudioError(null);
+            dispatchAudioEvent("loadstart");
+          }}
           onLoadedMetadata={(e) => {
             const el = e.currentTarget;
             if (Number.isFinite(el.duration) && el.duration > 0) {
               setTotalDurationSec(el.duration);
             }
             el.playbackRate = isExamLocked ? 1.0 : speed;
-            if (isExamLocked && !isSinglePaperTrack) {
-              el.currentTime = 0;
+            const queuedSeek = pendingSeekSecRef.current;
+            pendingSeekSecRef.current = null;
+            if (queuedSeek !== null) {
+              if (safeSeekAudio(el, queuedSeek)) {
+                setCurrentSec(queuedSeek);
+                currentSecRef.current = queuedSeek;
+              }
+            } else if (isExamLocked && !isSinglePaperTrack) {
+              safeSeekAudio(el, 0);
               setCurrentSec(0);
               currentSecRef.current = 0;
               el.play()
@@ -825,12 +1087,12 @@ export function ListeningPlayer({
                 .catch(() => setIsPlaying(false));
             } else if (!isExamMode) {
               const restoreTarget = resolveRestoredTime(currentSecRef.current);
-              if (restoreTarget > 0) {
-                el.currentTime = restoreTarget;
+              if (restoreTarget > 0 && safeSeekAudio(el, restoreTarget)) {
                 setCurrentSec(restoreTarget);
               }
             }
             setAudioError(null);
+            dispatchAudioEvent("loadedmetadata");
           }}
           onDurationChange={(e) => {
             const d = e.currentTarget.duration;
@@ -838,11 +1100,33 @@ export function ListeningPlayer({
               setTotalDurationSec(d);
             }
           }}
+          onWaiting={() => dispatchAudioEvent("waiting")}
+          onStalled={() => dispatchAudioEvent("stalled")}
+          onPlaying={() => {
+            setIsPlaying(true);
+            setAudioError(null);
+            setStallTimedOut(false);
+            dispatchAudioEvent("playing");
+          }}
+          onPause={() => {
+            setIsPlaying(false);
+            dispatchAudioEvent("pause");
+          }}
+          onSeeked={(e) => {
+            const el = e.currentTarget;
+            setCurrentSec(el.currentTime);
+            currentSecRef.current = el.currentTime;
+            dispatchAudioEvent("seeked", { isPaused: el.paused });
+          }}
           onTimeUpdate={handleTimeUpdate}
-          onEnded={handleAudioEnded}
+          onEnded={() => {
+            dispatchAudioEvent("ended");
+            handleAudioEnded();
+          }}
           onError={() => {
             setIsPlaying(false);
-            setAudioError(`音频加载失败：${audioFile}`);
+            setAudioError(`音频加载失败：${audioFile || "audio"}`);
+            dispatchAudioEvent("error");
           }}
         />
       )}
@@ -878,7 +1162,9 @@ export function ListeningPlayer({
                     }`}
                   >
                     {!hasAudio
-                      ? "暂无音频 · 仅显示原文与题目"
+                      ? audioStatus === "disabled"
+                        ? "音频服务暂停 · 可看原文练习"
+                        : "暂无音频 · 仅显示原文与题目"
                       : examAudioFinished
                         ? "全真模考音频已播完 · 可随时交卷"
                         : examSessionActive
@@ -896,7 +1182,9 @@ export function ListeningPlayer({
                     }`}
                   >
                     {!hasAudio
-                      ? "暂无音频 · 仅显示原文与题目"
+                      ? audioStatus === "disabled"
+                        ? "音频服务暂停 · 可看原文练习"
+                        : "暂无音频 · 仅显示原文与题目"
                       : hasSentenceTimestamps
                         ? "句级同步 · 点句跳转与单句循环"
                         : "手动 A-B 复读模式"}
@@ -1020,14 +1308,51 @@ export function ListeningPlayer({
         </div>
 
         {!hasAudio && (
-          <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-900">
-            暂无音频，仅显示原文与题目。
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-900">
+            <span>
+              {audioStatus === "disabled"
+                ? "音频服务暂停，可看原文练习。"
+                : "本卷暂无音频，可做阅读/写作/翻译，或直接看原文练习。"}
+            </span>
+            <button
+              type="button"
+              onClick={handleReadTranscriptAction}
+              className="rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100"
+            >
+              查看听力原文
+            </button>
           </div>
         )}
 
-        {hasAudio && audioError && (
-          <div className="mt-3 rounded-lg bg-[var(--wrong-soft)] px-3 py-2 text-xs text-[var(--wrong)]">
-            {audioError}
+        {hasAudio && playbackState === "buffering" && !stallTimedOut && !audioError && (
+          <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            音频缓冲中…
+          </div>
+        )}
+
+        {hasAudio && (stallTimedOut || playbackState === "error" || Boolean(audioError)) && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-[var(--wrong-soft)] px-3.5 py-2.5 text-xs text-[var(--wrong)]">
+            <span>
+              {audioError
+                ? audioError
+                : "音频缓冲超时（已等待 15 秒），请重试或先查看听力原文练习。"}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleRetryAudio}
+                className="rounded-lg border border-rose-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-800 hover:bg-rose-50"
+              >
+                重试加载
+              </button>
+              <button
+                type="button"
+                onClick={handleReadTranscriptAction}
+                className="rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                查看听力原文
+              </button>
+            </div>
           </div>
         )}
 
@@ -1059,14 +1384,25 @@ export function ListeningPlayer({
               /* Real Exam Continuous Playback Bar: locked transport + read-only progress */
               <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
                 {!examSessionActive && !examAudioFinished ? (
-                  <button
-                    type="button"
-                    onClick={startExamContinuousPlay}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-amber-700"
-                  >
-                    <Play className="h-4 w-4" />
-                    <span>开始考试播放（整卷连播）</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={startExamContinuousPlay}
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-amber-700"
+                    >
+                      <Play className="h-4 w-4" />
+                      <span>开始考试播放（整卷连播）</span>
+                    </button>
+                    {onSkipListeningExam && (
+                      <button
+                        type="button"
+                        onClick={onSkipListeningExam}
+                        className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] transition hover:border-amber-300 hover:text-amber-900"
+                      >
+                        跳过听力（仅测阅读）
+                      </button>
+                    )}
+                  </div>
                 ) : examSessionActive ? (
                   <div className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700">
                     <Radio className="h-4 w-4 animate-pulse" />
@@ -1143,7 +1479,7 @@ export function ListeningPlayer({
                 {/* Scrubber with optional A-B visual range */}
                 <div className="relative flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
                   <span className="w-10 text-right font-mono text-xs text-[var(--ink-muted)]">
-                    {formatSec(relativeSec)}
+                    {formatSec(displayedRelativeSec)}
                   </span>
                   <div className="relative flex-1">
                     {!hasSentenceTimestamps &&
@@ -1162,8 +1498,23 @@ export function ListeningPlayer({
                       min={0}
                       max={unitDurationSec}
                       step={0.1}
-                      value={relativeSec}
-                      onChange={(e) => seekRelativeToUnit(Number(e.target.value))}
+                      value={displayedRelativeSec}
+                      onPointerDown={() => {
+                        isScrubbingRef.current = true;
+                        dragPreviewRelSecRef.current = relativeSec;
+                        setDragPreviewRelSec(relativeSec);
+                      }}
+                      onChange={(e) => {
+                        const nextRel = Number(e.target.value);
+                        if (isScrubbingRef.current) {
+                          dragPreviewRelSecRef.current = nextRel;
+                          setDragPreviewRelSec(nextRel);
+                        } else {
+                          seekRelativeToUnit(nextRel);
+                        }
+                      }}
+                      onPointerUp={commitScrubPreview}
+                      onPointerCancel={commitScrubPreview}
                       className="relative z-10 w-full cursor-pointer accent-[var(--accent)]"
                       aria-label="音频进度条"
                     />
@@ -1305,6 +1656,7 @@ export function ListeningPlayer({
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left: Transcript */}
         <section
+          ref={transcriptSectionRef}
           className={`rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs ${
             isReadingOnly
               ? "lg:col-span-12"
@@ -1328,6 +1680,15 @@ export function ListeningPlayer({
               <p className="mt-1 text-xs text-[var(--ink-muted)]">
                 提交后将自动恢复完整听力原文、中文译文、深度精析与三级精准回听。
               </p>
+              {!hasAudio && (
+                <button
+                  type="button"
+                  onClick={handleReadTranscriptAction}
+                  className="mt-4 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-2 text-xs font-semibold text-[var(--accent)] hover:brightness-95"
+                >
+                  查看听力原文练习
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-2.5">

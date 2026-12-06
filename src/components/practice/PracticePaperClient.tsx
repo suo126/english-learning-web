@@ -3,8 +3,15 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import type { Paper } from "@/lib/schema/paper";
-import type { ClientPaper } from "@/lib/papers/types";
+import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
+import type { ClientPaper, PaperCompleteness } from "@/lib/papers/types";
 import { PracticeWorkspace } from "./PracticeWorkspace";
+
+export interface PaperAudioInfo {
+  status: PaperAudioRuntimeStatus;
+  audioUrl: string | null;
+  durationSec: number | null;
+}
 
 interface AttemptRow {
   id: string;
@@ -28,6 +35,7 @@ interface WrongRow {
 
 interface PaperPayload {
   paper: Paper;
+  audio?: PaperAudioInfo;
   recentAttempts: AttemptRow[];
   unresolvedWrongs: Array<{ questionId: string; unitId: string }>;
   paperWrongs: WrongRow[];
@@ -93,6 +101,8 @@ export function PracticePaperClient({
     return (
       <PracticeWorkspace
         paper={payload.paper}
+        audio={payload.audio}
+        completeness={initialPaper.completeness as PaperCompleteness}
         latestAttempt={latestAttempt}
         paperAttempts={attemptRows}
         initialUnresolvedWrongs={payload.unresolvedWrongs}

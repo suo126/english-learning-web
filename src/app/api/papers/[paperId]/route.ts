@@ -3,6 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
+import { resolvePaperAudio } from "@/lib/papers/audio";
 import { loadPaperById } from "@/lib/papers/loader";
 
 export const dynamic = "force-dynamic";
@@ -48,9 +49,16 @@ export async function GET(
       ),
   ]);
 
+  const resolvedAudio = resolvePaperAudio(paperId);
+
   return applyGuestCookie(
     NextResponse.json({
       paper,
+      audio: {
+        status: resolvedAudio.status,
+        audioUrl: resolvedAudio.audioUrl,
+        durationSec: resolvedAudio.durationSec,
+      },
       recentAttempts,
       unresolvedWrongs: paperWrongs.filter((w) => w.status === "unresolved"),
       paperWrongs,
