@@ -73,6 +73,7 @@ interface PracticeWorkspaceProps {
   initialUnresolvedWrongs?: UnresolvedWrongItem[];
   initialPaperWrongs?: InitialPaperWrongItem[];
   contentHash?: string;
+  userId?: string;
 }
 
 interface ExamSkipDialogState {
@@ -113,6 +114,7 @@ export function PracticeWorkspace({
   initialUnresolvedWrongs = [],
   initialPaperWrongs = [],
   contentHash,
+  userId,
 }: PracticeWorkspaceProps) {
   const searchParams = useSearchParams();
 
@@ -348,11 +350,15 @@ export function PracticeWorkspace({
   const listeningTimeMapRef = useRef<Record<string, number>>({});
   const lastListeningSaveAtRef = useRef(0);
   const modeMenuRef = useRef<HTMLDivElement | null>(null);
-  // Content-versioned draft key: a re-imported paper with different content
-  // starts from a clean draft instead of inheriting answers for old questions.
-  const storageKey = contentHash
+  // Content-versioned & user-scoped draft key: isolates drafts per user and paper version.
+  const legacyStorageKey = contentHash
     ? `cet4-draft:${paper.id}:${contentHash}`
     : `cet4-draft:${paper.id}`;
+  const storageKey = userId
+    ? contentHash
+      ? `cet4-draft:${userId}:${paper.id}:${contentHash}`
+      : `cet4-draft:${userId}:${paper.id}`
+    : null;
 
   const latestDraftRef = useRef({
     answers,
@@ -372,7 +378,7 @@ export function PracticeWorkspace({
   };
 
   const saveDraftNow = useCallback(() => {
-    if (!hydratedRef.current) return;
+    if (!hydratedRef.current || !storageKey) return;
     try {
       localStorage.setItem(
         storageKey,
@@ -556,41 +562,55 @@ export function PracticeWorkspace({
   // Hydrate answers & listeningTimes from localStorage draft OR latest saved SQLite attempt
   useEffect(() => {
     hydratedRef.current = false;
-    try {
-      const savedRaw = localStorage.getItem(storageKey);
-      if (savedRaw) {
-        const parsed = JSON.parse(savedRaw) as {
-          answers?: Record<string, string>;
-          eliminated?: Record<string, string[]>;
-          readingHighlights?: Record<string, string[]>;
-          writingText?: string;
-          translationText?: string;
-          elapsedSec?: number;
-          listeningTimes?: Record<string, number>;
-        };
-        if (parsed.answers) setAnswers(parsed.answers);
-        if (parsed.eliminated) setEliminated(parsed.eliminated);
-        if (
-          parsed.readingHighlights &&
-          typeof parsed.readingHighlights === "object"
-        ) {
-          setReadingHighlights(parsed.readingHighlights);
+    if (storageKey) {
+      try {
+        let savedRaw = localStorage.getItem(storageKey);
+        if (!savedRaw) {
+          const legacyRaw = localStorage.getItem(legacyStorageKey);
+          if (legacyRaw) {
+            savedRaw = legacyRaw;
+            try {
+              localStorage.setItem(storageKey, legacyRaw);
+              localStorage.removeItem(legacyStorageKey);
+            } catch {
+              // ignore storage errors
+            }
+          }
         }
-        if (typeof parsed.writingText === "string")
-          setWritingText(parsed.writingText);
-        if (typeof parsed.translationText === "string")
-          setTranslationText(parsed.translationText);
-        if (typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0)
-          setElapsedSec(parsed.elapsedSec);
-        if (parsed.listeningTimes && typeof parsed.listeningTimes === "object") {
-          listeningTimeMapRef.current = { ...parsed.listeningTimes };
-          setDraftVersion((v) => v + 1);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw) as {
+            answers?: Record<string, string>;
+            eliminated?: Record<string, string[]>;
+            readingHighlights?: Record<string, string[]>;
+            writingText?: string;
+            translationText?: string;
+            elapsedSec?: number;
+            listeningTimes?: Record<string, number>;
+          };
+          if (parsed.answers) setAnswers(parsed.answers);
+          if (parsed.eliminated) setEliminated(parsed.eliminated);
+          if (
+            parsed.readingHighlights &&
+            typeof parsed.readingHighlights === "object"
+          ) {
+            setReadingHighlights(parsed.readingHighlights);
+          }
+          if (typeof parsed.writingText === "string")
+            setWritingText(parsed.writingText);
+          if (typeof parsed.translationText === "string")
+            setTranslationText(parsed.translationText);
+          if (typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0)
+            setElapsedSec(parsed.elapsedSec);
+          if (parsed.listeningTimes && typeof parsed.listeningTimes === "object") {
+            listeningTimeMapRef.current = { ...parsed.listeningTimes };
+            setDraftVersion((v) => v + 1);
+          }
+          hydratedRef.current = true;
+          return;
         }
-        hydratedRef.current = true;
-        return;
+      } catch {
+        // ignore malformed local draft
       }
-    } catch {
-      // ignore malformed local draft
     }
 
     if (latestAttempt) {
@@ -618,7 +638,7 @@ export function PracticeWorkspace({
       }
     }
     hydratedRef.current = true;
-  }, [storageKey, latestAttempt]);
+  }, [storageKey, legacyStorageKey, latestAttempt]);
 
   // Persist draft locally only AFTER hydration completes
   useEffect(() => {
@@ -1541,7 +1561,13 @@ export function PracticeWorkspace({
     setStudyMode("study");
     setSheetOpen(false);
     setModeMenuOpen(false);
-    localStorage.removeItem(storageKey);
+    if (storageKey) {
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {
+        // ignore storage errors
+      }
+    }
     if (activeUnitId) {
       try {
         localStorage.setItem(

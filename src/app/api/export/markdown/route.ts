@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
+import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { vocabEntries, wrongQuestions } from "@/lib/db/schema";
 
@@ -9,11 +10,20 @@ function escapePipe(text: string): string {
   return text.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const identity = await resolveIdentity(req);
   const db = await ensureDbReady();
   const [wrongs, vocabs] = await Promise.all([
-    db.select().from(wrongQuestions).orderBy(desc(wrongQuestions.updatedAt)),
-    db.select().from(vocabEntries).orderBy(desc(vocabEntries.updatedAt)),
+    db
+      .select()
+      .from(wrongQuestions)
+      .where(eq(wrongQuestions.userId, identity.userId))
+      .orderBy(desc(wrongQuestions.updatedAt)),
+    db
+      .select()
+      .from(vocabEntries)
+      .where(eq(vocabEntries.userId, identity.userId))
+      .orderBy(desc(vocabEntries.updatedAt)),
   ]);
 
   const dateStr = new Date().toISOString().slice(0, 10);
@@ -78,11 +88,14 @@ export async function GET() {
 
   const markdown = lines.join("\n");
 
-  return new NextResponse(markdown, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "Content-Disposition": `attachment; filename="cet4-review-${dateStr}.md"`,
-    },
-  });
+  return applySessionCookies(
+    new NextResponse(markdown, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Disposition": `attachment; filename="cet4-review-${dateStr}.md"`,
+      },
+    }),
+    identity
+  );
 }

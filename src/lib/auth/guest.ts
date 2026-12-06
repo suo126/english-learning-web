@@ -4,19 +4,12 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { ensureDbReady } from "@/lib/db";
 import { users } from "@/lib/db/schema";
+import { getAuthSecret } from "./secret";
 
 export const GUEST_COOKIE_NAME = "cet4_guest";
-const GUEST_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
-const UUID_RE =
+export const GUEST_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+export const GUEST_UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-function getAuthSecret(): string {
-  return (
-    process.env.AUTH_SECRET?.trim() ||
-    process.env.TURSO_AUTH_TOKEN?.trim() ||
-    "cet4-studio-local-dev-secret-change-me"
-  );
-}
 
 function signGuestId(userId: string): string {
   return crypto
@@ -42,7 +35,7 @@ export function verifySignedGuestCookieValue(
 
   const userId = rawValue.slice(0, dotIdx);
   const sig = rawValue.slice(dotIdx + 1);
-  if (!UUID_RE.test(userId) || sig.length !== 64) return null;
+  if (!GUEST_UUID_RE.test(userId) || sig.length !== 64) return null;
 
   const expected = signGuestId(userId);
   const sigBuf = Buffer.from(sig, "utf8");
@@ -52,7 +45,7 @@ export function verifySignedGuestCookieValue(
   return crypto.timingSafeEqual(sigBuf, expBuf) ? userId : null;
 }
 
-function parseCookieFromHeader(
+export function parseCookieFromHeader(
   cookieHeader: string | null,
   name: string
 ): string | null {
@@ -74,7 +67,7 @@ export interface GuestSessionContext {
   cookieValueToSet: string | null;
 }
 
-async function ensureGuestUserRow(
+export async function ensureGuestUserRow(
   userId: string,
   cookieValue: string
 ): Promise<string> {

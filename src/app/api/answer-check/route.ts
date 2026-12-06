@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { createRateLimiter, extractClientIp } from "@/lib/http/rate-limit";
 import { readReviewForPaper } from "@/lib/papers/reviews";
 import {
   findObjectiveQuestionForScoring,
@@ -22,56 +23,10 @@ const AnswerCheckInputSchema = z.object({
 });
 
 // Module-level sliding-window rate limiter: 60 requests / 60s per IP.
-const RATE_LIMIT_MAX = 60;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_CLEANUP_INTERVAL_MS = 60_000;
-
-const ipWindowMap = new Map<string, number[]>();
-let lastCleanupMs = 0;
-
-function extractClientIp(req: Request): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (!forwarded) return "unknown";
-  const first = forwarded.split(",")[0]?.trim();
-  return first && first.length > 0 ? first : "unknown";
-}
-
-function cleanupExpiredBuckets(nowMs: number): void {
-  if (nowMs - lastCleanupMs < RATE_LIMIT_CLEANUP_INTERVAL_MS) return;
-  lastCleanupMs = nowMs;
-  const cutoff = nowMs - RATE_LIMIT_WINDOW_MS;
-  for (const [ip, timestamps] of ipWindowMap.entries()) {
-    const recent = timestamps.filter((ts) => ts > cutoff);
-    if (recent.length === 0) {
-      ipWindowMap.delete(ip);
-    } else if (recent.length !== timestamps.length) {
-      ipWindowMap.set(ip, recent);
-    }
-  }
-}
-
-function checkRateLimit(ip: string): { allowed: true } | { allowed: false; retryAfterSec: number } {
-  const nowMs = Date.now();
-  cleanupExpiredBuckets(nowMs);
-
-  const cutoff = nowMs - RATE_LIMIT_WINDOW_MS;
-  const existing = ipWindowMap.get(ip) ?? [];
-  const recent = existing.filter((ts) => ts > cutoff);
-
-  if (recent.length >= RATE_LIMIT_MAX) {
-    ipWindowMap.set(ip, recent);
-    const oldest = recent[0] ?? nowMs;
-    const retryAfterSec = Math.max(
-      1,
-      Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - nowMs) / 1000)
-    );
-    return { allowed: false, retryAfterSec };
-  }
-
-  recent.push(nowMs);
-  ipWindowMap.set(ip, recent);
-  return { allowed: true };
-}
+const checkRateLimit = createRateLimiter({
+  maxRequests: 60,
+  windowMs: 60_000,
+});
 
 export async function POST(req: Request) {
   const ip = extractClientIp(req);

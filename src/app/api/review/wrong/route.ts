@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
+import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { wrongQuestions } from "@/lib/db/schema";
 import {
@@ -31,7 +31,7 @@ const PatchWrongSchema = z
   );
 
 export async function GET(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId")?.trim();
   const unitId = url.searchParams.get("unitId")?.trim();
@@ -39,7 +39,7 @@ export async function GET(req: Request) {
   const errorTag = url.searchParams.get("errorTag")?.trim();
 
   const db = await ensureDbReady();
-  const conditions = [eq(wrongQuestions.userId, session.userId)];
+  const conditions = [eq(wrongQuestions.userId, identity.userId)];
   if (paperId) conditions.push(eq(wrongQuestions.paperId, paperId));
   if (unitId) conditions.push(eq(wrongQuestions.unitId, unitId));
   if (status === "unresolved" || status === "resolved") {
@@ -56,17 +56,17 @@ export async function GET(req: Request) {
     ? rows.filter((row) => parseErrorTags(row.errorTags).includes(errorTag))
     : rows;
 
-  return applyGuestCookie(NextResponse.json({ items }), session);
+  return applySessionCookies(NextResponse.json({ items }), identity);
 }
 
 export async function PATCH(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = PatchWrongSchema.safeParse(body);
   if (!parsed.success) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Invalid payload" }, { status: 400 }),
-      session
+      identity
     );
   }
 
@@ -84,10 +84,10 @@ export async function PATCH(req: Request) {
     typeof parsed.data.id === "number"
       ? and(
           eq(wrongQuestions.id, parsed.data.id),
-          eq(wrongQuestions.userId, session.userId)
+          eq(wrongQuestions.userId, identity.userId)
         )
       : and(
-          eq(wrongQuestions.userId, session.userId),
+          eq(wrongQuestions.userId, identity.userId),
           eq(wrongQuestions.paperId, parsed.data.paperId as string),
           eq(wrongQuestions.questionId, parsed.data.questionId as string)
         );
@@ -101,17 +101,17 @@ export async function PATCH(req: Request) {
     .limit(1);
 
   if (updated.length === 0) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Wrong question not found" }, { status: 404 }),
-      session
+      identity
     );
   }
 
-  return applyGuestCookie(NextResponse.json({ item: updated[0] }), session);
+  return applySessionCookies(NextResponse.json({ item: updated[0] }), identity);
 }
 
 export async function DELETE(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const cleanup = url.searchParams.get("cleanup");
   const db = await ensureDbReady();
@@ -121,27 +121,27 @@ export async function DELETE(req: Request) {
       .delete(wrongQuestions)
       .where(
         and(
-          eq(wrongQuestions.userId, session.userId),
+          eq(wrongQuestions.userId, identity.userId),
           eq(wrongQuestions.userAnswer, "未答")
         )
       );
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ ok: true, cleanup: "unanswered" }),
-      session
+      identity
     );
   }
 
   const id = Number(url.searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Invalid id" }, { status: 400 }),
-      session
+      identity
     );
   }
   await db
     .delete(wrongQuestions)
     .where(
-      and(eq(wrongQuestions.id, id), eq(wrongQuestions.userId, session.userId))
+      and(eq(wrongQuestions.id, id), eq(wrongQuestions.userId, identity.userId))
     );
-  return applyGuestCookie(NextResponse.json({ ok: true }), session);
+  return applySessionCookies(NextResponse.json({ ok: true }), identity);
 }

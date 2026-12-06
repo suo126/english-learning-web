@@ -8,6 +8,7 @@
 - **听力精听与四 Tab 深度精析**：倍速/波形进度跨 Tab 记忆、三级精准回听（答案句 / 答案范围 / 题干）、句级时间戳联动与 5 模块逐题解析。
 - **写作与翻译 15 分制批改**：本地离线规则诊断 + OpenAI 兼容 LLM 精批缓存。
 - **SM-2 遗忘曲线生词本与错题本**：点词即查即存、闪卡/听写复习、一键导出 Markdown。
+- **多端/多用户隔离与游客升账号**：支持开箱即用游客会话，注册或登录邮箱账号（scrypt + HMAC 会话 Cookie）后自动原子合并当前游客的作答、错题与生词本。
 
 ## 技术栈
 - **框架与语言**：Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 4
@@ -57,6 +58,7 @@
 | `pnpm start` | 启动生产服务（前台） |
 | `pnpm start:bg` | Windows 脱离终端独立后台启动生产服务（配合 `stop:bg` / `restart:bg` / `status:bg`） |
 | `pnpm typecheck` | 运行 TypeScript 类型检查 |
+| `pnpm exec tsx scripts/check-auth-merge.ts` | 使用临时数据库运行游客合并与密码校验回归脚本 |
 | `pnpm validate:papers` | 使用 Zod 校验 `content/papers/` 下所有 `paper.json` 与音轨引用 |
 | `pnpm prewarm:listening` | 批量预热听力整篇深度精析并写入本地 `ai_cache` |
 | `pnpm batch:convert` | 扫描 `raw/` 下未转换目录，调用轻量模型转 Core `paper.json` 并校验归档 |

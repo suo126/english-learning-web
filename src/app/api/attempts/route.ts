@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
+import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
 import { loadPaperById } from "@/lib/papers/loader";
@@ -27,7 +27,7 @@ const SubmitAttemptSchema = z.object({
 });
 
 export async function GET(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId");
   const db = await ensureDbReady();
@@ -38,7 +38,7 @@ export async function GET(req: Request) {
         .from(attempts)
         .where(
           and(
-            eq(attempts.userId, session.userId),
+            eq(attempts.userId, identity.userId),
             eq(attempts.paperId, paperId)
           )
         )
@@ -47,24 +47,24 @@ export async function GET(req: Request) {
     : await db
         .select()
         .from(attempts)
-        .where(eq(attempts.userId, session.userId))
+        .where(eq(attempts.userId, identity.userId))
         .orderBy(desc(attempts.submittedAt))
         .limit(30);
 
-  return applyGuestCookie(NextResponse.json({ attempts: rows }), session);
+  return applySessionCookies(NextResponse.json({ attempts: rows }), identity);
 }
 
 export async function POST(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = SubmitAttemptSchema.safeParse(body);
   if (!parsed.success) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json(
         { error: "Invalid submission payload", details: parsed.error.issues },
         { status: 400 }
       ),
-      session
+      identity
     );
   }
 
@@ -81,9 +81,9 @@ export async function POST(req: Request) {
 
   const paper = loadPaperById(paperId);
   if (!paper) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Paper not found" }, { status: 404 }),
-      session
+      identity
     );
   }
 
@@ -97,9 +97,9 @@ export async function POST(req: Request) {
     (scope === "reading" && (paper.parts.reading?.units.length ?? 0) > 0) ||
     validUnitIds.has(scope);
   if (!isValidScope) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Invalid scope" }, { status: 400 }),
-      session
+      identity
     );
   }
 
@@ -121,12 +121,12 @@ export async function POST(req: Request) {
     subjective?.writingText?.trim() || subjective?.translationText?.trim()
   );
   if (Object.keys(scopedObjectiveAnswers).length === 0 && !hasSubjectiveText) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json(
         { error: "No valid answers submitted for selected scope" },
         { status: 400 }
       ),
-      session
+      identity
     );
   }
 
@@ -136,7 +136,7 @@ export async function POST(req: Request) {
 
   await db.insert(attempts).values({
     id: attemptId,
-    userId: session.userId,
+    userId: identity.userId,
     paperId,
     scope,
     mode,
@@ -169,7 +169,7 @@ export async function POST(req: Request) {
       .from(wrongQuestions)
       .where(
         and(
-          eq(wrongQuestions.userId, session.userId),
+          eq(wrongQuestions.userId, identity.userId),
           eq(wrongQuestions.paperId, paperId),
           eq(wrongQuestions.questionId, item.questionId)
         )
@@ -191,12 +191,12 @@ export async function POST(req: Request) {
           .where(
             and(
               eq(wrongQuestions.id, existing[0].id),
-              eq(wrongQuestions.userId, session.userId)
+              eq(wrongQuestions.userId, identity.userId)
             )
           );
       } else {
         await db.insert(wrongQuestions).values({
-          userId: session.userId,
+          userId: identity.userId,
           paperId,
           paperTitle: paper.title,
           unitId: item.unitId,
@@ -227,13 +227,13 @@ export async function POST(req: Request) {
         .where(
           and(
             eq(wrongQuestions.id, existing[0].id),
-            eq(wrongQuestions.userId, session.userId)
+            eq(wrongQuestions.userId, identity.userId)
           )
         );
     }
   }
 
-  return applyGuestCookie(
+  return applySessionCookies(
     NextResponse.json({
       attemptId,
       submittedAt: now,
@@ -242,6 +242,6 @@ export async function POST(req: Request) {
       },
       report,
     }),
-    session
+    identity
   );
 }

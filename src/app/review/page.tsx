@@ -1,6 +1,7 @@
 import { Suspense } from "react";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { ReviewClient } from "@/components/review/ReviewClient";
+import { peekIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, vocabEntries, wrongQuestions } from "@/lib/db/schema";
 import { listPaperSummaries } from "@/lib/papers/loader";
@@ -9,12 +10,27 @@ import { computeStudyStats } from "@/lib/scoring/stats";
 export const dynamic = "force-dynamic";
 
 export default async function ReviewPage() {
+  const identity = await peekIdentity();
   const db = await ensureDbReady();
-  const [allAttempts, wrongs, vocabs] = await Promise.all([
-    db.select().from(attempts).orderBy(desc(attempts.submittedAt)),
-    db.select().from(wrongQuestions).orderBy(desc(wrongQuestions.updatedAt)),
-    db.select().from(vocabEntries).orderBy(desc(vocabEntries.updatedAt)),
-  ]);
+  const [allAttempts, wrongs, vocabs] = identity
+    ? await Promise.all([
+        db
+          .select()
+          .from(attempts)
+          .where(eq(attempts.userId, identity.userId))
+          .orderBy(desc(attempts.submittedAt)),
+        db
+          .select()
+          .from(wrongQuestions)
+          .where(eq(wrongQuestions.userId, identity.userId))
+          .orderBy(desc(wrongQuestions.updatedAt)),
+        db
+          .select()
+          .from(vocabEntries)
+          .where(eq(vocabEntries.userId, identity.userId))
+          .orderBy(desc(vocabEntries.updatedAt)),
+      ])
+    : [[], [], []];
 
   const papers = listPaperSummaries();
   const defaultPaperId = papers[0]?.id ?? "sample-cet4";
