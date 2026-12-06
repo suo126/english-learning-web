@@ -64,3 +64,72 @@ export function normalizeStudyModeParam(value: string | null | undefined): Study
 export function getUnitModeStorageKey(paperId: string, unitId: string): string {
   return `cet4-mode:${paperId}:${unitId}`;
 }
+
+export const DEFAULT_MODE_STORAGE_KEY = "cet4-default-mode";
+
+export function getPaperModeStorageKey(paperId: string): string {
+  return `cet4-paper-mode:${paperId}`;
+}
+
+export interface PreferredModeSources {
+  urlMode: StudyMode | null;
+  unitMode: StudyMode | null;
+  paperMode: StudyMode | null;
+  defaultMode: StudyMode | null;
+}
+
+/**
+ * Four-layer mode preference priority:
+ * URL ?mode= > per-paper preference > global default > legacy per-unit key > study.
+ * The legacy per-unit key only acts as a fallback when no paper/global record exists.
+ */
+export function resolvePreferredMode(sources: PreferredModeSources): StudyMode {
+  return (
+    sources.urlMode ??
+    sources.paperMode ??
+    sources.defaultMode ??
+    sources.unitMode ??
+    "study"
+  );
+}
+
+export interface ModeAvailabilityContext {
+  unresolvedWrongCount: number;
+  examAudioAvailable: boolean;
+}
+
+export interface ModeAvailabilityResult {
+  mode: StudyMode;
+  examNeedsSkipConfirm: boolean;
+  wrongFallbackNotice: boolean;
+}
+
+/**
+ * Explicit fallbacks for remembered modes that the current paper cannot serve:
+ * - exam without playable audio keeps requiring the skip-listening confirmation;
+ * - wrong without unresolved wrongs falls back to study and reports a notice.
+ */
+export function applyModeAvailability(
+  mode: StudyMode,
+  context: ModeAvailabilityContext
+): ModeAvailabilityResult {
+  if (mode === "wrong" && context.unresolvedWrongCount === 0) {
+    return {
+      mode: "study",
+      examNeedsSkipConfirm: false,
+      wrongFallbackNotice: true,
+    };
+  }
+  if (mode === "exam" && !context.examAudioAvailable) {
+    return {
+      mode: "exam",
+      examNeedsSkipConfirm: true,
+      wrongFallbackNotice: false,
+    };
+  }
+  return {
+    mode,
+    examNeedsSkipConfirm: false,
+    wrongFallbackNotice: false,
+  };
+}

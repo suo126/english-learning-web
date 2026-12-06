@@ -8,14 +8,40 @@ export type RateLimitResult =
   | { allowed: true }
   | { allowed: false; retryAfterSec: number };
 
+function normalizeIp(value: string): string {
+  let ip = value.trim();
+  if (ip.startsWith("[")) {
+    const end = ip.indexOf("]");
+    if (end > 0) ip = ip.slice(1, end);
+  } else {
+    const colonCount = (ip.match(/:/g) ?? []).length;
+    if (colonCount === 1) {
+      ip = ip.slice(0, ip.indexOf(":"));
+    }
+  }
+  return ip;
+}
+
 /**
- * Extracts client IP from `x-forwarded-for`, falling back to `"unknown"`.
+ * Extracts the client IP, preferring `x-real-ip` and otherwise the last hop of
+ * `x-forwarded-for` (the one appended by the nearest trusted proxy).
  */
 export function extractClientIp(req: Request): string {
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) {
+    const normalized = normalizeIp(realIp);
+    if (normalized) return normalized;
+  }
   const forwarded = req.headers.get("x-forwarded-for");
   if (!forwarded) return "unknown";
-  const first = forwarded.split(",")[0]?.trim();
-  return first && first.length > 0 ? first : "unknown";
+  const hops = forwarded
+    .split(",")
+    .map((hop) => hop.trim())
+    .filter((hop) => hop.length > 0);
+  const last = hops[hops.length - 1];
+  if (!last) return "unknown";
+  const normalized = normalizeIp(last);
+  return normalized.length > 0 ? normalized : "unknown";
 }
 
 /**

@@ -8,6 +8,7 @@ import {
   Crosshair,
   Eye,
   EyeOff,
+  Flag,
   Headphones,
   Languages,
   Lock,
@@ -39,6 +40,7 @@ import { TokenizedText } from "./TokenizedText";
 interface ListeningPlayerProps {
   paperId: string;
   contentHash?: string;
+  userId?: string;
   defaultAudioFile?: string;
   audioStatus?: PaperAudioRuntimeStatus;
   audioUrl?: string | null;
@@ -51,6 +53,7 @@ interface ListeningPlayerProps {
   paperAttempts: UnitAttemptRecord[];
   answers: Record<string, string>;
   eliminated: Record<string, string[]>;
+  flaggedQuestionIds?: string[];
   focusedQuestionId: string | null;
   savedTimeSec?: number;
   examSessionActive?: boolean;
@@ -70,6 +73,7 @@ interface ListeningPlayerProps {
   onTimePersist?: (unitId: string, sec: number) => void;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
+  onToggleFlag?: (questionId: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onFocusQuestion: (questionId: string) => void;
   onToggleWrongErrorTag?: (questionId: string, tag: string) => void;
@@ -146,6 +150,7 @@ function formatSec(sec: number): string {
 export function ListeningPlayer({
   paperId,
   contentHash,
+  userId,
   defaultAudioFile,
   audioStatus,
   audioUrl,
@@ -157,6 +162,7 @@ export function ListeningPlayer({
   visibleQuestions,
   answers,
   eliminated,
+  flaggedQuestionIds = [],
   focusedQuestionId,
   savedTimeSec,
   examSessionActive = false,
@@ -173,6 +179,7 @@ export function ListeningPlayer({
   onTimePersist,
   onSelectAnswer,
   onToggleEliminate,
+  onToggleFlag,
   onWordClick,
   onFocusQuestion,
   onToggleWrongErrorTag,
@@ -233,6 +240,10 @@ export function ListeningPlayer({
   // Real exam continuous playback mode: active only in unsubmitted "exam" mode
   const isExamMode = studyMode === "exam" && !unitSubmitted;
   const isExamLocked = isExamMode && examSessionActive;
+  const flaggedSet = useMemo(
+    () => new Set(flaggedQuestionIds),
+    [flaggedQuestionIds]
+  );
 
   // Right pane tab switcher when both questions and analysis are available
   const [rightPaneView, setRightPaneView] = useState<"questions" | "analysis">(
@@ -1946,9 +1957,11 @@ export function ListeningPlayer({
                     <AnswerReviewPanel
                       paperId={paperId}
                       contentHash={contentHash}
+                      userId={userId}
                       partType="listening"
                       questionId={activeQ.id}
                       questionNumber={activeQ.number}
+                      flagged={flaggedSet.has(activeQ.id)}
                       userAnswer={answers[activeQ.id]}
                       questionIndex={activeIdx}
                       totalQuestions={questionsToRender.length}
@@ -1983,7 +1996,11 @@ export function ListeningPlayer({
                   <span>
                     {studyMode === "wrong"
                       ? "错题重考：仅列出本篇未解决错题，提交做对后自动标为已攻克"
-                      : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
+                      : studyMode === "exam"
+                        ? isExamMode
+                          ? "模拟考场 · 点击选项作答；题干在录音末尾朗读"
+                          : "模拟考场 · 交卷后复盘：题干与解析已恢复"
+                        : "点击选答案 · 右键或点右侧划线图标可排除干扰项"}
                   </span>
                   <span className="shrink-0 font-semibold text-[var(--ink)]">
                     共 {questionsToRender.length} 题
@@ -1995,6 +2012,7 @@ export function ListeningPlayer({
                   const elimList = eliminated[q.id] ?? [];
                   const isCorrect = selected === q.answer;
                   const isFocused = focusedQuestionId === q.id;
+                  const isFlagged = flaggedSet.has(q.id);
                   const showPerQReview =
                     canShowAnswersMarks ||
                     (studyMode === "study" &&
@@ -2032,14 +2050,20 @@ export function ListeningPlayer({
                             {q.number}
                           </span>
                           <div>
-                            {q.prompt && (
-                              <p className="text-sm font-medium leading-snug text-[var(--ink)]">
-                                <TokenizedText
-                                  text={q.prompt}
-                                  allowWordLookup={allowWordLookup}
-                                  onWordClick={onWordClick}
-                                />
+                            {isExamMode ? (
+                              <p className="text-sm font-medium leading-snug text-[var(--ink-muted)]">
+                                第 {q.number} 题 · 题干在录音中朗读
                               </p>
+                            ) : (
+                              q.prompt && (
+                                <p className="text-sm font-medium leading-snug text-[var(--ink)]">
+                                  <TokenizedText
+                                    text={q.prompt}
+                                    allowWordLookup={allowWordLookup}
+                                    onWordClick={onWordClick}
+                                  />
+                                </p>
+                              )
                             )}
                             {allowShowZh && showZh && q.promptZh && (
                               <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
@@ -2049,36 +2073,63 @@ export function ListeningPlayer({
                           </div>
                         </div>
 
-                        {(showPerQReview || studyMode === "study") && (
-                          <div className="flex shrink-0 items-center gap-1.5">
-                            {showPerQReview &&
-                              (isCorrect ? (
-                                <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
-                              ) : (
-                                <XCircle className="h-4 w-4 text-[var(--wrong)]" />
-                              ))}
-                            {evIds.length > 0 &&
-                              (showPerQReview || studyMode === "study") && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleReplaySentences(
-                                      evIds,
-                                      "answer",
-                                      false
-                                    );
-                                  }}
-                                  className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
-                                >
-                                  <Crosshair className="h-3 w-3" />
-                                  {hasSentenceTimestamps
-                                    ? "回听定位句"
-                                    : "高亮定位句"}
-                                </button>
-                              )}
-                          </div>
-                        )}
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {onToggleFlag && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleFlag(q.id);
+                              }}
+                              aria-pressed={isFlagged}
+                              aria-label={
+                                isFlagged ? "取消标记本题" : "标记本题"
+                              }
+                              title={
+                                isFlagged
+                                  ? "取消标记（快捷键 F）"
+                                  : "标记本题待回看（快捷键 F）"
+                              }
+                              className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition ${
+                                isFlagged
+                                  ? "border-amber-400 bg-amber-100 text-amber-700"
+                                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-700"
+                              }`}
+                            >
+                              <Flag
+                                className={`h-3.5 w-3.5 ${
+                                  isFlagged ? "fill-amber-500" : ""
+                                }`}
+                              />
+                            </button>
+                          )}
+                          {showPerQReview &&
+                            (isCorrect ? (
+                              <CheckCircle2 className="h-4 w-4 text-[var(--correct)]" />
+                            ) : (
+                              <XCircle className="h-4 w-4 text-[var(--wrong)]" />
+                            ))}
+                          {evIds.length > 0 &&
+                            (showPerQReview || studyMode === "study") && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleReplaySentences(
+                                    evIds,
+                                    "answer",
+                                    false
+                                  );
+                                }}
+                                className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                              >
+                                <Crosshair className="h-3 w-3" />
+                                {hasSentenceTimestamps
+                                  ? "回听定位句"
+                                  : "高亮定位句"}
+                              </button>
+                            )}
+                        </div>
                       </div>
 
                       {q.options && (
@@ -2217,9 +2268,11 @@ export function ListeningPlayer({
                             <AnswerReviewPanel
                               paperId={paperId}
                               contentHash={contentHash}
+                              userId={userId}
                               partType="listening"
                               questionId={q.id}
                               questionNumber={q.number}
+                              flagged={isFlagged}
                               userAnswer={selected || undefined}
                               questionIndex={qIdx}
                               totalQuestions={questionsToRender.length}

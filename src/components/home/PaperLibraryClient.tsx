@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -19,6 +26,12 @@ import type {
   PaperCompleteness,
   PaperManifestEntry,
 } from "@/lib/papers/types";
+import {
+  buildResumeHref,
+  getQuestionNumberLabel,
+  readLastPracticePosition,
+  type LastPracticePosition,
+} from "@/lib/practice/last-position";
 
 interface PaperProgressMeta {
   attemptCount: number;
@@ -104,6 +117,7 @@ const MISSING_PART_LABEL: Record<MissingPaperPart, string> = {
 };
 
 const INITIAL_VISIBLE_COUNT = 12;
+const LIBRARY_STATE_KEY = "cet4-library-state";
 
 type LibraryFilter =
   | "all"
@@ -113,25 +127,215 @@ type LibraryFilter =
   | "incomplete"
   | "practiced";
 
+interface LibraryState {
+  query: string;
+  selectedYear: string;
+  selectedType: LibraryFilter;
+  showAll: boolean;
+  scrollY: number;
+}
+
+function isLibraryFilter(value: unknown): value is LibraryFilter {
+  return (
+    value === "all" ||
+    value === "full" ||
+    value === "with_audio" ||
+    value === "reading_only" ||
+    value === "incomplete" ||
+    value === "practiced"
+  );
+}
+
+function filterPapers(
+  papers: PaperManifestEntry[],
+  progressByPaper: Record<string, PaperProgressMeta>,
+  query: string,
+  selectedYear: string,
+  selectedType: LibraryFilter
+): PaperManifestEntry[] {
+  const q = query.trim().toLowerCase();
+  return papers.filter((p) => {
+    if (selectedYear !== "all") {
+      if (selectedYear === "sample") {
+        if (p.id !== "sample-cet4") return false;
+      } else if (p.id === "sample-cet4" || String(p.year) !== selectedYear) {
+        return false;
+      }
+    }
+
+    if (selectedType === "full" && p.completeness !== "full") return false;
+    if (selectedType === "with_audio" && p.audio.status !== "ok") return false;
+    if (selectedType === "reading_only" && p.counts.listeningQuestions > 0) {
+      return false;
+    }
+    if (selectedType === "incomplete" && p.completeness === "full") {
+      return false;
+    }
+    if (
+      selectedType === "practiced" &&
+      (progressByPaper[p.id]?.attemptCount ?? 0) === 0
+    ) {
+      return false;
+    }
+
+    if (q) {
+      const haystack = [
+        p.title,
+        p.id,
+        `${p.year}年${p.month}月`,
+        `${p.year}-${p.month}`,
+        p.description ?? "",
+        ...p.tags,
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+
+    return true;
+  });
+}
+
 export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const [query, setQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("all");
   const [selectedType, setSelectedType] = useState<LibraryFilter>("all");
   const [showAll, setShowAll] = useState(false);
-  const [lastPaperId, setLastPaperId] = useState<string | null>(null);
+  const [lastPosition, setLastPosition] =
+    useState<LastPracticePosition | null>(null);
+  const [restored, setRestored] = useState(false);
   const [progressByPaper, setProgressByPaper] = useState<
     Record<string, PaperProgressMeta>
   >({});
   const [totalAttempts, setTotalAttempts] = useState<number | null>(null);
 
-  useEffect(() => {
+  const restoredRef = useRef(false);
+  const restorePendingRef = useRef(false);
+  const restoredScrollYRef = useRef(0);
+  const scrollYRef = useRef(0);
+  const stateRef = useRef({
+    query,
+    selectedYear,
+    selectedType,
+    showAll,
+  });
+  stateRef.current = { query, selectedYear, selectedType, showAll };
+
+  const persistLibraryState = useCallback(() => {
+    if (!restoredRef.current) return;
     try {
-      const saved = localStorage.getItem("cet4-last-paper");
-      if (saved) setLastPaperId(saved);
+      const state = stateRef.current;
+      localStorage.setItem(
+        LIBRARY_STATE_KEY,
+        JSON.stringify({
+          query: state.query,
+          selectedYear: state.selectedYear,
+          selectedType: state.selectedType,
+          showAll: state.showAll,
+          scrollY: scrollYRef.current,
+        } satisfies LibraryState)
+      );
     } catch {
-      // ignore
+      // ignore quota / unavailable storage
     }
   }, []);
+
+  // Restore filters / expansion synchronously after hydration, before paint,
+  // so the first frame already shows the expanded list instead of 12 + jump.
+  useLayoutEffect(() => {
+    let saved: Partial<LibraryState> | null = null;
+    try {
+      const raw = localStorage.getItem(LIBRARY_STATE_KEY);
+      if (raw) saved = JSON.parse(raw) as Partial<LibraryState>;
+    } catch {
+      // ignore malformed storage
+    }
+    if (saved) {
+      if (typeof saved.query === "string") setQuery(saved.query);
+      if (typeof saved.selectedYear === "string") {
+        setSelectedYear(saved.selectedYear);
+      }
+      if (isLibraryFilter(saved.selectedType)) {
+        setSelectedType(saved.selectedType);
+      }
+      if (typeof saved.scrollY === "number" && saved.scrollY >= 0) {
+        restoredScrollYRef.current = saved.scrollY;
+      }
+      if (saved.showAll) setShowAll(true);
+    }
+
+    const position = readLastPracticePosition();
+    setLastPosition(position);
+    if (position) {
+      const index = papers.findIndex((p) => p.id === position.paperId);
+      if (index >= INITIAL_VISIBLE_COUNT) setShowAll(true);
+    }
+
+    restoredRef.current = true;
+    restorePendingRef.current = true;
+    setRestored(true);
+  }, [papers]);
+
+  // After the restored state has rendered, restore scroll or center the target card.
+  useLayoutEffect(() => {
+    if (!restored || !restorePendingRef.current) return;
+    restorePendingRef.current = false;
+    const targetId = lastPosition?.paperId ?? null;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        if (restoredScrollYRef.current > 0) {
+          window.scrollTo({ top: restoredScrollYRef.current });
+        }
+        const target = targetId
+          ? document.getElementById(`paper-${targetId}`)
+          : null;
+        if (target) {
+          const rect = target.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            target.scrollIntoView({ block: "center" });
+          }
+        }
+        scrollYRef.current = window.scrollY;
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [restored, lastPosition, papers]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      scrollYRef.current = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Persist on state edits, on clicks (before any client navigation), on refresh.
+  useEffect(() => {
+    if (!restored) return;
+    persistLibraryState();
+  }, [
+    restored,
+    query,
+    selectedYear,
+    selectedType,
+    showAll,
+    persistLibraryState,
+  ]);
+
+  useEffect(() => {
+    const flush = () => persistLibraryState();
+    window.addEventListener("click", flush, true);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("click", flush, true);
+      window.removeEventListener("pagehide", flush);
+    };
+  }, [persistLibraryState]);
 
   // Personal progress lives behind the guest cookie, so it is fetched after the
   // static page paints instead of being read from the database during render.
@@ -193,56 +397,31 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   }, [papers, progressByPaper]);
 
   const lastPaper = useMemo(
-    () => (lastPaperId ? papers.find((p) => p.id === lastPaperId) ?? null : null),
-    [lastPaperId, papers]
+    () =>
+      lastPosition
+        ? papers.find((p) => p.id === lastPosition.paperId) ?? null
+        : null,
+    [lastPosition, papers]
+  );
+  const lastPositionHref =
+    lastPaper && lastPosition
+      ? buildResumeHref(lastPaper.id, lastPosition)
+      : null;
+  const lastQuestionLabel = getQuestionNumberLabel(
+    lastPosition?.questionId ?? null
   );
 
-  const filteredPapers = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return papers.filter((p) => {
-      if (selectedYear !== "all") {
-        if (selectedYear === "sample") {
-          if (p.id !== "sample-cet4") return false;
-        } else if (p.id === "sample-cet4" || String(p.year) !== selectedYear) {
-          return false;
-        }
-      }
-
-      if (selectedType === "full" && p.completeness !== "full") return false;
-      if (selectedType === "with_audio" && p.audio.status !== "ok") return false;
-      if (
-        selectedType === "reading_only" &&
-        p.counts.listeningQuestions > 0
-      ) {
-        return false;
-      }
-      if (selectedType === "incomplete" && p.completeness === "full") {
-        return false;
-      }
-      if (
-        selectedType === "practiced" &&
-        (progressByPaper[p.id]?.attemptCount ?? 0) === 0
-      ) {
-        return false;
-      }
-
-      if (q) {
-        const haystack = [
-          p.title,
-          p.id,
-          `${p.year}年${p.month}月`,
-          `${p.year}-${p.month}`,
-          p.description ?? "",
-          ...p.tags,
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-
-      return true;
-    });
-  }, [papers, progressByPaper, query, selectedYear, selectedType]);
+  const filteredPapers = useMemo(
+    () =>
+      filterPapers(
+        papers,
+        progressByPaper,
+        query,
+        selectedYear,
+        selectedType
+      ),
+    [papers, progressByPaper, query, selectedYear, selectedType]
+  );
 
   const isFiltering =
     query.trim().length > 0 || selectedYear !== "all" || selectedType !== "all";
@@ -265,7 +444,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
             </strong>
           </div>
           <Link
-            href={`/practice/${lastPaper.id}`}
+            href={lastPositionHref ?? `/practice/${lastPaper.id}`}
             className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-95"
           >
             <span>继续上次刷题</span>
@@ -408,13 +587,35 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 COMPLETENESS_BADGE[paper.completeness] ??
                 COMPLETENESS_BADGE.skeleton;
               const isSample = paper.id === "sample-cet4";
+              const isLastPositionPaper =
+                lastPosition?.paperId === paper.id;
+              const resumeHref = buildResumeHref(
+                paper.id,
+                isLastPositionPaper ? lastPosition : null
+              );
 
               return (
                 <article
                   key={paper.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs transition hover:border-[var(--accent)]/40 hover:shadow-sm"
+                  id={`paper-${paper.id}`}
+                  className={`flex flex-col justify-between rounded-2xl border bg-[var(--paper-surface)] p-5 shadow-xs transition hover:border-[var(--accent)]/40 hover:shadow-sm ${
+                    isLastPositionPaper
+                      ? "border-amber-400 ring-2 ring-amber-300/60"
+                      : "border-[var(--paper-border)]"
+                  }`}
                 >
                   <div>
+                    {isLastPositionPaper && (
+                      <div className="mb-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                        <History className="h-3 w-3" />
+                        <span>
+                          上次练到这里
+                          {lastQuestionLabel
+                            ? ` · 第 ${lastQuestionLabel} 题`
+                            : ""}
+                        </span>
+                      </div>
+                    )}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="rounded-md bg-[var(--ink)] px-2 py-0.5 text-xs font-semibold uppercase text-white">
@@ -542,7 +743,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                     </div>
 
                     <Link
-                      href={`/practice/${paper.id}`}
+                      href={resumeHref}
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-95"
                     >
                       <span>

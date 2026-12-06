@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  ArrowLeft,
   Award,
   BookOpen,
   Check,
@@ -12,6 +13,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Flag,
   Headphones,
   Languages,
   LayoutGrid,
@@ -26,12 +28,17 @@ import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
 import type { PaperCompleteness } from "@/lib/papers/types";
 import { parseErrorTags } from "@/lib/knowledge/reading-error-tags";
 import {
+  applyModeAvailability,
+  DEFAULT_MODE_STORAGE_KEY,
+  getPaperModeStorageKey,
   getUnitModeStorageKey,
   isValidStudyMode,
   normalizeStudyModeParam,
+  resolvePreferredMode,
   STUDY_MODE_LIST,
   type StudyMode,
 } from "@/lib/practice/modes";
+import { writeLastPracticePosition } from "@/lib/practice/last-position";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import type { ScoreReport, SkippablePaperPart } from "@/lib/scoring/cet4";
 import type {
@@ -266,6 +273,7 @@ export function PracticeWorkspace({
   // Main draft state (strictly preserved across all mode switches)
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [eliminated, setEliminated] = useState<Record<string, string[]>>({});
+  const [flaggedQuestionIds, setFlaggedQuestionIds] = useState<string[]>([]);
   const [readingHighlights, setReadingHighlights] = useState<
     Record<string, string[]>
   >({});
@@ -326,13 +334,17 @@ export function PracticeWorkspace({
     null
   );
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [onlyFlagged, setOnlyFlagged] = useState(false);
   const [modeMenuOpen, setModeMenuOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [draftVersion, setDraftVersion] = useState(0);
 
   // Real exam continuous listening session state & skipped parts tracking
   const [skippedParts, setSkippedParts] = useState<SkippablePaperPart[]>([]);
   const [examSkipDialog, setExamSkipDialog] =
     useState<ExamSkipDialogState | null>(null);
+  const examSkipDismissedRef = useRef(false);
   const [examSessionActive, setExamSessionActive] = useState(false);
   const [examAudioFinished, setExamAudioFinished] = useState(false);
   const [examPlayingUnitId, setExamPlayingUnitId] = useState<string | null>(
@@ -363,6 +375,7 @@ export function PracticeWorkspace({
   const latestDraftRef = useRef({
     answers,
     eliminated,
+    flaggedQuestionIds,
     readingHighlights,
     writingText,
     translationText,
@@ -371,6 +384,7 @@ export function PracticeWorkspace({
   latestDraftRef.current = {
     answers,
     eliminated,
+    flaggedQuestionIds,
     readingHighlights,
     writingText,
     translationText,
@@ -408,43 +422,92 @@ export function PracticeWorkspace({
     [unresolvedIdsByUnit, activeUnitId]
   );
 
-  const resolveModeForUnit = useCallback(
-    (unitId: string, candidate: StudyMode): StudyMode => {
-      if (candidate === "wrong") {
-        const count = unresolvedIdsByUnit.get(unitId)?.length ?? 0;
-        if (count === 0) return "study";
-      }
-      return candidate;
-    },
-    [unresolvedIdsByUnit]
-  );
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 4200);
+  }, []);
 
-  const readUnitModeFromStorage = useCallback(
-    (unitId: string): StudyMode => {
-      if (!unitId) return "study";
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const readModeDecisionFromStorage = useCallback(
+    (unitId: string, urlMode: StudyMode | null = null) => {
+      let unitMode: StudyMode | null = null;
+      let paperMode: StudyMode | null = null;
+      let defaultMode: StudyMode | null = null;
       try {
-        const raw = localStorage.getItem(
-          getUnitModeStorageKey(paper.id, unitId)
-        );
-        if (isValidStudyMode(raw)) {
-          return resolveModeForUnit(unitId, raw);
+        if (unitId) {
+          const rawUnit = localStorage.getItem(
+            getUnitModeStorageKey(paper.id, unitId)
+          );
+          if (isValidStudyMode(rawUnit)) unitMode = rawUnit;
         }
+        const rawPaper = localStorage.getItem(
+          getPaperModeStorageKey(paper.id)
+        );
+        if (isValidStudyMode(rawPaper)) paperMode = rawPaper;
+        const rawDefault = localStorage.getItem(DEFAULT_MODE_STORAGE_KEY);
+        if (isValidStudyMode(rawDefault)) defaultMode = rawDefault;
       } catch {
         // ignore storage errors
       }
-      return "study";
+      const preferred = resolvePreferredMode({
+        urlMode,
+        unitMode,
+        paperMode,
+        defaultMode,
+      });
+      return applyModeAvailability(preferred, {
+        unresolvedWrongCount: unitId
+          ? (unresolvedIdsByUnit.get(unitId)?.length ?? 0)
+          : 0,
+        examAudioAvailable: hasPlayableListeningAudio,
+      });
     },
-    [paper.id, resolveModeForUnit]
+    [paper.id, unresolvedIdsByUnit, hasPlayableListeningAudio]
   );
+
+  const buildExamSkipDialog = useCallback((): ExamSkipDialogState => {
+    return {
+      kind: "enter_exam",
+      title: isReadingOnlyPaper
+        ? "确认进入只测阅读模式"
+        : "本卷暂无可用音频，确认跳过听力进入考试？",
+      description: isReadingOnlyPaper
+        ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
+        : `${
+            resolvedAudioStatus === "disabled"
+              ? "音频服务当前已暂停"
+              : "本卷暂无可用听力音频"
+          }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
+      confirmLabel: "确认跳过听力并进入",
+    };
+  }, [isReadingOnlyPaper, resolvedAudioStatus]);
+
+  const dismissExamSkipDialog = useCallback(() => {
+    if (examSkipDialog?.kind === "enter_exam") {
+      examSkipDismissedRef.current = true;
+    }
+    setExamSkipDialog(null);
+  }, [examSkipDialog]);
 
   // Sync state on initial mount or genuine URL navigation (skip our own replaceState)
   const searchParamsKey = searchParams.toString();
   const handledSearchParamsKeyRef = useRef<string | null>(null);
   const lastSyncedSearchRef = useRef<string | null>(null);
-  const resolveModeForUnitRef = useRef(resolveModeForUnit);
-  resolveModeForUnitRef.current = resolveModeForUnit;
-  const readUnitModeFromStorageRef = useRef(readUnitModeFromStorage);
-  readUnitModeFromStorageRef.current = readUnitModeFromStorage;
+  const readModeDecisionRef = useRef(readModeDecisionFromStorage);
+  readModeDecisionRef.current = readModeDecisionFromStorage;
 
   useEffect(() => {
     if (
@@ -464,57 +527,43 @@ export function PracticeWorkspace({
     setActiveUnitId(initialSelection.unitId);
     setFocusedQuestionId(initialSelection.focusQuestionId);
 
-    const nextMode = initialSelection.urlMode
-      ? resolveModeForUnitRef.current(
-          initialSelection.unitId,
-          initialSelection.urlMode
-        )
-      : readUnitModeFromStorageRef.current(initialSelection.unitId);
+    const decision = readModeDecisionRef.current(
+      initialSelection.unitId,
+      initialSelection.urlMode
+    );
 
-    if (
-      nextMode === "exam" &&
-      (isReadingOnlyPaper || !hasPlayableListeningAudio)
-    ) {
+    if (decision.examNeedsSkipConfirm) {
       setStudyMode("study");
-      if (initialSelection.urlMode === "exam") {
-        setExamSkipDialog({
-          kind: "enter_exam",
-          title: isReadingOnlyPaper
-            ? "确认进入只测阅读模式"
-            : "本卷暂无可用音频，确认跳过听力进入考试？",
-          description: isReadingOnlyPaper
-            ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
-            : `${
-                resolvedAudioStatus === "disabled"
-                  ? "音频服务当前已暂停"
-                  : "本卷暂无可用听力音频"
-              }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
-          confirmLabel: "确认跳过听力并进入",
-        });
+      if (!examSkipDismissedRef.current) {
+        setExamSkipDialog(buildExamSkipDialog());
       }
       return;
     }
 
-    setStudyMode(nextMode);
-    if (nextMode === "analysis" || nextMode === "reading") {
+    if (decision.wrongFallbackNotice) {
+      showToast("本篇暂无未解决错题，已切到精学");
+    }
+
+    setStudyMode(decision.mode);
+    if (decision.mode === "analysis" || decision.mode === "reading") {
       setSheetOpen(false);
     }
   }, [
     searchParamsKey,
     initialSelection,
-    isReadingOnlyPaper,
-    hasPlayableListeningAudio,
-    resolvedAudioStatus,
+    buildExamSkipDialog,
+    showToast,
   ]);
 
-  // Remember most recently visited paper for TopNav and Home quick-resume
+  // Remember most recently visited paper + exact part/unit/question for quick resume
   useEffect(() => {
-    try {
-      localStorage.setItem("cet4-last-paper", paper.id);
-    } catch {
-      // ignore storage errors
-    }
-  }, [paper.id]);
+    writeLastPracticePosition({
+      paperId: paper.id,
+      part: activePart,
+      unitId: activeUnitId || null,
+      questionId: focusedQuestionId,
+    });
+  }, [paper.id, activePart, activeUnitId, focusedQuestionId]);
 
   // Close Answer Sheet drawer on Escape
   useEffect(() => {
@@ -581,6 +630,7 @@ export function PracticeWorkspace({
           const parsed = JSON.parse(savedRaw) as {
             answers?: Record<string, string>;
             eliminated?: Record<string, string[]>;
+            flaggedQuestionIds?: string[];
             readingHighlights?: Record<string, string[]>;
             writingText?: string;
             translationText?: string;
@@ -589,6 +639,13 @@ export function PracticeWorkspace({
           };
           if (parsed.answers) setAnswers(parsed.answers);
           if (parsed.eliminated) setEliminated(parsed.eliminated);
+          if (Array.isArray(parsed.flaggedQuestionIds)) {
+            setFlaggedQuestionIds(
+              parsed.flaggedQuestionIds.filter(
+                (id): id is string => typeof id === "string"
+              )
+            );
+          }
           if (
             parsed.readingHighlights &&
             typeof parsed.readingHighlights === "object"
@@ -647,6 +704,7 @@ export function PracticeWorkspace({
     saveDraftNow,
     answers,
     eliminated,
+    flaggedQuestionIds,
     readingHighlights,
     writingText,
     translationText,
@@ -787,6 +845,43 @@ export function PracticeWorkspace({
     },
     []
   );
+
+  const handleToggleFlag = useCallback((questionId: string) => {
+    setFlaggedQuestionIds((prev) =>
+      prev.includes(questionId)
+        ? prev.filter((id) => id !== questionId)
+        : [...prev, questionId]
+    );
+  }, []);
+
+  // Keyboard shortcut: F toggles the flag on the currently focused question.
+  useEffect(() => {
+    if (!focusedQuestionId) return;
+    if (
+      studyMode !== "study" &&
+      studyMode !== "exam" &&
+      studyMode !== "wrong"
+    ) {
+      return;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.defaultPrevented) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.closest(
+          "input, textarea, select, [contenteditable='true']"
+        )
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() !== "f") return;
+      e.preventDefault();
+      handleToggleFlag(focusedQuestionId);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [focusedQuestionId, handleToggleFlag, studyMode]);
 
   const handleToggleReadingHighlight = useCallback(
     (unitId: string, key: string) => {
@@ -982,9 +1077,16 @@ export function PracticeWorkspace({
     setSelectedWord(null);
     setFocusedQuestionId(null);
     setModeMenuOpen(false);
-    const nextMode = readUnitModeFromStorage(nextUnitId);
-    setStudyMode(nextMode);
-    if (nextMode === "analysis" || nextMode === "reading") {
+    const decision = readModeDecisionFromStorage(nextUnitId);
+    if (decision.examNeedsSkipConfirm && studyMode !== "exam") {
+      setStudyMode("study");
+      if (!examSkipDismissedRef.current) {
+        setExamSkipDialog(buildExamSkipDialog());
+      }
+    } else {
+      setStudyMode(decision.mode);
+    }
+    if (decision.mode === "analysis" || decision.mode === "reading") {
       setSheetOpen(false);
     }
     syncUrlLocation(nextPart, nextUnitId);
@@ -1029,6 +1131,8 @@ export function PracticeWorkspace({
             getUnitModeStorageKey(paper.id, activeUnitId),
             nextMode
           );
+          localStorage.setItem(getPaperModeStorageKey(paper.id), nextMode);
+          localStorage.setItem(DEFAULT_MODE_STORAGE_KEY, nextMode);
         } catch {
           // ignore storage errors
         }
@@ -1051,6 +1155,9 @@ export function PracticeWorkspace({
     }
     setModeMenuOpen(false);
     if (nextMode === studyMode) return;
+    if (nextMode === "exam") {
+      examSkipDismissedRef.current = false;
+    }
 
     if (examSessionActive && nextMode !== "exam") {
       if (
@@ -1069,20 +1176,7 @@ export function PracticeWorkspace({
       nextMode === "exam" &&
       (isReadingOnlyPaper || !hasPlayableListeningAudio)
     ) {
-      setExamSkipDialog({
-        kind: "enter_exam",
-        title: isReadingOnlyPaper
-          ? "确认进入只测阅读模式"
-          : "本卷暂无可用音频，确认跳过听力进入考试？",
-        description: isReadingOnlyPaper
-          ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
-          : `${
-              resolvedAudioStatus === "disabled"
-                ? "音频服务当前已暂停"
-                : "本卷暂无可用听力音频"
-            }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
-        confirmLabel: "确认跳过听力并进入",
-      });
+      setExamSkipDialog(buildExamSkipDialog());
       return;
     }
 
@@ -1161,9 +1255,16 @@ export function PracticeWorkspace({
     if (q.unitId !== activeUnitId) {
       cleanupSubmittedWrongSession(activeUnitId);
       saveDraftNow();
-      const nextMode = readUnitModeFromStorage(q.unitId);
-      setStudyMode(nextMode);
-      if (nextMode === "analysis" || nextMode === "reading") {
+      const decision = readModeDecisionFromStorage(q.unitId);
+      if (decision.examNeedsSkipConfirm && studyMode !== "exam") {
+        setStudyMode("study");
+        if (!examSkipDismissedRef.current) {
+          setExamSkipDialog(buildExamSkipDialog());
+        }
+      } else {
+        setStudyMode(decision.mode);
+      }
+      if (decision.mode === "analysis" || decision.mode === "reading") {
         setSheetOpen(false);
       }
     }
@@ -1172,6 +1273,7 @@ export function PracticeWorkspace({
     setFocusedQuestionId(q.id);
     setSelectedWord(null);
     setSheetOpen(false);
+    setOnlyFlagged(false);
     syncUrlLocation(q.part, q.unitId);
   };
 
@@ -1221,6 +1323,13 @@ export function PracticeWorkspace({
 
   const answeredCount = allObjectiveQuestions.filter((q) =>
     Boolean(answers[q.id])
+  ).length;
+  const flaggedSet = useMemo(
+    () => new Set(flaggedQuestionIds),
+    [flaggedQuestionIds]
+  );
+  const flaggedCount = allObjectiveQuestions.filter((q) =>
+    flaggedSet.has(q.id)
   ).length;
   const currentUnitAnsweredCount = currentUnitQuestions.filter((q) =>
     Boolean(answers[q.id])
@@ -1544,6 +1653,7 @@ export function PracticeWorkspace({
     }
     setAnswers({});
     setEliminated({});
+    setFlaggedQuestionIds([]);
     setReadingHighlights({});
     setWritingText("");
     setTranslationText("");
@@ -1560,6 +1670,7 @@ export function PracticeWorkspace({
     resetExamContinuousSession();
     setStudyMode("study");
     setSheetOpen(false);
+    setOnlyFlagged(false);
     setModeMenuOpen(false);
     if (storageKey) {
       try {
@@ -1643,9 +1754,26 @@ export function PracticeWorkspace({
         if (sheetOpen) setSheetOpen(false);
       }}
     >
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed left-1/2 top-20 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-950 shadow-lg"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
       {/* Workspace Header Toolbar */}
       <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>
+          <Link
+            href="/"
+            className="mb-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--accent)]"
+          >
+            <ArrowLeft className="h-3 w-3" />
+            <span>返回卷库</span>
+          </Link>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-base font-bold text-[var(--ink)] sm:text-lg">
               {paper.title}
@@ -1771,7 +1899,7 @@ export function PracticeWorkspace({
                 className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1.5 shadow-xl ring-1 ring-black/5"
               >
                 <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                  当前篇目独立模式（自动记忆）
+                  模式已记忆 · 新卷默认沿用最近一次选择
                 </div>
                 <div className="space-y-1">
                   {STUDY_MODE_LIST.map((item) => {
@@ -2031,6 +2159,7 @@ export function PracticeWorkspace({
         <TokenReader
           paperId={paper.id}
           contentHash={contentHash}
+          userId={userId}
           unit={activeReadingUnit}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
@@ -2039,6 +2168,7 @@ export function PracticeWorkspace({
           }
           answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
+          flaggedQuestionIds={flaggedQuestionIds}
           focusedQuestionId={focusedQuestionId}
           paperAttempts={paperAttempts}
           unitWrongs={paperWrongs.filter(
@@ -2051,6 +2181,7 @@ export function PracticeWorkspace({
               : handleSelectAnswer
           }
           onToggleEliminate={handleToggleEliminate}
+          onToggleFlag={handleToggleFlag}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
           onToggleReadingHighlight={handleToggleReadingHighlight}
@@ -2064,6 +2195,7 @@ export function PracticeWorkspace({
           key={draftVersion}
           paperId={paper.id}
           contentHash={contentHash}
+          userId={userId}
           defaultAudioFile={paper.parts.listening?.audioFile}
           audioStatus={resolvedAudioStatus}
           audioUrl={audio?.audioUrl ?? null}
@@ -2078,6 +2210,7 @@ export function PracticeWorkspace({
           paperAttempts={paperAttempts}
           answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
+          flaggedQuestionIds={flaggedQuestionIds}
           focusedQuestionId={focusedQuestionId}
           savedTimeSec={listeningTimeMapRef.current[activeListeningUnit.id]}
           examSessionActive={examSessionActive}
@@ -2102,6 +2235,7 @@ export function PracticeWorkspace({
               : handleSelectAnswer
           }
           onToggleEliminate={handleToggleEliminate}
+          onToggleFlag={handleToggleFlag}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
           onToggleWrongErrorTag={handleToggleWrongErrorTag}
@@ -2138,7 +2272,7 @@ export function PracticeWorkspace({
           aria-labelledby="exam-skip-dialog-title"
           onClick={(e) => {
             e.stopPropagation();
-            setExamSkipDialog(null);
+            dismissExamSkipDialog();
           }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]"
         >
@@ -2163,7 +2297,7 @@ export function PracticeWorkspace({
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setExamSkipDialog(null)}
+                onClick={dismissExamSkipDialog}
                 className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 py-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
               >
                 取消
@@ -2219,21 +2353,54 @@ export function PracticeWorkspace({
                   <span className="h-2.5 w-2.5 rounded-sm bg-[var(--wrong)]" />
                   已判错
                 </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm border border-amber-400 bg-amber-100" />
+                  已标记
+                </span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setSheetOpen(false)}
-              className="rounded-lg p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-              aria-label="收起答题卡"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setOnlyFlagged((v) => !v)}
+                aria-pressed={onlyFlagged}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                  onlyFlagged
+                    ? "border-amber-400 bg-amber-100 text-amber-900"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-900"
+                }`}
+              >
+                <Flag className="h-3 w-3" />
+                <span>
+                  只看标记 ({flaggedCount})
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetOpen(false);
+                  setOnlyFlagged(false);
+                }}
+                className="rounded-lg p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                aria-label="收起答题卡"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div className="max-h-[52vh] space-y-3.5 overflow-y-auto pr-1">
+            {onlyFlagged && flaggedCount === 0 && (
+              <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/60 px-4 py-10 text-center text-xs text-amber-900">
+                暂无标记题目 · 在题号旁点旗标即可标记
+              </div>
+            )}
             {answerSheetGroups.map((group) => {
-              const gAnswered = group.questions.filter((q) =>
+              const groupQuestions = onlyFlagged
+                ? group.questions.filter((q) => flaggedSet.has(q.id))
+                : group.questions;
+              if (groupQuestions.length === 0) return null;
+              const gAnswered = groupQuestions.filter((q) =>
                 Boolean(answers[q.id])
               ).length;
               return (
@@ -2243,15 +2410,16 @@ export function PracticeWorkspace({
                       {group.label}
                     </span>
                     <span className="text-[11px] text-[var(--ink-muted)]">
-                      {gAnswered}/{group.questions.length}
+                      {gAnswered}/{groupQuestions.length}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {group.questions.map((q) => {
+                    {groupQuestions.map((q) => {
                       const picked = answers[q.id];
                       const isCurrent =
                         activeUnitId === q.unitId && focusedQuestionId === q.id;
                       const unitDone = Boolean(submittedUnits[q.unitId]);
+                      const isFlagged = flaggedSet.has(q.id);
                       let pillCls =
                         "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)]";
                       if (unitDone) {
@@ -2269,12 +2437,17 @@ export function PracticeWorkspace({
                           key={q.id}
                           type="button"
                           onClick={() => jumpToQuestion(q)}
-                          className={`h-8 min-w-8 rounded-lg border px-2 text-xs transition ${pillCls} ${
+                          className={`relative h-8 min-w-8 rounded-lg border px-2 text-xs transition ${pillCls} ${
+                            isFlagged ? "ring-2 ring-amber-400/70" : ""
+                          } ${
                             isCurrent ? "ring-2 ring-[var(--accent)]/50" : ""
                           }`}
                           title={`第 ${q.number} 题（${group.label}）`}
                         >
                           {q.number}
+                          {isFlagged && (
+                            <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-amber-500" />
+                          )}
                         </button>
                       );
                     })}
@@ -2358,7 +2531,10 @@ export function PracticeWorkspace({
               <div className="flex min-w-0 flex-1 items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSheetOpen((v) => !v)}
+                  onClick={() => {
+                    setSheetOpen((v) => !v);
+                    setOnlyFlagged(false);
+                  }}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     sheetOpen
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -2377,6 +2553,22 @@ export function PracticeWorkspace({
                   ) : (
                     <ChevronUp className="h-3.5 w-3.5" />
                   )}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={flaggedCount === 0}
+                  onClick={() => {
+                    setOnlyFlagged(true);
+                    setSheetOpen(true);
+                  }}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-50"
+                  title="打开答题卡，只看已标记的题目"
+                >
+                  <Flag className="h-3.5 w-3.5" />
+                  <span>
+                    标记 <strong className="font-mono">{flaggedCount}</strong>
+                  </span>
                 </button>
 
                 {currentUnitQuestions.length > 0 && (

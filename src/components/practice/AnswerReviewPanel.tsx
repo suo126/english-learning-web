@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
-  Crosshair, Loader2, NotebookPen, RefreshCw, Tag, Volume2, XCircle,
+  Crosshair, Flag, Loader2, NotebookPen, RefreshCw, Tag, Volume2, XCircle,
 } from "lucide-react";
 import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
 import type { AnswerCheckAudioRange, AnswerCheckResponse } from "@/lib/papers/types";
@@ -11,9 +11,11 @@ import type { AnswerCheckAudioRange, AnswerCheckResponse } from "@/lib/papers/ty
 export interface AnswerReviewPanelProps {
   paperId: string;
   contentHash?: string;
+  userId?: string;
   partType: "reading" | "listening";
   questionId: string;
   questionNumber: number;
+  flagged?: boolean;
   userAnswer?: string;
   questionIndex?: number;
   totalQuestions?: number;
@@ -43,10 +45,14 @@ const normalizeAnswerKey = (val: string | undefined): string =>
   (val ?? "").trim().replace(/\s+/g, "").toUpperCase();
 
 const getNoteStorageKey = (
+  userId: string | undefined,
   paperId: string,
   contentHash: string | undefined,
   questionId: string
-): string => `cet4-review-note:${paperId}:${contentHash || "default"}:${questionId}`;
+): string =>
+  `cet4-review-note:${userId ?? "anon"}:${paperId}:${
+    contentHash || "default"
+  }:${questionId}`;
 
 function readStoredNote(key: string): StoredQuestionNote {
   if (typeof window === "undefined") return { tags: [], note: "", updatedAt: "" };
@@ -83,9 +89,11 @@ function formatMs(ms: number): string {
 export function AnswerReviewPanel({
   paperId,
   contentHash,
+  userId,
   partType,
   questionId,
   questionNumber,
+  flagged = false,
   userAnswer,
   questionIndex,
   totalQuestions,
@@ -101,7 +109,7 @@ export function AnswerReviewPanel({
 }: AnswerReviewPanelProps) {
   const normalizedUserAnswer = normalizeAnswerKey(userAnswer);
   const cacheKey = `${paperId}::${questionId}::${normalizedUserAnswer}`;
-  const noteKey = getNoteStorageKey(paperId, contentHash, questionId);
+  const noteKey = getNoteStorageKey(userId, paperId, contentHash, questionId);
 
   const [result, setResult] = useState<AnswerCheckResponse | null>(() => answerCheckCache.get(cacheKey) ?? null);
   const [loading, setLoading] = useState(() => !answerCheckCache.has(cacheKey));
@@ -231,6 +239,15 @@ export function AnswerReviewPanel({
           <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--ink)] px-1.5 font-bold text-white">
             第 {questionNumber} 题
           </span>
+          {flagged && (
+            <span
+              className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-900"
+              title="作答时标记为拿不准"
+            >
+              <Flag className="h-3 w-3 fill-amber-500 text-amber-600" />
+              已标记
+            </span>
+          )}
           {loading ? (
             <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
