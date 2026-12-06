@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { computePaperContentHash } from "../src/lib/papers/hash";
-import { validatePaperDirectory } from "../src/lib/schema/validate-dir";
+import { PaperSchema } from "../src/lib/schema/paper";
+import type { Paper } from "../src/lib/schema/paper";
 
 const PAPERS_ROOT = path.resolve(process.cwd(), "content", "papers");
 const REVIEWS_ROOT = path.resolve(process.cwd(), "content", "reviews");
@@ -22,8 +23,11 @@ const rows: Row[] = [];
 for (const entry of fs.readdirSync(PAPERS_ROOT, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const dir = path.join(PAPERS_ROOT, entry.name);
-  const res = validatePaperDirectory(dir);
-  if (!res.ok || !res.paper) {
+  // Schema only: audio assets are gitignored, so validatePaperDirectory would flag most
+  // listening papers as invalid and hide their real review status.
+  const raw = JSON.parse(fs.readFileSync(path.join(dir, "paper.json"), "utf8"));
+  const parsed = PaperSchema.safeParse(raw);
+  if (!parsed.success) {
     rows.push({
       paperId: entry.name,
       title: "(INVALID PAPER)",
@@ -36,7 +40,7 @@ for (const entry of fs.readdirSync(PAPERS_ROOT, { withFileTypes: true })) {
     });
     continue;
   }
-  const paper = res.paper;
+  const paper: Paper = parsed.data;
   const lq = (paper.parts.listening?.units ?? []).reduce((a, u) => a + u.questions.length, 0);
   const rq = (paper.parts.reading?.units ?? []).reduce((a, u) => a + u.questions.length, 0);
   const hash = computePaperContentHash(paper);
