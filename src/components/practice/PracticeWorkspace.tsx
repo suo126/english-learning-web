@@ -27,9 +27,13 @@ import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
 import type { PaperCompleteness } from "@/lib/papers/types";
 import { parseErrorTags } from "@/lib/knowledge/reading-error-tags";
 import {
+  applyModeAvailability,
+  DEFAULT_MODE_STORAGE_KEY,
+  getPaperModeStorageKey,
   getUnitModeStorageKey,
   isValidStudyMode,
   normalizeStudyModeParam,
+  resolvePreferredMode,
   STUDY_MODE_LIST,
   type StudyMode,
 } from "@/lib/practice/modes";
@@ -330,6 +334,8 @@ export function PracticeWorkspace({
   const [sheetOpen, setSheetOpen] = useState(false);
   const [onlyFlagged, setOnlyFlagged] = useState(false);
   const [modeMenuOpen, setModeMenuOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [draftVersion, setDraftVersion] = useState(0);
 
   // Real exam continuous listening session state & skipped parts tracking
@@ -413,43 +419,85 @@ export function PracticeWorkspace({
     [unresolvedIdsByUnit, activeUnitId]
   );
 
-  const resolveModeForUnit = useCallback(
-    (unitId: string, candidate: StudyMode): StudyMode => {
-      if (candidate === "wrong") {
-        const count = unresolvedIdsByUnit.get(unitId)?.length ?? 0;
-        if (count === 0) return "study";
-      }
-      return candidate;
-    },
-    [unresolvedIdsByUnit]
-  );
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 4200);
+  }, []);
 
-  const readUnitModeFromStorage = useCallback(
-    (unitId: string): StudyMode => {
-      if (!unitId) return "study";
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const readModeDecisionFromStorage = useCallback(
+    (unitId: string, urlMode: StudyMode | null = null) => {
+      let unitMode: StudyMode | null = null;
+      let paperMode: StudyMode | null = null;
+      let defaultMode: StudyMode | null = null;
       try {
-        const raw = localStorage.getItem(
-          getUnitModeStorageKey(paper.id, unitId)
-        );
-        if (isValidStudyMode(raw)) {
-          return resolveModeForUnit(unitId, raw);
+        if (unitId) {
+          const rawUnit = localStorage.getItem(
+            getUnitModeStorageKey(paper.id, unitId)
+          );
+          if (isValidStudyMode(rawUnit)) unitMode = rawUnit;
         }
+        const rawPaper = localStorage.getItem(
+          getPaperModeStorageKey(paper.id)
+        );
+        if (isValidStudyMode(rawPaper)) paperMode = rawPaper;
+        const rawDefault = localStorage.getItem(DEFAULT_MODE_STORAGE_KEY);
+        if (isValidStudyMode(rawDefault)) defaultMode = rawDefault;
       } catch {
         // ignore storage errors
       }
-      return "study";
+      const preferred = resolvePreferredMode({
+        urlMode,
+        unitMode,
+        paperMode,
+        defaultMode,
+      });
+      return applyModeAvailability(preferred, {
+        unresolvedWrongCount: unitId
+          ? (unresolvedIdsByUnit.get(unitId)?.length ?? 0)
+          : 0,
+        examAudioAvailable: hasPlayableListeningAudio,
+      });
     },
-    [paper.id, resolveModeForUnit]
+    [paper.id, unresolvedIdsByUnit, hasPlayableListeningAudio]
   );
+
+  const buildExamSkipDialog = useCallback((): ExamSkipDialogState => {
+    return {
+      kind: "enter_exam",
+      title: isReadingOnlyPaper
+        ? "确认进入只测阅读模式"
+        : "本卷暂无可用音频，确认跳过听力进入考试？",
+      description: isReadingOnlyPaper
+        ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
+        : `${
+            resolvedAudioStatus === "disabled"
+              ? "音频服务当前已暂停"
+              : "本卷暂无可用听力音频"
+          }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
+      confirmLabel: "确认跳过听力并进入",
+    };
+  }, [isReadingOnlyPaper, resolvedAudioStatus]);
 
   // Sync state on initial mount or genuine URL navigation (skip our own replaceState)
   const searchParamsKey = searchParams.toString();
   const handledSearchParamsKeyRef = useRef<string | null>(null);
   const lastSyncedSearchRef = useRef<string | null>(null);
-  const resolveModeForUnitRef = useRef(resolveModeForUnit);
-  resolveModeForUnitRef.current = resolveModeForUnit;
-  const readUnitModeFromStorageRef = useRef(readUnitModeFromStorage);
-  readUnitModeFromStorageRef.current = readUnitModeFromStorage;
+  const readModeDecisionRef = useRef(readModeDecisionFromStorage);
+  readModeDecisionRef.current = readModeDecisionFromStorage;
 
   useEffect(() => {
     if (
@@ -469,47 +517,30 @@ export function PracticeWorkspace({
     setActiveUnitId(initialSelection.unitId);
     setFocusedQuestionId(initialSelection.focusQuestionId);
 
-    const nextMode = initialSelection.urlMode
-      ? resolveModeForUnitRef.current(
-          initialSelection.unitId,
-          initialSelection.urlMode
-        )
-      : readUnitModeFromStorageRef.current(initialSelection.unitId);
+    const decision = readModeDecisionRef.current(
+      initialSelection.unitId,
+      initialSelection.urlMode
+    );
 
-    if (
-      nextMode === "exam" &&
-      (isReadingOnlyPaper || !hasPlayableListeningAudio)
-    ) {
+    if (decision.examNeedsSkipConfirm) {
       setStudyMode("study");
-      if (initialSelection.urlMode === "exam") {
-        setExamSkipDialog({
-          kind: "enter_exam",
-          title: isReadingOnlyPaper
-            ? "确认进入只测阅读模式"
-            : "本卷暂无可用音频，确认跳过听力进入考试？",
-          description: isReadingOnlyPaper
-            ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
-            : `${
-                resolvedAudioStatus === "disabled"
-                  ? "音频服务当前已暂停"
-                  : "本卷暂无可用听力音频"
-              }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
-          confirmLabel: "确认跳过听力并进入",
-        });
-      }
+      setExamSkipDialog(buildExamSkipDialog());
       return;
     }
 
-    setStudyMode(nextMode);
-    if (nextMode === "analysis" || nextMode === "reading") {
+    if (decision.wrongFallbackNotice) {
+      showToast("本篇暂无未解决错题，已切到精学");
+    }
+
+    setStudyMode(decision.mode);
+    if (decision.mode === "analysis" || decision.mode === "reading") {
       setSheetOpen(false);
     }
   }, [
     searchParamsKey,
     initialSelection,
-    isReadingOnlyPaper,
-    hasPlayableListeningAudio,
-    resolvedAudioStatus,
+    buildExamSkipDialog,
+    showToast,
   ]);
 
   // Remember most recently visited paper for TopNav and Home quick-resume
@@ -1025,9 +1056,17 @@ export function PracticeWorkspace({
     setSelectedWord(null);
     setFocusedQuestionId(null);
     setModeMenuOpen(false);
-    const nextMode = readUnitModeFromStorage(nextUnitId);
-    setStudyMode(nextMode);
-    if (nextMode === "analysis" || nextMode === "reading") {
+    const decision = readModeDecisionFromStorage(nextUnitId);
+    if (decision.examNeedsSkipConfirm && studyMode !== "exam") {
+      setStudyMode("study");
+      setExamSkipDialog(buildExamSkipDialog());
+    } else if (decision.wrongFallbackNotice) {
+      setStudyMode(decision.mode);
+      showToast("本篇暂无未解决错题，已切到精学");
+    } else {
+      setStudyMode(decision.mode);
+    }
+    if (decision.mode === "analysis" || decision.mode === "reading") {
       setSheetOpen(false);
     }
     syncUrlLocation(nextPart, nextUnitId);
@@ -1072,6 +1111,8 @@ export function PracticeWorkspace({
             getUnitModeStorageKey(paper.id, activeUnitId),
             nextMode
           );
+          localStorage.setItem(getPaperModeStorageKey(paper.id), nextMode);
+          localStorage.setItem(DEFAULT_MODE_STORAGE_KEY, nextMode);
         } catch {
           // ignore storage errors
         }
@@ -1112,20 +1153,7 @@ export function PracticeWorkspace({
       nextMode === "exam" &&
       (isReadingOnlyPaper || !hasPlayableListeningAudio)
     ) {
-      setExamSkipDialog({
-        kind: "enter_exam",
-        title: isReadingOnlyPaper
-          ? "确认进入只测阅读模式"
-          : "本卷暂无可用音频，确认跳过听力进入考试？",
-        description: isReadingOnlyPaper
-          ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
-          : `${
-              resolvedAudioStatus === "disabled"
-                ? "音频服务当前已暂停"
-                : "本卷暂无可用听力音频"
-            }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
-        confirmLabel: "确认跳过听力并进入",
-      });
+      setExamSkipDialog(buildExamSkipDialog());
       return;
     }
 
@@ -1204,9 +1232,17 @@ export function PracticeWorkspace({
     if (q.unitId !== activeUnitId) {
       cleanupSubmittedWrongSession(activeUnitId);
       saveDraftNow();
-      const nextMode = readUnitModeFromStorage(q.unitId);
-      setStudyMode(nextMode);
-      if (nextMode === "analysis" || nextMode === "reading") {
+      const decision = readModeDecisionFromStorage(q.unitId);
+      if (decision.examNeedsSkipConfirm && studyMode !== "exam") {
+        setStudyMode("study");
+        setExamSkipDialog(buildExamSkipDialog());
+      } else if (decision.wrongFallbackNotice) {
+        setStudyMode(decision.mode);
+        showToast("本篇暂无未解决错题，已切到精学");
+      } else {
+        setStudyMode(decision.mode);
+      }
+      if (decision.mode === "analysis" || decision.mode === "reading") {
         setSheetOpen(false);
       }
     }
@@ -1696,6 +1732,16 @@ export function PracticeWorkspace({
         if (sheetOpen) setSheetOpen(false);
       }}
     >
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed left-1/2 top-20 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-950 shadow-lg"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
       {/* Workspace Header Toolbar */}
       <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>
@@ -1824,7 +1870,7 @@ export function PracticeWorkspace({
                 className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1.5 shadow-xl ring-1 ring-black/5"
               >
                 <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                  当前篇目独立模式（自动记忆）
+                  模式已记忆 · 新卷默认沿用最近一次选择
                 </div>
                 <div className="space-y-1">
                   {STUDY_MODE_LIST.map((item) => {
