@@ -2,10 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   PaperSchema,
-  resolveUnitAudioFile,
   type ObjectiveQuestion,
   type Paper,
 } from "@/lib/schema/paper";
+import { readPapersManifest } from "./manifest";
 
 export const PAPERS_DIR = path.join(process.cwd(), "content", "papers");
 
@@ -75,90 +75,44 @@ export function loadPaperById(paperId: string): Paper | null {
 }
 
 export function listPaperSummaries(): PaperSummary[] {
-  if (!fs.existsSync(PAPERS_DIR)) return [];
-
-  const entries = fs.readdirSync(PAPERS_DIR, { withFileTypes: true });
-  const summaries: PaperSummary[] = [];
-
-  for (const entry of entries) {
-    if (!entry.isDirectory() || !isValidPaperId(entry.name)) continue;
-    const paper = loadPaperById(entry.name);
-    if (!paper) continue;
-
-    const listeningUnits = paper.parts.listening?.units ?? [];
-    const readingUnits = paper.parts.reading?.units ?? [];
-    const listeningQuestions = listeningUnits.reduce(
-      (sum, u) => sum + u.questions.length,
-      0
-    );
-    const readingQuestions = readingUnits.reduce(
-      (sum, u) => sum + u.questions.length,
-      0
-    );
-
-    const paperDir = path.resolve(PAPERS_DIR, entry.name);
-    let mountedExistingUnits = 0;
-    for (const u of listeningUnits) {
-      const rel = resolveUnitAudioFile(u, paper.parts.listening);
-      if (
-        rel &&
-        !rel.includes("..") &&
-        !path.isAbsolute(rel) &&
-        !rel.includes("\\")
-      ) {
-        const target = path.resolve(paperDir, rel);
-        if (target.startsWith(paperDir) && fs.existsSync(target)) {
-          mountedExistingUnits += 1;
-        }
-      }
-    }
-
-    const missingAudioUnits = Math.max(
-      0,
-      listeningUnits.length - mountedExistingUnits
-    );
-    const hasAudio = mountedExistingUnits > 0;
-    const audioStatus: PaperAudioStatus =
-      listeningUnits.length === 0 || missingAudioUnits === 0
-        ? "complete"
-        : mountedExistingUnits === 0
-          ? "missing"
-          : "partial";
-
-    summaries.push({
-      id: paper.id,
-      examType: paper.examType,
-      title: paper.title,
-      year: paper.year,
-      month: paper.month,
-      setNumber: paper.setNumber,
-      difficulty: paper.difficulty,
-      tags: paper.tags,
-      description: paper.description,
-      counts: {
-        writing: paper.parts.writing ? 1 : 0,
-        listeningUnits: listeningUnits.length,
-        listeningQuestions,
-        readingUnits: readingUnits.length,
-        readingQuestions,
-        translation: paper.parts.translation ? 1 : 0,
-        totalObjectiveQuestions: listeningQuestions + readingQuestions,
-      },
-      hasAudio,
-      audioStatus,
-      missingAudioUnits,
+  // Reads the build-time manifest only: no per-request parsing of 38 paper.json files.
+  const manifest = readPapersManifest();
+  return manifest.papers
+    .filter((p) => p.published && !p.hidden)
+    .map((p) => {
+      const audioStatus: PaperAudioStatus =
+        p.completeness === "partial_audio"
+          ? "partial"
+          : p.audio.status === "ok" || p.counts.listeningQuestions === 0
+            ? "complete"
+            : "missing";
+      return {
+        id: p.id,
+        examType: p.examType,
+        title: p.title,
+        year: p.year,
+        month: p.month,
+        setNumber: p.setNumber,
+        difficulty: p.difficulty,
+        tags: p.tags,
+        description: p.description,
+        counts: {
+          writing: p.counts.writing,
+          listeningUnits: p.counts.listeningUnits,
+          listeningQuestions: p.counts.listeningQuestions,
+          readingUnits: p.counts.readingUnits,
+          readingQuestions: p.counts.readingQuestions,
+          translation: p.counts.translation,
+          totalObjectiveQuestions: p.counts.totalObjectiveQuestions,
+        },
+        hasAudio: p.audio.status === "ok",
+        audioStatus,
+        missingAudioUnits:
+          audioStatus === "complete"
+            ? 0
+            : p.counts.listeningUnits,
+      } satisfies PaperSummary;
     });
-  }
-
-  return summaries.sort((a, b) => {
-    // Place real past papers ahead of the demo sample paper
-    const aSample = a.id === "sample-cet4" ? 1 : 0;
-    const bSample = b.id === "sample-cet4" ? 1 : 0;
-    if (aSample !== bSample) return aSample - bSample;
-    if (b.year !== a.year) return b.year - a.year;
-    if (b.month !== a.month) return b.month - a.month;
-    return a.setNumber - b.setNumber;
-  });
 }
 
 export function resolvePaperAudioPath(

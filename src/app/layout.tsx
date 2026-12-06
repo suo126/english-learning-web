@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TopNav } from "@/components/layout/TopNav";
-import { listPaperSummaries } from "@/lib/papers/loader";
+import { getDefaultPaperId } from "@/lib/papers/manifest";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,8 +13,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const papers = listPaperSummaries();
-  const defaultPaperId = papers[0]?.id ?? "sample-cet4";
+  const defaultPaperId = getDefaultPaperId();
 
   return (
     <html lang="zh-CN">
