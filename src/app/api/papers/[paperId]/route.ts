@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq } from "drizzle-orm";
-import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
-import { ensureDbReady } from "@/lib/db";
-import { attempts, wrongQuestions } from "@/lib/db/schema";
+import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { getUserPaperProgress } from "@/lib/me/queries";
 import { resolvePaperAudio } from "@/lib/papers/audio";
 import { loadPaperById } from "@/lib/papers/loader";
 
@@ -18,40 +16,13 @@ export async function GET(
     return NextResponse.json({ error: "Paper not found" }, { status: 404 });
   }
 
-  const session = await resolveGuestSession(req);
-  const db = await ensureDbReady();
-  const [recentAttempts, paperWrongs] = await Promise.all([
-    db
-      .select()
-      .from(attempts)
-      .where(
-        and(
-          eq(attempts.userId, session.userId),
-          eq(attempts.paperId, paperId)
-        )
-      )
-      .orderBy(desc(attempts.submittedAt))
-      .limit(20),
-    db
-      .select({
-        id: wrongQuestions.id,
-        questionId: wrongQuestions.questionId,
-        unitId: wrongQuestions.unitId,
-        status: wrongQuestions.status,
-        errorTags: wrongQuestions.errorTags,
-      })
-      .from(wrongQuestions)
-      .where(
-        and(
-          eq(wrongQuestions.userId, session.userId),
-          eq(wrongQuestions.paperId, paperId)
-        )
-      ),
-  ]);
+  const identity = await resolveIdentity(req);
+  const { recentAttempts, unresolvedWrongs, paperWrongs } =
+    await getUserPaperProgress(identity.userId, paperId);
 
   const resolvedAudio = resolvePaperAudio(paperId);
 
-  return applyGuestCookie(
+  return applySessionCookies(
     NextResponse.json({
       paper,
       audio: {
@@ -60,9 +31,9 @@ export async function GET(
         durationSec: resolvedAudio.durationSec,
       },
       recentAttempts,
-      unresolvedWrongs: paperWrongs.filter((w) => w.status === "unresolved"),
+      unresolvedWrongs,
       paperWrongs,
     }),
-    session
+    identity
   );
 }

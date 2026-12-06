@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
+import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { vocabEntries } from "@/lib/db/schema";
 import { normalizeWord } from "@/lib/dict/service";
@@ -29,35 +29,35 @@ const PatchVocabSchema = z.object({
 });
 
 export async function GET(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const db = await ensureDbReady();
   const rows = await db
     .select()
     .from(vocabEntries)
-    .where(eq(vocabEntries.userId, session.userId))
+    .where(eq(vocabEntries.userId, identity.userId))
     .orderBy(desc(vocabEntries.updatedAt));
-  return applyGuestCookie(NextResponse.json({ items: rows }), session);
+  return applySessionCookies(NextResponse.json({ items: rows }), identity);
 }
 
 export async function POST(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = CreateVocabSchema.safeParse(body);
   if (!parsed.success) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json(
         { error: "Invalid vocab payload", details: parsed.error.issues },
         { status: 400 }
       ),
-      session
+      identity
     );
   }
 
   const normalized = normalizeWord(parsed.data.word);
   if (!normalized) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Invalid English word" }, { status: 400 }),
-      session
+      identity
     );
   }
 
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
   await db
     .insert(vocabEntries)
     .values({
-      userId: session.userId,
+      userId: identity.userId,
       word: normalized,
       phonetic: parsed.data.phonetic,
       meaning: parsed.data.meaning,
@@ -99,26 +99,26 @@ export async function POST(req: Request) {
     .from(vocabEntries)
     .where(
       and(
-        eq(vocabEntries.userId, session.userId),
+        eq(vocabEntries.userId, identity.userId),
         eq(vocabEntries.word, normalized)
       )
     )
     .limit(1);
 
-  return applyGuestCookie(
+  return applySessionCookies(
     NextResponse.json({ item: saved[0] ?? null }, { status: 201 }),
-    session
+    identity
   );
 }
 
 export async function PATCH(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = PatchVocabSchema.safeParse(body);
   if (!parsed.success) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Invalid payload" }, { status: 400 }),
-      session
+      identity
     );
   }
 
@@ -129,15 +129,15 @@ export async function PATCH(req: Request) {
     .where(
       and(
         eq(vocabEntries.id, parsed.data.id),
-        eq(vocabEntries.userId, session.userId)
+        eq(vocabEntries.userId, identity.userId)
       )
     )
     .limit(1);
 
   if (existing.length === 0) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Vocab entry not found" }, { status: 404 }),
-      session
+      identity
     );
   }
 
@@ -165,7 +165,7 @@ export async function PATCH(req: Request) {
     .where(
       and(
         eq(vocabEntries.id, parsed.data.id),
-        eq(vocabEntries.userId, session.userId)
+        eq(vocabEntries.userId, identity.userId)
       )
     );
 
@@ -175,29 +175,29 @@ export async function PATCH(req: Request) {
     .where(
       and(
         eq(vocabEntries.id, parsed.data.id),
-        eq(vocabEntries.userId, session.userId)
+        eq(vocabEntries.userId, identity.userId)
       )
     )
     .limit(1);
 
-  return applyGuestCookie(NextResponse.json({ item: updated[0] }), session);
+  return applySessionCookies(NextResponse.json({ item: updated[0] }), identity);
 }
 
 export async function DELETE(req: Request) {
-  const session = await resolveGuestSession(req);
+  const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const id = Number(url.searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return applyGuestCookie(
+    return applySessionCookies(
       NextResponse.json({ error: "Invalid id" }, { status: 400 }),
-      session
+      identity
     );
   }
   const db = await ensureDbReady();
   await db
     .delete(vocabEntries)
     .where(
-      and(eq(vocabEntries.id, id), eq(vocabEntries.userId, session.userId))
+      and(eq(vocabEntries.id, id), eq(vocabEntries.userId, identity.userId))
     );
-  return applyGuestCookie(NextResponse.json({ ok: true }), session);
+  return applySessionCookies(NextResponse.json({ ok: true }), identity);
 }
