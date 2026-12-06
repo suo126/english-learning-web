@@ -14,12 +14,19 @@ const globalForDb = globalThis as unknown as {
   __cet4ReadyPromise?: Promise<void>;
 };
 
-function getClient(): Client {
+export function getClient(): Client {
   if (!globalForDb.__cet4Client) {
+    const customDbPath = process.env.CET4_DB_PATH?.trim();
     const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
     const tursoAuthToken = process.env.TURSO_AUTH_TOKEN?.trim();
 
-    if (tursoUrl) {
+    if (customDbPath) {
+      const resolvedPath = path.resolve(customDbPath);
+      fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
+      globalForDb.__cet4Client = createClient({
+        url: pathToFileURL(resolvedPath).href,
+      });
+    } else if (tursoUrl) {
       globalForDb.__cet4Client = createClient({
         url: tursoUrl,
         ...(tursoAuthToken ? { authToken: tursoAuthToken } : {}),
