@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  ArrowLeft,
   Award,
   BookOpen,
   Check,
@@ -37,6 +38,7 @@ import {
   STUDY_MODE_LIST,
   type StudyMode,
 } from "@/lib/practice/modes";
+import { writeLastPracticePosition } from "@/lib/practice/last-position";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import type { ScoreReport, SkippablePaperPart } from "@/lib/scoring/cet4";
 import type {
@@ -543,14 +545,15 @@ export function PracticeWorkspace({
     showToast,
   ]);
 
-  // Remember most recently visited paper for TopNav and Home quick-resume
+  // Remember most recently visited paper + exact part/unit/question for quick resume
   useEffect(() => {
-    try {
-      localStorage.setItem("cet4-last-paper", paper.id);
-    } catch {
-      // ignore storage errors
-    }
-  }, [paper.id]);
+    writeLastPracticePosition({
+      paperId: paper.id,
+      part: activePart,
+      unitId: activeUnitId || null,
+      questionId: focusedQuestionId,
+    });
+  }, [paper.id, activePart, activeUnitId, focusedQuestionId]);
 
   // Close Answer Sheet drawer on Escape
   useEffect(() => {
@@ -1745,6 +1748,13 @@ export function PracticeWorkspace({
       {/* Workspace Header Toolbar */}
       <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>
+          <Link
+            href="/"
+            className="mb-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--accent)]"
+          >
+            <ArrowLeft className="h-3 w-3" />
+            <span>返回卷库</span>
+          </Link>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-base font-bold text-[var(--ink)] sm:text-lg">
               {paper.title}

@@ -11,6 +11,7 @@ import {
   LogOut,
   UserCircle2,
 } from "lucide-react";
+import { readLastPracticePosition } from "@/lib/practice/last-position";
 
 interface TopNavProps {
   defaultPaperId: string;
@@ -32,13 +33,9 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("cet4-last-paper");
-      if (saved && /^[a-zA-Z0-9_-]+$/.test(saved)) {
-        setRecentPaperId(saved);
-      }
-    } catch {
-      // ignore storage errors
+    const position = readLastPracticePosition();
+    if (position?.paperId && /^[a-zA-Z0-9_-]+$/.test(position.paperId)) {
+      setRecentPaperId(position.paperId);
     }
   }, [pathname]);
 
