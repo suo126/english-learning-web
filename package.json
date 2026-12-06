@@ -13,7 +13,6 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "validate:papers": "tsx scripts/validate-paper.ts",
-    "prewarm:listening": "tsx scripts/prewarm-listening-analysis.ts",
     "merge:draft": "tsx scripts/merge-draft.ts",
     "batch:convert": "tsx scripts/batch-convert.ts",
     "db:push": "drizzle-kit push"

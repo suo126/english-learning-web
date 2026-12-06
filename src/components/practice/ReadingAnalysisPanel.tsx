@@ -7,9 +7,7 @@ import {
   CheckCircle2,
   Compass,
   History,
-  Loader2,
   MapPin,
-  RefreshCw,
   Sparkles,
   Star,
   Tag,
@@ -48,13 +46,6 @@ export interface ReadingAnalysisPanelProps {
   unitWrongs: ReadingWrongRecord[];
   allowWordLookup: boolean;
   analysis: ReadingUnitAnalysis | null;
-  analysisLoading: boolean;
-  analysisGenerating: boolean;
-  analysisSource: string | null;
-  analysisModel: string;
-  analysisError: string | null;
-  llmConfigured: boolean;
-  onGenerateAnalysis: (forceRefresh?: boolean) => void;
   onFocusQuestion: (questionId: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onLocateAndDissect: (sentenceIds: string[]) => void;
@@ -283,13 +274,6 @@ export function ReadingAnalysisPanel({
   unitWrongs,
   allowWordLookup,
   analysis,
-  analysisLoading,
-  analysisGenerating,
-  analysisSource,
-  analysisModel,
-  analysisError,
-  llmConfigured,
-  onGenerateAnalysis,
   onFocusQuestion,
   onWordClick,
   onLocateAndDissect,
@@ -544,7 +528,7 @@ export function ReadingAnalysisPanel({
     return { items, totalTaggedMarks, maxCount };
   }, [unitWrongs]);
 
-  // Tab 4: Static methodology topics matched against AI trap tags (including optionsAnalysis[].trapTags) + user wrong tags
+  // Tab 4: Static methodology topics matched against analysis trap tags (including optionsAnalysis[].trapTags) + user wrong tags
   const matchedMethods = useMemo(() => {
     const hitTags: string[] = [];
     if (analysis) {
@@ -582,49 +566,12 @@ export function ReadingAnalysisPanel({
     onFocusQuestion(questionId);
   };
 
-  const renderGenerateCTA = (subtitle: string) => (
-    <div className="space-y-3 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-xs">
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-0.5">
-          <div className="font-semibold text-[var(--ink)]">
-            一键生成整篇阅读 AI 深度精析
-          </div>
-          <p className="text-[11px] text-[var(--ink-muted)]">{subtitle}</p>
-        </div>
-        <button
-          type="button"
-          disabled={analysisGenerating || analysisLoading}
-          onClick={() => onGenerateAnalysis(false)}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
-        >
-          {analysisGenerating ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Sparkles className="h-3.5 w-3.5" />
-          )}
-          <span>
-            {analysisGenerating ? "正在生成精析..." : "一键生成整篇精析"}
-          </span>
-        </button>
-      </div>
-
-      {(!llmConfigured || analysisError) && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] leading-relaxed text-amber-900">
-          {analysisError ||
-            "尚未检测到 LLM_API_KEY。请在 apps/cet4-studio/.env.local 中配置 LLM_BASE_URL、LLM_API_KEY 与 LLM_MODEL 后重启服务；也可打开内置示例真题体验完整精析演示。"}
-        </div>
-      )}
-    </div>
-  );
-
   const tabs: Array<{ id: PanelTab; label: string; icon: typeof History }> = [
     { id: "records", label: `本篇记录 (${unitRecords.length})`, icon: History },
     { id: "questions", label: "逐题精析", icon: BookOpenCheck },
     { id: "strategy", label: "通关脉络", icon: Compass },
     { id: "methods", label: "防坑专题", icon: Sparkles },
   ];
-
-  const isBusy = analysisLoading || analysisGenerating;
 
   const activeStemZh =
     activeQAnalysis?.stemZh || activeQuestion?.promptZh || "";
@@ -651,70 +598,17 @@ export function ReadingAnalysisPanel({
             <span className="text-sm font-bold text-[var(--ink)]">
               阅读深度精析
             </span>
-            {analysisSource === "builtin-demo" ? (
+            {analysis ? (
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
                 内置精析演示
               </span>
-            ) : analysis ? (
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
-                已缓存 AI 精析{analysisModel ? ` · ${analysisModel}` : ""}
-              </span>
             ) : (
               <span className="rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
-                尚未生成
+                暂无内置精析
               </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {isBusy && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-muted)]">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--accent)]" />
-                <span>
-                  {analysisGenerating ? "生成中..." : "读取缓存..."}
-                </span>
-              </span>
-            )}
-            {analysis ? (
-              <button
-                type="button"
-                disabled={isBusy}
-                onClick={() => onGenerateAnalysis(true)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
-                title="忽略缓存重新生成本篇 AI 精析"
-              >
-                <RefreshCw
-                  className={`h-3 w-3 ${analysisGenerating ? "animate-spin" : ""}`}
-                />
-                <span>重新生成</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled={isBusy}
-                onClick={() => onGenerateAnalysis(false)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
-              >
-                {analysisGenerating ? (
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                ) : (
-                  <Sparkles className="h-3 w-3" />
-                )}
-                <span>一键生成整篇精析</span>
-              </button>
             )}
           </div>
         </div>
-
-        {(analysisError || (!llmConfigured && !analysis && !analysisLoading)) && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] leading-relaxed text-amber-900">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
-            <span>
-              {analysisError ||
-                "未配置 LLM_API_KEY：可在 apps/cet4-studio/.env.local 中配置后重启，当前仍可使用本地防坑专题与基础解析。"}
-            </span>
-          </div>
-        )}
 
         <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-1 text-xs sm:grid-cols-4">
           {tabs.map((t) => {
@@ -994,22 +888,7 @@ export function ReadingAnalysisPanel({
                         {activeClozeSentenceZh ? (
                           <span>{activeClozeSentenceZh}</span>
                         ) : (
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span>暂无本句中文翻译，点击生成 AI 精析即可补全。</span>
-                            <button
-                              type="button"
-                              disabled={analysisGenerating}
-                              onClick={() => onGenerateAnalysis(false)}
-                              className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white hover:brightness-95 disabled:opacity-50"
-                            >
-                              {analysisGenerating ? (
-                                <Loader2 className="h-3 w-3 animate-spin" />
-                              ) : (
-                                <Sparkles className="h-3 w-3" />
-                              )}
-                              <span>生成精析补全译文</span>
-                            </button>
-                          </div>
+                          <span>暂无本句内置中文翻译，可结合上下文自行理解。</span>
                         )}
                       </div>
                     )}
@@ -1045,24 +924,7 @@ export function ReadingAnalysisPanel({
                           {activeStemZh ? (
                             <span>{activeStemZh}</span>
                           ) : (
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span>
-                                暂无题干译文，点击生成 AI 精析即可自动补全。
-                              </span>
-                              <button
-                                type="button"
-                                disabled={analysisGenerating}
-                                onClick={() => onGenerateAnalysis(false)}
-                                className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white hover:brightness-95 disabled:opacity-50"
-                              >
-                                {analysisGenerating ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                ) : (
-                                  <Sparkles className="h-3 w-3" />
-                                )}
-                                <span>生成译文</span>
-                              </button>
-                            </div>
+                            <span>暂无题干内置译文，可结合题干关键词定位原文。</span>
                           )}
                         </div>
                       )}
@@ -1216,24 +1078,9 @@ export function ReadingAnalysisPanel({
                                 {optZh ? (
                                   <span>{optZh}</span>
                                 ) : (
-                                  <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span>
-                                      暂无选项 {optKey} 译文，点击生成 AI 精析即可补全。
-                                    </span>
-                                    <button
-                                      type="button"
-                                      disabled={analysisGenerating}
-                                      onClick={() => onGenerateAnalysis(false)}
-                                      className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white hover:brightness-95 disabled:opacity-50"
-                                    >
-                                      {analysisGenerating ? (
-                                        <Loader2 className="h-3 w-3 animate-spin" />
-                                      ) : (
-                                        <Sparkles className="h-3 w-3" />
-                                      )}
-                                      <span>生成译文</span>
-                                    </button>
-                                  </div>
+                                  <span>
+                                    暂无选项 {optKey} 内置译文，可先在原文中定位其出处。
+                                  </span>
                                 )}
                               </div>
                             )}
@@ -1246,27 +1093,17 @@ export function ReadingAnalysisPanel({
             )}
           </div>
 
-          {/* Loading state or CoachReviewCard directly below */}
-          {analysisLoading && !analysis ? (
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-8 text-xs text-[var(--ink-muted)]">
-              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-              <span>正在读取本篇阅读精析缓存...</span>
-            </div>
-          ) : (
-            <CoachReviewCard
-              unit={unit}
-              question={activeQuestion}
-              questionAnalysis={activeQAnalysis}
-              allowWordLookup={allowWordLookup}
-              onWordClick={onWordClick}
-              onLocateAndDissect={onLocateAndDissect}
-              onLocateParagraph={onLocateParagraph}
-              onPinSentence={onPinSentence}
-              onGenerateAnalysis={() => onGenerateAnalysis(false)}
-              analysisGenerating={analysisGenerating}
-              llmConfigured={llmConfigured}
-            />
-          )}
+          {/* Coach review directly below */}
+          <CoachReviewCard
+            unit={unit}
+            question={activeQuestion}
+            questionAnalysis={activeQAnalysis}
+            allowWordLookup={allowWordLookup}
+            onWordClick={onWordClick}
+            onLocateAndDissect={onLocateAndDissect}
+            onLocateParagraph={onLocateParagraph}
+            onPinSentence={onPinSentence}
+          />
 
           {/* Compact 错因打标 Bar (when active question is in unitWrongs) */}
           {activeWrong && onToggleErrorTag && (
@@ -1418,9 +1255,14 @@ export function ReadingAnalysisPanel({
               )}
             </>
           ) : (
-            renderGenerateCTA(
-              "生成后将解锁本篇逐段主旨地图（支持点击定位）、题区对应表与高频设坑预警。"
-            )
+            <div className="space-y-2 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-xs">
+              <p className="font-semibold text-[var(--ink)]">
+                本篇暂无内置通关脉络
+              </p>
+              <p className="leading-relaxed text-[var(--ink-muted)]">
+                逐段主旨地图、题区对应表与高频设坑预警为本地内置内容，仅随「2026 四级原创示例模拟卷」提供；其余篇目可用「防坑专题」与逐题精析复盘。
+              </p>
+            </div>
           )}
         </div>
       )}
@@ -1430,7 +1272,7 @@ export function ReadingAnalysisPanel({
         <div className="space-y-3">
           <div className="rounded-lg bg-[var(--paper-subtle)]/70 px-3 py-2 text-[11px] text-[var(--ink-muted)]">
             已结合本篇题型与错因自动匹配 {matchedMethods.length}{" "}
-            项四级阅读防坑专题（本地知识库，零模型消耗）。
+            项四级阅读防坑专题（本地离线知识库）。
           </div>
           {matchedMethods.map((topic) => (
             <article

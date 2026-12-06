@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
 import { ensureDbReady } from "@/lib/db";
 import { wrongQuestions } from "@/lib/db/schema";
 import {
@@ -30,6 +31,7 @@ const PatchWrongSchema = z
   );
 
 export async function GET(req: Request) {
+  const session = await resolveGuestSession(req);
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId")?.trim();
   const unitId = url.searchParams.get("unitId")?.trim();
@@ -37,37 +39,35 @@ export async function GET(req: Request) {
   const errorTag = url.searchParams.get("errorTag")?.trim();
 
   const db = await ensureDbReady();
-  const conditions = [];
+  const conditions = [eq(wrongQuestions.userId, session.userId)];
   if (paperId) conditions.push(eq(wrongQuestions.paperId, paperId));
   if (unitId) conditions.push(eq(wrongQuestions.unitId, unitId));
   if (status === "unresolved" || status === "resolved") {
     conditions.push(eq(wrongQuestions.status, status));
   }
 
-  const rows =
-    conditions.length > 0
-      ? await db
-          .select()
-          .from(wrongQuestions)
-          .where(conditions.length === 1 ? conditions[0] : and(...conditions))
-          .orderBy(desc(wrongQuestions.updatedAt))
-      : await db
-          .select()
-          .from(wrongQuestions)
-          .orderBy(desc(wrongQuestions.updatedAt));
+  const rows = await db
+    .select()
+    .from(wrongQuestions)
+    .where(and(...conditions))
+    .orderBy(desc(wrongQuestions.updatedAt));
 
   const items = errorTag
     ? rows.filter((row) => parseErrorTags(row.errorTags).includes(errorTag))
     : rows;
 
-  return NextResponse.json({ items });
+  return applyGuestCookie(NextResponse.json({ items }), session);
 }
 
 export async function PATCH(req: Request) {
+  const session = await resolveGuestSession(req);
   const body = await req.json().catch(() => null);
   const parsed = PatchWrongSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Invalid payload" }, { status: 400 }),
+      session
+    );
   }
 
   const db = await ensureDbReady();
@@ -82,8 +82,12 @@ export async function PATCH(req: Request) {
 
   const whereCondition =
     typeof parsed.data.id === "number"
-      ? eq(wrongQuestions.id, parsed.data.id)
+      ? and(
+          eq(wrongQuestions.id, parsed.data.id),
+          eq(wrongQuestions.userId, session.userId)
+        )
       : and(
+          eq(wrongQuestions.userId, session.userId),
           eq(wrongQuestions.paperId, parsed.data.paperId as string),
           eq(wrongQuestions.questionId, parsed.data.questionId as string)
         );
@@ -97,16 +101,17 @@ export async function PATCH(req: Request) {
     .limit(1);
 
   if (updated.length === 0) {
-    return NextResponse.json(
-      { error: "Wrong question not found" },
-      { status: 404 }
+    return applyGuestCookie(
+      NextResponse.json({ error: "Wrong question not found" }, { status: 404 }),
+      session
     );
   }
 
-  return NextResponse.json({ item: updated[0] });
+  return applyGuestCookie(NextResponse.json({ item: updated[0] }), session);
 }
 
 export async function DELETE(req: Request) {
+  const session = await resolveGuestSession(req);
   const url = new URL(req.url);
   const cleanup = url.searchParams.get("cleanup");
   const db = await ensureDbReady();
@@ -114,14 +119,29 @@ export async function DELETE(req: Request) {
   if (cleanup === "unanswered") {
     await db
       .delete(wrongQuestions)
-      .where(eq(wrongQuestions.userAnswer, "未答"));
-    return NextResponse.json({ ok: true, cleanup: "unanswered" });
+      .where(
+        and(
+          eq(wrongQuestions.userId, session.userId),
+          eq(wrongQuestions.userAnswer, "未答")
+        )
+      );
+    return applyGuestCookie(
+      NextResponse.json({ ok: true, cleanup: "unanswered" }),
+      session
+    );
   }
 
   const id = Number(url.searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Invalid id" }, { status: 400 }),
+      session
+    );
   }
-  await db.delete(wrongQuestions).where(eq(wrongQuestions.id, id));
-  return NextResponse.json({ ok: true });
+  await db
+    .delete(wrongQuestions)
+    .where(
+      and(eq(wrongQuestions.id, id), eq(wrongQuestions.userId, session.userId))
+    );
+  return applyGuestCookie(NextResponse.json({ ok: true }), session);
 }

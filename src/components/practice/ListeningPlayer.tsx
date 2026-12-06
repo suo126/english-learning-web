@@ -31,7 +31,6 @@ import type {
   ObjectiveQuestion,
   Sentence,
 } from "@/lib/schema/paper";
-import { AiExplainBox } from "./AiExplainBox";
 import {
   ListeningAnalysisPanel,
   type UnitAttemptRecord,
@@ -135,7 +134,7 @@ export function ListeningPlayer({
     [allSentences]
   );
 
-  // Unit analysis synced from ListeningAnalysisPanel (unlocks AI translations & precise evidence)
+  // Unit analysis synced from ListeningAnalysisPanel (unlocks builtin translations & precise evidence)
   const [unitAnalysis, setUnitAnalysis] =
     useState<ListeningUnitAnalysis | null>(null);
 
@@ -1708,15 +1707,17 @@ export function ListeningPlayer({
                         </div>
                       )}
 
-                      {(showPerQReview || studyMode === "study") && (
-                        <AiExplainBox
-                          paperId={paperId}
-                          unitId={unit.id}
-                          questionId={q.id}
-                          userAnswer={selected || undefined}
-                          staticExplanation={q.explanation}
-                        />
-                      )}
+                      {(showPerQReview || studyMode === "study") &&
+                        q.explanation && (
+                          <div className="mt-3 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 text-xs">
+                            <span className="font-semibold text-[var(--ink)]">
+                              解析：
+                            </span>
+                            <span className="leading-relaxed text-[var(--ink-muted)]">
+                              {q.explanation}
+                            </span>
+                          </div>
+                        )}
                     </div>
                   );
                 })}

@@ -73,9 +73,9 @@ export type ListeningQuestionAnalysis = z.infer<
 export type ListeningUnitAnalysis = z.infer<typeof ListeningUnitAnalysisSchema>;
 
 /**
- * Complete built-in static demo analyses for `sample-cet4` (all 3 listening units)
- * so users without LLM_API_KEY can inspect every tab, 5-module breakdown, lightbulb tips,
- * and 3-level precision replay end-to-end.
+ * Complete built-in static demo analyses for `sample-cet4` (all 3 listening units).
+ * They ship with the app so every tab, the 5-module breakdown, lightbulb tips and
+ * 3-level precision replay work fully offline (no LLM, no network).
  */
 const SAMPLE_CET4_ANALYSES: Record<string, ListeningUnitAnalysis> = {
   "l-sec-a-1": {

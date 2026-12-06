@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { applyGuestCookie, resolveGuestSession } from "@/lib/auth/guest";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
 import { loadPaperById } from "@/lib/papers/loader";
@@ -25,6 +26,7 @@ const SubmitAttemptSchema = z.object({
 });
 
 export async function GET(req: Request) {
+  const session = await resolveGuestSession(req);
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId");
   const db = await ensureDbReady();
@@ -33,25 +35,35 @@ export async function GET(req: Request) {
     ? await db
         .select()
         .from(attempts)
-        .where(eq(attempts.paperId, paperId))
+        .where(
+          and(
+            eq(attempts.userId, session.userId),
+            eq(attempts.paperId, paperId)
+          )
+        )
         .orderBy(desc(attempts.submittedAt))
         .limit(20)
     : await db
         .select()
         .from(attempts)
+        .where(eq(attempts.userId, session.userId))
         .orderBy(desc(attempts.submittedAt))
         .limit(30);
 
-  return NextResponse.json({ attempts: rows });
+  return applyGuestCookie(NextResponse.json({ attempts: rows }), session);
 }
 
 export async function POST(req: Request) {
+  const session = await resolveGuestSession(req);
   const body = await req.json().catch(() => null);
   const parsed = SubmitAttemptSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Invalid submission payload", details: parsed.error.issues },
-      { status: 400 }
+    return applyGuestCookie(
+      NextResponse.json(
+        { error: "Invalid submission payload", details: parsed.error.issues },
+        { status: 400 }
+      ),
+      session
     );
   }
 
@@ -60,7 +72,10 @@ export async function POST(req: Request) {
 
   const paper = loadPaperById(paperId);
   if (!paper) {
-    return NextResponse.json({ error: "Paper not found" }, { status: 404 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Paper not found" }, { status: 404 }),
+      session
+    );
   }
 
   const validUnitIds = new Set<string>([
@@ -73,30 +88,60 @@ export async function POST(req: Request) {
     (scope === "reading" && (paper.parts.reading?.units.length ?? 0) > 0) ||
     validUnitIds.has(scope);
   if (!isValidScope) {
-    return NextResponse.json({ error: "Invalid scope" }, { status: 400 });
+    return applyGuestCookie(
+      NextResponse.json({ error: "Invalid scope" }, { status: 400 }),
+      session
+    );
   }
 
   const report = gradeObjectiveSubmission(paper, answers, scope);
+  const scopedQuestionIds = new Set(report.items.map((item) => item.questionId));
+  const scopedObjectiveAnswers: Record<string, string> = {};
+  for (const [qId, val] of Object.entries(answers)) {
+    if (scopedQuestionIds.has(qId) && val.trim().length > 0) {
+      scopedObjectiveAnswers[qId] = val.trim().toUpperCase();
+    }
+  }
+
+  const hasSubjectiveText = Boolean(
+    subjective?.writingText?.trim() || subjective?.translationText?.trim()
+  );
+  if (Object.keys(scopedObjectiveAnswers).length === 0 && !hasSubjectiveText) {
+    return applyGuestCookie(
+      NextResponse.json(
+        { error: "No valid answers submitted for selected scope" },
+        { status: 400 }
+      ),
+      session
+    );
+  }
+
   const now = new Date().toISOString();
   const attemptId = crypto.randomUUID();
   const db = await ensureDbReady();
 
   await db.insert(attempts).values({
     id: attemptId,
+    userId: session.userId,
     paperId,
     scope,
     mode,
-    answersJson: JSON.stringify({ objective: answers, subjective: subjective ?? {} }),
+    answersJson: JSON.stringify({
+      objective: scopedObjectiveAnswers,
+      subjective: subjective ?? {},
+    }),
     eliminatedJson: JSON.stringify(eliminated),
     objectiveCorrect: report.objectiveCorrect,
     objectiveTotal: report.objectiveTotal,
-    estimatedScore: report.objectiveTotal > 0 ? report.projectedTotal710 : null,
+    estimatedScore:
+      report.isFullPaperAttempt && report.objectiveTotal > 0
+        ? report.projectedTotal710
+        : null,
     durationSec,
     submittedAt: now,
   });
 
-  // Sync wrong questions: ONLY genuinely attempted wrong answers enter wrong_questions
-  // (skip unanswered items so partial/single-unit practice never floods the wrong book!)
+  // Sync wrong questions scoped strictly to current user
   for (const item of report.items) {
     if (item.userAnswer === "未答") {
       continue;
@@ -107,6 +152,7 @@ export async function POST(req: Request) {
       .from(wrongQuestions)
       .where(
         and(
+          eq(wrongQuestions.userId, session.userId),
           eq(wrongQuestions.paperId, paperId),
           eq(wrongQuestions.questionId, item.questionId)
         )
@@ -120,12 +166,20 @@ export async function POST(req: Request) {
           .set({
             userAnswer: item.userAnswer,
             wrongCount: existing[0].wrongCount + 1,
+            correctStreak: 0,
             status: "unresolved",
+            lastAnsweredAt: now,
             updatedAt: now,
           })
-          .where(eq(wrongQuestions.id, existing[0].id));
+          .where(
+            and(
+              eq(wrongQuestions.id, existing[0].id),
+              eq(wrongQuestions.userId, session.userId)
+            )
+          );
       } else {
         await db.insert(wrongQuestions).values({
+          userId: session.userId,
           paperId,
           paperTitle: paper.title,
           unitId: item.unitId,
@@ -137,7 +191,9 @@ export async function POST(req: Request) {
           userAnswer: item.userAnswer,
           correctAnswer: item.correctAnswer,
           wrongCount: 1,
+          correctStreak: 0,
           status: "unresolved",
+          lastAnsweredAt: now,
           note: "",
           updatedAt: now,
         });
@@ -147,15 +203,25 @@ export async function POST(req: Request) {
         .update(wrongQuestions)
         .set({
           status: "resolved",
+          correctStreak: existing[0].correctStreak + 1,
+          lastAnsweredAt: now,
           updatedAt: now,
         })
-        .where(eq(wrongQuestions.id, existing[0].id));
+        .where(
+          and(
+            eq(wrongQuestions.id, existing[0].id),
+            eq(wrongQuestions.userId, session.userId)
+          )
+        );
     }
   }
 
-  return NextResponse.json({
-    attemptId,
-    submittedAt: now,
-    report,
-  });
+  return applyGuestCookie(
+    NextResponse.json({
+      attemptId,
+      submittedAt: now,
+      report,
+    }),
+    session
+  );
 }

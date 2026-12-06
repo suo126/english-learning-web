@@ -5,15 +5,18 @@ import {
   AlertTriangle,
   Award,
   CheckCircle2,
-  Loader2,
-  RefreshCw,
   Sparkles,
 } from "lucide-react";
-import type { SubjectiveGradeReport } from "@/lib/scoring/subjective";
+import type { TranslationSection, WritingSection } from "@/lib/schema/paper";
+import {
+  analyzeTranslationOffline,
+  analyzeWritingOffline,
+  type SubjectiveGradeReport,
+} from "@/lib/scoring/subjective";
 import { TokenizedText } from "./TokenizedText";
 
 interface SubjectiveGradePanelProps {
-  paperId: string;
+  section: WritingSection | TranslationSection;
   kind: "writing" | "translation";
   text: string;
   disabled?: boolean;
@@ -21,14 +24,12 @@ interface SubjectiveGradePanelProps {
 }
 
 export function SubjectiveGradePanel({
-  paperId,
+  section,
   kind,
   text,
   disabled = false,
   onWordClick,
 }: SubjectiveGradePanelProps) {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<SubjectiveGradeReport | null>(null);
   const [gradedSnapshot, setGradedSnapshot] = useState<string>("");
 
@@ -37,36 +38,15 @@ export function SubjectiveGradePanel({
   const draftChangedSinceGrade =
     report !== null && trimmed !== gradedSnapshot;
 
-  const handleGrade = async (forceRefresh = false) => {
+  // Local CET-4 rule-based grading: runs entirely in the browser, no network.
+  const handleGrade = () => {
     if (tooShort || disabled) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/ai/grade", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paperId,
-          kind,
-          text: trimmed,
-          forceRefresh,
-        }),
-      });
-      const data = (await res.json()) as {
-        report?: SubjectiveGradeReport;
-        error?: string;
-      };
-      if (!res.ok || !data.report) {
-        setError(data.error ?? "批改请求失败，请稍后重试。");
-        return;
-      }
-      setReport(data.report);
-      setGradedSnapshot(trimmed);
-    } catch {
-      setError("网络请求失败，请检查本地服务状态。");
-    } finally {
-      setLoading(false);
-    }
+    const nextReport =
+      kind === "writing"
+        ? analyzeWritingOffline(section as WritingSection, trimmed)
+        : analyzeTranslationOffline(section as TranslationSection, trimmed);
+    setReport(nextReport);
+    setGradedSnapshot(trimmed);
   };
 
   return (
@@ -75,42 +55,24 @@ export function SubjectiveGradePanel({
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-[var(--accent)]" />
           <span className="text-xs font-bold text-[var(--ink)]">
-            {kind === "writing" ? "四级作文 15 分制智能批改" : "四级翻译 15 分制智能批改"}
+            {kind === "writing" ? "四级作文 15 分制本地估分" : "四级翻译 15 分制本地估分"}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          {report && report.source === "ai" && (
-            <button
-              type="button"
-              disabled={loading || disabled || tooShort}
-              onClick={() => handleGrade(true)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
-              title="忽略缓存重新生成 AI 批改"
-            >
-              <RefreshCw className="h-3 w-3" />
-              <span>重评</span>
-            </button>
-          )}
           <button
             type="button"
-            disabled={loading || disabled || tooShort}
-            onClick={() => handleGrade(false)}
+            disabled={disabled || tooShort}
+            onClick={handleGrade}
             className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
           >
-            {loading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Award className="h-3.5 w-3.5" />
-            )}
+            <Award className="h-3.5 w-3.5" />
             <span>
-              {loading
-                ? "正在批改..."
-                : draftChangedSinceGrade
-                  ? "草稿已改 · 重新估分"
-                  : report
-                    ? "再次批改"
-                    : "立即估分与诊断"}
+              {draftChangedSinceGrade
+                ? "草稿已改 · 重新估分"
+                : report
+                  ? "再次估分"
+                  : "立即估分与诊断"}
             </span>
           </button>
         </div>
@@ -126,12 +88,6 @@ export function SubjectiveGradePanel({
         <p className="text-[11px] text-[var(--ink-muted)]">
           在左侧输入英文{kind === "writing" ? "作文" : "译文"}草稿后，点击上方按钮即可获得四级 15 分档估分、3 维度诊断与提分建议。
         </p>
-      )}
-
-      {error && (
-        <div className="rounded-lg bg-[var(--wrong-soft)] px-3 py-2 text-xs text-[var(--wrong)]">
-          {error}
-        </div>
       )}
 
       {report && (
@@ -155,9 +111,7 @@ export function SubjectiveGradePanel({
                 折合 710 分制约 <strong>{report.score106}</strong> / 106.5
               </span>
               <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
-                {report.source === "ai"
-                  ? `AI 精批${report.cached ? " · 命中缓存" : ""}`
-                  : "本地四级规则诊断"}
+                本地四级规则诊断（离线）
               </span>
             </div>
           </div>
@@ -251,7 +205,7 @@ export function SubjectiveGradePanel({
             )}
           </div>
 
-          {/* AI Polished Version (with word lookup!) */}
+          {/* Polished reference version (with word lookup) */}
           {report.polishedVersion && (
             <div className="rounded-xl border border-[var(--accent)]/25 bg-white p-3.5">
               <div className="mb-1.5 text-xs font-semibold text-[var(--accent)]">
