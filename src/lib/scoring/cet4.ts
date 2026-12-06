@@ -36,6 +36,19 @@ export interface ScoreReport {
   items: QuestionGradeItem[];
 }
 
+export function normalizeObjectiveAnswer(answer: string): string {
+  return answer.trim().replace(/\s+/g, "").toUpperCase();
+}
+
+export function isObjectiveAnswerCorrect(
+  userAnswer: string,
+  correctAnswer: string
+): boolean {
+  const normalizedUser = normalizeObjectiveAnswer(userAnswer);
+  const normalizedCorrect = normalizeObjectiveAnswer(correctAnswer);
+  return normalizedUser.length > 0 && normalizedUser === normalizedCorrect;
+}
+
 function buildPromptSnapshot(item: FlattenedObjectiveQuestion): string {
   const q = item.question;
   if (q.prompt && q.prompt.trim().length > 0) {
@@ -80,9 +93,9 @@ export function gradeObjectiveSubmission(
   let correctCount = 0;
 
   for (const item of scoped) {
-    const userAnswer = (answers[item.question.id] ?? "").trim().toUpperCase();
-    const correctAnswer = item.question.answer.trim().toUpperCase();
-    const isCorrect = userAnswer.length > 0 && userAnswer === correctAnswer;
+    const userAnswer = normalizeObjectiveAnswer(answers[item.question.id] ?? "");
+    const correctAnswer = normalizeObjectiveAnswer(item.question.answer);
+    const isCorrect = isObjectiveAnswerCorrect(userAnswer, correctAnswer);
 
     if (isCorrect) correctCount += 1;
 
