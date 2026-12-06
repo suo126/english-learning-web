@@ -22,6 +22,7 @@ const SubmitAttemptSchema = z.object({
       translationText: z.string().optional(),
     })
     .optional(),
+  skippedParts: z.array(z.enum(["listening"])).optional().default([]),
   durationSec: z.number().int().nonnegative().default(0),
 });
 
@@ -67,8 +68,16 @@ export async function POST(req: Request) {
     );
   }
 
-  const { paperId, scope, mode, answers, eliminated, subjective, durationSec } =
-    parsed.data;
+  const {
+    paperId,
+    scope,
+    mode,
+    answers,
+    eliminated,
+    subjective,
+    skippedParts,
+    durationSec,
+  } = parsed.data;
 
   const paper = loadPaperById(paperId);
   if (!paper) {
@@ -94,7 +103,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const report = gradeObjectiveSubmission(paper, answers, scope);
+  const effectiveSkippedParts =
+    scope === "full" ? Array.from(new Set(skippedParts)) : [];
+
+  const report = gradeObjectiveSubmission(paper, answers, scope, {
+    skippedParts: effectiveSkippedParts,
+  });
   const scopedQuestionIds = new Set(report.items.map((item) => item.questionId));
   const scopedObjectiveAnswers: Record<string, string> = {};
   for (const [qId, val] of Object.entries(answers)) {
@@ -129,6 +143,9 @@ export async function POST(req: Request) {
     answersJson: JSON.stringify({
       objective: scopedObjectiveAnswers,
       subjective: subjective ?? {},
+      ...(effectiveSkippedParts.length > 0
+        ? { metadata: { skippedParts: effectiveSkippedParts } }
+        : {}),
     }),
     eliminatedJson: JSON.stringify(eliminated),
     objectiveCorrect: report.objectiveCorrect,
@@ -220,6 +237,9 @@ export async function POST(req: Request) {
     NextResponse.json({
       attemptId,
       submittedAt: now,
+      metadata: {
+        skippedParts: effectiveSkippedParts,
+      },
       report,
     }),
     session

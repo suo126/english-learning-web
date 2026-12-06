@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { resolvePaperAudio } from "../src/lib/papers/audio";
 import { computePaperContentHash } from "../src/lib/papers/hash";
 import type {
   ClientListeningPart,
@@ -18,7 +19,6 @@ import type {
 } from "../src/lib/papers/types";
 import {
   PaperSchema,
-  resolveUnitAudioFile,
   type ListeningPart,
   type ObjectiveQuestion,
   type Paper,
@@ -31,7 +31,6 @@ import {
 const ROOT = process.cwd();
 const PAPERS_DIR = path.join(ROOT, "content", "papers");
 const REVIEWS_DIR = path.join(ROOT, "content", "reviews");
-const AUDIO_MANIFEST_PATH = path.join(ROOT, "content", "audio-manifest.json");
 const GENERATED_DIR = path.join(ROOT, "src", "generated");
 const SESSIONS_DIR = path.join(GENERATED_DIR, "sessions");
 const MANIFEST_OUT_PATH = path.join(GENERATED_DIR, "papers-manifest.json");
@@ -49,35 +48,6 @@ const FORBIDDEN_CLIENT_KEYS = new Set([
   "referenceEn",
   "sentenceBreakdown",
 ]);
-
-interface AudioManifestItem {
-  key?: string;
-  url?: string;
-  bytes?: number;
-  sha256?: string;
-  durationSec?: number;
-  faststart?: boolean;
-}
-
-type AudioManifestMap = Record<string, AudioManifestItem>;
-
-function loadAudioManifest(): AudioManifestMap {
-  if (!fs.existsSync(AUDIO_MANIFEST_PATH)) return {};
-  try {
-    const raw = JSON.parse(
-      fs.readFileSync(AUDIO_MANIFEST_PATH, "utf8").replace(/^\uFEFF/, "")
-    ) as Record<string, unknown>;
-    if (raw && typeof raw === "object") {
-      if (raw.papers && typeof raw.papers === "object") {
-        return raw.papers as AudioManifestMap;
-      }
-      return raw as AudioManifestMap;
-    }
-  } catch (err) {
-    console.warn("[build-content] Failed to parse audio-manifest.json:", err);
-  }
-  return {};
-}
 
 function sanitizeParagraphs(paragraphs: Paragraph[]): ClientParagraph[] {
   return paragraphs.map((p) => ({
@@ -215,9 +185,7 @@ function assertNoForbiddenKeys(node: unknown, currentPath: string): void {
 }
 
 function computeCompletenessAndAudio(
-  paper: Paper,
-  paperDir: string,
-  audioManifestEntry: AudioManifestItem | undefined
+  paper: Paper
 ): {
   completeness: PaperCompleteness;
   missingParts: MissingPaperPart[];
@@ -227,68 +195,19 @@ function computeCompletenessAndAudio(
   const readingUnits = paper.parts.reading?.units ?? [];
   const hasWriting = Boolean(paper.parts.writing);
   const hasTranslation = Boolean(paper.parts.translation);
-  const audioDisabled = process.env.AUDIO_ENABLED?.trim() === "false";
-  const audioBaseUrl = process.env.AUDIO_BASE_URL?.trim().replace(/\/+$/, "");
 
   const missingParts: MissingPaperPart[] = [];
   if (listeningUnits.length === 0) missingParts.push("listening");
   if (!hasWriting) missingParts.push("writing");
   if (!hasTranslation) missingParts.push("translation");
 
-  // Resolve audio availability from audio-manifest.json or local files
-  let mountedUnits = 0;
-  let resolvedUrl: string | null = null;
-  let durationSec: number | null =
-    typeof audioManifestEntry?.durationSec === "number"
-      ? audioManifestEntry.durationSec
-      : null;
-
-  if (listeningUnits.length > 0) {
-    if (audioManifestEntry?.key || audioManifestEntry?.url) {
-      mountedUnits = listeningUnits.length;
-      if (!audioDisabled) {
-        resolvedUrl =
-          audioManifestEntry.url ||
-          (audioBaseUrl && audioManifestEntry.key
-            ? `${audioBaseUrl}/${audioManifestEntry.key.replace(/^\/+/, "")}`
-            : null);
-      }
-    } else {
-      for (const u of listeningUnits) {
-        const rel = resolveUnitAudioFile(u, paper.parts.listening);
-        if (
-          rel &&
-          !rel.includes("..") &&
-          !path.isAbsolute(rel) &&
-          !rel.includes("\\")
-        ) {
-          const target = path.resolve(paperDir, rel);
-          if (target.startsWith(paperDir) && fs.existsSync(target)) {
-            mountedUnits += 1;
-            if (!resolvedUrl && !audioDisabled) {
-              resolvedUrl = audioBaseUrl
-                ? `${audioBaseUrl}/cet4/${paper.id}/${rel}`
-                : `/api/papers/${encodeURIComponent(paper.id)}/audio?file=${encodeURIComponent(rel)}`;
-            }
-          }
-        }
-      }
-    }
-  }
+  const resolvedAudio = resolvePaperAudio(paper.id);
+  const hasManifestEntry = Boolean(resolvedAudio.entry);
+  const mountedUnits =
+    listeningUnits.length > 0 && hasManifestEntry ? listeningUnits.length : 0;
 
   if (listeningUnits.length > 0 && mountedUnits === 0) {
     missingParts.push("audio");
-  }
-
-  let audioStatus: "ok" | "missing" | "disabled" = "missing";
-  if (listeningUnits.length === 0 || mountedUnits === 0) {
-    audioStatus = "missing";
-    resolvedUrl = null;
-  } else if (audioDisabled) {
-    audioStatus = "disabled";
-    resolvedUrl = null;
-  } else {
-    audioStatus = "ok";
   }
 
   // Priority order: skeleton > reading_only > no_audio > partial_audio > no_writing > full
@@ -310,11 +229,18 @@ function computeCompletenessAndAudio(
   return {
     completeness,
     missingParts,
-    audio: {
-      status: audioStatus,
-      url: resolvedUrl,
-      durationSec,
-    },
+    audio:
+      listeningUnits.length === 0
+        ? {
+            status: resolvedAudio.status === "disabled" ? "disabled" : "missing",
+            url: null,
+            durationSec: null,
+          }
+        : {
+            status: resolvedAudio.status,
+            url: resolvedAudio.audioUrl,
+            durationSec: resolvedAudio.durationSec,
+          },
   };
 }
 
@@ -326,7 +252,6 @@ function main() {
   fs.rmSync(GENERATED_DIR, { recursive: true, force: true });
   fs.mkdirSync(SESSIONS_DIR, { recursive: true });
 
-  const audioManifest = loadAudioManifest();
   const entries = fs.readdirSync(PAPERS_DIR, { withFileTypes: true });
   const manifestEntries: PaperManifestEntry[] = [];
 
@@ -389,9 +314,7 @@ function main() {
     );
 
     const { completeness, missingParts, audio } = computeCompletenessAndAudio(
-      paper,
-      paperDir,
-      audioManifest[paper.id]
+      paper
     );
 
     const manifestEntry: PaperManifestEntry = {

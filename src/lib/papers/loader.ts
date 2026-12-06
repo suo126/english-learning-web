@@ -5,11 +5,17 @@ import {
   type ObjectiveQuestion,
   type Paper,
 } from "@/lib/schema/paper";
+import { resolvePaperAudio } from "./audio";
 import { readPapersManifest } from "./manifest";
 
 export const PAPERS_DIR = path.join(process.cwd(), "content", "papers");
 
-export type PaperAudioStatus = "complete" | "partial" | "missing";
+export type PaperAudioStatus =
+  | "complete"
+  | "partial"
+  | "missing"
+  | "reading_only"
+  | "disabled";
 
 export interface PaperSummary {
   id: string;
@@ -75,17 +81,28 @@ export function loadPaperById(paperId: string): Paper | null {
 }
 
 export function listPaperSummaries(): PaperSummary[] {
-  // Reads the build-time manifest only: no per-request parsing of 38 paper.json files.
+  // Reads the build-time paper manifest and audio manifest: no per-request parsing of 38 paper.json files.
   const manifest = readPapersManifest();
   return manifest.papers
     .filter((p) => p.published && !p.hidden)
     .map((p) => {
-      const audioStatus: PaperAudioStatus =
-        p.completeness === "partial_audio"
-          ? "partial"
-          : p.audio.status === "ok" || p.counts.listeningQuestions === 0
-            ? "complete"
-            : "missing";
+      const hasListening = p.counts.listeningUnits > 0;
+      const resolvedAudio = resolvePaperAudio(p.id);
+      const hasAudio = hasListening && resolvedAudio.status === "ok";
+
+      let audioStatus: PaperAudioStatus;
+      if (!hasListening) {
+        audioStatus = "reading_only";
+      } else if (resolvedAudio.status === "disabled") {
+        audioStatus = "disabled";
+      } else if (p.completeness === "partial_audio") {
+        audioStatus = "partial";
+      } else if (resolvedAudio.status === "ok") {
+        audioStatus = "complete";
+      } else {
+        audioStatus = "missing";
+      }
+
       return {
         id: p.id,
         examType: p.examType,
@@ -105,10 +122,10 @@ export function listPaperSummaries(): PaperSummary[] {
           translation: p.counts.translation,
           totalObjectiveQuestions: p.counts.totalObjectiveQuestions,
         },
-        hasAudio: p.audio.status === "ok",
+        hasAudio,
         audioStatus,
         missingAudioUnits:
-          audioStatus === "complete"
+          !hasListening || audioStatus === "complete" || audioStatus === "disabled"
             ? 0
             : p.counts.listeningUnits,
       } satisfies PaperSummary;

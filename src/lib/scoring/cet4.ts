@@ -16,8 +16,16 @@ export interface QuestionGradeItem {
   isCorrect: boolean;
 }
 
+export type SkippablePaperPart = "listening";
+
+export interface GradeObjectiveOptions {
+  skippedParts?: SkippablePaperPart[];
+}
+
 export interface ScoreReport {
   isFullPaperAttempt: boolean;
+  skippedParts: SkippablePaperPart[];
+  isReadingOnlyEstimate: boolean;
   objectiveCorrect: number;
   objectiveTotal: number;
   accuracyPercent: number;
@@ -39,17 +47,29 @@ function buildPromptSnapshot(item: FlattenedObjectiveQuestion): string {
 export function gradeObjectiveSubmission(
   paper: Paper,
   answers: Record<string, string>,
-  scope: string
+  scope: string,
+  options?: GradeObjectiveOptions
 ): ScoreReport {
   const all = flattenObjectiveQuestions(paper);
+  const skippedParts: SkippablePaperPart[] =
+    scope === "full"
+      ? Array.from(new Set(options?.skippedParts ?? []))
+      : [];
+  const skipListening = skippedParts.includes("listening");
+
   const scoped =
     scope === "full"
-      ? all
+      ? skipListening
+        ? all.filter((q) => q.partType !== "listening")
+        : all
       : scope === "listening" || scope === "reading"
         ? all.filter((q) => q.partType === scope)
         : all.filter((q) => q.unitId === scope);
 
-  const isFullPaperAttempt = scope === "full" && scoped.length === all.length && all.length > 0;
+  const isFullPaperAttempt =
+    scope === "full" &&
+    scoped.length > 0 &&
+    (skipListening || scoped.length === all.length);
 
   const items: QuestionGradeItem[] = [];
 
@@ -112,8 +132,13 @@ export function gradeObjectiveSubmission(
     ? Math.round(combinedRatio * 710)
     : null;
 
+  const isReadingOnlyEstimate =
+    isFullPaperAttempt && (skipListening || listeningTotalW === 0);
+
   return {
     isFullPaperAttempt,
+    skippedParts,
+    isReadingOnlyEstimate,
     objectiveCorrect: correctCount,
     objectiveTotal: total,
     accuracyPercent,

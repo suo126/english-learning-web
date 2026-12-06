@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
+import { isAudioEnabled } from "@/lib/papers/audio";
 import { resolvePaperAudioPath } from "@/lib/papers/loader";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +10,13 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ paperId: string }> }
 ) {
+  if (!isAudioEnabled()) {
+    return NextResponse.json(
+      { error: "Audio service is disabled" },
+      { status: 503 }
+    );
+  }
+
   const { paperId } = await context.params;
   const url = new URL(req.url);
   const fileParam = url.searchParams.get("file");

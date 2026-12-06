@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "papers": {
+    "sample-cet4": {
+      "key": "cet4/sample-cet4/audio.wav",
+      "bytes": 4589804,
+      "sha256": "b4f090ba7b589a51579b1014dcc2a552e82c283211d654d4f36a0a26da45b8c0",
+      "durationSec": 143.43,
+      "faststart": false
+    }
+  }
+}
