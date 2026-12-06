@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2025-12-2",
+  "contentHash": "bcaca9c1cda72e6e",
+  "updatedAt": "2026-12-06",
+  "questions": {
+    "q1": {
+      "summary": "报道指出美国上月一打大号鸡蛋均价达到 4.25 美元，较 2023 年 12 月的 1.78 美元翻了一倍多，说明价格大幅上涨，对应选项 A。",
+      "steps": [
+        "审题抓核心对象：What do we learn from the news report about the egg price in the U.S.? 关注美国鸡蛋价格变化。",
+        "听音定位价格对比：The U.S. average price for a dozen large eggs last month hit $4.25. That's more than double their $1.78 price.",
+        "同义替换锁定答案：more than double（翻了一倍多）对应 gone up sharply（急剧上涨），锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：美国鸡蛋均价从 1.78 美元涨至 4.25 美元，涨幅超一倍。",
+        "B": "偷换概念：原文强调价格翻倍飙升，并未提及价格上下波动。",
+        "C": "张冠李戴：禽流感风险是美国禁止进口墨西哥鸡蛋的原因，非涨价原因。",
+        "D": "无中生有：报道未提及消费者对鸡蛋价格表示担忧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q2": {
+      "summary": "官员表示大多数携带鸡蛋抵达美国边境的人对购买情况如实申报，他们只是不知道不允许携带鸡蛋入境，对应选项 C。",
+      "steps": [
+        "审题抓群体与特征：most people arriving at American borders with eggs，关注多数带蛋入境者的情况。",
+        "听音定位细节句：Officials said most people arriving at international borders with eggs are truthful... They simply don't know bringing eggs is not allowed.",
+        "同义替换锁定答案：don't know bringing eggs is not allowed 同义替换为 don't know they are forbidden to bring eggs，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：在首次检查申报后，人们可以毫无后果地放弃这些鸡蛋。",
+        "B": "偷换概念：原文说他们不知道禁止携带鸡蛋，而非不知道会面临高额罚款。",
+        "C": "正确：精准对应多数人只是不知道不允许携带鸡蛋入境的原话。",
+        "D": "与原文相反：官员指出大多数人如实申报，仅极少数在复检时才被查出。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q3": {
+      "summary": "报道指出美国餐厅内蒂之家在网站宣布不再欢迎十岁以下儿童入内用餐，因而遭到批评，对应选项 B。",
+      "steps": [
+        "审题抓专有名词：Nettie's House，定位开篇对该美国餐厅举措的介绍。",
+        "听音定位导语首句：Nettie's House, a restaurant in America, has been hit with criticism after announcing... children under the age of 10 are no longer welcome.",
+        "同义替换锁定答案：children under the age of 10 are no longer welcome 对应 banned kids under 10 from dining there，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：餐厅刚宣布不再欢迎十岁以下儿童，并非不再挑剔年轻顾客。",
+        "B": "正确：精准对应餐厅宣布十岁以下儿童不再受欢迎的新规。",
+        "C": "无中生有：餐厅以噪音和缺高脚椅空间为由出台新规，未说现在已变安静。",
+        "D": "无中生有：报道未提及该餐厅实施了旨在扩大业务规模的决定。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q4": {
+      "summary": "支持餐厅新规的人表示，该餐厅有权制定并实施任何它想要的规矩，对应选项 C。",
+      "steps": [
+        "审题抓人物态度：supporters、response to the restaurant's new policy，关注支持者的观点。",
+        "听音定位转折句后：There are others, however, who showed support... They said it has the right to implement any rules it wants.",
+        "同义替换锁定答案：has the right to implement any rules it wants 对应 is entitled to adopt any rules it wants，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：支持者未提及餐厅充分了解常客的感受。",
+        "B": "无中生有：报道未提及餐厅迎合不同顾客的口味需求。",
+        "C": "正确：has the right to implement 与 is entitled to adopt 完全同义。",
+        "D": "偷换概念：餐厅确实在网上公布了决定，但并非支持者提出的建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q5": {
+      "summary": "报道开篇说明在发现一张巨大的新蜕蛇皮后，安保人员正在澳大利亚某郊区搜寻一条成年蛇，对应选项 B。",
+      "steps": [
+        "审题抓搜索目标：What does the report say security officers were searching for? 定位搜寻对象。",
+        "听音定位导语首句：Security officers were searching a suburb in Australia where an adult snake was believed to be wandering.",
+        "同义替换锁定答案：an adult snake 同义替换为 A grown-up snake，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说该蛇对宠物构成威胁，并非在搜寻走失的宠物。",
+        "B": "正确：adult snake（成年蛇）与 grown-up snake 语义完全一致。",
+        "C": "偷换概念：巨大的蛇皮已经被发现了，安保人员正在搜寻的是蛇本身。",
+        "D": "偷换概念：捕蛇专家是发现蛇之后才会雇佣的人，并非搜寻目标。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q6": {
+      "summary": "报道明确指出这张巨大的新蜕蛇皮是在一处建筑工地被发现的，对应选项 D。",
+      "steps": [
+        "审题抓地点提问：Where does the report say the discovery was made? 询问蛇皮发现地点。",
+        "听音定位第二句：The skin was found at a construction site, and the government wrote to residents to warn them.",
+        "原词复现锁定答案：at a construction site 与选项 D 完全一致，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：政府只是写信警告居民，并非发现蛇皮的地点。",
+        "B": "无中生有：报道未提及废弃房屋这一地点。",
+        "C": "无中生有：原文未提到当地动物园。",
+        "D": "正确：原文原词复现蛇皮发现于一处建筑工地（at a construction site）。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q7": {
+      "summary": "政府表示一旦抓获这条蛇，将会对其进行检查以查明它来自哪里、在当地待了多久及是否携带疾病等，对应选项 A。",
+      "steps": [
+        "审题抓条件假设：if security officers found what they were searching for，关注找到蛇后的处置措施。",
+        "听音定位末段原话：If caught, the snake would be examined to determine where it came from, how long it had been in the area...",
+        "同义替换锁定答案：determine where it came from 同义替换为 Figuring out where it came from，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应检查蛇以查明其来源地（determine where it came from）。",
+        "B": "偷换概念：检查目的是确认是否携带令人担忧的疾病，未说为其治病。",
+        "C": "偷换概念：检查包括确认它是否已繁殖幼蛇，而非保护幼蛇免受伤害。",
+        "D": "偷换概念：政府已计划雇佣持证捕蛇人捕捉，并非找到后再研究如何安全捕捉。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q8": {
+      "summary": "女士说汉娜赢得电视比赛一夜成为百万富翁后，男士难以置信并反问她是否在开玩笑，因此女士发誓确有此事，对应选项 B。",
+      "steps": [
+        "审题抓因果与台词：Why does the woman say she swears it? 结合上下文判断发誓的原因。",
+        "听音定位前文对话：No way. That's incredible. Are you kidding? No, I'm serious. I swear it.",
+        "归纳推理锁定答案：男士接连表示不可思议并质疑是否在开玩笑，说明他不相信女士的话，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：男士此时还不知道汉娜后来把钱花光变穷，只是不信她中奖。",
+        "B": "正确：男士连用 No way 和 Are you kidding 表达怀疑，不相信女士所言。",
+        "C": "张冠李戴：成为百万富翁的是两人的朋友汉娜，并非说话的女士本人。",
+        "D": "过度推断：男士只是觉得中大奖太不可思议，并非认为女士为人不可信。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q9": {
+      "summary": "对话指出汉娜赢了约五百万欧元后给家人买房又给丈夫买跑车，结果已经把钱全部花光、身无分文，对应选项 A。",
+      "steps": [
+        "审题抓人物信息：What do we learn about Hannah from the conversation? 关注汉娜的现状。",
+        "听音定位核心转折：Well, it turns out that she's spent it all already... now that she ran out of money, she can't.",
+        "同义替换锁定答案：spent it all already 与 ran out of money 对应 no longer has any money left，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确指出她已经把奖金全花光（ran out of money），没有余钱。",
+        "B": "无中生有：她主动给父母和四个兄弟姐妹各买了房，未提及遭家人背叛。",
+        "C": "与原文相反：她原本打算辞掉讨厌的工作提前退休，现在因没钱而无法辞职。",
+        "D": "偷换概念：五百万欧元是她自己花光的，并非被人抢劫。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q10": {
+      "summary": "男士在得知汉娜给家人买房买车后问道大家是否都开心，并认为开心才是最重要的事，对应选项 D。",
+      "steps": [
+        "审题抓人物观点：What does the man think really matters to people? 定位男士反问句。",
+        "听音定位男士台词：Are they all happy? Because that's what matters, isn't it?",
+        "同义转换锁定答案：happy 对应名词 Happiness，that's what matters 对应 really matters，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：对话围绕汉娜赢得巨额财富展开，但男士认为开心比财富更重要。",
+        "B": "无中生有：男士问的是他们是否开心，并未说家庭才是最重要的。",
+        "C": "无中生有：原文未提及和谐（harmony）这一概念。",
+        "D": "正确：精准对应男士所说开心才是最重要的（Are they all happy? Because that's what matters）。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q11": {
+      "summary": "汉娜的丈夫拒绝卖掉那辆昂贵的新跑车，甚至放话如果汉娜卖掉这辆车，他就会和她离婚，对应选项 A。",
+      "steps": [
+        "审题抓条件假设：What does Hannah's husband say he'll do if she sells the new car? 定位对话末句。",
+        "听音定位末句原话：He says the car is the best thing that has ever happened to him, and if she sells it, he will divorce her.",
+        "原词复现锁定答案：he will divorce her 与选项 A 的 Divorce her 完全一致，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文末句原词复现丈夫威胁说如果卖车就与她离婚。",
+        "B": "偷换概念：丈夫威胁的是离婚（divorce her），而非离家出走。",
+        "C": "无中生有：汉娜已经没钱了，丈夫并未说要给她买更贵的车型。",
+        "D": "偷换概念：丈夫说这辆车是他遇到过最棒的事，并非让最棒的事发生。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q12": {
+      "summary": "男士承认韦斯特伍德小学学术成绩优异，但认为杰克现阶段还不够成熟，无法独自寄宿生活，对应选项 C。",
+      "steps": [
+        "审题抓人物评价：What does the man say about Jake? 定位男士对儿子杰克的评价。",
+        "听音定位转折句：but he is just not mature enough to live on his own at this point.",
+        "原词复现锁定答案：not mature enough to live on his own 与选项 C 完全一致，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：科学和数学成绩优异获奖的是韦斯特伍德小学，并非指杰克不擅长。",
+        "B": "张冠李戴：学术记录优秀是该寄宿学校的特点，并非说杰克成绩不好。",
+        "C": "正确：精准复现男士认为杰克目前还不够成熟、不能独立生活的原话。",
+        "D": "无中生有：是男士不同意送杰克去这所寄宿学校，未说杰克本人不喜欢。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q13": {
+      "summary": "女士表示湖景学校刚刚开办，她不太放心让儿子成为一所全新学校的首届学生，对应选项 B。",
+      "steps": [
+        "审题抓学校与情绪：Why does the woman feel uncomfortable about sending Jake to Lakeview School? 定位女士顾虑。",
+        "听音定位原因句：They did just open, though, so I don't think I feel comfortable having our son in the first class of a brand-new school.",
+        "同义替换锁定答案：just open 与 brand-new school 对应 It is newly opened，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话未提及湖景学校距离家太远。",
+        "B": "正确：精准对应学校刚开办、女士不愿孩子当首届新生的原因。",
+        "C": "与原文相反：男士刚提到该校有很棒的户外校园可以学习户外运动。",
+        "D": "曲解原意：first class 指新建学校的第一届学生，并非一流教师。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q14": {
+      "summary": "男士提议考虑当地学校时指出，该校拥有出色的艺术课程，能激发杰克的创造力和想象力，对应选项 C。",
+      "steps": [
+        "审题抓学校对象：What does the man say about their local school? 定位男士对当地学校的介绍。",
+        "听音定位原句：They have a wonderful arts program that would really challenge Jake in terms of creativity and imagination.",
+        "原词复现锁定答案：have a wonderful arts program 与选项 C 完全一致，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：拥有优美户外校园的是湖景学校，并非当地学校。",
+        "B": "偷换概念：原文说 practically next door（几乎就在隔壁）且顺路送去，未提步行距离。",
+        "C": "正确：原文原词复现当地学校拥有出色的艺术课程（a wonderful arts program）。",
+        "D": "张冠李戴：有助于改善杰克呼吸问题的是绿植充足、空气清新的湖景学校。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q15": {
+      "summary": "对话结尾女士提议不如把杰克送到男士母亲家附近的那所学校去上学，对应选项 D。",
+      "steps": [
+        "审题抓结尾建议：What does the woman suggest at the end of the conversation? 定位末句反问提议。",
+        "听音定位末句原话：What if we send him to the place near your mother's house?",
+        "人称转换锁定答案：女士对男士说 your mother's house，即男士母亲的家附近，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话结尾未提及询问杰克本人想去哪所学校。",
+        "B": "无中生有：两位家长一直在逐一讨论备选学校，结尾提出了具体去处。",
+        "C": "偷换概念：女士提议送去男士母亲家附近的学校，并非找自己母亲商量。",
+        "D": "正确：女士所说 your mother's house 明确指向男士母亲住处附近的学校。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q16": {
+      "summary": "文章明确指出分析型决策的一个主要缺陷是耗费时间，在时间紧迫时容易出问题，对应选项 A。",
+      "steps": [
+        "审题抓核心名词：major flaw of analytical decision-making，定位文章提及缺点之处。",
+        "听音定位原句：A key flaw with analytical decision-making is that it takes time.",
+        "同义替换锁定答案：it takes time（耗费时间）同义替换为 It is time consuming，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：A key flaw ... is that it takes time 与 time consuming 完全同义。",
+        "B": "与原文相反：原文指出当时间充裕且决策重要时，这种方法非常有益。",
+        "C": "偷换概念：依赖可靠数据是分析型决策的定义与优势，而非主要缺陷。",
+        "D": "偷换概念：原文说决策者难以应对截止期限和紧迫感，非削弱紧迫感。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q17": {
+      "summary": "文章指出执着于分析型决策会限制管理者的灵活性，导致他们忽视或回避倾听他人的想法与意见，对应选项 C。",
+      "steps": [
+        "审题抓行为倾向：What does a leader tend to do when they are committed to analytical decision-making? 定位 commitment 后文。",
+        "听音定位因果链：This commitment... hinders the manager's flexibility. Inflexibility causes you to ignore or avoid listening to the thoughts and ideas of others.",
+        "原词复现锁定答案：ignore ... the thoughts and ideas of others 与选项 C 完全一致，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：结尾提到数据库技术帮助领导者看重硬证据，非执着于该风格的行为。",
+        "B": "与原文相反：分析型决策恰恰帮助领导者摆脱凭猜测或直觉做决定的习惯。",
+        "C": "正确：原文明确指出缺乏灵活性会使人忽视或回避倾听他人的想法和主意。",
+        "D": "与原文相反：原文说这种执着会阻碍灵活性（hinders the manager's flexibility）。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q18": {
+      "summary": "文章末段指出分析型决策的关键优势在于，通过依赖事实与数据能将做出错误决定的可能性降至最低，对应选项 B。",
+      "steps": [
+        "审题抓优势关键词：key strength of analytical decision-making，定位文章后半部分谈优势的段落。",
+        "听音定位原句：analytical decision-making does have several key strengths. By relying on facts and data, you minimize your potential for a wrong decision.",
+        "同义替换锁定答案：minimize your potential for a wrong decision 对应 Minimizing the possibility of a wrong decision，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及最大化利用现有资源这一优势。",
+        "B": "正确：minimize your potential for a wrong decision 与选项 B 高度同义。",
+        "C": "偷换概念：末句仅说利用数据库分析目标市场，未提发现新的潜在市场。",
+        "D": "偷换概念：末句说用硬证据分析促销策略，而非完善促销策略。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q19": {
+      "summary": "文章介绍布兰亚斯·莫雷拉现年 115 岁零 320 天，是当今世界上最长寿的在世老人，对应选项 D。",
+      "steps": [
+        "审题抓人名信息：What do we learn about Branyas Morera? 定位开篇对该人物的介绍。",
+        "听音定位原句：Branyas Morera is now 115 years and 320 days old. That means she's been alive longer than any other living individual.",
+        "同义替换锁定答案：alive longer than any other living individual 与前文 the world's oldest person 对应选项 D，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她从小弹钢琴并以此为长寿秘诀之一，并非世界著名钢琴家。",
+        "B": "偷换概念：她出生于 1907 年 4 月 4 日，如今已 115 岁多，非庆祝 110 岁生日。",
+        "C": "与原文相反：她出生在美国，幼年时随家人搬回了原籍国西班牙。",
+        "D": "正确：精准对应她是当今世上最长寿在世者的核心信息。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q20": {
+      "summary": "文章指出布兰亚斯·莫雷拉分享的长寿秘诀之一是从小坚持弹钢琴，直到 108 岁才停止，对应选项 C。",
+      "steps": [
+        "审题抓长寿秘诀：one of Branyas Morera's secrets to living a long life，定位秘诀列举句。",
+        "听音定位原句：She also shares some of her secrets to living so long. These include playing the piano from a young age.",
+        "原词复现锁定答案：playing the piano from a young age 与选项 C 完全一致，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她在社交媒体上很活跃并分享生活，但这并非长寿秘诀。",
+        "B": "偷换概念：原文说她直到晚年一直保持积极的生活方式，未提剧烈运动。",
+        "C": "正确：原文原词复现从小弹钢琴（playing the piano from a young age）这一长寿秘诀。",
+        "D": "与原文相反：她明确表示自己从未遵循过任何特定的饮食计划。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q21": {
+      "summary": "布兰亚斯·莫雷拉在篇末表示，长寿的另一个秘诀是懂得如何选择遗忘，即具备选择性遗忘的能力，对应选项 B。",
+      "steps": [
+        "审题抓递进关系：also contributes to a long life，定位文章结尾补充的长寿秘诀。",
+        "听音定位末段原话：She has also said that the secret to a long life is knowing how to choose what to forget.",
+        "同义替换锁定答案：knowing how to choose what to forget 同义替换为 Having the ability to forget things selectively，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "曲解原意：她说自己向来吃得少但什么都吃，并非尽可能少吃。",
+        "B": "正确：懂得选择遗忘什么（knowing how to choose what to forget）即选择性遗忘。",
+        "C": "偷换概念：她只提到每天喝酸奶对身体有诸多益处，未说研究每种食物特性。",
+        "D": "与原文相反：她强调的是懂得选择忘记什么，而非记住人生大事。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q22": {
+      "summary": "说话者开篇便明确强调，学生在教室里坐在哪里非常重要，因此需要慎重选择座位，对应选项 D。",
+      "steps": [
+        "审题抓核心判断：What is of great importance to students according to the speaker? 定位开篇主旨句。",
+        "听音定位开篇原话：It does matter where you sit in your classroom, so choose and choose carefully.",
+        "同义替换锁定答案：It does matter where you sit in your classroom 对应 Where they sit in the classroom，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：学习能力是受座位位置影响的因素之一，并非此处强调的重点。",
+        "B": "偷换概念：开学第一天只是引出选座位话题的背景时间点。",
+        "C": "偷换概念：老师对你的看法同样是座位位置所产生的影响，非题干所问。",
+        "D": "正确：It does matter（确实很重要）直接修饰 where you sit in your classroom。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q23": {
+      "summary": "一项研究发现，不仅坐在前排中间的学生成绩更高，坐在教室中部的学生得分也高于坐在他们后面的学生，对应选项 D。",
+      "steps": [
+        "审题抓群体与研究发现：one study find、students seated in the middle of the classroom，定位中部座位学生表现。",
+        "听音定位原句：Students sitting in the middle of the classroom also outscored students sitting behind them.",
+        "同义替换锁定答案：outscored students sitting behind them 同义替换为 scored higher than students sitting behind them，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：原文说坐在前排的学生与老师联系更紧密、更易被点名，非中部学生。",
+        "B": "张冠李戴：获得最高平均分的是坐在前排中央（front and center）的学生。",
+        "C": "偷换概念：看得清黑板是研究总结出的原因，而非中部学生主观愿望。",
+        "D": "正确：outscored（得分高于）与 scored higher than 完全同义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q24": {
+      "summary": "文章指出教师与前排学生建立了更良好的联系，这很可能是因为眼神交流、视线清晰以及更多互动促成的，对应选项 B。",
+      "steps": [
+        "审题抓因果与关键词：eye contact, visibility and more interaction、bring about，定位因果对应句。",
+        "听音定位原句：The instructors said that they also formed a better connection with the students... Perhaps the connection is made because of eye contact and visibility and more interaction.",
+        "同义替换锁定答案：the connection 承接前句形成的更良好联系，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：眼神交流和互动促成的是师生联系，而非全班平均分提高。",
+        "B": "正确：精准对应前文教师与前排学生建立更好联系（a better connection）的因果关系。",
+        "C": "无中生有：原文未提及以学生为中心的教学方法。",
+        "D": "偷换概念：原文明确指向师生之间建立更好的联系，而非笼统的学习氛围。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q25": {
+      "summary": "文章结尾指出坐在前排更容易被老师点名提问，对于极度害羞的学生而言，这种关注可能会带来不必要的压力，对应选项 A。",
+      "steps": [
+        "审题抓群体与位置：extremely shy students sitting in the front row，定位文章末尾转折句。",
+        "听音定位末句原话：So for students who are not prepared and for those who are extremely shy, the attention could cause some unwanted stress.",
+        "同义替换锁定答案：could cause some unwanted stress 同义替换为 may experience some unwanted stress，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准对应极度害羞的学生面对老师关注时可能产生不必要压力的原话。",
+        "B": "偷换概念：原文将未做好准备的学生与极度害羞的学生并列，未说后者会努力准备。",
+        "C": "偷换概念：更容易被老师注意到是前排所有学生的共同情况，非害羞学生特有结果。",
+        "D": "偷换概念：原文说关注会导致不必要压力（unwanted stress），并未说感到无助。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q26": {
+      "summary": "空格位于系动词 is 与不定式 to say 之间需填形容词，结合语境表示可以说音乐以特殊方式打动人心，对应选项 D。",
+      "steps": [
+        "词性判断与句型：空格位于 it's 之后、to say 之前，构成 it is + adj. + to say that 固定句型，需填形容词。",
+        "原文定位句：In any case, it's fair to say that music moves people in special ways.",
+        "语义与排除：备选形容词中 fair（合理的、恰当的）用于 it's fair to say（可以说）最贴切，排除 crucial 与 manageable。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q27": {
+      "summary": "空格在定语从句中作谓语且主语为单数现象 ASMR，后接 to you like，需填第三人称单数动词，对应选项 E。",
+      "steps": [
+        "词性与主谓一致：关系代词 which 指代前文单数名词短语 ASMR，从句缺谓语，需填动词第三人称单数形式。",
+        "原文定位句：Autonomous Sensory Meridian Response (ASMR), which feels to you like a sting in your brain.",
+        "语义辨析：后文将其比作大脑中的轻微刺痛感，E 项 feels（感觉起来像）与 to you like 搭配自然，排除 mends 与 tends。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q28": {
+      "summary": "空格位于不定冠词 a 与过去分词 published 之间修饰研究发表时间，需填副词表示最近发表，对应选项 L。",
+      "steps": [
+        "词性判断：空格位于冠词 a 和分词形容词 published 之间，需填副词修饰 published。",
+        "原文定位句：According to a recently published study in The Journal of Prevention of Alzheimer's Disease.",
+        "语义排除：备选副词有 actually、consequently 和 recently，此处修饰研究发表时间，选 L 项 recently（最近）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q29": {
+      "summary": "空格在单数主语 Alzheimer's 后作谓语且后接不定式 to put，需填第三人称单数动词表示往往会使人陷入混乱，对应选项 N。",
+      "steps": [
+        "词性与搭配：主语 Alzheimer's 为单数专有名词，空格后接不定式 to put，需填动词第三人称单数构成固定搭配。",
+        "原文定位句：Alzheimer's tends to put people into layers of confusion.",
+        "语义辨析：阿尔茨海默病往往会使患者陷入重重困惑，N 项 tends（倾向于、往往会）构成 tend to do 搭配，排除 feels 与 mends。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q30": {
+      "summary": "空格位于情态动词 can 与动词原形 lift 之间起强调语气作用，需填副词表示音乐有时确实能唤醒患者，对应选项 A。",
+      "steps": [
+        "词性判断：空格位于 can sometimes 与动词原形 lift 之间，句子主干完整，需填副词修饰动词 lift。",
+        "原文定位句：the study confirms that music can sometimes actually lift people out of the Alzheimer's haze.",
+        "语义排除：研究证实音乐有时确实能将人带出迷雾，A 项 actually（确实、实际上）符合语境，排除因果副词 consequently。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q31": {
+      "summary": "空格位于助动词 has been 之后与 studied 并列构成被动语态，需填过去分词表示该现象已被多次观察到，对应选项 H。",
+      "steps": [
+        "词性与语态：空格前为 has been，后文有 but rarely studied properly，需填及物动词过去分词构成被动语态。",
+        "原文定位句：This phenomenon has been observed several times but rarely studied properly.",
+        "语义辨析：与后文极少被深入研究形成转折，说明这一现象此前已被观察到多次，H 项 observed 恰当，排除 yielded。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q32": {
+      "summary": "空格位于并列连词 and 之后修饰名词 author，需填形容词或分词定语表示该研究的撰稿作者之一，对应选项 C。",
+      "steps": [
+        "词性判断与并列结构：空格与前文 associate professor 并列，共同说明杰夫·安德森的身份，需填定语修饰 author。",
+        "原文定位句：Jeff Anderson, associate professor in Radiology at the University of Utah and contributing author on the study.",
+        "固定搭配核对：contributing author 为学术论文常见搭配，意为撰稿作者、合作作者，锁定 C 项。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q33": {
+      "summary": "空格位于助动词 are 之后且后接宾语 resources，需填现在分词构成进行时态表示正在极大耗费资源，对应选项 M。",
+      "steps": [
+        "词性与时态：空格前为助动词 are，后接名词短语 resources to the maximum，需填及物动词现在分词构成现在进行时。",
+        "原文定位句：In our society, the diagnoses of dementia are taxing resources to the maximum.",
+        "语义辨析：痴呆症诊断正使社会医疗资源承受极大压力，M 项 taxing（使负重担、耗费）符合句意，排除 plotting。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q34": {
+      "summary": "空格位于 make the symptoms more 之后作宾语补足语，需填形容词表示音乐能让症状更易于控制，对应选项 F。",
+      "steps": [
+        "词性与句型：空格位于 make + 宾语 + more 之后，需填多音节形容词原级作宾语补足语。",
+        "原文定位句：No one says playing music will be a cure for Alzheimer's disease, but it might make the symptoms more manageable.",
+        "语义对比：前文说音乐不能治愈疾病，但转折后指出它能让症状更易管理控制，F 项 manageable（可控制的）最契合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q35": {
+      "summary": "空格位于所有格 a patient's 与 of life 之间，需填名词构成固定短语表示改善患者的生活质量，对应选项 K。",
+      "steps": [
+        "词性判断与固定搭配：空格位于 a patient's 之后、of life 之前，需填名词作动词 improve 的宾语。",
+        "原文定位句：decrease the cost of care and improve a patient's quality of life.",
+        "语义核对：quality of life（生活质量）为固定搭配，与前文降低护理成本并列，锁定 K 项 quality。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q36": {
+      "summary": "题干指出某些游戏技能符合英国武装部队的要求，与 D 段英国皇家空军发言人招募游戏玩家的陈述一致，对应选项 D。",
+      "steps": [
+        "审题抓关键词：gaming skills、meet the requirements、armed forces in Britain。",
+        "回文定位 D 段：Even the military is hiring gamers... what the Royal Air Force is looking for in a variety of roles.",
+        "同义替换核对：armed forces in Britain 对应 the military 与 Royal Air Force，meet the requirements 对应 looking for，锁定 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q37": {
+      "summary": "题干提到一位资深玩家将游戏技能应用到现实商业中并把成功部分归功于游戏公司，与 I 段里奇的经历吻合，对应选项 I。",
+      "steps": [
+        "审题抓关键词：veteran player、applied his gaming skills to his real-world business、owes his success partly to a game company。",
+        "回文定位 I 段：he realised he could transfer his skills to real-life business... He credits his success to... a damn good company in Iceland that made a damn good game.",
+        "同义替换核对：transfer his skills to real-life business 与 credits his success to 精准对应题干表述，锁定 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q38": {
+      "summary": "题干指出研究人员认为游戏的负面名声可能会削弱玩家找到工作的机会，与 F 段马修·巴尔博士的观点一致，对应选项 F。",
+      "steps": [
+        "审题抓关键词：researcher、bad reputation about games、limit a gamer's chances of landing a job。",
+        "回文定位 F 段：says one of the authors of the study, Dr Matthew Barr... the negative reputation around games means that telling someone you're a determined gamer is more likely to harm your chances of getting a job.",
+        "同义替换核对：negative reputation 对应 bad reputation，harm your chances of getting a job 对应 limit chances of landing a job，锁定 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q39": {
+      "summary": "题干说明企业正逐渐意识到游戏技能可以应用到员工的工作中，与 A 段末句主旨完全吻合，对应选项 A。",
+      "steps": [
+        "审题抓关键词：Businesses are beginning to realise、gaming skills are applicable to their employees' work。",
+        "回文定位 A 段：Businesses are waking up to the skills gamers can bring to the workplace.",
+        "同义替换核对：waking up to 对应 beginning to realise，skills gamers can bring to the workplace 对应 applicable to work，锁定 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q40": {
+      "summary": "题干提到一位物理学家承认玩游戏提升了他的计算机知识和解决问题的能力，与 K 段马克·朗的讲述一致，对应选项 K。",
+      "steps": [
+        "审题抓关键词：physicist、computer knowledge、skills of solving problems。",
+        "回文定位 K 段：Mark Long, a radiotherapy physicist... improved his knowledge of how they worked... And problem-solving is a big part of my job.",
+        "同义替换核对：exposing him to computers 与 improved his knowledge 对应 computer knowledge，problem-solving 原词复现，锁定 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q41": {
+      "summary": "题干指出游戏学院提议通过运用批判性思维帮助玩家培养技能，与 G 段第二句几乎逐字对应，对应选项 G。",
+      "steps": [
+        "审题抓关键词：Game Academy proposes、develop their skills using critical thinking。",
+        "回文定位 G 段：part of Game Academy's suggestion is to transform casual gamers into conscious ones, applying critical thinking to developing their skills.",
+        "同义替换核对：suggestion 对应 proposes，applying critical thinking to developing their skills 原词复现，锁定 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q42": {
+      "summary": "题干说明喜欢玩需要管理技能才能获胜的游戏的人可能具备更多管理者特质，与 B 段末句一致，对应选项 B。",
+      "steps": [
+        "审题抓关键词：games that require management skills、possess more qualities of a manager。",
+        "回文定位 B 段：if you prefer Civilization, Total War, or X-Com, where strategy and resource management are key, then you might have more in common with managers.",
+        "同义替换核对：resource management are key 对应 require management skills，have more in common with managers 对应 possess more qualities of a manager，锁定 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q43": {
+      "summary": "题干指出在较为传统的观念中，打游戏被视为年轻男孩消磨时间的活动，与 J 段首句完全吻合，对应选项 J。",
+      "steps": [
+        "审题抓关键词：conventional views、time-wasting activity pursued by young boys。",
+        "回文定位 J 段：In more traditional settings, gaming is still imagined to be the pursuit of teenage boys — a waste of time.",
+        "同义替换核对：traditional settings 对应 conventional views，pursuit of teenage boys — a waste of time 对应 time-wasting activity pursued by young boys，锁定 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q44": {
+      "summary": "题干指出如果游戏技能能增强求职者的吸引力，建议将其写入简历中，与 E 段招聘总监的建议一致，对应选项 E。",
+      "steps": [
+        "审题抓关键词：gaming skills be included in a résumé、enhance a job applicant's appeal。",
+        "回文定位 E 段：go down in your résumé? It's about how you either make it relevant to the job you are applying for, or how it makes you more interesting as a potential employee.",
+        "同义替换核对：go down in your résumé 对应 included in a résumé，makes you more interesting as a potential employee 对应 enhance a job applicant's appeal，锁定 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q45": {
+      "summary": "题干说明许多游戏玩家深知他们对游戏的热爱塑造了如今的自我身份，与 H 段首句同义复现，对应选项 H。",
+      "steps": [
+        "审题抓关键词：Many gamers know、passion for playing games has shaped their identity。",
+        "回文定位 H 段：There are already plenty of gamers out there who know that their hobby has made them who they are.",
+        "同义替换核对：plenty of gamers 对应 Many gamers，made them who they are（造就了今天的他们）对应 shaped their identity，锁定 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q46": {
+      "summary": "第一段指出零食公司的广告传递出只要多做体育锻炼就能抵消吃零食负面影响的观念，对应选项 A。",
+      "steps": [
+        "审题抓关键词：advertising campaigns from the snack food companies，定位首段第二句。",
+        "回文定位第一段：send the message that we can neutralize any negative effects of consuming their products simply by getting more physical exercise.",
+        "同义替换锁定答案：neutralize any negative effects ... by getting more physical exercise 对应 products are ok if consumers exercise more，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：广告宣称多锻炼即可抵消零食负面影响，即多运动吃零食就没事。",
+        "B": "张冠李戴：不良饮食导致肥胖是近期研究的结论，并非零食广告宣传的内容。",
+        "C": "偷换概念：广告请体育明星是为暗示运动能抵消危害，而非强调零食本身的益处。",
+        "D": "与原文相反：近期研究明确指出肥胖率上升不能归咎于缺乏锻炼。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q47": {
+      "summary": "第二段末句指出健康教育虽然在年幼儿童中取得了一定成效，但对青少年却收效甚微、难以触达，对应选项 D。",
+      "steps": [
+        "审题抓关键词：health education，定位第二段提及健康教育效果的句子。",
+        "回文定位第二段：Unfortunately, while health education has shown some success among young children, teens have been harder to reach.",
+        "同义替换锁定答案：teens have been harder to reach（青少年更难受其影响）同义替换为 largely failed to turn teens away from junk food，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：利用青少年反叛与自主本能的是第三段的新型干预法，非传统健康教育。",
+        "B": "偷换概念：第二段只说预防胜于治疗，未说健康教育重治疗轻预防。",
+        "C": "以偏概全：健康教育在年幼儿童群体中取得了一定成功，并非毫无贡献。",
+        "D": "正确：精准对应健康教育在青少年群体中难以奏效、未能让他们远离垃圾食品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q48": {
+      "summary": "第三段第二句指出以往干预措施失败的主要缺陷在于，它们只着眼于未来更健康的自己并以为这足以激励青少年，对应选项 B。",
+      "steps": [
+        "审题抓关键词：major flaw in previous interventions，定位第三段冒号后的解释。",
+        "回文定位第三段：previous interventions have probably been unsuccessful because of a major flaw: they focused on a future, healthier you.",
+        "同义替换锁定答案：focused on a future, healthier you 同义替换为 focused on the benefits young people would reap in the future，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及以往干预措施只能让青少年暂时远离垃圾食品。",
+        "B": "正确：focused on a future, healthier you 精准对应聚焦年轻人未来获益的缺陷。",
+        "C": "偷换概念：原文说以往假定未来健康足以提供动机，而非认为动机是唯一关键。",
+        "D": "偷换概念：激发反叛本能是新干预法的创新点，非原文界定的以往干预主要缺陷。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q49": {
+      "summary": "第三段末句说明新干预方法的创新之处在于巧妙利用了青少年反叛和自主的天性以及对社会正义的重视，对应选项 C。",
+      "steps": [
+        "审题抓关键词：new intervention innovative，定位第三段末句对比之处。",
+        "回文定位第三段：the new intervention cleverly exploits teenagers' instinct for rebelliousness and autonomy, and the value they place on social justice.",
+        "同义替换锁定答案：exploits teenagers' instinct（利用青少年的本能）同义替换为 takes advantage of teenagers' natural inclination，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：新方法利用的是青少年对社会正义的看重，而非泛指人们的社会责任感。",
+        "B": "贬义曲解：原文说利用反叛和自主的本能天性，并非利用个人弱点。",
+        "C": "正确：takes advantage of 与 exploits 同义，natural inclination 对应 instinct。",
+        "D": "无中生有：原文未提及新方法向青少年承诺立竿见影的好处。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q50": {
+      "summary": "第五段末句总结得出，将健康饮食与青少年自身的价值观联系起来似乎是预防肥胖的一条大有希望的途径，对应选项 C。",
+      "steps": [
+        "审题抓关键词：conclusion、new research，定位文章最后一段末句总结。",
+        "回文定位第五段：Apparently associating a healthy diet with teenagers' own values seems to be a promising avenue to prevent obesity.",
+        "同义替换锁定答案：associating a healthy diet with teenagers' own values ... to prevent obesity 对应选项 C，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究旨在改变青少年对健康饮食的态度以防肥胖，非打击零食广告。",
+        "B": "与原文相反：新研究已经找到了大有希望的有效干预路径，并非尚未找到。",
+        "C": "正确：精准对应末句将健康饮食与青少年价值观联结以预防肥胖的结论。",
+        "D": "以偏概全：揭露食品公司欺骗手段只是干预实验的步骤之一，并非最终结论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q51": {
+      "summary": "第二段首句指出科学家认为快速眼动睡眠（REM）对新生儿和婴儿所起的作用与成年人做梦截然不同，对应选项 D。",
+      "steps": [
+        "审题抓关键词：scientists think of REM，定位第二段首句转折句。",
+        "回文定位第二段：But scientists believe REM serves a completely different purpose for newborns and infants than dreaming.",
+        "同义替换锁定答案：serves a completely different purpose for newborns and infants than dreaming 对应 performs a different function in babies than in adults，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：首段人们假设婴儿做很多梦，第二段科学家予以否定。",
+        "B": "偷换概念：婴儿期 REM 帮助大脑发育通路并最终学习语言，未说对全人类语言学习不可或缺。",
+        "C": "过度夸大：原文用 allows（促使、使能够），选项改为 determines（决定）过于绝对。",
+        "D": "正确：serves a completely different purpose 精准对应在婴儿与成人中功能不同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q52": {
+      "summary": "第三段第二句指出噩梦源于创伤经历、过度活跃的想象力以及日常生活中的正常压力，可推知情绪压力人群会做噩梦，对应选项 B。",
+      "steps": [
+        "审题抓关键词：infer about nightmares，定位第三段解释噩梦成因的句子。",
+        "回文定位第三段：Nightmares stem from exposure to trauma, an overactive imagination, and the normal stresses of everyday life.",
+        "推理匹配锁定答案：噩梦源于日常生活压力（normal stresses of everyday life），可推出遭受情绪压力的人会做噩梦，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是过度活跃的想象力（overactive），而非一般的活跃想象力。",
+        "B": "正确：原文明确指出日常压力（normal stresses）是噩梦的根源之一。",
+        "C": "偷换概念：原文只说婴儿大脑发育阶段不做噩梦，未说噩梦随发育阶段变化。",
+        "D": "与原文相反：第三段首句明确指出婴儿在这个阶段并不做噩梦。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q53": {
+      "summary": "第四段第五句说明心理学家大卫·福尔克斯研究从幼儿到青少年的孩子，目的是将他们梦境的秘密公之于众，对应选项 A。",
+      "steps": [
+        "审题抓关键词：aim of psychologist David Foulkes' study，定位第四段介绍福尔克斯研究目的的句子。",
+        "回文定位第四段：Psychologist David Foulkes studies children (from very small kids to teens) to bring the secrets of their dreams to the light of day.",
+        "同义替换锁定答案：bring the secrets of their dreams to the light of day 同义替换为 To reveal the secrets of children's dreams，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：bring ... to the light of day（公之于众）与 reveal（揭示）完全同义。",
+        "B": "偷换概念：两岁左右开始做梦是普遍共识，并非福尔克斯此项研究的目的。",
+        "C": "无中生有：原文未提及该研究旨在解开做梦与大脑生长之间的奥秘。",
+        "D": "偷换概念：研究旨在揭示孩子梦境内容随年龄的秘密，而非验证开始做梦的年龄共识。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q54": {
+      "summary": "第五段指出福尔克斯发现孩子做梦看到的内容取决于年龄，随着孩子成长发育，他们的梦境也随之发展演变，对应选项 C。",
+      "steps": [
+        "审题抓关键词：Foulkes' findings about kids' dreams，定位第五段概括研究发现的句子。",
+        "回文定位第五段：But exactly what kids see while dreaming depends on their age. As children develop and grow, their dreams do too.",
+        "同义替换锁定答案：As children develop and grow, their dreams do too 同义替换为 They grow and evolve with age，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：第六段说幼儿梦境常出现动物等熟悉事物，并非奇怪的动物。",
+        "B": "偷换概念：原文说研究发现不足为奇（unsurprising），未说对成年人而言不足为奇。",
+        "C": "正确：精准对应第五段末句孩子成长发育、梦境也随之发展的核心发现。",
+        "D": "偷换概念：第六段说儿童梦境类似清醒时的想象和叙述，并非直接反映清醒生活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    },
+    "q55": {
+      "summary": "末段指出由于婴儿不做梦，如果婴儿睡着时显得紧张或醒来时心烦哭闹，很可能是受做梦以外的其他因素影响，对应选项 D。",
+      "steps": [
+        "审题抓关键词：babies who appear upset upon waking，定位文章最后一段末句。",
+        "回文定位第七段：So, if your baby seems to be in a stressful state while sleeping or is upset upon waking, there may be other factors at play.",
+        "同义替换锁定答案：结合前文婴儿不做梦的结论，other factors at play 对应 affected by something other than dreaming，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：实验中被叫醒的是参与福尔克斯研究的儿童，并非所有醒来哭闹的婴儿。",
+        "B": "与原文相反：第三段已明确指出婴儿不会做噩梦，因此不可能是被噩梦惊扰。",
+        "C": "张冠李戴：无法回忆梦境的是研究中 25% 的学龄儿童，婴儿根本不做梦。",
+        "D": "正确：other factors at play 结合婴儿不做梦的前提，即受到做梦以外因素的影响。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-06"
+    }
+  }
+}
