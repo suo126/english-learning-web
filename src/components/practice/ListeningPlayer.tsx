@@ -10,8 +10,12 @@ import {
   EyeOff,
   Headphones,
   Languages,
+  Lock,
+  LogOut,
+  Navigation,
   Pause,
   Play,
+  Radio,
   Repeat,
   Repeat1,
   RotateCcw,
@@ -36,6 +40,7 @@ import { TokenizedText } from "./TokenizedText";
 interface ListeningPlayerProps {
   paperId: string;
   defaultAudioFile?: string;
+  allListeningUnits?: ListeningUnit[];
   unit: ListeningUnit;
   studyMode: StudyMode;
   unitSubmitted: boolean;
@@ -45,6 +50,18 @@ interface ListeningPlayerProps {
   eliminated: Record<string, string[]>;
   focusedQuestionId: string | null;
   savedTimeSec?: number;
+  examSessionActive?: boolean;
+  examAudioFinished?: boolean;
+  examManualBrowsing?: boolean;
+  onExamSessionStart?: () => void;
+  onExamTrackTimeUpdate?: (
+    timeSec: number,
+    matchedUnitId: string | null
+  ) => void;
+  onExamUnitEnded?: (currentUnitId: string) => boolean;
+  onExamAllAudioFinished?: () => void;
+  onExamResumeFollow?: () => void;
+  onExamForceSubmit?: () => void;
   onTimePersist?: (unitId: string, sec: number) => void;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
@@ -72,6 +89,7 @@ function formatSec(sec: number): string {
 export function ListeningPlayer({
   paperId,
   defaultAudioFile,
+  allListeningUnits,
   unit,
   studyMode,
   unitSubmitted,
@@ -81,6 +99,15 @@ export function ListeningPlayer({
   eliminated,
   focusedQuestionId,
   savedTimeSec,
+  examSessionActive = false,
+  examAudioFinished = false,
+  examManualBrowsing = false,
+  onExamSessionStart,
+  onExamTrackTimeUpdate,
+  onExamUnitEnded,
+  onExamAllAudioFinished,
+  onExamResumeFollow,
+  onExamForceSubmit,
   onTimePersist,
   onSelectAnswer,
   onToggleEliminate,
@@ -140,6 +167,10 @@ export function ListeningPlayer({
   const allowShowZh = !isStrictBlindExam;
   const hideScriptCompletely = isStrictBlindExam;
 
+  // Real exam continuous playback mode: active only in unsubmitted "exam" mode
+  const isExamMode = studyMode === "exam" && !unitSubmitted;
+  const isExamLocked = isExamMode && examSessionActive;
+
   // Right pane tab switcher when both questions and analysis are available
   const [rightPaneView, setRightPaneView] = useState<"questions" | "analysis">(
     studyMode === "analysis" ? "analysis" : "questions"
@@ -165,6 +196,10 @@ export function ListeningPlayer({
     Boolean(defaultAudioFile?.trim()) &&
     unit.audioStartMs === undefined &&
     unit.audioEndMs === undefined;
+
+  // Whether the whole paper shares a single continuous audio file across units
+  const isSinglePaperTrack =
+    !unit.audioFile?.trim() && Boolean(defaultAudioFile?.trim());
 
   const sliceStartSec =
     isStandaloneUnitAudio || isSharedContinuousTrack
@@ -266,17 +301,44 @@ export function ListeningPlayer({
   // When unit changes, restore saved progress for the target unit (or sliceStartSec)
   useEffect(() => {
     const audio = audioRef.current;
+    // In active exam continuous mode with a single paper-level track, never pause or seek on unit switches
+    if (isExamLocked && isSinglePaperTrack) {
+      setLoopSentenceId(null);
+      setReplayRange(null);
+      setPeekedIds({});
+      setHighlightedSentenceIds([]);
+      setUnitAnalysis(null);
+      return;
+    }
+
     if (!isSharedContinuousTrack) {
       const targetTime = resolveRestoredTime(savedTimeSec);
       if (audio) {
-        audio.pause();
-        if (audio.readyState >= 1) {
-          audio.currentTime = targetTime;
+        if (isExamLocked && !isSinglePaperTrack) {
+          // Multi-MP3 exam continuous mode: load next unit's audio and auto-play from start
+          audio.currentTime = 0;
+          audio.playbackRate = 1.0;
+          audio
+            .play()
+            .then(() => {
+              setIsPlaying(true);
+              setAudioError(null);
+            })
+            .catch(() => {
+              setIsPlaying(false);
+            });
+        } else {
+          audio.pause();
+          if (audio.readyState >= 1) {
+            audio.currentTime = targetTime;
+          }
+          setIsPlaying(false);
         }
+      } else {
+        setIsPlaying(false);
       }
-      setIsPlaying(false);
-      setCurrentSec(targetTime);
-      currentSecRef.current = targetTime;
+      setCurrentSec(isExamLocked ? 0 : targetTime);
+      currentSecRef.current = isExamLocked ? 0 : targetTime;
       setPointA(null);
       setPointB(null);
       setAbLoopActive(false);
@@ -288,6 +350,21 @@ export function ListeningPlayer({
     setUnitAnalysis(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unit.id, isSharedContinuousTrack, sliceStartSec]);
+
+  // Enforce 1.0x speed and clear any active loop when exam continuous session starts
+  useEffect(() => {
+    if (isExamLocked) {
+      setSpeed(1.0);
+      setLoopSentenceId(null);
+      setReplayRange(null);
+      setPointA(null);
+      setPointB(null);
+      setAbLoopActive(false);
+      if (audioRef.current) {
+        audioRef.current.playbackRate = 1.0;
+      }
+    }
+  }, [isExamLocked]);
 
   // Sync default blind mask when studyMode / submission changes
   useEffect(() => {
@@ -303,9 +380,9 @@ export function ListeningPlayer({
   // Keep playbackRate synced
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.playbackRate = speed;
+      audioRef.current.playbackRate = isExamLocked ? 1.0 : speed;
     }
-  }, [speed]);
+  }, [speed, isExamLocked]);
 
   // Focus question on deep link / answer sheet click
   useEffect(() => {
@@ -330,13 +407,57 @@ export function ListeningPlayer({
     unitAnalysis,
   ]);
 
-  const durationReady = sliceEndSec !== null || totalDurationSec > 0;
+  const durationReady =
+    (isExamLocked && isSinglePaperTrack ? totalDurationSec > 0 : sliceEndSec !== null || totalDurationSec > 0);
   const effectiveEndSec =
-    sliceEndSec ?? (totalDurationSec > 0 ? totalDurationSec : sliceStartSec + 1);
-  const unitDurationSec = Math.max(1, effectiveEndSec - sliceStartSec);
+    isExamLocked && isSinglePaperTrack
+      ? totalDurationSec > 0
+        ? totalDurationSec
+        : 1
+      : sliceEndSec ?? (totalDurationSec > 0 ? totalDurationSec : sliceStartSec + 1);
+  const displayStartSec = isExamLocked && isSinglePaperTrack ? 0 : sliceStartSec;
+  const unitDurationSec = Math.max(1, effectiveEndSec - displayStartSec);
   const relativeSec = Math.max(
     0,
-    Math.min(unitDurationSec, currentSec - sliceStartSec)
+    Math.min(unitDurationSec, currentSec - displayStartSec)
+  );
+  const remainingSec = Math.max(0, unitDurationSec - relativeSec);
+
+  // Resolve which unit corresponds to a given timestamp (ms) on a shared paper-level track
+  const findUnitIdByTimeMs = useCallback(
+    (timeMs: number): string | null => {
+      const units = allListeningUnits ?? [];
+      if (units.length === 0) return null;
+
+      // 1. Direct match inside [audioStartMs, audioEndMs)
+      for (const u of units) {
+        if (u.audioStartMs !== undefined) {
+          const start = u.audioStartMs;
+          const end = u.audioEndMs ?? Number.POSITIVE_INFINITY;
+          if (timeMs >= start && timeMs < end) {
+            return u.id;
+          }
+        }
+      }
+
+      // 2. Fallback: match by sentence timestamps inside unit transcript
+      for (const u of units) {
+        const sents = u.transcript.flatMap((p) => p.sentences);
+        const timed = sents.filter(
+          (s) => s.startMs !== undefined && s.endMs !== undefined
+        );
+        if (timed.length > 0) {
+          const minStart = Math.min(...timed.map((s) => s.startMs!));
+          const maxEnd = Math.max(...timed.map((s) => s.endMs!));
+          if (timeMs >= minStart - 500 && timeMs <= maxEnd + 1500) {
+            return u.id;
+          }
+        }
+      }
+
+      return null;
+    },
+    [allListeningUnits]
   );
 
   const activeSentenceId = useMemo(() => {
@@ -359,6 +480,15 @@ export function ListeningPlayer({
     setCurrentSec(t);
     currentSecRef.current = t;
     onTimePersistRef.current?.(unit.id, t);
+
+    // Exam continuous playback mode: never pause/rewind at sliceEndSec; report track position to parent
+    if (isExamLocked) {
+      const matchedUnitId = isSinglePaperTrack
+        ? findUnitIdByTimeMs(t * 1000)
+        : unit.id;
+      onExamTrackTimeUpdate?.(t, matchedUnitId);
+      return;
+    }
 
     // 0. 3-level precision replay range (answer sentence / context window)
     if (replayRange) {
@@ -400,7 +530,7 @@ export function ListeningPlayer({
       }
     }
 
-    // 3. Respect unit audio slice end
+    // 3. Respect unit audio slice end (non-exam modes only)
     if (sliceEndSec !== null && t >= sliceEndSec) {
       audio.pause();
       audio.currentTime = sliceStartSec;
@@ -410,7 +540,59 @@ export function ListeningPlayer({
     }
   };
 
+  const handleAudioEnded = () => {
+    setIsPlaying(false);
+    if (isExamLocked) {
+      // Multi-unit standalone MP3s: auto-advance to next unit and keep playing
+      if (!isSinglePaperTrack && onExamUnitEnded) {
+        const advanced = onExamUnitEnded(unit.id);
+        if (advanced) {
+          return;
+        }
+      }
+      // Entire paper audio finished
+      onExamAllAudioFinished?.();
+      return;
+    }
+    setCurrentSec(sliceStartSec);
+    currentSecRef.current = sliceStartSec;
+  };
+
+  const startExamContinuousPlay = () => {
+    const audio = audioRef.current;
+    if (!audio || isExamLocked) return;
+    if (audio.readyState === 0) {
+      audio.load();
+    }
+    const startSec = isSinglePaperTrack ? 0 : sliceStartSec;
+    audio.currentTime = startSec;
+    audio.playbackRate = 1.0;
+    setSpeed(1.0);
+    setCurrentSec(startSec);
+    currentSecRef.current = startSec;
+    onExamSessionStart?.();
+    audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setAudioError(null);
+      })
+      .catch(() => {
+        setAudioError(
+          "浏览器未能播放该音频，请再次点击「开始考试播放」或检查音频文件是否完整。"
+        );
+      });
+  };
+
   const togglePlay = () => {
+    // In exam mode, pausing or re-playing after session starts is forbidden
+    if (isExamMode) {
+      if (!examSessionActive && !examAudioFinished) {
+        startExamContinuousPlay();
+      }
+      return;
+    }
+
     const audio = audioRef.current;
     if (!audio) return;
     if (isPlaying) {
@@ -443,6 +625,7 @@ export function ListeningPlayer({
   };
 
   const seekRelativeToUnit = (nextRelativeSec: number) => {
+    if (isExamLocked) return;
     const audio = audioRef.current;
     const clamped = Math.max(0, Math.min(unitDurationSec, nextRelativeSec));
     const absolute = sliceStartSec + clamped;
@@ -456,10 +639,12 @@ export function ListeningPlayer({
   };
 
   const nudgeSec = (delta: number) => {
+    if (isExamLocked) return;
     seekRelativeToUnit(relativeSec + delta);
   };
 
   const playSentence = (sentence: Sentence, enableLoop = false) => {
+    if (isExamLocked) return;
     const audio = audioRef.current;
     if (!audio || sentence.startMs === undefined) return;
     setReplayRange(null);
@@ -489,7 +674,7 @@ export function ListeningPlayer({
    */
   const handleReplaySentences = useCallback(
     (sentenceIds: string[], tier: "answer" | "context", loop: boolean) => {
-      if (sentenceIds.length === 0) return;
+      if (isExamLocked || sentenceIds.length === 0) return;
       setBlindMask(false);
       setHighlightedSentenceIds(sentenceIds);
       scrollToSentence(sentenceIds[0]);
@@ -528,39 +713,44 @@ export function ListeningPlayer({
         })
         .catch(() => {});
     },
-    [allSentences, speed]
+    [allSentences, speed, isExamLocked]
   );
 
   /**
    * Tier 3 Replay: Stem replay via Web Speech API (en-US) fallback when no stem audio timestamp exists.
    */
-  const handleReplayStem = useCallback((question: ObjectiveQuestion) => {
-    if (audioRef.current && !audioRef.current.paused) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    }
+  const handleReplayStem = useCallback(
+    (question: ObjectiveQuestion) => {
+      if (isExamLocked) return;
+      if (audioRef.current && !audioRef.current.paused) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      }
 
-    const speakText =
-      question.prompt?.trim() ||
-      `Question ${question.number}. Please choose the best answer from the four options.`;
+      const speakText =
+        question.prompt?.trim() ||
+        `Question ${question.number}. Please choose the best answer from the four options.`;
 
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(speakText);
-      utter.lang = "en-US";
-      utter.rate = 0.96;
-      utter.onstart = () =>
-        setStemSpeakingNotice(`正在朗读第 ${question.number} 题题干（en-US）...`);
-      utter.onend = () => setStemSpeakingNotice(null);
-      utter.onerror = () => setStemSpeakingNotice(null);
-      window.speechSynthesis.speak(utter);
-    } else {
-      setStemSpeakingNotice("当前浏览器不支持语音合成朗读题干。");
-      setTimeout(() => setStemSpeakingNotice(null), 2500);
-    }
-  }, []);
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(speakText);
+        utter.lang = "en-US";
+        utter.rate = 0.96;
+        utter.onstart = () =>
+          setStemSpeakingNotice(`正在朗读第 ${question.number} 题题干（en-US）...`);
+        utter.onend = () => setStemSpeakingNotice(null);
+        utter.onerror = () => setStemSpeakingNotice(null);
+        window.speechSynthesis.speak(utter);
+      } else {
+        setStemSpeakingNotice("当前浏览器不支持语音合成朗读题干。");
+        setTimeout(() => setStemSpeakingNotice(null), 2500);
+      }
+    },
+    [isExamLocked]
+  );
 
   const handleSetPointA = () => {
+    if (isExamLocked) return;
     setPointA(currentSec);
     if (pointB !== null && pointB <= currentSec) {
       setPointB(null);
@@ -569,6 +759,7 @@ export function ListeningPlayer({
   };
 
   const handleSetPointB = () => {
+    if (isExamLocked) return;
     const a = pointA ?? sliceStartSec;
     if (currentSec <= a + 0.3) return;
     setPointA(a);
@@ -606,6 +797,10 @@ export function ListeningPlayer({
         )
       : null;
 
+  const progressPercent = durationReady
+    ? Math.max(0, Math.min(100, (relativeSec / unitDurationSec) * 100))
+    : 0;
+
   return (
     <div className="space-y-4">
       {/* Hidden native audio element — mounted only when audioFile exists */}
@@ -620,11 +815,20 @@ export function ListeningPlayer({
             if (Number.isFinite(el.duration) && el.duration > 0) {
               setTotalDurationSec(el.duration);
             }
-            el.playbackRate = speed;
-            const restoreTarget = resolveRestoredTime(currentSecRef.current);
-            if (restoreTarget > 0) {
-              el.currentTime = restoreTarget;
-              setCurrentSec(restoreTarget);
+            el.playbackRate = isExamLocked ? 1.0 : speed;
+            if (isExamLocked && !isSinglePaperTrack) {
+              el.currentTime = 0;
+              setCurrentSec(0);
+              currentSecRef.current = 0;
+              el.play()
+                .then(() => setIsPlaying(true))
+                .catch(() => setIsPlaying(false));
+            } else if (!isExamMode) {
+              const restoreTarget = resolveRestoredTime(currentSecRef.current);
+              if (restoreTarget > 0) {
+                el.currentTime = restoreTarget;
+                setCurrentSec(restoreTarget);
+              }
             }
             setAudioError(null);
           }}
@@ -635,11 +839,7 @@ export function ListeningPlayer({
             }
           }}
           onTimeUpdate={handleTimeUpdate}
-          onEnded={() => {
-            setIsPlaying(false);
-            setCurrentSec(sliceStartSec);
-            currentSecRef.current = sliceStartSec;
-          }}
+          onEnded={handleAudioEnded}
           onError={() => {
             setIsPlaying(false);
             setAudioError(`音频加载失败：${audioFile}`);
@@ -651,7 +851,13 @@ export function ListeningPlayer({
       <section className="sticky top-14 z-20 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-3.5 shadow-sm backdrop-blur sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+            <span
+              className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                isExamMode
+                  ? "bg-amber-100 text-amber-800"
+                  : "bg-[var(--accent-soft)] text-[var(--accent)]"
+              }`}
+            >
               <Headphones className="h-4 w-4" />
             </span>
             <div>
@@ -659,22 +865,44 @@ export function ListeningPlayer({
                 <span className="text-xs font-semibold text-[var(--accent)]">
                   {unit.sectionLabel}
                 </span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                    !hasAudio
-                      ? "bg-amber-50 text-amber-800"
+                {isExamMode ? (
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      !hasAudio
+                        ? "bg-amber-50 text-amber-800"
+                        : examAudioFinished
+                          ? "bg-emerald-50 text-emerald-700"
+                          : examSessionActive
+                            ? "bg-rose-50 text-rose-700"
+                            : "bg-amber-50 text-amber-800"
+                    }`}
+                  >
+                    {!hasAudio
+                      ? "暂无音频 · 仅显示原文与题目"
+                      : examAudioFinished
+                        ? "全真模考音频已播完 · 可随时交卷"
+                        : examSessionActive
+                          ? "全真考场连播中 · 播控已锁定"
+                          : "全真考场连播就绪 · 整卷一镜到底"}
+                  </span>
+                ) : (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                      !hasAudio
+                        ? "bg-amber-50 text-amber-800"
+                        : hasSentenceTimestamps
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-[var(--paper-subtle)] text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    {!hasAudio
+                      ? "暂无音频 · 仅显示原文与题目"
                       : hasSentenceTimestamps
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-[var(--paper-subtle)] text-[var(--ink-muted)]"
-                  }`}
-                >
-                  {!hasAudio
-                    ? "暂无音频 · 仅显示原文与题目"
-                    : hasSentenceTimestamps
-                      ? "句级同步 · 点句跳转与单句循环"
-                      : "手动 A-B 复读模式"}
-                </span>
-                {hasAudio && isSharedContinuousTrack && (
+                        ? "句级同步 · 点句跳转与单句循环"
+                        : "手动 A-B 复读模式"}
+                  </span>
+                )}
+                {hasAudio && !isExamMode && isSharedContinuousTrack && (
                   <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
                     整卷连续音轨 · 切篇不断播
                   </span>
@@ -686,67 +914,107 @@ export function ListeningPlayer({
             </div>
           </div>
 
-          {/* Speed + Script Mask + Bilingual Toggles */}
+          {/* Right-side Controls: Exam actions OR Speed + Script Mask + Bilingual Toggles */}
           <div className="flex flex-wrap items-center gap-2">
-            {hasAudio && (
-              <div className="flex items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] p-0.5 text-xs">
-                {SPEEDS.map((s) => (
+            {isExamMode && hasAudio ? (
+              <>
+                {examSessionActive && examManualBrowsing && onExamResumeFollow && (
                   <button
-                    key={s}
                     type="button"
-                    onClick={() => setSpeed(s)}
-                    className={`rounded-md px-2 py-1 font-medium transition ${
-                      speed === s
-                        ? "bg-[var(--accent)] text-white"
-                        : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    onClick={onExamResumeFollow}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                    title="你正在手动预读其他篇目，点击切回当前音频播放位置"
+                  >
+                    <Navigation className="h-3.5 w-3.5" />
+                    <span>回到跟随当前</span>
+                  </button>
+                )}
+
+                {examSessionActive && (
+                  <span
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900"
+                    title="真实考场环境：原速 1.0x 连续播放，禁止暂停、拖拽与倍速"
+                  >
+                    <Lock className="h-3 w-3" />
+                    <span>1.0x 锁定</span>
+                  </span>
+                )}
+
+                {(examSessionActive || examAudioFinished) && onExamForceSubmit && (
+                  <button
+                    type="button"
+                    onClick={onExamForceSubmit}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                    title="放弃继续听音并立即交卷进入复盘"
+                  >
+                    <LogOut className="h-3 w-3" />
+                    <span>放弃模考 / 强制交卷</span>
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                {hasAudio && (
+                  <div className="flex items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] p-0.5 text-xs">
+                    {SPEEDS.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => setSpeed(s)}
+                        className={`rounded-md px-2 py-1 font-medium transition ${
+                          speed === s
+                            ? "bg-[var(--accent)] text-white"
+                            : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        {s}x
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {hasAudio && !hideScriptCompletely && !isReadingOnly && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBlindMask((v) => !v);
+                      setPeekedIds({});
+                    }}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                      blindMask
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                     }`}
                   >
-                    {s}x
+                    {blindMask ? (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" />
+                        <span>盲听遮盖中</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>显示原文</span>
+                      </>
+                    )}
                   </button>
-                ))}
-              </div>
-            )}
-
-            {hasAudio && !hideScriptCompletely && !isReadingOnly && (
-              <button
-                type="button"
-                onClick={() => {
-                  setBlindMask((v) => !v);
-                  setPeekedIds({});
-                }}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                  blindMask
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {blindMask ? (
-                  <>
-                    <EyeOff className="h-3.5 w-3.5" />
-                    <span>盲听遮盖中</span>
-                  </>
-                ) : (
-                  <>
-                    <Eye className="h-3.5 w-3.5" />
-                    <span>显示原文</span>
-                  </>
                 )}
-              </button>
-            )}
 
-            {allowShowZh && hasAnyZh && (
-              <button
-                type="button"
-                onClick={() => setShowZh((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                  showZh
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Languages className="h-3.5 w-3.5" />
-                <span>{showZh ? "隐藏译文" : "双语对照"}</span>
-              </button>
+                {allowShowZh && hasAnyZh && (
+                  <button
+                    type="button"
+                    onClick={() => setShowZh((v) => !v)}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                      showZh
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    <Languages className="h-3.5 w-3.5" />
+                    <span>{showZh ? "隐藏译文" : "双语对照"}</span>
+                  </button>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -787,74 +1055,143 @@ export function ListeningPlayer({
         {/* Transport & Progress Bar */}
         {hasAudio && (
           <>
-            <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => nudgeSec(-5)}
-                  className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-                  title="后退 5 秒"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-white shadow-xs transition hover:brightness-95"
-                  aria-label={isPlaying ? "暂停" : "播放"}
-                >
-                  {isPlaying ? (
-                    <Pause className="h-4 w-4" />
-                  ) : (
-                    <Play className="h-4 w-4 translate-x-[1px]" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => nudgeSec(5)}
-                  className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-                  title="快进 5 秒"
-                >
-                  <RotateCw className="h-4 w-4" />
-                </button>
-              </div>
+            {isExamMode ? (
+              /* Real Exam Continuous Playback Bar: locked transport + read-only progress */
+              <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
+                {!examSessionActive && !examAudioFinished ? (
+                  <button
+                    type="button"
+                    onClick={startExamContinuousPlay}
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-amber-700"
+                  >
+                    <Play className="h-4 w-4" />
+                    <span>开始考试播放（整卷连播）</span>
+                  </button>
+                ) : examSessionActive ? (
+                  <div className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700">
+                    <Radio className="h-4 w-4 animate-pulse" />
+                    <span>考场连播中 · 不可暂停/回退</span>
+                  </div>
+                ) : (
+                  <div className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700">
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>整卷听力已播放完毕</span>
+                  </div>
+                )}
 
-              {/* Scrubber with optional A-B visual range */}
-              <div className="relative flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
-                <span className="w-10 text-right font-mono text-xs text-[var(--ink-muted)]">
-                  {formatSec(relativeSec)}
-                </span>
-                <div className="relative flex-1">
-                  {!hasSentenceTimestamps &&
-                    pointAPercent !== null &&
-                    pointBPercent !== null && (
-                      <div
-                        className="pointer-events-none absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-[var(--accent)]/35"
-                        style={{
-                          left: `${pointAPercent}%`,
-                          width: `${Math.max(1, pointBPercent - pointAPercent)}%`,
-                        }}
-                      />
-                    )}
-                  <input
-                    type="range"
-                    min={0}
-                    max={unitDurationSec}
-                    step={0.1}
-                    value={relativeSec}
-                    onChange={(e) => seekRelativeToUnit(Number(e.target.value))}
-                    className="relative z-10 w-full cursor-pointer accent-[var(--accent)]"
-                    aria-label="音频进度条"
-                  />
+                {/* Read-only Progress Display (no scrubbing allowed) */}
+                <div className="flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
+                  <span className="w-11 text-right font-mono text-xs text-[var(--ink-muted)]">
+                    {formatSec(relativeSec)}
+                  </span>
+                  <div
+                    role="progressbar"
+                    aria-label="考试听力总进度（只读）"
+                    aria-valuemin={0}
+                    aria-valuemax={Math.round(unitDurationSec)}
+                    aria-valuenow={Math.round(relativeSec)}
+                    className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--paper-subtle)]"
+                  >
+                    <div
+                      className={`h-full rounded-full transition-[width] duration-200 ${
+                        examAudioFinished ? "bg-emerald-600" : "bg-amber-600"
+                      }`}
+                      style={{ width: `${progressPercent}%` }}
+                    />
+                  </div>
+                  <span className="shrink-0 font-mono text-xs text-[var(--ink-muted)]">
+                    {durationReady
+                      ? `剩余 -${formatSec(remainingSec)}`
+                      : "--:--"}
+                  </span>
                 </div>
-                <span className="w-11 font-mono text-xs text-[var(--ink-muted)]">
-                  {durationReady ? formatSec(unitDurationSec) : "--:--"}
+              </div>
+            ) : (
+              /* Free Practice Transport & Scrubber (study / analysis / reading / wrong) */
+              <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => nudgeSec(-5)}
+                    className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                    title="后退 5 秒"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-white shadow-xs transition hover:brightness-95"
+                    aria-label={isPlaying ? "暂停" : "播放"}
+                  >
+                    {isPlaying ? (
+                      <Pause className="h-4 w-4" />
+                    ) : (
+                      <Play className="h-4 w-4 translate-x-[1px]" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => nudgeSec(5)}
+                    className="rounded-lg border border-[var(--paper-border)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                    title="快进 5 秒"
+                  >
+                    <RotateCw className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {/* Scrubber with optional A-B visual range */}
+                <div className="relative flex w-full items-center gap-2.5 sm:flex-1 sm:gap-3">
+                  <span className="w-10 text-right font-mono text-xs text-[var(--ink-muted)]">
+                    {formatSec(relativeSec)}
+                  </span>
+                  <div className="relative flex-1">
+                    {!hasSentenceTimestamps &&
+                      pointAPercent !== null &&
+                      pointBPercent !== null && (
+                        <div
+                          className="pointer-events-none absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-[var(--accent)]/35"
+                          style={{
+                            left: `${pointAPercent}%`,
+                            width: `${Math.max(1, pointBPercent - pointAPercent)}%`,
+                          }}
+                        />
+                      )}
+                    <input
+                      type="range"
+                      min={0}
+                      max={unitDurationSec}
+                      step={0.1}
+                      value={relativeSec}
+                      onChange={(e) => seekRelativeToUnit(Number(e.target.value))}
+                      className="relative z-10 w-full cursor-pointer accent-[var(--accent)]"
+                      aria-label="音频进度条"
+                    />
+                  </div>
+                  <span className="w-11 font-mono text-xs text-[var(--ink-muted)]">
+                    {durationReady ? formatSec(unitDurationSec) : "--:--"}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Exam Mode Guidance Banner */}
+            {isExamMode && (
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-1.5 text-[11px] text-amber-950">
+                <span>
+                  {examAudioFinished
+                    ? "全套听力音频已播放完毕，请核对答题卡后点击底部「整卷交卷」（交卷后立即解锁完整原文、深度精析与三级精准回听）。"
+                    : examSessionActive
+                      ? examManualBrowsing
+                        ? "当前处于「考场预读」浏览状态，音轨仍在后台连播；点击右上角「回到跟随当前」可恢复自动切篇。"
+                        : "系统正随音轨自动切换当前 Section 与题组；你也可以随时点击上方篇目标签提前预读后续题目选项。"
+                      : "点击「开始考试播放」后，音频将从 Section A 第一篇一镜到底播至 Section C 结束，中途不可暂停、拖拽或倍速。"}
                 </span>
               </div>
-            </div>
+            )}
 
-            {/* Active 3-Level Replay Banner */}
-            {replayRange && (
+            {/* Active 3-Level Replay Banner (disabled in exam mode) */}
+            {!isExamMode && replayRange && (
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-950 ring-1 ring-amber-200">
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <Crosshair className="h-3.5 w-3.5 text-amber-700" />
@@ -887,78 +1224,79 @@ export function ListeningPlayer({
               </div>
             )}
 
-            {/* Mode-specific secondary bar: Sentence loop OR Manual A-B Loop */}
-            {hasSentenceTimestamps ? (
-              loopSentenceId && (
-                <div className="mt-2.5 flex items-center justify-between rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs text-[var(--accent)]">
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <Repeat1 className="h-3.5 w-3.5" />
-                    正在单句循环精听（点击右侧取消）
+            {/* Mode-specific secondary bar: Sentence loop OR Manual A-B Loop (hidden in exam mode) */}
+            {!isExamMode &&
+              (hasSentenceTimestamps ? (
+                loopSentenceId && (
+                  <div className="mt-2.5 flex items-center justify-between rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs text-[var(--accent)]">
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      <Repeat1 className="h-3.5 w-3.5" />
+                      正在单句循环精听（点击右侧取消）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLoopSentenceId(null)}
+                      className="font-semibold underline"
+                    >
+                      取消单句循环
+                    </button>
+                  </div>
+                )
+              ) : (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-amber-900">
+                      手动 A-B 复读：
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleSetPointA}
+                      className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
+                    >
+                      设 A 点
+                      {pointA !== null
+                        ? ` (${formatSec(pointA - sliceStartSec)})`
+                        : ""}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSetPointB}
+                      className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
+                    >
+                      设 B 点
+                      {pointB !== null
+                        ? ` (${formatSec(pointB - sliceStartSec)})`
+                        : ""}
+                    </button>
+                    {pointA !== null && pointB !== null && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setAbLoopActive((v) => !v)}
+                          className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
+                            abLoopActive
+                              ? "bg-[var(--accent)] text-white"
+                              : "border border-amber-300 bg-white text-amber-950"
+                          }`}
+                        >
+                          <Repeat className="h-3.5 w-3.5" />
+                          <span>{abLoopActive ? "A-B 循环中" : "开启 A-B 循环"}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={clearAbLoop}
+                          className="text-amber-800 underline hover:text-amber-950"
+                        >
+                          清除
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <span className="text-[11px] text-amber-800">
+                    播放到起点按「设 A 点」，终点按「设 B 点」即自动循环
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setLoopSentenceId(null)}
-                    className="font-semibold underline"
-                  >
-                    取消单句循环
-                  </button>
                 </div>
-              )
-            ) : (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-amber-900">
-                    手动 A-B 复读：
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleSetPointA}
-                    className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
-                  >
-                    设 A 点
-                    {pointA !== null
-                      ? ` (${formatSec(pointA - sliceStartSec)})`
-                      : ""}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSetPointB}
-                    className="rounded-md border border-amber-300 bg-white px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-100"
-                  >
-                    设 B 点
-                    {pointB !== null
-                      ? ` (${formatSec(pointB - sliceStartSec)})`
-                      : ""}
-                  </button>
-                  {pointA !== null && pointB !== null && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setAbLoopActive((v) => !v)}
-                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
-                          abLoopActive
-                            ? "bg-[var(--accent)] text-white"
-                            : "border border-amber-300 bg-white text-amber-950"
-                        }`}
-                      >
-                        <Repeat className="h-3.5 w-3.5" />
-                        <span>{abLoopActive ? "A-B 循环中" : "开启 A-B 循环"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={clearAbLoop}
-                        className="text-amber-800 underline hover:text-amber-950"
-                      >
-                        清除
-                      </button>
-                    </>
-                  )}
-                </div>
-                <span className="text-[11px] text-amber-800">
-                  播放到起点按「设 A 点」，终点按「设 B 点」即自动循环
-                </span>
-              </div>
-            )}
+              ))}
           </>
         )}
       </section>
