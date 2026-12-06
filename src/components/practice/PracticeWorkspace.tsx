@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Flag,
   Headphones,
   Languages,
   LayoutGrid,
@@ -266,6 +267,7 @@ export function PracticeWorkspace({
   // Main draft state (strictly preserved across all mode switches)
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [eliminated, setEliminated] = useState<Record<string, string[]>>({});
+  const [flaggedQuestionIds, setFlaggedQuestionIds] = useState<string[]>([]);
   const [readingHighlights, setReadingHighlights] = useState<
     Record<string, string[]>
   >({});
@@ -326,6 +328,7 @@ export function PracticeWorkspace({
     null
   );
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [onlyFlagged, setOnlyFlagged] = useState(false);
   const [modeMenuOpen, setModeMenuOpen] = useState(false);
   const [draftVersion, setDraftVersion] = useState(0);
 
@@ -363,6 +366,7 @@ export function PracticeWorkspace({
   const latestDraftRef = useRef({
     answers,
     eliminated,
+    flaggedQuestionIds,
     readingHighlights,
     writingText,
     translationText,
@@ -371,6 +375,7 @@ export function PracticeWorkspace({
   latestDraftRef.current = {
     answers,
     eliminated,
+    flaggedQuestionIds,
     readingHighlights,
     writingText,
     translationText,
@@ -581,6 +586,7 @@ export function PracticeWorkspace({
           const parsed = JSON.parse(savedRaw) as {
             answers?: Record<string, string>;
             eliminated?: Record<string, string[]>;
+            flaggedQuestionIds?: string[];
             readingHighlights?: Record<string, string[]>;
             writingText?: string;
             translationText?: string;
@@ -589,6 +595,13 @@ export function PracticeWorkspace({
           };
           if (parsed.answers) setAnswers(parsed.answers);
           if (parsed.eliminated) setEliminated(parsed.eliminated);
+          if (Array.isArray(parsed.flaggedQuestionIds)) {
+            setFlaggedQuestionIds(
+              parsed.flaggedQuestionIds.filter(
+                (id): id is string => typeof id === "string"
+              )
+            );
+          }
           if (
             parsed.readingHighlights &&
             typeof parsed.readingHighlights === "object"
@@ -647,6 +660,7 @@ export function PracticeWorkspace({
     saveDraftNow,
     answers,
     eliminated,
+    flaggedQuestionIds,
     readingHighlights,
     writingText,
     translationText,
@@ -787,6 +801,35 @@ export function PracticeWorkspace({
     },
     []
   );
+
+  const handleToggleFlag = useCallback((questionId: string) => {
+    setFlaggedQuestionIds((prev) =>
+      prev.includes(questionId)
+        ? prev.filter((id) => id !== questionId)
+        : [...prev, questionId]
+    );
+  }, []);
+
+  // Keyboard shortcut: F toggles the flag on the currently focused question.
+  useEffect(() => {
+    if (!focusedQuestionId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.closest(
+          "input, textarea, select, [contenteditable='true']"
+        )
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() !== "f") return;
+      e.preventDefault();
+      handleToggleFlag(focusedQuestionId);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [focusedQuestionId, handleToggleFlag]);
 
   const handleToggleReadingHighlight = useCallback(
     (unitId: string, key: string) => {
@@ -1172,6 +1215,7 @@ export function PracticeWorkspace({
     setFocusedQuestionId(q.id);
     setSelectedWord(null);
     setSheetOpen(false);
+    setOnlyFlagged(false);
     syncUrlLocation(q.part, q.unitId);
   };
 
@@ -1221,6 +1265,13 @@ export function PracticeWorkspace({
 
   const answeredCount = allObjectiveQuestions.filter((q) =>
     Boolean(answers[q.id])
+  ).length;
+  const flaggedSet = useMemo(
+    () => new Set(flaggedQuestionIds),
+    [flaggedQuestionIds]
+  );
+  const flaggedCount = allObjectiveQuestions.filter((q) =>
+    flaggedSet.has(q.id)
   ).length;
   const currentUnitAnsweredCount = currentUnitQuestions.filter((q) =>
     Boolean(answers[q.id])
@@ -1544,6 +1595,7 @@ export function PracticeWorkspace({
     }
     setAnswers({});
     setEliminated({});
+    setFlaggedQuestionIds([]);
     setReadingHighlights({});
     setWritingText("");
     setTranslationText("");
@@ -1560,6 +1612,7 @@ export function PracticeWorkspace({
     resetExamContinuousSession();
     setStudyMode("study");
     setSheetOpen(false);
+    setOnlyFlagged(false);
     setModeMenuOpen(false);
     if (storageKey) {
       try {
@@ -2039,6 +2092,7 @@ export function PracticeWorkspace({
           }
           answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
+          flaggedQuestionIds={flaggedQuestionIds}
           focusedQuestionId={focusedQuestionId}
           paperAttempts={paperAttempts}
           unitWrongs={paperWrongs.filter(
@@ -2051,6 +2105,7 @@ export function PracticeWorkspace({
               : handleSelectAnswer
           }
           onToggleEliminate={handleToggleEliminate}
+          onToggleFlag={handleToggleFlag}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
           onToggleReadingHighlight={handleToggleReadingHighlight}
@@ -2078,6 +2133,7 @@ export function PracticeWorkspace({
           paperAttempts={paperAttempts}
           answers={studyMode === "wrong" ? wrongModeAnswers : answers}
           eliminated={eliminated}
+          flaggedQuestionIds={flaggedQuestionIds}
           focusedQuestionId={focusedQuestionId}
           savedTimeSec={listeningTimeMapRef.current[activeListeningUnit.id]}
           examSessionActive={examSessionActive}
@@ -2102,6 +2158,7 @@ export function PracticeWorkspace({
               : handleSelectAnswer
           }
           onToggleEliminate={handleToggleEliminate}
+          onToggleFlag={handleToggleFlag}
           onWordClick={handleWordClick}
           onFocusQuestion={setFocusedQuestionId}
           onToggleWrongErrorTag={handleToggleWrongErrorTag}
@@ -2219,21 +2276,49 @@ export function PracticeWorkspace({
                   <span className="h-2.5 w-2.5 rounded-sm bg-[var(--wrong)]" />
                   已判错
                 </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm border border-amber-400 bg-amber-100" />
+                  已标记
+                </span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setSheetOpen(false)}
-              className="rounded-lg p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-              aria-label="收起答题卡"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setOnlyFlagged((v) => !v)}
+                aria-pressed={onlyFlagged}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                  onlyFlagged
+                    ? "border-amber-400 bg-amber-100 text-amber-900"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-900"
+                }`}
+              >
+                <Flag className="h-3 w-3" />
+                <span>
+                  只看标记 ({flaggedCount})
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetOpen(false);
+                  setOnlyFlagged(false);
+                }}
+                className="rounded-lg p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                aria-label="收起答题卡"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div className="max-h-[52vh] space-y-3.5 overflow-y-auto pr-1">
             {answerSheetGroups.map((group) => {
-              const gAnswered = group.questions.filter((q) =>
+              const groupQuestions = onlyFlagged
+                ? group.questions.filter((q) => flaggedSet.has(q.id))
+                : group.questions;
+              if (groupQuestions.length === 0) return null;
+              const gAnswered = groupQuestions.filter((q) =>
                 Boolean(answers[q.id])
               ).length;
               return (
@@ -2243,15 +2328,16 @@ export function PracticeWorkspace({
                       {group.label}
                     </span>
                     <span className="text-[11px] text-[var(--ink-muted)]">
-                      {gAnswered}/{group.questions.length}
+                      {gAnswered}/{groupQuestions.length}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {group.questions.map((q) => {
+                    {groupQuestions.map((q) => {
                       const picked = answers[q.id];
                       const isCurrent =
                         activeUnitId === q.unitId && focusedQuestionId === q.id;
                       const unitDone = Boolean(submittedUnits[q.unitId]);
+                      const isFlagged = flaggedSet.has(q.id);
                       let pillCls =
                         "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)]";
                       if (unitDone) {
@@ -2269,12 +2355,17 @@ export function PracticeWorkspace({
                           key={q.id}
                           type="button"
                           onClick={() => jumpToQuestion(q)}
-                          className={`h-8 min-w-8 rounded-lg border px-2 text-xs transition ${pillCls} ${
+                          className={`relative h-8 min-w-8 rounded-lg border px-2 text-xs transition ${pillCls} ${
+                            isFlagged ? "ring-2 ring-amber-400/70" : ""
+                          } ${
                             isCurrent ? "ring-2 ring-[var(--accent)]/50" : ""
                           }`}
                           title={`第 ${q.number} 题（${group.label}）`}
                         >
                           {q.number}
+                          {isFlagged && (
+                            <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-amber-500" />
+                          )}
                         </button>
                       );
                     })}
@@ -2358,7 +2449,10 @@ export function PracticeWorkspace({
               <div className="flex min-w-0 flex-1 items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSheetOpen((v) => !v)}
+                  onClick={() => {
+                    setSheetOpen((v) => !v);
+                    setOnlyFlagged(false);
+                  }}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     sheetOpen
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -2377,6 +2471,21 @@ export function PracticeWorkspace({
                   ) : (
                     <ChevronUp className="h-3.5 w-3.5" />
                   )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOnlyFlagged(true);
+                    setSheetOpen(true);
+                  }}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+                  title="打开答题卡，只看已标记的题目"
+                >
+                  <Flag className="h-3.5 w-3.5" />
+                  <span>
+                    标记 <strong className="font-mono">{flaggedCount}</strong>
+                  </span>
                 </button>
 
                 {currentUnitQuestions.length > 0 && (

@@ -12,6 +12,7 @@ import {
   Compass,
   Crosshair,
   Eraser,
+  Flag,
   Highlighter,
   Languages,
   Lightbulb,
@@ -53,6 +54,7 @@ interface TokenReaderProps {
   visibleQuestions?: ObjectiveQuestion[];
   answers: Record<string, string>;
   eliminated: Record<string, string[]>;
+  flaggedQuestionIds?: string[];
   focusedQuestionId: string | null;
   highlightSentenceIds?: string[];
   paperAttempts?: UnitAttemptRecord[];
@@ -60,6 +62,7 @@ interface TokenReaderProps {
   readingHighlights?: Record<string, string[]>;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
+  onToggleFlag?: (questionId: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onFocusQuestion: (questionId: string) => void;
   onToggleReadingHighlight?: (unitId: string, key: string) => void;
@@ -94,12 +97,14 @@ export function TokenReader({
   visibleQuestions,
   answers,
   eliminated,
+  flaggedQuestionIds = [],
   focusedQuestionId,
   highlightSentenceIds: externalHighlightSentenceIds,
   unitWrongs = [],
   readingHighlights,
   onSelectAnswer,
   onToggleEliminate,
+  onToggleFlag,
   onWordClick,
   onFocusQuestion,
   onToggleReadingHighlight,
@@ -150,6 +155,10 @@ export function TokenReader({
   const questionsToRender = useMemo(
     () => visibleQuestions ?? unit.questions,
     [visibleQuestions, unit.questions]
+  );
+  const flaggedSet = useMemo(
+    () => new Set(flaggedQuestionIds),
+    [flaggedQuestionIds]
   );
   const visibleQuestionIds = useMemo(
     () => new Set(questionsToRender.map((q) => q.id)),
@@ -1051,6 +1060,7 @@ export function TokenReader({
                     partType="reading"
                     questionId={activeQ.id}
                     questionNumber={activeQ.number}
+                    flagged={flaggedSet.has(activeQ.id)}
                     userAnswer={answers[activeQ.id]}
                     questionIndex={activeIdx}
                     totalQuestions={questionsToRender.length}
@@ -1235,6 +1245,7 @@ export function TokenReader({
                   canInteractAnswer && !isQuestionChecked;
                 const isCorrect = isQuestionChecked && selected === q.answer;
                 const isFocused = focusedQuestionId === q.id;
+                const isFlagged = flaggedSet.has(q.id);
                 const qAnalysis =
                   questionAnalysisById.get(q.id) ??
                   analysis?.questions.find(
@@ -1325,8 +1336,36 @@ export function TokenReader({
                         </div>
                       </div>
 
-                      {( (allowShowZh && q.prompt) || isQuestionChecked ) && (
-                        <div className="flex shrink-0 items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1.5">
+                          {onToggleFlag && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleFlag(q.id);
+                              }}
+                              aria-pressed={isFlagged}
+                              aria-label={
+                                isFlagged ? "取消标记本题" : "标记本题"
+                              }
+                              title={
+                                isFlagged
+                                  ? "取消标记（快捷键 F）"
+                                  : "标记本题待回看（快捷键 F）"
+                              }
+                              className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition ${
+                                isFlagged
+                                  ? "border-amber-400 bg-amber-100 text-amber-700"
+                                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-700"
+                              }`}
+                            >
+                              <Flag
+                                className={`h-3.5 w-3.5 ${
+                                  isFlagged ? "fill-amber-500" : ""
+                                }`}
+                              />
+                            </button>
+                          )}
                           {allowShowZh && q.prompt && (
                             <button
                               type="button"
@@ -1390,7 +1429,6 @@ export function TokenReader({
                               </>
                             )}
                         </div>
-                      )}
                     </div>
 
                     {/* Non-spoiler Locate Hint Toggle in Study Mode (pre-check) */}
@@ -1880,6 +1918,7 @@ export function TokenReader({
                             partType="reading"
                             questionId={q.id}
                             questionNumber={q.number}
+                            flagged={isFlagged}
                             userAnswer={selected || undefined}
                             questionIndex={qIdx}
                             totalQuestions={questionsToRender.length}
