@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  BookOpenCheck,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -29,22 +30,23 @@ import type {
 } from "@/lib/ai/reading-analysis-schema";
 import { getBuiltinReadingAnalysis } from "@/lib/ai/reading-analysis-demo";
 import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
+import type { AnswerCheckResponse } from "@/lib/papers/types";
 import type { StudyMode } from "@/lib/practice/modes";
+import type {
+  ReadingWrongRecord,
+  UnitAttemptRecord,
+} from "@/lib/practice/types";
 import type {
   ObjectiveQuestion,
   ReadingUnit,
   Sentence,
 } from "@/lib/schema/paper";
-import { CoachReviewCard } from "./CoachReviewCard";
-import type { UnitAttemptRecord } from "./ListeningAnalysisPanel";
-import {
-  ReadingAnalysisPanel,
-  type ReadingWrongRecord,
-} from "./ReadingAnalysisPanel";
+import { AnswerReviewPanel } from "./AnswerReviewPanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface TokenReaderProps {
   paperId: string;
+  contentHash?: string;
   unit: ReadingUnit;
   studyMode: StudyMode;
   unitSubmitted: boolean;
@@ -52,6 +54,7 @@ interface TokenReaderProps {
   answers: Record<string, string>;
   eliminated: Record<string, string[]>;
   focusedQuestionId: string | null;
+  highlightSentenceIds?: string[];
   paperAttempts?: UnitAttemptRecord[];
   unitWrongs?: ReadingWrongRecord[];
   readingHighlights?: Record<string, string[]>;
@@ -84,6 +87,7 @@ const POLARITY_BADGE: Record<
 
 export function TokenReader({
   paperId,
+  contentHash,
   unit,
   studyMode,
   unitSubmitted,
@@ -91,7 +95,7 @@ export function TokenReader({
   answers,
   eliminated,
   focusedQuestionId,
-  paperAttempts = [],
+  highlightSentenceIds: externalHighlightSentenceIds,
   unitWrongs = [],
   readingHighlights,
   onSelectAnswer,
@@ -129,6 +133,12 @@ export function TokenReader({
   const [checkedQuestionIds, setCheckedQuestionIds] = useState<Set<string>>(
     () => new Set()
   );
+  const [openReviewQuestionIds, setOpenReviewQuestionIds] = useState<
+    Set<string>
+  >(() => new Set());
+  const [checkedResults, setCheckedResults] = useState<
+    Record<string, AnswerCheckResponse>
+  >({});
   const [openHintIds, setOpenHintIds] = useState<Set<string>>(() => new Set());
   const [openStemZh, setOpenStemZh] = useState<Record<string, boolean>>({});
   const [openOptionZh, setOpenOptionZh] = useState<Record<string, boolean>>({});
@@ -178,6 +188,8 @@ export function TokenReader({
     setPinnedSentenceId(null);
     setPinnedExpanded(false);
     setCheckedQuestionIds(new Set());
+    setOpenReviewQuestionIds(new Set());
+    setCheckedResults({});
     setOpenHintIds(new Set());
     setOpenStemZh({});
     setOpenOptionZh({});
@@ -187,8 +199,35 @@ export function TokenReader({
   useEffect(() => {
     if (Object.keys(answers).length === 0) {
       setCheckedQuestionIds((prev) => (prev.size > 0 ? new Set() : prev));
+      setOpenReviewQuestionIds((prev) => (prev.size > 0 ? new Set() : prev));
     }
   }, [answers]);
+
+  // Auto-open AnswerReviewPanel for active question after unit submission
+  useEffect(() => {
+    if (!unitSubmitted || questionsToRender.length === 0) return;
+    setOpenReviewQuestionIds((prev) => {
+      if (prev.size > 0) return prev;
+      const target =
+        questionsToRender.find((q) => q.id === focusedQuestionId) ??
+        questionsToRender[0];
+      return target ? new Set([target.id]) : prev;
+    });
+  }, [unitSubmitted, focusedQuestionId, questionsToRender]);
+
+  const effectiveHighlightedSentenceIds = useMemo(() => {
+    if (!externalHighlightSentenceIds?.length) return highlightedSentenceIds;
+    return Array.from(
+      new Set([...highlightedSentenceIds, ...externalHighlightSentenceIds])
+    );
+  }, [highlightedSentenceIds, externalHighlightSentenceIds]);
+
+  const handleAnswerCheckResult = useCallback(
+    (qId: string, res: AnswerCheckResponse) => {
+      setCheckedResults((prev) => ({ ...prev, [qId]: res }));
+    },
+    []
+  );
 
   // Clear evidence highlights, hints, Zh toggles and backbone when entering strict exam / wrong blind mode
   useEffect(() => {
@@ -730,9 +769,8 @@ export function TokenReader({
                     </span>
                   )}
                   {para.sentences.map((sentence, sIdx) => {
-                    const isLocateHighlighted = highlightedSentenceIds.includes(
-                      sentence.id
-                    );
+                    const isLocateHighlighted =
+                      effectiveHighlightedSentenceIds.includes(sentence.id);
                     const isUserSentHighlighted =
                       highlightedUserSentenceIds.has(sentence.id);
                     const sentenceAnatomy =
@@ -934,21 +972,109 @@ export function TokenReader({
       {!isReadingOnly && (
         <section className="space-y-4 lg:col-span-5 lg:max-h-[calc(100vh-14.5rem)] lg:overflow-y-auto lg:pr-1">
           {isAnalysisMode ? (
-            <ReadingAnalysisPanel
-              paperId={paperId}
-              unit={unit}
-              focusedQuestionId={focusedQuestionId}
-              paperAttempts={paperAttempts}
-              unitWrongs={unitWrongs}
-              allowWordLookup={allowWordLookup}
-              analysis={analysis}
-              onFocusQuestion={onFocusQuestion}
-              onWordClick={onWordClick}
-              onLocateAndDissect={handleLocateAndDissect}
-              onLocateParagraph={handleLocateParagraph}
-              onPinSentence={handlePinSentence}
-              onToggleErrorTag={onToggleWrongErrorTag}
-            />
+            (() => {
+              const activeIdx = Math.max(
+                0,
+                questionsToRender.findIndex((q) => q.id === focusedQuestionId)
+              );
+              const activeQ = questionsToRender[activeIdx] ?? null;
+              if (!activeQ) {
+                return (
+                  <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-6 text-center text-xs text-[var(--ink-muted)]">
+                    本篇暂无题目。
+                  </div>
+                );
+              }
+              return (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xs">
+                    {questionsToRender.map((q) => {
+                      const active = q.id === activeQ.id;
+                      return (
+                        <button
+                          key={q.id}
+                          type="button"
+                          onClick={() => onFocusQuestion(q.id)}
+                          className={`inline-flex h-7 min-w-7 items-center justify-center rounded-lg border px-2 text-xs font-bold transition ${
+                            active
+                              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                              : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
+                          }`}
+                        >
+                          {q.number}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+                    <div className="flex items-start gap-2">
+                      <span className="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-[var(--ink)] px-1.5 text-xs font-bold text-white">
+                        {activeQ.number}
+                      </span>
+                      <p className="text-sm font-medium leading-snug text-[var(--ink)]">
+                        {activeQ.prompt ? (
+                          <TokenizedText
+                            text={activeQ.prompt}
+                            sentenceId={`analysis-stem-${activeQ.id}`}
+                            allowWordLookup={allowWordLookup}
+                            onWordClick={onWordClick}
+                          />
+                        ) : (
+                          `第 ${activeQ.number} 空 · 选词填空`
+                        )}
+                      </p>
+                    </div>
+                    {activeQ.options && activeQ.options.length > 0 && (
+                      <div className="mt-3 space-y-1.5">
+                        {activeQ.options.map((opt) => (
+                          <div
+                            key={opt.key}
+                            className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs text-[var(--ink)]"
+                          >
+                            <span className="mr-1.5 font-bold">{opt.key}.</span>
+                            <span className="font-reading text-[13px]">
+                              <TokenizedText
+                                text={opt.text}
+                                sentenceId={`analysis-opt-${activeQ.id}-${opt.key}`}
+                                allowWordLookup={allowWordLookup}
+                                onWordClick={onWordClick}
+                              />
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <AnswerReviewPanel
+                    paperId={paperId}
+                    contentHash={contentHash}
+                    partType="reading"
+                    questionId={activeQ.id}
+                    questionNumber={activeQ.number}
+                    userAnswer={answers[activeQ.id]}
+                    questionIndex={activeIdx}
+                    totalQuestions={questionsToRender.length}
+                    hasPrev={activeIdx > 0}
+                    hasNext={activeIdx < questionsToRender.length - 1}
+                    onPrev={
+                      activeIdx > 0
+                        ? () =>
+                            onFocusQuestion(questionsToRender[activeIdx - 1].id)
+                        : undefined
+                    }
+                    onNext={
+                      activeIdx < questionsToRender.length - 1
+                        ? () =>
+                            onFocusQuestion(questionsToRender[activeIdx + 1].id)
+                        : undefined
+                    }
+                    onHighlightEvidence={handleLocateAndDissect}
+                    onResultLoaded={handleAnswerCheckResult}
+                    onToggleWrongErrorTag={onToggleWrongErrorTag}
+                  />
+                </div>
+              );
+            })()
           ) : questionsToRender.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] px-6 py-14 text-center shadow-xs">
               <CheckCircle2 className="h-9 w-9 text-[var(--correct)]" />
@@ -1095,7 +1221,7 @@ export function TokenReader({
               )}
 
               {/* Question Cards */}
-              {questionsToRender.map((q) => {
+              {questionsToRender.map((q, qIdx) => {
                 const selected = answers[q.id] ?? "";
                 const elimList = canInteractAnswer
                   ? eliminated[q.id] ?? []
@@ -1123,7 +1249,10 @@ export function TokenReader({
                   !isQuestionChecked &&
                   openHintIds.has(q.id);
                 const evIds =
-                  aiEvidenceMap.get(q.id) ?? q.evidenceSentenceIds ?? [];
+                  checkedResults[q.id]?.evidenceSentenceIds ??
+                  aiEvidenceMap.get(q.id) ??
+                  q.evidenceSentenceIds ??
+                  [];
                 const wrongRec = wrongByQuestionId.get(q.id);
                 const activeErrorTags = wrongRec?.errorTags ?? [];
 
@@ -1691,52 +1820,129 @@ export function TokenReader({
                       </div>
                     )}
 
-                    {/* Study-Mode Single-Question Immediate Check Button */}
-                    {studyMode === "study" &&
-                      !isQuestionChecked &&
-                      Boolean(selected) && (
-                        <div
-                          onClick={(e) => e.stopPropagation()}
-                          className="mt-3 flex items-center justify-end"
+                    {/* Study-Mode Single-Question Immediate Check / View Review Button */}
+                    {studyMode === "study" && !isQuestionChecked && (
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-3 flex items-center justify-end"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCheckedQuestionIds((prev) => {
+                              const next = new Set(prev);
+                              next.add(q.id);
+                              return next;
+                            });
+                            setOpenReviewQuestionIds((prev) => {
+                              const next = new Set(prev);
+                              next.add(q.id);
+                              return next;
+                            });
+                            onFocusQuestion(q.id);
+                            if (quickPickQuestionId === q.id) {
+                              setQuickPickQuestionId(null);
+                            }
+                          }}
+                          className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                            selected
+                              ? "bg-[var(--accent)] text-white shadow-xs hover:brightness-95"
+                              : "border border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          }`}
                         >
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCheckedQuestionIds((prev) => {
-                                const next = new Set(prev);
-                                next.add(q.id);
-                                return next;
-                              });
-                              if (quickPickQuestionId === q.id) {
-                                setQuickPickQuestionId(null);
-                              }
-                            }}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
-                          >
-                            <Check className="h-3.5 w-3.5" />
-                            <span>核对此题</span>
-                          </button>
-                        </div>
-                      )}
+                          {selected ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              <span>核对并查看解析</span>
+                            </>
+                          ) : (
+                            <>
+                              <BookOpenCheck className="h-3.5 w-3.5" />
+                              <span>查看解析</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
 
-                    {/* Post-check Inline Coach Review Card */}
+                    {/* Post-check Inline AnswerReviewPanel (replaces CoachReviewCard) */}
                     {isQuestionChecked && (
                       <div
                         onClick={(e) => e.stopPropagation()}
                         className="mt-3"
                       >
-                        <CoachReviewCard
-                          unit={unit}
-                          question={q}
-                          questionAnalysis={qAnalysis}
-                          userAnswer={selected || undefined}
-                          allowWordLookup={allowWordLookup}
-                          onWordClick={onWordClick}
-                          onLocateAndDissect={handleLocateAndDissect}
-                          onLocateParagraph={handleLocateParagraph}
-                          onPinSentence={handlePinSentence}
-                          compact
-                        />
+                        {openReviewQuestionIds.has(q.id) ? (
+                          <AnswerReviewPanel
+                            paperId={paperId}
+                            contentHash={contentHash}
+                            partType="reading"
+                            questionId={q.id}
+                            questionNumber={q.number}
+                            userAnswer={selected || undefined}
+                            questionIndex={qIdx}
+                            totalQuestions={questionsToRender.length}
+                            hasPrev={qIdx > 0}
+                            hasNext={qIdx < questionsToRender.length - 1}
+                            onPrev={
+                              qIdx > 0
+                                ? () => {
+                                    const prevQ = questionsToRender[qIdx - 1];
+                                    setCheckedQuestionIds((prev) => {
+                                      const next = new Set(prev);
+                                      next.add(prevQ.id);
+                                      return next;
+                                    });
+                                    setOpenReviewQuestionIds((prev) => {
+                                      const next = new Set(prev);
+                                      next.add(prevQ.id);
+                                      return next;
+                                    });
+                                    onFocusQuestion(prevQ.id);
+                                  }
+                                : undefined
+                            }
+                            onNext={
+                              qIdx < questionsToRender.length - 1
+                                ? () => {
+                                    const nextQ = questionsToRender[qIdx + 1];
+                                    setCheckedQuestionIds((prev) => {
+                                      const next = new Set(prev);
+                                      next.add(nextQ.id);
+                                      return next;
+                                    });
+                                    setOpenReviewQuestionIds((prev) => {
+                                      const next = new Set(prev);
+                                      next.add(nextQ.id);
+                                      return next;
+                                    });
+                                    onFocusQuestion(nextQ.id);
+                                  }
+                                : undefined
+                            }
+                            onHighlightEvidence={handleLocateAndDissect}
+                            onResultLoaded={handleAnswerCheckResult}
+                            onToggleWrongErrorTag={onToggleWrongErrorTag}
+                            compact
+                          />
+                        ) : (
+                          <div className="flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setOpenReviewQuestionIds((prev) => {
+                                  const next = new Set(prev);
+                                  next.add(q.id);
+                                  return next;
+                                });
+                                onFocusQuestion(q.id);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                            >
+                              <BookOpenCheck className="h-3.5 w-3.5" />
+                              <span>查看解析</span>
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
 

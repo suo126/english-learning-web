@@ -127,17 +127,26 @@ function resolveLocalManifestFallbackUrl(
   return `/api/papers/${encodeURIComponent(paperId)}/audio?file=${encodeURIComponent(fileName)}`;
 }
 
+export interface ResolvePaperAudioOptions {
+  /** Inject a manifest instead of reading content/audio-manifest.json (used by assertions). */
+  manifest?: AudioManifestFile;
+}
+
 /**
  * Resolves the three-state audio availability for a paper from content/audio-manifest.json
  * and AUDIO_ENABLED / AUDIO_BASE_URL environment variables.
  *
  * - disabled: AUDIO_ENABLED=false
- * - ok: AUDIO_ENABLED !== false AND manifest entry exists
- * - missing: otherwise
+ * - ok: AUDIO_ENABLED !== false AND manifest entry exists AND a playable URL resolves
+ *   (AUDIO_BASE_URL is set, or the manifest file exists locally under content/papers/<id>/)
+ * - missing: otherwise (no manifest entry, or an entry without any resolvable URL)
  */
-export function resolvePaperAudio(paperId: string): ResolvedPaperAudio {
+export function resolvePaperAudio(
+  paperId: string,
+  options: ResolvePaperAudioOptions = {}
+): ResolvedPaperAudio {
   const enabled = isAudioEnabled();
-  const manifest = readAudioManifest();
+  const manifest = options.manifest ?? readAudioManifest();
   const entry = manifest.papers[paperId] ?? null;
 
   if (!enabled) {
@@ -162,6 +171,20 @@ export function resolvePaperAudio(paperId: string): ResolvedPaperAudio {
   const audioUrl = baseUrl
     ? joinAudioUrl(baseUrl, entry.key)
     : resolveLocalManifestFallbackUrl(paperId, entry.key);
+
+  if (!audioUrl) {
+    // The manifest knows about the upload, but this runtime has neither AUDIO_BASE_URL
+    // nor a local copy of the file, so nothing is playable. Report "missing" so the page
+    // shows the no-audio banner and the "read the transcript" fallback.
+    // durationSec is deliberately null (same as the no-entry case): there is no playable
+    // source whose length the UI could show. `entry` is still returned for diagnostics.
+    return {
+      status: "missing",
+      audioUrl: null,
+      durationSec: null,
+      entry,
+    };
+  }
 
   return {
     status: "ok",

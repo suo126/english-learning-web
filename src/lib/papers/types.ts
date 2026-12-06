@@ -135,3 +135,26 @@ export interface ClientPaper {
     translation?: ClientTranslationSection;
   };
 }
+
+export type StaticReviewSource = "human" | "upstream";
+
+export interface StaticQuestionReview {
+  summary: string;
+  steps: string[];
+  optionNotes?: Record<string, string>;
+  source: StaticReviewSource;
+  reviewedAt: string;
+}
+
+export interface AnswerCheckAudioRange {
+  startMs: number;
+  endMs: number;
+}
+
+export interface AnswerCheckResponse {
+  isCorrect: boolean;
+  correctAnswer: string;
+  evidenceSentenceIds: string[];
+  audioRange: AnswerCheckAudioRange | null;
+  review: StaticQuestionReview | null;
+}
