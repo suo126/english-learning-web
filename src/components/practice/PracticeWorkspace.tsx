@@ -2140,6 +2140,7 @@ export function PracticeWorkspace({
         <TokenReader
           paperId={paper.id}
           contentHash={contentHash}
+          userId={userId}
           unit={activeReadingUnit}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
@@ -2175,6 +2176,7 @@ export function PracticeWorkspace({
           key={draftVersion}
           paperId={paper.id}
           contentHash={contentHash}
+          userId={userId}
           defaultAudioFile={paper.parts.listening?.audioFile}
           audioStatus={resolvedAudioStatus}
           audioUrl={audio?.audioUrl ?? null}

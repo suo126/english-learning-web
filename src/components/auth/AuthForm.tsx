@@ -8,6 +8,7 @@ type AuthMode = "login" | "register";
 
 function resolveSafeReturnTo(raw: string | null): string {
   if (!raw) return "/";
+  if (raw.includes("\\")) return "/";
   if (raw.startsWith("/") && !raw.startsWith("//")) {
     return raw;
   }

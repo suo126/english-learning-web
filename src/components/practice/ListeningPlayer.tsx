@@ -40,6 +40,7 @@ import { TokenizedText } from "./TokenizedText";
 interface ListeningPlayerProps {
   paperId: string;
   contentHash?: string;
+  userId?: string;
   defaultAudioFile?: string;
   audioStatus?: PaperAudioRuntimeStatus;
   audioUrl?: string | null;
@@ -149,6 +150,7 @@ function formatSec(sec: number): string {
 export function ListeningPlayer({
   paperId,
   contentHash,
+  userId,
   defaultAudioFile,
   audioStatus,
   audioUrl,
@@ -1955,6 +1957,7 @@ export function ListeningPlayer({
                     <AnswerReviewPanel
                       paperId={paperId}
                       contentHash={contentHash}
+                      userId={userId}
                       partType="listening"
                       questionId={activeQ.id}
                       questionNumber={activeQ.number}
@@ -2263,6 +2266,7 @@ export function ListeningPlayer({
                             <AnswerReviewPanel
                               paperId={paperId}
                               contentHash={contentHash}
+                              userId={userId}
                               partType="listening"
                               questionId={q.id}
                               questionNumber={q.number}

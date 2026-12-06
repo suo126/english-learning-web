@@ -48,6 +48,7 @@ import { TokenizedText } from "./TokenizedText";
 interface TokenReaderProps {
   paperId: string;
   contentHash?: string;
+  userId?: string;
   unit: ReadingUnit;
   studyMode: StudyMode;
   unitSubmitted: boolean;
@@ -91,6 +92,7 @@ const POLARITY_BADGE: Record<
 export function TokenReader({
   paperId,
   contentHash,
+  userId,
   unit,
   studyMode,
   unitSubmitted,
@@ -1057,6 +1059,7 @@ export function TokenReader({
                   <AnswerReviewPanel
                     paperId={paperId}
                     contentHash={contentHash}
+                    userId={userId}
                     partType="reading"
                     questionId={activeQ.id}
                     questionNumber={activeQ.number}
@@ -1915,6 +1918,7 @@ export function TokenReader({
                           <AnswerReviewPanel
                             paperId={paperId}
                             contentHash={contentHash}
+                            userId={userId}
                             partType="reading"
                             questionId={q.id}
                             questionNumber={q.number}

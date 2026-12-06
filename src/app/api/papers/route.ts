@@ -1,18 +1,27 @@
 import { NextResponse } from "next/server";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
+import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
 import { listPaperSummaries } from "@/lib/papers/loader";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const identity = await resolveIdentity(req);
   const summaries = listPaperSummaries();
   const db = await ensureDbReady();
 
   const [allAttempts, allWrong] = await Promise.all([
-    db.select().from(attempts).orderBy(desc(attempts.submittedAt)),
-    db.select().from(wrongQuestions),
+    db
+      .select()
+      .from(attempts)
+      .where(eq(attempts.userId, identity.userId))
+      .orderBy(desc(attempts.submittedAt)),
+    db
+      .select()
+      .from(wrongQuestions)
+      .where(eq(wrongQuestions.userId, identity.userId)),
   ]);
 
   const enriched = summaries.map((paper) => {
@@ -46,5 +55,5 @@ export async function GET() {
     };
   });
 
-  return NextResponse.json({ papers: enriched });
+  return applySessionCookies(NextResponse.json({ papers: enriched }), identity);
 }

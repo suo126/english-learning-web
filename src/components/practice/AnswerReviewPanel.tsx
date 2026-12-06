@@ -11,6 +11,7 @@ import type { AnswerCheckAudioRange, AnswerCheckResponse } from "@/lib/papers/ty
 export interface AnswerReviewPanelProps {
   paperId: string;
   contentHash?: string;
+  userId?: string;
   partType: "reading" | "listening";
   questionId: string;
   questionNumber: number;
@@ -44,10 +45,14 @@ const normalizeAnswerKey = (val: string | undefined): string =>
   (val ?? "").trim().replace(/\s+/g, "").toUpperCase();
 
 const getNoteStorageKey = (
+  userId: string | undefined,
   paperId: string,
   contentHash: string | undefined,
   questionId: string
-): string => `cet4-review-note:${paperId}:${contentHash || "default"}:${questionId}`;
+): string =>
+  `cet4-review-note:${userId ?? "anon"}:${paperId}:${
+    contentHash || "default"
+  }:${questionId}`;
 
 function readStoredNote(key: string): StoredQuestionNote {
   if (typeof window === "undefined") return { tags: [], note: "", updatedAt: "" };
@@ -84,6 +89,7 @@ function formatMs(ms: number): string {
 export function AnswerReviewPanel({
   paperId,
   contentHash,
+  userId,
   partType,
   questionId,
   questionNumber,
@@ -103,7 +109,7 @@ export function AnswerReviewPanel({
 }: AnswerReviewPanelProps) {
   const normalizedUserAnswer = normalizeAnswerKey(userAnswer);
   const cacheKey = `${paperId}::${questionId}::${normalizedUserAnswer}`;
-  const noteKey = getNoteStorageKey(paperId, contentHash, questionId);
+  const noteKey = getNoteStorageKey(userId, paperId, contentHash, questionId);
 
   const [result, setResult] = useState<AnswerCheckResponse | null>(() => answerCheckCache.get(cacheKey) ?? null);
   const [loading, setLoading] = useState(() => !answerCheckCache.has(cacheKey));
