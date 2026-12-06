@@ -26,7 +26,7 @@ interface AttemptRow {
 }
 
 interface WrongRow {
-  id: number;
+  id?: number;
   questionId: string;
   unitId: string;
   status: string;
@@ -36,9 +36,14 @@ interface WrongRow {
 interface PaperPayload {
   paper: Paper;
   audio?: PaperAudioInfo;
-  recentAttempts: AttemptRow[];
-  unresolvedWrongs: Array<{ questionId: string; unitId: string }>;
+}
+
+interface MePaperPayload {
+  userId?: string;
+  attempts: AttemptRow[];
+  wrongQuestionIds: string[];
   paperWrongs: WrongRow[];
+  draft: null;
 }
 
 interface PracticePaperClientProps {
@@ -48,40 +53,53 @@ interface PracticePaperClientProps {
 
 /**
  * The page shell is static: only the sanitized paper (no answers) is inlined at
- * build time. Answers, personal progress and wrong-question state are fetched
- * here after paint, so the RSC payload never carries an answer key.
+ * build time. Paper content and personal progress are fetched in parallel after
+ * paint, so the RSC payload never carries an answer key or user-specific state.
  */
 export function PracticePaperClient({
   paperId,
   initialPaper,
 }: PracticePaperClientProps) {
-  const [payload, setPayload] = useState<PaperPayload | null>(null);
+  const [paperPayload, setPaperPayload] = useState<PaperPayload | null>(null);
+  const [mePayload, setMePayload] = useState<MePaperPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
 
   useEffect(() => {
     let alive = true;
     setError(null);
-    fetch(`/api/papers/${encodeURIComponent(paperId)}`, {
-      cache: "no-store",
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return (await res.json()) as PaperPayload;
-      })
-      .then((data) => {
-        if (alive) setPayload(data);
+    const encodedId = encodeURIComponent(paperId);
+
+    Promise.all([
+      fetch(`/api/papers/${encodedId}`, { cache: "no-store" }).then(
+        async (res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return (await res.json()) as PaperPayload;
+        }
+      ),
+      fetch(`/api/me/paper?paperId=${encodedId}`, { cache: "no-store" })
+        .then(async (res) =>
+          res.ok ? ((await res.json()) as MePaperPayload) : null
+        )
+        .catch(() => null),
+    ])
+      .then(([paperData, meData]) => {
+        if (!alive) return;
+        setPaperPayload(paperData);
+        setMePayload(meData);
       })
       .catch(() => {
         if (alive) setError("试卷加载失败，请检查网络后重试。");
       });
+
     return () => {
       alive = false;
     };
   }, [paperId, reloadToken]);
 
-  if (payload) {
-    const attemptRows = payload.recentAttempts.map((row) => ({
+  if (paperPayload) {
+    const rawAttempts = mePayload?.attempts ?? [];
+    const attemptRows = rawAttempts.map((row) => ({
       id: row.id,
       scope: row.scope,
       mode: row.mode,
@@ -91,23 +109,28 @@ export function PracticePaperClient({
       estimatedScore: row.estimatedScore,
       submittedAt: row.submittedAt,
     }));
-    const latestAttempt = payload.recentAttempts[0]
+    const latestAttempt = rawAttempts[0]
       ? {
           ...attemptRows[0],
-          eliminatedJson: payload.recentAttempts[0].eliminatedJson ?? "{}",
+          eliminatedJson: rawAttempts[0].eliminatedJson ?? "{}",
         }
       : null;
+    const paperWrongs = mePayload?.paperWrongs ?? [];
+    const unresolvedWrongs = paperWrongs
+      .filter((w) => w.status === "unresolved")
+      .map((w) => ({ questionId: w.questionId, unitId: w.unitId }));
 
     return (
       <PracticeWorkspace
-        paper={payload.paper}
-        audio={payload.audio}
+        paper={paperPayload.paper}
+        audio={paperPayload.audio}
         completeness={initialPaper.completeness as PaperCompleteness}
         latestAttempt={latestAttempt}
         paperAttempts={attemptRows}
-        initialUnresolvedWrongs={payload.unresolvedWrongs}
-        initialPaperWrongs={payload.paperWrongs}
+        initialUnresolvedWrongs={unresolvedWrongs}
+        initialPaperWrongs={paperWrongs}
         contentHash={initialPaper.contentHash}
+        userId={mePayload?.userId}
       />
     );
   }
