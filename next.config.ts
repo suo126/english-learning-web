@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Required by @opennextjs/cloudflare (and harmless elsewhere).
+  output: "standalone",
   serverExternalPackages: ["@libsql/client"],
   outputFileTracingIncludes: {
     // Route handlers score an answer by reading exactly one paper/review file.

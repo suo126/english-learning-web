@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cet4-studio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "CONTENT",
+      "bucket_name": "cet4-content"
+    }
+  ],
+  "vars": {
+    "AUDIO_ENABLED": "true",
+    "AUDIO_BASE_URL": "https://audio.suobai.dpdns.org"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

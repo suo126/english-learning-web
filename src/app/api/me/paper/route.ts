@@ -14,7 +14,7 @@ export async function GET(req: Request) {
     return apiErrorResponse(400, "INVALID_INPUT", "paperId is required");
   }
 
-  const paper = loadPaperById(paperId);
+  const paper = await loadPaperById(paperId);
   if (!paper) {
     return apiErrorResponse(404, "NOT_FOUND", "Paper not found");
   }

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createRateLimiter, extractClientIp } from "@/lib/http/rate-limit";
-import { readReviewForPaper } from "@/lib/papers/reviews";
+import { readReviewForPaperFromStore } from "@/lib/papers/review-store";
 import {
   findObjectiveQuestionForScoring,
   loadPaperForScoring,
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
   }
 
   const { paperId, questionId, answer } = parsed.data;
-  const loaded = loadPaperForScoring(paperId);
+  const loaded = await loadPaperForScoring(paperId);
   if (!loaded) {
     return NextResponse.json(
       { error: { code: "NOT_FOUND", message: "Paper not found" } },
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
 
   const correctAnswer = normalizeObjectiveAnswer(located.question.answer);
   const isCorrect = isObjectiveAnswerCorrect(answer, correctAnswer);
-  const paperReview = readReviewForPaper(paperId, loaded.contentHash);
+  const paperReview = await readReviewForPaperFromStore(paperId, loaded.contentHash);
   const review = paperReview?.questions[questionId] ?? null;
 
   return NextResponse.json(

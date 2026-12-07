@@ -11,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ paperId: string }> }
 ) {
   const { paperId } = await context.params;
-  const paper = loadPaperById(paperId);
+  const paper = await loadPaperById(paperId);
   if (!paper) {
     return NextResponse.json({ error: "Paper not found" }, { status: 404 });
   }

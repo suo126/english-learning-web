@@ -1,9 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
 import { PaperSchema, type ObjectiveQuestion, type Paper, type Sentence } from "@/lib/schema/paper";
+import { readContentText } from "@/lib/content/store";
 import { computePaperContentHash } from "./hash";
 
-const PAPERS_DIR = path.join(process.cwd(), "content", "papers");
 const SAFE_ID_RE = /^[a-z0-9-]+$/;
 
 export interface LoadedPaperForScoring {
@@ -24,26 +22,20 @@ export interface ScoredQuestionLocation {
  * Loads a paper from content/papers/<paperId>/paper.json for server-side scoring.
  * Strictly validates paperId format and guards against path traversal.
  */
-export function loadPaperForScoring(
+export async function loadPaperForScoring(
   paperId: string
-): LoadedPaperForScoring | null {
+): Promise<LoadedPaperForScoring | null> {
   if (!SAFE_ID_RE.test(paperId)) return null;
   if (paperId.includes("..") || paperId.includes("/") || paperId.includes("\\")) {
     return null;
   }
 
-  const papersRoot = path.resolve(PAPERS_DIR);
-  const paperDir = path.resolve(papersRoot, paperId);
-  if (!paperDir.startsWith(papersRoot + path.sep)) return null;
-
-  const jsonPath = path.resolve(paperDir, "paper.json");
-  if (!jsonPath.startsWith(paperDir + path.sep) || !fs.existsSync(jsonPath)) {
-    return null;
-  }
+  const rawText = await readContentText(`papers/${paperId}/paper.json`);
+  if (rawText === null) return null;
 
   let raw: unknown;
   try {
-    raw = JSON.parse(fs.readFileSync(jsonPath, "utf8").replace(/^\uFEFF/, ""));
+    raw = JSON.parse(rawText.replace(/^\uFEFF/, ""));
   } catch (err) {
     console.error(`[paper-server] Failed to parse paper.json for "${paperId}":`, err);
     return null;
