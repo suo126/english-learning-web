@@ -39,6 +39,7 @@ export function WordPopover({
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [customMeaning, setCustomMeaning] = useState("");
+  const [retryTick, setRetryTick] = useState(0);
 
   useEffect(() => {
     if (!selected) return;
@@ -51,8 +52,20 @@ export function WordPopover({
 
     fetch(`/api/dict?word=${encodeURIComponent(selected.word)}`)
       .then(async (res) => {
-        if (!res.ok) throw new Error("查词失败");
-        return (await res.json()) as DictLookupResult;
+        const payload = (await res.json().catch(() => null)) as
+          | (DictLookupResult & {
+              error?: { message?: string } | string;
+            })
+          | null;
+        if (!res.ok) {
+          const message =
+            typeof payload?.error === "string"
+              ? payload.error
+              : payload?.error?.message;
+          throw new Error(message || "查词失败，请稍后重试");
+        }
+        if (!payload) throw new Error("查词失败，请稍后重试");
+        return payload;
       })
       .then((json) => {
         if (cancelled) return;
@@ -71,7 +84,7 @@ export function WordPopover({
     return () => {
       cancelled = true;
     };
-  }, [selected]);
+  }, [selected, retryTick]);
 
   // Close on Escape or when the outer page/pane scrolls (ignore scrolls inside popover itself)
   useEffect(() => {
@@ -176,26 +189,33 @@ export function WordPopover({
           {data?.phonetic && (
             <div className="text-xs text-[var(--ink-muted)]">{data.phonetic}</div>
           )}
+          {data?.matchedWord && data.matchedWord !== data.word && (
+            <div className="text-[10px] text-[var(--ink-muted)]">
+              已按原形 {data.matchedWord} 查询
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5">
-          {data && (
+          {data && data.status === "ok" && (
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                data.fromCache
+                data.fromCache || data.offlineFallback
                   ? "bg-emerald-50 text-emerald-700"
                   : "bg-amber-50 text-amber-800"
               }`}
               title={
                 data.fromCache
                   ? "已命中本地离线缓存"
-                  : "在线词典查询并已写入本地缓存"
+                  : data.offlineFallback
+                    ? "在线词典不可用，已使用内置离线词库"
+                    : "在线词典查询并已写入本地缓存"
               }
             >
-              {data.fromCache ? (
+              {data.fromCache || data.offlineFallback ? (
                 <>
                   <Database className="h-3 w-3" />
-                  离线缓存
+                  {data.fromCache ? "离线缓存" : "本地词库"}
                 </>
               ) : (
                 <>
@@ -224,9 +244,35 @@ export function WordPopover({
           </div>
         )}
 
-        {error && <div className="text-[var(--wrong)]">{error}</div>}
+        {error && (
+          <div className="space-y-2 py-1 text-[var(--wrong)]">
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => setRetryTick((tick) => tick + 1)}
+              className="rounded-lg border border-[var(--wrong)]/40 px-2.5 py-1 text-[11px] font-medium text-[var(--wrong)] hover:bg-[var(--wrong-soft)]"
+            >
+              重试
+            </button>
+          </div>
+        )}
 
-        {!loading && data && (
+        {!loading && data && data.status === "not-found" && (
+          <div className="space-y-1.5 text-[var(--ink-muted)]">
+            <p>
+              词典未收录「{data.word}」，可能是专有名词或罕见变形。可手动填写释义加入生词本：
+            </p>
+            <input
+              type="text"
+              value={customMeaning}
+              onChange={(e) => setCustomMeaning(e.target.value)}
+              placeholder="输入中文释义..."
+              className="w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+        )}
+
+        {!loading && data && data.status === "ok" && (
           <>
             {data.zhSummary && (
               <div className="rounded-lg bg-[var(--accent-soft)] px-2.5 py-1.5 text-sm font-medium text-[var(--ink)]">
@@ -251,18 +297,13 @@ export function WordPopover({
                   </div>
                 ))}
               </div>
-            ) : !data.zhSummary ? (
-              <div className="space-y-1.5 text-[var(--ink-muted)]">
-                <p>当前未收录该变形词，可手动填写释义加入生词本：</p>
-                <input
-                  type="text"
-                  value={customMeaning}
-                  onChange={(e) => setCustomMeaning(e.target.value)}
-                  placeholder="输入中文释义..."
-                  className="w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-                />
-              </div>
             ) : null}
+
+            {data.meanings.length > 0 && !data.zhSummary && (
+              <p className="text-[11px] text-[var(--ink-muted)]">
+                中文释义源暂不可用，以上为英文释义。
+              </p>
+            )}
           </>
         )}
       </div>
