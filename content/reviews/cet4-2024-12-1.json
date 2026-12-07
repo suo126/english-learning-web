@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2024-12-1",
+  "contentHash": "39d8b1d6dbde2812",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻提到费耶特维尔市正在表彰车队中任职时间最长的公交司机，而这位司机正是雪莉·克里斯蒂安，对应选项 D。",
+      "steps": [
+        "审题关键词：Sherry Christian（人名），询问关于该人物的事实信息。",
+        "原文定位句：As part of the event, the city is celebrating its longest-serving driver on the force. That driver is Sherry Christian.",
+        "同义替换/排除依据：原文明确指出她是任职最久的司机，与 D 项 longest-serving bus driver 完全一致，其余选项均为张冠李戴。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：努力表彰司机的是费耶特维尔市政府，并非她本人寻求认可。",
+        "B": "偷换概念：原文说她当司机已有25年，而非在该市居住了25年。",
+        "C": "张冠李戴：2009年是全国庆祝公交司机感谢日的起始年份，非其入职时间。",
+        "D": "正确：原文指出城市正在表彰任职最久的司机，该司机正是雪莉·克里斯蒂安。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻结尾提到市官员希望公交司机知道他们对费耶特维尔市有多么重要，每年服务近160万乘客，对应选项 A。",
+      "steps": [
+        "审题关键词：city officials、bus drivers、aware of（知道或意识到）。",
+        "原文定位句：Officials said they want bus drivers to know how important they are to Fayetteville, serving almost 1.6 million riders a year.",
+        "同义替换/排除依据：题干 be aware of 对应原文 know，how important they are 对应 A 项 The importance of their service。"
+      ],
+      "optionNotes": {
+        "A": "正确：官员表示希望公交司机明白自己对该市的重要性，与原文完全吻合。",
+        "B": "偷换重点：年服务近160万乘客是补充说明其重要性的论据，非告知重点。",
+        "C": "偷换概念：发布公告是市政府本周采取的行动，并非官员想让司机知晓的内容。",
+        "D": "偷换概念：3月18日是公告设定的节日日期，原文未提官员强调该活动意义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻开篇直接指出威尔顿学校董事会提议将支出增加5.99%，这将是至少八个预算周期以来的最大增幅，对应选项 C。",
+      "steps": [
+        "审题关键词：Wilton School Board（威尔顿学校董事会）、has done（采取的举措）。",
+        "原文定位句：The Wilton School Board has proposed a 5.99% spending increase.",
+        "同义替换/排除依据：原文核心动作 proposed a 5.99% spending increase 与 C 项几乎原词复现，其余选项均篡改了数字或概念。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：5670万美元是本学年的教师薪资预算，并非来年的总预算。",
+        "B": "无中生有：原文教师薪资从5670万增至5900万美元，未提加薪3%。",
+        "C": "正确：新闻首句即明确指出威尔顿学校董事会提议增加5.99%的支出。",
+        "D": "偷换概念：原文指本次增幅是至少八个预算周期中最大的，并非持续筹款。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻结尾提到本学年总入学人数比当前减少47人，而学生人数减少意味着联邦和州政府拨款随之减少，对应选项 B。",
+      "steps": [
+        "审题关键词：decline in the total enrollment（总入学人数下降）、lead to（导致的结果）。",
+        "原文定位句：This represents 47 fewer students than the current year. Fewer students mean less federal and state funding.",
+        "同义替换/排除依据：原文 Fewer students 对应 decline in total enrollment，less federal and state funding 同义替换为 B 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文完全未提及学校行政管理人员薪资下调的相关内容。",
+        "B": "正确：原文明确指出学生人数减少意味着获得的联邦和州政府拨款减少。",
+        "C": "无中生有：新闻未提及解雇资质较差教职员工，属于主观臆断干扰项。",
+        "D": "无中生有：原文没有提到关闭竞争力较弱的学校，属于无中生有干扰。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻解释雷雪是雷电与暴风雪交织的现象，有时会产生响亮的雷声，容易让人误以为发生了爆炸，对应选项 D。",
+      "steps": [
+        "审题关键词：thundersnows（雷雪）、from the report（报道中了解到的特征）。",
+        "原文定位句：The phenomenon happens when thunder and lightning mix with a heavy snowstorm—sometimes causing loud claps that can be confused with explosions.",
+        "同义替换/排除依据：原文 loud claps that can be confused with explosions 在 D 项中原词复现，其余选项均歪曲细节。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：新闻首句说苏格兰发生罕见雷雪，而非经常发生在苏格兰高地。",
+        "B": "以偏概全：仅有一位居民在半夜被雷雪声吵醒，不能说明通常发生于半夜。",
+        "C": "偷换概念：当地人误以为听到炸弹爆炸声，原文未说其破坏力堪比炸弹。",
+        "D": "正确：原文指出雷雪产生的巨大响声有时会被误认为是爆炸声，高度一致。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻提到警方接到大量民众报警电话后，发布了一则消息呼吁大家保持冷静，告知这只是雷电天气，对应选项 A。",
+      "steps": [
+        "审题关键词：police、received the local residents' phone calls（接到当地居民电话后的应对）。",
+        "原文定位句：The police were flooded with many calls from the public. And they sent out a message asking people to remain calm.",
+        "同义替换/排除依据：原文 sent out a message asking people to remain calm 同义替换为 A 项 sent out a message to calm them down。"
+      ],
+      "optionNotes": {
+        "A": "正确：警方在接到大量报警电话后发出通知，呼吁民众保持冷静与镇定。",
+        "B": "张冠李戴：施工声只是某位居民的误判，并非真有施工或警方承诺停工。",
+        "C": "与原文相反：警方明确向公众保证这只是雷电现象，并非什么军事演习。",
+        "D": "张冠李戴：坠机只是某位目击者对巨响的比喻，并未真实发生坠机事故。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻提到由于天气达到本季最冷，相关部门提醒人们外出时务必小心谨慎，注意路面结冰等危险路况，对应选项 B。",
+      "steps": [
+        "审题关键词：advised to do、when traveling outside（外出时的建议）。",
+        "原文定位句：The weather was the coldest it had been for the season, so people were warned to be careful when traveling outside.",
+        "同义替换/排除依据：题干 advised 对应原文 warned，原文 be careful 同义替换为 B 项 Take caution（小心谨慎）。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文虽提到天气为本季最冷，但并未给出注意保暖的具体建议。",
+        "B": "正确：原文提醒民众外出时要小心，Take caution 是 be careful 的同义替换。",
+        "C": "偷换概念：原文只说结冰路面会给司机带来困难，并未建议避免开车出行。",
+        "D": "与原文相反：铁路部门宣布深雪可能导致列车延误中断，并非推荐使用铁路。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "对话中女士直接回应男士说，其实她真正在疑惑的是男士怎么可能负担得起一部新手机的费用，对应选项 B。",
+      "steps": [
+        "审题关键词：woman、actually wondering about（女士真正疑惑的事情）。",
+        "原文定位句：No, actually, I was wondering how you could possibly afford a new phone.",
+        "同义替换/排除依据：女士原话中的 wondering how you could possibly afford a new phone 与 B 项高度一致。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：女士并未疑惑他为何急于换手机，而是质疑他的经济负担能力。",
+        "B": "正确：女士明确表示自己实际上一直在疑惑男士怎么可能买得起新手机。",
+        "C": "偷换概念：女士后来才附和这么快换机很浪费，并未疑惑他如何养成该习惯。",
+        "D": "无中生有：此时男士尚未提及自己刚办了信用卡，女士并未问及信用卡问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士解释说办公室里每个人都有又好看又昂贵的手机，这让他对目前使用的手机感到有点难为情，对应选项 C。",
+      "steps": [
+        "审题关键词：man、embarrassed by the phone（对现有手机感到尴尬的原因）。",
+        "原文定位句：Maybe you're right, but the thing is, everyone at the office has a nice, expensive phone, and I'm a little embarrassed by mine.",
+        "同义替换/排除依据：原文 everyone at the office has a nice, expensive phone 同义替换为 C 项不如同事的手机高档。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：男士三个月前刚买过新手机，原文并未提及旧手机已经过时。",
+        "B": "无中生有：对话中没有提到男士目前的手机经常出现故障或无法正常使用。",
+        "C": "正确：原文指出同事们都有漂亮昂贵的手机，相比之下男士对自己的感到尴尬。",
+        "D": "无中生有：原文没有提及现有手机缺少办公所需的功能，属于无中生有项。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士提到他刚办的信用卡有一项非常优惠的活动，即在六个月内消费透支无需支付任何利息，对应选项 D。",
+      "steps": [
+        "审题关键词：man、credit card he just got（关于刚办信用卡的描述）。",
+        "原文定位句：Maybe you're right, but the credit card has a very good special offer, where I don't pay any interest for six months.",
+        "同义替换/排除依据：原文 don't pay any interest for six months 对应 D 项 borrow money without paying interest for six months。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：信用卡提供的是六个月免息优惠，并非买手机本身价格更便宜。",
+        "B": "张冠李戴：女士前文提到男士是刚毕业的大学生，但免息优惠并非专为毕业生设。",
+        "C": "无中生有：对话完全没有提及申办信用卡对办公室职员的信用评分要求。",
+        "D": "正确：原文明确指出该信用卡有六个月免息的特别优惠，与 D 项完全一致。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士举例说她的一位同事在工作第一年用信用卡买了很多东西，养成了透支消费的坏习惯并背负巨额债务，对应选项 B。",
+      "steps": [
+        "审题关键词：woman's colleagues（女士的同事）、相关经历或情况。",
+        "原文定位句：One of my colleagues bought a lot of things on credit during her first year of work, and it became a bad habit.",
+        "同义替换/排除依据：原文 bought a lot of things on credit... became a bad habit 概括为 B 项养成了过度消费的习惯。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说她通过信用卡透支积累了大量债务，未提借钱还债。",
+        "B": "正确：原文提到同事工作首年频繁刷卡购物成了坏习惯，即过度消费。",
+        "C": "偷换概念：原文只说她刷卡买了很多东西，并未说她喜欢买奢华物品。",
+        "D": "张冠李戴：男士猜测那位同事肯定后悔了，但原文未提她忽视了女士建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "嘉宾鲍勃在节目中解释说，微型住宅运动主要倡导提高人们的住房拥有率以及保护生态环境，对应选项 D。",
+      "steps": [
+        "审题关键词：tiny home movement（微型住宅运动）、mainly advocate（主要倡导的内容）。",
+        "原文定位句：Well, it's mainly about increasing home ownership and protecting the environment.",
+        "同义替换/排除依据：原文 increasing home ownership and protecting the environment 精准对应 D 项，其余均为开场背景干扰信息。"
+      ],
+      "optionNotes": {
+        "A": "拼凑干扰：写博客是嘉宾的个人职业身份，并非微型住宅运动倡导的内容。",
+        "B": "无中生有：对话中未提及共同努力改善当地社区，属于无中生有干扰项。",
+        "C": "张冠李戴：早间秀是访谈所在的节目名称，并非该运动倡导的目标之一。",
+        "D": "正确：嘉宾明确表示该运动主要围绕提高住房拥有率和保护环境展开。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女主持人提到她在嘉宾博客上看到过小至20平方米的房子，并认为对于家庭居住而言这并不是一个切合实际的尺寸，对应选项 A。",
+      "steps": [
+        "审题关键词：woman、houses as small as 20 square meters（对20平米小房子的评价）。",
+        "原文定位句：...you write about houses that are as small as 20 square meters. That's not a realistic size for families.",
+        "同义替换/排除依据：女士原话 That's not a realistic size for families 在 A 项中原词复现，观点明确。"
+      ],
+      "optionNotes": {
+        "A": "正确：女主持人直言20平方米对家庭来说并不是一个切合实际的房屋面积。",
+        "B": "无中生有：对话中并未提及大多数美国人对这种微型住宅的接受度如何。",
+        "C": "张冠李戴：嘉宾提到许多四口之家住在30平米以下的房子里很开心，非女士观点。",
+        "D": "无中生有：原文没有提到20平方米的房子只适合出租给穷人，属于臆造。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "针对女士提到人们梦想拥有150平方米的大房子，男士认为考虑到高昂的住房成本，这种梦想需要做出改变，对应选项 A。",
+      "steps": [
+        "审题关键词：man think、dream of owning a 150-square-meter house（男士对大房梦想的看法）。",
+        "原文定位句：Yes, but I think that dream needs to change, considering the cost of housing.",
+        "同义替换/排除依据：原文 that dream needs to change 同义替换为 A 项 It should be changed（应该改变）。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士明确表示考虑到住房成本，拥有150平米房子的梦想需要改变。",
+        "B": "偷换概念：男士虽提到住房成本因素，但他的核心观点是梦想需要改变。",
+        "C": "与原文相反：男士认为这一传统大房梦应当改变，并非迟早都会实现。",
+        "D": "与原文相反：女士提到150平米房子正是普通人梦想拥有的，很有吸引力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "男士在对比普通住宅与微型住宅的价格差异后总结道，微型住宅或许不适合所有人，但对很多人来说是个好选择，对应选项 C。",
+      "steps": [
+        "审题关键词：man say、tiny homes（男士对微型住宅的评价）。",
+        "原文定位句：So, tiny homes might not be for everyone, but they're a good option for many.",
+        "同义替换/排除依据：原文 a good option for many 同义替换为 C 项 a good choice for many people。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：微型住宅本身售价低廉，但并未说它能拉低整个市场的房价。",
+        "B": "无中生有：原文说买不起大房的人买得起微宅，未提以此攒钱换大房。",
+        "C": "正确：男士总结指出微型住宅虽非人人适用，但对许多人而言是好选择。",
+        "D": "偷换概念：原文仅说建小房子占用更少土地和资源，未提全球减少浪费。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "短文在阐述体育锻炼对儿童的益处时首先指出，孩子们似乎天生就有克服挑战和承担风险的愿望，对应选项 B。",
+      "steps": [
+        "审题关键词：children、natural desire to do（儿童天生的愿望）。",
+        "原文定位句：To begin with, children seem to have a natural desire to overcome challenges and take risks.",
+        "同义替换/排除依据：原文 overcome challenges and take risks 同义替换为 B 项 Beat challenges and take risks。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：户外活动能减轻儿童压力，但并非题干所问的儿童天生愿望。",
+        "B": "正确：原文指出儿童天生渴望克服挑战并冒险，Beat 替换 overcome。",
+        "C": "偷换概念：体育活动有助于改善儿童情绪健康，而非儿童天生的欲望。",
+        "D": "无中生有：短文未将茁壮健康成长表述为儿童与生俱来的主观愿望。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "短文援引美国心理学会的观点指出，规律的体育活动尤其是户外运动，能够减轻儿童的压力和抑郁情绪，对应选项 C。",
+      "steps": [
+        "审题关键词：American Psychological Association（美国心理学会）、regular physical activity（规律体育活动的作用）。",
+        "原文定位句：...according to the American Psychological Association, regular physical activity (and especially outdoor activity) reduces children's stress and depression...",
+        "同义替换/排除依据：原文 reduces children's stress and depression 在 C 项中几乎原词复现，其余选项均为张冠李戴或反向干扰。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：发展运动技能是前文第二点提到的益处，并非心理学会的结论。",
+        "B": "与原文相反：体育活动为挫败感提供积极宣泄渠道，而非帮助隐藏挫败。",
+        "C": "正确：美国心理学会指出规律体育活动能减轻儿童的压力与抑郁，高度一致。",
+        "D": "无中生有：短文中完全没有提及体育活动能防止儿童产生孤独感。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "短文最后部分明确指出，体育锻炼对人们的身心健康至关重要，而培养体育锻炼的习惯需要尽早开始，对应选项 A。",
+      "steps": [
+        "审题关键词：cultivating the habit of physical activity（培养体育锻炼习惯）。",
+        "原文定位句：Finally, we know that physical activity is important for our physical and mental health, and cultivating the habit of physical activity starts early.",
+        "同义替换/排除依据：原文 starts early 同义替换为 A 项 begins early，直接锁定答案。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确指出培养体育锻炼的习惯要尽早开始，begins 替换 starts。",
+        "B": "无中生有：短文中并未提及培养体育锻炼习惯的过程十分艰难或要求高。",
+        "C": "偷换概念：原文说早期积极体验能培养终身热爱，非需要终身努力培养。",
+        "D": "偷换概念：自然体验只是给不喜欢竞技运动孩子的替代选项，非习惯之本。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "短文开篇指出一项新研究发现，当公司更具多元化时，求职者甚至愿意考虑薪资较低的工作岗位，对应选项 C。",
+      "steps": [
+        "审题关键词：job seekers、willing to explore jobs with lower salaries（愿意探索低薪工作的条件）。",
+        "原文定位句：A new study finds that job seekers are even willing to explore jobs with lower salaries when companies are more diverse.",
+        "同义替换/排除依据：原文 when companies are more diverse 同义替换为 C 项 When companies embrace greater diversity。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调分享的是多元化信息，而非泛指在线分享公司信息。",
+        "B": "张冠李戴：匹配求职标准是合作平台推送邮件的常规方式，并非低薪条件。",
+        "C": "正确：研究发现当公司拥有更高多元化程度时，求职者愿意考虑低薪职位。",
+        "D": "偷换概念：原文指多元化信息使招聘启事更具吸引力，而非视觉排版好看。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "短文介绍研究设置两组对照，其中基准组参与者看到的是常规格式的招聘邮件，不包含任何多元化信息，对应选项 A。",
+      "steps": [
+        "审题关键词：participants see、baseline condition（基准组参与者看到的内容）。",
+        "原文定位句：In the baseline condition, participants saw emails in the normal format, with no information on diversity...",
+        "同义替换/排除依据：原文 saw emails in the normal format 在 A 项中原词复现，其余选项均为多元化组的信息。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确提到在基准条件下，参与者看到的是常规格式的电子邮件。",
+        "B": "张冠李戴：同地区对比是多元化组中计算多样性评分的参照维度之一。",
+        "C": "张冠李戴：同行业公司对比属于多元化组展示的背景信息，非基准组内容。",
+        "D": "张冠李戴：员工种族、性别等构成信息仅在多元化条件组中向参与者展示。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "短文指出多元化组参与者倾向于点击多样性评分更高的职位，说明参与者似乎在关注有关多元化的信息，对应选项 D。",
+      "steps": [
+        "审题关键词：participants、paying attention to（参与者关注的内容）。",
+        "原文定位句：...participants seemed to be paying attention to information about diversity, and using this when deciding whether to click on the listing.",
+        "同义替换/排除依据：原文 paying attention to information about diversity 在 D 项中原词复现，直接得出答案。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：整篇短文围绕职场多元化与薪资展开，从未提及工作稳定性。",
+        "B": "无中生有：短文中没有提及求职者关注未来潜在的加薪空间，属于臆造项。",
+        "C": "无中生有：原文讨论了低薪职位，但并未提及最低基本工资这一具体概念。",
+        "D": "正确：原文指出参与者似乎在关注多元化信息，并据此决定是否点击职位。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "短文在介绍俄勒冈州立大学的新研究发现后紧接着指出，这些研究结果非常重要，因为狗能在多方面帮助儿童，对应选项 C。",
+      "steps": [
+        "审题关键词：findings of a new study from Oregon State University（俄勒冈州立大学新研究发现的特点）。",
+        "原文定位句：A new study from Oregon State University found that dogs tend to match their behavior with the children... The findings are important...",
+        "同义替换/排除依据：原文第二句直接给出评价 The findings are important，与 C 项 Important 完全一致。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文后文提到狗对儿童生活有积极影响，而非评价研究发现本身。",
+        "B": "偷换概念：原文虽提到此前相关研究很少，但直接评价该发现的是 important。",
+        "C": "正确：短文第二句明确指出这些研究发现非常重要，与 C 项完全对应。",
+        "D": "无中生有：短文中并未将俄勒冈州立大学的这项研究发现描述为令人惊讶。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "短文提到越来越多的证据表明，宠物狗能够在社交发展、增加运动量及缓解焦虑等多方面帮助儿童，对应选项 D。",
+      "steps": [
+        "审题关键词：a growing body of evidence show（越来越多的证据表明的内容）。",
+        "原文定位句：The findings are important because there is a growing body of evidence that dogs can help children in many ways.",
+        "同义替换/排除依据：原文 dogs can help children in many ways 同义替换为 D 项 Dogs can help kids in many ways。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文指出狗模仿儿童行为的频率低于模仿成年人的频率。",
+        "B": "偷换概念：原文仅说狗在家庭结构变化时可作为儿童的依恋对象，未提成人。",
+        "C": "无中生有：短文中完全没有提及儿童对狗的态度会受到成年人的影响。",
+        "D": "正确：原文明确指出越来越多的证据表明狗能在许多方面帮助儿童。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "研究主要作者莫妮克·乌德尔表示，令人欣喜的是这项研究表明狗非常关注与它们共同生活的孩子，对应选项 A。",
+      "steps": [
+        "审题关键词：Monique Udell、study suggests（莫妮克·乌德尔提到的研究结论）。",
+        "原文定位句：The great news is that this study suggests dogs are paying a lot of attention to the kids that they live with.",
+        "同义替换/排除依据：原文 paying a lot of attention to the kids that they live with 与 A 项高度一致。"
+      ],
+      "optionNotes": {
+        "A": "正确：研究人员明确表示该研究表明狗非常关注与它们一起生活的孩子。",
+        "B": "偷换概念：原文仅说狗可能将儿童视为社交伙伴，未将其与成人并列说明。",
+        "C": "偷换概念：原文指狗与儿童及成人互动存在差异，而非儿童对狗行为不同。",
+        "D": "偷换概念：后文虽提到狗咬儿童的风险，但并非乌德尔总结的研究建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "短文最后一句话援引乌德尔的话指出，尽管关于人狗关系仍有很多需要了解，但研究确实表明孩子们非常有能力训练狗，对应选项 B。",
+      "steps": [
+        "审题关键词：research show、kids are very capable of doing（研究表明儿童有能力做的事）。",
+        "原文定位句：But research does show that kids are very capable of training dogs.",
+        "同义替换/排除依据：原文 kids are very capable of training dogs 与 B 项 Training dogs 原词复现，直接锁定答案。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：短文结尾并未提及研究表明孩子们非常擅长理解狗的想法。",
+        "B": "正确：短文末句明确指出研究确实表明孩子们非常有能力训练狗，原词复现。",
+        "C": "无中生有：原文强调的是儿童训练狗的能力，而非照顾狗的日常起居。",
+        "D": "偷换概念：前文讨论狗如何与儿童社交互动，非末句提到的儿童能力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格前为系动词 was not，后接介词短语，需填形容词作表语；结合后文众多作家高龄仍创作杰作可知莫里森并非个例，unique 意为“独特的”，对应选项 N。",
+      "steps": [
+        "审题关键词与句法定位：定位至第一段第四句 'And Morrison was not {{26}} in this regard.'，空格位于系动词 was not 后、介词短语前，需填形容词作表语。",
+        "上下文逻辑分析：前句提到莫里森 84 岁仍出版小说，后句 'Numerous writers produce masterpieces well into their 70s and beyond.' 说明很多作家七十多岁仍出杰作，可知她并非唯一特例。",
+        "词义辨析与确定：备选形容词中 unique 意为“独特的、唯一的”，not unique 表示“并非个例”，契合上下文逻辑，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于 Such 与名词 accomplishments 之间，需填形容词作定语；前文提到作家高龄仍创作杰作，literary 意为“文学的”，修饰文学成就最恰当，对应选项 I。",
+      "steps": [
+        "审题关键词与句法定位：定位至第一段第六句 'Such {{27}} accomplishments highlight an important point.'，空格位于限定词 Such 与复数名词 accomplishments 之间，需填形容词。",
+        "上下文逻辑分析：Such 指代前句 'Numerous writers produce masterpieces well into their 70s and beyond.'，即作家们高龄创作杰作的成就，属于文学领域。",
+        "词义辨析与确定：备选形容词中 literary 意为“文学的”，literary accomplishments 意为“文学成就”，语义贴切，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格位于 seem to 之后，需填动词原形；结合后文视力模糊、记忆力衰退的对比可知，语言能力似乎不会随年龄增长而退化，deteriorate 意为“恶化”，对应选项 F。",
+      "steps": [
+        "审题关键词与句法定位：定位至第一段第七句 'Our capacity to speak, write and learn new vocabulary does not seem to {{28}} with age.'，空格位于 seem to 后且无宾语，需填不及物动词原形。",
+        "上下文逻辑分析：后句 'Our eyesight may dim and our recall may weaken, but, by comparison...' 将视力与记忆力衰退和语言能力对比，说明语言能力不会随年龄恶化。",
+        "词义辨析与确定：备选动词原形中 deteriorate 意为“恶化、退化”，作不及物动词，符合句意，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格与 produce 并列且后接宾语 language，需填及物动词原形；与“产出语言”相对应的是“理解语言”，comprehend 意为“理解”，对应选项 E。",
+      "steps": [
+        "审题关键词与句法定位：定位至第一段第八句 '...our ability to produce and to {{29}} language is well preserved into older adulthood.'，空格与 to produce 并列，需填及物动词原形接宾语 language。",
+        "上下文逻辑分析：语言能力核心包括产出（produce）和理解两个维度，此处指产出和理解语言的能力在老年期依然保持良好。",
+        "词义辨析与确定：备选动词原形中 comprehend 为及物动词，意为“理解、领会”，与 produce 构成语义互补，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格前为不定冠词 a，后接定语从句，需填单数可数名词；句意指语言掌握始于婴儿期并伴随一生，journey 意为“历程”，符合比喻语境，对应选项 H。",
+      "steps": [
+        "审题关键词与句法定位：定位至第二段第一句 '...language mastery is a {{30}} that we begin as infants and continue on for the rest of our lives.'，空格前有冠词 a，需填单数可数名词。",
+        "上下文逻辑分析：定语从句描述这一事物“始于婴儿期并持续余生”，体现出长期延续的过程感。",
+        "词义辨析与确定：备选单数名词中 journey 意为“旅程、历程”，将终身语言学习比作一段人生旅程，语义生动贴切，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "句子主干完整，空格位于动词 improve 前，需填副词修饰动词；中老年阶段对词义的掌握实际上还会提升，actually 意为“实际上”，符合语境，对应选项 A。",
+      "steps": [
+        "审题关键词与句法定位：定位至第二段第二句 'Some aspects of our language abilities, such as our knowledge of word meanings, {{31}} improve during middle and late adulthood.'，主谓结构完整，空格位于动词 improve 前，需填副词。",
+        "上下文逻辑分析：通常人们认为随年龄增长能力会下降，但本句指出词义知识在中老年时期非但没降反而有所提升，带有纠正普遍认知的意味。",
+        "词义辨析与确定：备选副词中 actually 意为“实际上、事实上”，用于强调与常理相反的客观事实，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格位于不定冠词 a 与介词 of 之间，需填单数名词；结合前文科研实验语境，此处指研究人员还调查了一组大学生样本，sample 意为“样本”，对应选项 L。",
+      "steps": [
+        "审题关键词与句法定位：定位至第二段第四句 'The researchers also studied a {{32}} of college students...'，空格位于 a 与 of 之间，需填单数可数名词。",
+        "上下文逻辑分析：前句提及研究调查了 60 岁以上成年人，本句表示研究人员同时研究了一组作为对照的大学生群体。",
+        "词义辨析与确定：备选名词中 sample 意为“样本、抽样群体”，a sample of college students 是科研调查中的常见搭配，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格位于动词与数词 16,000 之间，需填副词修饰数量；此处指大学生平均词汇量约为 16,000 词，approximately 意为“大约”，对应选项 B。",
+      "steps": [
+        "审题关键词与句法定位：定位至第二段第四句 '...found that their average vocabulary contained {{33}} 16,000 words.'，空格位于动词 contained 与数词 16,000 之间，需填副词修饰数量。",
+        "上下文逻辑分析：前句统计六十岁以上群体平均词汇量用 'over 21,000 words'，此处给出大学生平均词汇量的近似统计数值。",
+        "词义辨析与确定：备选副词中 approximately 意为“大约、近似地”，常用于修饰具体数字，符合统计报告表达，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "句子主语为 older adults，缺少谓语动词，且实验叙述用一般过去时；年长受试者在词义任务中比青中年表现更好，performed 意为“表现”，对应选项 J。",
+      "steps": [
+        "审题关键词与句法定位：定位至第二段第五句 'In another study, older adults, with an average age of 75, {{34}} better than participants in their youth or middle years on tasks...'，句中缺少谓语动词，且研究描述用一般过去时。",
+        "上下文逻辑分析：空格后接比较级副词 better than 及介词短语 on tasks，语义上指年长受试者在测试任务中“表现得更好”。",
+        "词义辨析与确定：备选动词过去式中 performed 意为“表现”，perform better on tasks 为地道搭配，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格位于情态动词 might 之后，需填动词原形；contrary to 提示语言能力随年龄衰退只是许多人的普遍设想，assume 意为“假定、认为”，对应选项 C。",
+      "steps": [
+        "审题关键词与句法定位：定位至第二段第六句 'Thus, language seems to be a skill that, contrary to what many might {{35}}, does not weaken with age.'，空格位于情态动词 might 之后，需填及物动词原形。",
+        "上下文逻辑分析：contrary to 表示“与……相反”，说明“语言随年龄衰退”只是很多人主观以为的想法。",
+        "词义辨析与确定：备选动词原形中 assume 意为“假定、臆断、认为”，what many might assume 意为“许多人可能以为的情况”，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "题干指出管理学专家认为工作与生活平衡并非简单地将时间平分给工作和个人生活，这与 B 段中纽约大学管理学副教授 Anat Lechner 的观点一致，对应选项 B。",
+      "steps": [
+        "审题关键词：题干核心信息为 management expert（管理学专家）、not as simple as（并非如此简单）及 equal amounts of time（等量时间分配）。",
+        "原文定位句：定位至 B 段第一、二句 'I'm going to put in eight hours' worth of work, and then I'm going to put in eight hours' worth of 'me time'... \"I don't think it's such a simple formula.\"'",
+        "同义替换与匹配：纽约大学管理学副教授 Anat Lechner 对应 management expert，八小时工作加八小时个人时间对应 equal amounts of time，not such a simple formula 与题干同义，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "题干指出研究发现工作中拥有更大灵活性的员工压力更小且更倾向留任，J 段明确提到管理重组赋予员工更大灵活性后压力减轻、离职率降低，对应选项 J。",
+      "steps": [
+        "审题关键词：题干核心信息为 greater flexibility at work（工作更大灵活性）、less stressed（压力更小）及 more likely to stay in their jobs（更可能留任）。",
+        "原文定位句：定位至 J 段第四至六句 '...giving workers greater flexibility... reported less stress and less burnout. They were less likely to quit their jobs...'",
+        "同义替换与匹配：原文 greater flexibility 与题干原词复现，less stress 对应 less stressed，less likely to quit their jobs 同义替换为 more likely to stay in their jobs，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "题干指出拒绝长时间工作的员工倾向于定期做出调整以实现工作与生活的平衡，这与 E 段中研究对象主动排除障碍、定期调整的描述相符，对应选项 E。",
+      "steps": [
+        "审题关键词：题干核心信息为 rejected working long hours（拒绝长时间工作）及 make regular adjustments（定期做出调整）。",
+        "原文定位句：定位至 E 段第一、二句 'Lupu and Ruiz-Castro looked at those who rejected the long hours... and regularly took steps to adjust the things standing in their way to work-life balance.'",
+        "同义替换与匹配：原文 rejected the long hours 与题干高度一致，regularly took steps to adjust 同义替换为 tended to make regular adjustments，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "题干指出谈论工作与生活平衡是生活优渥者的特权，而非勉强糊口者的关注点，L 段提及数百万人工作只为温饱且称该话题十分奢侈，对应选项 L。",
+      "steps": [
+        "审题关键词：题干核心信息为 a privilege reserved for the better-off（富足者的特权）及 barely make a living（勉强糊口）。",
+        "原文定位句：定位至 L 段第四、五句 'For millions of people, work is about being able to put food on the table. Talking about work-life balance \"is a very privileged conversation\", says Lechner.'",
+        "同义替换与匹配：原文 put food on the table 对应 barely make a living，a very privileged conversation 同义替换为 a privilege reserved for the better-off，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "题干强调了解自身情绪状态对于决定如何调整以改善工作生活平衡至关重要，这与 G 段末尾研究人员 Lupu 的原话完全对应，对应选项 G。",
+      "steps": [
+        "审题关键词：题干核心信息为 Knowing one's emotional state（了解情绪状态）、of utmost importance（至关重要）及 deciding what changes to make（决定做出何种改变）。",
+        "原文定位句：定位至 G 段第三句 '\"Awareness of your emotional state is essential in order to determine the changes you want to make in your work and in your life,\" says Lupu.'",
+        "同义替换与匹配：原文 Awareness of your emotional state 对应 Knowing one's emotional state，essential 同义替换为 of utmost importance，determine the changes 对应 deciding what changes to make，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "题干指出表示不愿加班的女性职场人士比例高于男性，D 段明确给出受访者中约 50% 的女性和 30% 的男性抵制长时间工作，对应选项 D。",
+      "steps": [
+        "审题关键词：题干核心信息为 More female professionals（更多女性职场人）、reluctant to work overtime（不愿加班）及 than their male counterparts（多于男性）。",
+        "原文定位句：定位至 D 段第一句 '...about 30% of the men and 50% of the women reported resisting working long hours.'",
+        "同义替换与匹配：原文 50% of the women 高于 30% of the men，resisting working long hours 同义替换为 reluctant to work overtime，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "题干指出若缺乏组织环境支持，个人为维持工作生活平衡所做的任何努力都将徒劳，这与 K 段末句关于个人努力会白费的论述一致，对应选项 K。",
+      "steps": [
+        "审题关键词：题干核心信息为 Without organisational support（缺乏组织支持）及 any personal effort... will be unsuccessful（任何个人努力都将失败）。",
+        "原文定位句：定位至 K 段第四句 'If your workplace isn't an environment where work-life balance is possible in the first place, any effort you attempt to make toward it on a personal level will be in vain.'",
+        "同义替换与匹配：原文 workplace isn't an environment where... is possible 对应 Without organisational support，in vain 同义替换为 unsuccessful，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "题干指出如何实现工作与生活平衡长期以来一直是职场讨论的核心话题，A 段首两句提到对该状态的追求多年来主导了职业讨论，对应选项 A。",
+      "steps": [
+        "审题关键词：题干核心信息为 how to achieve work-life balance（如何实现工作生活平衡）、long been（长期以来）及 main subject of discussion（主要讨论话题）。",
+        "原文定位句：定位至 A 段第二句 'The quest to attain this mysterious state has dominated discussion around careers for years—especially for working parents.'",
+        "同义替换与匹配：原文 quest to attain 对应 how to achieve，for years 对应 long been，dominated discussion around careers 同义替换为 main subject of discussion among workers，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "题干指出如果脑海中仍想着工作上的事情，在家也无法真正获得情绪上的愉悦，这与 H 段中人回家心未归导致居家时光不愉快的分析一致，对应选项 H。",
+      "steps": [
+        "审题关键词：题干核心信息为 not actually experience emotional wellbeing at home（在家无法体验情绪愉悦）及 remain occupied with what happened at work（脑中仍想着工作）。",
+        "原文定位句：定位至 H 段第三、四句 '...the time you actually spend at home may not be enjoyable. \"We come home and even though physically we are there, mentally we still may be processing things that happened at work...\"'",
+        "同义替换与匹配：原文 time... at home may not be enjoyable 对应 not experience emotional wellbeing at home，mentally... processing things that happened at work 对应 occupied with what happened at work，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "题干指出部分研究者建议不应将工作与生活平衡视为达成的目标，而应看作需及时调整的过程，这与 C 段第二、三句的观点完全吻合，对应选项 C。",
+      "steps": [
+        "审题关键词：题干核心信息为 Some researchers suggest（部分研究者建议）、not a goal to achieve（不是要达成的目标）及 a process... adjusted promptly（需及时调整的过程）。",
+        "原文定位句：定位至 C 段第二、三句 'Some researchers are now encouraging us to stop thinking about work-life balance as an achievement that you either hit or don't. Instead, they suggest it may be more of a lifelong process... that requires self-awareness and timely adjustments.'",
+        "同义替换与匹配：原文 stop thinking about... as an achievement 对应 not a goal to achieve，lifelong process... timely adjustments 同义替换为 a process... adjusted promptly，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "第一段指出削弱人与自然的联系对人类有害，继续扩张水泥森林而非真森林是短视之举，即削弱人与自然的联系是不明智的，对应选项 C。",
+      "steps": [
+        "审题关键词：题干询问第一段作者想要强调的核心观点（emphasise in the first paragraph）。",
+        "原文定位句：定位至第一段第一、三句 'The weakening of the human connection to nature might be good for economic growth but is bad for people.' 以及 'Continuing to grow concrete forests rather than real ones is shortsighted.'",
+        "同义替换与排除：原文 bad for people 与 shortsighted（短视的）同义替换为 unwise（不明智的），强调削弱人与自然的联系并不可取，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：2020年仅是人造物重量超过生物总量的节点，非整个人类历史的转折点。",
+        "B": "无中生有：首段只说削弱自然联系或许利于经济增长，并未否定经济增长的长期益处。",
+        "C": "正确：首段明确指出削弱人与自然的联系对人有害，且一味扩张水泥森林十分短视。",
+        "D": "偷换概念：文中仅指出人造材料总重量已超地球生物，未称使用人造材料本身有害人类。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第二段指出自然世界的奇妙与美好正从流行文化中悄然流逝，研究者发现流行歌曲中与自然相关的词汇大幅减少，说明流行文化正日益脱离自然，对应选项 A。",
+      "steps": [
+        "审题关键词：题干询问研究者关于流行文化发现了什么（researchers find about popular culture）。",
+        "原文定位句：定位至第二段第一、二句 'Yet slipping from popular culture is the wonder and beauty of the natural world. For every three nature-related words in hit songs of the 1950s, researchers found, there was only slightly more than one 50 years later.'",
+        "同义替换与排除：自然之美正从流行文化中流逝、热门歌曲中自然词汇锐减，同义替换为 increasingly detached from the natural world（日益脱离自然世界），故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：流行歌曲中自然相关词汇大幅减少，表明流行文化正日益疏离自然世界。",
+        "B": "以偏概全：文中仅提到儿童能说出更多游戏角色名而非物种名，未称流行文化充斥游戏角色。",
+        "C": "无中生有：第二段仅提及青少年将参加自然历史测试，并未讨论流行文化对青少年的吸引力。",
+        "D": "曲解文意：提及20世纪50年代流行歌曲是为了对比自然词汇减少，而非强调其影响至今。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第三段指出应对这一社会通病的方法是通过“种植权”法案，让人们把未充分利用的公共空间改造成果蔬园，从而重新与土壤和自然建立联系，对应选项 B。",
+      "steps": [
+        "审题关键词：题干询问作者建议人们采取什么做法（author propose people do）。",
+        "原文定位句：定位至第三段第一、二句 '...pass a \"right to grow\" law, allowing anyone to turn underused public spaces into vegetable and fruit gardens. The idea is for people to get back in touch with the soil—while producing food sustainably.'",
+        "同义替换与排除：原文 pass a 'right to grow' law 与 get back in touch with the soil（结合全文主题）同义替换为 Reconnect with nature through the right to grow，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "本末倒置：可持续生产食物只是种植过程中的附带理念，核心目的是让人重新亲近自然。",
+        "B": "正确：作者建议通过“种植权”法案利用闲置公共空间种果蔬，让人们重新连接自然。",
+        "C": "曲解文意：文中建议议会立法解决人与自然疏离这一“社会病”，而非支持议会抗击疾病。",
+        "D": "扩大范围：原文特指利用“未充分利用的公共空间”，而非将所有公共空间都种满果蔬。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第四段追溯蔬菜种植的悠久传统，既提及1649年英格兰居民种菜应对食物短缺，又提到纽约及社交媒体博主种绿改善城市荒地与丑陋角落，对应选项 C。",
+      "steps": [
+        "审题关键词：题干询问从文中能了解到关于蔬菜种植的什么信息（learn from the passage about vegetable planting）。",
+        "原文定位句：定位至第四段第二、三句 '...responded to high prices and food shortages by cultivating vegetables...' 以及 '...turn vacant plots of land green... in a war on ugly spots in cities.'",
+        "同义替换与排除：应对食物短缺对应 increase food supply，绿化空地与改善城市丑陋角落对应 improve urban landscape，悠久传统对应 has long been used，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：1649年英格兰南部的种菜事件只是文中举出的历史例证，并非全球种植的开端。",
+        "B": "与原文相反：社交媒体园艺博主实际上是在无视美国当地法规进行都市绿化种植。",
+        "C": "正确：文中既提到种菜应对食物短缺，又提到美化城市空地，兼具增产与改善景观作用。",
+        "D": "过度推断：文中仅提到美国社交媒体博主复兴了撒种球做法，未提及在全球范围内普及。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第五段除阐述公共果蔬园提供营养与连接食物来源等实用功能外，明确指出它们能美化环境、兼顾实用与美观并有助于增强社区归属感，对应选项 D。",
+      "steps": [
+        "审题关键词：题干询问公共果蔬园除了实用功能外还能发挥什么作用（apart from their practical functions）。",
+        "原文定位句：定位至第五段第二句 'They can make unlovely spaces lovely, and marry use and beauty as well as help promote a sense of community.'",
+        "同义替换与排除：原文 help promote a sense of community（促进社区意识/归属感）同义替换为 Enhance people's community spirit，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：末段提到植物能抵御物种减少和气候变化，但未提及果蔬园能提高环保意识。",
+        "B": "偷换概念：原文说植物是抵御物种丧失的第一道防线，并非指果蔬园能增加植物多样性。",
+        "C": "偷换概念：文中明确指植物抵御的是物种丧失与气候变化，而非泛指所有自然灾害。",
+        "D": "正确：第五段明确指出公共果蔬园除实用价值外，还有助于增进人们的社区归属感。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "第二段用具体数据指出，1970年美国女性工程专业学生占比不足1%，到1979年升至9%，可见20世纪70年代女性工程师数量显著增长，对应选项 B。",
+      "steps": [
+        "审题关键词：题干询问文章关于美国工程行业的描述（engineering profession in the United States）。",
+        "原文定位句：定位至第二段第一、二句 'In 1970, the percentage of women majoring in engineering was less than 1%. In 1979, that number was 9%.'",
+        "同义替换与排除：1970 至 1979 年女性占比从不足 1% 跃升至 9%，同义替换为 witnessed a significant increase in women engineers in the 1970s，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文中1979年体现的是女性工程专业人数比例变化，而非对女性态度的转变。",
+        "B": "正确：20世纪70年代美国工程专业女性占比从不足1%增至9%，实现了显著增长。",
+        "C": "与原文相反：首段指出工程界长期由男性主导，且2000年以来女性占比基本停滞在21%。",
+        "D": "曲解文意：文中仅称今天女性工程专业占比21%且2000年起基本未变，非该年人数最多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第四段受访者坦言，面对不被重视以及晋升加薪不如资历更浅男性的负面信息，她面临的最大挑战是继续相信自己，即在受挫与不公中不失自信，对应选项 D。",
+      "steps": [
+        "审题关键词：题干询问一位受访者表示自己面临的最大挑战是什么（one survey taker say was her greatest challenge）。",
+        "原文定位句：定位至第四段第一句 '\"The greatest challenge for me was continuing to believe in myself, when all the messages I was getting were that I would never be taken seriously or promoted or given raises at the same rate as men...\"'",
+        "同义替换与排除：原文 continuing to believe in myself 对应 Not to lose self-confidence，不被重视及晋升加薪不公对应 constantly discouraged or unfairly treated，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "曲解文意：她提及男性资历不如自己是为了反衬待遇不公，并非烦恼自己产生优越感。",
+        "B": "偷换概念：原文是她自己得不到重视，而非她要学会不去认真对待周围传来的消息。",
+        "C": "与原文相反：她根本无法获得与男性同等的晋升与加薪机会，并非在获益后看重资历。",
+        "D": "正确：面对不被重视和晋升加薪不公的打击，继续保持自信正是她最大的挑战。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第六段两位土木工程师提到，被称为“女工程师”让她们不断被提醒自己并非真正属于这里，在很多层面上从未真正融入群体，即常感到被排斥在外，对应选项 B。",
+      "steps": [
+        "审题关键词：题干询问根据两位土木工程师的说法，女性工程师经常有什么感受（two civil engineers）。",
+        "原文定位句：定位至第六段第三、四句 'We are constantly reminded that we don't truly belong.' 以及 'On many levels, you're never quite one of the groups.'",
+        "同义替换与排除：原文 don't truly belong 与 never quite one of the groups 同义替换为 Excluded from the group（被排除在群体之外），故选 B。"
+      ],
+      "optionNotes": {
+        "A": "曲解文意：原文说在很多层面上不算群体一员，而非指女性在多方面不具备任职资格。",
+        "B": "正确：两位土木工程师均表示自己仿佛并非真正属于行业群体，常有被排斥在外的感受。",
+        "C": "张冠李戴：需要加倍努力工作是第五段化工工程师的感受，并非第六段土木工程师所言。",
+        "D": "过度推断：文中强调的是因性别标签产生的疏离与非归属感，未直接提及遭男同事轻视。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第八段第二句明确指出，如今年轻女性工程师更受认可，主要原因仅仅是从事该行业的女性人数变多了，即女性工程师数量的增加，对应选项 D。",
+      "steps": [
+        "审题关键词：题干询问如今是什么让年轻女性工程师更受接纳（makes young women engineers more accepted nowadays）。",
+        "原文定位句：定位至第八段第二句 'Young women engineers are more accepted mostly because there are just more of them.'",
+        "同义替换与排除：原文 mostly because there are just more of them（主要是因为人数变多了）直接对应 The increase in their number，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：前段提到年轻女工程师生子前曾处平等地位，但这并非如今更受认可的原因。",
+        "B": "与原文相反：第七段指出女性工程师在生育后往往难以平衡工作与家庭，而非擅长平衡。",
+        "C": "无中生有：第八段未提及年轻女性工程师在工作或家庭责任方面发生改变使其更受认可。",
+        "D": "正确：第八段明确说明年轻女性工程师如今更受接纳主要是因为她们的数量增多了。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "第九段指出许多女性工程师赞扬所选职业的优势，一位机械工程师表示看到自己工作成果令人很有成就感，由此可见她们为自己选择的职业深感自豪，对应选项 A。",
+      "steps": [
+        "审题关键词：题干询问从一位机械工程师的话中能得出关于许多女工程师的什么结论（statement of a mechanical engineer）。",
+        "原文定位句：定位至第九段第一、四句 'Many women engineers hailed the benefits of their chosen career.' 以及 'It is also satisfying to see the effects of what you have done.'",
+        "同义替换与排除：赞扬所选职业的优势以及看到工作成果感到满足，体现出她们对所选职业深感自豪（take great pride in their chosen career），故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：女性工程师称赞该职业优势并因看到工作成果而满足，体现了对职业的自豪感。",
+        "B": "偷换概念：原文指工程学位赋予她们做几乎任何事的职业灵活性，而非自身性格灵活获益。",
+        "C": "张冠李戴：“最好的学位”是制造项目经理的评价，且“best degree”指学位而非程度。",
+        "D": "曲解文意：原文说工程学位能提供几乎做任何事的灵活性，并非她们已证明自己无所不能。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

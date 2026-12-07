@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2025-06-1",
+  "contentHash": "f3cd0b2fe47b7096",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻开头明确指出，7岁的塔里克在玉米棒上涂抹了一些黄油，虽然玉米本身就好吃，但黄油让它味道变得更好，对应选项 A。",
+      "steps": [
+        "审题关键词：定位 Tariq、make corn taste better，关注让玉米味道更好的具体做法。",
+        "原文定位句：「Everything changed for 7-year-old Tariq when he slapped some butter on an ear of corn.」及「butter made it better.」",
+        "同义替换/排除依据：原文 slapped some butter on it 与选项 A 原词复现，其余选项均属偷换概念或无中生有，故排除。"
+      ],
+      "optionNotes": {
+        "A": "正确：与原文在玉米上抹黄油让它味道变得更好完全一致。",
+        "B": "偷换概念：原文仅称玉米为全球提供营养，并非通过提升营养改善口味。",
+        "C": "偷换概念：南达科他州是玉米主产地并邀请他，并非他在该州种植玉米。",
+        "D": "无中生有：原文仅提玉米是他最爱的蔬菜，未提及用植物油烹饪玉米。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻后半段明确说明，塔里克和他的家人受邀前往南达科他州，目的是参加在该州玉米宫举行的荣誉仪式，对应选项 B。",
+      "steps": [
+        "审题关键词：定位 Why、Tariq and his family、invited to South Dakota，听取受邀前往该州的目的。",
+        "原文定位句：「Tariq and his family were invited to South Dakota to attend the honorary ceremony at the state's Corn Palace.」",
+        "同义替换/排除依据：原文 to attend the honorary ceremony 与选项 B 原词复现，排除涉及游客介绍、经验分享及展示玉米的干扰项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：官员想借机突出旅游业和农业，并非让他们向游客介绍玉米。",
+        "B": "正确：原文明确指出他们受邀前往该州参加荣誉仪式，与选项高度一致。",
+        "C": "无中生有：新闻通篇未提及他们与其他玉米种植者分享经验的内容。",
+        "D": "偷换概念：玉米宫是举办荣誉仪式的地点，并非去那里展示自家玉米。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻稿提到调查证据显示，两名23岁嫌疑人使用一把邮政钥匙在多个场合实施了邮件盗窃行为，对应选项 A。",
+      "steps": [
+        "审题关键词：定位 Jordan Jax and Tarod Goodman、news release，关注新闻稿披露的二人违法行为。",
+        "原文定位句：「the pair stole mail on multiple occasions using a postal key, according to a news release.」",
+        "同义替换/排除依据：原文 stole mail on multiple occasions 同义替换为选项 A 的 Stole mail several times，排除伪造钥匙、袭击邮递员和破坏邮筒。"
+      ],
+      "optionNotes": {
+        "A": "正确：stole mail on multiple occasions 同义替换为多次盗窃邮件。",
+        "B": "偷换概念：原文称二人非法持有被盗的邮政钥匙，而非非法伪造钥匙。",
+        "C": "无中生有：新闻仅报道二人盗窃邮筒内的邮件，未提及袭击邮递员。",
+        "D": "偷换概念：二人是用盗来的钥匙打开邮筒，并未破坏多个邮政信箱。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻结尾交代两人因盗窃邮件最高面临5年监禁，因持有邮政钥匙最高面临10年监禁，两项合计最高可达15年，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 Jordan Jax and Tarod Goodman、face，注意听取两项罪名对应的刑期并做简单加总。",
+        "原文定位句：「face up to five years in federal prison in the mail thefts and up to ten years for possession of the postal key.」",
+        "同义替换/排除依据：两项罪名最高刑期 5 年加 10 年合计 15 年，对应选项 D；同时排除混淆年龄数字 23 及曲解 possession 词义的干扰项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文明确给出两项罪名的有期徒刑上限，未提及终身监禁。",
+        "B": "偷换概念：原文的 possession 指持有邮政钥匙，并非没收其全部财产。",
+        "C": "偷换概念：23 是两名嫌疑人的年龄，并非面临 23 年苦役刑罚。",
+        "D": "正确：盗窃邮件最高判 5 年加持有钥匙最高判 10 年，合计最高 15 年。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻中段直接指出，服装行业近期遭到抨击，原因是其制造了浪费问题并引发了严重的环境后果，对应选项 C。",
+      "steps": [
+        "审题关键词：定位 clothing industry、come under attack，聚焦服装业受到批评的直接原因。",
+        "原文定位句：「the clothing industry has come under attack for creating a waste problem with serious environmental consequences.」",
+        "同义替换/排除依据：原文 creating a waste problem with serious environmental consequences 同义替换为选项 C，排除无中生有与曲解回收条件的选项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未指责服装行业逃避政府监管或误导广大消费者。",
+        "B": "偷换概念：原文指缺乏经济可行的回收方案，并非服装业故意无视。",
+        "C": "正确：原文指出其制造浪费并带来严重环境后果，与选项完全对应。",
+        "D": "无中生有：原文称其大量生产低质服装，未称仅极少数人买得起。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻明确说明，研究人员提出可持续处理余料、征收生产税等政策，旨在激励制造商和消费者增强减少浪费的意识，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 researchers、put forth、production tax，重点捕捉提出相关政策的目的状语。",
+        "原文定位句：「to production tax to incentivize both manufacturers and consumers to be more waste conscious.」",
+        "同义替换/排除依据：原文 incentivize both manufacturers and consumers to be more waste conscious 同义对应选项 D 的督促双方减少浪费。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及征收生产税是为了削减消费者购买优质服装的费用。",
+        "B": "过度推断：可持续是首句探讨的总议题，该政策的直接目标是增强减废意识。",
+        "C": "偷换概念：政策意在提高双方减废意识，而非让制造商更迎合消费者。",
+        "D": "正确：激励制造商和消费者增强减废意识与督促双方减少浪费同义对应。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻指出，为制定有效政策遏制服装业对环境的危害，首先要识别供应链中的问题根源，之后各方才能据此采取行动，对应选项 B。",
+      "steps": [
+        "审题关键词：定位 done first、eliminate the harm、clothing industry，留意表先后顺序的逻辑衔接。",
+        "原文定位句：「to curb the environmental impact of the clothing industry, it is important to identify the source of the problem in the supply chain.」",
+        "同义替换/排除依据：后句用 then 引出后续举措，说明先做的是 identify the source of the problem，与选项 B 原词复现。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是认识对环境的影响，且属于查明源头之后的举措。",
+        "B": "正确：原文指出须先识别供应链中的问题根源，与选项表述完全吻合。",
+        "C": "偷换概念：原文主张创建新商业模式管理浪费，未要求首先抛弃现有模式。",
+        "D": "无中生有：原文仅提监管机构参与其中，未要求首先建立强力监管机构。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "对话开头女士抱怨这座城市的高峰时段快把她逼疯了，并表示虽然无法消除高峰期但至少应让它更易忍受，对应选项 A。",
+      "steps": [
+        "审题关键词：定位 woman complaining、Why，聚焦对话开篇女士烦躁的原因。",
+        "原文定位句：「Rush hour in this city is killing me.」及「it could be made more tolerable, don't you think?」",
+        "同义替换/排除依据：is killing me 与希望 made more tolerable 共同体现当前高峰交通令人无法忍受，对应选项 A 的 intolerable。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士直言高峰期折磨人且希望变得更可忍受，即目前难以忍受。",
+        "B": "偷换概念：女士说消除高峰期不可能，但抱怨重点在于体验极差而非避不开。",
+        "C": "过度推断：女士认为政府可以帮忙改善，并未直接指责当地政府效率低下。",
+        "D": "偷换概念：提及城市规模大的是男士的反问，并非女士抱怨的核心原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "针对如何改善高峰通勤体验，女士举例建议给城市地铁系统安装空调，因为夏天地铁里闷热得几乎无法呼吸，对应选项 C。",
+      "steps": [
+        "审题关键词：定位 woman suggest doing，注意女士在男士追问如何改善时提出的具体建议。",
+        "原文定位句：「Well, for example, the subway system could have air conditioning.」",
+        "同义替换/排除依据：原文 subway system could have air conditioning 同义对应选项 C 的 Air conditioning the city's subway，排除男士随后的补充观点。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：投资带空调的新列车是男士附和的看法，非女士最初提出的建议。",
+        "B": "无中生有：整段对话均未提及增加城市公交线路数量的相关建议。",
+        "C": "正确：女士明确提议给城市地铁系统安装空调，与选项表述高度一致。",
+        "D": "偏离核心：女士提及其他城市装空调仅作论据，核心建议仍是给地铁装空调。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士庆幸自己改坐公交通勤，并提到36路公交从家直达办公室，全程30分钟且无需换乘，即半小时车程，对应选项 C。",
+      "steps": [
+        "审题关键词：定位 learn about the man，捕捉男士谈论自身日常通勤方式的细节。",
+        "原文定位句：「Bus No. 36 goes straight from my house to the office. It's a 30-minute ride」",
+        "同义替换/排除依据：原文 30-minute ride 同义替换为选项 C 的 half-hour bus ride，且排除将女士想法张冠李戴到男士身上的 D 项。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：男士庆幸自己坐公交而非挤地铁，未受地铁高峰拥挤之苦。",
+        "B": "无中生有：男士虽觉通勤方便，但并未说明自己住得离工作地点非常近。",
+        "C": "正确：原文 30 分钟直达办公室的公交车程与半小时公交上班同义对应。",
+        "D": "张冠李戴：考虑搬到离办公室更近的地方是女士的想法，并非男士。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "对话结尾男士提起自己认识一位很棒的房产中介，女士随即询问男士能否把这位中介的电话号码发给她，对应选项 B。",
+      "steps": [
+        "审题关键词：定位 woman ask the man to do、end of the conversation，锁定对话末尾的请求句。",
+        "原文定位句：「Well, I know a great housing agent.」及「Hmm, could you send me his number, please?」",
+        "同义替换/排除依据：his number 指代前文 housing agent 的电话号码，直接对应选项 B，其余三项均曲解了对话结尾两人的分工。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：女士是想找房产中介看房，而非请男士直接推荐公司附近的房子。",
+        "B": "正确：女士直接请求男士发送那位房产中介的电话号码，与原文一致。",
+        "C": "偷换概念：男士让女士向中介说明需求，而非女士让男士告诉她找什么房。",
+        "D": "偷换概念：男士只是相信中介能找到好房，并非女士要求男士负责担保。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "对话开头女士关切地询问约翰尼是否还好，男士直接告诉她约翰尼刚做了整形手术以处理脸上的疤痕，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 man say about Johnny，关注男士开篇向女士透露的核心消息。",
+        "原文定位句：「He had some plastic surgery done.」",
+        "同义替换/排除依据：选项 D 与原文原句完全一致；排除把女士回忆错安给男士的 A 项以及偷换手术类型的 B 项。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：提到从小学起就记得他脸上有疤的是女士，并非男士的说法。",
+        "B": "偷换概念：原文明确说的是整形手术，并非心脏手术，也未提几天前。",
+        "C": "无中生有：对话未提及约翰尼在学校时常常面带愁容的情况。",
+        "D": "正确：男士直接告知女士约翰尼做了整形手术，与选项原词原句复现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "当男士说约翰尼把疤痕修理好了时，女士立刻反问并质疑疤痕怎么能用修理一词来形容，显得十分困惑，对应选项 B。",
+      "steps": [
+        "审题关键词：定位 woman find puzzling，留意对话中女士提出质疑和反问的回合。",
+        "原文定位句：「Fixed? What do you mean? You can't fix a scar.」",
+        "同义替换/排除依据：女士连发两问并指出疤痕无法修理，说明她困惑的是男士使用 fixed 一词的表达方式，对应选项 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话并未体现男士对约翰尼深表同情，女士也未对此困惑。",
+        "B": "正确：女士反问并表示疤痕没法修理，对男士用 fixed 一词感到费解。",
+        "C": "偷换概念：原文 cover it 指手术遮盖疤痕，并非男士隐瞒事实真相。",
+        "D": "无中生有：回忆小学经历的是女士本人，并非对男士童年记忆感到困惑。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男士认为约翰尼的疤痕并不难看，反而觉得这道疤痕增添了他的个性，仿佛赋予了他某种独特的气质，对应选项 C。",
+      "steps": [
+        "审题关键词：定位 man think of Johnny's scar，捕捉男士对这道疤痕的正面评价。",
+        "原文定位句：「In fact, I thought it added character… like it gave him a certain uniqueness.」",
+        "同义替换/排除依据：原文 gave him a certain uniqueness 与选项 C 原词复现，排除无中生有的聪明、阳刚及曲解缺陷词义的选项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：男士说疤痕增添了个性，但并未表示让他显得格外机敏聪明。",
+        "B": "无中生有：对话中未提及这道疤痕让约翰尼看起来更有男子气概。",
+        "C": "正确：男士直言疤痕赋予他某种独特性，与选项表述几乎完全一致。",
+        "D": "偷换概念：男士仅称别的身体缺陷可能难看，未说此疤弥补了身体缺陷。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "得知是女友要求约翰尼整容后，女士批评她肤浅自私且配不上他，男士也表示赞同，两人持明显批评态度，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 speakers' attitude、Johnny's girlfriend，关注结尾处二人对女友的评价性形容词。",
+        "原文定位句：「That's so superficial and selfish of her.」及「You are right.」",
+        "同义替换/排除依据：superficial、selfish 以及 does not deserve 均体现鲜明的否定与谴责，双方态度一致偏批评，对应选项 D 的 Critical。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：二人直言女友肤浅自私且配不上他，绝非开明宽容的态度。",
+        "B": "程度过重：二人仅在私下批评其做法自私，尚未上升到充满敌意的程度。",
+        "C": "与原文相反：二人对此事反应强烈并明确表态谴责，并非漠不关心。",
+        "D": "正确：女士斥其肤浅自私且男士附和，充分体现二人的批评态度。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "短文明确指出，研究人员并不认为语言是被人类发明出来的，相反，他们认为语言是逐步进化而成的，对应选项 B。",
+      "steps": [
+        "审题关键词：定位 language come into being、researchers，关注研究者对语言起源方式的判断。",
+        "原文定位句：「Researchers don't think language was invented; instead, they think it evolved.」",
+        "同义替换/排除依据：原文动词 evolved 转换为选项 B 中的名词 Through evolution，同时直接排除被原文否定的 invention。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：短文未提及语言是通过深思熟虑或反复商议而诞生的。",
+        "B": "正确：原文指出研究者认为语言是进化而来，evolved 对应 evolution。",
+        "C": "与原文相反：原文明确否定语言是被发明出来的，此项与原文矛盾。",
+        "D": "无中生有：短文讨论声音模仿与手势演化，未提及语言源于人类协作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "短文介绍第一种理论时指出，语言起源于人类发出不同声音，主要是模仿动物叫声、自然声等周围事物的声音，对应选项 A。",
+      "steps": [
+        "审题关键词：定位 language start、first theory，锁定介绍第一种语言起源理论的首句。",
+        "原文定位句：「language started with people making different sounds, mostly imitating the things around them」",
+        "同义替换/排除依据：原文 imitating the things around them 结合后文列举的声音，对应选项 A 的 imitating sounds around them。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出第一种理论认为语言始于模仿周围声音，与选项吻合。",
+        "B": "以偏概全：动物叫声仅为举例之一，且原文强调模仿声音而非与动物互动。",
+        "C": "偷换概念：用手势指向周围事物属于第二种理论的内容，非第一种理论。",
+        "D": "偷换概念：原文称后来人们将词语连成句子，并非最初就把声音串起来。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "短文结尾解释，较新的理论认为人类从手势转向发声的原因在于，大声说话能让人们与看不见的对象进行交流，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 Why、switch from gesturing to making sounds、more recent theory，留意末句的原因解释。",
+        "原文定位句：「talking out loud lets you communicate with someone even when you can't see them.」",
+        "同义替换/排除依据：原文 lets you communicate with someone even when you can't see them 同义替换为选项 D，其余三项原文均未提及。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：短文未提及发声交流可以解放双手去从事其他活动。",
+        "B": "无中生有：短文未将发声与手语的难易程度进行直接对比。",
+        "C": "无中生有：短文未提及发声能让人更清晰明确地表达个人想法。",
+        "D": "正确：原文明确指出大声说话可与看不见的人交流，与选项高度一致。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "短文指出新研究发现，人们普遍认为炫耀社会地位的人更在意让自己获利而非帮助他人，也就是有些自私，对应选项 C。",
+      "steps": [
+        "审题关键词：定位 shows off their social status、new research，注意转折词 But 之后的新研究结论。",
+        "原文定位句：「people believe someone who shows off their social status cares more about benefiting themselves than helping others.」",
+        "同义替换/排除依据：原文 cares more about benefiting themselves than helping others 概括为选项 C 的 Somewhat selfish，排除属于以往研究的 A、D 两项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：自律是以往研究对显得富有者的印象，非新研究对炫耀者的评价。",
+        "B": "无中生有：短文并未提到人们认为炫耀社会地位的人显得相当自信。",
+        "C": "正确：新研究指人们认为炫耀者更看重利己而非助人，即有些自私。",
+        "D": "偷换概念：更聪明属于前文以往研究的结论，而非新研究的发现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "短文中的实验表明，虽然合作场景下人们回避炫富者，但在寻找有竞争力的团队成员时，参与者更倾向选择他们，对应选项 A。",
+      "steps": [
+        "审题关键词：定位 When、more likely to choose、signaled their wealth or status，注意实验结果中的转折对比。",
+        "原文定位句：「participants were more likely to choose that person when they're looking for a competitive team member.」",
+        "同义替换/排除依据：原文 looking for a competitive team member 同义对应选项 A，而 B、C、D 均指向合作或互助场景，与原文相反。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确指出寻找有竞争力的团队成员时更可能选择此类人。",
+        "B": "与原文相反：寻找合作型成员时，参与者反而不太愿意选择炫耀财富者。",
+        "C": "与原文相反：合作至关重要时谦逊才是关键，不会优先选炫耀地位者。",
+        "D": "与原文相反：人们认为此类人更重利己而非助人，不会在求助时选他们。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "短文提到社交媒体时代人们能轻易向大量受众展示财富与地位，但随即用转折提醒人们必须考虑由此带来的后果，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 should people do、sharing their wealth and status online，捕捉社交媒体语境下的建议句。",
+        "原文定位句：「People can easily share their wealth and status to large audiences, but they need to consider the consequences.」",
+        "同义替换/排除依据：原文 need to consider the consequences 与选项 D 原词复现，其余三项均偏离该转折句的核心建议。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说晒奢侈品可能有助于震慑对手，并未要求避免吓跑对手。",
+        "B": "偷换概念：原文建议按社交目标调整展示方式，非网上分享时的直接提醒。",
+        "C": "偷换概念：原文仅称晒奢华消费可能利于说服他人，未要求采取说服策略。",
+        "D": "正确：原文用转折明确指出人们在网上分享财富与地位时需考虑后果。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "短文开头介绍，在迄今发现的最古老洞穴壁画中，有些距今长达四万年，而且画中动物的图像数量比人类多，对应选项 B。",
+      "steps": [
+        "审题关键词：定位 oldest cave paintings，听取开篇关于最古老洞穴壁画内容的描述。",
+        "原文定位句：「Of the oldest cave paintings discovered, some are up to 40,000 years old, and there are more images of animals than humans.」",
+        "同义替换/排除依据：原文 more images of animals than humans 与选项 B 原词复现，排除张冠李戴和与原文主旨相反的干扰项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：人类捕捉圈养动物是后文发展阶段，并非最古老壁画呈现的内容。",
+        "B": "正确：原文明确指出最古老洞穴壁画中动物图像比人类图像更多。",
+        "C": "无中生有：短文提到建筑是在古埃及部分，壁画中未对比建筑与动物数量。",
+        "D": "与原文相反：壁画中大量动物图像恰恰印证了人类自古对动物的着迷。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "短文提到人类开始捕捉圈养动物后，最早已知的动物收藏均由王室持有，且当时并不面向公众开放，对应选项 C。",
+      "steps": [
+        "审题关键词：定位 first-known collections of animals，锁定介绍最早动物收藏归属与性质的句子。",
+        "原文定位句：「The first-known collections were held by royalty and were not open to the public.」",
+        "同义替换/排除依据：原文 held by royalty 同义替换为选项 C 的 kept by royalty，其余三项均与原文事实直接相反。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文明确指出最早已知的动物收藏并不对公众开放。",
+        "B": "与原文相反：原文举例埃及遗迹中的大象并非本地物种，并非主要为本地动物。",
+        "C": "正确：原文 held by royalty 同义替换为由王室饲养收藏，完全契合。",
+        "D": "与原文相反：原文称动物遗骸显示严重受伤的迹象，并非几乎没有受伤。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "短文指出目前尚不清楚埃及女王建造这座动物园的确切原因，但推测其目的可能是为了炫耀自己的财富与权力，对应选项 D。",
+      "steps": [
+        "审题关键词：定位 might be the reason、Egyptian Queen created the zoo，关注推测建园动机的情态动词句。",
+        "原文定位句：「It's unclear why the Queen built the zoo, but it might have been to show off her wealth and power.」",
+        "同义替换/排除依据：原文 show off her wealth and power 中 wealth 同义替换为选项 D 的 riches，其余三项均非文中提到的可能原因。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：该园虽可能最早向公众开放，但原文未说建园是为方便近距离看动物。",
+        "B": "偷换概念：动物确从邦特带回，但原文未把向埃及人介绍动物列为建园动机。",
+        "C": "无中生有：短文完全没有提及埃及女王建动物园是为了保护濒危动物。",
+        "D": "正确：原文炫耀财富与权力与选项 show off her riches and power 同义对应。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "短文在列举世界各地早期动物园时提到，英格兰国王亨利一世大约在1110年建立动物收藏作为王室庄园的一部分，对应选项 A。",
+      "steps": [
+        "审题关键词：定位 King Henry I's collection of animals in England，锁定短文结尾关于英格兰早期动物收藏的叙述。",
+        "原文定位句：「In England, King Henry I set up a collection of animals in about 1110 as part of the royal estate.」",
+        "同义替换/排除依据：原文 as part of the royal estate 与选项 A 原词复现，排除无中生有的 B、C 两项及张冠李戴的 D 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确指出亨利一世的动物收藏属于王室庄园的一部分。",
+        "B": "无中生有：原文仅提及收藏包含狮虎，并未称其为野生动物庇护所。",
+        "C": "无中生有：短文未评价该动物收藏是王国中设施最完善的动物园。",
+        "D": "张冠李戴：首个面向公众的动物展览可能是古埃及女王所建，非亨利一世。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格与形容词strategic并列修饰行为名词，结合语境表示成人身上复杂且具策略性的自我展示行为，形容词complex最贴合语义，对应选项 D",
+      "steps": [
+        "审题关键词：第26空位于the kinds of之后、and strategic self-presentation behaviour之前，与strategic并列修饰名词。",
+        "原文定位句：定位r-a-p1-s2中'the kinds of ... and strategic self-presentation behaviour we see in adults'，需填入描述行为特征的形容词。",
+        "同义替换/排除依据：complex（复杂的）与strategic（策略性的）语义并列契合成人社交行为特点，排除solemn（庄严的）等无关形容词。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于过去分词known之前需填副词，结合句意指新研究发现该行为出现的年龄比以往已知的更小，副词previously符合语境，对应选项 G",
+      "steps": [
+        "审题关键词：第27空位于比较连词than之后、过去分词known之前，需填入副词修饰known。",
+        "原文定位句：定位r-a-p1-s2中'appear at a much younger age than ... known'，表达新旧认知时间上的对比。",
+        "同义替换/排除依据：previously（先前地、以往地）与known搭配表示比以往所知的年龄更小，排除suddenly（突然地）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格位于want to be之后构成被动语态，结合句意指孩子和成年人一样希望得到仰慕之人的接纳认可，accepted最恰当，对应选项 A",
+      "steps": [
+        "审题关键词：第28空位于want to be之后、by those they admire之前，需填入及物动词的过去分词构成被动语态。",
+        "原文定位句：定位r-a-p2-s2中'Like grown-ups, kids want to be ... by those they admire.'，描述孩子在社交中的心理诉求。",
+        "同义替换/排除依据：accepted（被接受、被认可）符合人际交往中渴望获得仰慕者认同的语境，排除selected（被挑选）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格在what引导的宾语从句中作谓语且需用第三人称单数，结合句意指了解什么构成良好声誉，动词constitutes唯一符合，对应选项 E",
+      "steps": [
+        "审题关键词：第29空位于what之后、名词短语a desirable reputation之前，在宾语从句中作谓语且需用第三人称单数。",
+        "原文定位句：定位r-a-p2-s3中'learn about what ... a desirable reputation'，说明互动经历帮助孩子认识声誉要素。",
+        "同义替换/排除依据：备选词中仅constitutes（构成、组成）为第三人称单数及物动词，与a desirable reputation构成完整动宾语义。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格位于介词for之后且后接名词短语a good reputation，需填动名词构成动宾搭配，结合句意指建立良好声誉，building最恰当，对应选项 C",
+      "steps": [
+        "审题关键词：第30空位于介词for之后、名词短语a good reputation之前，需填入动名词作介词宾语并带后续宾语。",
+        "原文定位句：定位r-a-p2-s3中'strategies that are effective for ... a good reputation'，探讨有效维护声誉的策略。",
+        "同义替换/排除依据：building（建立）与reputation组成常见动宾搭配，意为建立良好声誉，排除语义不符的revolving（旋转）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格位于助动词will之后且带宾语their behaviour，需填及物动词原形，结合前文改变外在形象可知此处指调整行为，vary最贴合，对应选项 O",
+      "steps": [
+        "审题关键词：第31空位于助动词will之后、名词短语their behaviour之前，需填入及物动词原形。",
+        "原文定位句：定位r-a-p3-s2中'They will ... their behaviour in order to appear moral or socially good'，承接前句改变外在形象。",
+        "同义替换/排除依据：vary（改变、调整）呼应前句alter their outward image，表示根据观察者调整自身行为，排除struggle与understand。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格与动词原形use由and并列作从句谓语，共带宾语the fact，结合句意指尚不清楚孩子是否理解并运用该事实，understand最恰当，对应选项 N",
+      "steps": [
+        "审题关键词：第32空位于主语children之后、and use之前，与use并列作谓语动词原形并共带宾语the fact。",
+        "原文定位句：定位r-a-p3-s3中'whether children ... and use the fact that different attributes are valuable'，探究儿童认知深度。",
+        "同义替换/排除依据：understand（理解）与use（运用）形成认知到实践的顺承逻辑，排除不及物动词struggle和语义重复的vary。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格位于形容词different之后需填复数名词，结合前文在观察者眼中塑造形象的语境，指不同特质对不同受众有价值，audiences最恰当，对应选项 B",
+      "steps": [
+        "审题关键词：第33空位于形容词different之后，与前文different attributes、different times结构平行，需填复数名词。",
+        "原文定位句：定位r-a-p3-s3中'different attributes are valuable at different times to different ...'，说明印象管理的受众差异。",
+        "同义替换/排除依据：audiences（受众、观众）呼应前句key observers（关键观察者），排除deputies（代表）和samples（样本）。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格在where引导的并列从句中作谓语，与前文succeed形成反义对照，指孩子在声誉控制过程中哪些环节成功、哪些环节吃力，struggle最恰当，对应选项 L",
+      "steps": [
+        "审题关键词：第34空位于where they之后，与前文where in this process children succeed构成并列结构，需填动词原形。",
+        "原文定位句：定位r-a-p3-s4中'where in this process children succeed in controlling their reputation and where they ...'。",
+        "同义替换/排除依据：struggle（挣扎、感到吃力）与succeed（成功）形成鲜明的正反对比，精准概括儿童能力边界。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格位于动词pop之后需填副词修饰动作，结合句意指孩子的声誉观念并非在第一天上幼儿园时就突然冒出来，副词suddenly最贴合，对应选项 M",
+      "steps": [
+        "审题关键词：第35空位于动词原形pop之后、介词短语into existence之前，需填入副词修饰动词pop。",
+        "原文定位句：定位r-a-p4-s2中'have the idea of reputation pop ... into existence'，反驳声誉观念在入园首日凭空出现的想法。",
+        "同义替换/排除依据：suddenly（突然地）与pop into existence（突然出现）自然搭配，引出后文对五岁前发展阶段的追问。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "题干指出筹备Design Ventura期间教师会获得培训支持且学生会得到设计师辅导，与H段中教师获培训支持及学生获设计师指导的表述完全一致，对应选项 H",
+      "steps": [
+        "审题关键词：抓取题干关键词preparing for Design Ventura、teachers receive training and support、students get tutoring from designers。",
+        "原文定位句：定位r-b-pH-s6中'Along the way there is training and support for teachers and tutoring for students from designers.'。",
+        "同义替换/排除依据：原文training and support for teachers与tutoring for students from designers和题干表述逐一对应，锁定H段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "题干提到参观伦敦设计博物馆商店能缓解设计师对本土人才未来供应的担忧，与C段中参观该商店可减轻设计师对英国本土人才储备忧虑的内容吻合，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词Design Museum shop in London、reduce the designers' fears、future supply of talents。",
+        "原文定位句：定位r-b-pC-s1与r-b-pC-s2中'concern over the future supply of home-grown talent'及'their fears may have been eased'。",
+        "同义替换/排除依据：题干reduce the designers' fears对应原文fears may have been eased，talents educated in Britain对应home-grown talent，锁定C段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "题干指出一位竞赛评委认为该比赛为学校常规课程注入活力，与L段中评委Naomi Cleaver评价Design Ventura让标准课程生动起来的表述一致，对应选项 L",
+      "steps": [
+        "审题关键词：抓取题干关键词One of Design Ventura's judges、adds vigour to the standard curriculum。",
+        "原文定位句：定位r-b-pL-s1与r-b-pL-s3中'one of the competition's judges'及'helps to bring the standard curriculum to life'。",
+        "同义替换/排除依据：题干adds vigour to（注入活力）同义替换原文bring ... to life（使生动起来），说话人身份同为评委，锁定L段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "题干指出去年英国设计与技术课程的修读人数下降了近百分之十，与A段中学习及参加该科目考试的学生人数去年下降近10%的统计数据一致，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词Enrollment in Design and Technology、decreased by nearly ten percent last year、UK。",
+        "原文定位句：定位r-b-pA-s1与r-b-pA-s2中'a drop of almost 10 percent in students studying Design and Technology'及'fell 10 percent ... last year'。",
+        "同义替换/排除依据：题干decreased by nearly ten percent同义转述原文a drop of almost 10 percent，时间与学科完全一致，锁定A段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "题干指出九年级学生参加Design Ventura能激励他们选择设计与技术作为课程，与M段中九年级参赛会促使其在中学毕业考试中选修该科目的内容吻合，对应选项 M",
+      "steps": [
+        "审题关键词：抓取题干关键词Participation of ninth graders、motivate them to choose design technology as their subject。",
+        "原文定位句：定位r-b-pM-s1与r-b-pM-s2中'take part in Design Ventura in Year Nine it can be the trigger which leads them to opt for it'。",
+        "同义替换/排除依据：题干ninth graders对应Year Nine，motivate them to choose对应trigger which leads them to opt for，锁定M段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "题干指出Design Ventura受教师欢迎是因为它有助于证明设计作为学校学科的价值，与G段中教师喜爱该比赛因其能验证设计学科价值的表述完全对应，对应选项 G",
+      "steps": [
+        "审题关键词：抓取题干关键词welcomed by teachers、prove the worth of design as a school subject。",
+        "原文定位句：定位r-b-pG-s3中'Teachers like it because ... it helps to validate the value of design as a subject'。",
+        "同义替换/排除依据：题干welcomed by teachers对应Teachers like it，prove the worth对应validate the value，语义高度一致，锁定G段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "题干指出学校参加Design Ventura竞赛无需支付任何费用，与K段首句提到的学校参与该比赛完全免费且专业设计师无偿提供指导的表述完全一致，对应选项 K",
+      "steps": [
+        "审题关键词：抓取题干关键词schools don't have to pay anything、take part in the Design Ventura competition。",
+        "原文定位句：定位r-b-pK-s1中'It costs the schools nothing to participate in Design Ventura'，明确说明参赛费用为零。",
+        "同义替换/排除依据：题干don't have to pay anything同义替换原文costs the schools nothing，take part in对应participate in，锁定K段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "题干指出Design Ventura要求参赛者设计出可持续且具市场潜力的产品，与D段中挑战学生开发可持续且商业上可行的产品用于商店销售的内容吻合，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词challenged to create sustainable and marketable products。",
+        "原文定位句：定位r-b-pD-s2中'challenging them to develop a new creative, sustainable and commercially feasible product'。",
+        "同义替换/排除依据：题干marketable（适销的、有市场的）同义替换原文commercially feasible（商业上可行的），sustainable原词复现，锁定D段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "题干指出学生从该比赛中受益是因为除游戏设计外还能学习预算与营销，与J段中Hourican提到学生在设计游戏之余还须学习预算和市场营销的表述一致，对应选项 J",
+      "steps": [
+        "审题关键词：抓取题干关键词learn about budgeting and marketing in addition to game design。",
+        "原文定位句：定位r-b-pJ-s1中'the boys had to learn about budgeting and marketing, as well as designing their game'。",
+        "同义替换/排除依据：题干in addition to game design同义替换原文as well as designing their game，核心名词budgeting与marketing原词重现，锁定J段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "题干指出据创意产业联合会负责人称英国目前在招聘工程师方面存在困难，与B段中该联合会首席执行官提及工程领域同样面临招聘难题的表述完全吻合，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词officer of the Creative Industries Federation、difficulty now in recruiting engineers in the UK。",
+        "原文定位句：定位r-b-pB-s1与r-b-pB-s3中'Chief executive John Kampfner of the Creative Industries Federation'及'Engineering ... also has recruitment problems.'。",
+        "同义替换/排除依据：题干difficulty in recruiting engineers同义替换原文Engineering ... has recruitment problems，人物头衔一致，锁定B段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "首段明确指出新研究表明大熊猫可能因生活过于舒适而面临灭绝风险，D项中因享受过好生活而可能消失正是原文的同义改写，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词new research about pandas，定位文章开篇介绍新研究核心发现的段落。",
+        "原文定位句：定位r-c1-p1-s1中'New research suggests that pandas may be at risk of dying out because they are too comfortable.'。",
+        "同义替换/排除依据：D项cease to exist同义替换dying out，enjoying too good a life同义转述too comfortable，其余三项均与文意不符。"
+      ],
+      "optionNotes": {
+        "A": "偷换来源：修路建房破坏栖息地是环保人士长期以来的旧观点，并非新研究发现。",
+        "B": "曲解程度：原文指过于安逸会阻止其寻找新配偶，并非它们已经完全停止寻找配偶。",
+        "C": "与原文相反：新研究认为适度的栖息地碎片化反而有助于保护大熊猫种群生存。",
+        "D": "正确：生活过于安逸导致面临灭绝风险与首段研究结论完全一致。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第二、三段对比了环保人士的传统观点与密歇根州立大学的新研究，表明适度破碎化反而有利于种群保护，说明以往的传统观念可能具有误导性，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词conclude、new research by scientists at Michigan State University，定位第三段及前文对比内容。",
+        "原文定位句：定位r-c1-p2-s1、r-c1-p2-s2与r-c1-p3-s1中'Environmentalists have long believed'及'But the new research suggests that a modest degree of discomfort'。",
+        "同义替换/排除依据：新研究指出适度不适与破碎化反而有助于保护大熊猫种群，直接反驳了环保人士长期以来的传统信念，故A项正确。"
+      ],
+      "optionNotes": {
+        "A": "正确：新研究发现适度不适与破碎化反而有益，颠覆了环保人士的传统认知。",
+        "B": "张冠李戴：附近建房威胁生存是环保人士长期持有的旧观点，而非新研究结论。",
+        "C": "与原文相反：原文指栖息地过于舒适才导致大熊猫不愿外出寻找配偶繁殖。",
+        "D": "无中生有：文中并未提及大熊猫数量已经增加，更未归因于栖息地破碎化。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第五段专家总结大熊猫应足够快乐以茁壮成长但不能安逸到不愿四处寻找新配偶，说明其寻找新配偶的机会与栖息地环境密切相关，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词experts' conclusion regarding pandas，定位第五段专家明确给出的总结性语句。",
+        "原文定位句：定位r-c1-p5-s1中'pandas should ideally be happy enough to thrive, but not so content that they don't want to move around and find new mates'。",
+        "同义替换/排除依据：第五段衔接第四段80%理想栖息地比例，说明栖息地舒适程度直接决定大熊猫是否外出寻找新配偶，C项概括最准确。"
+      ],
+      "optionNotes": {
+        "A": "曲解文意：专家认为最理想状态是80%宜居而非提供完全舒适的栖息地。",
+        "B": "非结论核心：第三段提到缺乏基因多样性是后果，第五段结论聚焦栖息地与择偶关系。",
+        "C": "正确：专家指出栖息地舒适度直接影响大熊猫是否四处迁徙寻找新配偶。",
+        "D": "无中生有：原文并未提及大熊猫的生存环境正在持续恶化。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第六段指出专家关于大熊猫栖息地最佳平衡点的结论符合金发姑娘原则，且该原则已用于多个学科，由此可推断该原则同样适用于大熊猫保护，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词infer、Goldilocks principle，定位第六段对该原则的阐释。",
+        "原文定位句：定位r-c1-p6-s1中'Their conclusions about what The Guardian described as this sweet spot are in line with the so-called Goldilocks principle'。",
+        "同义替换/排除依据：第六段紧随大熊猫栖息地研究结论之后指出其符合金发姑娘原则，表明该原则同样适用于大熊猫保护，B项推理合理。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文表示研究结论与该原则一致，并未说它需要更多研究来证实。",
+        "B": "正确：该原则已用于多学科且与大熊猫最佳栖息地平衡点结论相符，故同样适用。",
+        "C": "偷换概念：第七段提到对未来其他动物保护有启示的是新研究发现，而非该原则。",
+        "D": "望文生义：将原文比喻最佳平衡点的sweet spot曲解为定位具体地理地点。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第七、八段提到牛津大学Sillero教授认为新发现的意义超越大熊猫保护，有助于理解大多数大型食肉动物在破碎化景观中的种群延续，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词new findings、Professor Sillero，定位第七段和第八段Sillero教授的观点。",
+        "原文定位句：定位r-c1-p7-s1与r-c1-p8-s1中'could have implications beyond panda conservation'及'Most large animals that eat meat live in increasingly fragmented landscapes'。",
+        "同义替换/排除依据：教授在第八段进一步解释破碎化环境可能促使大型食肉动物扩散并增强种群延续性，C项shed light on the conservation正是同义概括。"
+      ],
+      "optionNotes": {
+        "A": "偷换对象：教授明确表示新发现的意义超越了大熊猫保护本身，而非局限于大熊猫。",
+        "B": "与原文不符：末段指出大熊猫目前属于易危物种而非濒危物种，且非教授观点。",
+        "C": "正确：教授指出多数大型食肉动物生活在破碎化环境中，新发现对其保护有启发。",
+        "D": "偏离重点：文中提及人类活动带来的杂乱关系只是机制，重点在于食肉动物保护。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章首句指出对于天生有才华的人，给人的感觉是他们无需真正努力就能表现卓越，A项中似乎不费力就能超越他人正是此意，对应选项 A",
+      "steps": [
+        "审题关键词：抓取题干关键词people born with natural talents，定位文章第一段首句。",
+        "原文定位句：定位r-c2-p1-s1中'With those born with natural talents, it feels as if they excel without really trying.'。",
+        "同义替换/排除依据：A项seem to对应原文it feels as if，outdo others without hard work对应excel without really trying，语义完全吻合。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出有天赋者给人的感觉是无需真正努力就能表现卓越。",
+        "B": "无中生有：原文并未提及天生有才华的人似乎知晓通往成功的所有秘诀。",
+        "C": "无中生有：文中没有提到有天赋的人觉得自己取得成功是理所当然的事。",
+        "D": "绝对化错误：原文用的是it feels as if（仿佛），而非绝对必然的bound to。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段Duckworth指出天赋被高估且努力的作用是天赋的两倍，没有坚毅天赋便毫无意义，说明天赋在成功中所起作用较小，对应选项 C",
+      "steps": [
+        "审题关键词：抓取题干关键词Duckworth say about talent，定位第二段及第三段首句对天赋与努力的比较。",
+        "原文定位句：定位r-c2-p2-s1、r-c2-p2-s2与r-c2-p3-s1中'effort counts twice'、'talent may be overrated'及'grit is the difference between success and failure'。",
+        "同义替换/排除依据：努力的作用是天赋的两倍且没有坚毅天赋一文不值，说明天赋在个人成功中只起次要作用，C项plays a lesser role概括准确。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：原文称坚毅是她引入的新概念，而非天赋是新概念。",
+        "B": "与原文相反：作者认为没有天赋仅凭坚毅也能成功，天赋并非大成就的必要条件。",
+        "C": "正确：努力的作用是天赋的两倍且天赋被高估，说明天赋在成功中作用较小。",
+        "D": "与原文相反：原文指出即便有天赋若缺乏坚毅也毫无用处，并非成功保障。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第三、四段指出当人们思考获取成功时，脑海立刻被必须先学会一切并做到完美的想法所重压，这正是对完美的期望带来的负担，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词people thinking of attaining success，定位第三段后半部分及第四段首句。",
+        "原文定位句：定位r-c2-p3-s3、r-c2-p3-s4与r-c2-p4-s1中'When we think about attaining success ... burdened by all the things'及'you must be perfect at all of them'。",
+        "同义替换/排除依据：原文burdened by与you must be perfect以及第四段unreasonable expectations共同说明人们背负着追求完美的沉重包袱，故B项正确。"
+      ],
+      "optionNotes": {
+        "A": "曲解细节：原文仅以求职需学面试与着装技能为例，并未说人们对此感到困惑。",
+        "B": "正确：第三段指人们被必须做到完美的想法重压，第四段进一步点明不合理期望。",
+        "C": "无中生有：原文并未提及人们会努力寻找最匹配自身技能的工作岗位。",
+        "D": "曲解文意：原文强调人们觉得必须先学会所有技能并做到完美，而非发现技能全无。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第四段明确指出坚毅允许我们重新定义自己的目标，促使我们重新思考那些因自认缺乏技能而放弃的梦想，D项重新审视目标正是同义转述，对应选项 D",
+      "steps": [
+        "审题关键词：抓取题干关键词How does the author think grit can be helpful，定位第四段阐述坚毅作用的排比句。",
+        "原文定位句：定位r-c2-p4-s3中'Grit allows us to redefine our goals.'，紧接着作者引导读者反思曾因缺乏技能而放弃的热爱之事。",
+        "同义替换/排除依据：D项lets us reconsider the goals to achieve精准同义转述原文allows us to redefine our goals，其余三项均偏离原文。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文并未提及坚毅能帮助我们认清自己擅长什么领域。",
+        "B": "曲解隐喻：原文说机会之门比想象中更宽广，并非让眼界看到全新机会。",
+        "C": "无中生有：文中没有提到坚毅能够使我们的注意力集中在所做的事情上。",
+        "D": "正确：重新考虑要实现的目标与第四段中重新定义我们目标的表述完全吻合。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "末段指出坚毅的真正作用在于保持持久热情并持续尝试，末句呼吁如果起初失败了就带着坚毅再试一次，传达了面对失败仍要坚持的信念，对应选项 B",
+      "steps": [
+        "审题关键词：抓取题干关键词message does Duckworth try to convey in her book Grit，定位文章最后一段核心主旨句。",
+        "原文定位句：定位r-c2-p5-s1与r-c2-p5-s6中'have sustainable passion and continue to try'及'If at first you fail, then try one more time with grit.'。",
+        "同义替换/排除依据：末句面对初次失败仍带着坚毅再次尝试，与B项stay persistent even in face of failures（即使面对失败也要保持坚持）完全一致。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：第三段明确指出坚毅告诉我们完美并非目标。",
+        "B": "正确：末段强调持续尝试并指出若起初失败就带着坚毅再试一次，即坚持不懈。",
+        "C": "曲解文意：末段指出即便尚未精通某项技能，只要付诸行动依然可以成功。",
+        "D": "以偏概全：原文强调坚毅是热情与坚持的结合，并非仅强调没有热情就无法达标。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
