@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2021-06-3",
+  "contentHash": "3e1e7b7c02aa1b00",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格在 rate my「store ___」中作 store 的中心词，指顾客对门店消费的整体体验，experience 正合语境，对应选项 E。",
+      "steps": [
+        "审题定位：第一段第二句 asked to rate my「store ___」on the EFTPOS terminal，判断空格需填名词，与 store 构成复合概念。",
+        "语境分析：全文讨论顾客在消费后被要求打分，store 后应接表示「体验」的名词。",
+        "词义匹配：experience 意为体验，store experience 指门店消费体验，其余名词均不合，对应 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格修饰 most ___ activities，后举例打电话、取快递等日常琐事，说明这些活动极为普通平常，commonplace 最贴切，对应选项 B。",
+      "steps": [
+        "审题关键词：Even the most ___ activities，空格需形容词修饰 activities。",
+        "原文定位：such as calling Telstra or picking up a parcel from Australia Post 举例说明这些只是日常小事。",
+        "同义替换：commonplace 意为司空见惯的，与 Even 强调的「连最平常的活动」呼应，对应 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰 followed up，说明网购后收到满意度调查是常态，routinely 意为例行地、经常地，对应选项 J。",
+      "steps": [
+        "审题关键词：Online purchases are ___ followed up by a customer satisfaction survey，空格为副词修饰被动谓语。",
+        "语境分析：后文称公司对星级评价极度渴求，可见调查是反复、惯常发生的。",
+        "词义匹配：routinely 意为例行地，准确表达「照例收到调查」，对应 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格在 are so ___ for a hit of stars 中，desperate 与 for 搭配意为极度渴望，说明公司对好评的渴求，对应选项 D。",
+      "steps": [
+        "审题关键词：Companies are so ___ for a hit of stars，so...that 结构，空格后接 for，需填形容词。",
+        "原文定位：if you delete the survey the company sends you another one，说明公司为求好评不厌其烦。",
+        "搭配判断：desperate 与 for 搭配，意为极想得到，契合公司对星级评价的渴求，对应 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格在 We're ___ to rate our apps 中，prompted 表示被促使、被提醒去评分，说明用户刚用就被催评价，对应选项 H。",
+      "steps": [
+        "审题关键词：We're ___ to rate our apps when we've barely had a chance to use them，空格需过去分词。",
+        "语境分析：barely had a chance to use 说明评分请求来得过早，用户是被系统催促。",
+        "词义匹配：prompted 用于被动结构，表示被提示去做，符合被催评分的语境，对应 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格修饰 2 per cent，说明课程只完成了大约百分之二，roughly 意为大约，对应选项 I。",
+      "steps": [
+        "审题关键词：after you've only completed ___ 2 per cent of it，空格为副词修饰数字。",
+        "语境分析：only 强调完成比例极低，2 per cent 前需表示约数的副词。",
+        "词义匹配：roughly 意为大约，修饰空格后的 2 per cent，即约百分之二，对应 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格修饰 display of star feedback，shining 意为闪亮的，形容星级反馈的耀眼展示，对应选项 K。",
+      "steps": [
+        "审题关键词：a ___ display of star feedback，空格为形容词修饰 display。",
+        "语境分析：后文把星级反馈比作现代经济的核动力，说明其展示耀眼夺目。",
+        "词义匹配：shining 意为闪耀的，与 star feedback 的意象一致，对应 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "can't help but ___ if... 为固定搭配，wonder 意为想知道、怀疑，表达对商家做法的不禁质疑，对应选项 O。",
+      "steps": [
+        "审题关键词：you can't help but ___ if these companies are basing their business on fabrications，空格需动词原形。",
+        "语境分析：However 转折，fabrications 提示作者对商家的评价数据存疑。",
+        "搭配判断：can't help but 后接动词原形，意为不禁做某事，wonder if 表示不禁怀疑，对应 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格在 I ___ that... 中作第一人称谓语，confess 意为坦白承认，作者自曝填问卷时随手点击，对应选项 C。",
+      "steps": [
+        "审题关键词：I ___ that with online surveys I just click the...，空格需第一人称谓语动词。",
+        "语境分析：后文自述只看鼠标光标最近的选项，是坦白自己的敷衍做法。",
+        "词义匹配：confess that 意为坦白承认，符合自曝式语气，对应 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格在 click the ___ that's closest to my mouse cursor 中，option 意为选项，指随手点击离光标最近的选项，对应选项 G。",
+      "steps": [
+        "审题关键词：I just click the ___ that's closest to my mouse cursor，空格需被 that 从句修饰的名词。",
+        "语境分析：前半句谈 online surveys，所点击的应是问卷中的选项。",
+        "词义匹配：option 意为选项，正合问卷中 click 所接的宾语，对应 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "G 段指出差一点落选者可能获得心理激励，即所谓「踢一脚」的鞭策，从而更坚持研究，对应选项 G。",
+      "steps": [
+        "审题关键词：close loser、greatly motivate、persevere in their research，找「惜败者被激励而坚持」的信息。",
+        "原文定位：G 段 He thinks that being a close loser might give people a psychological boost, or the proverbial kick in the pants.",
+        "同义替换：psychological boost 与 kick in the pants 对应 greatly motivate，close loser 与 persevere 呼应题干，故匹配 G 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "D 段指出掌权者更愿把奖项和资助给已获认可者，因这样做更省事、风险更低，即资助方偏爱业内已受认可者，对应选项 D。",
+      "steps": [
+        "审题关键词：grant awarders、favor、already recognized in their respective fields，找「资助方偏爱已获认可者」。",
+        "原文定位：D 段 it's easier and less risky for those in positions of power to choose to hand awards and funding to those who've already been so recognized.",
+        "同义替换：hand awards and funding to those who've already been so recognized 与 favor researchers already recognized 同义，故匹配 D 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "K 段总结称早期挫折未必致命，甚至可能让人在工作中表现更好，即有助于提升工作表现，对应选项 K。",
+      "steps": [
+        "审题关键词：early setbacks、improve their job performance，找「挫折提升工作表现」。",
+        "原文定位：K 段 early setbacks don't have to be fatal. They might even make us better at our jobs.",
+        "同义替换：make us better at our jobs 与 improve their job performance 同义，故匹配 K 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "B 段介绍社会科学家借「险胜与惜败」研究职业挫折，并指出该领域研究结果相互矛盾，对应选项 B。",
+      "steps": [
+        "审题关键词：social scientists、effects of career setbacks、contradictory findings，找「研究结论相矛盾」。",
+        "原文定位：B 段 Studies in this area have found conflicting results.",
+        "同义替换：conflicting results 与 contradictory findings 同义，且本段正讲社会科学家的研究方法，故匹配 B 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "I 段指出持续把资金堆给险胜者，纳税人无法获得最大效益，说明这不符合纳税人利益，对应选项 I。",
+      "steps": [
+        "审题关键词：not in the best interest of taxpayers、keep giving money to narrow winners，找「纳税人利益受损」。",
+        "原文定位：I 段 by continuing to pile riches on the narrow winners, the taxpayers are not getting the maximum bang for their buck.",
+        "同义替换：not getting the maximum bang for their buck 即不符合纳税人最佳利益，故匹配 I 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "F 段介绍西北大学研究追踪千余名科学家，发现坚持下来的落选者表现甚至优于险胜者，对应选项 F。",
+      "steps": [
+        "审题关键词：persisted in research without receiving a grant、greater achievements、got one with luck，找「未获资助却坚持者成就更高」。",
+        "原文定位：F 段 But among those who stayed on, the close losers performed even better than the narrow winners.",
+        "同义替换：stayed on 与 persisted 同义，performed even better 与 greater achievements 呼应，故匹配 F 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "J 段中 Wang 回忆论文被某期刊拒稿后，把未修改版本投给更权威期刊却获录用，对应选项 J。",
+      "steps": [
+        "审题关键词：paper rejected by one journal、accepted by another，找「一刊拒稿、他刊录用」。",
+        "原文定位：J 段 He submitted the unedited version to a more respected journal and got accepted.",
+        "同义替换：rejected 后改投 more respected journal 并 got accepted，正合题干，故匹配 J 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "C 段援引 2018 年荷兰研究，指出险胜者获教授职位的可能性高出五成，对应选项 C。",
+      "steps": [
+        "审题关键词：recent study、narrow winners of research grants、better chances to be promoted to professors，找「险胜者更易获教职」。",
+        "原文定位：C 段 the narrow winners were 50 percent more likely to be given a professorship.",
+        "同义替换：50 percent more likely 与 better chances 同义，given a professorship 即 promoted to professors，故匹配 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "I 段引述研究者建议，少花精力甄别谁更优秀，更平均地分配经费或许更高效，对应选项 I。",
+      "steps": [
+        "审题关键词：one researcher suggests、more fruitful、distribute grants on a relatively equal basis，找「平均分配经费更有效」。",
+        "原文定位：I 段 suggesting that some more equal dividing up of money might be more productive and more efficient.",
+        "同义替换：more equal dividing up of money 与 distribute grants on a relatively equal basis 同义，故匹配 I 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "E 段指出早期职业生涯的小挫折似乎会对日后产生不成比例的巨大影响，即造成强烈负面影响，对应选项 E。",
+      "steps": [
+        "审题关键词：minor setbacks、early career、strong negative effect，找「早期小挫折影响巨大」。",
+        "原文定位：E 段 Small early career setbacks seem to have a disproportionate effect down the line.",
+        "同义替换：disproportionate effect down the line 与 strong negative effect 呼应，故匹配 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "研究发现无聊时人的联想思维增强，能在想法间建立新联系，从而促进创新思维，对应选项 A。",
+      "steps": [
+        "审题关键词：studies found about boredom，找研究对无聊作用的结论。",
+        "原文定位：第一段 When people are bored, they have an increase in associative thought... which is linked to innovative thinking.",
+        "同义替换：linked to innovative thinking 与 facilitates innovative thinking 同义，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：无聊时联想思维增强，并与创新思维相联系。",
+        "B": "与原文相反：原文说完成枯燥任务后更有创造力，无聊并非其结果。",
+        "C": "偷换概念：原文说无聊可能提示对归属感的渴望，而非帮助人们建立联系。",
+        "D": "与原文相反：研究指出无聊对心理健康有益，而非有害。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "作者认为无聊可能表明某种需求未得到满足，即内心有一种渴望有待实现，对应选项 B。",
+      "steps": [
+        "审题关键词：boredom might indicate，找无聊所暗示的需求。",
+        "原文定位：第二段 boredom might signal the fact that you have a need that isn't being met.",
+        "同义替换：a need that isn't being met 即渴望得到满足，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文并未说无聊表明需要独处。",
+        "B": "正确：原文称无聊暗示有未被满足的需求，即渴望得到满足。",
+        "C": "偷换概念：原文说的是未被满足的需求，而非需要解决的冲突。",
+        "D": "无中生有：原文未提及无聊提示某种感受需要被认可。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章指出社交媒体带来的联系虽多却流于表面，会妨碍建立真正的归属感，对应选项 C。",
+      "steps": [
+        "审题关键词：social media，找文章对其影响的评价。",
+        "原文定位：第三段 they are superficial and can get in the way of building a real sense of belonging.",
+        "同义替换：get in the way of building a real sense of belonging 与 prevent people from developing a genuine sense of community 同义，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说社交媒体带来更多联系，并非阻碍扩展人脉。",
+        "B": "偷换概念：原文谈的是归属感，未涉及社会地位的提升。",
+        "C": "正确：原文称其妨碍建立真正的归属感，即难以形成真正的社群感。",
+        "D": "偷换概念：渴望融入身边人是无聊的信号，并非社交媒体让人产生应融入感。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者建议加入组织、建立面对面的人际关系，以真实的线下交往排解无聊，对应选项 C。",
+      "steps": [
+        "审题关键词：suggest people do、get rid of boredom，找作者给出的具体做法。",
+        "原文定位：第三段 So take the step of joining an organization to build face-to-face relationships.",
+        "同义替换：build face-to-face relationships 与 engage in real-life interactions 同义，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说无论帖子获得多少点赞都无法得到这种深度。",
+        "B": "偷换概念：原文建议的是线下交往，而非反思与他人的关系。",
+        "C": "正确：原文建议加入组织建立面对面关系，即参与真实互动。",
+        "D": "与原文相反：原文强调屏幕无法带来真正深度，并非提倡线上讨论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者建议寻找能作出独特贡献的工作，或投身值得投入时间与才智的事业，对应选项 D。",
+      "steps": [
+        "审题关键词：enhance their sense of meaning，找作者关于提升意义感的建议。",
+        "原文定位：第四段 seek work where you can make a unique contribution, or find a cause you can support with your time and talent.",
+        "同义替换：find a cause you can support 与 devote themselves to a worthy cause 同义，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说作出独特贡献，并非尝试做原创的事情。",
+        "B": "偷换概念：原文把重大挑战与排解无聊相连，而非提升意义感。",
+        "C": "无中生有：原文未建议以自己的方式定义无聊。",
+        "D": "正确：原文建议投身值得支持的事业，与献身崇高事业同义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者 2016 年就怀疑全国统计数据失真，因为人们大幅少报了实际摄入的热量，对应选项 C。",
+      "steps": [
+        "审题关键词：suspect back in 2016，找作者当年的疑问。",
+        "原文定位：第二段 puzzled by the fact that national statistics showed calorie consumption falling dramatically，随后 We found reliable evidence that people were drastically under-reporting what they ate.",
+        "同义替换：under-reporting what they ate 说明统计未反映实际摄入，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：这是全国统计显示的数据，正是作者怀疑的对象。",
+        "B": "偷换概念：原文说是少报摄入量，而非不愿透露吃了什么。",
+        "C": "正确：作者怀疑统计数字未反映真实的热量摄入。",
+        "D": "无中生有：2016 年的怀疑针对全国统计总量，并非专指漏报零食。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "英国国家统计局证实，人们实际摄入的热量比官方统计所声称的多出五成，即摄入量远未被准确报告，对应选项 A。",
+      "steps": [
+        "审题关键词：Office for National Statistics、verified，找官方确认的事实。",
+        "原文定位：第三段 the Office for National Statistics has confirmed that we are consuming 50% more calories than our national statistics claim.",
+        "同义替换：consuming 50% more calories than our national statistics claim 即摄入量远未被准确报告，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：统计局证实实际摄入比统计多五成，即报告远不准确。",
+        "B": "无中生有：原文未说漏掉正餐会导致吃零食的习惯。",
+        "C": "偷换概念：肥胖率上升是漏报原因之一，并非统计局确认的重点。",
+        "D": "无中生有：原文未确认热量摄入与零食数量的关联。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章指出肥胖者漏报率更高，因为他们吃得更多、要记住的东西也更多，即更难回忆所吃食物，对应选项 D。",
+      "steps": [
+        "审题关键词：obese people，找文中对该群体的描述。",
+        "原文定位：第四段 Under-reporting rates are much higher for obese people, because they simply consume more food, and thus have more to remember.",
+        "同义替换：have more to remember 即 have difficulty recalling what they have eaten，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是漏报，并非刻意隐瞒饮食习惯。",
+        "B": "无中生有：原文没有说肥胖者忽视肥胖的潜在原因。",
+        "C": "偷换概念：原文只说他们吃得更多、记得更多，未说无法自控。",
+        "D": "正确：肥胖者需记住的食物更多，因此更难准确回忆所吃之物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章指出在外就餐所摄入的食物是调查中记录最差的一类，即外出就餐这一增长趋势常被忽略，对应选项 A。",
+      "steps": [
+        "审题关键词：goes unnoticed、surveys on food consumption，找调查中记录不足的类别。",
+        "原文定位：第六段 food consumed out of the home is one of the most poorly recorded categories in surveys.",
+        "同义替换：most poorly recorded 与 goes unnoticed 同义，food consumed out of the home 即 eating out，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：在外消费的食物是调查记录最差的类别之一。",
+        "B": "张冠李戴：原文分析的是漏报的外因，而非零食的潜在成因被忽视。",
+        "C": "偷换概念：原文的 energy intake 指能量摄入，与家庭能源消耗无关。",
+        "D": "无中生有：原文未说多年来饮食变化在调查中被忽略。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者建议政策应让民众更容易少吃热量，并确保所吃食物对腰围影响不大，即不易致胖，对应选项 B。",
+      "steps": [
+        "审题关键词：suggest policymakers do、about obesity，找文章给政策的建议。",
+        "原文定位：第七段 focus on options that make it easy for people to eat fewer calories；ensure what people eat wouldn't have much impact on their waistlines.",
+        "同义替换：wouldn't have much impact on their waistlines 即 non-fattening food，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未建议提醒民众少吃零食。",
+        "B": "正确：原文建议确保所吃食物对腰围影响不大，即不易致胖。",
+        "C": "无中生有：原文未提政策应确保人们不错过正餐。",
+        "D": "与原文相反：原文强调要让人容易坚持饮食控制，而非不坚持同一饮食。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

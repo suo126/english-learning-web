@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2020-12-2",
+  "contentHash": "50d98bc6e31e0367",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "报道讲述一名服务员捡到装有近 42.4 万美元支票的信封并设法归还失主，还婉拒了酬谢，这是不寻常的善举，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the news report say about the waiter，关注服务员做了什么。",
+        "原文定位：A waiter has returned a check worth nearly $424,000 to the retired social worker who lost it.",
+        "同义替换：returned a check worth nearly $424,000 即归还巨额支票，对应 did an unusual good deed，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：想买新房的是失主，她卖房所得准备作新房首付。",
+        "B": "偷换概念：原文说他打开信封后吓了一跳，并非他遭受惊吓之苦。",
+        "C": "与原文相反：丢失巨款的是那位退休社工，服务员只是捡到。",
+        "D": "正确：服务员归还近 42.4 万美元支票并婉拒酬谢，是不寻常善举。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "报道称顾客事后想给服务员一些钱表示感谢，但服务员欣然婉拒，可见她获还支票后试图给钱，对应选项 C。",
+      "steps": [
+        "审题关键词：What did the customer try to do when she got her check back。",
+        "原文定位：She tried to give him money later on, but he graciously declined.",
+        "同义替换：tried to give him money 对应 give some money to the waiter，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：报道未提及顾客邀请服务员吃大餐。",
+        "B": "与原文相反：联系《每日新闻》求助的是餐厅老板，而非顾客。",
+        "C": "正确：原文说她后来想给他钱，但服务员婉拒了。",
+        "D": "无中生有：报道未提及顾客愿为服务员支付学费。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "报道开篇说阿拉斯加马雷夫村周二投票，决定迁往该州大陆，可见投票内容就是是否搬迁，对应选项 A。",
+      "steps": [
+        "审题关键词：Maref's vote on Tuesday about。",
+        "原文定位：The village of Maref in Alaska voted on Tuesday to move to the state's mainland.",
+        "同义替换：to move to the state's mainland 对应 Whether or not to move to the state's mainland，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说投票决定迁往阿拉斯加本土。",
+        "B": "偷换概念：投票是搬迁与否，并非研究如何防止村庄下沉。",
+        "C": "无中生有：文中虽提搬迁费用高昂，但投票并非讨论筹款。",
+        "D": "偷换概念：海平面上升是搬迁原因，并非投票议题本身。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "巴尔说由于资金问题，搬迁在他们在世之年不会实现；此前估计耗资 1.8 亿美元，可见原因是费用太高，对应选项 B。",
+      "steps": [
+        "审题关键词：Donna Barr、wouldn't see the plan carried out any time soon。",
+        "原文定位：We don't see the move happening in our lifetime because of the funding.",
+        "同义替换：because of the funding 与 It will be costly financially 对应 costs too much money，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文归因于资金，而非耗时过长。",
+        "B": "正确：原文说因资金问题搬迁不会在他们有生之年实现。",
+        "C": "无中生有：报道未提及需等待州政府最终批准。",
+        "D": "与原文相反：投票以 89 比 78 通过，并非遭多数村民强烈反对。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "报道说哈利法克斯一名男子想弄清人们对他人帮忙扶门是否心存感激，于是开展这项实验，对应选项 A。",
+      "steps": [
+        "审题关键词：purpose of the social experiment。",
+        "原文定位：A man in Halifax, Canada, wanted to find out if people were thankful for someone holding the door open for them.",
+        "同义替换：wanted to find out if people were thankful 对应 investigate whether people are grateful for help，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说他想弄清人们对他人扶门是否感激。",
+        "B": "与原文相反：实验者是主动为别人扶门的一方。",
+        "C": "偷换概念：诱发感激是实验依据的方法，而非实验目的。",
+        "D": "偷换概念：实验观察的是有无感激，而非感激的表达方式。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "福兰团队先后到购物中心、商场、两栋写字楼和咖啡店等处为人们扶门，以观察感激之情，对应选项 C。",
+      "steps": [
+        "审题关键词：Steve Foran and his team do in the experiment。",
+        "原文定位：we went to six places and opened the doors for people；Foran's team went to a shopping center, a mall, two office buildings, and a coffee shop.",
+        "同义替换：six places、opened the doors 对应 held doors open for people at various places，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：交谈是实验中自然发生的结果，非团队刻意诱导。",
+        "B": "偷换概念：15 至 20 人指每处被扶门的人数，非心情不佳者。",
+        "C": "正确：团队在六处场所为人们扶门做实验。",
+        "D": "无中生有：团队并未采访未道谢者，只表示不评判他们。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "实验显示 100 人中有 99 人对他人扶门表示感谢，说明绝大多数人会对帮助表达感激，对应选项 B。",
+      "steps": [
+        "审题关键词：What do we learn from the news report。",
+        "原文定位：The social experiment showed that 99 out of 100 people expressed gratitude.",
+        "同义替换：99 out of 100 people expressed gratitude 对应 Most people express gratitude for help，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：报道未提及人们可被教育得感恩。",
+        "B": "正确：百人实验中有 99 人表达了感激。",
+        "C": "偷换概念：福兰只是猜测有些人当天心情不好，非全文主旨。",
+        "D": "与原文相反：他说不评判未道谢者，感激者也能带动他人感激。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "男士温斯顿致电太阳能公司，明确表示想咨询太阳能板安装事宜，故来电目的是咨询安装，对应选项 C。",
+      "steps": [
+        "审题关键词：man's purpose for calling the woman。",
+        "原文定位：Hi, my name is Winston. I wish to enquire about solar panel installations.",
+        "同义替换：enquire about solar panel installations 与选项原词复现，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：他只是考虑安装并可能去办公室了解，尚未下单。",
+        "B": "无中生有：对话未提及屋顶严重漏水。",
+        "C": "正确：男士开篇即表明想咨询太阳能板安装。",
+        "D": "无中生有：对话未提及太阳能板故障或投诉。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士说邻居家比自家更大，且有六口人，属于大家庭，因此可得知其邻居家庭成员众多，对应选项 D。",
+      "steps": [
+        "审题关键词：What do we learn about the man's neighbor。",
+        "原文定位：My house is about the size you described, but my neighbor's is bigger；he does have a large family of six.",
+        "同义替换：a large family of six 对应 He has a large family，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：邻居一年前已在屋顶装好太阳能板。",
+        "B": "偷换概念：四居室是男士自己的房子，邻居家更大。",
+        "C": "偷换概念：每年省约 300 美元是四人家庭的估算，非邻居所省。",
+        "D": "正确：原文说邻居有六口人的大家庭。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士在通话末尾专门询问四个太阳能板的安装费用，并关心多久回本，可见其主要关切是安装成本，对应选项 B。",
+      "steps": [
+        "审题关键词：one of the man's chief concerns。",
+        "原文定位：could you tell me approximately how much a typical installation costs, like, say, four panels?",
+        "判断：主动追问 installation costs 与回本年限，说明关切 cost of a solar panel installation，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：男士未讨论公司服务质量。",
+        "B": "正确：他专门询问典型安装大约要花多少钱。",
+        "C": "无中生有：对话未涉及太阳能板的维护问题。",
+        "D": "无中生有：对话未提及太阳能板的质量。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士告知典型家庭约五年即可收回安装的初期投资，与选项所说的约五年一致，对应选项 D。",
+      "steps": [
+        "审题关键词：How long will it take a typical household to make back the initial investment。",
+        "原文定位：a typical household will make back that initial investment in about five years.",
+        "同义替换：in about five years 对应 About five years，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话中并未提及一年半的回本期。",
+        "B": "与原文相反：回本约需五年，并非少于四年。",
+        "C": "偷换概念：原文说约五年，而非大约六年。",
+        "D": "正确：典型家庭约五年收回初期投资。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士询问对方只要机票还是要含航班、酒店等的套餐，并介绍澳大利亚行程报价，可见对话发生在旅行社，对应选项 A。",
+      "steps": [
+        "审题关键词：Where is the conversation taking place。",
+        "原文定位：I'm interested in booking a holiday to Australia and wonder if you could tell me what deals you have.",
+        "判断：顾客预订假日套餐、职员介绍行程与报价，场景为 travel agency，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：对话发生在咨询澳大利亚假日套餐的预订场景中。",
+        "B": "偷换概念：澳大利亚是目的地，对话并非发生在当地机场。",
+        "C": "无中生有：对话未涉及航空公司转机服务。",
+        "D": "无中生有：对话未提及地方交通管理部门。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士说她与家人同行，希望一切都有人安排妥当，这正是她青睐套餐假日的理由，对应选项 C。",
+      "steps": [
+        "审题关键词：Why is the woman interested in package holidays。",
+        "原文定位：I'm going with my family, so it would be nice to have everything taken care of.",
+        "同义替换：have everything taken care of 与选项原词复现，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：游览更多景点是套餐内容，非她选择套餐的理由。",
+        "B": "无中生有：她并未提到想尽量省钱。",
+        "C": "正确：她希望一切都被安排妥当。",
+        "D": "偷换概念：她确与家人同行，但理由是省心而非多陪家人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "职员询问出行时长，女士回答希望圣诞节前后去两周，故她想要的假期时长为两周，对应选项 D。",
+      "steps": [
+        "审题关键词：How long does the woman want to go for the holiday。",
+        "原文定位：Two weeks around Christmas time would be great.",
+        "同义替换：Two weeks 与选项原词复现，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：四晚指可另选短途行程的余下天数，非总时长。",
+        "B": "偷换概念：五晚是悉尼或墨尔本的住宿天数，非全程。",
+        "C": "偷换概念：原文说两周，不是一周。",
+        "D": "正确：女士明确说希望圣诞节前后去两周。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士听完行程后称赞可以自行选择一些活动，说明她喜欢套餐中能自主挑选活动的安排，对应选项 A。",
+      "steps": [
+        "审题关键词：What does the woman say she likes about the holiday package。",
+        "原文定位：It's good we can choose some activities ourselves.",
+        "同义替换：choose some activities ourselves 对应 Choosing some activities herself，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她称赞可以自行选择部分活动。",
+        "B": "无中生有：她只提到圣诞节前后出行，未说要与澳大利亚人共度圣诞。",
+        "C": "偷换概念：大洋路是职员列举的可选行程之一，非她特别喜欢的点。",
+        "D": "偷换概念：葡萄酒之旅同样是可选项目，她未表示特别喜爱。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "报道称明年起游客抵达巴厘岛时须缴纳每人 14 美元的绿色税，用于整治当地环境，对应选项 D。",
+      "steps": [
+        "审题关键词：What would tourists have to do、巴厘岛游客须做什么。",
+        "原文定位：Tourists taking a holiday in the Indonesian island of Bali are facing a new $14-per-person tax when they arrive.",
+        "同义替换：a new $14-per-person tax when they arrive 对应 pay a green tax upon arrival，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：禁塑针对商家提供塑料袋，并非要求游客自带购物袋。",
+        "B": "无中生有：报道未要求游客使用公共交通。",
+        "C": "偷换概念：妥善处理垃圾是绿色税的初衷之一，非对游客的具体要求。",
+        "D": "正确：游客抵达时须缴纳每人 14 美元的绿色税。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "报道称印尼深陷塑料垃圾，回收并非该国的强项，说明其在回收方面做得并不好，对应选项 A。",
+      "steps": [
+        "审题关键词：What does the passage say about Indonesia。",
+        "原文定位：Indonesia is drowning in plastics. Recycling is not one of the country's strong points.",
+        "同义替换：not one of the country's strong points 对应 has not been doing a good job in recycling，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说回收并非印尼的强项。",
+        "B": "偷换概念：drowning in plastics 是比喻塑料泛滥，并非溺水事故增加。",
+        "C": "与原文相反：巴厘岛是热门度假地，游客正是征税对象。",
+        "D": "无中生有：报道未提及空气质量整体下降。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "科斯特宣布的计划不仅禁止超市与便利店的一次性塑料袋，还禁止全岛的塑料袋和吸管，对应选项 B。",
+      "steps": [
+        "审题关键词：new plan Governor Koster recently announced。",
+        "原文定位：Koster announced a plan that would not only ban single-use plastic bags from supermarkets and convenience stores；but plastic bags and straws across the island.",
+        "同义替换：but plastic bags and straws across the island 对应 ban single-use plastic bags and straws on Bali Island，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：计划是禁止而非对塑料制品收取小额费用。",
+        "B": "正确：科斯特宣布在全岛禁用一次性塑料袋和吸管。",
+        "C": "无中生有：原文未提推广购物纸袋。",
+        "D": "无中生有：原文未提及对乱扔垃圾者罚款。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "报道称濒危的北大西洋露脊鲸今年已发现七头幼鲸，而去年一头也没有，显示种群有回升迹象，对应选项 D。",
+      "steps": [
+        "审题关键词：the North Atlantic right whale，关注这种鲸鱼的情况。",
+        "原文定位：An endangered species of whale is experiencing a small-baby boom；In all, seven baby whales have been spotted so far this year.",
+        "判断：baby boom 与七头幼鲸说明种群出现回升迹象，对应 showing signs of increase，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说一头母鲸带两头幼鲸，并非常见多胎。",
+        "B": "无中生有：原文只说是最稀有鲸种之一，未比较保护程度。",
+        "C": "偷换概念：文中未对繁殖地保护状况作今昔对比。",
+        "D": "正确：今年已发现七头幼鲸，去年则没有，种群回升。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "报道说近年来商业捕鲸活动使鲸群数量下降，人们捕杀它们以取肉取皮，故数量减少的原因是商业捕猎，对应选项 C。",
+      "steps": [
+        "审题关键词：caused the decline of the whale population in recent years。",
+        "原文定位：The whale population has become endangered due to commercial whaling activities in recent years.",
+        "同义替换：commercial whaling activities 对应 Commercial hunting，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未将鲸群减少归因于全球变暖。",
+        "B": "无中生有：原文未提及海水污染。",
+        "C": "正确：原文明确说商业捕鲸导致鲸群濒危。",
+        "D": "偷换概念：幼鲸减少是结果表现，原文归因于商业捕猎。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "报道称鲸鱼早春游到美国东北海岸的觅食场，那里是至关重要的食物来源，可见其目的是觅食，对应选项 B。",
+      "steps": [
+        "审题关键词：Why do the whales travel to the Northeast Coast of America in the early spring。",
+        "原文定位：travel to feeding grounds off the Northeast Coast in the early spring. The Northeast Coast is a critically important source of food.",
+        "同义替换：feeding grounds、source of food 对应 To look for food，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说它们在东南海岸附近冬季生育，非去东北海岸交配。",
+        "B": "正确：东北海岸是至关重要的觅食地。",
+        "C": "无中生有：原文未说它们为躲避捕猎者而迁移。",
+        "D": "偷换概念：繁殖地在东南海岸，东北海岸是觅食地。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "报道称美国人如今的牛奶饮用量比上世纪七十年代少 37%，与如今喝得更少相符，对应选项 C。",
+      "steps": [
+        "审题关键词：What does the passage say about Americans。",
+        "原文定位：Americans drink 37% less milk than they did in the 1970s.",
+        "同义替换：drink 37% less milk 对应 They consume less milk these days，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及美国人偏好低脂牛奶。",
+        "B": "与原文相反：原文说牛奶正被负面描述，不再被宣传为有营养。",
+        "C": "正确：美国人饮奶量比 1970 年代少 37%。",
+        "D": "无中生有：原文未比较美国人和英国人的购买量。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "报道称牛奶曾以营养著称，如今日渐不受欢迎，还常被负面描述，说明人们不再认为它像过去那样健康，对应选项 A。",
+      "steps": [
+        "审题关键词：How do Americans and British people think of milk nowadays。",
+        "原文定位：what was once advertised as nutritious is becoming unpopular；Milk is increasingly being described in a negative light.",
+        "同义替换：described in a negative light 对应 not as healthy as once thought，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：牛奶如今常被负面描述，不如以往被认为健康。",
+        "B": "无中生有：原文未讨论牛奶是否不易保鲜。",
+        "C": "无中生有：原文未说牛奶对老年人更有益。",
+        "D": "偷换概念：原文只说牛奶热量不高，未说它让人发胖。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "报道解释乳糖需一系列复杂蛋白质才能分解，而多数人断奶后不再产生这些蛋白质，故有人喝奶会腹痛，对应选项 C。",
+      "steps": [
+        "审题关键词：Why does drinking milk cause pain in some people。",
+        "原文定位：most of us don't continue producing the complex proteins in our body, which are necessary to break down the lactose.",
+        "同义替换：don't continue producing the complex proteins 对应 lack the necessary proteins to digest it，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说疼痛源于每日饮用量过多。",
+        "B": "偷换概念：问题出在分解乳糖的蛋白质，而非对某些矿物质敏感。",
+        "C": "正确：缺乏分解乳糖所需的复杂蛋白质。",
+        "D": "无中生有：原文未提及与牛奶相克的食物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "报道说牛奶虽有消化问题，却含维生素 A、D 及蛋白质，即能提供必要的营养，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the passage say is a benefit of milk。",
+        "原文定位：It contains vitamins A and D, as well as protein and isn't full of calories.",
+        "同义替换：contains vitamins A and D, as well as protein 对应 It provides some necessary nutrients，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说消化问题仍存在，未说病人更易消化。",
+        "B": "正确：牛奶含维生素 A、D 和蛋白质等营养。",
+        "C": "无中生有：原文未把它与其他动物产品作健康比较。",
+        "D": "与原文相反：原文说牛奶热量并不高，非提供足够热量。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格修饰 praise，指父母持续不断地表扬孩子，constant 意为持续不断的，与后文讨论过度表扬相符，对应选项 B。",
+      "steps": [
+        "审题：空格位于 benefit from 与 praise 之间，需形容词修饰 praise 的方式。",
+        "语境：后文讨论 over-praising 以及同一表扬方式反复使用，说明此处指持续不断的表扬。",
+        "选词：constant 意为持续不断的，代入后表示孩子未必从不断的表扬中受益，锁定 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格修饰 effect，句意为过度表扬可能带来负面影响，negative 意为负面的，与转折语境相符，对应选项 G。",
+      "steps": [
+        "审题：over-praising can have a 后接 effect，需形容词修饰影响的性质。",
+        "语境：上文说父母以为在培养自信，however 转折引出过度表扬的弊端。",
+        "选词：negative 意为负面的，可修饰 effect，表示负面效果，锁定 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰 use the same praise，指反复使用同一句表扬，repeatedly 意为反复地，与后文变空洞相呼应，对应选项 K。",
+      "steps": [
+        "审题：use the same praise 后需副词，说明使用表扬的方式。",
+        "语境：后文 it may become empty and no longer valued 说明重复使用会失效。",
+        "选词：repeatedly 意为反复地，符合反复使用同一表扬的语义，锁定 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格为被动结构，指孩子认为做任何事都必须得到表扬，rewarded 意为得到奖励，与 with praise 搭配，对应选项 L。",
+      "steps": [
+        "审题：anything they do must be 后接过去分词，并与 with praise 搭配。",
+        "语境：前文说表扬会变成一种 expectation，即凡事都要有回报。",
+        "选词：rewarded 与 with praise 搭配意为受到表扬作为奖励，锁定 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格前为 fear of，后接 their parents，指因害怕让父母失望而回避冒险，disappointing 意为使失望，对应选项 C。",
+      "steps": [
+        "审题：fear of 后接动名词，their parents 作其宾语。",
+        "语境：本句说孩子因害怕某种结果而回避冒险，符合让父母失望的担忧。",
+        "选词：disappointing 与 their parents 搭配，意为让父母失望，锁定 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格与 process 形成对比，指关注过程而非结果，outcome 意为结果，与 rather than 结构契合，对应选项 H。",
+      "steps": [
+        "审题：the process rather than the 后需名词，与 process 构成对照。",
+        "语境：后文 recognition of a child's attempt, or the process 强调过程本身。",
+        "选词：outcome 意为结果，与 process 相对，锁定 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格作 break 的宾语并与 of praise 搭配，指打破习以为常的表扬模式，pattern 意为模式，对应选项 I。",
+      "steps": [
+        "审题：break the 与 of praise 之间需名词，作 break 的宾语。",
+        "语境：we're all so accustomed to 说明这是一种长期固定的做法。",
+        "选词：pattern 意为模式，与 break 搭配表示打破固有模式，锁定 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格后接 between，指区分个人表扬与过程表扬，distinguish 意为区分，与 between 搭配，对应选项 D。",
+      "steps": [
+        "审题：it's important to 后接动词原形，且与 between 搭配。",
+        "语境：后文分别界定 person praise 与 process praise，说明需要把两者区分开。",
+        "选词：distinguish between 意为区分两者，锁定 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格修饰 saying，指个人表扬只是简单地说某人多棒，simply 意为仅仅、简单地，对应选项 N。",
+      "steps": [
+        "审题：Person praise is 与 saying 之间需副词修饰。",
+        "语境：后句 It's a form of personal approval 是对个人表扬的简化界定。",
+        "选词：simply 意为仅仅是，强调其本质简单，锁定 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格为过去分词修饰 efforts，指对方刚刚付出、从事过的努力，undertaken 意为从事，对应选项 O。",
+      "steps": [
+        "审题：the efforts the person has just 后需过去分词，构成后置定语。",
+        "语境：与前文 recognition of a child's attempt 对应，指已经付出的努力。",
+        "选词：undertaken 意为从事、付出，修饰 efforts 表示已付出的努力，锁定 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "E 段指出那名立法职员的话依赖一种固有观念，即关注收入不平等的有色人种女性必定是单亲妈妈，对应选项 E。",
+      "steps": [
+        "审题关键词：legislative staffer、woman of color、single mother。",
+        "原文定位：E 段 relied on the familiar notion that a woman of color；must by definition be a single mom.",
+        "对应判断：D 段记录职员打发游说者的话，E 段点明其假定该类女性必为单亲妈妈，锁定 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "H 段指出经济不稳定跨越种族、性别与地域，甚至波及中产，与各群体都缺乏经济保障一致，对应选项 H。",
+      "steps": [
+        "审题关键词：different races, genders and regions、lack of financial security。",
+        "原文定位：economic instability stretches across race, gender, and geography.",
+        "同义替换：economic instability 对应 lack of financial security，stretches across 对应不同群体皆受影响，锁定 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "M 段引调查数据称 71% 认为对穷人援助太少，另有 37% 认为福利开支过多，与题干表述一致，对应选项 M。",
+      "steps": [
+        "审题关键词：survey、majority、too little assistance、more than a third。",
+        "原文定位：71 percent of respondents believe the country is spending too little on assistance to the poor；37 percent believe we are spending too much.",
+        "同义替换：71 percent 对应 majority，37 percent 对应 more than a third，锁定 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "J 段引 FrameWorks 研究所观点，指出人们会把贫困者看成懒惰、不在乎且未做正确决定，对应选项 J。",
+      "steps": [
+        "审题关键词：research group、struggling、lazy、wrong decisions。",
+        "原文定位：lead us to the perception that people in poverty are lazy, they don't care, and they haven't made the right decisions.",
+        "同义替换：haven't made the right decisions 对应 made the wrong decisions，锁定 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "D 段提到旧制度的残余观念认为母亲应留在家中照顾孩子，丈夫则外出工作，与题干旧制度相符，对应选项 D。",
+      "steps": [
+        "审题关键词：old system、mother、stay home、take care of her children。",
+        "原文定位：a system that expected mothers to stay home with their children while their husbands worked.",
+        "同义替换：expected mothers to stay home 对应 was supposed to stay home，锁定 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "F 段引政策研究所数据称约 1.4 亿美国人贫困或低收入，接近全美人口一半，与题干近 50% 一致，对应选项 F。",
+      "steps": [
+        "审题关键词：nearly 50%、poor or receive low pay。",
+        "原文定位：the Institute for Policy Studies found that 140 million people are poor or low-income. That's almost half the U.S. population.",
+        "同义替换：almost half 对应 nearly 50%，low-income 对应 receive low pay，锁定 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "N 段指出美国人惯常高估黑人领取公共援助的比例，与题干说美国人高估领取福利的黑人数量一致，对应选项 N。",
+      "steps": [
+        "审题关键词：Americans、overestimate、blacks receiving welfare。",
+        "原文定位：Americans routinely overestimate the share of black recipients of public assistance programs.",
+        "同义替换：routinely overestimate 对应 usually overestimate，share of black recipients 对应数量，锁定 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "I 段指出若无家庭、朋友、学校和社区的帮助，找到机会几乎不可能，说明仅靠自身脱贫不现实，对应选项 I。",
+      "steps": [
+        "审题关键词：impossible、lift themselves out of poverty、on their own。",
+        "原文定位：finding opportunity without help from families, friends, schools, and community is virtually impossible.",
+        "同义替换：without help 对应 on their own，virtually impossible 对应 impossible，锁定 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "C 段说如今收入不平等的面孔看起来像我们所有人，意味着无人能置身事外，与题干表述一致，对应选项 C。",
+      "steps": [
+        "审题关键词：Nowadays、none of us、get away from income inequality。",
+        "原文定位：Today's faces of income inequality and lack of opportunity look like all of us.",
+        "同义替换：look like all of us 对应 none of us can get away from，锁定 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "L 段表示穷人靠政府福利度日时，外界对他们的成见会变得更糟，与题干福利使负面看法更甚一致，对应选项 L。",
+      "steps": [
+        "审题关键词：Assumptions、more negative、live on welfare。",
+        "原文定位：Assumptions get worse when people who are poor use government benefits to help them survive.",
+        "同义替换：get worse 对应 become even more negative，government benefits 对应 welfare，锁定 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "原文把无聊界定为想要却无法从事满意活动的难受体验，即想做却做不成时才会无聊，对应选项 A。",
+      "steps": [
+        "审题关键词：accepted psychological definition、experience boredom。",
+        "原文定位：the distasteful experience of wanting, but being unable, to engage in satisfying activity.",
+        "同义替换：wanting, but being unable 对应 don't have the chance to do what they want，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：想从事满意活动却无法做到时便会产生无聊。",
+        "B": "偷换概念：定义针对活动本身，并非所学材料令人不悦。",
+        "C": "偷换概念：distasteful 修饰这种体验，不代表任何不快之事都致无聊。",
+        "D": "无中生有：定义未提及例行日常活动会引发无聊。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "原文指出无聊与开车走神、无节制吃零食、酗酒及赌博成瘾等行为问题相关，这些均属有害行为，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the author say boredom can lead to。",
+        "原文定位：Boredom has been linked to behavior issues including inattentive driving, mindless snacking, excessive drinking, and addictive gambling.",
+        "同义替换：behavior issues 对应 Harmful conduct，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说无聊能带来决心。",
+        "B": "与原文相反：无聊与注意力不集中相关，而非提升专注。",
+        "C": "偷换概念：原文说无聊使人寻求刺激，并非精神退化。",
+        "D": "正确：无聊与酗酒、赌博成瘾等有害行为相关。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "一组心理学家发现三分之二的男性和四分之一的女性宁愿电击自己，也不愿独自静坐思考，即宁可自伤也要摆脱无聊，对应选项 B。",
+      "steps": [
+        "审题关键词：finding of one team of psychologists in their experiment。",
+        "原文定位：two-thirds of men and a quarter of women would rather self-administer electric shocks than sit alone with their thoughts.",
+        "同义替换：would rather self-administer electric shocks 对应 choose to hurt themselves rather than endure boredom，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：志愿者观看影片时可自施电击，并非偏好无聊影片。",
+        "B": "正确：多数人宁愿电击自己也不愿独坐思考。",
+        "C": "与原文相反：男性比例高于女性，并非男性更免疫。",
+        "D": "偷换概念：十五分钟是独坐时长，非其忍耐上限。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者认为无聊并非全无好处，它通过促进自我反思和白日梦来激发创造力，故能推动创造性思考，对应选项 C。",
+      "steps": [
+        "审题关键词：Why does the author say boredom isn't all bad。",
+        "原文定位：By encouraging self-reflection and daydreaming, it can spur creativity.",
+        "同义替换：spur creativity 对应 promote creative thinking，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说激发创造力，未说增强记忆。",
+        "B": "偷换概念：原文说的是白日梦与创造力，并非放松时间。",
+        "C": "正确：无聊能通过激发创造力带来好处。",
+        "D": "无中生有：原文未提及促进独立学习。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者建议放下手机、静观一会儿，让大脑处于无聊状态，这样才可能想出解决难题的新点子，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the author suggest one do、challenging problem。",
+        "原文定位：put away your smartphone for a while, and you might unlock your next big idea.",
+        "判断：留出时间让自己无聊才能激发新想法，对应 allow oneself some time to be bored，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：作者并未劝人停止空想或把目标定得更大。",
+        "B": "与原文相反：作者建议放下手机，而非解锁手机。",
+        "C": "偷换概念：作者建议减少外部刺激而非四处寻找刺激。",
+        "D": "正确：给自己一点无聊时间才可能想出好点子。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "开篇说巴西和刚果等国的森林备受环保人士关注，因南美与撒哈拉以南非洲正大规模毁林，对应选项 B。",
+      "steps": [
+        "审题关键词：catching environmentalists' attention nowadays。",
+        "原文定位：Forests in countries like Brazil and the Congo get a lot of attention from environmentalists；every year almost 5 million hectares are lost.",
+        "同义替换：deforestation on an enormous scale 对应 forests are fast shrinking，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说富国掠夺穷国资源。",
+        "B": "正确：发展中国家森林正以每年近五百万公顷的速度消失。",
+        "C": "偷换概念：原文说西方森林在扩张，并非吞食全球农田。",
+        "D": "与原文相反：原文关注的是发展中国家毁林，非富国不作为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "原文指出西方森林扩张最快的地方，历史上树木就很少，即过去森林覆盖率最低的国家增长最快，对应选项 C。",
+      "steps": [
+        "审题关键词：Which countries have the fastest forest growth。",
+        "原文定位：Forests are spreading in almost all Western countries, with the fastest growth in places that historically had rather few trees.",
+        "同义替换：places that historically had rather few trees 对应 used to have the lowest forest coverage，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：爱尔兰独立只是其森林比例低的背景，非增长最快原因。",
+        "B": "无中生有：原文未提木材需求最大的国家增长最快。",
+        "C": "正确：历来树木稀少的地方森林增长最快。",
+        "D": "偷换概念：政府补贴是普遍原因，不能解释哪国增长最快。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "原文说历史上政府出于战船用材、郊区建房等不同原因保护并推广森林，故历史上推动林地扩张的是政府倡导，对应选项 A。",
+      "steps": [
+        "审题关键词：What has encouraged forest growth historically。",
+        "原文定位：Throughout history, governments have protected and promoted forests for diverse reasons.",
+        "同义替换：protected and promoted 对应 advocacy，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：历史上政府一直保护和推广森林。",
+        "B": "偷换概念：原文只说木材可造战船，未说用作燃料。",
+        "C": "无中生有：原文未把森林扩张归于气候适宜。",
+        "D": "无中生有：原文未提及绿色运动的推动作用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "原文称如今森林愈发受欢迎，因为它们能吸收空气中的碳污染，即有助于改善空气质量，对应选项 C。",
+      "steps": [
+        "审题关键词：accounts for our increasing desire for forests。",
+        "原文定位：Nowadays forests are increasingly welcome because they suck in carbon pollution from the air.",
+        "同义替换：suck in carbon pollution 对应 improving air quality，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说有人不喜欢成排树林的外观，未说因景致而渴望。",
+        "B": "无中生有：原文未提及果树种植园。",
+        "C": "正确：森林能吸收空气中的碳污染。",
+        "D": "偷换概念：建房用材是历史上保护森林的原因之一，非当下主因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "结尾指出西方森林的扩张几乎与其他地区的毁林一样不可阻挡，说明发达国家与发展中国家林地走势相反，对应选项 D。",
+      "steps": [
+        "审题关键词：conclude、prospects of forestation。",
+        "原文定位：The growth of Western forests seems almost as unstoppable as deforestation elsewhere.",
+        "判断：西方增林与其他地区毁林并行，对应发达国家与发展中国家方向相反，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未预言撒哈拉以南非洲沙漠将缩小。",
+        "B": "偷换概念：原文讲森林面积走势，未泛泛谈其作用愈发重要。",
+        "C": "与原文相反：原文说其他地区毁林同样不可阻挡，不会迅速放缓。",
+        "D": "正确：西方森林扩张与其他地区毁林形成相反走势。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

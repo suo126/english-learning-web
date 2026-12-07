@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2021-06-2",
+  "contentHash": "6521ed7194114842",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "报道开篇称一位八十一岁老人此行的使命是去面见教皇，并决定开车前往，他计划做的事正是见教皇，对应选项 A。",
+      "steps": [
+        "审题关键词：plan to do，问老人原本打算做什么。",
+        "原文定位句：The old age pensioner was on a mission to see the Pope，说明此行的目的。",
+        "同义替换：on a mission to see the Pope 与题干 plan 对应，目的就是 See the Pope，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说他此行的使命就是去面见教皇。",
+        "B": "偷换概念：纽卡斯尔是他的出发地，不是计划前往的目的地。",
+        "C": "无中生有：德国是他误入之地，并非他计划前往。",
+        "D": "偷换概念：去罗马只是目的地，此行真正使命是见教皇。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "报道开篇称老人本想从纽卡斯尔前往罗马，却意外到了德国，最终落到了错误的地方，对应选项 D。",
+      "steps": [
+        "审题关键词：finally happened，问老人最终遭遇了什么。",
+        "原文定位句：ended up in Germany by accident after trying to get from Newcastle。",
+        "同义替换：ended up in Germany by accident 说明他到了错误的地点，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：救护车只是来检查老人状况，并未说他被送医。",
+        "B": "与原文相反：原文说车没有严重受损，只是撞上了路牌。",
+        "C": "无中生有：GPS并未故障，是老人自己输错了地名。",
+        "D": "正确：他本想去罗马，却因输错地名意外到了德国。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "报道首句指出格拉斯哥承诺成为英国首个碳中和城市，也就是在减少碳排放上率先行动，对应选项 C。",
+      "steps": [
+        "审题关键词：What do we learn，抓新闻主旨与首句。",
+        "原文定位句：Glasgow has pledged to become the first carbon neutral city in the UK.。",
+        "同义替换：first carbon neutral city 对应 take the lead in reducing carbon emissions，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：2045年是国家目标，报道未说苏格兰会提前达标。",
+        "B": "偷换概念：双方是合作宣布减排策略，并非达成碳排放协议。",
+        "C": "正确：格拉斯哥承诺成为英国首个碳中和城市，率先减排。",
+        "D": "张冠李戴：斯特金是欢迎这一承诺，并未敦促公司减排。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "苏格兰电力首席执行官在能源大会前表示，需要投资相关技术与项目来改造格拉斯哥经济，以实现净零，对应选项 A。",
+      "steps": [
+        "审题关键词：chief executive、ahead of the All Energy Conference。",
+        "原文定位句：we need to invest in the technologies and programmes that transform the rest of Glasgow's economy。",
+        "同义替换：invest in the technologies 对应 invest in new technologies，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他强调需投资技术与项目，助格拉斯哥实现净零目标。",
+        "B": "偷换概念：他说本地可再生能源供应充足，并非要去开发新能源。",
+        "C": "无中生有：原文没有提到需要更严格的监管。",
+        "D": "偷换概念：他把低排放区当作既有优势，而非主张新建更多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "报道称这家日本IT公司推行“办公室猫咪”政策，允许员工把自己的猫带进办公室，以缓解工作压力，对应选项 B。",
+      "steps": [
+        "审题关键词：the Japanese IT firm，问该公司做了什么。",
+        "原文定位句：introduced an office cat policy，并说明 allowing staff to bring their own cats to work。",
+        "同义替换：allowing staff to bring their own cats to work 对应 permits employees to bring cats into their office，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：公司鼓励员工去收容所领养猫，而非向收容所捐款。",
+        "B": "正确：公司允许员工把自己的猫带到办公室上班。",
+        "C": "偷换概念：五千日元奖励的是救助流浪猫的员工，不是养猫的人。",
+        "D": "偷换概念：随心所欲的是办公室里的猫，不是员工。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "报道指出福田不仅鼓励员工带猫上班，还鼓励他们从拥挤的收容所或街头救助流浪猫，并为此发放奖励，对应选项 B。",
+      "steps": [
+        "审题关键词：Fukuda、encourage his employees to do。",
+        "原文定位句：he also encourages his employees to rescue cats from overpopulated shelters or streets。",
+        "同义替换：rescue cats from overpopulated shelters or streets 对应 Rescue homeless cats，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是救助街头的猫，而不是把猫赶离街头。",
+        "B": "正确：他鼓励员工救助来自收容所或街头的流浪猫。",
+        "C": "无中生有：原文没有提到去动物收容所做志愿服务。",
+        "D": "无中生有：原文没有提及设立猫咪保护基金。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "报道结尾指出这项政策已促使其他多家公司纷纷效仿，说明其影响已超出本公司，对应选项 C。",
+      "steps": [
+        "审题关键词：the firm's policy，问报道如何评价该政策。",
+        "原文定位句：The policy has led to various other companies doing the same.。",
+        "同义替换：led to various other companies doing the same 对应 led some other companies to follow suit，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说政策对公司很成功，未提提升知名度。",
+        "B": "无中生有：原文没有说该政策改善了动物福利。",
+        "C": "正确：原文说政策促使其他多家公司效仿。",
+        "D": "偷换概念：猫关电脑只是存在的麻烦，不是对政策成效的总结。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "男子一开口就问Jimmy最近是否来过，并说自己需要见他，可见他想弄清楚Jimmy的下落，对应选项 A。",
+      "steps": [
+        "审题关键词：the man want to do，问男子此行的目的。",
+        "原文定位句：Has Jimmy been coming in lately? 以及 I need to see him。",
+        "同义替换：询问他是否常来并说需要见他，说明他想找到Jimmy，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他反复打听Jimmy是否来过，想找到Jimmy。",
+        "B": "与原文相反：是他和朋友借钱给Jimmy，不是向Jimmy借钱。",
+        "C": "无中生有：原文没有提到他想和Jimmy交朋友。",
+        "D": "偷换概念：他找Jimmy是要回借款，不是问该怎么办。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女子回忆昨天有人来找Jimmy，说他们正在合作一个研究项目，需要Jimmy参与，对应选项 B。",
+      "steps": [
+        "审题关键词：the man who came to see the woman yesterday。",
+        "原文定位句：he needed Jimmy for some study project they were working on。",
+        "同义替换：they were working on 表明两人在合作研究项目，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说那人紧张而强硬，没说他拿不准Jimmy为人。",
+        "B": "正确：他说需要Jimmy参与两人合作的研究项目。",
+        "C": "与原文相反：来人是为研究项目找Jimmy，并非来道歉。",
+        "D": "无中生有：原文没有提到邀请女子加入研究项目。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男子转述Jimmy的说法，称他出了事故并撞坏了别人的车，因此想借钱赔偿，对应选项 C。",
+      "steps": [
+        "审题关键词：题干问Jimmy自称遭遇了什么。",
+        "原文定位句：He told us he'd got into an accident，并称 he damaged someone's car。",
+        "同义替换：he'd got into an accident 对应 He was involved in a traffic accident，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到超速罚单。",
+        "B": "偷换概念：受损的是别人的车，Jimmy自己的车未说严重受损。",
+        "C": "正确：Jimmy说自己出了事故并损坏了别人的车。",
+        "D": "无中生有：原文没有提到他因受伤做手术。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "男子推测Jimmy不愿让父母知道这件事，所以宁愿向朋友借钱把事情瞒下来，对应选项 D。",
+      "steps": [
+        "审题关键词：why did Jimmy borrow money，问借钱的真实原因。",
+        "原文定位句：maybe he doesn't want his parents to know about what happened。",
+        "同义替换：doesn't want his parents to know 对应 conceal something from his parents，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：借钱是用于赔偿，不是捐给慈善机构。",
+        "B": "无中生有：原文没有提到他丢了六十英镑。",
+        "C": "无中生有：原文没有提到给母亲买生日礼物。",
+        "D": "正确：男子推测他不想让父母知道此事。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女子开场便说想向Max请教网上购物的事，并称自己以前从未尝试过，因此她想问的是网上购物，对应选项 B。",
+      "steps": [
+        "审题关键词：the woman want to ask Max about，问女子请教的话题。",
+        "原文定位句：I wanted to ask you about ordering shopping online.。",
+        "同义替换：ordering shopping online 对应 shopping online，送货只是后续话题，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：送货是网上购物的便利之处，她问的是网上购物本身。",
+        "B": "正确：她明确说想请教网上订购食品杂货的事。",
+        "C": "无中生有：原文并没有问到Max去哪里购物。",
+        "D": "无中生有：原文没有问她购物的频率。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男子说网上购物省去了在雨中提重物、在巨大停车场停车后找不到车的麻烦，可见停车是超市购物的难题，对应选项 D。",
+      "steps": [
+        "审题关键词：a problem with shopping in supermarkets。",
+        "原文定位句：trying to park the car on those huge supermarket car parks then not being able to find it again。",
+        "同义替换：not being able to find it again 对应 getting one's car parked 的困扰，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到在货架间寻找商品。",
+        "B": "偷换概念：原文说的是大型停车场难找车，不是路上交通。",
+        "C": "无中生有：他住得远是网购更省钱的理由，并非抱怨开车太远。",
+        "D": "正确：他抱怨在巨大停车场停好车后很难再找到车。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女子担心网上买菜会收到坏水果或破碎的鸡蛋，说明她担心的是食品本身的质量，对应选项 C。",
+      "steps": [
+        "审题关键词：the woman's concern，问女子的担忧。",
+        "原文定位句：how do you know that you won't get bad fruit, or that the eggs won't be broken?。",
+        "同义替换：bad fruit 与 broken eggs 都属于 food quality 问题，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她问的是食品好坏，不是售后服务。",
+        "B": "偷换概念：退换货是男子补充的保障，不是女子最初的担忧。",
+        "C": "正确：她担心收到坏水果或破损的鸡蛋。",
+        "D": "无中生有：原文没有提到包装受损的问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "男子说自己住得离超市远，送货上门反而更便宜，还省下油费，所以网上购物能省钱，对应选项 A。",
+      "steps": [
+        "审题关键词：what does the man find about shopping online。",
+        "原文定位句：I actually found that it was cheaper for me 以及 saving on petrol。",
+        "同义替换：cheaper 与 saving on petrol 共同说明 it saves money，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他认为送货上门更便宜，还省了汽油费。",
+        "B": "无中生有：原文没有提到网上购物选择更多。",
+        "C": "偷换概念：他说生活更简便，但没有说购物乐趣增加。",
+        "D": "无中生有：原文没有涉及节省时间。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "研究显示约一成英国儿童患有数学焦虑，对数学怀有从愤怒到绝望的强烈负面情绪，对应选项 D。",
+      "steps": [
+        "审题关键词：a recent study find about some British children。",
+        "原文定位句：10 percent of British children suffer from math anxiety，并解释为 overwhelming negative emotions。",
+        "同义替换：overwhelming negative emotions 对应 strong negative emotions，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：研究强调多数焦虑儿童数学能力正常甚至较高。",
+        "B": "无中生有：原文没有提到他们需要医疗帮助。",
+        "C": "偷换概念：原文关注焦虑情绪，不是课堂跟不上要补课。",
+        "D": "正确：数学焦虑指对数学的强烈负面情绪。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章指出社会上普遍误以为只有成绩差的孩子才会有数学焦虑，而研究结果恰恰相反，对应选项 B。",
+      "steps": [
+        "审题关键词：widespread misunderstanding about math anxiety。",
+        "原文定位句：There's a widespread misunderstanding that only low performing children suffer from math anxiety.。",
+        "同义替换：only low performing children 对应 affects low performing children only，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说焦虑会不治自愈。",
+        "B": "正确：这正是原文点出的普遍误解。",
+        "C": "偷换概念：原文谈的是成绩表现，没有涉及智力高低。",
+        "D": "无中生有：原文没有提到贫困家庭的孩子。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "研究提出，经历数学焦虑的学生中多数具备正常乃至较高的数学能力，打破了成绩差才焦虑的成见，对应选项 A。",
+      "steps": [
+        "审题关键词：British students with math anxiety。",
+        "原文定位句：the majority of students experiencing math anxiety have normal to high math ability。",
+        "同义替换：normal to high 对应 average to strong，majority 对应 most，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：多数有数学焦虑的学生能力属正常到较高水平。",
+        "B": "无中生有：原文没有提到他们得到老师及时帮助。",
+        "C": "无中生有：原文没有提到心理咨询能恢复信心。",
+        "D": "偷换概念：中学阶段只是焦虑影响的范围之一，并非学生多来自中学。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "世界卫生组织近日将电脑游戏成瘾认定为一种疾病，理由是各国专家对此已形成共识，对应选项 C。",
+      "steps": [
+        "审题关键词：the World Health Organization、conclusion。",
+        "原文定位句：the World Health Organization has recognized addiction to computer games as a disease。",
+        "同义替换：recognized addiction to computer games as a disease 对应 Addiction to computer games is a disease，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说社交媒体依赖尚无足够数据称为成瘾。",
+        "B": "无中生有：原文没有提到智能手机成瘾人数过多。",
+        "C": "正确：世卫组织已将电脑游戏成瘾列为疾病。",
+        "D": "偷换概念：家长老师多年担心游戏上瘾，但不是世卫的结论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "文章说这类人把电脑游戏置于应尽责任之上，甚至不上学、不工作、不社交，对应选项 A。",
+      "steps": [
+        "审题关键词：people with addictive behavior，问成瘾者的行为特征。",
+        "原文定位句：Such people make computer games a priority over their responsibilities.。",
+        "同义替换：a priority over their responsibilities 对应 They prioritize their favored activity over what they should do，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他们把游戏排在自身责任之前。",
+        "B": "偷换概念：原文强调优先级错位，没有说随时随地都玩。",
+        "C": "无中生有：原文没有提到他们意识不到危害。",
+        "D": "无中生有：原文没有说他们不靠专业帮助就无法戒除。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "部分行为专家认为相关研究不足，现在把电脑游戏成瘾称为疾病还为时过早，对应选项 D。",
+      "steps": [
+        "审题关键词：some behavior experts think of addiction to computer games。",
+        "原文定位句：Some argue that there's not enough research，并称 it is too early to call computer game addiction a disorder。",
+        "同义替换：not enough research 与 too early 对应 not enough evidence，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说它危害比先前认为的小。",
+        "B": "无中生有：原文只说为时过早，没有断言永远不会达成共识。",
+        "C": "无中生有：原文没有提到游戏有助于培养创造力。",
+        "D": "正确：他们认为研究不足，定性为疾病为时过早。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章举例说瑞士护照是深红色，而多数欧洲国家的护照取一种近乎棕色的红色，对应选项 C。",
+      "steps": [
+        "审题关键词：most European passports。",
+        "原文定位句：most European countries prefer a shade of red，随后补充 That's almost brown.。",
+        "同义替换：a shade of red 加 almost brown 对应 a shade of red bordering on brown，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：欧洲护照颜色相近，但原文强调的是这种红偏棕。",
+        "B": "偷换概念：深色显得正式是各国选色的原因，并非欧洲护照更正式。",
+        "C": "正确：原文说多数欧洲国家的护照是一种近乎棕色的红。",
+        "D": "与原文相反：原文说多数欧洲国家偏好同一种红，并非各国颜色各异。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章指出护照设计虽无关于颜色的官方规定，但各国都遵循一套通行规范并遵守若干强制要求，对应选项 D。",
+      "steps": [
+        "审题关键词：the design of passports。",
+        "原文定位句：countries follow a certain set of norms when designing them。",
+        "同义替换：follow a certain set of norms 对应 follow some common standards，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说封面深色能遮盖污渍磨损，并非要求护照耐磨损。",
+        "B": "偷换概念：国际民航组织建议合适尺寸，并非要求各国尺寸相同。",
+        "C": "与原文相反：原文要求材料可弯曲，没有说要稀有材料。",
+        "D": "正确：各国设计护照时遵循一套通行的规范。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章解释各国坚持选用较深、较保守的颜色，是因为这样的护照封面看起来更正式，对应选项 B。",
+      "steps": [
+        "审题关键词：Why are dark colors chosen for passport covers，问封面选深色的原因。",
+        "原文定位句：countries stick to darker and more conservative colors because they appear more official。",
+        "同义替换：appear more official 直接对应 look more official，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说深色更显正式，传统只是次要感受。",
+        "B": "正确：深色封面看起来更正式，这是选色原因。",
+        "C": "无中生有：原文没有说航空公司偏爱深色。",
+        "D": "无中生有：深色可遮盖污渍，但原文没有说便于识别。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "许多国家在护照内页印上本国知名地理与野生动植物图案，这些图案兼作安全防伪特征，对应选项 D。",
+      "steps": [
+        "审题关键词：one special function of the images inside many passports，问内页图案的特殊功能。",
+        "原文定位句：which also function as security features as some are only visible under a special light。",
+        "同义替换：security features 直接对应 for security，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：图案有审美成分，但原文强调其防伪功能。",
+        "B": "无中生有：原文没有说图案是为增加多样性。",
+        "C": "偷换概念：特殊光线下可见是防伪手段，不是为了可见性。",
+        "D": "正确：这些图案兼作安全防伪特征。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格所在句意为研究结论的含义是孤独是一个巨大却无声的风险因素，填 implication 表示含义，对应选项 I。",
+      "steps": [
+        "审题关键词：The ___ is that，空格作主语，后接表语从句说明研究含义。",
+        "原文定位句：The ___ is that loneliness is a huge, if silent, risk factor.。",
+        "词义匹配：implication 意为“含义、暗示”，指研究揭示的道理，与 that 从句搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "独居者不太可能按时去看医生、去锻炼或健康饮食，医生预约用复数 appointments，对应选项 B。",
+      "steps": [
+        "审题关键词：go to doctor ___，与后面的 to exercise 并列。",
+        "原文定位句：less likely to go to doctor ___ , to exercise，需填名词与 go to 搭配。",
+        "词义匹配：appointment 意为预约，与 go to doctor 搭配指按预约就诊，故选复数。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "多国公共卫生专家正在争论如何应对社会普遍存在的孤独问题，are debating 构成进行时，对应选项 D。",
+      "steps": [
+        "审题关键词：experts are ___ how to address，空格与 are 构成进行时。",
+        "原文定位句：are ___ how to address widespread loneliness in our society。",
+        "词义匹配：debate 意为辩论、争论，后接 how to 从句表所争之事。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "英国孤独事务大臣说孤独几乎在某个时刻触及我们每个人，主语第三人称单数用 touches，对应选项 O。",
+      "steps": [
+        "审题关键词：Loneliness ___ almost every one of us，缺谓语动词。",
+        "原文定位句：Loneliness ___ almost every one of us at some point。",
+        "词义匹配：touch 此处意为触及、影响，主语单数需用 touches。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "大臣警告孤独会给日益孤立的人带来非常严重的健康后果，health 后用名词 consequences，对应选项 C。",
+      "steps": [
+        "审题关键词：very serious health ___ for individuals。",
+        "原文定位句：It can lead to very serious health ___ for individuals who become isolated。",
+        "词义匹配：consequence 意为后果，与 lead to 搭配，用复数泛指各类后果。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "巴伦发起的“让我们谈孤独”活动引发了全英范围内关于孤独的艰难对话，用 sparked 表示引发，对应选项 L。",
+      "steps": [
+        "审题关键词：campaign that ___ difficult conversations，缺谓语动词。",
+        "原文定位句：___ difficult conversations across Britain，说明活动引发全英的艰难对话。",
+        "词义匹配：spark 意为引发、激起，过去式与 campaign 已发起的时态相符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "他支持设置“友好长椅”，即鼓励人们坐下互相聊天的公共休息区，修饰 benches 用 friendly，对应选项 F。",
+      "steps": [
+        "审题关键词：___ benches，后接定语从句解释其为公共休息区。",
+        "原文定位句：public seating areas where people are encouraged to go and chat，说明长椅用于社交。",
+        "词义匹配：friendly 修饰 benches，呼应鼓励陌生人交谈的用意。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "这位大臣还在推动阻止公交线路被削减，以免人们因此陷入孤立，is pushing 表持续推动，对应选项 J。",
+      "steps": [
+        "审题关键词：The minister is also ___ to stop，需现在分词与 is 搭配。",
+        "原文定位句：The minister is also ___ to stop public transportation from being cut。",
+        "词义匹配：push 后接 to do 意为力推做某事，进行时表明持续推动。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "2018年一项调查中超过五分之一的英美成年人表示经常或总是感到孤独，填 survey，对应选项 N。",
+      "steps": [
+        "审题关键词：said in a 2018 ___，空格为介词短语中心词。",
+        "原文定位句：said in a 2018 ___ that they often or always feel lonely，空格为调查一词。",
+        "词义匹配：survey 指调查，与 in a 2018 搭配表示数据来源。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "研究还发现即便在已婚者中也有三成关系处于严重紧张状态，修饰 strained 用副词 severely，对应选项 K。",
+      "steps": [
+        "审题关键词：30% of relationships are ___ strained，空格修饰形容词。",
+        "原文定位句：30% of relationships are ___ strained。",
+        "词义匹配：severely 意为严重地，修饰 strained 表示紧张程度深。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "C段提到即便罐中只有四五颗坚果，无数字语言的人也难以跟踪其数量的变化，对应选项 C。",
+      "steps": [
+        "审题关键词：keep track of the change in numbers、even when the total is very small。",
+        "原文定位句：anumeric people have some trouble keeping track of how many nuts remain in the can。",
+        "同义替换：how many nuts remain 对应数量变化，even if there are only four or five in total 对应总量很小。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "H段指出，与其他哺乳动物相比，人类的数感并不像许多人以为的那样出色，对应选项 H。",
+      "steps": [
+        "审题关键词：numerical instincts、other mammals。",
+        "原文定位句：our numerical instincts are not as remarkable as many assume。",
+        "同义替换：not as remarkable as many assume 对应题干 not so superior to those of other mammals as is generally believed。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "E段强调这些无数字语言的人认知正常、并非智力低下，完全适应其长期生活的环境，对应选项 E。",
+      "steps": [
+        "审题关键词：being anumeric、cognitive ability。",
+        "原文定位句：these anumeric people are cognitively normal, well-adapted to the surroundings。",
+        "同义替换：cognitively normal 对应“不影响认知能力”，说明他们并非智力低下。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "B段指出人类约二十万年历史的大部分时间都没有精确表数手段，用数字的人只是少数，对应选项 B。",
+      "steps": [
+        "审题关键词：long history、humans who use numbers、small minority。",
+        "原文定位句：For the bulk of our species' approximately 200,000-year lifespan, we had no means of precisely representing quantities。",
+        "同义替换：number-conscious people like us are the unusual ones 对应“只占极少数”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "K段结尾说，若想真正理解不同文化间的认知差异，就必须不断深入探索语言的多样性，对应选项 K。",
+      "steps": [
+        "审题关键词：题干中的 in-depth study 与 cognitive differences，问深入研究语言差异的作用。",
+        "原文定位句：we must continually explore the depths of our species' linguistic diversity。",
+        "同义替换：explore the depths of our species' linguistic diversity 对应深入研究语言差异。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "D段总结说，多项实验得出一个简单结论：没有数字词的人很难做数量区分，对应选项 D。",
+      "steps": [
+        "审题关键词：题干中的 conclusion、many experiments 与 distinguishing quantities。",
+        "原文定位句：they struggle to make quantitative distinctions that probably seem natural to someone like you or me。",
+        "同义替换：struggle to make quantitative distinctions 对应 have a hard time distinguishing quantities。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "G段指出我们并非天生就能熟练处理数量区分，这种能力要靠后天文化传统灌输，对应选项 G。",
+      "steps": [
+        "审题关键词：quantitative distinctions、not an inborn skill。",
+        "原文定位句：We are not born to handle quantitative distinctions skillfully.。",
+        "同义替换：not born to 对应“非天生”，强调该能力来自后天习得。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "A段说我们的生活由数字主宰，我们用来思考的精确数字影响着生活的一切，对应选项 A。",
+      "steps": [
+        "审题关键词：every aspect of our lives、affected by numbers。",
+        "原文定位句：our own lives are governed by numbers，并称 impact everything in our lives。",
+        "同义替换：are governed by numbers 与 impact everything in our lives 对应“生活各方面都受数字影响”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "I段解释十进制等记数法以较小的数作为较大数的基础，较大的数由较小的数构成，对应选项 I。",
+      "steps": [
+        "审题关键词：larger numbers、built upon smaller numbers。",
+        "原文定位句：these smaller numbers are the basis of larger numbers。",
+        "同义替换：are the basis of larger numbers 对应 to be built upon smaller numbers，说明大数建立在小数之上。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "F段指出真正掌握数字词的确切含义是个艰苦过程，孩子们要花好几年才能做到，对应选项 F。",
+      "steps": [
+        "审题关键词：takes great efforts、children、number words。",
+        "原文定位句：acquiring the exact meaning of number words is a painstaking process that takes children years。",
+        "同义替换：painstaking process 与 takes children years 对应“花费很大努力”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章指出五十年前制糖业资助哈佛科学家做研究，把公众注意力从糖的心脏病风险转向膳食脂肪，对应选项 B。",
+      "steps": [
+        "审题关键词：Harvard scientists、50 years ago。",
+        "原文定位句：the sugar industry paid Harvard scientists for research that shifted the focus away from sugar's role in heart disease。",
+        "同义替换：shifted the focus away from sugar 对应 turned public attention away from the health risks of sugar to fat。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究并未提升公众对心脏病成因的认知，而是转移焦点。",
+        "B": "正确：该研究把焦点从糖转向膳食脂肪。",
+        "C": "与原文相反：被置于聚光灯下的是膳食脂肪，而非制糖业。",
+        "D": "偷换概念：研究由糖业出资，目的不是大规模研究糖的作用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "内斯尔追踪发现近一百七十项研究里约九成结果有利于资助方，几乎都在为出资者利益服务，对应选项 D。",
+      "steps": [
+        "审题关键词：Marion Nestle、present-day nutrition studies。",
+        "原文定位句：Roughly 90% of nearly 170 studies favored the sponsor's interest。",
+        "同义替换：favored the sponsor's interest 对应 serve the purpose of the funders。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：花一年做非正式追踪的是内斯尔本人，不是研究本身。",
+        "B": "偷换概念：原文只说其他系统综述支持她的结论，未说研究基于综述。",
+        "C": "偷换概念：原文强调的是结论偏向资助方，而非资金来源本身。",
+        "D": "正确：约九成研究结果都符合资助方的利益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章披露可口可乐资助知名科学家和机构，宣扬对抗肥胖应多重视运动、少关注吃喝，对应选项 A。",
+      "steps": [
+        "审题关键词：what did Coca-Cola-funded studies claim。",
+        "原文定位句：people should pay more attention to exercise and less to what they eat and drink。",
+        "同义替换：pay more attention to exercise 与 less to what they eat and drink 对应 exercise is more important to good health than diet。"
+      ],
+      "optionNotes": {
+        "A": "正确：这些研究宣扬运动比饮食更重要。",
+        "B": "与原文相反：这些信息恰恰是让人少关注吃喝。",
+        "C": "无中生有：原文没有说研究称可乐不会导致发胖。",
+        "D": "张冠李戴：可口可乐是出资方，未说食品业在抗肥胖中作用重大。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "利布曼指出，食品业出钱做研究往往得到它想要的结果，即结论常偏向本行业而缺乏客观性，对应选项 C。",
+      "steps": [
+        "审题关键词：Liebman、industry-funded research。",
+        "原文定位句：it often gets what it pays for，并补充 what it pays for is often a pro-industry finding。",
+        "同义替换：a pro-industry finding 对应 rarely results in objective findings。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究虽涉及营养健康，问题在于结论不客观。",
+        "B": "偷换概念：消费者困惑在文中另有提及，不是她对行业资助研究的判断。",
+        "C": "正确：行业资助的研究往往得出有利于本行业的结论。",
+        "D": "无中生有：原文未说她认为这类研究违背公共利益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者建议消费者读到最新营养学发现时要持怀疑态度，并忽略新闻推送里冒出的最新研究，对应选项 D。",
+      "steps": [
+        "审题关键词：the author's advice to consumers。",
+        "原文定位句：consumers should be skeptical when reading the latest finding in nutrition science。",
+        "同义替换：should be skeptical when reading the latest finding 对应 think twice about new nutrition research findings。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者主张依据专家与官方膳食指南，而不是凭直觉。",
+        "B": "偷换概念：作者让人怀疑新研究，而非怀疑膳食专家建议。",
+        "C": "偷换概念：作者说的是忽略新研究，不是忽略无关信息。",
+        "D": "正确：消费者应对新营养学研究结论保持怀疑。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者以父亲三十五年只效力三家公司为例，说明过去人们把长期留任并逐步晋升视为成功，对应选项 C。",
+      "steps": [
+        "审题关键词：the example of his father、illustrate。",
+        "原文定位句：Success was once defined as being able to stay at a company for a long time。",
+        "同义替换：once defined 对应过去人们的成功观，父亲的经历正是例证。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：父亲例子说明的是过去的成功观，不是达到顶峰耗时。",
+        "B": "偷换概念：积累财富只是过去成功目标的一部分，非举例重点。",
+        "C": "正确：父亲的经历说明过去把长期留在一家公司视为成功。",
+        "D": "偷换概念：长期任职是过去成功观的表现，举例并非只为说明任职时长。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "作者回忆刚入职场时，若不每三四年换一次公司就无法在职业上取得进展，换工作成了晋升途径，对应选项 B。",
+      "steps": [
+        "审题关键词：why did people often change jobs、when the author started his career。",
+        "原文定位句：you simply weren't getting ahead in your career。",
+        "同义替换：getting ahead in your career 对应 a way to advance in their career。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说换工作是一种时尚。",
+        "B": "正确：当时不换公司就无法在职业上进步。",
+        "C": "无中生有：原文没有把换工作归因于就业市场变化。",
+        "D": "与原文相反：原文说人们主动频繁换公司，并非难以长期保住工作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章说如今同时为五家企业服务是一种荣誉，许多公司把这类专业人士视为急需的顶尖人才，对应选项 A。",
+      "steps": [
+        "审题关键词：working for several businesses at the same time。",
+        "原文定位句：consulting or freelancing for five businesses at the same time is a badge of honor。",
+        "同义替换：badge of honor 与 valuable 说明他们被视为最受珍视的人才。"
+      ],
+      "optionNotes": {
+        "A": "正确：这些人是公司争相求助的顶尖专业人才。",
+        "B": "偷换概念：原文强调其价值被认可，没有说潜能得到充分发挥。",
+        "C": "无中生有：原文没有提到他们能掌控作息。",
+        "D": "偷换概念：荣誉感来自受聘多家企业，并非以解决问题为荣。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章指出，人们逐渐认识到兼顾工作与生活、从事热爱之事的人更专注高效，能为客户创造更大价值，对应选项 C。",
+      "steps": [
+        "审题关键词：businesses come to recognize now。",
+        "原文定位句：people who balance work and play 与 are more focused and productive，二者说明这类人价值更大。",
+        "同义替换：delivering greater value 对应 contribute more，点明哪类人对企业贡献更大。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：企业寻找能解决难题的人才，但题干问的是如今认识到什么。",
+        "B": "偷换概念：原文强调这类人能带来更大价值，而非如何变得更专注。",
+        "C": "正确：人们认识到兼顾工作与生活、做热爱之事的人价值更大。",
+        "D": "无中生有：原文没有探讨某些人为何更热爱工作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章结尾说，零工经济本身将成为推动经济与社会变革的引擎，带来深刻变化，对应选项 D。",
+      "steps": [
+        "审题关键词：the gig economy、成为什么。",
+        "原文定位句：the gig economy will itself become an engine of economic and social transformation。",
+        "同义替换：an engine of economic and social transformation 对应 bring about radical economic and social changes。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说平台在传统企业与新经济间搭桥，没有说要迫使企业改革。",
+        "B": "与原文相反：原文说它将推动转型，并未说很快取代传统经济模式。",
+        "C": "偷换概念：技术是冲击全球经济的因素，零工经济并非推动技术进步。",
+        "D": "正确：零工经济将成为经济与社会转型的引擎。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

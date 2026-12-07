@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2020-12-1",
+  "contentHash": "e0eac6182e520c86",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻开篇指出科学家警告一种毒鱼正入侵地中海，随后提到该鱼已在土耳其、塞浦路斯和地中海东部海域被发现，对应选项 D。",
+      "steps": [
+        "审题抓新闻主旨：What is reported in the news? 关注新闻导语所报道的核心事件。",
+        "听音定位导语：首句称 A poisonous fish which has a sting strong enough to kill a human is invading the Mediterranean；随后指出该鱼 was spotted in the waters around Turkey, Cyprus。",
+        "同义替换锁定答案：invading the Mediterranean 与 spotted in the Mediterranean waters 对应选项 D，其余选项均偏离新闻主旨。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：报道称致死案例罕见，并未说许多人已遭袭击。",
+        "B": "与原文相反：原文说该鱼原产南太平洋和印度洋，地中海是被入侵地。",
+        "C": "偷换概念：原文只说可能危及海洋生物，并非已被赶走。",
+        "D": "正确：科学家警告这种致命毒鱼已在地中海海域被发现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "环保人士担心这种高度入侵性鱼类的到来会危及地中海其他海洋生物，即对其他海洋物种构成威胁，对应选项 B。",
+      "steps": [
+        "审题抓关注点：What is the environmentalist concerned about? 关注环保人士对该鱼扩散的担忧。",
+        "听音定位句：The fish, often known as Devil Firefish, is a highly invasive species, and environmentalists fear its arrival could endanger other types of marine life.",
+        "同义替换锁定答案：endanger other types of marine life 与 pose a threat to other marine species 同义，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及该鱼会污染周围海域。",
+        "B": "正确：原文明确指出其入侵可能危及地中海其他海洋生物。",
+        "C": "偷换概念：原文说的是危及海洋生物，未提及破坏食物链。",
+        "D": "无中生有：原文未提及温室气体排放问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻称本周日巴黎市中心几乎一半区域将只允许步行或骑车通行，即有约一半市中心对汽车关闭，对应选项 C。",
+      "steps": [
+        "审题抓举措：What will happen on World Car-Free Day in Paris? 关注无车日的具体安排。",
+        "听音定位句：Almost half the center of Paris will be accessible only by foot or bicycle this Sunday to mark World Car-Free Day.",
+        "同义替换锁定答案：only by foot or bicycle 说明该区域对汽车关闭，almost half 对应 about half，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只限制市中心约一半区域，并非禁止汽车进入全城。",
+        "B": "偷换概念：行人本就可进入，原文强调市中心仅限步行或骑车。",
+        "C": "正确：原文说明巴黎市中心约一半区域在无车日只允许步行或骑车。",
+        "D": "无中生有：原文未提及公交车是唯一允许通行的车辆。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻指出巴黎设立无车日是为应对日益严重的空气污染，此前污染曾使巴黎一度成为全球污染最严重城市，对应选项 D。",
+      "steps": [
+        "审题抓动因：What motivated the mayor of Paris to promote the first World Car-Free Day in her city? 关注市长推动无车日的出发点。",
+        "听音定位句：This is in response to rising air pollution that made Paris the most polluted city in the world for a brief time.",
+        "同义替换锁定答案：rising air pollution 直接对应 the rising air pollution in Paris，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文提到噪音下降 50%，但并非推动无车日的原因。",
+        "B": "无中生有：新闻没有提及全球变暖。",
+        "C": "无中生有：原文未提及汽油价格上涨。",
+        "D": "正确：原文称无车日是为应对使巴黎一度成为全球最脏城市的空气污染。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻称一名菲律宾渔民家中失火，被迫清理家当并搬离住处，即他的房子在火灾中被烧毁，对应选项 A。",
+      "steps": [
+        "审题抓事件：What happened to the Philippine fisherman one day? 关注渔民遭遇的变故。",
+        "听音定位句：A Philippine fisherman was feeling down on his luck when a house fire forced him to clear out his possessions and change locations.",
+        "同义替换锁定答案：a house fire forced him to clear out his possessions 对应 his house was burnt down in a fire，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说一场房屋火灾迫使他清理家当并搬家。",
+        "B": "无中生有：原文未提及财物被盗。",
+        "C": "与原文相反：幸运符一直藏在他床下，并未沉入海中。",
+        "D": "偷换概念：原文说船锚卡在岩石上，并非渔船触礁损毁。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "渔民被迫出售珍藏多年的巨型珍珠，旅游代理告知其为世界最大珍珠，价值约七千六百万英镑，对应选项 C。",
+      "steps": [
+        "审题抓行为：What was the fisherman forced to do? 关注渔民被迫采取的行动。",
+        "听音定位句：the 77-pound giant pearl that he'd kept hidden in his run-down wooden house was the biggest pearl in the world。",
+        "同义替换锁定答案：was forced to sell it 对应 sell the pearl he had kept for years，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说他被迫清空家当并搬家，并非改变捕鱼地点。",
+        "B": "张冠李戴：旅游代理只是告知珍珠价值，并非要给他一份工作。",
+        "C": "正确：原文说明他因火灾被迫出售藏了十年的巨型珍珠。",
+        "D": "无中生有：原文未提及在小岛上过夜。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "旅游代理告知渔民，他藏于破旧木屋中的 77 磅巨型珍珠是世界最大珍珠，估值约 7600 万英镑，对应选项 B。",
+      "steps": [
+        "审题抓告知内容：What did the fisherman learn from the tourist agent? 关注代理对珍珠价值的说明。",
+        "听音定位句：旅游代理称这枚重 77 磅的珍珠 was the biggest pearl in the world, which was valued at 76 million pounds.",
+        "同义替换锁定答案：valued at 76 million pounds 说明其价值极高，对应 extremely valuable，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说希望日后展出吸引游客，并非确定会在博物馆展出。",
+        "B": "正确：代理告知其珍珠为世界最大，价值高达 7600 万英镑。",
+        "C": "偷换概念：14 磅是纽约博物馆阿拉之珠的重量，并非世界最大珍珠。",
+        "D": "与原文相反：纽约博物馆的阿拉之珠仅 14 磅，并非世界最大。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士介绍其公司 Astra Consultants 有 75 年历史、在 50 多个国家设有分支，说明该公司历史悠久，对应选项 A。",
+      "steps": [
+        "审题抓信息：What do we learn about the woman's company? 关注女士对自家公司的介绍。",
+        "听音定位句：We are a global company with 75 years of history, and our clients include some of the world's largest companies.",
+        "同义替换锁定答案：75 years of history 同义替换为 a fairly long history，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士明确称公司已有 75 年历史，历史悠久。",
+        "B": "偷换概念：50 多指的是分公司所在国家数量，不是业务伙伴。",
+        "C": "偷换概念：原文说在 50 多国有分支，并非有 75 个办公室。",
+        "D": "张冠李戴：生产建筑材料的是男士的公司，不是女士的公司。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士介绍自己的公司由祖父于 1950 年创办、现有百余名员工，是一家家族企业，对应选项 D。",
+      "steps": [
+        "审题抓公司性质：What does the man say about his own company? 关注男士公司的来历与规模。",
+        "听音定位句：This is a family business started by my grandfather in 1950.",
+        "同义替换锁定答案：a family business 直接对应 it is a family business，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：公司由祖父创办，并非由父亲创办。",
+        "B": "与原文相反：原文说雇员略多于 100 人，不是约 50 人。",
+        "C": "偷换概念：100 多指员工人数，公司成立于 1950 年而非百年老店。",
+        "D": "正确：男士明确说这是一家由祖父创办的家族企业。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士称公司的主要挑战是本币升值，使其在与印度石材生产商的竞争中逐渐失去优势，对应选项 B。",
+      "steps": [
+        "审题抓问题：What is the main problem with the man's company? 关注男士公司面临的主要挑战。",
+        "听音定位句：Our main challenge is that our national currency is rising, and we're losing competitive advantage to stone producers in India.",
+        "同义替换锁定答案：losing competitive advantage 同义替换为 loss of competitive edge，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及产品设计过时。",
+        "B": "正确：本币升值使公司在与印度同行竞争中失去优势。",
+        "C": "无中生有：原文没有提到原材料供应短缺。",
+        "D": "无中生有：原文未提及多国法律纠纷。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士建议先对男士公司进行财务分析，并分析其在印度的竞争对手，以便给出最佳建议，对应选项 D。",
+      "steps": [
+        "审题抓建议：What does the woman suggest doing to help? 关注女士提出的具体做法。",
+        "听音定位句：I would suggest that you let us first conduct a financial analysis of your company, together with an analysis of your competitors in India.",
+        "同义替换锁定答案：conduct a financial analysis 与 conducting a financial analysis 一致，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：女士未提议引入创新营销策略。",
+        "B": "无中生有：女士没有建议寻找扩大出口的新办法。",
+        "C": "无中生有：原文未提及为员工提供培训。",
+        "D": "正确：女士提议先对公司开展财务分析并分析印度竞争对手。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士赞叹男士家装修效果惊人，称看起来像请了专业室内设计师，表明她对男士的房子印象深刻，对应选项 B。",
+      "steps": [
+        "审题抓人物评价：What do we learn about the woman? 关注女士对男士房子的反应。",
+        "听音定位句：Wow, congratulations, Simon! The place looks absolutely amazing! 以及 I honestly am impressed.",
+        "同义替换锁定答案：looks absolutely amazing 与 am impressed 同义替换为 really impressed，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：女士自认连整屋翻新都做不到，并非装饰专家。",
+        "B": "正确：女士反复称赞房子惊人，并直言自己印象深刻。",
+        "C": "无中生有：女士只说自己不懂从何入手，并非熟悉设计行业。",
+        "D": "偷换概念：原文称赞的是整体装修效果，未提及客厅颜色。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士说自己一段时间以来常买家居设计杂志，会把喜欢的图片剪存下来，装修灵感正来自这些杂志，对应选项 C。",
+      "steps": [
+        "审题抓灵感来源：Where did the man get his ideas for the project? 关注设计灵感出处。",
+        "听音定位句：for a while now, I've been regularly buying home design magazines. Every now and then, I'd save a picture I liked.",
+        "同义替换锁定答案：buying home design magazines 直接对应 from home design magazines，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：哥哥从事建筑行业只是帮忙，不是灵感来源。",
+        "B": "偷换概念：弟弟 Greg 参与施工，但灵感并非来自他。",
+        "C": "正确：男士称自己长期购买家居设计杂志并保存喜欢的设计图。",
+        "D": "与原文相反：男士全程自己设计，并未请专业室内设计师。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男士称这次翻新出人意料地实惠，他卖掉旧家具并把钱投入新材料，哥哥还拿到折扣材料，对应选项 A。",
+      "steps": [
+        "审题抓评价：What did the man say about the project he recently completed? 关注他对翻新项目的评价。",
+        "听音定位句：Actually it was surprisingly affordable. I managed to sell a lot of my old furniture and put that extra money towards the new material.",
+        "同义替换锁定答案：surprisingly affordable 对应 the cost was affordable，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士称翻新费用之低出人意料，即成本可以承受。",
+        "B": "无中生有：原文未评价装修风格是否时尚。",
+        "C": "偷换概念：原文强调花费便宜，未说付出是否值得。",
+        "D": "偷换概念：出人意料的是价格实惠，并非装修效果。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士表示想多向男士请教，她和乔纳森打算翻新客厅，希望从他经验中获得灵感，故邀他下周来家喝咖啡，对应选项 D。",
+      "steps": [
+        "审题抓邀请目的：Why does the woman invite the man to her house next week? 关注邀请的动机。",
+        "听音定位句：And we'd love to get some inspiration from your experience. Are you free to come over for a coffee early next week?",
+        "同义替换锁定答案：get some inspiration from your experience 对应 share his renovation experience，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她只想向男士取经，并非让他与乔纳森谈新项目。",
+        "B": "与原文相反：她家尚未翻新，只是计划翻新客厅。",
+        "C": "无中生有：原文未提及讨论装修预算。",
+        "D": "正确：她希望从男士的翻新经验中获得启发。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "研究显示，英格兰每年花费近三百万英镑用于从耳鼻中取出异物，即支付为病人清除异物的费用，对应选项 C。",
+      "steps": [
+        "审题抓花费对象：What does England spend an annual three million pounds on? 关注这笔钱的具体用途。",
+        "听音定位句：Removing foreign objects from ears and noses costs England almost three million pounds a year, a study suggests.",
+        "同义替换锁定答案：removing foreign objects 对应 removing objects from patients' noses and ears，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是清除异物的费用，不是急诊账单。",
+        "B": "无中生有：原文未提及耳鼻喉疾病研究经费。",
+        "C": "正确：原文首句点明这笔钱用于从耳鼻中取出异物。",
+        "D": "无中生有：原文未提及为幼儿提供常规护理。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "英格兰医院统计数据显示，五至九岁儿童最常因耳朵里有异物而就医，即最可能往耳朵里塞东西，对应选项 B。",
+      "steps": [
+        "审题抓统计结论：What do we learn from England's Hospital Episode Statistics? 关注统计显示的年龄特点。",
+        "听音定位句：Five- to nine-year-olds come to the hospital with something in their ears the most.",
+        "同义替换锁定答案：come to the hospital with something in their ears 对应 put things in their ears，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说一至四岁幼儿最常因鼻中异物就医，未比较好奇心。",
+        "B": "正确：统计显示五至九岁儿童因耳中异物就医最多。",
+        "C": "无中生有：原文未提及儿童把异物放进嘴里。",
+        "D": "无中生有：原文未提及儿童喜欢闻东西。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "研究认为儿童耳鼻中出现异物普遍源于好奇心，孩子有探索耳鼻的冲动，即对这些身体部位感到好奇，对应选项 D。",
+      "steps": [
+        "审题抓原因：What is generally believed to account for children putting things in their ears or noses?",
+        "听音定位句：According to the study, the occurrence of foreign objects in children is generally attributed to curiosity. Children have an impulse to explore their noses and ears.",
+        "同义替换锁定答案：attributed to curiosity 对应 curious about these body parts，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及孩子想引起注意。",
+        "B": "偷换概念：原文提到的冲动指探索耳鼻，不是泛指凭冲动行事。",
+        "C": "无中生有：原文未提及孩子未意识到潜在风险。",
+        "D": "正确：研究将儿童耳鼻异物归因于探索耳鼻的好奇心。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章提到 ReBicycle 介入后送给 Leila 一辆二手自行车，此后她骑车间抑郁逐渐缓解，对应选项 A。",
+      "steps": [
+        "审题抓帮助行为：What did ReBicycle do to help Leila Rahimi? 关注该机构提供的具体帮助。",
+        "听音定位句：At this time, ReBicycle got involved and gave Leila a second-hand bicycle.",
+        "同义替换锁定答案：gave Leila a second-hand bicycle 对应 gave her a used bicycle，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：ReBicycle 送给 Leila 一辆二手自行车帮助她出行。",
+        "B": "偷换概念：文中说的是她步行上英语课的时间被缩短，未替她付费。",
+        "C": "与原文相反：送日用品是她自己步行去超市采购。",
+        "D": "无中生有：原文未提及提供物理治疗。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "文章称 ReBicycle 已捐出 200 多辆自行车，并因需求激增而扩展自行车骑行课程，对应选项 A。",
+      "steps": [
+        "审题抓当前举措：What is ReBicycle doing to help those in need? 关注该机构目前的行动。",
+        "听音定位句：To date, ReBicycle has donated more than 200 bikes to those in need, and is now expanding bike-riding lessons as demand soars.",
+        "同义替换锁定答案：is now expanding bike-riding lessons 对应 expanding bike-riding lessons，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说明该机构正因需求激增而扩展骑车课程。",
+        "B": "无中生有：原文未提及提供免费公共交通。",
+        "C": "无中生有：原文未提及为游客提供徒步导览。",
+        "D": "偷换概念：原文是招募志愿者，并非向当地人募捐。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "演讲者开篇称将介绍自己创办的慈善机构 ReBicycle，该机构向有需要者捐车，可知其是一家慈善组织，对应选项 D。",
+      "steps": [
+        "审题抓机构性质：What do we learn from the passage about ReBicycle? 关注演讲者对机构的定性。",
+        "听音定位句：Today, I would like to talk to you about my charity ReBicycle.",
+        "同义替换锁定答案：my charity ReBicycle 直接对应 a charity organization，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：它组织骑车活动，但本身是慈善机构，不是体育俱乐部。",
+        "B": "偷换概念：文中英语课程是受益者要上的，ReBicycle 并非语言学校。",
+        "C": "无中生有：原文未提及它是一家咨询中心。",
+        "D": "正确：演讲者明确称 ReBicycle 是自己创办的慈善机构。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章称 NASA 科学家想了解更多失重对人体的影响，为此研究其他物种，尤其是老鼠如何应对低重力，对应选项 A。",
+      "steps": [
+        "审题抓研究目标：What do NASA scientists want to learn about? 关注科学家的研究重点。",
+        "听音定位句：To that end, they have been studying how other species deal with low gravity, specifically focusing on mice.",
+        "同义替换锁定答案：how other species deal with low gravity 对应 how animals deal with lack of gravity，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：NASA 研究其他物种，尤其老鼠如何应对低重力。",
+        "B": "偷换概念：研究重点是老鼠如何应对失重，而非笼中互动。",
+        "C": "偷换概念：失重对人体的影响人类已有所了解，NASA 想研究其他物种。",
+        "D": "无中生有：原文未提及老鼠模仿人类行为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章描述实验初期老鼠在笼中笨拙移动、努力分辨方向却不成功，显得很不舒服，即尚未适应低重力环境，对应选项 C。",
+      "steps": [
+        "审题抓初期表现：What does the passage say about the mice at the beginning? 关注实验开始时的状态。",
+        "听音定位句：the mice definitely seem uncomfortable at the beginning of the experiment；它们 They move around clumsily、drifting within the small confines of the cage，努力 figure out which way is up, but without success。",
+        "同义替换锁定答案：seem uncomfortable 与 move around clumsily 说明它们不习惯失重环境，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文只说它们在笼内狭小空间漂移，并非觉得空间小待不下。",
+        "B": "偷换概念：它们确实难以分辨上下，但根本问题是尚未适应失重。",
+        "C": "正确：实验初期老鼠笨拙漂移、难辨方向，表明不适应该环境。",
+        "D": "与原文相反：原文明确说它们感觉不舒服，说明对环境很敏感。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章指出实验第十一天老鼠不只是应对重力变化，还似乎在享受其中，几只沿笼壁奔跑，说明它已适应新环境，对应选项 B。",
+      "steps": [
+        "审题抓第十一天表现：What was observed about the mice on the eleventh day? 关注实验后期行为。",
+        "听音定位句：The eleventh day of the experiment shows the mice are not just dealing with the gravity change but actually seem to be enjoying it.",
+        "同义替换锁定答案：actually seem to be enjoying it 与沿笼壁奔跑对应 felt at home in the new environment，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说它们还开始享受失重，行为并非一成不变。",
+        "B": "正确：第十一天老鼠已在失重环境中自得其乐，表明适应良好。",
+        "C": "无中生有：原文只提到沿笼壁奔跑，未说找到更多活动。",
+        "D": "无中生有：原文未提及老鼠试图逃跑。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "研究显示老鼠大部分日常习惯保持不变，包括自我清洁和饿了进食，说明它们在太空中的表现如同在地球上，对应选项 C。",
+      "steps": [
+        "审题抓研究结论：What did the scientists find about the mice from the experiment? 关注实验最终发现。",
+        "听音定位句：The study showed that the mice kept much of their routines intact, including cleaning themselves and eating when hungry.",
+        "同义替换锁定答案：kept much of their routines intact 对应 behaved as if they were on Earth，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文称老鼠的大部分日常活动保持不变，并未改变。",
+        "B": "与原文相反：原文说它们饿了就吃，没有说后来吃得少了。",
+        "C": "正确：老鼠保持原有日常习惯，表现得就像在地球上一样。",
+        "D": "偷换概念：原文只说习惯保持完整，未说每天重复相同活动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格位于系动词 is 之后作表语；前文强调信任是生活根本，职场同样如此，essential 意为“必不可少的”，对应选项 C。",
+      "steps": [
+        "审题定句法：定位 In the workplace, too, trust is {{26}} 一句，空格在系动词 is 后，需填形容词作表语。",
+        "上下文逻辑：前段称 Trust is fundamental to life，说明信任是根本，职场中信任同样不可或缺。",
+        "词义辨析：备选形容词中 essential 意为“必不可少的”，比 credible 等更契合语义，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格与 fear 并列，需填名词；缺乏信任的组织必然充满恐惧与猜疑，suspicion 意为“猜疑”，对应选项 M。",
+      "steps": [
+        "审题定句法：定位 An organization without trust will be full of fear and {{27}} 一句，空格与名词 fear 并列，需填名词。",
+        "上下文逻辑：本句从反面说明没有信任的组织内部充满恐惧，与之并列的应是同类负面情绪。",
+        "词义辨析：备选名词中 suspicion 意为“怀疑、猜疑”，与 fear 搭配自然，故选 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰名词 time，需填形容词；老板不信任员工、时刻监督，你的日子会很痛苦，miserable 意为“痛苦的”，对应选项 G。",
+      "steps": [
+        "审题定句法：定位 you'll have a {{28}} time 一句，空格在冠词与名词 time 之间，需填形容词。",
+        "上下文逻辑：老板总在检查、纠错并不断提醒，员工处境显然不好。",
+        "词义辨析：备选形容词中 miserable 意为“痛苦的、糟糕的”，miserable 修饰 time 搭配恰当，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格修饰动名词 reminding，前文 all the time 提示频率，需填副词 constantly，意为“不断地”，对应选项 A。",
+      "steps": [
+        "审题定句法：定位 and {{29}} reminding you to do this or that，空格置于动名词 reminding 前，需填副词。",
+        "上下文逻辑：前半句 all the time 说明老板一直在查岗，提醒也应是持续不断。",
+        "词义辨析：备选副词中 constantly 意为“不断地”，与 all the time 呼应，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格前为 spend more time，后接 their backs，需填动名词；彼此不信任的同事要把更多时间用于提防身后，watching 意为“提防”，对应选项 O。",
+      "steps": [
+        "审题定句法：定位 spend more time {{30}} their backs，该结构要求填动名词。",
+        "上下文逻辑：同事互不信任，只能花更多时间互相提防，而不是做有用工作。",
+        "词义辨析：备选 -ing 形式中 watching 与 their backs 搭配，意为“提防背后”，符合语境，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格前为 volumes of，需填复数名词；公司因不信任供应商、承包商和客户而保存大量记录，records 意为“记录”，对应选项 J。",
+      "steps": [
+        "审题定句法：定位 Companies keep large volumes of {{31}} 一句，空格受 of 引导，需填复数名词。",
+        "上下文逻辑：后半句说明公司不信任供应商、承包商和客户，因此要留存大量书面材料。",
+        "词义辨析：备选复数名词中 records 意为“记录、档案”，与 volumes of 搭配自然，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格前为 could be，后无宾语，需填过去分词；无价值的工作若被去除，可节省数百万美元，removed 意为“去除”，对应选项 K。",
+      "steps": [
+        "审题定句法：定位 such valueless work could be {{32}}，被动语态需填过去分词。",
+        "上下文逻辑：无价值的工作被减少或取消，才能带来数百万美元的节约。",
+        "词义辨析：备选过去分词中 removed 意为“被去除”，与 valueless work 和 savings 逻辑一致，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格后接 onto ourselves，需填动词原形；这些额外工作是我们因不信任他人而给自己增加的负担，load 意为“装载”，对应选项 F。",
+      "steps": [
+        "审题定句法：定位 extra work we {{33}} onto ourselves，we 后需填动词原形。",
+        "上下文逻辑：监控、跟进、亲力亲为都是不信任他人而给自己额外增加的工作。",
+        "词义辨析：备选动词中 load 与 onto 搭配，表示把负担加到身上，与 extra work 语义贴切，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格修饰动词 do，与 or at all 并列，需填副词；我们不信别人会把事做好甚至根本不做，properly 意为“恰当地”，对应选项 I。",
+      "steps": [
+        "审题定句法：定位 others will do them {{34}} 后接 or at all，空格修饰动词 do，需填副词。",
+        "上下文逻辑：or at all 表示连做都不做，前面应是“做得好”的对比。",
+        "词义辨析：备选副词中 properly 意为“妥善地、正确地”，与 at all 形成程度对比，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格在 work 后作同位语，需填名词；句中追问若去掉这些额外工作，我们的工作压力会消失多少，pressure 意为“压力”，对应选项 H。",
+      "steps": [
+        "审题定句法：定位 How much of our work {{35}} would disappear? 空格在 work 后、would 前，需填名词。",
+        "上下文逻辑：前句问会多出多少时间，本句进一步追问工作压力会减少多少。",
+        "词义辨析：备选名词中 pressure 意为“压力”，work pressure 搭配常见，与 disappear 呼应，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "H 段指出部分圣何塞居民认为随着不平等加剧，向上流动已变得更难，与题干所述穷人更难出人头地一致，对应选项 H。",
+      "steps": [
+        "审题关键词：some people living in San Jose、harder for the poor to get ahead、increased inequality。",
+        "原文定位：H 段首句 Some San Jose residents say that as inequality has grown in recent years, upward mobility has become much more difficult to achieve.",
+        "同义替换：upward mobility has become much more difficult to achieve 对应题干 much harder for the poor to get ahead，as inequality has grown 对应 increased inequality，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "D 段指出圣何塞 38% 人口为外国出生，而移民及其子女在美国历来有显著向上流动的机会，对应选项 D。",
+      "steps": [
+        "审题关键词：immigrants、American history、good chance to move upward。",
+        "原文定位：D 段第三句 immigrants and their children have historically experienced significant upward mobility in America.",
+        "同义替换：historically 对应 in American history，significant upward mobility 对应 good chance to move upward，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "K 段指出向上流动变难令人质疑美国对自身的基本信念，若这个昔日机会之地无法修复，其他地区又将如何，对应选项 K。",
+      "steps": [
+        "审题关键词：problems of San Jose can't be solved、fundamental beliefs、shaken。",
+        "原文定位：K 段末句 After all, if the one-time land of opportunity can't be fixed, what does that say for the rest of America?",
+        "同义替换：the one-time land of opportunity can't be fixed 对应问题无法解决的表述，raises questions about the endurance of that foundational belief 对应基本信念动摇，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "B 段引用 2014 年研究指出，圣何塞低收入家庭孩子成年后跻身高收入者的几率全美最高，对应选项 B。",
+      "steps": [
+        "审题关键词：among the best cities in America、poor kids、move up the social ladder。",
+        "原文定位：B 段第三句指出低收入家庭孩子 had the best shot in the country at reaching the top quintile。",
+        "同义替换：had the best shot in the country at reaching the top quintile 对应 among the best cities in America、move up the social ladder，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "G 段指出切蒂数据表明 1980 年代社区对儿童重要，但如今圣何塞是否仍能让穷孩子向上流动仍有争议，对应选项 G。",
+      "steps": [
+        "审题关键词：whether poor kids in San Jose today still have the chance、questionable。",
+        "原文定位：G 段第二句 Whether the city still allows for upward mobility of poor kids today, though, is up for debate.",
+        "同义替换：is up for debate 对应题干 questionable，而 the city still allows for upward mobility of poor kids today 对应 still have the chance to move upward，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "I 段称圣何塞领导人决心让该市重拾机会之地的地位，使穷孩子也能获得成功所需资源，对应选项 I。",
+      "steps": [
+        "审题关键词：officials、resolved、poor kids、resources necessary for success。",
+        "原文定位：I 段首句称领导人 determined to make sure that the city regains its status as a place where even poor kids can access the resources to succeed。",
+        "同义替换：Leaders 对应 officials，are determined to 对应 are resolved to，access the resources to succeed 对应 access to the resources necessary for success，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "E 段称圣何塞的街道在某些方面体现美国最优秀的一面，与题干所述该市展现美国最佳特征一致，对应选项 E。",
+      "steps": [
+        "审题关键词：San Jose appears to manifest、best features of America。",
+        "原文定位：E 段首句 the streets of San Jose seem, in some ways, to embody the best of America.",
+        "同义替换：embody 对应 manifest，the best of America 对应 best features of America，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "C 段称圣何塞的社会流动性堪比丹麦和加拿大，并高于波士顿、明尼阿波利斯等进步城市，对应选项 C。",
+      "steps": [
+        "审题关键词：social mobility、beat many other progressive cities in America。",
+        "原文定位：C 段第二句 San Jose had social mobility comparable to Denmark's and Canada's and higher than other progressive cities such as Boston and Minneapolis.",
+        "同义替换：higher than other progressive cities 对应 beat many other progressive cities，social mobility 原词复现，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "H 段指出近年房价飞涨、贫富隔离、中产岗位消失，圣何塞穷人前景不如从前，与题干所述前景黯淡一致，对应选项 H。",
+      "steps": [
+        "审题关键词：changes like increases in housing prices、prospects for its poor people、dimmed。",
+        "原文定位：H 段第二句 the flood of people to the area has caused housing prices to skyrocket，以及末句 the future for the region's poor doesn't look nearly as bright as it once did.",
+        "同义替换：housing prices to skyrocket 对应题干 increases in housing prices，doesn't look nearly as bright 对应 prospects for its poor people have dimmed，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "F 段指出研究者并不完全清楚圣何塞穷孩子当年为何表现如此出色，研究结果甚至超出他们的预期，对应选项 F。",
+      "steps": [
+        "审题关键词：Researchers do not have a clear idea、why poor children in San Jose achieved such great success。",
+        "原文定位：F 段首句 But researchers aren't sure exactly why poor kids in San Jose did so well. 以及 There's a lot going on here which we don't totally understand.",
+        "同义替换：aren't sure exactly why 对应 do not have a clear idea why，did so well 对应 achieved such great success，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "第二段指出教师普遍反映缺乏培训、专业知识和国民医疗服务体系支持，无力满足学生心理健康需求，对应选项 D。",
+      "steps": [
+        "审题抓抱怨内容：What are teachers complaining about? 关注教师反映的困难。",
+        "原文定位：第二段末句 teachers also consistently report how ill-equipped they feel to meet pupils' mental health needs, and often cite a lack of training, expertise and support from the National Health Service。",
+        "同义替换：ill-equipped 与 a lack of training, expertise and support 对应 lack the necessary resources，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说许多学生有心理问题，并非抱怨需要特别关注的学生太多。",
+        "B": "无中生有：原文未提及教师辅导学生压力过大。",
+        "C": "偷换概念：原文称教师自觉能力不足，并未说学校无力实施任何干预。",
+        "D": "正确：教师反映缺乏培训、专业知识和外部支持，难以应对学生心理问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第三段指出自 2010 年地方政府预算削减导致社区早期干预等心理健康服务显著减少，即服务因预算削减而恶化，对应选项 A。",
+      "steps": [
+        "审题抓社区服务：What do we learn from the passage about community health services in Britain? 关注其现状与原因。",
+        "原文定位：第三段第二句 Cuts to local authority budgets since 2010 have resulted in a significant decline of these services。",
+        "同义替换：Cuts to local authority budgets 对应 budget cuts，significant decline 对应 deteriorated，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：地方预算削减使社区心理健康服务显著减少。",
+        "B": "无中生有：原文未提及这些服务便利居民日常生活。",
+        "C": "与原文相反：原文称这些服务在预防危机方面有强有力的有效证据。",
+        "D": "偷换概念：原文只说服务减少，未说明其为居民提供预防性护理。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第四段指出打破心理健康服务与学校压力的唯一途径是重新投资校内早期干预服务，作者主张把服务放在学校，对应选项 B。",
+      "steps": [
+        "审题抓地点主张：Where does the author suggest mental health services be placed? 关注作者建议的场所。",
+        "原文定位：第四段 The only way to break the pressures on both mental health services and schools is to reinvest in early intervention services inside schools.",
+        "同义替换：early intervention services inside schools 直接对应 at school，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者明确主张服务应设在校内，而非家中。",
+        "B": "正确：作者称唯一出路是投资学校内部的早期干预服务。",
+        "C": "偷换概念：文中医院只是统计来源，并非作者建议的服务场所。",
+        "D": "与原文相反：社区服务正因预算削减而减少，作者主张转向校内。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第五段提到近期研究显示儿童和青少年大多更愿意在校内而非校外环境接受心理咨询，对应选项 C。",
+      "steps": [
+        "审题抓研究结论：What do we learn from the recent studies? 关注研究显示的偏好。",
+        "原文定位：第五段第三句 Recent studies have shown that children and young people largely prefer to see a counsellor in school rather than in an outside environment.",
+        "同义替换：prefer to see a counsellor in school 对应 more comfortable seeking counselling in school，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文说他们倾向找校内咨询师，未提依赖同伴缓解压力。",
+        "B": "偷换概念：原文说学校能与孩子建立有意义的关系，并非年轻人热衷于此。",
+        "C": "正确：研究显示青少年更愿意在校内而不是校外接受心理咨询。",
+        "D": "无中生有：原文未提及户外活动对年轻人有益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第六段称把学校同时视为健康服务提供者需要巨大文化转变，即改变人们对学校职能的固有观念，对应选项 D。",
+      "steps": [
+        "审题抓词义：a cultural shift (Line 2, Para. 6) 指代何种转变。",
+        "原文定位：第六段第二、三句 This will, though, require a huge cultural shift. 以及 reimagining schools as providers of health as well as education services.",
+        "同义替换：reimagining schools as providers of health as well as education 对应 a change in the conception of what schools are，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调学校兼顾健康与教育，并非简化课程。",
+        "B": "无中生有：原文未提及家长参与学校决策。",
+        "C": "偷换概念：文化转变关乎学校定位，不只改变教师态度。",
+        "D": "正确：文化转变指重新构想学校兼具健康与教育服务职能。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章以电影院购买饮料为例，引出人们倾向选择大杯的奇特消费行为，说明定价中的诱饵效应，对应选项 A。",
+      "steps": [
+        "审题抓开篇用意：Why does the author ask us to imagine buying food in the movie theater? 关注例子的论证功能。",
+        "原文定位：第二段第二句 the marketing department purposely priced the medium soda as a decoy, making you more likely to buy the large soda rather than the small.",
+        "同义替换：该例子服务于后文说明 decoy effect，对应 peculiar shopping behavior，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：影院饮料的例子是为了说明人们受诱饵影响而选择大杯的奇特行为。",
+        "B": "偷换概念：例子重点在定价策略，不在零食种类增多。",
+        "C": "偷换概念：作者并非说明选饮料有多难，而是揭示诱饵效应。",
+        "D": "无中生有：原文未讨论零食在影迷中的受欢迎程度。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段指出营销部门故意把中杯定价为诱饵，使顾客觉得大杯只贵一点更划算，从而选择大杯，对应选项 D。",
+      "steps": [
+        "审题抓定价意图：Why is the medium soda priced the way it is? 关注中杯定价的目的。",
+        "原文定位：第二段第二句 the marketing department purposely priced the medium soda as a decoy, making you more likely to buy the large soda rather than the small.",
+        "同义替换：priced the medium soda as a decoy 与 the large is only a quarter more 相配合，使顾客觉得买大杯划算，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说几乎没人买中杯，定价并非为吸引顾客购买中杯。",
+        "B": "偷换概念：中杯定价不是为体现价格与分量匹配，而是作诱饵。",
+        "C": "无中生有：原文未提及确保顾客饮用适量汽水。",
+        "D": "正确：中杯作为诱饵，让顾客觉得大杯只贵一点更划算。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章指出《经济学人》纸质版与纸质加数字版同价，这一糟糕选项的加入使更多人选择更贵套餐，说明其促销策略奏效，对应选项 B。",
+      "steps": [
+        "审题抓实验结论：What do we learn from Dan Ariely's experiment? 关注实验揭示的定价效果。",
+        "原文定位：第三段末句 But the addition of the bad option made people much more likely to choose the more expensive print plus digital option.",
+        "同义替换：bad option 使更多人选择更贵套餐，说明《经济学人》的定价促销策略有效，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：实验重点不是低价商品更有吸引力，而是诱饵选项的作用。",
+        "B": "正确：加入糟糕选项后更多人选择高价套餐，促销策略奏效。",
+        "C": "与原文相反：同价的纸质版几乎无人选择，并非卖得最好。",
+        "D": "偷换概念：原文说只提供两个真实选项时更多人选数字版，并非实验整体结论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第三段称糟糕选项反而使人们更可能选择更贵的纸质加数字套餐，即诱饵把顾客引向价格更高的商品，对应选项 C。",
+      "steps": [
+        "审题抓指代与目的：the bad option (Line 7, Para. 3) 加入的目的是什么。",
+        "原文定位：第三段末句 the addition of the bad option made people much more likely to choose the more expensive print plus digital option.",
+        "同义替换：much more likely to choose the more expensive print plus digital option 对应 trap customers into buying the more pricey item，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：坏选项并非为满足个别顾客的特殊需求。",
+        "B": "与原文相反：诱饵效应恰恰使选择偏离理性，而非帮助理性选择。",
+        "C": "正确：坏选项诱导顾客购买价格更高的商品。",
+        "D": "偷换概念：坏选项不是增加商品种类，而是作为诱饵操纵选择。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "第五段指出价值几乎从非绝对，我们是在与其他选项的比较中判断某物的价值，对应选项 B。",
+      "steps": [
+        "审题抓估值方式：How do we assess the value of a commodity? 关注人们判断价值的方法。",
+        "原文定位：第五段第二句 Value is almost never absolute; rather, we decide an object's value relative to our other choices.",
+        "同义替换：decide an object's value relative to our other choices 对应 by comparing it with other choices，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文未提及以实用性衡量价值。",
+        "B": "正确：人们通过与其他选项比较来确定商品价值。",
+        "C": "偷换概念：原文强调相对比较，未提及考虑质量。",
+        "D": "偷换概念：原文只说选项增多会改变价值等式，并非通过检验等式估值。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
