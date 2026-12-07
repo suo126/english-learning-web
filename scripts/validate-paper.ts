@@ -5,11 +5,13 @@ import {
   PaperReviewFileSchema,
   QuestionReviewSchema,
 } from "../src/lib/papers/reviews";
+import { PaperTranslationFileSchema } from "../src/lib/papers/translations";
 import type { Paper } from "../src/lib/schema/paper";
 import { validatePaperDirectory } from "../src/lib/schema/validate-dir";
 
 const PAPERS_ROOT = path.resolve(process.cwd(), "content", "papers");
 const REVIEWS_ROOT = path.resolve(process.cwd(), "content", "reviews");
+const TRANSLATIONS_ROOT = path.resolve(process.cwd(), "content", "translations");
 
 function collectTargetDirs(args: string[]): string[] {
   if (!fs.existsSync(PAPERS_ROOT)) {
@@ -208,6 +210,216 @@ function validateReviews(
   return allOk;
 }
 
+function validateTranslations(
+  validatedPapers: Map<string, Paper>,
+  filterPaperIds: Set<string> | null
+): boolean {
+  if (!fs.existsSync(TRANSLATIONS_ROOT)) {
+    return true;
+  }
+
+  const files = fs
+    .readdirSync(TRANSLATIONS_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .map((entry) => entry.name)
+    .sort();
+
+  const targetFiles = filterPaperIds
+    ? files.filter((f) => filterPaperIds.has(f.replace(/\.json$/, "")))
+    : files;
+
+  let allOk = true;
+
+  for (const fileName of targetFiles) {
+    const relFile = path.posix.join("content", "translations", fileName);
+    const fullPath = path.join(TRANSLATIONS_ROOT, fileName);
+    const expectedPaperId = fileName.replace(/\.json$/, "");
+
+    let raw: unknown;
+    try {
+      raw = JSON.parse(fs.readFileSync(fullPath, "utf8").replace(/^\uFEFF/, ""));
+    } catch (err) {
+      console.error(
+        `[FAIL] ${relFile}: invalid JSON (${err instanceof Error ? err.message : String(err)})`
+      );
+      allOk = false;
+      continue;
+    }
+
+    const fileIssues: string[] = [];
+    const parsedFile = PaperTranslationFileSchema.safeParse(raw);
+    if (!parsedFile.success) {
+      for (const issue of parsedFile.error.issues) {
+        fileIssues.push(
+          `${issue.path.join(".") || "(root)"}: ${issue.message}`
+        );
+      }
+    }
+
+    const rawObj =
+      raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
+    const paperId =
+      typeof rawObj?.paperId === "string" ? rawObj.paperId : expectedPaperId;
+    if (paperId !== expectedPaperId) {
+      fileIssues.push(
+        `paperId ("${paperId}") does not match filename "${fileName}"`
+      );
+    }
+
+    let paper = validatedPapers.get(expectedPaperId);
+    if (!paper) {
+      const paperDir = path.join(PAPERS_ROOT, expectedPaperId);
+      if (fs.existsSync(path.join(paperDir, "paper.json"))) {
+        const paperRes = validatePaperDirectory(paperDir);
+        if (paperRes.ok && paperRes.paper) {
+          paper = paperRes.paper;
+          validatedPapers.set(expectedPaperId, paper);
+        }
+      }
+    }
+
+    if (!paper) {
+      fileIssues.push(
+        `corresponding paper "${expectedPaperId}" not found or invalid under content/papers/`
+      );
+    } else {
+      const expectedHash = computePaperContentHash(paper);
+      if (
+        typeof rawObj?.contentHash === "string" &&
+        rawObj.contentHash !== expectedHash
+      ) {
+        console.warn(
+          `[WARN] ${relFile}: contentHash mismatch (translation=${rawObj.contentHash}, paper=${expectedHash})`
+        );
+      }
+
+      if (parsedFile.success) {
+        const reading = paper.parts.reading;
+        if (!reading) {
+          fileIssues.push(`paper "${paper.id}" has no reading section`);
+        } else {
+          const trans = parsedFile.data.reading;
+          const expectedSentences = new Set<string>();
+          const expectedQuestions = new Map<
+            string,
+            { hasPrompt: boolean; optionKeys: Set<string> }
+          >();
+          const expectedWordBanks = new Map<string, Set<string>>();
+
+          for (const unit of reading.units) {
+            for (const para of unit.paragraphs) {
+              for (const s of para.sentences) expectedSentences.add(s.id);
+            }
+            for (const q of unit.questions) {
+              const hasPrompt = Boolean(q.prompt?.trim());
+              const optionKeys = new Set(
+                (q.options ?? []).map((o) => o.key.trim().toUpperCase())
+              );
+              if (hasPrompt || optionKeys.size > 0) {
+                expectedQuestions.set(q.id, { hasPrompt, optionKeys });
+              }
+            }
+            if (unit.type === "banked_cloze") {
+              expectedWordBanks.set(
+                unit.id,
+                new Set(unit.wordBank.map((w) => w.key.trim().toUpperCase()))
+              );
+            }
+          }
+
+          for (const sid of expectedSentences) {
+            if (!(sid in trans.sentences)) {
+              fileIssues.push(`missing sentence translation "${sid}"`);
+            }
+          }
+          for (const sid of Object.keys(trans.sentences)) {
+            if (!expectedSentences.has(sid)) {
+              fileIssues.push(`unknown sentence id "${sid}"`);
+            }
+          }
+
+          for (const [qid, meta] of expectedQuestions.entries()) {
+            const qTrans = trans.questions[qid];
+            if (!qTrans) {
+              fileIssues.push(`missing question translation "${qid}"`);
+              continue;
+            }
+            if (meta.hasPrompt && !qTrans.promptZh) {
+              fileIssues.push(`question "${qid}" missing promptZh`);
+            }
+            if (!meta.hasPrompt && qTrans.promptZh !== undefined) {
+              fileIssues.push(`question "${qid}" has unexpected promptZh`);
+            }
+            if (meta.optionKeys.size > 0) {
+              if (!qTrans.options) {
+                fileIssues.push(`question "${qid}" missing options`);
+              } else {
+                for (const key of meta.optionKeys) {
+                  if (!(key in qTrans.options)) {
+                    fileIssues.push(`question "${qid}" missing option "${key}"`);
+                  }
+                }
+                for (const key of Object.keys(qTrans.options)) {
+                  if (!meta.optionKeys.has(key)) {
+                    fileIssues.push(`question "${qid}" has unknown option "${key}"`);
+                  }
+                }
+              }
+            } else if (qTrans.options !== undefined) {
+              fileIssues.push(`question "${qid}" has unexpected options`);
+            }
+          }
+          for (const qid of Object.keys(trans.questions)) {
+            if (!expectedQuestions.has(qid)) {
+              fileIssues.push(`unknown question id "${qid}"`);
+            }
+          }
+
+          const actualWordBanks = trans.wordBank ?? {};
+          for (const [unitId, keys] of expectedWordBanks.entries()) {
+            const bank = actualWordBanks[unitId];
+            if (!bank) {
+              fileIssues.push(`missing wordBank["${unitId}"]`);
+              continue;
+            }
+            for (const key of keys) {
+              if (!(key in bank)) {
+                fileIssues.push(`wordBank["${unitId}"] missing key "${key}"`);
+              }
+            }
+            for (const key of Object.keys(bank)) {
+              if (!keys.has(key)) {
+                fileIssues.push(`wordBank["${unitId}"] has unknown key "${key}"`);
+              }
+            }
+          }
+          for (const unitId of Object.keys(actualWordBanks)) {
+            if (!expectedWordBanks.has(unitId)) {
+              fileIssues.push(`unknown wordBank unitId "${unitId}"`);
+            }
+          }
+        }
+      }
+    }
+
+    if (fileIssues.length > 0) {
+      console.error(`[FAIL] ${relFile}:`);
+      for (const msg of fileIssues) {
+        console.error(`  - ${msg}`);
+      }
+      allOk = false;
+    } else if (parsedFile.success) {
+      const sCount = Object.keys(parsedFile.data.reading.sentences).length;
+      const qCount = Object.keys(parsedFile.data.reading.questions).length;
+      console.log(
+        `[PASS] ${relFile} (${sCount} sentences, ${qCount} questions)`
+      );
+    }
+  }
+
+  return allOk;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const dirs = collectTargetDirs(args);
@@ -257,6 +469,11 @@ function main() {
       : null;
   const reviewsOk = validateReviews(validatedPapers, filterIds);
   if (!reviewsOk) {
+    hasErrors = true;
+  }
+
+  const translationsOk = validateTranslations(validatedPapers, filterIds);
+  if (!translationsOk) {
     hasErrors = true;
   }
 

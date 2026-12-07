@@ -1,7 +1,7 @@
 import path from "node:path";
 
 /**
- * Runtime access to the site's static content (paper.json, reviews).
+ * Runtime access to the site's static content (paper.json, reviews, translations).
  *
  * On Cloudflare Workers there is no writable/readable project directory, so the
  * JSON files are mirrored into the private R2 bucket bound as `CONTENT`.
@@ -10,11 +10,13 @@ import path from "node:path";
  * Keys are always slash-separated and relative to the bucket root:
  *   papers/<paperId>/paper.json
  *   reviews/<paperId>.json
+ *   translations/<paperId>.json
  */
 
 const LOCAL_ROOTS: Record<string, string> = {
   papers: path.join(process.cwd(), "content", "papers"),
   reviews: path.join(process.cwd(), "content", "reviews"),
+  translations: path.join(process.cwd(), "content", "translations"),
 };
 
 interface R2ObjectLike {

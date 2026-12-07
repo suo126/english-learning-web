@@ -8,8 +8,9 @@
  *   node scripts/upload-content.mjs [--bucket cet4-content] [--dry-run]
  *
  * Uploads:
- *   content/papers/<id>/paper.json -> papers/<id>/paper.json
- *   content/reviews/<id>.json      -> reviews/<id>.json
+ *   content/papers/<id>/paper.json   -> papers/<id>/paper.json
+ *   content/reviews/<id>.json        -> reviews/<id>.json
+ *   content/translations/<id>.json   -> translations/<id>.json
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -106,6 +107,14 @@ function collectFiles() {
     for (const name of fs.readdirSync(reviewsDir).sort()) {
       if (!name.endsWith(".json")) continue;
       files.push({ key: `reviews/${name}`, file: path.join(reviewsDir, name) });
+    }
+  }
+
+  const translationsDir = path.join(root, "content", "translations");
+  if (fs.existsSync(translationsDir)) {
+    for (const name of fs.readdirSync(translationsDir).sort()) {
+      if (!name.endsWith(".json")) continue;
+      files.push({ key: `translations/${name}`, file: path.join(translationsDir, name) });
     }
   }
   return files;

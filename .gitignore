@@ -33,6 +33,8 @@ data/*.log
 
 # Raw staging folders (keep raw/README.md tracked)
 raw/*/
+work/
+qa-artifacts/
 
 # Large external MP3 audio tracks (restorable via scripts/batch-ingest-2020-2025.py)
 content/papers/cet4-*/audio.mp3
