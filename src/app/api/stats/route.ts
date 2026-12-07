@@ -29,7 +29,7 @@ export async function GET(req: Request) {
 
   const papers = listPaperSummaries();
   const defaultPaperId = papers[0]?.id ?? "sample-cet4";
-  const stats = computeStudyStats(
+  const stats = await computeStudyStats(
     userAttempts,
     userWrongs,
     userVocab,

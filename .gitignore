@@ -10,6 +10,11 @@ build/
 tsconfig.tsbuildinfo
 src/generated/
 
+# OpenNext / Cloudflare
+.open-next/
+.wrangler/
+.dev.vars*
+
 # Environment & secrets
 .env
 .env.*

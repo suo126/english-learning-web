@@ -7,13 +7,18 @@
     "dev": "next dev -H 0.0.0.0 --port 3000",
     "prebuild": "tsx scripts/build-content.ts",
     "build": "next build",
+    "pretypecheck": "tsx scripts/build-content.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "build:cf": "opennextjs-cloudflare build",
+    "preview:cf": "opennextjs-cloudflare preview",
+    "deploy:cf": "opennextjs-cloudflare deploy",
+    "upload:content": "node scripts/upload-content.mjs",
     "start": "next start -H 0.0.0.0 --port 3000",
     "start:bg": "powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1",
     "restart:bg": "powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1 -Restart",
     "stop:bg": "powershell -ExecutionPolicy Bypass -File scripts/stop-local.ps1",
     "status:bg": "powershell -ExecutionPolicy Bypass -File scripts/status-local.ps1",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit",
     "validate:papers": "tsx scripts/validate-paper.ts",
     "merge:draft": "tsx scripts/merge-draft.ts",
     "batch:convert": "tsx scripts/batch-convert.ts",
@@ -29,6 +34,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.14.0",
     "@types/react": "^19.1.0",
@@ -36,6 +42,7 @@
     "drizzle-kit": "^0.30.6",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "wrangler": "^4.171.0"
   }
 }

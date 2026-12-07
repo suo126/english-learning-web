@@ -21,7 +21,7 @@ export async function GET(
   const url = new URL(req.url);
   const fileParam = url.searchParams.get("file");
 
-  const resolved = resolvePaperAudioPath(paperId, fileParam);
+  const resolved = await resolvePaperAudioPath(paperId, fileParam);
   if (!resolved) {
     return NextResponse.json({ error: "Audio file not found" }, { status: 404 });
   }

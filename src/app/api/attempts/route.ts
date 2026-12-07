@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     durationSec,
   } = parsed.data;
 
-  const paper = loadPaperById(paperId);
+  const paper = await loadPaperById(paperId);
   if (!paper) {
     return applySessionCookies(
       NextResponse.json({ error: "Paper not found" }, { status: 404 }),

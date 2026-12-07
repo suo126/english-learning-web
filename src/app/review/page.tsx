@@ -34,7 +34,7 @@ export default async function ReviewPage() {
 
   const papers = listPaperSummaries();
   const defaultPaperId = papers[0]?.id ?? "sample-cet4";
-  const stats = computeStudyStats(allAttempts, wrongs, vocabs, defaultPaperId);
+  const stats = await computeStudyStats(allAttempts, wrongs, vocabs, defaultPaperId);
 
   return (
     <Suspense

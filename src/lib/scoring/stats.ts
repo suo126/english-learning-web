@@ -85,12 +85,12 @@ function formatShortDate(iso: string): string {
   return `${m}/${day}`;
 }
 
-export function computeStudyStats(
+export async function computeStudyStats(
   allAttempts: AttemptRow[],
   allWrongs: WrongQuestionRow[],
   allVocab: VocabEntryRow[],
   defaultPaperId: string
-): StudyStatsSummary {
+): Promise<StudyStatsSummary> {
   const catAccum: Record<
     QuestionSectionCategory,
     { attempted: number; correct: number; unresolvedWrongs: number }
@@ -110,10 +110,10 @@ export function computeStudyStats(
     }
   >();
 
-  const getPaperMeta = (paperId: string) => {
+  const getPaperMeta = async (paperId: string) => {
     const cached = paperLookupCache.get(paperId);
     if (cached) return cached;
-    const paper = loadPaperById(paperId);
+    const paper = await loadPaperById(paperId);
     const qMap = new Map<
       string,
       { answer: string; category: QuestionSectionCategory; unitId: string }
@@ -163,7 +163,7 @@ export function computeStudyStats(
     practicedPapers.add(att.paperId);
     totalDurationSec += Math.max(0, att.durationSec ?? 0);
 
-    const meta = getPaperMeta(att.paperId);
+    const meta = await getPaperMeta(att.paperId);
 
     if (att.scope === "full" && att.estimatedScore !== null) {
       const rounded = Math.round(att.estimatedScore);

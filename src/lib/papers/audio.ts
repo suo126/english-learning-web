@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import bundledAudioManifest from "../../../content/audio-manifest.json";
 
 export type PaperAudioRuntimeStatus = "ok" | "missing" | "disabled";
 
@@ -59,13 +60,31 @@ export function joinAudioUrl(baseUrl: string, key: string): string {
   return `${cleanBase}/${cleanKey}`;
 }
 
-/**
- * Reads and validates content/audio-manifest.json. Returns an empty manifest when missing/invalid.
- */
-export function readAudioManifest(): AudioManifestFile {
-  if (!fs.existsSync(AUDIO_MANIFEST_PATH)) {
+function readBundledAudioManifest(): AudioManifestFile {
+  const parsed = AudioManifestFileSchema.safeParse(bundledAudioManifest);
+  if (!parsed.success) {
+    console.warn(
+      "[audio-manifest] Invalid bundled content/audio-manifest.json:",
+      parsed.error.issues
+    );
     return { schemaVersion: 1, papers: {} };
   }
+  return parsed.data;
+}
+
+/**
+ * Reads and validates content/audio-manifest.json. Returns an empty manifest when missing/invalid.
+ *
+ * On Workers the project directory is not readable, so the copy bundled at build time is used.
+ */
+export function readAudioManifest(): AudioManifestFile {
+  let exists = false;
+  try {
+    exists = fs.existsSync(AUDIO_MANIFEST_PATH);
+  } catch {
+    exists = false;
+  }
+  if (!exists) return readBundledAudioManifest();
   try {
     const raw = JSON.parse(
       fs.readFileSync(AUDIO_MANIFEST_PATH, "utf8").replace(/^\uFEFF/, "")

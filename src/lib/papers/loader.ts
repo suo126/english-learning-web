@@ -5,6 +5,7 @@ import {
   type ObjectiveQuestion,
   type Paper,
 } from "@/lib/schema/paper";
+import { readContentText } from "@/lib/content/store";
 import { resolvePaperAudio } from "./audio";
 import { readPapersManifest } from "./manifest";
 
@@ -64,15 +65,14 @@ export function isValidPaperId(id: string): boolean {
   return SAFE_ID_RE.test(id);
 }
 
-export function loadPaperById(paperId: string): Paper | null {
+export async function loadPaperById(paperId: string): Promise<Paper | null> {
   if (!isValidPaperId(paperId)) return null;
-  const jsonPath = path.join(PAPERS_DIR, paperId, "paper.json");
-  if (!fs.existsSync(jsonPath)) return null;
+  const raw = await readContentText(`papers/${paperId}/paper.json`);
+  if (raw === null) return null;
 
-  const raw = JSON.parse(
-    fs.readFileSync(jsonPath, "utf8").replace(/^\uFEFF/, "")
+  const parsed = PaperSchema.safeParse(
+    JSON.parse(raw.replace(/^\uFEFF/, ""))
   );
-  const parsed = PaperSchema.safeParse(raw);
   if (!parsed.success) {
     console.error(`[paper-loader] Invalid paper.json for "${paperId}":`, parsed.error.issues);
     return null;
@@ -132,12 +132,12 @@ export function listPaperSummaries(): PaperSummary[] {
     });
 }
 
-export function resolvePaperAudioPath(
+export async function resolvePaperAudioPath(
   paperId: string,
   fileName?: string | null
-): { filePath: string; contentType: string } | null {
+): Promise<{ filePath: string; contentType: string } | null> {
   if (!isValidPaperId(paperId)) return null;
-  const paper = loadPaperById(paperId);
+  const paper = await loadPaperById(paperId);
   if (!paper) return null;
 
   const targetFile =

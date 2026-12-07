@@ -76,7 +76,7 @@ export async function getUserOverviewData(userId: string) {
 
   const papers = listPaperSummaries();
   const defaultPaperId = papers[0]?.id ?? "sample-cet4";
-  const fullStats = computeStudyStats(
+  const fullStats = await computeStudyStats(
     userAttempts,
     userWrongs,
     userVocab,
