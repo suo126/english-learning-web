@@ -1,175 +1,175 @@
 {
   "schemaVersion": 1,
   "papers": {
-    "2020-07-1": {
+    "cet4-2020-07-1": {
       "key": "cet4/2020-07-1/audio.m4a",
       "bytes": 4243085,
       "sha256": "9786aaad4ade492959caffec66281656ac58941d2b308665af4c005152503fcc",
       "durationSec": 1440.938,
       "faststart": true
     },
-    "2020-09-1": {
+    "cet4-2020-09-1": {
       "key": "cet4/2020-09-1/audio.m4a",
       "bytes": 4202320,
       "sha256": "1ae847fa2225867c0ead259aba817cbc2739002e1a682f2f79b61d792268924c",
       "durationSec": 1427.145,
       "faststart": true
     },
-    "2020-12-1": {
+    "cet4-2020-12-1": {
       "key": "cet4/2020-12-1/audio.m4a",
       "bytes": 4099371,
       "sha256": "1453297d2f9291238657d84b60a3c198a2e9007d5f9e86c1a54e0556bc55a443",
       "durationSec": 1392.176,
       "faststart": true
     },
-    "2020-12-2": {
+    "cet4-2020-12-2": {
       "key": "cet4/2020-12-2/audio.m4a",
       "bytes": 4058979,
       "sha256": "73c5d36abe113eeb7bb2c73b3307fe2d64c1bf10adb056b907d9ef21a29a30f0",
       "durationSec": 1378.429,
       "faststart": true
     },
-    "2021-06-1": {
+    "cet4-2021-06-1": {
       "key": "cet4/2021-06-1/audio.m4a",
       "bytes": 4069020,
       "sha256": "04168266c74ea1a2dac797a58f929b0482e41b4b34e0f6fa64fa023384992174",
       "durationSec": 1381.866,
       "faststart": true
     },
-    "2021-06-2": {
+    "cet4-2021-06-2": {
       "key": "cet4/2021-06-2/audio.m4a",
       "bytes": 4194117,
       "sha256": "6f2866eefe8dd030f2416cf2e8535f7d2360f70d3c54ee7c04cb1d2b1963f8df",
       "durationSec": 1424.358,
       "faststart": true
     },
-    "2021-12-1": {
+    "cet4-2021-12-1": {
       "key": "cet4/2021-12-1/audio.m4a",
       "bytes": 4170915,
       "sha256": "56fffe7a60fd96d3b43fff9e2c0c6156dc48090ce77a96cc2d79a249ee1ab197",
       "durationSec": 1416.464,
       "faststart": true
     },
-    "2021-12-2": {
+    "cet4-2021-12-2": {
       "key": "cet4/2021-12-2/audio.m4a",
       "bytes": 4173100,
       "sha256": "d5dc664b7f166914661a31505fd57f80764e3d081665a1c6ad8af753468f3386",
       "durationSec": 1417.207,
       "faststart": true
     },
-    "2022-06-1": {
+    "cet4-2022-06-1": {
       "key": "cet4/2022-06-1/audio.m4a",
       "bytes": 4534826,
       "sha256": "c1481f0a77c37f601e57ea1c46c5149d7111ad7b54c339322d3557de9a6ef303",
       "durationSec": 1540.087,
       "faststart": true
     },
-    "2022-09-1": {
+    "cet4-2022-09-1": {
       "key": "cet4/2022-09-1/audio.m4a",
       "bytes": 4409698,
       "sha256": "a13f65fcdfadad4db5cacd7cb779b08886bba15ae192dda217d3218ab13a6564",
       "durationSec": 1497.548,
       "faststart": true
     },
-    "2022-12-1": {
+    "cet4-2022-12-1": {
       "key": "cet4/2022-12-1/audio.m4a",
       "bytes": 4156734,
       "sha256": "7f57175662d0dc9e2b0f2ed80dbaf462adfa86be9b18d6ab6e74856bd97d45bb",
       "durationSec": 1411.634,
       "faststart": true
     },
-    "2022-12-2": {
+    "cet4-2022-12-2": {
       "key": "cet4/2022-12-2/audio.m4a",
       "bytes": 4018434,
       "sha256": "d97e1e85d9a9cdc19b4da9795c1535d9d17cf34d079ec106db4cda5db496f7f0",
       "durationSec": 1364.683,
       "faststart": true
     },
-    "2023-03-1": {
+    "cet4-2023-03-1": {
       "key": "cet4/2023-03-1/audio.m4a",
       "bytes": 4090623,
       "sha256": "1d6a0e841aa7d37954b64d93e0a07518e476817dae3ddee15095a30ba5840585",
       "durationSec": 1389.203,
       "faststart": true
     },
-    "2023-06-1": {
+    "cet4-2023-06-1": {
       "key": "cet4/2023-06-1/audio.m4a",
       "bytes": 4217697,
       "sha256": "57eff43868138a819cc6d200f22de45f7c9ea6494c777709c654f9ea6481feb4",
       "durationSec": 1432.346,
       "faststart": true
     },
-    "2023-06-2": {
+    "cet4-2023-06-2": {
       "key": "cet4/2023-06-2/audio.m4a",
       "bytes": 4201366,
       "sha256": "4ba7455506aca4c3bed162e985507cf2d9cf1fa66deceb235ac3620dee10d4ba",
       "durationSec": 1426.82,
       "faststart": true
     },
-    "2023-12-1": {
+    "cet4-2023-12-1": {
       "key": "cet4/2023-12-1/audio.m4a",
       "bytes": 4161717,
       "sha256": "a9a68e6857a3814d0ac583a123c6774fa9a028ea996607de4db690208738b453",
       "durationSec": 1413.352,
       "faststart": true
     },
-    "2023-12-2": {
+    "cet4-2023-12-2": {
       "key": "cet4/2023-12-2/audio.m4a",
       "bytes": 4173342,
       "sha256": "ae7d6da51a3b8bcda74e3f22cccf20c0342a7baf52a56c5df3f9927a75c5061b",
       "durationSec": 1417.3,
       "faststart": true
     },
-    "2024-06-1": {
+    "cet4-2024-06-1": {
       "key": "cet4/2024-06-1/audio.m4a",
       "bytes": 4152010,
       "sha256": "ff058173825e2b713e0601c9a352c8157a0146dec7f95e6c27329750734126e0",
       "durationSec": 1410.055,
       "faststart": true
     },
-    "2024-06-2": {
+    "cet4-2024-06-2": {
       "key": "cet4/2024-06-2/audio.m4a",
       "bytes": 4118785,
       "sha256": "9329cce82e3149c74f35c75e65f6628f398796cd6c388a6a9b1e2a8432ea7e1b",
       "durationSec": 1398.77,
       "faststart": true
     },
-    "2024-12-1": {
+    "cet4-2024-12-1": {
       "key": "cet4/2024-12-1/audio.m4a",
       "bytes": 4199862,
       "sha256": "5a7ea2c48b082f61c1b248c4b9462694eb931a7f8fba784f64b331888bcfe9a1",
       "durationSec": 1426.309,
       "faststart": true
     },
-    "2024-12-2": {
+    "cet4-2024-12-2": {
       "key": "cet4/2024-12-2/audio.m4a",
       "bytes": 4190015,
       "sha256": "43a895f49edc7c9ab81f9ef79fa08fc42df0331d5a0a7168b8be365ef9036779",
       "durationSec": 1422.965,
       "faststart": true
     },
-    "2025-06-1": {
+    "cet4-2025-06-1": {
       "key": "cet4/2025-06-1/audio.m4a",
       "bytes": 4169648,
       "sha256": "a23dc74f40f8b9806f52e6f8f0468423df5069afea5730c5f9ca3a8c2684864c",
       "durationSec": 1416.046,
       "faststart": true
     },
-    "2025-06-2": {
+    "cet4-2025-06-2": {
       "key": "cet4/2025-06-2/audio.m4a",
       "bytes": 4198495,
       "sha256": "b6ef913d459432822082ef979e49ff8e047172a9f44f775ad5238a551f9c8b9c",
       "durationSec": 1425.845,
       "faststart": true
     },
-    "2025-12-1": {
+    "cet4-2025-12-1": {
       "key": "cet4/2025-12-1/audio.m4a",
       "bytes": 4037575,
       "sha256": "a0a932f333cfde810843ff74ffd762f1b7331704a168c4f8e4f8ec4f5ac497ac",
       "durationSec": 1371.185,
       "faststart": true
     },
-    "2025-12-2": {
+    "cet4-2025-12-2": {
       "key": "cet4/2025-12-2/audio.m4a",
       "bytes": 4140660,
       "sha256": "93c82d3cb2da5ac5c0b0db0fce6b9a4efc63fac3deb8641187244dd27ec4e9b6",
