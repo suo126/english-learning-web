@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2024-06-3",
+  "contentHash": "fea394a7e6eba1d2",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格前有 academic 修饰，后面接 on these developments，表示学界对这些发展已有密集讨论，但相关研究仍然不足，debate 意为讨论、争论，对应选项 D。",
+      "steps": [
+        "审题：Despite intensive academic {{26}} on these developments，空格作介词宾语中心词。",
+        "原文定位：Despite intensive academic {{26}} on these developments",
+        "词义匹配：debate on 意为「关于……的讨论」，academic debate 即学术讨论，符合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "how workers {{27}} to being replaced 中空格需与 to 搭配的谓语动词，react to 意为对……作出反应，说明员工如何回应被技术取代，这一空白值得填补，对应选项 M。",
+      "steps": [
+        "审题：how workers {{27}} to being replaced through technology，空格需与 to 搭配的谓语。",
+        "原文定位：there has been little study on how workers {{27}} to being replaced through technology.",
+        "搭配判断：react to 意为「对……作出反应」，与 how 引导的疑问从句契合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "view it more {{28}} 中 more 后需副词，favorably 意为正面地、赞成地，表示人们更愿意接受被同类取代，而不是被机器取代，这符合研究中的偏好，对应选项 G。",
+      "steps": [
+        "审题：most people view it more {{28}} when workers are replaced by other people，空格修饰动词 view。",
+        "原文定位：most people view it more {{28}} when workers are replaced by other people than by robots",
+        "词义匹配：view ... favorably 意为「正面看待」，与后文 preference 相呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "however 提示转折，指这种偏好一旦涉及自己的工作岗位就会发生反转，reverses 意为颠倒、反转，与前面的态度相反，对应选项 N。",
+      "steps": [
+        "审题：This preference {{29}}, however, when it refers to people's own jobs，空格需谓语动词。",
+        "原文定位：This preference {{29}}, however, when it refers to people's own jobs.",
+        "语义判断：reverses 意为「反转」，与后文「自己的岗位被机器人取代反而不那么难过」形成转折。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格修饰 paradoxical results，表示这些结果表面上互相矛盾，实际上可以用心理机制解释，seemingly 意为表面上、看似，对应选项 O。",
+      "steps": [
+        "审题：these {{30}} paradoxical results，空格需副词修饰形容词。",
+        "原文定位：The researchers were able to identify the causes behind these {{30}} paradoxical results",
+        "语义判断：seemingly paradoxical 意为「看似矛盾的」，与后文给出解释相衔接。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "此处是固定搭配，句中表示人们较少把自己与机器相比，而更多与人比较，compare 意为比较，说明比较对象会影响自我评价，对应选项 A。",
+      "steps": [
+        "审题：People tend to {{31}} themselves less with machines，空格需与 with 搭配的动词。",
+        "原文定位：People tend to {{31}} themselves less with machines than with other people.",
+        "搭配判断：该结构是固定搭配，意为「把自己与……相比」，与 less ... than 结构契合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格前的主语是 being replaced by a robot or software，空格需第三人称单数谓语，表示构成威胁，说明被机器取代对自我价值的威胁更小，对应选项 K。",
+      "steps": [
+        "审题：being replaced by a robot or software {{32}} less of a threat，空格需谓语动词。",
+        "原文定位：being replaced by a robot or software {{32}} less of a threat to their feeling of self-worth.",
+        "搭配判断：该结构意为「对……构成威胁」，主语为动名词短语，谓语用单数。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "the {{33}} of new technologies 指新技术被引入职场并导致失业，introduction 意为引入、采用，与介词 of 搭配，指技术进入工作场所这一过程，对应选项 I。",
+      "steps": [
+        "审题：unemployment results from the {{33}} of new technologies，空格需名词。",
+        "原文定位：Even when unemployment results from the {{33}} of new technologies",
+        "语义判断：该名词意为「引入、采用」，与 of new technologies 搭配，即新技术的引入。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格修饰 effects，指这些心理层面的影响，psychological 意为心理的，与前文自我价值感的讨论和 manage changes 的语境相符，对应选项 L。",
+      "steps": [
+        "审题：It is important to understand these {{34}} effects，空格需形容词修饰 effects。",
+        "原文定位：It is important to understand these {{34}} effects when trying to manage the massive changes",
+        "语义判断：前文讨论自我价值感，故 psychological effects 指心理影响，最贴合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "minimize {{35}} in society 指减少技术变革给社会带来的扰乱，disruptions 意为混乱、扰乱，与处理职场巨大变革的管理语境一致，这种扰乱需要尽量减小，对应选项 E。",
+      "steps": [
+        "审题：to minimize {{35}} in society，空格需名词作宾语。",
+        "原文定位：when trying to manage the massive changes in the working world to minimize {{35}} in society.",
+        "语义判断：该名词意为「扰乱、混乱」，与管理巨大变革的语境一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "G 段提到所谓的「暴风雪包」，让孩子在预计停课前把作业带回家，但罗斯先生认为这不足以替代课堂，对应选项 G。",
+      "steps": [
+        "审题关键词：反对、提前带回家的作业、学校停课。",
+        "原文定位句：with assignments that children take home ahead of an expected snow closure.",
+        "匹配依据：blizzard bags 即提前带回家的作业包，not sufficient 表明反对态度。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "C 段说本学年许多学区推出新政策，要求学校因雪或极端天气停课时学生在家学习，在线完成课业，对应选项 C。",
+      "steps": [
+        "审题关键词：new policies、many US schools、online learning at home。",
+        "原文定位句：many school boards have introduced policies which require students to work from home if the school is shut by snow or extreme weather.",
+        "匹配依据：require students to work from home 与题干 do online learning at home 对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "I 段引用哈佛研究说，真正产生负面影响的是炎热天气，极端高温与成绩偏低存在显著联系，对应选项 I。",
+      "steps": [
+        "审题关键词：extreme hot weather、negatively affects、performance。",
+        "原文定位句：researchers found a \"significant\" link between years with extremely hot weather and lower results.",
+        "匹配依据：extremely hot weather 与 lower results 分别对应题干的高温与成绩受损。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "A 段说美国冬季下雪时，孩子们有机会享受由来已久的「雪天」传统，学校停课，学生意外放假，对应选项 A。",
+      "steps": [
+        "审题关键词：time-honoured tradition、snow days、stay at home。",
+        "原文定位句：the long-standing tradition of the \"snow day\", when schools are forced to close and students get an unexpected day off.",
+        "匹配依据：长期传统对应由来已久，学校被迫停课对应学生留在家中。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "E 段说安德森县学区脸书页面上的激烈争论显示，一些家长反对新政策，认为雪天是童年乐趣，对应选项 E。",
+      "steps": [
+        "审题关键词：debates on social media、parents opposed、ending the snow day tradition。",
+        "原文定位句：some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by.",
+        "匹配依据：Facebook page 对应 social media，object to 对应 opposed。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "B 段说在美国更靠北的地区，市政部门清雪设备齐全，雪天停课较少见，学校受降雪影响更小，对应选项 B。",
+      "steps": [
+        "审题关键词：more northern regions、less likely、affected by snowy weather。",
+        "原文定位句：Snow days are less common in more northern areas of the United States",
+        "匹配依据：less common in more northern areas 直接对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "J 段说研究表明，因极端天气等获准的缺课，比未经批准的缺课给学生带来的问题更少，可见获准缺课影响较小，对应选项 J。",
+      "steps": [
+        "审题关键词：获准的缺课、问题较少、未经批准的缺课。",
+        "原文定位句：authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised.",
+        "匹配依据：获准缺课的问题更少，与题干意思完全一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "F 段说俄亥俄州一些学区主管抵制电子学习日，担心家里没有网络的学生会因此处于劣势，对应选项 F。",
+      "steps": [
+        "审题关键词：objection、no access to the Internet、students suffer。",
+        "原文定位句：They fear that students without internet access at home will be disadvantaged by the policy",
+        "匹配依据：without internet access at home 与 disadvantaged 对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "D 段介绍南卡罗来纳州安德森县的试点项目，向学生发放装有作业的电子平板，供学校停课时使用，对应选项 D。",
+      "steps": [
+        "审题关键词：pilot programme、electronic devices、assignments when schools are closed。",
+        "原文定位句：has supplied students with electronic tablets loaded with assignments",
+        "匹配依据：electronic tablets loaded with assignments 与题干完全对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "H 段说关于缺课是否影响学业成绩存在长期争论，英国教育部的结论与哈佛研究并不一致，对应选项 H。",
+      "steps": [
+        "审题关键词：long-running debate、impact of school absences、academic performance。",
+        "原文定位句：There is a long-running debate on whether missing days of school affects attainment.",
+        "匹配依据：长期争论与是否影响学业成绩两层意思都出现在段首。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "作者说自己对时尚和历史都感兴趣，却因完全不同的理由喜欢这本书，说明该书既有趣又有教益，对应选项 C。",
+      "steps": [
+        "审题关键词：what does the author think of the book。",
+        "原文定位句：I happen to be interested in both, and ended up enjoying the book for completely different reasons.",
+        "归纳：作者享受阅读，同时书中法律与历史论证信息丰富，故 C 项最全面。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：作者说自己因不同理由喜欢此书，不是人们读它的理由各不相同。",
+        "B": "与原文相反：作者开篇说读者不必对时尚或历史感兴趣也能享受此书。",
+        "C": "正确：作者认为这本书读来有趣，同时提供丰富知识。",
+        "D": "偷换概念：作者说读后不会再视时尚为琐事，但这不是对全书的评价。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "福特认为，理解某一时代特定时尚含义的最佳方式，是考察当时对这些时尚施加的限制，对应选项 A。",
+      "steps": [
+        "审题关键词：best understand a particular fashion、according to Ford。",
+        "原文定位句：the best way to understand what particular fashions meant in any given era is to look at the restrictions placed on them.",
+        "同义替换：restrictions placed on them 对应 A 项 restraints imposed on it。"
+      ],
+      "optionNotes": {
+        "A": "正确：福特主张通过考察对时尚的限制来理解其含义。",
+        "B": "偷换概念：贵族穿着只是文中举例，并非理解时尚的普遍方法。",
+        "C": "偷换概念：面料、颜色和饰物是法律限制的对象，不是理解方式。",
+        "D": "无中生有：福特没有建议对上层和中产阶级做调查。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "十三世纪最早颁布的服装法只允许贵族穿某些面料和颜色，其背景是中产阶级兴起，目的是维护上层阶级地位，对应选项 D。",
+      "steps": [
+        "审题关键词：aim、first laws、1200s。",
+        "原文定位句：The status of the upper classes was threatened; fashion was a tool to preserve it.",
+        "同义替换：preserve it 对应 D 项 preserve the status of the nobles。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：中产阶级兴起是法律出台的背景，不是法律的目的。",
+        "B": "与原文相反：这些法律是在加强而非放松着装限制。",
+        "C": "偷换概念：法律限制对新时尚的模仿，不是倡导新时尚。",
+        "D": "正确：原文说时尚是维护上层阶级地位的工具。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者说福特的行文相当密集，充满研究与从句，但也有幽默和有趣片段，使作品具有吸引力，对应选项 B。",
+      "steps": [
+        "审题关键词：what does the author think of Ford's writing。",
+        "原文定位句：His writing is more than a little dense—dense with research, clauses, and precise adjectives and nouns.",
+        "同义替换：原文还说 But there's also humor and enough interesting episodes to make the writing appealing，dense 对应难读，humor 对应幽默。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：作者没有说福特用对比手法描述不同时代的时尚。",
+        "B": "正确：原文说行文密集难读，但不乏幽默和吸引力。",
+        "C": "偷换概念：有趣片段是为增加吸引力，原文未说用来避免难以忍受的枯燥。",
+        "D": "偷换概念：作者说其论证像法院意见，但未将其文风归为学界通病。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者说这本书最大的优点是其思想深度，福特促使我们质疑无意识信念，重新审视日常选择，对应选项 D。",
+      "steps": [
+        "审题关键词：greatest strength。",
+        "原文定位句：the greatest strength of this book (on fashion!) is its intellectual profoundness.",
+        "同义替换：intellectual profoundness 对应 D 项 Intellectual depth。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：信息丰富是优点之一，但作者明确说最大优点是思想深度。",
+        "B": "偷换概念：有意义的选择是福特讨论的内容，不是书的优点。",
+        "C": "与原文相反：作者说我们以为今天的思维已进化，福特却证明并非如此。",
+        "D": "正确：原文说这本书最大的优点是思想深刻。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者说有些人天生具有说服力，其余人则可以通过学习逐渐培养这种能力，说明说服力既可天生也可后天习得，对应选项 A。",
+      "steps": [
+        "审题关键词：ability to be persuasive、first paragraph。",
+        "原文定位句：persuasion skills can be learned and developed over time.",
+        "同义替换：instinctive 对应 born with it，learned and developed 对应 cultivate it。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说有人天生具备，有人可以后天学习培养。",
+        "B": "偷换概念：说服的定义是让别人同意你，但题干问的是能力来源。",
+        "C": "偷换概念：天生影响力只适用于部分人，不是所有人的情况。",
+        "D": "偷换概念：原文没有把说服同时界定为沟通艺术。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "文章说有效运用说服技巧不仅能激起同事对你想法兴趣，还能激励他们实现共同目标，对应选项 C。",
+      "steps": [
+        "审题关键词：persuasion skills、greatly valued in the workplace、why。",
+        "原文定位句：it'll also help you motivate them to achieve a common goal.",
+        "同义替换：motivate them to achieve a common goal 对应 C 项 strive for a common goal。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：员工认同组织愿景是作用之一，但题干问的是激励共同目标。",
+        "B": "偷换概念：原文说同事更信任你的判断，不是无条件信任领导。",
+        "C": "正确：原文说说服技巧能激励同事为共同目标努力。",
+        "D": "偷换概念：原文说员工认同组织愿景，不是组织拓宽愿景。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章说学习职场说服术需要懂得处理冲突、达成一致，而良好沟通是有效说服的第一步，对应选项 A。",
+      "steps": [
+        "审题关键词：learn the art of persuasion、at the workplace。",
+        "原文定位句：Good communication is the first step in effective persuasion, but logic and reasoning are just as important.",
+        "同义替换：Good communication is the first step 对应 A 项 Acquire effective communication skills。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说良好沟通是有效说服的第一步。",
+        "B": "与原文相反：原文要求学会处理冲突，而非回避冲突。",
+        "C": "偷换概念：帮助对方理解为何追求目标是说服步骤，不是学习者首先该做的。",
+        "D": "偷换概念：让对方全力投入你的计划是说服的结果，不是学习方法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章说当同事与你一起取得成功时更可能认同你，成就越多越信任你的判断，即共同取得成就时更易说服，对应选项 D。",
+      "steps": [
+        "审题关键词：more likely to succeed in persuading your coworkers。",
+        "原文定位句：Your coworkers are more likely to agree with you when they succeed alongside you.",
+        "同义替换：succeed alongside you 对应 D 项 make achievements together with you。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说要为对方利益着想，并未说要牺牲自身利益。",
+        "B": "偷换概念：信任判断是共同成功后的结果，不是说服成功的直接条件。",
+        "C": "偷换概念：维持有意义的关系是基础，但题干强调的是共同成功。",
+        "D": "正确：原文说同事与你共同成功时更可能同意你。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章说多数人偏爱合作而非传统组织结构，没人喜欢被指使，因此组织应采用说服技巧，以顺应多数人的偏好，对应选项 B。",
+      "steps": [
+        "审题关键词：why、adopt powerful persuasion skills、necessary changes。",
+        "原文定位句：A vast majority of people prefer collaboration and teamwork over traditional organizational structures; no one likes to be told what to do",
+        "归纳：采用说服而非命令，是顺应多数人的偏好，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章说多数人偏爱合作，但建议采用说服术的直接原因是人们不愿被指使。",
+        "B": "正确：采用说服技巧是为顺应多数人偏好合作与自主的倾向。",
+        "C": "偷换概念：文章说人们偏爱合作胜过传统结构，并未建议改进传统结构。",
+        "D": "无中生有：原文没有提到员工工作方式不断变化。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

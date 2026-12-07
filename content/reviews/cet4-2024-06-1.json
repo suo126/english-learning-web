@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2024-06-1",
+  "contentHash": "7b3e1854eb3af8b5",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻指出，火灾造成的烟熏和高温损坏使四间公寓被宣布不宜居住，六名住户只得搬往别处，对应选项 B。",
+      "steps": [
+        "审题关键词：six residents、have to find another place，问住户被迫搬走的原因。",
+        "原文定位句：Due to smoke and heat damage, the four apartments were declared uninhabitable, and the six residents had to move to another place.",
+        "同义替换/排除依据：Due to 对应题干的 Why，smoke and heat damage 与 B 项完全一致；火灾警报、灭火用水和楼房倒塌均未在原文出现。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只说消防队接报出动，并未说起火源于公寓内的火灾警报。",
+        "B": "正确：原文明确说烟熏和高温损坏使公寓不宜居住，住户因此搬走。",
+        "C": "无中生有：原文没有提到灭火用水造成损失，消防员只是灭火。",
+        "D": "与原文相反：原文说这是一栋三层建筑，并未发生倒塌。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻结尾指出，诺沃克消防局长正在调查这场火灾的起因和源头，即调查事件发生的原因，对应选项 A。",
+      "steps": [
+        "审题关键词：Norwalk Fire Marshal、is doing，问消防局长正在做什么。",
+        "原文定位句：The Norwalk Fire Marshal is investigating the cause and origin of the fire.",
+        "同义替换：investigating the cause 对应 A 项 Investigating the cause of the incident；其余选项均无原文依据。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说消防局长正在调查火灾的起因和源头。",
+        "B": "无中生有：这是一则火灾新闻，原文没有提到犯罪嫌疑人。",
+        "C": "张冠李戴：消防员早已扑灭火焰，报道称无人受伤，也没有人被困。",
+        "D": "无中生有：镇政府记录只是用来确认楼内公寓数量，并非为开发商核查。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻回顾说，过去多项研究发现出生季节与心理疾病诊断之间存在联系，即与心理健康状况相关，对应选项 C。",
+      "steps": [
+        "审题关键词：past studies、season of birth，问以往研究发现了什么。",
+        "原文定位句：A number of past studies have found the link between season of birth and mental health diagnoses.",
+        "同义替换：found the link between season of birth and mental health diagnoses 对应 C 项，即出生季节与心理健康状况相关。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：营养摄入只是研究者提出的可能解释之一，并未与出生季节比较重要性。",
+        "B": "偷换概念：阳光照射同样是可能的中介因素，原文不存在程度比较。",
+        "C": "正确：原文说过去多项研究发现出生季节与心理疾病诊断存在联系。",
+        "D": "张冠李戴：与抑郁症状相关的是新研究考察的内容，并非过去研究的结论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新研究考察七万多名欧洲老年人后发现，出生月份与抑郁或焦虑症状之间没有显著关系，对应选项 D。",
+      "steps": [
+        "审题关键词：new study、month of birth、symptoms of depression，问新研究的发现。",
+        "原文定位句：the new study found no significant relationship between participants' month of birth and symptoms of depression or anxiety.",
+        "同义替换：no significant relationship 对应 D 项 insignificant，即二者关系不显著。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说个别国家略有波动，但整体没有系统性模式，并非结论不明。",
+        "B": "与原文相反：原文明确说整体上没有 systematic pattern。",
+        "C": "与原文相反：研究结论恰恰是二者关系不显著，而非直接明了。",
+        "D": "正确：原文说出生月份与抑郁或焦虑症状之间没有显著关系。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻说这只克隆犬在多项测试中的表现已经优于传统方式繁育的狗，说明它胜过自然出生的狗，对应选项 D。",
+      "steps": [
+        "审题关键词：researchers' tests、cloned dog，问测试表明了什么。",
+        "原文定位句：The clone has already performed better than traditionally bred dogs on several tests.",
+        "排除依据：A 项属于其母犬的经历，C 项原文只说它与母犬基因几乎相同，并未比较二者表现。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：破获多起谋杀案的是克隆犬的母亲，而非这只克隆犬。",
+        "B": "偷换概念：原文说母犬是明星警犬，克隆犬生在北京实验室，并非明星办公犬。",
+        "C": "无中生有：原文只说克隆犬与母犬基因几乎相同，未比较二者表现。",
+        "D": "正确：原文说克隆犬在多项测试中已优于传统繁育的狗。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "科学家克隆警犬的最终目标是培育出能在数月而非数年内训练成才的克隆犬，即缩短训练时间，对应选项 D。",
+      "steps": [
+        "审题关键词：scientists' purpose、cloning police dogs，问克隆的目的。",
+        "原文定位句：The ultimate goal of scientists is to produce clones of talented police dogs that can be trained in months instead of years.",
+        "同义替换：trained in months instead of years 对应 D 项 reduce their training time。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：加快案件侦破是优秀警犬的作用，不是克隆技术本身的目的。",
+        "B": "无中生有：原文没有提到验证克隆技术可行性这一目的。",
+        "C": "偷换概念：原文说的是节省训练时间，而非削减训练费用。",
+        "D": "正确：原文说目标是让克隆犬数月即可训练完成，大幅缩短训练时间。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻指出，由于目前克隆技术成本高昂，科学家大规模克隆优秀警犬的目标尚无法实现，对应选项 D。",
+      "steps": [
+        "审题关键词：goal is not yet possible、why，问目标暂不可行的原因。",
+        "原文定位句：this goal is not yet possible due to the current costs of the technology.",
+        "同义替换：the current costs of the technology 对应 D 项 too expensive；伦理争议、程序复杂均属无中生有。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未讨论克隆流程是否复杂。",
+        "B": "无中生有：原文没有提及技术能否被接受的问题。",
+        "C": "无中生有：伦理争议在原文中完全没有出现。",
+        "D": "正确：原文明确说技术目前成本过高，目标因此无法实现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "男士说是一位同事提到这本书，自己忙于写论文一直没空读闲书，可见他从同事那里听说此书，对应选项 B。",
+      "steps": [
+        "审题关键词：how、get to know about the book，问男士如何得知此书。",
+        "原文定位句：A colleague mentioned the book, but I've been so busy writing my thesis that I haven't been able to read for pleasure in months.",
+        "同义替换：A colleague mentioned 对应 B 项 heard about it from a coworker。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：在网上看到文章的是女士，她来问男士有没有看到。",
+        "B": "正确：男士说是一位同事提到了这本书。",
+        "C": "张冠李戴：读文章的是女士，而且原文只提到关于新剧的报道。",
+        "D": "与原文相反：电视剧尚未开播，男士还在犹豫先读书还是先看剧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士在介绍作者时说，她记不清作者的名字，但记得他总共写了三本书，因此记不住的是名字，对应选项 D。",
+      "steps": [
+        "审题关键词：can't remember、about the book's author。",
+        "原文定位句：I can't remember his name, but he's written three books in all.",
+        "排除依据：女士清楚作者写了三本书，只是名字记不住，故此处应选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：女士明确说作者一共写了三本书，出版情况她记得。",
+        "B": "与原文相反：她还知道这是系列第一部，并非记不得第一本书。",
+        "C": "无中生有：对话中从未提到作者的住址。",
+        "D": "正确：女士说自己记不住作者的名字。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士说自己仍需要收集大量数据才能完成论文，一想到还有这么多数据就感到不堪重负，对应选项 A。",
+      "steps": [
+        "审题关键词：have to do、finish his thesis。",
+        "原文定位句：I'm a bit overwhelmed with the amount of data I still need to collect to finish my thesis.",
+        "同义替换：the amount of data I still need to collect 对应 A 项 Collect a lot more data。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说完成论文还需收集大量数据。",
+        "B": "与原文相反：男士说自己仍需要不时放松，而非减少放松。",
+        "C": "偷换概念：澄清概念是女士对书中内容的评价，不是男士写论文的任务。",
+        "D": "无中生有：原文没有提到需要阅读更多参考书。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士建议男士下载电子版在剧集开播前先读，男士说好主意，故他接下来最可能去获取电子书，对应选项 C。",
+      "steps": [
+        "审题关键词：most probably do first、after the conversation。",
+        "原文定位句：maybe you could download an electronic copy of the book and try to read it before the show starts.",
+        "排除依据：男士回应 That's a good idea 表示接受建议；一起看剧是后续设想，查开播时间也非他要做的事。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话没有提到寻找最有趣的剧集。",
+        "B": "偷换概念：一起看剧是男士提出的后续设想，并非最先要做的事。",
+        "C": "正确：男士接受了女士下载电子书先读的建议。",
+        "D": "偷换概念：开播时间女士记不清，男士并未说要自己去查。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士一开场就说自己有一项咨询，内容是关于八月十九日在纽卡斯尔市政厅举办的素食美食节，对应选项 C。",
+      "steps": [
+        "审题关键词：why does the woman call，问来电目的。",
+        "原文定位句：I have an inquiry to make. It's about the vegetarian food festival you are holding on the 19th of August.",
+        "同义替换：inquiry 对应 C 项 inquire about；其余选项均无依据。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：通话中未涉及农产品价格。",
+        "B": "无中生有：女士知道活动在市政厅举办，并非来问路。",
+        "C": "正确：女士明确说想咨询素食美食节的事。",
+        "D": "与原文相反：是女士自家农场种菜烘焙、想申请摆摊，不是请对方帮忙农活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士答复说网站上写着主办方仍在招募摊主，而女士种有机蔬菜又会家庭烘焙，正好符合要求，对应选项 B。",
+      "steps": [
+        "审题关键词：still looking for。",
+        "原文定位句：It says on your website that you are still looking for vendors, and I grow organic vegetables on my farm.",
+        "同义替换/排除：vendors 即 B 项；原文未提招募烘焙师、素食者或组织者。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：女士会做家庭烘焙，但主办方招的是摊主而非烘焙师。",
+        "B": "正确：原文说主办方仍在寻找摊主。",
+        "C": "无中生有：素食者是活动面向的人群，不是招募对象。",
+        "D": "无中生有：男士本身就是组织方，不存在招募组织者。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男士提醒说申请截止日期已经临近，随后又强调截止日期是下周二，即六月二十八日，提醒她尽早提交，对应选项 D。",
+      "steps": [
+        "审题关键词：getting close to。",
+        "原文定位句：We're getting close to the deadline, however.",
+        "同义替换：the deadline 对应 D 项 The deadline for application；后文 closing date 亦印证。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：证书是填表时须备好的材料，不是临近的事项。",
+        "B": "无中生有：对话没有提到烘焙任务的完成期限。",
+        "C": "偷换概念：美食节在八月举行，离现在尚远，临近的是申请截止日。",
+        "D": "正确：原文说他们正接近申请截止日期。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "通话最后男士再次提醒女士截止日期是下周二六月二十八日，即记住提交的截止时间，对应选项 A。",
+      "steps": [
+        "审题关键词：finally ask、remember。",
+        "原文定位句：Remember that the closing date is next Tuesday, the 28th of June.",
+        "同义替换：closing date 对应 A 项 The closing date of submission。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士最后提醒的是申请提交的截止日期。",
+        "B": "偷换概念：网站是填表方式，男士并未让她记住公司网址。",
+        "C": "无中生有：对话中没有任何仪式安排。",
+        "D": "偷换概念：地址是供邮寄申请材料使用，不是他要她记住的重点。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章说官方营地全部或部分关闭、人满为患，加上出国旅游的人减少，促使野外露营流行，对应选项 B。",
+      "steps": [
+        "审题关键词：why、wild camping become popular。",
+        "原文定位句：official campsites have been wholly or partially closed, or are overflowing in a summer when fewer people are going abroad.",
+        "同义替换：wholly or partially closed, or are overflowing 对应 B 项，即进入官方营地受到限制。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：关闭的是官方营地，而非多数风景名胜。",
+        "B": "正确：原文说官方营地关闭或爆满，进入受限，因而野外露营兴起。",
+        "C": "无中生有：原文没有提到健康专家的建议。",
+        "D": "偷换概念：夏天是时间背景，原文强调的是出行受限与经济担忧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章说露营者在草地乱丢垃圾、排泄物甚至帐篷，公共公园因此在八月和九月初禁露营，对应选项 C。",
+      "steps": [
+        "审题关键词：why banned、public parks。",
+        "原文定位句：campers dump litter, human waste, and even their tents on the grassland.",
+        "归纳依据：乱丢垃圾与人类排泄物属于环境污染问题，正是禁营理由，对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及附近居民反对。",
+        "B": "无中生有：文章没有谈到公共资金浪费。",
+        "C": "正确：露营者乱丢垃圾和排泄物造成环境污染，公园因此禁营。",
+        "D": "无中生有：文中没有露营者之间发生冲突的内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "演讲者建议露营者使用小帐篷，并在离开时不留任何到访痕迹，也就是做到无痕露营、保护环境，对应选项 B。",
+      "steps": [
+        "审题关键词：suggest campers do。",
+        "原文定位句：It would be common sense for people to use small tents and leave no trace of their visit.",
+        "同义替换：leave no trace 对应 B 项 Leave no trace of their camping。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：苏格兰同样采取了限制措施，并非建议去那里找空地。",
+        "B": "正确：原文建议露营者不留痕迹。",
+        "C": "与原文相反：人们正是被靠近荒野的土地吸引，重点在于保护它。",
+        "D": "偷换对象：原文说应向土地所有者征得许可，而非向政府部门申请。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章开头承认粉色海豚看起来像神话生物，但随后明确说亚马逊地区确实存在粉色海豚，对应选项 C。",
+      "steps": [
+        "审题关键词：what does the passage say about pink dolphins。",
+        "原文定位句：While this may seem like a mythical creature, pink dolphins do exist in the Amazon region.",
+        "同义替换：do exist 对应 C 项 truly exist；A、D 均是对开头比喻的曲解。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：神话生物只是作者的比喻，并非海豚能与神话生物竞争。",
+        "B": "张冠李戴：保持警惕、不管闲事的是船上的游客，不是海豚。",
+        "C": "正确：原文强调粉色海豚确实存在于亚马逊地区。",
+        "D": "与原文相反：大蛇是游客提防的对象，海豚并不像蛇。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "文章认为粉色海豚的特殊颜色源于打斗留下的疤痕组织，无论打斗是嬉戏还是争夺配偶，对应选项 A。",
+      "steps": [
+        "审题关键词：unusual coloring、believed to originate in。",
+        "原文定位句：Their unusual coloring is believed to be the result of scar tissue from dolphin fights—whether playful fighting or a serious bid for a mate.",
+        "同义替换：the result of scar tissue from dolphin fights 对应 A 项 Scar tissue from dolphins' fighting。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说特殊颜色源于打斗留下的疤痕组织。",
+        "B": "无中生有：文章没有提到水污染导致皮肤感染。",
+        "C": "无中生有：蛇咬伤未愈合的说法在原文中不存在。",
+        "D": "偷换概念：季节性洪水是海豚栖息环境的成因，不是体色来源。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章结尾说亚马逊湿地系统自二〇一八年起获得国际保护地位，是粉海豚繁殖的关键场所，对应选项 B。",
+      "steps": [
+        "审题关键词：Amazon wetland system、since 2018。",
+        "原文定位句：since 2018 has been granted internationally protected status.",
+        "同义替换：granted internationally protected status 对应 B 项 placed under international protection。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说湿地在快速萎缩。",
+        "B": "正确：原文说该湿地自二〇一八年起获得国际保护地位。",
+        "C": "偷换概念：原文说的是淡水豚，没有提到海水豚也被吸引。",
+        "D": "与原文相反：湿地是繁殖要地并获得保护，并非被弃置的争斗场。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "调查显示七成早成年受访者过去一年接受父母资助，五成八称没有资助就无法维持现有生活方式，对应选项 D。",
+      "steps": [
+        "审题关键词：learn from a new survey。",
+        "原文定位句：58% said they couldn't afford their current lifestyles without it.",
+        "同义替换：couldn't afford their current lifestyles without it 对应 D 项 cannot sustain their lifestyles without parental support。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：说父母资助是「新常态」的是 Age Wave 的 CEO，不是五成八的年轻人。",
+        "B": "无中生有：原文没有说资助来源在增多。",
+        "C": "偷换概念：七成是接受资助的比例，原文并未说他们买不起车。",
+        "D": "正确：五成八的受访者称没有父母资助就无法维持现有生活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "调查中六成四的年轻人认为父母资助二十五至三十四岁的子女是坏事，因为这会让子女产生依赖，对应选项 A。",
+      "steps": [
+        "审题关键词：bad thing、age 25 to 34、why。",
+        "原文定位句：parents' financial support to children age 25 to 34 is a bad thing, because it makes those kids dependent.",
+        "同义替换：makes those kids dependent 对应 A 项 It renders them dependent。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说这会让子女变得依赖。",
+        "B": "无中生有：受访者没有提到失去尊严。",
+        "C": "无中生有：心理不成熟的说法在原文中不存在。",
+        "D": "偷换概念：对十八至二十四岁子女的资助被认为有助于其发展，与题干年龄段不同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "受访者表示经济独立界定了成年，可见在他们看来，能否经济独立是判断一个人是否成年的标志，对应选项 D。",
+      "steps": [
+        "审题关键词：respondents、financial independence。",
+        "原文定位句：In fact, the respondents said, financial independence defines adulthood.",
+        "同义替换：defines adulthood 对应 D 项 It defines adulthood。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说年轻人对经济独立感到挣扎和害怕，并非它考验意志力。",
+        "B": "无中生有：受访者没有说经济独立来自教育。",
+        "C": "偷换概念：文中讨论的是父母资助，并未说经济独立需要适当帮助。",
+        "D": "正确：原文说受访者认为经济独立界定了成年。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章指出年轻人挣扎的一大原因可归于大学贷款，人均贷款额高达三万七千美元，负担沉重，对应选项 C。",
+      "steps": [
+        "审题关键词：one big reason、struggling。",
+        "原文定位句：One big reason they're struggling is attributed to college loans, of which the average amounts to $37,000.",
+        "同义替换：is attributed to college loans 对应 C 项 College loans。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：现有生活方式是受访者想维持的对象，不是其挣扎的原因。",
+        "B": "无中生有：原文没有提到预算管理不善。",
+        "C": "正确：原文说大学贷款是年轻人挣扎的一大原因。",
+        "D": "无中生有：文中未提及紧急开支。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "句意为多数国家都制定了详细且有证据支持的指南，修饰 guidelines 需要形容词，词库中 detailed 意为详细的，对应选项 D。",
+      "steps": [
+        "审题：空格位于 have 与 evidence-backed guidelines 之间，需填入形容词修饰 guidelines。",
+        "原文定位：most countries have {{26}}, evidence-backed guidelines on the type and intensity of exercise",
+        "词义匹配：detailed 意为「详细的」，与 evidence-backed 并列说明指南的具体程度，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "此处是过去分词短语后置修饰 exercise，表示获得各种身体健康益处所需的运动类型与强度，required 意为所需的，对应选项 M。",
+      "steps": [
+        "审题：exercise {{27}} for various physical health benefits 中空格需填分词，并与 for 搭配。",
+        "原文定位：guidelines on the type and intensity of exercise {{27}} for various physical health benefits",
+        "搭配判断：该结构与 for 搭配，意为「对……是必需的」，符合「获得健康益处所需的运动」之意。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "句子说目前尚无运动与情绪的指南，这在一定程度上是由于缺乏必要证据，partly 意为部分地，对应选项 L。",
+      "steps": [
+        "审题：This is {{28}} due to a lack of necessary evidence，空格修饰 due to 短语。",
+        "原文定位：This is {{28}} due to a lack of necessary evidence.",
+        "语义判断：partly 表示「部分地」，使语气严谨，符合科学综述的表述习惯。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "before 后需要接动名词，dip into 意为深入探讨，此处指作者在深入讨论几个要点之前先作一个重要区分，对应选项 F。",
+      "steps": [
+        "审题：Before {{29}} into some of the key take-aways 中 Before 后需动名词，且与 into 搭配。",
+        "原文定位：Before {{29}} into some of the key take-aways, an important {{30}} made in the review...",
+        "搭配判断：dip into 意为「探究、浏览」，此处指深入讨论这些要点。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格处需要填入名词作主语中心词，句中固定搭配意为对有氧运动与无氧运动作出区分，distinction 符合语境，对应选项 G。",
+      "steps": [
+        "审题：an important {{30}} made in the review is between ... 空格作主语中心词。",
+        "原文定位：an important {{30}} made in the review is between aerobic exercise and anaerobic.",
+        "搭配判断：该结构是固定搭配，意为「在……之间作出区分」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "主语 The former 指代前文的有氧运动，空格处需要第三人称单数谓语动词，involves 表示包括步行、慢跑和骑行，对应选项 I。",
+      "steps": [
+        "审题：The former {{31}} such things as ...，空格需谓语动词。",
+        "原文定位：The former {{31}} such things as walking, jogging and cycling",
+        "语义判断：involve 意为「包括」，与 such things as 的列举搭配自然。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "无氧运动如举重强度大到身体来不及利用氧气，vigorous 意为剧烈的，用来修饰 intensity 这一形容词最为贴切，对应选项 O。",
+      "steps": [
+        "审题：is of such {{32}} intensity that ... 空格需形容词修饰 intensity。",
+        "原文定位：anaerobic exercise—such as lifting heavy weights—is of such {{32}} intensity",
+        "语义判断：vigorous 意为「剧烈的」，与后文「来不及利用氧气」的高强度相符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "十九项相关研究的结果并不一致，有的支持高强度，有的支持低强度，contradictory 意为相互矛盾的，正好概括相反结论，对应选项 B。",
+      "steps": [
+        "审题：found {{33}} results，后文 Some favoured higher intensity, others low 提示结论不一致。",
+        "原文定位：the researchers, led by John Chan at Shenzhen University, found {{33}} results from 19 relevant studies.",
+        "语义判断：contradictory 意为「相互矛盾的」，准确概括两类相反结论。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格处需要填入名词，固定搭配意为对某事没有影响，此处指运动强度对情绪益处没有差别，对应选项 E。",
+      "steps": [
+        "审题：intensity made no {{34}} to mood benefits，空格为名词。",
+        "原文定位：seven studies found that intensity made no {{34}} to mood benefits.",
+        "搭配判断：该结构是固定短语，意为「对……没有影响」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "无氧运动改善情绪的最佳强度是中等强度，因为低强度太单调、高强度太难受，moderate 意为中等的，对应选项 J。",
+      "steps": [
+        "审题：the optimum for improving mood is {{35}} intensity，需填入形容词。",
+        "原文定位：the optimum for improving mood is {{35}} intensity, perhaps because low intensity is too dull while high intensity is too unpleasant.",
+        "语义判断：moderate 意为「中等的」，正好介于 too dull 与 too unpleasant 之间。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "E 段指出，在能提供人际联结的场合越来越少的情况下，人们可能更看重工作中发生的社交，对应选项 E。",
+      "steps": [
+        "审题关键词：socializing at the workplace、personal relationships。",
+        "原文定位句：people may place more value on the socializing that happens at work.",
+        "匹配依据：题干把职场社交视为发展个人关系的途径，与段中论述完全对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "H 段说 1973 年后美国普通工人实际购买力下降，因此只能继续同样多地工作以维持生活水平，对应选项 H。",
+      "steps": [
+        "审题关键词：普通工人时薪下降、仍需同样多地工作、维持生活水平。",
+        "原文定位句：Thus, they had to keep working just as much in order to maintain their standard of living.",
+        "匹配依据：段中购买力下降与「继续同样多地工作以维持生活水平」两层意思同题干吻合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "B 段指出美国人的平均周工作时间近五十年来一直保持稳定，停留在略低于四十小时的水平，对应选项 B。",
+      "steps": [
+        "审题关键词：average weekly working time、not changed、nearly half a century。",
+        "原文定位句：It has stayed at just below 40 hours for nearly five decades.",
+        "匹配依据：近五十年停留在同一水平，对应题干半个世纪未变。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "F 段说弗里德曼认为，美国的不平等使生产率提高的收益未被广泛分享，这最能解释工时为何未减少，对应选项 F。",
+      "steps": [
+        "审题关键词：Friedman、inequality、explains why。",
+        "原文定位句：American inequality means that the gains of increasing productivity are not widely shared by everyone.",
+        "匹配依据：段首称这一解释最能说服弗里德曼，与题干 largely explains 对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "D 段提到一种许多经济学家认同的理论，即人们总觉得物质上不满足，总想买更多新东西，对应选项 D。",
+      "steps": [
+        "审题关键词：many economists、thirst for material things、more leisure。",
+        "原文定位句：Perhaps people just never feel materially satisfied, always wanting more money to buy the next new thing.",
+        "匹配依据：段中说这一理论 appeals to many economists，对应题干 Many economists assume。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "A 段说凯恩斯曾预言生产率提高会让人几乎无需工作，而 1930 至 1970 年美国人的周工时确实下降了，对应选项 A。",
+      "steps": [
+        "审题关键词：economist's prediction、shorter working week、correct for a time。",
+        "原文定位句：For a while, it looked like Keynes was right.",
+        "匹配依据：该段随后用周工时从 47 小时降到不足 39 小时说明预测一度应验。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "I 段说美国劳动力市场中技能与学历较低的人只求找到任何工作，哪怕这份工作薪水很低，对应选项 I。",
+      "steps": [
+        "审题关键词：less schooling and fewer skills、any employment、low-paid。",
+        "原文定位句：those with fewer skills and less education—are seeking whatever poorly paid work they can get.",
+        "匹配依据：seeking whatever poorly paid work 对应题干 secure any employment even if it is low-paid。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "C 段指出凯恩斯在技术上判断正确，科技确实让经济生产率大幅提高，美国经济正按他的八倍预测前进，对应选项 C。",
+      "steps": [
+        "审题关键词：Keynes was right、technology、more productive。",
+        "原文定位句：But Keynes got that right: Technology has made the economy massively more productive.",
+        "匹配依据：got that right 与 massively more productive 直接对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "J 段解释高收入者为何仍大量工作，认为对许多顶级收入者来说工作是一种出于热爱的劳动，对应选项 J。",
+      "steps": [
+        "审题关键词：highest earners、keen interest、love for what they are doing。",
+        "原文定位句：Friedman believes that for many top earners, work is a labor of love.",
+        "匹配依据：labor of love 与后文说他们关心并喜欢所做的工作，对应题干的热衷与热爱。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "G 段说凯恩斯对更短工作周的预测，建立在所有人的生活水平都会继续上升这一想法之上，对应选项 G。",
+      "steps": [
+        "审题关键词：凯恩斯的看法、更短的工作周、生活水平持续上升。",
+        "原文定位句：Keynes's prediction of a shorter working week rests on the idea that the standard of living would continue rising for everyone.",
+        "匹配依据：这一预测所依托的前提就是人人生活水平持续上升。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "老子的话意为在意别人怎么看你，你就永远是他们的囚徒，即太把他人评价放在心上就无法真正自由，对应选项 C。",
+      "steps": [
+        "审题：题干问从老子引语可以得出什么结论。",
+        "原文定位句：Care about what other people think and you will always be their prisoner.",
+        "理解：prisoner 是比喻，指受他人看法束缚而失去自由，C 项最贴合。"
+      ],
+      "optionNotes": {
+        "A": "过度引申：原文说的是被他人看法囚禁，未提及识破他人设下的圈套。",
+        "B": "无中生有：引语强调在意他人看法的后果，并未讨论能否取悦所有人。",
+        "C": "正确：太在意别人的看法就会成为他们的囚徒，即无法真正自由。",
+        "D": "与原文相反：引语劝人不要过度在意他人看法，而非同等在意。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "文章说讨好他人、靠别人认可获取自我价值既无益又令人疲惫，因此生活会变得没有成效且耗尽精力，对应选项 B。",
+      "steps": [
+        "审题关键词：base our self-worth on other people's approval。",
+        "原文定位句：People-pleasing, or seeking self-worth through others' approval, is unproductive and an exhausting way to go through life.",
+        "同义替换：原文 unproductive and an exhausting 与 B 项表述一致。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：靠他人认可求价值恰恰无法满足被爱的需求。",
+        "B": "正确：原文说以他人认可衡量自我价值既无益又令人疲惫。",
+        "C": "偷换概念：原文说社交存在本身是健康的，问题在于把自我价值寄托于认可。",
+        "D": "与原文相反：原文说这种做法会削弱自我，而非强化自我意识。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章把渴望被喜欢追溯到童年：幼儿完全依赖他人照料，害怕父母不喜欢自己就会被抛弃，对应选项 D。",
+      "steps": [
+        "审题关键词：account for、need to be liked or approved。",
+        "原文定位句：if Mommy or Daddy doesn't like him or her, there is the danger that they will abandon them.",
+        "归纳：这种对被抛弃的恐惧源于童年，对应 D 项 early childhood fear of being deserted。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章说的是渴望被爱和归属，而非单纯渴望与人互动。",
+        "B": "偷换概念：了解世界如何运转是儿童学习的内容，不是需要被喜欢的原因。",
+        "C": "偷换概念：儿童害怕的是被抛弃这一后果，而非已了解被抛弃的痛苦。",
+        "D": "正确：原文把这种需求追溯到童年时期对被抛弃的恐惧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "文章说当你能自己给予所需要的认可时，对外部认可的需求会消失，你会更坚强、更自信也更快乐，对应选项 A。",
+      "steps": [
+        "审题关键词：better able to provide ourselves with the desired approval。",
+        "原文定位句：your need for external validation will start to vanish, leaving you stronger, more confident, and yes, happier in your life.",
+        "同义替换：happier in your life 对应 A 项 Enjoy a happier life。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说自我认可会让人更坚强、更自信、更快乐。",
+        "B": "偷换概念：自我克制是讨好他人时压抑真实自我的表现，不是自我认可的结果。",
+        "C": "与原文相反：原文说对外部认可的需求会消失，而非获得更多。",
+        "D": "无中生有：原文没有提到增强想象力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "最后一段建议我们接受爱自己这句老话，因为爱自己几乎不会让你后悔，即要爱真实的自己，对应选项 D。",
+      "steps": [
+        "审题关键词：advise us to do、last paragraph。",
+        "原文定位句：So embrace the cliché and love yourself as it's highly doubtful that you'll regret it.",
+        "同义替换：love yourself 对应 D 项 Love ourselves as we are。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：为他人和自己拥抱生活是前一句的论述，末段核心建议是爱自己。",
+        "B": "与原文相反：作者反对把自我价值建立在他人看法上。",
+        "C": "偷换概念：原文说不要让别人替我们塑造经历，并未说要把经历视为资产。",
+        "D": "正确：末段直接建议我们爱自己，不必担心后悔。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章开头指出，有些人认为衰老更像是逐渐陷入健忘，而不是走向智慧，即记忆会随年龄衰退，对应选项 B。",
+      "steps": [
+        "审题关键词：some people think of aging adults。",
+        "原文定位句：Some people have said aging is more a slide into forgetfulness than a journey towards wisdom.",
+        "同义替换：slide into forgetfulness 对应 B 项 memory gradually deteriorates。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：智慧随年龄增长是被否定的看法，并非 some people 的观点。",
+        "B": "正确：有些人认为衰老是逐渐陷入健忘。",
+        "C": "与原文相反：晚年学习有益是研究支持的作者观点，不是 some people 的看法。",
+        "D": "无中生有：原文没有说老年人易患心理疾病。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "拉伊斯曼发现受损的大鼠大脑正在形成新连接，说明人每次学习新事物大脑都可能改变，即学习能让大脑更新，对应选项 C。",
+      "steps": [
+        "审题关键词：Geoffrey Raisman's finding、conclude。",
+        "原文定位句：their brains were forging new connections. This meant brains may change every time a person learns something new.",
+        "归纳：大脑随学习而改变，对应 C 项 Brains can refresh and improve with learning。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：拉伊斯曼观察的是受损脑区出现生长，说明损伤后仍能重建连接。",
+        "B": "偷换概念：脑容量下降较慢不是该发现的结论，原文强调的是学习的作用。",
+        "C": "正确：研究发现大脑在学习新事物时会形成新连接、发生改变。",
+        "D": "偷换条件：新连接是在受损脑区被观察到的，并非泛指新环境下的变化。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章说即便大脑萎缩，积累新经历、事实和技能仍能让思维更灵活，例如换条路去杂货店，即以新颖方式做日常事务，对应选项 D。",
+      "steps": [
+        "审题关键词：maintain the health of our brain、even as it shrinks。",
+        "原文定位句：Even something as simple as taking a different route to the grocery store or going somewhere new on vacation can keep the brain healthy.",
+        "同义替换：taking a different route 对应 D 项 Approaching everyday tasks in novel ways。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：文章提倡换一条路线，而非按常规方式做日常事务。",
+        "B": "偷换概念：原文说只要活着就能改变大脑，并未建议不去担心大脑健康。",
+        "C": "偷换概念：老狗学新把戏是文末的比喻，作者恰恰认为老狗能学。",
+        "D": "正确：换路线、去新地方等新颖做法有助保持大脑健康。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章说以好奇和求知欲为特征的开放性有助于人们通过脑力测试，即好奇求知能改善脑功能，对应选项 A。",
+      "steps": [
+        "审题关键词：contribute to the improvement of brain function。",
+        "原文定位句：Openness—a characteristic defined by curiosity and a desire for knowledge—may also help folks pass brain tests.",
+        "同义替换：curiosity and a desire for knowledge 对应 A 项 Being curious and desiring knowledge。"
+      ],
+      "optionNotes": {
+        "A": "正确：好奇与求知欲构成的开放性有助通过脑力测试。",
+        "B": "偷换概念：通过脑力测试是开放性的结果，并非老年人应追求的目标。",
+        "C": "偷换概念：原文鼓励迎接新挑战，但未说规避风险，挑战本身就要承担风险。",
+        "D": "无中生有：文中提到降低精神疾病风险，但未说增强对严重精神病的免疫力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "二〇一二年一项研究发现，完成推理任务能增强人们对新经历的渴望，而这种渴望又会反过来更新大脑，对应选项 C。",
+      "steps": [
+        "审题关键词：2012 study、Psychology and Aging、finding。",
+        "原文定位句：completing reasoning tasks like puzzles and number games can enhance that desire for novel experiences, which can, in turn, refresh the brain.",
+        "同义替换：can enhance that desire for novel experiences 与 which can, in turn, refresh the brain 两句对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究说的是做推理任务增强对新经历的渴望，而非愿望增强推理力。",
+        "B": "偷换概念：数字游戏是增强渴望的手段，研究未说它们意外刺激记忆。",
+        "C": "正确：研究发现对新经历的渴望可反过来更新大脑。",
+        "D": "偷换概念：老狗学新把戏是文末比喻，不是该研究的发现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
