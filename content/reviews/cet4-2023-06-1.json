@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2023-06-1",
+  "contentHash": "1b9a8933ace4c395",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻开篇说这名女子因涉嫌违反罗得岛州禁止投喂野生动物的城市法律而被起诉，对应选项 D。",
+      "steps": [
+        "审题关键词：charged、55-year-old woman。",
+        "原文定位句：“A woman was charged with allegedly violating a Rhode Island city law against feeding wild animals.”",
+        "同义替换：charged 意为被起诉、被指控，与 accused 对应；邻居的责怪只是背景信息。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只说邻居责怪她喂食招来老鼠，未提到与爱鸟者冲突。",
+        "B": "偷换概念：她被控违反城市法律，并非被控虐待动物。",
+        "C": "偷换概念：邻居责怪她使鼠患加重，并不等于双方关系不和。",
+        "D": "正确：原文说她因涉嫌违反城市法律而被起诉。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻结尾说市政官员莫雷蒂表示需要几个月才能控制鼠患，说明解决鼠患需要时间，对应选项 A。",
+      "steps": [
+        "审题关键词：director of the city administration、say at the end。",
+        "原文定位句：“He said it will take months to get the problem under control.”",
+        "同义替换：take months 对应 take time，get the problem under control 对应 solve the rat problem。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说控制鼠患需要数月时间。",
+        "B": "无中生有：原文没有提到保护所有野生动物。",
+        "C": "与原文相反：报道和邻居都在指向她的投喂行为。",
+        "D": "无中生有：原文没有说违法者都应受到惩罚。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻说受薪志愿者将在类似火星的环境中生活和工作，这符合 NASA 的招募要求，对应选项 B。",
+      "steps": [
+        "审题关键词：NASA、require、paid volunteers。",
+        "原文定位句：“The paid volunteers will work in an environment similar to Mars.”",
+        "同义替换：similar to Mars 对应 B 项 resembling Mars。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文说与家人通信受限，并未要求与宇航员通信。",
+        "B": "正确：原文说志愿者将在类似火星的环境中工作。",
+        "C": "偷换概念：火星栖息地建在休斯敦，不是让志愿者去建造。",
+        "D": "偷换概念：周五是申请开放日，不是要求周五前提交申请。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻说实验期间的食物全部是即食太空食品，也就是不需要烹饪的现成食品，对应选项 A。",
+      "steps": [
+        "审题关键词：participants、eat、food。",
+        "原文定位句：“Food will all be ready-to-eat space food.”",
+        "同义替换：ready-to-eat space food 即 ready-made food；种植物只是少量补充。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说食物全部是即食太空食品。",
+        "B": "无中生有：原文没有提到有机食品。",
+        "C": "偷换概念：会种少量植物，但食物主体仍是即食食品。",
+        "D": "与原文相反：原文明确说不会像电影那样种土豆。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻说日本名古屋市长在媒体活动上咬了垒球运动员的奥运金牌并为此道歉，对应选项 C。",
+      "steps": [
+        "审题关键词：mayor Takashi Kawamura、news reports。",
+        "原文定位句：“A Japanese mayor apologized Thursday for biting the Olympic gold medal of a softball player.”",
+        "事实匹配：“Kawamura then bit into it.” 说明他咬了金牌，biting 与 C 项 bit 对应。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：他道歉是因为咬金牌，原文说奖牌未受损。",
+        "B": "与原文相反：是他要求对方把奖牌挂到自己脖子上。",
+        "C": "正确：原文说他咬了垒球运动员的奥运金牌。",
+        "D": "偷换概念：参加媒体活动只是背景，不是报道的核心行为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "市长说奖牌并未损坏，但仍提出愿意支付重做一枚新奖牌的费用以示歉意，对应选项 D。",
+      "steps": [
+        "审题关键词：mayor、offer to do。",
+        "原文定位句：“The mayor said the medal was undamaged, though he offered to pay for the cost of a new one.”",
+        "同义替换：pay for the cost of a new one 对应 D 项 pay for the cost of a new medal。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到再次合影。",
+        "B": "无中生有：他并未向国际奥委会道歉。",
+        "C": "与原文相反：原文说奖牌未受损，无需修理。",
+        "D": "正确：原文说市长提出支付新奖牌的费用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "一些奥运选手说他们把奖牌视为珍宝，认为咬奖牌既不尊重人也无法接受，对应选项 C。",
+      "steps": [
+        "审题关键词：some Olympians、do with their medals。",
+        "原文定位句：“Some Olympians said they treat their medals as treasures”",
+        "同义替换：treat their medals as treasures 对应 C 项 treat them as treasures。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说禁止他人触碰奖牌。",
+        "B": "偷换概念：把奖牌视为珍宝，不等于泛指荣誉的象征。",
+        "C": "正确：原文说他们把奖牌当作珍宝对待。",
+        "D": "无中生有：原文没有说把奖牌锁进保险箱。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士说她买了一块能阻挡蓝光的塑料片盖在电脑屏幕上，用来日常保护眼睛，对应选项 A。",
+      "steps": [
+        "审题关键词：woman、do to her computer。",
+        "原文定位句：“It's a plastic sheet that blocks blue light.”",
+        "同义替换：plastic sheet 盖住屏幕，对应 A 项 covered its screen with a plastic sheet。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说用塑料片盖住电脑屏幕阻挡蓝光。",
+        "B": "无中生有：她另有一块贴在手机上，并非把电脑连到手机。",
+        "C": "无中生有：原文没有提到彩色贴纸。",
+        "D": "无中生有：她买的是塑料片，不是新软件。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士说蓝光既包括自然光，也包括电脑和手机等电子设备发出的非自然光，对应选项 B。",
+      "steps": [
+        "审题关键词：woman、blue light。",
+        "原文定位句：“it also includes light that isn't natural, for example, from computers, phones, televisions and other electronic devices.”",
+        "同义替换：light that isn't natural 对应 B 项 unnatural light。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文区分自然与非自然蓝光，不是说蓝光不蓝。",
+        "B": "正确：原文说蓝光也包含非自然的人造光。",
+        "C": "无中生有：原文没有比较年轻人和老年人受危害的程度。",
+        "D": "与原文相反：原文说过多蓝光让人更难入睡。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士说他几个月没睡够是因为要做的工作太多，也就是工作负担过重而非失眠，对应选项 D。",
+      "steps": [
+        "审题关键词：man、haven't slept enough in months。",
+        "原文定位句：“I haven't slept enough in months because I have too much work to do”",
+        "同义替换：too much work to do 对应 D 项 burdened with excessive work。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：他说自己只是工作多，并未难以入睡。",
+        "B": "与原文相反：他说自己感觉良好，没有健康问题。",
+        "C": "无中生有：原文没有提到玩电脑游戏熬夜。",
+        "D": "正确：原文说他要做的工作太多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士说研究表明睡眠可能比我们原先以为的更重要，还关系到多种健康问题，对应选项 B。",
+      "steps": [
+        "审题关键词：woman、research、learned。",
+        "原文定位句：“the research I've read shows that sleep is probably even more important than we thought”",
+        "同义替换：more important than we thought 对应 B 项 more important than people assumed。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说缺觉可能导致肥胖，没说蓝光是肥胖主因。",
+        "B": "正确：原文说睡眠可能比人们以为的更重要。",
+        "C": "无中生有：原文说的是人造蓝光，不是自然光影响睡眠。",
+        "D": "偷换概念：原文说缺觉可能致心脏病，不是电子设备直接用多致病。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "两位说话人都说小时候被大人反复追问长大后想做什么，对此都感到十分厌烦，对应选项 A。",
+      "steps": [
+        "审题关键词：both speakers、fed up、when they were kids。",
+        "原文定位句：“I got sick every time adults asked me what I wanted to be when I grew up.”",
+        "同义替换：got sick every time 对应 fed up with；问的是长大后想做什么。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说两人都厌烦被问长大后想做什么。",
+        "B": "无中生有：原文没有提到卡通人物。",
+        "C": "无中生有：电脑游戏只是家长提到的反面例子。",
+        "D": "无中生有：原文没有问放学后最喜欢做什么。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士说成年人特别喜欢「机械工程师」这个答案，因为它同时兼具务实与抱负，对应选项 C。",
+      "steps": [
+        "审题关键词：occupation、sensible and ambitious、adults。",
+        "原文定位句：“Adults love that last one, as it's the perfect mix of the sensible and the ambitious.”",
+        "指代还原：that last one 指前文的 mechanical engineer，即兼具务实与抱负的职业。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到股票经纪人。",
+        "B": "偷换概念：流行歌手只是孩子给出的答案之一。",
+        "C": "正确：原文说机械工程师是务实与抱负的完美结合。",
+        "D": "偷换概念：篮球运动员也是答案之一，但不兼具务实性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士喜欢孩子源自无穷想象力的目标设定，也就是富有想象力的目标设定，对应选项 C。",
+      "steps": [
+        "审题关键词：goal-setting、like to see in children。",
+        "原文定位句：“That's the kind of goal-setting I like to see in children, springing from their boundless imaginations.”",
+        "同义替换：springing from their boundless imaginations 对应 C 项 imaginative。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：抱负是成年人欣赏工程师的原因。",
+        "B": "偷换概念：务实也是成年人欣赏工程师的原因。",
+        "C": "正确：原文说这种目标源自孩子无穷的想象力。",
+        "D": "偷换概念：务实并非女士所欣赏的目标设定特质。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士建议大人帮助孩子认识自己，哪怕要放下自己对孩子应该成为谁的设想，对应选项 B。",
+      "steps": [
+        "审题关键词：woman、suggest、adults。",
+        "原文定位句：“We should be helping our kids understand who they are”",
+        "同义替换：understand who they are 对应 B 项 understand themselves。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有谈放松对孩子的严格控制。",
+        "B": "正确：原文建议帮助孩子认识自己是谁。",
+        "C": "与原文相反：原文主张放下大人对孩子应成为谁的设想。",
+        "D": "偷换概念：要放下的是设想，不是降低对孩子的期望。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "新闻说一些手机公司正试图把可上网的手机引入非洲市场，以缩小数字鸿沟，对应选项 D。",
+      "steps": [
+        "审题关键词：phone companies、Africa、trying to do。",
+        "原文定位句：“some phone companies are trying to introduce Internet-ready phones into African markets.”",
+        "同义替换：introduce Internet-ready phones 对应 D 项 promote Internet-ready phones。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到设立分公司。",
+        "B": "偷换概念：原文说非洲农村难铺网络，不是公司在改善基础设施。",
+        "C": "与原文相反：原文说的是 KaiOS 低价手机，不是苹果手机。",
+        "D": "正确：原文说公司正把可上网手机引入非洲市场。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "KaiOS 保留智能手机的核心功能、削减成本并延长续航，以迎合缺电的非洲用户，对应选项 A。",
+      "steps": [
+        "审题关键词：KaiOS、differ from、most other companies。",
+        "原文定位句：“But KaiOS went the other way.”",
+        "定位补充：“strip out costs and preserve battery life” 说明它为缺电用户削减成本、保住续航，对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：KaiOS 针对缺电用户削减成本并保住续航。",
+        "B": "与原文相反：KaiOS 手机售价低，不是更贵的型号。",
+        "C": "与原文相反：其他公司才追求更强性能，KaiOS 反其道而行。",
+        "D": "偷换概念：原文强调保续航，但没说它续航最长。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "新闻说 KaiOS 手机没有触屏，而是改用老式的数字键盘来操控手机，对应选项 B。",
+      "steps": [
+        "审题关键词：KaiOS smartphones、equipped with。",
+        "原文定位句：“Instead of a touchscreen, they're controlled with an old-school keypad.”",
+        "同义替换：old-school keypad 对应 B 项 an old-school keypad。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说它没有触屏，而是用键盘操控。",
+        "B": "正确：原文说它用老式的数字键盘操控。",
+        "C": "无中生有：原文没有提到语音响应装置。",
+        "D": "无中生有：原文没有提到数字化设计的系统。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "新闻说多年来用回收塑料制造塑料产品很便宜，而化石燃料塑料反而更贵，对应选项 C。",
+      "steps": [
+        "审题关键词：recycled plastic、in the past。",
+        "原文定位句：“For years, using recycled plastic to make plastic products was cheap.”",
+        "同义替换：was cheap 且化石燃料塑料更贵，对应 C 项 cheaper than using fossil fuel plastic。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说便宜是经济选择，未提可持续增长。",
+        "B": "与原文相反：原文说制造商曾用回收塑料，并未强烈反对。",
+        "C": "正确：原文说回收塑料比化石燃料塑料便宜。",
+        "D": "偷换概念：原文说消费者现在要求更多回收塑料。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "新闻说新塑料变得更便宜、更具竞争力，原因是美国石油化工产量大幅激增，对应选项 D。",
+      "steps": [
+        "审题关键词：competitive price、new plastic、led to。",
+        "原文定位句：“This is because of a boom in petroleum chemical production from the U.S.”",
+        "同义替换：boom in petroleum chemical production 对应 D 项 rapid increase in U.S. petroleum chemical production。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到大规模生产能力。",
+        "B": "无中生有：原文没有说美国联邦政府出台法规。",
+        "C": "偷换概念：消费者需求推高的是回收塑料，不是透明瓶需求。",
+        "D": "正确：原文说美国石化产量激增使新塑料更便宜。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "英国政府计划对回收塑料用量不足的公司征税，并增加市场中回收塑料的供给，对应选项 D。",
+      "steps": [
+        "审题关键词：UK government、plan、plastic。",
+        "原文定位句：“The UK government plans to tax companies which don't use at least 30% recycled plastic in their products.”",
+        "归纳：征税要求 30% 回收塑料，并增加回收塑料供应，都是推广回收塑料的措施，对应 D 项。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文要求至少 30% 回收塑料，不是新塑料。",
+        "B": "与原文相反：政府要增加的是回收塑料的供应。",
+        "C": "偷换概念：减少海洋塑料污染是使用回收塑料的目的。",
+        "D": "正确：征税和增加供应都是推广回收塑料的措施。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "Dreamery 是曼哈顿一家出售小睡服务的商家，顾客花 25 美元租个安静空间午睡，对应选项 B。",
+      "steps": [
+        "审题关键词：Dreamery、business in Manhattan。",
+        "原文定位句：“A 45-minute session in a darkened enclosure with peace and quiet costs $25.”",
+        "归纳：它按次收费提供安静空间供人小睡，属于出租小睡场所，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：店名含 dream，但经营的是小睡而非研究梦。",
+        "B": "正确：原文说它出租场地供人小睡，45 分钟收费 25 美元。",
+        "C": "与原文相反：原文明确说这家机构不是酒店。",
+        "D": "无中生有：原文没有说它是小睡研究所。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "作者说无需专家证明，看看下午两点半周围的世界就能明白小睡的重要性，对应选项 C。",
+      "steps": [
+        "审题关键词：why、look at the world、2:30 in the afternoon。",
+        "原文定位句：“Just look at the world around you at 2:30 in the afternoon.”",
+        "归纳：作者用午后普遍困倦说明小睡的必要性显而易见，对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有让读者考察创意者的工作表现。",
+        "B": "无中生有：原文没有统计多少人能不小睡。",
+        "C": "正确：作者用下午两点半的普遍困倦说明小睡很重要。",
+        "D": "偷换概念：作者并未说自己观点难以传达。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "作者说他每天能完成工作的质量与数量，直接取决于自己集中注意力的能力，对应选项 B。",
+      "steps": [
+        "审题关键词：quantity and quality、speaker's work。",
+        "原文定位句：“the quality and quantity of work I can do emerges directly from my ability to concentrate.”",
+        "同义替换：emerges directly from my ability to concentrate 对应 B 项 depend on his ability to concentrate。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说会议浪费时间，但没说工作质量因此下降。",
+        "B": "正确：原文说工作质量与数量直接源于专注能力。",
+        "C": "与原文相反：原文说没有小睡难以维持创意职业。",
+        "D": "无中生有：原文没有说过度使用社交媒体影响工作质量。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "作者说朋友告诉他，老板坚持认为小睡与懒惰相关，他对此感到十分奇怪，对应选项 A。",
+      "steps": [
+        "审题关键词：speaker、finds odd。",
+        "原文定位句：“their bosses insist that they take the second option, and that napping is associated with laziness. I genuinely find it odd.”",
+        "同义替换：napping is associated with laziness 对应 A 项 associate napping with laziness。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说老板把小睡与懒惰相联系，作者觉得奇怪。",
+        "B": "无中生有：原文说老板要求员工不睡，并非许多上班族午睡。",
+        "C": "无中生有：原文没有说老板不需小睡也能专注。",
+        "D": "偷换概念：原文说朋友在办公室，但没说他们在做白日梦。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格前是 create fabric and，后接 it into a shirt shape，指把布料缝成衬衫，sew 意为缝制，对应选项 L。",
+      "steps": [
+        "审题：空格位于 create fabric and {{26}} it into a shirt shape，需填动词原形。",
+        "原文定位：“I mean, how hard it could be to create fabric and {{26}} it into a shirt shape.”",
+        "词义判断：把布缝成衬衫形状用 sew，符合「缝制」的含义。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格前有 the most 修饰，后接 clothing material，指棉花是最丰富的服装材料，abundant 意为丰富的，对应选项 B。",
+      "steps": [
+        "审题：空格位于 the most {{27}} clothing material，需填形容词。",
+        "原文定位：“creating fabric from cotton, which is the most {{27}} clothing material”",
+        "语义判断：棉花是服装中最常见的原料，abundant 意为「丰富的、大量的」，与语境相符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "前文说每件衬衫用水 2,700 升，to be {{28}} 是固定结构，意为确切地说，exact 表示确切的，对应选项 E。",
+      "steps": [
+        "审题：空格位于 2,700 liters per shirt to be {{28}} 这一结构中。",
+        "原文定位：“2,700 liters per shirt to be {{28}}.”",
+        "搭配判断：这是英语固定表达，用在具体数字后表示「确切地说」，exact 符合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格后有 about cotton clothing production，说明填的是关于棉制衣生产的统计数据，statistics 意为统计数据，对应选项 N。",
+      "steps": [
+        "审题：空格位于 some more mind-blowing {{29}} about cotton clothing production，需填名词。",
+        "原文定位：“Take a look at the video below from National Geographic for some more mind-blowing {{29}} about cotton clothing production.”",
+        "词义判断：视频补充的是关于棉制衣生产的统计资料，statistics 与语境相符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格修饰 becoming，说明清洁水正日益成为世界上最抢手的资源，increasingly 意为日益，对应选项 F。",
+      "steps": [
+        "审题：空格位于 Clean water is {{30}} becoming，需填副词修饰 becoming。",
+        "原文定位：“Clean water is {{30}} becoming one of the most sought-after resources in the world.”",
+        "语义判断：水资源越来越稀缺，increasingly 表示「日益、越来越」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格与 cotton 并列修饰 industries，指纺织业与棉纺业规模庞大，textile 意为纺织，对应选项 O。",
+      "steps": [
+        "审题：空格位于 the {{31}} and cotton industries 这一并列结构中。",
+        "原文定位：“Given how large the {{31}} and cotton industries are”",
+        "语义判断：与 cotton 并列且修饰 industries 的应是纺织业，textile 符合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "spread 后接名词，视频旨在让公众意识到棉花对环境的危害，spread awareness 表示传播意识，对应选项 C。",
+      "steps": [
+        "审题：空格位于 spread {{32}} of how environmentally harmful cotton is，需填名词。",
+        "原文定位：“The video from National Geographic was created to spread {{32}} of how environmentally harmful cotton is.”",
+        "搭配判断：该结构意为「传播对……的认识/意识」，awareness 符合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格修饰 40 percent，说明用水量可以减少近 40%，nearly 意为将近，对应选项 I。",
+      "steps": [
+        "审题：空格位于 cut down by {{33}} 40 percent，需填副词。",
+        "原文定位：“water usage in cotton production can be cut down by {{33}} 40 percent.”",
+        "语义判断：40% 是接近的比例，nearly 表示「将近、差不多」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "from 后接动名词，Better Cotton 通过降低棉花生产的需求来节水，reducing 意为减少，对应选项 K。",
+      "steps": [
+        "审题：空格位于 simply from {{34}} the demands of cotton production，from 后需接动名词。",
+        "原文定位：“simply from {{34}} the demands of cotton production”",
+        "语义判断：更环保的棉花通过减少生产需求来省水，reducing 符合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "as 引导时间状语从句，water supplies 后需填不及物动词，表示水资源日益减少，shrink 意为缩减，对应选项 M。",
+      "steps": [
+        "审题：空格位于 as water supplies {{35}}，从句主语是 water supplies。",
+        "原文定位：“However, as water supplies {{35}}, farmers and consumers need to be more conscious”",
+        "语义判断：水资源供应减少才需更注意环境影响，shrink 表示「缩减、减少」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "F 段说迪托表示这项服务设计得便宜且容易运行，对应题干的不贵且易用，对应选项 F。",
+      "steps": [
+        "审题关键词：inexpensive and easy to use、speech-based weather information service。",
+        "原文定位句：“The service was designed to be cheap and easy to run, says Mr Dittoh.”",
+        "同义替换：cheap 对应 inexpensive，easy to run 对应 easy to use。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "K 段说医生用语音录入节省了文书时间，从而腾出更多时间陪伴和照料病人，对应选项 K。",
+      "steps": [
+        "审题关键词：using voice、doctors、more time taking care of patients。",
+        "原文定位句：“This enables them to spend less time on administration and more time with patients.”",
+        "匹配依据：more time with patients 对应题干 spend more time taking care of patients。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "H 段说把语音自动转成文字是最难解决的问题之一，因为发音方式因人而异，对应选项 H。",
+      "steps": [
+        "审题关键词：extremely difficult、convert voice into text、different pronunciations。",
+        "原文定位句：“as there are as many ways to pronounce things as there are people on the planet.”",
+        "同义替换：one of the hardest problems to solve 对应 extremely difficult；as many ways to pronounce 对应不同发音。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "D 段说不识字的非洲农民常被剥夺网络提供给其他人的关键信息，处于信息劣势，对应选项 D。",
+      "steps": [
+        "审题关键词：African farmers、unable to read、important information conveyed online。",
+        "原文定位句：“They are often denied crucial information the web offers many others.”",
+        "同义替换：denied crucial information 对应 don't have access to important information；illiterate 对应 unable to read。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "J 段说有人担心语音助手有朝一日会被用来直接向他们推送广告、推销商品，对应选项 J。",
+      "steps": [
+        "审题关键词：phone users、advertisers、send ads directly。",
+        "原文定位句：“They worry assistants will one day be used to deliver advertising directly to us.”",
+        "同义替换：deliver advertising directly to us 对应 send ads directly to them。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "M 段说当双手忙着做其他事情、不便操作设备时，用语音也更自然合理，对应选项 M。",
+      "steps": [
+        "审题关键词：spoken web、helpful、hands are occupied。",
+        "原文定位句：“Using voice also makes sense when you're doing other things with your hands.”",
+        "同义替换：doing other things with your hands 对应 hands are occupied。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "C 段说有人认为语音可能很快取代打字和点击，成为在线互动的主要方式，对应选项 C。",
+      "steps": [
+        "审题关键词：online interaction、soon、depend mainly on voice。",
+        "原文定位句：“Some think voice could soon take over from typing and clicking as the main way to interact online.”",
+        "同义替换：take over from typing and clicking 对应 depend mainly on voice。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "G 段说构建语音网络，也就是实现网页与语音互转，绝非易事而是一项艰巨任务，对应选项 G。",
+      "steps": [
+        "审题关键词：setting up a spoken web、not easy。",
+        "原文定位句：“But building the spoken web” 后接 “isn't straightforward”。",
+        "同义替换：isn't straightforward 对应 by no means an easy task。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "E 段说知道何时下雨，对想播种、灌溉或放牧的农民来说至关重要、不可或缺，对应选项 E。",
+      "steps": [
+        "审题关键词：weather information、extremely important、farmers。",
+        "原文定位句：“Yet knowing when it's going to rain is vital for farmers”",
+        "同义替换：vital 对应 extremely important；播种、灌溉和放牧都依赖天气信息。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "J 段说手机总在身边、时刻在收集我们的数据，这已经引发公众的隐私担忧，对应选项 J。",
+      "steps": [
+        "审题关键词：privacy、phones、constantly collecting their personal information。",
+        "原文定位句：“Our phones are always near us and they are collecting data about us all the time.”",
+        "同义替换：collecting data about us all the time 对应题干 constantly collecting their personal information。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章说大房子被宣传为努力工作的回报，把住房从基本需求变成一种奢侈品，对应选项 B。",
+      "steps": [
+        "审题关键词：big houses、promoted to be。",
+        "原文定位句：“Big houses are advertised as a reward for hard work and diligence”",
+        "同义替换：reward for hard work and diligence 对应 B 项 reward for industriousness。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说大房子是奢侈品，但不是给无家可归者的。",
+        "B": "正确：原文说大房子被宣传为勤奋努力的回报。",
+        "C": "偷换概念：原文说大房子设施更多，重点却是被当作回报。",
+        "D": "与原文相反：原文说住房已从基本需求变成奢侈品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "文章说公共空间私有化使许多人的生活质量下降，这是住大房子的后果之一，对应选项 A。",
+      "steps": [
+        "审题关键词：consequences、living big。",
+        "原文定位句：“leading to a reduction in the number of public facilities available to all, and a reduced quality of life for many.”",
+        "同义替换：a reduced quality of life for many 对应 A 项 quality of life has become lower。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说许多人的生活质量因此下降。",
+        "B": "与原文相反：原文说不同背景的人曾在此相聚，并非不再社交。",
+        "C": "偷换概念：原文说公共泳池关闭使低收入者无处游泳，并非所有人失去泳池。",
+        "D": "偷换概念：原文谈的是公共设施和生活质量，不是私人生活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章说住大房子的趋势由此引发一系列伦理问题，也就是关乎道德原则的问题，对应选项 A。",
+      "steps": [
+        "审题关键词：questions、arise from living big。",
+        "原文定位句：“The trend for bigger housing thus poses ethical questions.”",
+        "同义替换：ethical questions 对应 A 项 questions related to moral principles。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说这一趋势引发伦理问题，伦理即道德原则。",
+        "B": "偷换概念：原文提到低薪劳工，但问题是伦理层面而非劳动力成本。",
+        "C": "偷换概念：原文问的是能否接受某种制度，不是提倡哪种生活方式。",
+        "D": "偷换概念：原文讨论住房趋势的伦理问题，不是住房发展本身。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "文章质问能否接受富人购买更多设施却使穷人设施减少的制度，即富人舒适以穷人为代价，对应选项 D。",
+      "steps": [
+        "审题关键词：social system、unacceptable。",
+        "原文定位句：“an increase in amenities purchased by the affluent means a reduction in amenities for the poor”",
+        "同义替换：富人设施增加、穷人设施减少，对应 D 项 affluent enjoy a more comfortable life at the expense of the poor。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文问的是设施分配不公，不是剥削建房劳工。",
+        "B": "偷换概念：原文说穷人设施减少，不是富人支付不合理价格。",
+        "C": "偷换概念：原文讨论的是公共设施，而非可负担住房。",
+        "D": "正确：原文质问富人享受更多舒适是否以穷人设施减少为代价。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者主张与其为少数人建大房子，不如为所有人创造更多公共空间与公共设施，对应选项 C。",
+      "steps": [
+        "审题关键词：author、advocate、live well。",
+        "原文定位句：“A better goal than building bigger houses for some is to create more publicly accessible spaces and amenities for all.”",
+        "同义替换：publicly accessible spaces and amenities for all 对应 C 项 more public spaces created for everyone to enjoy。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：作者主张新建更多公共空间，不是改造私人空间。",
+        "B": "偷换概念：作者没有主张多建可负担住房，而是多建公共空间。",
+        "C": "正确：作者主张为所有人创造更多公共空间和设施。",
+        "D": "偷换概念：原文说增加公共设施，不是让所有设施对贫富都开放。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章开头说创业圈的大多数人拥有高于常人的抱负，这既是福也可能是祸，对应选项 B。",
+      "steps": [
+        "审题关键词：author、most entrepreneurs。",
+        "原文定位句：“Most of us in the entrepreneurial community are blessed—or cursed—with higher-than-average ambition.”",
+        "同义替换：higher-than-average ambition 对应 B 项 more ambitious than ordinary people。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说敢冒更多风险，不是拿生命冒险。",
+        "B": "正确：原文说创业者多有高于常人的抱负。",
+        "C": "无中生有：原文说更有抱负者物质上更成功，未提非传统成功。",
+        "D": "偷换概念：原文说抱负是正面品质，但不是比多数人优点更多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "作者说「并非总是如此」，是对前文「更有驱动力更易成功」的转折，暗示有抱负者未必更易成功，对应选项 A。",
+      "steps": [
+        "审题关键词：this isn't always the case、implies。",
+        "前文定位：“if you're more naturally driven to set goals, you are more likely to succeed.”",
+        "指代分析：this 指前文的有抱负就更易成功，转折说明并非总是如此，对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：该句否定前文，说明有抱负者未必更易成功。",
+        "B": "偷换概念：原文肯定抱负是正面品质，转折针对的是成功概率。",
+        "C": "与原文相反：原文说极端抱负可能弊大于利，不是利弊相当。",
+        "D": "偷换概念：这是前文陈述的观点，不是该句暗示的内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章说适应新环境的能力对成功创业者至关重要，而过度抱负会削弱这种能力，对应选项 B。",
+      "steps": [
+        "审题关键词：extreme importance、successful entrepreneur。",
+        "原文定位句：“it hinders your ability to adapt to new circumstances, which is vital if you want to be a successful entrepreneur.”",
+        "同义替换：adapt to new circumstances 对应 B 项 adapt to new situations。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说必要时可能需要偏离最初设想。",
+        "B": "正确：原文说适应新环境对成功创业者至关重要。",
+        "C": "与原文相反：原文说过度专注一个目标会妨碍适应。",
+        "D": "与原文相反：原文说必要时可能要改变方向。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章说最有抱负的创业者把失败视为灾难性的、无法恢复的，也就是事业的终结，对应选项 C。",
+      "steps": [
+        "审题关键词：most ambitious entrepreneurs、regard failure。",
+        "原文定位句：“a failure is seen as disastrous, and impossible to recover from.”",
+        "同义替换：impossible to recover from 对应 C 项 means the end of their career。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说抱负有限者才把失败看得更接近现实。",
+        "B": "偷换概念：原文说挺过的失败是学习经历，但最有抱负者不这么看。",
+        "C": "正确：原文说他们把失败视为无法恢复的灾难。",
+        "D": "偷换概念：原文强调无法恢复，不是恢复缓慢。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章说物质成功对健康幸福毫无意义，没有健康幸福其他都无从谈起，即应优先健康幸福，对应选项 D。",
+      "steps": [
+        "审题关键词：advise、concerning ambition。",
+        "原文定位句：“such success means nothing for their health and happiness”",
+        "归纳：没有健康幸福，其他都无所谓，因此作者主张把健康幸福置于物质成功之上，对应 D 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文没有要求区分常规成功与人生目标。",
+        "B": "与原文相反：原文说过度抱负危险，不宜效仿最有抱负者。",
+        "C": "偷换概念：原文说抱负让人更愿冒险，并未建议回避风险。",
+        "D": "正确：原文强调没有健康幸福，物质成功毫无意义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2022-12-1",
+  "contentHash": "fb4fbb3adcf85880",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻首句指出，澳大利亚一座大型金矿因矿坝坝体局部坍塌而被迫临时停产，对应选项 A。",
+      "steps": [
+        "审题：问这座金矿发生了什么，关键词 what happened，直接定位新闻首句。",
+        "原文定位：a partial wall collapse at one of the mine's dams，说明矿坝坝墙局部坍塌。",
+        "同义替换：partial wall collapse 与选项 Part of its dam wall collapsed 对应，其余选项均无依据。"
+      ],
+      "optionNotes": {
+        "A": "正确：首句明确说坝体局部坍塌导致金矿暂停运营。",
+        "B": "无中生有：原文未提释放有害气体，只说坝内废物可能有害。",
+        "C": "与原文相反：地震只是被怀疑与坍塌有关，矿并未被摧毁。",
+        "D": "无中生有：文中未提矿工被困地下，发言人称未威胁工人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "发言人表示调查期间矿区作业已经暂停，坍塌也未对工人构成任何安全威胁，对应选项 C。",
+      "steps": [
+        "审题：问发言人如何描述这起事故，关键词 spokesperson、incident。",
+        "原文定位：the operations at the site had been halted while the investigation is ongoing。",
+        "同义替换：be halted 与 brought the mine's operations to a halt 同义，且发言人否认威胁安全。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：发言人称坍塌未对工人构成安全威胁。",
+        "B": "无中生有：文中没有提到损失大到无法评估。",
+        "C": "正确：矿区作业已停摆，与选项表述同义。",
+        "D": "偷换概念：地震发生在坍塌之前，并非事故后再震两次。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "医院为每个预计出生的婴儿各安排一支医生团队，五组医生守候在手术室，对应选项 B。",
+      "steps": [
+        "审题：问医院为分娩做了哪些安排，关键词 what did the hospital do。",
+        "原文定位：five teams of doctors, one for each baby。",
+        "同义替换：one for each baby 即每个预计出生的婴儿都有专属团队，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：医院只准备了五张婴儿床，第六个婴儿纯属意外。",
+        "B": "正确：one for each baby 即为每个婴儿配备一支医生团队。",
+        "C": "无中生有：原文只按五个婴儿准备，未说应对各种可能。",
+        "D": "无中生有：文中没有提及引进最先进的仪器。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "医生说新生儿健康状况良好但不能马上回家，需留院两三个月接受医学观察，对应选项 D。",
+      "steps": [
+        "审题：问医生对新生儿的说法，关键词 doctor、newborns。",
+        "原文定位：They needed to stay in the hospital for two to three months for medical supervision。",
+        "同义替换：two to three months 即 a couple of months，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是留院观察两三个月，不是做两三次体检。",
+        "B": "无中生有：文中没有提到第六个婴儿体型异常。",
+        "C": "与原文相反：母亲可一天后回家，婴儿必须继续留院。",
+        "D": "正确：需留院两三个月接受医学观察，即住院数月。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "报道称游客几十年来蜂拥前往该岛，享受海滩与清澈海水，视其为度假天堂，对应选项 D。",
+      "steps": [
+        "审题：问从新闻中能了解该岛哪些信息，需要综合全篇判断。",
+        "原文定位：For decades tourists have been flocking to Palmador，且小岛被称为 heaven on earth。",
+        "排除依据：岛已被欧洲家庭买下、并非地方政府所有，它是私人岛屿而非公园。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：地方政府曾获出售机会，但嫌太贵没有买下。",
+        "B": "偷换概念：岛屿位于自然公园内受保护，并非被改成公园。",
+        "C": "偷换概念：买家是来自欧洲的家庭，文中未说是美国人。",
+        "D": "正确：游客蜂拥而至，小岛被视为度假天堂，是理想旅游地。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "游客来此是为了享受未受破坏的海滩和清澈的海水，unspoiled 与选项吻合，对应选项 C。",
+      "steps": [
+        "审题：问度假者来该岛享受什么，关键词 holidaymakers。",
+        "原文定位：They come to enjoy its unspoiled beaches and crystal clear waters。",
+        "同义替换：unspoiled beaches 与选项表述完全一致，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只提海滩与海水，没有提海鲜。",
+        "B": "无中生有：文中没有描述海岸线与众不同。",
+        "C": "正确：unspoiled beaches 与选项表述完全对应。",
+        "D": "无中生有：原文没有提及岛上建筑。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "房产中介称该岛地理位置出众，同类私人岛屿鲜能匹敌，即位置无可比拟，对应选项 A。",
+      "steps": [
+        "审题：问房产中介对帕尔马多岛的评论，关键词 estate agents say。",
+        "原文定位：a remarkable location that few other private islands of this size can match。",
+        "同义替换：few other private islands of this size can match 即 unmatched location，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：同类岛屿鲜能匹敌，即位置无可比拟。",
+        "B": "偷换概念：一千八百万欧元是成交价，中介未评价其价值。",
+        "C": "无中生有：原文没有提到常年气候宜人。",
+        "D": "无中生有：文中只说名人喜欢来，未说是追星理想地。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士说自己两个月前就已经注册成为会员，只是一直没有上过任何一节团体课，对应选项 C。",
+      "steps": [
+        "审题：问关于女士能了解到什么，需核对身份与报名情况。",
+        "原文定位：Yes, I signed up two months ago, but I haven't been to any of the group classes yet。",
+        "同义替换：signed up two months ago 即两个月前成为会员，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：她说自己还没上过任何团体课。",
+        "B": "偷换概念：她只报名了热瑜伽一门新课，不是两门。",
+        "C": "正确：signed up two months ago 即两个月前成为会员。",
+        "D": "与原文相反：折扣只适用于两门新课，不适用常规课。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "健身房目前正为现有会员提供两门全新课程的折扣，即热瑜伽和动感单车，对应选项 D。",
+      "steps": [
+        "审题：问健身房目前的举措，关键词 what is the gym center doing right now。",
+        "原文定位：Currently we are offering existing members discounts off two of our brand new classes。",
+        "同义替换：discounts off two of our brand new classes 与选项对应，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：折扣不适用于任何常规课程。",
+        "B": "无中生有：文中没有提到扩充课程项目的措施。",
+        "C": "无中生有：原文没有说要招聘教练。",
+        "D": "正确：为现有会员提供两门新课程的折扣。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士说可惜女士错过了通用折扣，a shame 与 pity 同义，指错失优惠，对应选项 B。",
+      "steps": [
+        "审题：问男士所说的遗憾之事，关键词 a pity for the woman。",
+        "原文定位：It's a shame you missed out on the general discount。",
+        "同义替换：a shame 与 a pity 同义，missed out on 即错过，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：十周课程并未截止报名，她正要报名。",
+        "B": "正确：即错过了健身房的通用折扣优惠。",
+        "C": "偷换概念：她两个月前已成为会员，不存在报名不及时。",
+        "D": "与原文相反：她明确说自己只对热瑜伽感兴趣。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士不愿提前付费，是因为她不喜欢在电话里透露自己的银行卡等重要信息，对应选项 A。",
+      "steps": [
+        "审题：问女士拒绝预付的原因，关键词 unwilling to pay in advance。",
+        "原文定位：I don't like giving my card details over the phone anyway。",
+        "同义替换：giving my card details 即透露卡信息，over the phone 即电话中，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：即不愿在电话中透露自己的银行卡信息。",
+        "B": "无中生有：她没有表示课前付费不明智。",
+        "C": "无中生有：文中没有提到她可能随时取消报名。",
+        "D": "偷换概念：费用计入月账单是会员身份的结果，非原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "两人此次来中国是为了考察这里的众多潜在市场，并回总部汇报调研结果，对应选项 C。",
+      "steps": [
+        "审题：问两人为何在中国，关键词 why are the speakers in China。",
+        "原文定位：There are lots of great potential markets here in China。",
+        "同义替换：great potential markets 与 research new markets 对应，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文谈市场调研，没有提到投资。",
+        "B": "无中生有：文中未提及签订商业合同。",
+        "C": "正确：即考察中国的大量潜在市场。",
+        "D": "无中生有：文中没有说要开设新办事处。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士最终选择经停迪拜的航班，因为另一班需在阿姆斯特丹停留长达五小时，对应选项 A。",
+      "steps": [
+        "审题：问男士回伦敦途中在哪里中转，关键词 stop over。",
+        "原文定位：a two-hour stopover in Dubai，可选另一班则是 five-hour stopover in Amsterdam。",
+        "同义替换：男士说 so that's Dubai，明确选定迪拜，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士明确选定迪拜中转，说 that's Dubai。",
+        "B": "偷换概念：北京是出发地，不是中转地。",
+        "C": "偷换概念：阿姆斯特丹是另一航班的经停地，未被选中。",
+        "D": "偷换概念：Earl's Court 是酒店附近的地铁站。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男士请女士找一张标出酒店位置的地图，并在线发送给他，方便他找到酒店，对应选项 D。",
+      "steps": [
+        "审题：问男士请女士做什么，关键词 ask the woman to do。",
+        "原文定位：Can you find a map that shows where the hotel is and send it to me online?",
+        "同义替换：find a map …… send it to me 即发送酒店位置地图，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：租自行车是他自己想做的事。",
+        "B": "偷换概念：他只让女士查会议室容量，并非预订。",
+        "C": "无中生有：他打算自己带电脑做演示。",
+        "D": "正确：即请对方找地图并在线发送给他。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话结尾女士提醒男士一定要保留好所有收据原件，以免报销时再次遇到麻烦，对应选项 B。",
+      "steps": [
+        "审题：问女士最后提醒男士做什么，关键词 remind …… at the end。",
+        "原文定位：Just remember to keep all your receipts。",
+        "同义替换：keep all your receipts 与选项 Keep all his receipts 对应，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：带投影仪是他自己的计划，非女士提醒。",
+        "B": "正确：keep all your receipts 即保留所有收据。",
+        "C": "偷换概念：提交报销单是他自己说的安排。",
+        "D": "偷换概念：用自己信用卡付款是他自己的打算。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "研究者想确定女性权利的保护与公共健康之间是否存在关联，这是研究目的，对应选项 C。",
+      "steps": [
+        "审题：问新研究试图确定什么，关键词 try to determine。",
+        "原文定位：they wanted to determine if there was a link between protection of women's rights and public health。",
+        "同义替换：a link between …… and 即 is related to，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究关注公共健康，不是教育水平。",
+        "B": "偷换概念：原文说许多地区经济有进步，但女性权利被忽视。",
+        "C": "正确：即女性权利保护与公共健康的关联。",
+        "D": "无中生有：原文未比较发达与欠发达国家的忽视程度。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "即使医院和医生资源低于平均水平，女性权利受尊重的国家健康结果仍更好，对应选项 A。",
+      "steps": [
+        "审题：问医疗资源匮乏的国家情况如何，关键词 lacking in medical resources。",
+        "原文定位：where access to hospitals and doctors was below average, health outcomes were still better。",
+        "同义替换：access …… below average 即缺乏医疗资源，health outcomes were still better 与选项对应。"
+      ],
+      "optionNotes": {
+        "A": "正确：医疗资源不足但女性权利受尊重，健康仍更好。",
+        "B": "无中生有：文中没有提出增加女性就医机会的要求。",
+        "C": "与原文相反：原文强调这些国家仍需加强女性权利保护。",
+        "D": "无中生有：文章未建议增加医院人员与设施投入。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "研究者指出，女性权利的价值常被从经济角度质疑，即其经济作用受怀疑，对应选项 D。",
+      "steps": [
+        "审题：问女性权利的哪方面常受质疑，关键词 often been questioned。",
+        "原文定位：the value of women's rights has often been questioned from an economic standpoint。",
+        "同义替换：questioned from an economic standpoint 即其经济作用受质疑，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：被质疑的是经济价值，不是与公共健康的联系。",
+        "B": "偷换概念：原文质疑的是经济发展，不是社会进步本身。",
+        "C": "无中生有：文中没有提到国际形象。",
+        "D": "正确：从经济角度质疑女性权利的价值，即其经济作用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章开篇指出，阳光和高温会让身体以一些奇怪的方式作出种种明显的反应，对应选项 B。",
+      "steps": [
+        "审题：问文章对强烈阳光的总体描述，关键词 hot sunshine。",
+        "原文定位：they can make your body react in some strange ways。",
+        "同义替换：react in some strange ways 与 strange physical reactions 对应，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文中说夏天适合约会，但热浪副作用并不美好。",
+        "B": "正确：make your body react in some strange ways。",
+        "C": "偷换概念：公园野餐是背景描述，不是高温的作用。",
+        "D": "无中生有：文中没有提到海滩拥挤。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "高温导致身体失水，已被证明会带来一个明显不太体面的副作用，那就是口臭，对应选项 B。",
+      "steps": [
+        "审题：问失水带来的负面副作用，关键词 negative side effect of water loss。",
+        "原文定位：lose water, which has been proven to have a pretty unattractive side effect—bad breath。",
+        "同义替换：unattractive side effect 即负面副作用，bad breath 与选项一致。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是口臭，不是呼吸困难。",
+        "B": "正确：bad breath 直接对应失水的负面副作用。",
+        "C": "与原文相反：缺水时身体反而不排汗。",
+        "D": "无中生有：文中没有提到血压升高。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "阳光能提升人体的能量水平，让人在一天里感到精力更加充沛，干劲十足，对应选项 D。",
+      "steps": [
+        "审题：问阳光的正面作用，关键词 positive effect of sunshine。",
+        "原文定位：the sun is giving you extra energy for your day, which is actually happening。",
+        "同义替换：giving you extra energy 与 provides people with extra energy 对应，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：维生素 D 帮助吸收矿物质，并非抵御细菌。",
+        "B": "偷换概念：原文讲能量与骨骼，不是耐力。",
+        "C": "无中生有：文中没有提到促进血液循环。",
+        "D": "正确：giving you extra energy 即提供额外能量。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "研究发现，左撇子在格斗选手中比例明显偏高，且获胜的几率也明显更高，对应选项 A。",
+      "steps": [
+        "审题：问文章关于左撇子说了什么，关键词 left-handed people。",
+        "原文定位：Left-handed fighters also had higher chances to win。",
+        "同义替换：had higher chances to win 与 more likely to win 对应，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：higher chances to win 即更可能在格斗运动中获胜。",
+        "B": "偷换概念：原文讲格斗选手中的比例，不是总人口占比。",
+        "C": "偷换概念：原文说职业对抗性运动，不是加入运动队。",
+        "D": "与原文相反：文章通篇在讲左撇子的优势。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "左撇子大脑的两个半球之间连接明显更强，这也是其记忆力可能更好的原因，对应选项 D。",
+      "steps": [
+        "审题：问左撇子有何特别之处，关键词 special about left-handed people。",
+        "原文定位：the two brain spheres of left-handers are more strongly connected。",
+        "同义替换：two brain spheres …… connected 即大脑两侧连接更强，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说两半球连接更强，没说整个大脑更强。",
+        "B": "无中生有：文中没有比较左右脑的强弱。",
+        "C": "无中生有：原文没有提到攻击性。",
+        "D": "正确：即两个脑半球之间的连接更强。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "左撇子在解决较难的问题时表现更好，但至今没有人真正理解其中的原因，对应选项 B。",
+      "steps": [
+        "审题：问左撇子更擅长解决难题的原因，关键词 better at solving more difficult problems。",
+        "原文定位：for more difficult problem-solving, left-handers won out，紧接着说 No one understands the reason for this。",
+        "同义替换：No one understands the reason 即原因仍未知，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文中没有提到大脑更大。",
+        "B": "正确：No one understands the reason 即原因仍未知。",
+        "C": "无中生有：原文未提及基因因素。",
+        "D": "偷换概念：文中只提到他们可能思维不同，未说推理更强。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章建议家长鼓励左撇子孩子多参加乒乓球、棒球和网球等快速反应运动，对应选项 C。",
+      "steps": [
+        "审题：问家长应如何对待左撇子孩子，关键词 parents、left-handed child。",
+        "原文定位：you should encourage them to play table tennis, baseball and tennis。",
+        "同义替换：这些运动属于需要最快反应的项目，与 fast-paced interactive sports 对应。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：文章建议鼓励而非纠正其用手习惯。",
+        "B": "偷换概念：文中提到数学能力，但未建议专门培养。",
+        "C": "正确：即鼓励孩子参加这几项快速反应运动。",
+        "D": "偷换概念：原文谈运动选择，不是职业建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "此处空格需与 from 搭配说明随访期跨度，即从三年到二十一年不等，对应选项 L。",
+      "steps": [
+        "审题：follow-up periods {{26}} from three to 21 years，空格处修饰 periods。",
+        "原文定位：There were 4,628 coronary events and 3,002 strokes in follow-up periods {{26}} from three to 21 years.",
+        "搭配判断：range from …… to …… 表示范围，过去分词 ranging 作后置定语。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "主语为三篇论文，宾语是孤独感，此处需填入一个表示测量的动词过去式，对应选项 H。",
+      "steps": [
+        "审题：Three of the papers {{27}} loneliness，空格处缺谓语动词过去式。",
+        "原文定位：Three of the papers {{27}} loneliness, 18 looked at social isolation and two included both.",
+        "语义判断：与后文 looked at、included 并列，measured 意为测量。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "研究者依靠病历和死亡证明来判断冠心病与中风事件，此处需填证明一词，对应选项 B。",
+      "steps": [
+        "审题：medical records and death {{28}}，空格处为名词。",
+        "原文定位：the researchers depended on medical records and death {{28}} for determining coronary events and strokes.",
+        "搭配判断：death certificate 意为死亡证明，与病历并列作为判断依据。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "研究发现孤独与社会隔离使心脏病发作或死亡的相对风险增加百分之二十九，对应选项 M。",
+      "steps": [
+        "审题：increased the {{29}} risk of having a heart attack，空格处修饰 risk。",
+        "原文定位：increased the {{29}} risk of having a heart attack or a death from heart disease by 29 percent",
+        "术语判断：relative risk 是流行病学固定术语，意为相对风险。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "研究结果显示男女之间没有差异，differences 与 between 构成搭配，对应选项 E。",
+      "steps": [
+        "审题：There were no {{30}} between men and women，空格处为可数名词复数。",
+        "原文定位：There were no {{30}} between men and women.",
+        "搭配判断：difference 与 between 搭配，表示两者之间的差异。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "引文说政策层面一直把重点放在针对孤独人群上，介词 on 后需填动名词，对应选项 O。",
+      "steps": [
+        "审题：focus from a policy point of view on {{31}} lonely people，on 后需动名词。",
+        "原文定位：focus from a policy point of view on {{31}} lonely people to make them more {{32}}",
+        "搭配判断：target 意为以某群体为目标，与 lonely people 搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "引文指出政策目标是让孤独者与他人建立更多联系，故填 connected，对应选项 C。",
+      "steps": [
+        "审题：to make them more {{32}}，空格处为形容词作宾补。",
+        "原文定位：on {{31}} lonely people to make them more {{32}}",
+        "语义判断：减少孤独即让人与人更有联系，connected 符合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "作者说他们的研究证明，如果孤独是风险因素，就应从一开始就加以预防，对应选项 D。",
+      "steps": [
+        "审题：Our study {{33}} that if this is a risk factor，空格处缺谓语动词。",
+        "原文定位：Our study {{33}} that if this is a risk factor, then we should be trying to prevent the risk factor in the first place.",
+        "语义判断：研究结果用来证明观点，demonstrates 与主语 study 搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "作者承认该研究只是对观察性研究的综述，acknowledge 意为承认，对应选项 A。",
+      "steps": [
+        "审题：The authors {{34}} that this was a review of observational studies，缺谓语。",
+        "原文定位：The authors {{34}} that this was a review of observational studies and did not {{35}} cause and effect.",
+        "语义判断：作者对研究局限作出说明，acknowledge 意为承认。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "作者承认并指出该综述无法确立因果关系，因为观察性研究本身不能证明因果，对应选项 F。",
+      "steps": [
+        "审题：did not {{35}} cause and effect，空格处需与 cause and effect 搭配的动词原形。",
+        "原文定位：did not {{35}} cause and effect.",
+        "搭配判断：establish 与 cause and effect 搭配，意为确立因果关系。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "作者指出学校没有主动说明：即使学费上涨，她的助学金也会始终保持不变，对应选项 I。",
+      "steps": [
+        "审题：关键词 financial aid remains unchanged 与 tuition rises，寻找两者并存的信息。",
+        "原文定位：I 段 even if tuition rises, my financial aid package will stay the same。",
+        "匹配判断：stay the same 对应 remains unchanged，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "G 段提醒跨州求学的低收入学生确认能否使用本州福利，作者的医保就失效了，对应选项 G。",
+      "steps": [
+        "审题：关键词 state benefits 与 out of the state。",
+        "原文定位：make sure you know if you can use your state benefits, such as the Supplemental Nutrition Assistance Program",
+        "匹配判断：作者坦言搬离俄亥俄后福利失效，与题干一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "B 段说从账面上看，作者的支出与助学金刚好相抵，即理论上覆盖全部开支，对应选项 B。",
+      "steps": [
+        "审题：关键信息 financial aid 与 cover all her college expenses。",
+        "原文定位：On paper, my expenses and my financial aid just about even out。",
+        "匹配判断：just about even out 说明账面收支相抵，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "D 段指出若查不出损坏者，宿舍楼层甚至整栋楼的人都要分摊这笔费用，对应选项 D。",
+      "steps": [
+        "审题：关键词 damage、is not identified、share the cost。",
+        "原文定位：billed to every person on a dorm floor, or even the entire building if they do not know who caused the damage。",
+        "匹配判断：billed to every person 即全体分摊，与题干要求一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "L 段说学生不应盲目缴费，觉得不对就问，作者承认这很难也为难但必须做，对应选项 L。",
+      "steps": [
+        "审题：关键词 difficult and embarrassing、make inquiries about what fees。",
+        "原文定位：If something does not look right, ask about it，以及 I understand the difficulty, and the embarrassment。",
+        "匹配判断：ask about it 对应 make inquiries，necessary 对应 should，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "A 段提到大学生入学时就会背负巨额助学贷款，还要自付许多隐性开支，对应选项 A。",
+      "steps": [
+        "审题：关键词 college 与 student loans。",
+        "原文定位：They will also carry with them a huge student loan debt。",
+        "匹配判断：a huge student loan debt 即巨额贷款上学，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "J 段说在华盛顿特区求学的经历有巨大潜力照亮作者及其整个家庭的未来，对应选项 J。",
+      "steps": [
+        "审题：关键词 private university in the nation's capital、change the author's future life。",
+        "原文定位：these educational experiences have enormous potential to brighten my future—and my family's future。",
+        "匹配判断：brighten my future 意为让未来更光明，与题干同义，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "I 段说除了成绩差或家庭收入增加，助学金不会被收回，即两种情况会失去资格，对应选项 I。",
+      "steps": [
+        "审题：关键词 qualified for financial aid、perform poorly、family income has increased。",
+        "原文定位：except for low grades or a raise in family income, no money would be taken away。",
+        "匹配判断：low grades 对应 perform poorly，income 增加对应题干条件，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "C 段指出几乎每一门课都有额外另收的课程费用，且这笔费用不计入学费，对应选项 C。",
+      "steps": [
+        "审题：关键词 in addition to tuition、extra fees for the courses。",
+        "原文定位：Almost every class has an associated fee not included in the cost of tuition。",
+        "匹配判断：associated fee 不计入学费，即学费之外的课程费用，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "H 段提醒用信用卡支付学生账户账单会产生额外费用，学校会另收手续费，对应选项 H。",
+      "steps": [
+        "审题：关键词 charges an additional fee、using credit cards to pay bills。",
+        "原文定位：My school charges an additional fee for the use of a credit card to settle outstanding charges。",
+        "匹配判断：additional fee 即学校另收费用，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "日本饮食海藻种类丰富，中国饮食讲究每餐五色搭配，两国饮食的共同特点是多样，对应选项 A。",
+      "steps": [
+        "审题：问日式与中式饮食的共同特点，关键词 characterize。",
+        "原文定位：Japanese people ate a wonderful variety of seaweeds，中国饮食则 include at least five different colors。",
+        "同义替换：variety 与五色搭配都体现多样性，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：variety of seaweeds 与五色饮食都体现多样性。",
+        "B": "偷换概念：原文谈食材种类与颜色，没有评价味道。",
+        "C": "偷换概念：五色只是中国饮食的做法之一，不能概括两国。",
+        "D": "无中生有：原文没有强调食材天然与否。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "文章指出美国人每餐的食物分量远大于其他国家的人，由此可见他们吃得相当多，对应选项 B。",
+      "steps": [
+        "审题：问美国人在饮食上的典型特点，关键词 typical of Americans。",
+        "原文定位：Americans eat much bigger portions than people in other countries。",
+        "同义替换：eat much bigger portions 即 eat quite a lot，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文批评美国人添加大量盐糖，并未强调营养。",
+        "B": "正确：eat much bigger portions 即食量很大。",
+        "C": "无中生有：文中没有提到追求便利。",
+        "D": "偷换概念：原文提到添加调味剂，但主旨是分量大。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "这三种健康饮食都遵循本地当季食材的理念，seasonal produce 与选项对应，对应选项 C。",
+      "steps": [
+        "审题：问地中海、北欧与冲绳饮食的共同特征，关键词 features。",
+        "原文定位：They all seem to stick to the ethos of regional, seasonal produce。",
+        "同义替换：regional, seasonal produce 与 seasonal local produce 对应，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：蔬果只是地中海饮食的主要成分，不能概括三者。",
+        "B": "以偏概全：橄榄油和红酒仅见于地中海饮食。",
+        "C": "正确：即坚持本地、当季食材的理念。",
+        "D": "偷换概念：原文强调当季本地，不是未加工。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "多数健康饮食文化都把吃饭当成一件大事，讲究多道菜围桌慢慢享用一顿，对应选项 D。",
+      "steps": [
+        "审题：问多数健康饮食文化的共同点，关键词 have in common。",
+        "原文定位：Most other healthy eating cultures also make meals an event。",
+        "同义替换：make meals an event 即将用餐当作一件大事，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：围桌用餐只是举例之一，不是所有文化的共性。",
+        "B": "无中生有：原文没有强调定时进餐。",
+        "C": "与原文相反：匆匆吞麦片正是被批评的反面做法。",
+        "D": "正确：make meals an event 即高度重视用餐。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "帕斯捷尔纳克说健康国家的人比普通美国人走得远多，每天多走约四英里，对应选项 B。",
+      "steps": [
+        "审题：问健康社会的人与普通美国人相比如何，关键词 compared with。",
+        "原文定位：they all walk way more than the average American。",
+        "同义替换：walk way more 即 do considerably more walking，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说比美国人多走四英里，不是每天至少四英里。",
+        "B": "正确：即比普通美国人走路多得多。",
+        "C": "无中生有：文中没有提到关注体型。",
+        "D": "无中生有：原文没有提及有机食品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "新研究表明，对他人情绪过于敏感，有时会给自己带来额外的一份心理压力，对应选项 C。",
+      "steps": [
+        "审题：问新研究的发现，关键词 finding of the new study。",
+        "原文定位：being sensitive to people's feelings may sometimes come with an extra dose of stress。",
+        "同义替换：sensitive to people's feelings 与 aware of others' feelings 对应，extra stress 与选项一致。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：这是常识观点，新研究关注的是代价。",
+        "B": "与原文相反：研究挑战了情商总是有益的看法。",
+        "C": "正确：对他人情绪敏感会带来额外压力。",
+        "D": "因果倒置：原文说敏感导致压力，不是压力导致交友难。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "实验先测量学生的情商，再观察其在压力任务中的反应，以评估高情商的影响，对应选项 B。",
+      "steps": [
+        "审题：问心理学家实验的目的，关键词 experiment、purpose。",
+        "原文定位：asked 166 male university students a series of questions to measure their emotional intelligence。",
+        "同义替换：测量情商并观察压力反应，即 assess the impacts of being emotionally clever。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：区分情绪类型只是测量手段，不是目的。",
+        "B": "正确：测量情商并观察压力反应，即评估其影响。",
+        "C": "偷换概念：识别情绪是测试内容，不是研究目的。",
+        "D": "无中生有：实验只选男性学生，未研究性别差异。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "研究发现情商越高的人压力反应越强、恢复越慢，高情商反而会带来困扰，对应选项 D。",
+      "steps": [
+        "审题：问该研究的发现说明什么，关键词 finding indicates。",
+        "原文定位：the stress measures increased more during the experiment and took longer to go back to baseline。",
+        "同义替换：压力反应更强更久，即 suffer from having a high emotional intelligence。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：高情商反而带来更多压力与麻烦。",
+        "B": "无中生有：实验未测量面试成败。",
+        "C": "偷换概念：研究聚焦情商与压力，未泛谈多种因素。",
+        "D": "正确：情商过高反受其害，压力更大且恢复更慢。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "多项研究暗示，情商有时可能被某些人用来操纵他人，以谋取自身的私利，对应选项 C。",
+      "steps": [
+        "审题：问多项研究对情商揭示了什么，关键词 a number of studies。",
+        "原文定位：emotional intelligence can be used to manipulate others for personal gains。",
+        "同义替换：manipulate others for personal gains 即 take advantage of it and benefit themselves。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文说易受抑郁情绪影响，未说情商不成熟。",
+        "B": "偷换概念：原文讲情绪敏感者易受抑郁影响，不是看阴暗面。",
+        "C": "正确：情商可被用来操纵他人以谋取私利。",
+        "D": "与原文相反：被操纵的是他人，不是缺乏情商者。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者建议敏感者不要把他人情绪的责任揽到自己身上，不必为别人感受负责，对应选项 A。",
+      "steps": [
+        "审题：问作者建议敏感者怎么做，关键词 suggest sensitive individuals do。",
+        "原文定位：some sensitive individuals may assume responsibility for other people's sadness or anger。",
+        "排除依据：结尾强调 you are not responsible for how other people feel，即不要背负他人情绪。"
+      ],
+      "optionNotes": {
+        "A": "正确：不为他人情绪负责，即不背负别人的感受。",
+        "B": "无中生有：原文没有说要摆脱世俗烦恼。",
+        "C": "偷换概念：学会应对情绪是普遍建议，非针对敏感者。",
+        "D": "偷换概念：原文建议不为他人情绪负责，不是帮人解决麻烦。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
