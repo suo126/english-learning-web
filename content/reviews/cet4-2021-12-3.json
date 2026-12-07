@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2021-12-3",
+  "contentHash": "70b6e3d259c10f45",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格前为 filled with，需填入表示情绪的名词；噩梦过后你仍满心恐惧，fear 正合句意与搭配，对应选项 G。",
+      "steps": [
+        "审题关键词：filled with {{26}}，需要一个表示情绪的名词作介词宾语。",
+        "原文定位句：But you're still filled with {{26}} .",
+        "词义判断：噩梦醒来仍心有余悸，fear 意为恐惧，与 filled with 搭配自然，对应选项 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "由 or even turn off 可知空格与关掉噩梦并列，需填动词原形；avoid 意为避开，与 turn off 语义相承，对应选项 C。",
+      "steps": [
+        "审题关键词：a way for dreamers to {{27}}, or even turn off, these bad dreams，空格与 turn off 并列。",
+        "原文定位句：is there a way for dreamers to {{27}} , or even turn off, these bad dreams as they happen?",
+        "词义判断：空格处需与 turn off 平行的动词原形，avoid 意为避开，符合句意，对应选项 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "but 转折说明研究尚不充分，is limited 意为有限，与后半句 some studies suggest 形成对比，对应选项 H。",
+      "steps": [
+        "审题关键词：Research is {{28}}, but some studies suggest…，but 提示前后语义相反。",
+        "原文定位句：Research is {{28}} , but some studies suggest that people who can master lucid dreaming…",
+        "词义判断：研究有限才需要 some studies 补充说明，limited 与 but 转折逻辑吻合，对应选项 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格处需表示意识到之意的形容词，aware 与 that 从句搭配，说明做梦者察觉噩梦正在发生，对应选项 D。",
+      "steps": [
+        "审题关键词：the ability to be {{29}} that a nightmare is happening，需填形容词。",
+        "原文定位句：the ability to be {{29}} that a nightmare is happening and possibly even control it without waking up",
+        "搭配判断：aware 意为意识到，与后面 that 从句所述噩梦正在发生相呼应，对应选项 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "hold the 后接 answer，构成常见搭配，意为掌握答案；研究指向清醒梦者可能掌握解决办法，对应选项 B。",
+      "steps": [
+        "审题关键词：may hold the {{30}}，hold the 后需接名词。",
+        "原文定位句：people who can master lucid dreaming… may hold the {{30}} .",
+        "搭配判断：hold the 后接 answer，意为掌握答案，与上文研究有限的语境相承，对应选项 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格修饰谓语 don't consider，需填副词；typically 意为通常，说明医生通常不把偶发噩梦当问题，对应选项 O。",
+      "steps": [
+        "审题关键词：Doctors {{31}} don't consider occasional nightmares a problem，空格为副词。",
+        "原文定位句：Doctors {{31}} don't consider occasional nightmares a problem.",
+        "词义判断：typically 意为通常、一般，修饰全句语气自然，对应选项 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "result from 意为由……引起，说明睡眠障碍可源于不愉快经历、压力或某些药物，搭配与句意均合，对应选项 J。",
+      "steps": [
+        "审题关键词：a sleep disorder that can {{32}} from…，需与 from 搭配的动词。",
+        "原文定位句：They can just be symptoms of a sleep disorder that can {{32}} from an unpleasant experience, stress, or certain drugs.",
+        "搭配判断：result from 意为源于，引出病因，与 unpleasant experience 等并列成分吻合，对应选项 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "backed by 后需形容词修饰 research；rigorous 意为严谨的，严谨研究支持的治疗才可信，对应选项 L。",
+      "steps": [
+        "审题关键词：therapies that are backed by {{33}} research，需形容词修饰 research。",
+        "原文定位句：there are a number of medicines and therapies that are backed by {{33}} research",
+        "词义判断：rigorous research 意为严谨的研究，与后文权威机构分析研究相呼应，对应选项 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "published in the Journal 提示空格指文献；review 意为综述，与 analyzed the available research 相承，对应选项 K。",
+      "steps": [
+        "审题关键词：in a recent {{34}} published in the Journal…，published 提示为文献类型。",
+        "原文定位句：which analyzed the available research on the treatment of nightmare disorder in a recent {{34}} published in the Journal of Clinical Sleep Medicine.",
+        "词义判断：review 意为综述，指对现有研究的综合分析，与上下文吻合，对应选项 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "tend to 后接动词，意为倾向于；句意是人们往往在不同睡眠阶段做不同类型的噩梦，对应选项 M。",
+      "steps": [
+        "审题关键词：people {{35}} to have different kinds of nightmares，需与 to 搭配的动词。",
+        "原文定位句：What we do know is that people {{35}} to have different kinds of nightmares at different points during the sleep cycle.",
+        "搭配判断：tend to 意为倾向于，说明普遍规律，符合句意，对应选项 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "该段说多年大规模调查显示美国年轻人去电影院的频率远不如从前，与题干多年调查、看电影变少一致，对应选项 E。",
+      "steps": [
+        "审题关键词：Many years' surveys、going to the cinema much less often。",
+        "原文定位句：… American youth are not going to the cinema nearly as often as they did in the past.",
+        "匹配依据：Many years' surveys 对应 over the course of many years，much less often 对应 nearly as often as，对应选项 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "该段指出对百万青少年的调查显示其休闲时间分配发生重大转变，纸质书让位于屏幕，与题干一致，对应选项 B。",
+      "steps": [
+        "审题关键词：Survey analysis、digital devices rather than reading printed books。",
+        "原文定位句：Analysis of surveys…reveals a major shift in how teens are spending their leisure time.",
+        "匹配依据：Paper books are being ignored, in favor of screens 与题干的 digital devices 和 printed books 相对应，对应选项 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "该段说明到 2016 年三分之一的高中生过去一年未为消遣读书，是二十年前的三倍，与题干一致，对应选项 G。",
+      "steps": [
+        "审题关键词：number、not reading books for pleasure、increased three times over 20 years。",
+        "原文定位句：the number of senior high school students who said they had not read any books for pleasure in the last year",
+        "匹配依据：That is triple the number from two decades ago 中 triple 对应 three times，two decades 对应 20 years，对应选项 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "该段指出多年来学者坚持上网时间未必挤占接触传统媒介或从事其他活动的时间，与题干观点一致，对应选项 D。",
+      "steps": [
+        "审题关键词：Many scholars、doesn't necessarily mean a decrease of time for other activities。",
+        "原文定位句：time online does not necessarily take away time spent engaging with traditional media or on other activities.",
+        "匹配依据：does not necessarily take away 对应题干 doesn't necessarily mean a decrease，other activities 原词复现，对应选项 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "该段开篇即说我们如今与数字媒体相处的时间远多于十年前，与题干大多数人说法一致，对应选项 A。",
+      "steps": [
+        "审题关键词：Most people、spend much more time interacting with digital media than they did ten years ago。",
+        "原文定位句：Most of us spend much more time with digital media than we did a decade ago.",
+        "匹配依据：Most of us 对应 Most people，a decade ago 对应 ten years ago，两者同义，对应选项 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "该段作者认为阅读的急剧减少负面影响最大，并称若严肃阅读消亡将损失惨重，与题干完全一致，对应选项 J。",
+      "steps": [
+        "审题关键词：great loss、no longer read books and longer articles。",
+        "原文定位句：If serious reading dies, a lot will go with it.",
+        "匹配依据：serious reading dies 对应 no longer read，a lot will go with it 对应 great loss，对应选项 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "该段说社交媒体使用已从偶尔为之变为每日进行，与题干 occasional 到 routine 的转变吻合，对应选项 C。",
+      "steps": [
+        "审题关键词：social media use、shifted from an occasional activity to a routine one。",
+        "原文定位句：social media use has moved from a periodic activity to a daily one in the same period.",
+        "匹配依据：periodic 对应 occasional，daily 对应 routine，in the same period 对应 over a decade or so，对应选项 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "该段称与看电影变化相比，青少年时间分配的变化更令人不安，并列出阅读量从六成降至一成六，对应选项 F。",
+      "steps": [
+        "审题关键词：more disturbing trend、spending far less time reading than around four decades ago。",
+        "原文定位句：Research has revealed an enormous decline in reading.",
+        "匹配依据：In 1980…about 60 percent of senior high school students said they read a book，而 By 2016 only 16 percent did，时间跨度约四十年，对应选项 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "该段说 2016 年美国高三学生平均每天花六小时发短信、刷社交媒体和上网，与题干一致，对应选项 B。",
+      "steps": [
+        "审题关键词：five years ago、high school seniors、more than six hours a day on electronic devices。",
+        "原文定位句：by 2016, the average American high school senior said they spent six hours a day",
+        "匹配依据：2016 年距本卷年份约五年，six hours a day 对应 more than six hours，电子设备活动为同义概括，对应选项 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "该段另一项分析发现如今的青少年与朋友外出远少于前几代人，与题干社交减少一致，对应选项 E。",
+      "steps": [
+        "审题关键词：youngsters today、don't socialize nearly as much as the earlier generations。",
+        "原文定位句：today's teens go out with their friends much less often than previous generations did.",
+        "匹配依据：go out with their friends much less often 对应 don't socialize nearly as much，previous generations 原词呼应，对应选项 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "首段指出回避肢体接触看似安全，但缺少接触可能意味着态度冷淡或漠不关心，即缺少温情，对应选项 C。",
+      "steps": [
+        "审题关键词：first paragraph、physical contact，问作者观点。",
+        "原文定位句：the lack of touching might imply cold attitudes or indifference in interpersonal relationships.",
+        "同义替换：lack of touching 对应 absence，cold attitudes or indifference 对应 lack of warmth，对应选项 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说缺少接触显得冷淡，未提其作用日益重要。",
+        "B": "无中生有：原文没有谈论接受度上升或过去认为冒犯的说法。",
+        "C": "正确：lack of touching 即 absence，暗示人际关系中缺少温情。",
+        "D": "答非所问：首段未提不同社会背景者的不同反应。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第三段指出交流中的触觉往往显示亲密度，亲密度即交往双方关系的亲近程度，与题干所问一致，对应选项 D。",
+      "steps": [
+        "审题关键词：physical contact in communication、suggest，问其暗示什么。",
+        "原文定位句：Haptics in communication often suggest the level of intimacy.",
+        "同义替换：level of intimacy 即双方关系的亲疏程度，对应 how close the communicators' relationships are，对应选项 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文讲亲密度，未提及社会阶层。",
+        "B": "无中生有：文中没有涉及沟通者文明程度的内容。",
+        "C": "无中生有：家庭背景在原文中并未被提及。",
+        "D": "正确：level of intimacy 指双方关系的亲疏，与题干吻合。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第四段说高接触文化的人在社会交往中期待身体接触，并将其视为舒适自然之事，与题干所问一致，对应选项 B。",
+      "steps": [
+        "审题关键词：people in high-contact cultures，问其特点。",
+        "原文定位句：where they tend to expect touching in social interactions and feel more comfortable with physical closeness.",
+        "同义替换：expect touching in social interactions 即把接触当作社交常态，对应 cultural norm，对应选项 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说对亲近感到舒适，未提对表达情绪敏感。",
+        "B": "正确：在社交中期待接触，即视接触为文化常态。",
+        "C": "答非所问：原文未强调重视亲密关系，重在期待接触。",
+        "D": "以偏概全：舒适不等于人际交往中更开放，属过度推断。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第六段指出在某些阿拉伯国家，男性可公开牵手或以身体亲近表达兄弟情谊和友谊，与题干所问一致，对应选项 A。",
+      "steps": [
+        "审题关键词：social customs in Arabian countries，问当地习俗。",
+        "原文定位句：men can publicly hold hands or show physical affection as signs of brotherhood or friendship",
+        "同义替换：publicly hold hands or show physical affection 即公开以身体亲近表达友谊，对应选项 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说男性可公开牵手表达兄弟情谊与友谊。",
+        "B": "与原文相反：原文只说非家人的异性间接触被负面看待。",
+        "C": "偷换概念：负面看待针对非家人异性，而非不熟悉的人。",
+        "D": "无中生有：不同年龄和性别表达感情的说法原文未提。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "末段建议喜欢表达身体亲近的人不必害怕或刻意改变，但事先要征得对方同意，即顾及他人意愿，对应选项 D。",
+      "steps": [
+        "审题关键词：tell us to do、tactile communication，问作者建议。",
+        "原文定位句：just ask for consent beforehand",
+        "同义替换：ask for consent beforehand 即先征得同意、考虑对方意愿，对应 take other people's preference into consideration，对应选项 D。"
+      ],
+      "optionNotes": {
+        "A": "答非所问：原文未要求强调非语言交流，重点在征得同意。",
+        "B": "偷换概念：原文未提先学习得体肢体语言，而是先征求同意。",
+        "C": "以偏概全：性别差异只是前文因素之一，非本节建议。",
+        "D": "正确：ask for consent beforehand 即顾及对方意愿与偏好。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "首段说当今世界面临的问题日益复杂多变，与题干所说的更多样、更复杂一致，对应选项 A。",
+      "steps": [
+        "审题关键词：the world today，问作者对当今世界的判断。",
+        "原文定位句：the issues facing today's world are increasingly complex and dynamic.",
+        "同义替换：complex and dynamic 对应 more varied and complicated，increasingly 对应 getting more，对应选项 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：complex and dynamic 对应更复杂多样，日益加剧。",
+        "B": "与原文相反：原文说需超越传统思维，并未说已将其摒弃。",
+        "C": "偷换概念：原文只谈问题复杂，未说世界正经历根本剧变。",
+        "D": "无中生有：原文未说世界正见证各类创新。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段指出奥基夫早先研究发现人们对兴趣本质持不同看法，与题干意见分歧的说法一致，对应选项 C。",
+      "steps": [
+        "审题关键词：Professor O'Keefe、earlier studies、find。",
+        "原文定位句：people hold different beliefs about the nature of interest.",
+        "同义替换：hold different beliefs 对应 are divided，the nature of interest 原词对应，对应选项 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文谈兴趣可培养还是天生，未提随年龄变化。",
+        "B": "因果倒置：原文说的是对兴趣本质的看法，而非兴趣决定心态。",
+        "C": "正确：hold different beliefs 即对兴趣本质看法不一。",
+        "D": "无中生有：原文未按年龄划分不同心态。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第二段末说最新研究考察成长型兴趣心态如何促进跨越文理学科界限的整合性思维，与题干一致，对应选项 D。",
+      "steps": [
+        "审题关键词：focus、recent research，问最新研究重点。",
+        "原文定位句：the latest research examined how a growth mindset of interest can boost integrative thinking across the traditional disciplinary boundaries",
+        "同义替换：boost integrative thinking across…disciplinary boundaries 即促进跨学科思维，对应 cross-disciplinary thinking，对应选项 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是跨越学科界限的思维，非消除学科界限。",
+        "B": "答非所问：新专业只是实验任务例子，非研究重点。",
+        "C": "无中生有：原文未比较文理科学生对两种心态的看法。",
+        "D": "正确：boost integrative thinking 即促进跨学科思维，与题干吻合。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "作者以智能手机为例，说明做出更好的产品既需计算机与工程知识，也需心理学和视觉设计，即多学科知识，对应选项 C。",
+      "steps": [
+        "审题关键词：example of smartphones，问举例目的。",
+        "原文定位句：You need not only computer science and engineering knowledge, but also an understanding of psychology and visual design to create a better product.",
+        "同义替换：not only…but also 列举多领域知识，对应 multidisciplinary knowledge，对应选项 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说跨学科研究需要多领域知识，未说研究需要高科技产品。",
+        "B": "因果倒置：原文强调多学科知识造就好产品，而非技术进步催生产品。",
+        "C": "正确：not only…but also 列举多领域知识，即多学科知识。",
+        "D": "与原文相反：原文说多学科知识促成创新产品，而非产品促进思维。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "末段建议求职者借助成长型兴趣心态拓展兴趣、适应不同领域并主动学习新技能，核心是拓宽兴趣，对应选项 B。",
+      "steps": [
+        "审题关键词：suggestion、those seeking employment，问求职者建议。",
+        "原文定位句：Having a growth mindset of interest can help job seekers expand their interests",
+        "同义替换：expand their interests 对应 broadening their interests，对应选项 B。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：原文提到主动学新技能，但核心建议是拓展兴趣。",
+        "B": "正确：expand their interests 即拓宽兴趣。",
+        "C": "答非所问：疫情是背景，不是作者给求职者的建议。",
+        "D": "偷换概念：pressing issue 指失业问题，并非让求职者了解问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

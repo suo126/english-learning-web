@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2022-09-1",
+  "contentHash": "9655cad193675055",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "研究发现白肉和红肉一样会升高胆固醇，这一结果出乎研究者意料，他们原未料到白肉也有此效果，对应选项 D。",
+      "steps": [
+        "审题关键词：about the study、从报道得知什么。",
+        "原文定位句：This finding surprised researchers, who admitted they didn't expect that eating white meat would lead to higher blood cholesterol levels.",
+        "同义替换：surprised researchers 对应 D 项 finding came as a surprise；研究考察的是肉类饮食对胆固醇的影响，不是胆固醇对健康的影响。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究考察肉类饮食对胆固醇的影响，不是胆固醇对健康的影响。",
+        "B": "与原文相反：参与者是 113 名健康人，并非胆固醇偏高的人群。",
+        "C": "与原文相反：研究并不质疑素食蛋白，反而建议多吃素食蛋白。",
+        "D": "正确：研究者承认结果出乎意料，他们未料到白肉也会升高胆固醇。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "研究者承认，尽管发现两种肉对胆固醇影响相同，白肉仍可能比红肉更有利于健康，对应选项 C。",
+      "steps": [
+        "审题关键词：the researchers acknowledge。",
+        "原文定位句：The team acknowledged that it is possible that white meat is better for our health than red meat",
+        "同义替换：better for our health than red meat 对应 C 项 healthier than red meat。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说研究者不清楚吃肉的全部影响。",
+        "B": "与原文相反：原文说红肉的其他作用可能独立于胆固醇而引发心脏病。",
+        "C": "正确：研究者承认白肉可能比红肉对健康更有益。",
+        "D": "无中生有：原文没有提到素食蛋白是否更容易吸收。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻说事故使数百只冷冻火鸡散落路上，可能影响当地超市圣诞火鸡的供应，对应选项 B。",
+      "steps": [
+        "审题关键词：accident、crossing of High Street in Milton。",
+        "原文定位句：Hundreds of frozen turkeys were spilled all over the road.",
+        "同义替换：frozen turkeys 与 local supermarket supplies 的担忧对应 B 项；司机因危险驾驶被捕，并非醉驾。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文说司机因危险驾驶被捕，不是醉驾。",
+        "B": "正确：事故使火鸡散落，可能影响当地圣诞火鸡供应。",
+        "C": "无中生有：原文只说可能影响交通，未提中断数小时。",
+        "D": "与原文相反：是拖车挂在卡车后翻车，不是卡车撞上拖车。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻说 High Street 这个路口是著名的事故黑点，仅今年就发生七起交通事故，对应选项 C。",
+      "steps": [
+        "审题关键词：the crossing on High Street、从报道得知什么。",
+        "原文定位句：This year alone, there have been seven traffic accidents at this location.",
+        "同义替换：seven traffic accidents 与 this year 对应 C 项；原文说这些事故均未造成严重伤害，A 项 fatal 属无中生有。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说这些事故均未造成严重伤害，并非致命。",
+        "B": "偷换概念：原文说该路口是事故黑点，不是令警方担忧的地点。",
+        "C": "正确：仅今年该路口就发生了七起交通事故。",
+        "D": "无中生有：原文没有说该路口是交警常去的地方。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻说该服务目前只有一条航线，班加罗尔机场将在获得批准后增加更多航线，对应选项 A。",
+      "steps": [
+        "审题关键词：Bangalore airport、trying to do、helicopter taxi service。",
+        "原文定位句：Bangalore airport will add more once it gets approval.",
+        "同义替换：add more 与 gets approval 对应 A 项 get approval to add more routes。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说机场将在获得批准后增加更多航线。",
+        "B": "无中生有：原文未提吸引国际游客这一目的。",
+        "C": "偷换概念：手机应用只是乘客订票的方式，不是机场的宣传举措。",
+        "D": "与原文相反：原文明确说直升机出租车并不便宜，不是面向大众。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻说同样路程坐车花费不到直升机的一半，说明直升机费用是汽车的两倍多，对应选项 A。",
+      "steps": [
+        "审题关键词：helicopter taxi ride、cost。",
+        "原文定位句：A car ride for the same journey costs less than half as much.",
+        "推理：汽车花费不到直升机的一半，即直升机费用超过汽车两倍，对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：汽车花费不到一半，说明直升机贵出两倍以上。",
+        "B": "与原文相反：原文说直升机对多数旅客并不便宜，难说受普通民众欢迎。",
+        "C": "无中生有：原文没有说它象征印度高科技的进步。",
+        "D": "偷换概念：十五分钟指机场到科技城这段路，不是市内任何地方。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻引述机场发言人说，目标客群是包括 CEO 在内的高端旅客，他们更看重时间，对应选项 B。",
+      "steps": [
+        "审题关键词：targeted customers、helicopter taxi service。",
+        "原文定位句：A large number of high-class travelers, including CEOs, have to spend more than three hours by road to get there",
+        "同义替换：high-class travelers 直接对应 B 项；原文说的是高端旅客，不是国际游客或明星。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章没有把国际游客列为主要客群。",
+        "B": "正确：原文明确说目标客群是包括 CEO 的高端旅客。",
+        "C": "无中生有：原文没有提到明星是目标客户。",
+        "D": "偷换概念：in a hurry 是形容技术高管，不是全部目标客群。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士说周末想买些奶酪办烤肉聚会，并提到朋友小聚，可见她打算举办聚会，对应选项 D。",
+      "steps": [
+        "审题关键词：woman、plan to do for the weekend。",
+        "原文定位句：I wish to buy some cheese for a barbecue this weekend.",
+        "同义替换：后文 small group of friends gathering together at Washington Park 表明这是一场朋友聚会。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：聚会地点是华盛顿公园，不是酒吧。",
+        "B": "偷换概念：Washington Park 是聚会地点，不是要去旅行。",
+        "C": "与原文相反：她是买奶酪，不是自己做奶酪。",
+        "D": "正确：她为周末烤肉聚会买奶酪，说明要办聚会。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士得知是约二十人的休闲聚会后，建议她买不同种类的奶酪以迎合不同口味，对应选项 B。",
+      "steps": [
+        "审题关键词：man suggest、woman do。",
+        "原文定位句：So you could have different types of cheese.",
+        "同义替换：different types of cheese 对应 B 项 different kinds of cheese。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：三十美元是女士自己说的预算，不是男士的建议。",
+        "B": "正确：男士建议她选购不同种类的奶酪。",
+        "C": "无中生有：男士是店员，在帮她挑选，不是她帮他准备。",
+        "D": "偷换概念：男士说多种奶酪可迎合不同口味，不是要她去调查口味。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士推荐的西班牙山羊奶酪口感细腻，孩子们很喜欢，说明它是适合孩子的选择，对应选项 D。",
+      "steps": [
+        "审题关键词：man say、Spanish goat cheese。",
+        "原文定位句：I would suggest something like this Spanish goat cheese.",
+        "同义替换：Children love it 直接对应 D 项 good choice for children。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文把它归为软奶酪，不是硬奶酪。",
+        "B": "无中生有：原文没有说它在西班牙最受欢迎。",
+        "C": "偷换概念：原文说它适合配蜂蜜，不是说它比蜂蜜更好吃。",
+        "D": "正确：原文说孩子们很喜欢这种奶酪。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "对话结尾女士说两种都要了，并感谢男士的帮助，表明她买下了推荐的两款奶酪，对应选项 A。",
+      "steps": [
+        "审题关键词：woman、at the end of the conversation。",
+        "原文定位句：Okay, I'll take both.",
+        "同义替换：take both 对应 A 项 buy what the man recommended。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士说两种都要，即买下男士推荐的两款。",
+        "B": "无中生有：原文没有说她要当场品尝两种奶酪。",
+        "C": "与原文相反：她要的是两种，而不是只选其中一种。",
+        "D": "无中生有：切片的建议是男士介绍硬奶酪时说的，她没提要求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士质疑电子课本的成本，指出要购买大量平板以及配套的软件和电子设施，对应选项 C。",
+      "steps": [
+        "审题关键词：woman say、using e-textbooks。",
+        "原文定位句：not only buying all those tablets, but the software and electronic infrastructure",
+        "同义替换：buying all those tablets 与 the software 对应 C 项 buying lots of tablets and software。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是培训现有教师和员工，不是招聘新人。",
+        "B": "无中生有：女士质疑的是成本，没提学生需要时间适应。",
+        "C": "正确：女士指出要购买大量平板、软件和电子设施。",
+        "D": "偷换概念：原文说软件可即时更新，并非要不断升级。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士说平板能让学生学习速度提高多达八成，说明它能大幅提升学习效率，对应选项 A。",
+      "steps": [
+        "审题关键词：man、how、tablets benefit students。",
+        "原文定位句：tablets help students learn up to 80% faster.",
+        "同义替换：learn up to 80% faster 对应 A 项 improve their learning efficiency。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士说平板可让学生学习快八成，即提高效率。",
+        "B": "无中生有：原文没有说平板能增加与老师的互动。",
+        "C": "无中生有：原文没有提到省去携带纸质书的麻烦。",
+        "D": "偷换概念：原文强调学习效率，不是使用电子设备的技能。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士说平板上有太多干扰，学生会把注意力放在应用、游戏和网站上，因而更易分心，对应选项 D。",
+      "steps": [
+        "审题关键词：woman、students using tablets。",
+        "原文定位句：Tablets have too many distractions.",
+        "同义替换：pay attention to apps, games and websites instead of their teachers 对应 D 项 get distracted。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说读纸质文本理解更好，不是说用平板理解困难。",
+        "B": "无中生有：原文没有说学生会遇到技术问题。",
+        "C": "无中生有：原文没有提到学生对老师不尊重。",
+        "D": "正确：原文说平板干扰多，学生会转而关注应用和游戏。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士说制造电子阅读器对环境破坏更大，还会危害人类健康，可见其严重损害环境，对应选项 B。",
+      "steps": [
+        "审题关键词：woman say、making electronic readers。",
+        "原文定位句：manufacturing tablets is environmentally destructive and dangerous to human health.",
+        "同义替换：environmentally destructive 对应 B 项 damage to the environment。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说制造电子阅读器产生大量电子垃圾。",
+        "B": "正确：原文说制造平板破坏环境且危害健康。",
+        "C": "无中生有：原文没有提到有害辐射。",
+        "D": "偷换概念：原文重点在环境破坏，不是说稀有矿枯竭。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章说我们每天都会基于对人的初步印象形成结论，即依据第一印象评判他人，对应选项 C。",
+      "steps": [
+        "审题关键词：passage say、we tend to do every day。",
+        "原文定位句：Consider how often you make this kind of judgment every day.",
+        "同义替换：make this kind of judgment 指基于初步印象的判断，对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：与同事交流只是产生印象的例子，不是每天必做的事。",
+        "B": "偷换概念：在不同场所遇到人只是例子，不是文章强调的日常行为。",
+        "C": "正确：文章说我们每天都基于初步印象评判他人。",
+        "D": "以偏概全：文章只讲印象判断，没有泛指各种心理活动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章说印象形成是一系列心理过程，受观察对象特征、情境、自身特质和经历等多种因素影响，对应选项 B。",
+      "steps": [
+        "审题关键词：person perception、from this passage。",
+        "原文定位句：person perception is a very subjective process that can be affected by a number of variables",
+        "同义替换：affected by a number of variables 对应 B 项 influenced by many factors。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说这是主观过程，不是客观评价。",
+        "B": "正确：原文说印象形成受多种变量影响，是受多因素影响的心理过程。",
+        "C": "因果倒置：原文说个人特质会影响印象形成，不是它塑造个人特质。",
+        "D": "无中生有：原文没有说不同社会群体间差异很大。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "文章说社会分类这一技巧的问题在于会导致错误和偏见，即造成不正确的判断，对应选项 A。",
+      "steps": [
+        "审题关键词：problem、social categorization in person perception。",
+        "原文定位句：Problems with this technique include the fact that it can lead to errors and prejudice.",
+        "同义替换：lead to errors and prejudice 对应 A 项 incorrect judgments。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说社会分类会导致错误和偏见。",
+        "B": "偷换概念：原文说的是偏见，不是人与人之间的不信任。",
+        "C": "偷换概念：原文用丢钱包为例说明错误判断，不是指即时损失。",
+        "D": "偷换概念：原文说的是错误和偏见，没有特指性别偏见。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "新研究比较两代孩子后发现，他们在社交技能上的评分大体相同，说明两代人社交能力相近，对应选项 D。",
+      "steps": [
+        "审题关键词：new study suggest、young people today、previous generation。",
+        "原文定位句：young people today are as socially competent as those from the previous generation.",
+        "同义替换：as socially competent as 对应 D 项 similar in terms of social skills。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说手机在两代童年时普及度不同，并非两代孩子都常玩手机。",
+        "B": "无中生有：原文没有说两代人都重视社交联系。",
+        "C": "偷换概念：原文比较的是社交能力，不是使用新技术的本领。",
+        "D": "正确：研究发现两代孩子的社交技能评分基本相同。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "研究发现每天多次浏览网络游戏和社交网站的孩子，社交技能略低，说明其受到负面影响，对应选项 A。",
+      "steps": [
+        "审题关键词：children who accessed social networking sites many times a day。",
+        "原文定位句：Social skills were slightly lower for children who accessed online games and social networking sites many times a day.",
+        "同义替换：slightly lower 对应 A 项 negatively affected。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说常上网的孩子社交技能略低，即受负面影响。",
+        "B": "偷换概念：原文说的是社交技能，不是学校表现。",
+        "C": "偷换概念：原文说自我控制评分近似，不是情绪更难调节。",
+        "D": "无中生有：原文没有说与同伴关系严重紧张。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章说成年人担心技术变革会破坏传统关系，尤其是亲子关系，即可能损害与孩子的关系，对应选项 C。",
+      "steps": [
+        "审题关键词：adults' worry、technological change。",
+        "原文定位句：Adults are worried when technological change starts to undermine traditional relationships, particularly the parent-child relationship.",
+        "同义替换：undermine 与 parent-child relationship 对应 C 项 hurt their relations with children。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文担心的是关系被削弱，不是孩子的人身安全。",
+        "B": "偷换概念：原文说的是亲子等传统关系，不是整个社会价值观。",
+        "C": "正确：原文说技术变革可能削弱亲子关系。",
+        "D": "无中生有：原文没有提到孩子的伦理价值观改变。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章说消费别人的成功与想法属于被动式灵感，听读时无须真正行动，因此是被动的，对应选项 B。",
+      "steps": [
+        "审题关键词：inspiration、consuming others' ideas and success stories。",
+        "原文定位句：consuming the success and ideas of others is passive inspiration.",
+        "同义替换：passive inspiration 直接对应 B 项 passive。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说观看他人成功只让人兴奋几分钟，并未概括为鼓舞人心。",
+        "B": "正确：原文把消费他人成功和想法称为被动式灵感。",
+        "C": "偷换概念：incredible 修饰视频文章，不是形容这种灵感。",
+        "D": "无中生有：原文说的是被动，不是不切实际。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章指出，主动式灵感能带来长期的热情与干劲，而被动地看别人成功只带来短暂兴奋，对应选项 C。",
+      "steps": [
+        "审题关键词：active inspiration、learn from the passage。",
+        "原文定位句：active inspiration is what results in long-term passion and enthusiasm.",
+        "同义替换：results in long-term passion and enthusiasm 对应 C 项 breeds long-term passion and enthusiasm。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说短暂兴奋来自观看他人成功，不是主动式灵感。",
+        "B": "与原文相反：原文说主动式灵感包含试错，而非帮助避免犯错。",
+        "C": "正确：原文说主动式灵感带来长期热情与干劲。",
+        "D": "过于绝对：原文只说主动式灵感推动前进，没保证一定成功。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章对比两种灵感，指出被动式灵感只能给你一些想法，真正给你力量的是主动式灵感，对应选项 D。",
+      "steps": [
+        "审题关键词：passage say、passive inspiration can do。",
+        "原文定位句：Passive inspiration can give you ideas, but active inspiration will give you power.",
+        "同义替换：give you ideas 直接对应 D 项 give us ideas。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说推动前进的是创造、产出和尝试，属主动式灵感。",
+        "B": "偷换概念：带来力量的是主动式灵感，不是被动式灵感。",
+        "C": "偷换概念：被动式灵感只是给想法，不会促使人行动。",
+        "D": "正确：原文说被动式灵感能给你想法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章结尾指出，最好的灵感来自把想法付诸应用，而不是一味消费别人的想法，对应选项 B。",
+      "steps": [
+        "审题关键词：the best inspiration、源自何处。",
+        "原文定位句：The best inspiration comes from the application of ideas, not the consumption of them.",
+        "同义替换：application of ideas 对应 B 项 applying ideas to one's life。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：听成功故事属于被动式灵感，不是最佳灵感来源。",
+        "B": "正确：原文说最佳灵感来自对想法的应用。",
+        "C": "无中生有：原文没有提到遵循专家建议。",
+        "D": "与原文相反：文章批评我们太常消费世界，而不是创造它。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格与 fame 并列，指他人最在意的名声与财富，fortune 意为财富，与名声构成常见搭配，对应选项 E。",
+      "steps": [
+        "审题：fame and {{26}} 并列，需与 fame 近义的名词。",
+        "原文定位：92% of people believe others care most about fame and {{26}} 。",
+        "搭配判断：该处指他人最在意名利，fortune 与 fame 搭配表示财富。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格修饰 study，说明这是哈佛教授新发表的研究，released 意为已发布的，对应选项 M。",
+      "steps": [
+        "审题：newly {{27}} study，需过去分词作定语修饰 study。",
+        "原文定位：This is according to the newly {{27}} study by Harvard Graduate School of Education professor Todd Smith.",
+        "搭配判断：newly released 表示新近发表的，released 符合研究语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格说明史密斯对以往研究想当然的做法感到困扰，bothered 意为困扰的，对应选项 D。",
+      "steps": [
+        "审题：he was {{28}} by，需过去分词表示感受。",
+        "原文定位：Smith says he was {{28}} by how past studies on success assumed what people will care about.",
+        "语义判断：被以往研究的假设方式困扰，故选 bothered。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格修饰 direction，指研究团队反其道而行，采用相反的方向，opposite 意为相反的，对应选项 I。",
+      "steps": [
+        "审题：went the {{29}} direction，需形容词修饰 direction。",
+        "原文定位：his team went the {{29}} direction by spending years carrying out individual interviews",
+        "语义判断：与以往研究的假设相反，故用 opposite。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格强调史密斯作为科学家确实以研究个体性为生，literally 意为确实、简直，对应选项 H。",
+      "steps": [
+        "审题：Smith {{30}} studied individuality for a living，需副词加强语气。",
+        "原文定位：As a scientist, Smith {{30}} studied individuality for a living",
+        "语义判断：literally 在此起强调作用，表示确实如此。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格指年轻人更在意人生拥有目标或意义，purpose 意为目标，构成人生目标的固定表达，对应选项 K。",
+      "steps": [
+        "审题：having a {{31}} in life，需名词。",
+        "原文定位：younger respondents cared more about having a {{31}} in life",
+        "搭配判断：该名词与 in life 搭配表示人生目标，符合年轻人更看重意义的语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格修饰 personal missions，指当年更看重稳定收入而非实现个人使命，fulfilling 意为实现，对应选项 F。",
+      "steps": [
+        "审题：than {{32}} personal missions，需动名词与 stable incomes 平行。",
+        "原文定位：values focused more on stable incomes than {{32}} personal missions",
+        "语法判断：than 前后需平行，该词与 personal missions 搭配表示实现个人使命。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格说明当父母在所有参与者的优先事项中排得很高，ranked 意为排名，对应选项 L。",
+      "steps": [
+        "审题：Being a parent {{33}} very high，需动词作谓语。",
+        "原文定位：Being a parent {{33}} very high across the priorities of all study participants",
+        "语义判断：该动词在此表示排名，very high 说明当父母在优先事项中排名靠前。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格修饰动词短语 take note，指史密斯希望机构据此采取行动，accordingly 意为相应地，对应选项 B。",
+      "steps": [
+        "审题：take note of these insights {{34}}，需副词。",
+        "原文定位：Smith hopes institutions will take note of these insights {{34}}",
+        "语义判断：accordingly 表示相应地、据此，符合机构应据此行动之意。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格说明高校和职场要更好地满足美国民众的需求，accommodate 意为容纳、满足，对应选项 A。",
+      "steps": [
+        "审题：to better {{35}} people in the U.S.，需动词原形。",
+        "原文定位：to better {{35}} people in the U.S., they'll need to understand",
+        "语义判断：accommodate people 意为满足人们需要，与后文了解公众优先事项呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "E 段说 Kelli 与众不同之处在于她还是有天赋的作家，即文学才华出众，对应选项 E。",
+      "steps": [
+        "审题关键词：distinguishes herself、literary talent。",
+        "原文定位句：If Kelli stands out, it's because she is also a gifted writer.",
+        "匹配依据：stands out 与 distinguishes herself 对应，gifted writer 对应 literary talent。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "K 段说对最需要帮助的病人而言，医疗模式还不够，与题干认为医疗模式不足相符，对应选项 K。",
+      "steps": [
+        "审题关键词：medical model、not sufficient、patients who need help most。",
+        "原文定位句：For them, the medical model isn't enough.",
+        "匹配依据：isn't enough 对应 not sufficient，them 指前文最病重的患者。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "I 段说 Kelli 与那些主张快速解决办法、认为越简单越好的人不同，对应选项 I。",
+      "steps": [
+        "审题关键词：differs from、quick and simple solutions。",
+        "原文定位句：Kelli Harding stands apart from the crowd calling for quick fixes, the simpler the better.",
+        "匹配依据：stands apart from 对应 differs from，quick fixes 对应 quick solutions。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "B 段说 Kelli 二十一年前参加了作者在华盛顿讲授的和平研究暑期课程，即曾是课程学员，对应选项 B。",
+      "steps": [
+        "审题关键词：participant、summer course、author taught。",
+        "原文定位句：a student 21 years ago in my Peace Studies summer course in Washington.",
+        "匹配依据：a student 21 years ago 说明她是作者暑期课程的学员，即参与者。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "F 段引 Kelli 的话说，尽管科学进步，美国人依然很不健康，寿命排名也靠后，对应选项 F。",
+      "steps": [
+        "审题关键词：scientific advances、not healthier、nor prolonged their life。",
+        "原文定位句：Despite our scientific progress, she writes, Americans are remarkably unhealthy.",
+        "匹配依据：Despite our scientific progress 与 remarkably unhealthy 对应题干；后文还说美国寿命排世界第四十三。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "D 段说 Kelli 的来信讲述其个人与职业生活，深深打动了作者的心，对应选项 D。",
+      "steps": [
+        "审题关键词：deeply moved、current life。",
+        "原文定位句：Kelli's letter, a literate update on both her personal and professional life, touched my heart",
+        "匹配依据：touched my heart 对应 deeply moved，personal and professional life 对应 current life。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "L 段说 Engel 不仅关注病人的身体状况，还留意病房里是否有家人照片或有人送花等细节，对应选项 L。",
+      "steps": [
+        "审题关键词：George Engel、symptoms、emotional support。",
+        "原文定位句：who always noticed not just a patient's physical condition but little details about her life",
+        "匹配依据：not just a patient's physical condition but little details 对应不仅看症状还关注生活细节，如家人照片和鲜花。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "H 段说决定兔子健康差异的不是饮食或基因，而是关爱，即健康更取决于人的善待，对应选项 H。",
+      "steps": [
+        "审题关键词：rabbits' health、kindness、diet、genetics。",
+        "原文定位句：It wasn't diet or genetics that made a difference in which rabbits got sick and which stayed healthy.",
+        "匹配依据：wasn't diet or genetics 与 It was kindness 对应题干：健康更取决于善意而非饮食基因。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "C 段说 Kelli 把在华盛顿的经历称为具有变革意义，正是它推动她走上医学道路，对应选项 C。",
+      "steps": [
+        "审题关键词：went through in Washington、changed her life。",
+        "原文定位句：The Washington experience, which Kelli would later call transformative, was the fuel that carried her into medicine",
+        "匹配依据：transformative 与 was the fuel 对应 changed her life。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "J 段说在追求最好最先进的医疗服务时，我们完全忽视了健康的社会维度，对应选项 J。",
+      "steps": [
+        "审题关键词：social aspect to health、not been taken into account、best medical care。",
+        "原文定位句：There's a social dimension to health that we've completely overlooked in our efforts to find the best and most cutting-edge medical care",
+        "匹配依据：social dimension 对应 social aspect，completely overlooked 对应 not been taken into account。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "约瑟夫森伦理研究所的调查发现，超过半数受访高中生承认作过弊却不感到不安，对应选项 C。",
+      "steps": [
+        "审题关键词：Josephson Institute of Ethics、study。",
+        "原文定位句：51 percent said that they had knowingly cheated at some point on an exam but that they did not feel uneasy about the behavior.",
+        "同义替换：did not feel uneasy 对应 no sense of guilt，51 percent 对应 more than half。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说他们明知故犯，并非不知道自己在作弊。",
+        "B": "夸大其词：原文只说半数以上作过弊，没说作弊成为多数人的生活方式。",
+        "C": "正确：超过半数受访者承认作弊却不感到不安。",
+        "D": "与原文相反：原文说技术让作弊更容易，而不是更难。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "常识媒体调查发现，许多学生用手机查答案却不认为这是作弊，即无意中作弊，对应选项 B。",
+      "steps": [
+        "审题关键词：Common Sense Media survey、reveal。",
+        "原文定位句：students did not realize that strategies like looking up answers on a smartphone were actually cheating at all.",
+        "同义替换：did not realize 与 were actually cheating 对应 B 项 committed cheating unknowingly。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说家长过度保护孩子。",
+        "B": "正确：许多学生不知道用手机查答案也算作弊。",
+        "C": "偷换概念：原文讲的是学生对作弊的认知，不是迫切需要伦理教育。",
+        "D": "偷换概念：原文的分歧在于孩子是否作弊，不是对作弊的看法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章说如今学生用智能手机、平板甚至课堂电脑作弊，不留痕迹，因而很少被抓，对应选项 D。",
+      "steps": [
+        "审题关键词：why、students rarely get caught cheating nowadays。",
+        "原文定位句：Today's students use smartphones, tablets or even in-class computers to aid their cheating attempts and leave no trace of their crimes.",
+        "同义替换：use smartphones, tablets or even in-class computers 对应 D 项 make use of modern technology。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说现在没有人在手上写公式。",
+        "B": "无中生有：原文没有说学生互相包庇。",
+        "C": "偷换概念：原文强调借助科技手段，不是不断变换作弊方式。",
+        "D": "正确：学生借助智能手机等现代技术作弊，所以难被发现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者主张学校应制定包含技术因素的防作弊政策，并持续不断地更新这些政策，对应选项 A。",
+      "steps": [
+        "审题关键词：author think、schools should do、tackle cheating。",
+        "原文定位句：Schools must develop anti-cheating policies that include technology and these policies must be updated consistently.",
+        "同义替换：policies must be updated consistently 对应 A 项 bring policies against cheating up to date。"
+      ],
+      "optionNotes": {
+        "A": "正确：作者要求学校制定并持续更新防作弊政策。",
+        "B": "无中生有：原文没有建议不断改革考试方法。",
+        "C": "偷换概念：作者主张把技术纳入政策，而非利用最新技术。",
+        "D": "偷换概念：提醒家长是给家长的建议，不是对学校的要求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者建议教师留意学生在课堂上的行为，防止技术在学习过程中产生负面作用，对应选项 D。",
+      "steps": [
+        "审题关键词：author suggest、teachers、in the classroom。",
+        "原文定位句：Teachers must stay on guard when it comes to what their students are doing in classrooms",
+        "同义替换：how technology could be playing a negative role 对应 D 项 guard against students' misuse of technology。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文没有说要防止学生过度使用电子设备。",
+        "B": "偷换概念：制定反作弊策略是学校责任，不是教师的课堂任务。",
+        "C": "过于宽泛：原文具体指防范技术被误用，不是泛指各种不端行为。",
+        "D": "正确：作者要求教师警惕学生滥用技术。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者认为在远程办公背景下，组织应重新审视并改革其现行的各项绩效评估程序，对应选项 A。",
+      "steps": [
+        "审题关键词：companies should do、context of remote work。",
+        "原文定位句：Organizations should reconsider the appropriateness of their performance evaluation procedures in light of the shift to remote work.",
+        "同义替换：reconsider the appropriateness of their performance evaluation procedures 对应 A 项 reform performance evaluation。"
+      ],
+      "optionNotes": {
+        "A": "正确：作者主张重新审视并改革绩效评估程序。",
+        "B": "偷换概念：原文说要反思评估程序，而非重思整个组织的基础。",
+        "C": "无中生有：原文没有说要考察远程办公对员工行为的影响。",
+        "D": "偷换概念：原文关注评估制度，不是远程与坐班的差异本身。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "文章说应告别早到晚走的观念，转而重视员工对组织贡献的质量，以工作质量衡量表现，对应选项 C。",
+      "steps": [
+        "审题关键词：prioritized、assessing employees' remote work。",
+        "原文定位句：should be replaced by a regard for the quality of an employee's contribution to the organization.",
+        "同义替换：quality of an employee's contribution 对应 C 项 quality of their contribution。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文强调衡量工作质量，不是产出数量。",
+        "B": "与原文相反：原文说早到晚走的观念不再适用，不以工时论英雄。",
+        "C": "正确：原文强调看重员工贡献的质量。",
+        "D": "偷换概念：灵活工作安排是奖励员工的非金钱方式，不是评估标准。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章说在远程工作环境中，灵活性和在极少监督下工作的能力可能变得关键，对应选项 D。",
+      "steps": [
+        "审题关键词：quality、great importance、remote work context。",
+        "原文定位句：Qualities like flexibility and the ability to work under minimal supervision might become critical.",
+        "同义替换：work under minimal supervision 对应 D 项 work with the least supervision。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调在极少监督下工作，不只是产出高质量。",
+        "B": "无中生有：原文没有把效率最大化列为关键品质。",
+        "C": "偷换概念：及时完成任务并未被列为远程工作的关键品质。",
+        "D": "正确：原文说在极少监督下工作的能力可能变得关键。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章说频繁沟通能让管理者关注陷入困境的员工，并就其适应新工作环境提供持续反馈，对应选项 C。",
+      "steps": [
+        "审题关键词：why、timely feedback、during the pandemic。",
+        "原文定位句：provide ongoing feedback on how employees are adapting to their new work environment.",
+        "同义替换：adapting to their new work environment 对应 C 项 adapt to the new work environment。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：对同级员工一致衡量是评估要求，不是及时反馈的目的。",
+        "B": "以偏概全：原文说要同时关注困难员工并持续反馈，监测并非全部目的。",
+        "C": "正确：及时反馈帮助有困难的员工适应新工作环境。",
+        "D": "无中生有：原文没有说反馈是为维持与不在办公室员工的联系。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章建议因疫情陷入财务困境的组织，可考虑用非金钱方式奖励员工，如无薪假或弹性工时，对应选项 B。",
+      "steps": [
+        "审题关键词：suggestion、employers、financial impact of the pandemic。",
+        "原文定位句：this might mean thinking of non-financial ways to reward employees, like unpaid time off or flexible work schedules.",
+        "同义替换：non-financial ways to reward 对应 B 项 unconventional ways。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文建议雇主改变奖励方式，不是催促员工适应新形势。",
+        "B": "正确：原文建议用无薪假、弹性工时等非金钱方式奖励员工。",
+        "C": "无中生有：原文没有说要去识别贡献少的员工。",
+        "D": "无中生有：原文没有建议允许员工寻找兼职。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

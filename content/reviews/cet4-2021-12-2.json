@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2021-12-2",
+  "contentHash": "0413dcd5a69f425d",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "这名女子从七八岁起就持续咳嗽，14年间多次就医却查不出原因，问题就是长期不停咳嗽，对应选项 B。",
+      "steps": [
+        "审题关键词：woman's problem，问这位女士的困扰。",
+        "原文定位句：started to have coughing problems when she was 7 or 8 years old 说明她长期咳嗽。",
+        "同义替换：uncontrollable coughing 对应“一直咳嗽”；鸡骨只是病因，不是题干所问的症状。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说鸡骨卡在肺里，并非被鸡骨刺穿。",
+        "B": "正确：她自七八岁起便长期咳嗽不止，这正是她的问题。",
+        "C": "无中生有：原文并未提到她患肺癌。",
+        "D": "偷换概念：震惊只是她得知真相后的反应，并非病症。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "医生为她做了手术，取出卡在肺里的鸡骨，手术顺利且她完全康复，问题通过外科手术解决，对应选项 C。",
+      "steps": [
+        "审题关键词：问题最终是如何解决的。",
+        "原文定位句：Doctors performed surgery and removed the bone.",
+        "同义替换：performed surgery 对应“外科手术”；食疗、锻炼和中药原文均未提及。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到每天喝鸡汤。",
+        "B": "无中生有：原文没有提到通过规律锻炼解决。",
+        "C": "正确：医生通过手术取出鸡骨，使她完全康复。",
+        "D": "无中生有：原文没有提到使用中药。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "报道说这只名为 Prickles 的白羊在2013年丛林大火时从农场逃走，跑进了农场附近的森林，对应选项 D。",
+      "steps": [
+        "审题关键词：white sheep Prickles，问报道对它的描述。",
+        "原文定位句：A white sheep named Prickles that ran away from an Australian farm during the 2013 bushfires.",
+        "同义替换：ran away from an Australian farm 与“跑进附近森林”一致，后文补充 escaped into a 200-acre forest near the farm。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只说它是羔羊时跑失，没有给出出生年份。",
+        "B": "偷换概念：它是农场饲养的羊，并非宠物。",
+        "C": "与原文相反：原文说它逃进森林，并未受伤。",
+        "D": "正确：它在大火期间从农场逃走，跑进了附近森林。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "大火过后，这家人忙着修复农场遭受的损失，其中包括重建约50公里的围栏，对应选项 A。",
+      "steps": [
+        "审题关键词：what did the family do after the bushfires。",
+        "原文定位句：This included rebuilding about 50 kilometers of fencing.",
+        "同义替换：rebuilding ... fencing 正是重建农场围栏；原文的七年指羊回家的时间，并非补种。"
+      ],
+      "optionNotes": {
+        "A": "正确：大火后他们修复农场，重建了约50公里围栏。",
+        "B": "偷换概念：原文的七年指羊回家的时间，并非补种七年。",
+        "C": "无中生有：原文未提及他们就损失索赔。",
+        "D": "偷换概念：相机是用来观察鹿的活动，而非监测羊。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "报道讲一架货机舱门在空中打开，大量黄金从飞机上散落丢失，警方已封锁跑道调查，对应选项 D。",
+      "steps": [
+        "审题关键词：mainly about，考查新闻主旨。",
+        "原文定位句：Tons of gold have fallen out of the sky in Russia after a cargo plane malfunctioned",
+        "主旨归纳：通篇围绕黄金从飞机上掉落丢失，而非飞机坠毁或单纯运输贵金属。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：报道重点是黄金遗失，并非黄金和钻石消失。",
+        "B": "答非所问：空运贵金属只是背景，核心事件是黄金掉落丢失。",
+        "C": "与原文相反：飞机是紧急迫降，并未坠毁。",
+        "D": "正确：全文核心是大量黄金从飞机上散落丢失。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "飞机在开始掉落部分贵重货物后，紧急降落在马根机场，而不是继续飞往目的地，对应选项 A。",
+      "steps": [
+        "审题关键词：what did the aircraft do when the incident happened。",
+        "原文定位句：the aircraft made an emergency landing in Magan after it began losing some of its valuable cargo",
+        "同义替换：made an emergency landing 直接对应“紧急降落”。"
+      ],
+      "optionNotes": {
+        "A": "正确：飞机在丢失货物后紧急降落在马根。",
+        "B": "无中生有：原文只说警方封锁跑道，未说飞机立刻通知警方。",
+        "C": "无中生有：原文没有提到飞机联系金矿公司。",
+        "D": "无中生有：原文没有提到机组人员修理故障。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "报道称，这架飞机在起飞前曾由技术工程师检修，他们接下来将接受警方的问询，对应选项 C。",
+      "steps": [
+        "审题关键词：technical engineers、worked on the plane before take-off。",
+        "原文定位句：Technical engineers who worked on the plane prior to take-off are reportedly going to be questioned by the police.",
+        "同义替换：are reportedly going to be questioned by the police 直接对应“将接受警方问询”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说接受问询，并未说主动配合调查。",
+        "B": "无中生有：原文没有评价他们是否仔细检查飞机。",
+        "C": "正确：原文明确说他们将接受警方问询。",
+        "D": "无中生有：原文没有说工程师拿走金条和钻石。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "客服在通话开始时说明，这通电话会被录音，并可能用于日后的培训目的，对应选项 B。",
+      "steps": [
+        "审题关键词：why ... recorded，问录音的目的。",
+        "原文定位句：this call is being recorded and may be used in the future for training purposes.",
+        "同义替换：used …… for training purposes 直接对应“日后的培训目的”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：录音并非为了公司存档，原文说的是培训。",
+        "B": "正确：原文说录音可能用于日后的培训。",
+        "C": "无中生有：原文没有提到这是公司规定。",
+        "D": "无中生有：原文没有提到确保信息安全。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女子退回了购买的办公椅，打电话是想询问何时能够拿回退款，这通电话的目的就是索要退款，对应选项 C。",
+      "steps": [
+        "审题关键词：purpose of calling、furniture company。",
+        "原文定位句：I'm just calling to inquire when I will be able to get my money back.",
+        "同义替换：get my money back 对应“拿回退款”；椅子已退回，并非询价。"
+      ],
+      "optionNotes": {
+        "A": "答非所问：提供客户编号只是客服索要信息，不是她的目的。",
+        "B": "偷换概念：她已买过椅子并退货，并非询问价格。",
+        "C": "正确：她来电是为了拿回退回椅子的钱。",
+        "D": "以偏概全：她只是追问退款，并非投诉客服服务。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "女子说她可能换了新卡，新卡周二才寄到，银行也许取消了旧卡，可见她被发了一张新卡，对应选项 D。",
+      "steps": [
+        "审题关键词：what does the woman say about her bank card。",
+        "原文定位句：maybe it has something to do with my new card …… It was sent to me on Tuesday.",
+        "同义替换：my new card 与 It was sent to me 说明她收到了新卡。"
+      ],
+      "optionNotes": {
+        "A": "答非所问：更新卡信息是客服的建议，不是她对卡的说法。",
+        "B": "无中生有：原文没有说她忘记把卡放在哪里。",
+        "C": "无中生有：原文没有说三天前丢失了卡。",
+        "D": "正确：她说新卡周二寄到，可能因此旧卡被取消。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "客服建议她登录公司网站，直接更新自己的银行卡信息，这样退款明早就能到账，对应选项 C。",
+      "steps": [
+        "审题关键词：what does the man advise the woman to do。",
+        "原文定位句：you'll need to update your card details directly on our website.",
+        "同义替换：update your card details …… on our website 对应“在网站更新卡信息”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是更新卡信息，不是重新考虑付款方式。",
+        "B": "答非所问：做系统备注是客服说自己会做的事。",
+        "C": "正确：客服建议她在公司网站更新银行卡信息。",
+        "D": "偷换概念：她只需更新卡信息，无需上传个人信息。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "男子说他实在很累，因此不想做饭，提议去附近吃点东西，疲惫是拒绝下厨的原因，对应选项 A。",
+      "steps": [
+        "审题关键词：why isn't the man going to cook。",
+        "原文定位句：No, sorry, I'm actually pretty worn out.",
+        "同义替换：worn out 对应“精疲力竭”，不是厌倦做饭。"
+      ],
+      "optionNotes": {
+        "A": "正确：他说自己很累，因此不想做饭。",
+        "B": "偷换概念：worn out 指身体疲惫，不是对做饭厌倦。",
+        "C": "无中生有：原文没有提到他要工作到很晚。",
+        "D": "无中生有：原文没有说他想尝试亚洲食物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男子提议用手机上的外卖应用点餐，随后两人商量后决定点越南菜送到家，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the man say he'll do on his phone。",
+        "原文定位句：I'll use that food delivery app on my phone.",
+        "同义替换：food delivery app 对应“点外卖”，不是订座位或下载菜单。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到订餐位。",
+        "B": "正确：他用手机上的外卖应用点餐。",
+        "C": "无中生有：原文没有提到下载菜单。",
+        "D": "无中生有：原文没有提到用手机找餐厅。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女子说印度菜辣得让她出汗流泪，她要的是清淡一点的食物，可见她认为印度菜太辣，对应选项 D。",
+      "steps": [
+        "审题关键词：what does the woman think of Indian food。",
+        "原文定位句：That made me sweat and cry. I need something mild.",
+        "同义替换：sweat and cry、need something mild 说明她觉得印度菜太辣。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她嫌辣，并非嫌不好吃。",
+        "B": "偷换概念：她先前要求健康食物，此处抱怨的是辣。",
+        "C": "无中生有：原文没有说印度菜太油腻。",
+        "D": "正确：她说辣得出汗流泪，想要清淡些。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女子接连否掉多种菜式，男子最后说她真难伺候，也就是对食物过于挑剔，对应选项 C。",
+      "steps": [
+        "审题关键词：what does the man think of the woman。",
+        "原文定位句：Oh, you're really difficult to please.",
+        "同义替换：difficult to please 对应“对食物太挑剔”；减肥只是其中一条理由。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：精打细算只是女子提出在家吃时的一句话。",
+        "B": "偷换概念：想保持苗条是她自己的说法，不是男子的评价。",
+        "C": "正确：男子说她 really difficult to please，即太挑剔。",
+        "D": "无中生有：原文没有说她急于讨好别人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "林肯大学的新研究发现，猫主人的性格与猫的行为和健康之间存在关联，即主人性格会影响猫，对应选项 A。",
+      "steps": [
+        "审题关键词：learn from the new study by the University of Lincoln。",
+        "原文定位句：found a link between the personalities of cat owners and the behaviour and wellbeing of their cats",
+        "同义替换：a link between 对应“主人的性格影响猫的行为和健康”。"
+      ],
+      "optionNotes": {
+        "A": "正确：研究指出主人性格与猫的行为和健康有关联。",
+        "B": "偷换概念：父母影响孩子只是文中类比，不是本研究结论。",
+        "C": "无中生有：原文没有说父母和养猫者都高度焦虑。",
+        "D": "无中生有：原文没有说越来越多人把猫当孩子。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章说大多数主人想为宠物提供最好的照料，因此宠物的状态可能受主人影响，对应选项 B。",
+      "steps": [
+        "审题关键词：what does the passage say most pet owners want to do。",
+        "原文定位句：The majority of owners want to provide the best care for their pets.",
+        "同义替换：provide the best care 直接对应“提供最好的照料”。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到给宠物做行为训练。",
+        "B": "正确：多数主人想为宠物提供最好的照顾。",
+        "C": "无中生有：原文没有说主人想了解宠物的感受和愿望。",
+        "D": "无中生有：原文没有提到用新奇方式与宠物互动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "文章明确指出，还需要进一步的研究来弄清主人性格影响宠物的因果关系，对应选项 D。",
+      "steps": [
+        "审题关键词：is still needed to understand the effects。",
+        "原文定位句：Further research is needed to investigate the causal nature of this relationship.",
+        "同义替换：Further research is needed 直接对应“进一步调查”。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：原文要的是进一步研究，不只是更有说服力的解释。",
+        "B": "无中生有：原文没有提到扩大样本量。",
+        "C": "以偏概全：收集更多数据并非原文所指，原文强调研究因果关系。",
+        "D": "正确：原文明确说还需要进一步研究。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "该综述得出结论：跑步者平均比不跑步者多活三年，跑步比其他运动更能延寿，即最佳延寿运动，对应选项 B。",
+      "steps": [
+        "审题关键词：what did the new review of studies claim。",
+        "原文定位句：running does more to extend life than any other form of exercise.",
+        "同义替换：does more to extend life than any other form 对应“最佳延寿运动”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文比较跑步与其他运动，没有说要多跑少走。",
+        "B": "正确：综述称跑步比其他运动更能延长寿命。",
+        "C": "无中生有：原文没有要求每天至少锻炼60分钟。",
+        "D": "无中生有：原文没有说跑步对多数人最容易。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "近年研究表明，跑步会以多种有趣方式改变大脑和心智，其中包括提高大脑功能，对应选项 A。",
+      "steps": [
+        "审题关键词：one effect that running has、recent research。",
+        "原文定位句：running changes your brain and mind in some fascinating ways, from increasing your brain function to regulating your emotions.",
+        "同义替换：increasing your brain function 直接对应“改善大脑功能”。"
+      ],
+      "optionNotes": {
+        "A": "正确：研究提到跑步能提高大脑功能。",
+        "B": "无中生有：原文没有提到调节呼吸频率。",
+        "C": "偷换概念：原文说延长寿命，并非延缓衰老过程。",
+        "D": "无中生有：原文没有提到加速血液循环。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "另一项研究发现，平时难以处理负面情绪的人，慢跑30分钟后受悲伤影片的影响反而更小，对应选项 D。",
+      "steps": [
+        "审题关键词：another study、after a 30-minute jog。",
+        "原文定位句：this was less so if they had completed the 30-minute jog.",
+        "同义替换：less so 对应“受影响更小”，即 moderate exercise 降低了冲击。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：原文只说受影响更小，没说能轻松控制情绪。",
+        "B": "与原文相反：平时难处理情绪的人，跑步后受影响反而更小。",
+        "C": "无中生有：原文没有说他们更想看电影。",
+        "D": "正确：慢跑后他们受悲伤影片的影响更小。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "说话者以欢迎参加希尔宅邸参观开场，并带领大家开始参观，可见他的身份是导游，对应选项 A。",
+      "steps": [
+        "审题关键词：what do we learn about the speaker。",
+        "原文定位句：Welcome to the tour of the Hill House.",
+        "同义替换：Welcome to the tour 表明导游身份；建筑师和企业家另有其人。"
+      ],
+      "optionNotes": {
+        "A": "正确：他欢迎游客并带领参观，身份是导游。",
+        "B": "偷换概念：建筑师是查尔斯·希尔，不是说话者。",
+        "C": "偷换概念：当地企业家是宅邸的委托人。",
+        "D": "无中生有：原文没有说他是宅邸主人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "设计开始前，建筑师花时间待在客户旧宅中，观察他们的生活并研究其习惯，对应选项 C。",
+      "steps": [
+        "审题关键词：what did the architect do before beginning his design。",
+        "原文定位句：the architect spent some time in the client's old home, observing their life and studying their habits.",
+        "同义替换：observing their life and studying their habits 对应“观察客户的生活和习惯”。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说他研究其他著名建筑的图纸。",
+        "B": "偷换概念：他了解的是生活与习惯，不是家庭背景。",
+        "C": "正确：他观察客户的生活并研究他们的习惯。",
+        "D": "偷换概念：他住进旧宅观察，而非仅仅参观。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "客户的主要愿望是拥有一座设计独一无二的住宅，建筑师因此获得完全的自由，对应选项 D。",
+      "steps": [
+        "审题关键词：what did the architect's client mainly want。",
+        "原文定位句：The client's main desire was to have a home with the unique design.",
+        "同义替换：main desire …… unique design 对应“独特设计的房子”。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：当时多数大宅用木材和砖，这座宅邸却用混凝土。",
+        "B": "无中生有：原文没有说客户想要大量自由空间。",
+        "C": "与原文相反：建筑风格与当时流行风格截然不同。",
+        "D": "正确：客户主要想要一座设计独特的住宅。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "儿童卧室里摆放的家具并非原件，而是依照这位建筑师的设计制作的复制品，对应选项 B。",
+      "steps": [
+        "审题关键词：pieces of furniture in the children's bedrooms。",
+        "原文定位句：those pieces in the children's bedrooms are copies built to the designs of the architect.",
+        "同义替换：copies built to the designs 直接对应“按建筑师设计制作的复制品”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：保存完好说的是多数原件家具，不是儿童房复制品。",
+        "B": "正确：儿童房的家具是按建筑师设计做的复制品。",
+        "C": "无中生有：原文说是按同一位建筑师的设计制作。",
+        "D": "偷换概念：损坏家具被替换，并非儿童房家具被修复。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "人们普遍认为莎士比亚生于1564年4月23日，但确切的出生日期其实无从知晓，空白处应填 exact，对应选项 E。",
+      "steps": [
+        "审题关键词：impossible to know、the ___ day，判断出生日期能否确定。",
+        "原文定位句：it is impossible to know 表明具体日期无法确定，只能推测。",
+        "词义匹配：exact 修饰 day 表示“确切的”，与按洗礼日期倒推的推测相呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "与出生日期不同，莎士比亚的逝世日期有确凿记载，即1616年4月23日，空白处应填 conclusively，对应选项 C。",
+      "steps": [
+        "审题关键词：date of death、is ___ known，问逝世日期是否确定。",
+        "原文定位句：Shakespeare's date of death is 之后接 known，需用副词修饰。",
+        "词义匹配：conclusively 表示“确凿地”，与随后给出的确切日期相呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "关于莎士比亚生平的细节留存极少，这种传记资料的稀缺主要源于他的社会地位，空白处应填 scarcity，对应选项 L。",
+      "steps": [
+        "审题关键词：___ of biographical information，结合上文细节稀少判断。",
+        "原文定位句：there are few surviving details about his life 说明资料留存很少。",
+        "词义匹配：scarcity 意为“稀缺”，与 few surviving details 前后呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "传记资料稀缺主要归因于他的社会地位，他是皮革商之子而非贵族，空白处应填 position，对应选项 H。",
+      "steps": [
+        "审题关键词：his social ___、结合 not a noble 判断。",
+        "原文定位句：he was not a noble, but the son of a leather trader.",
+        "词义匹配：social position 指社会地位，与“非贵族”的身份描述吻合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "莎士比亚很可能就读于斯特拉特福的文法学校，在那里学习拉丁语并阅读古典文学，应填 probably，对应选项 J。",
+      "steps": [
+        "审题关键词：Shakespeare ___ attended the grammar school。",
+        "原文定位句：attended the grammar school in Stratford 说明其就读经历。",
+        "词义匹配：probably 表示“很可能”，符合史料只能推测其就读经历的语气。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "他在文法学校学习拉丁语并阅读古典文学，空白处应填修饰 literature 的 classical，对应选项 B。",
+      "steps": [
+        "审题关键词：read ___ literature，看修饰 literature 的词。",
+        "原文定位句：where he would have studied Latin and read 之后接 literature。",
+        "词义匹配：classical literature 即古典文学，与学习拉丁语的语境一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "莎士比亚18岁与安妮·哈撒韦结婚，她比他年长八岁，故空白处应填 senior，对应选项 M。",
+      "steps": [
+        "审题关键词：eight years his ___、married Anne Hathaway。",
+        "原文定位句：at age 18 married Anne Hathaway, who was eight years his",
+        "词义匹配：senior 与 eight years his 搭配，表示“比他年长八岁”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "从双胞胎出生到16世纪90年代初他在伦敦以剧作家身份崭露头角，这段经历无人知晓，应填 emergence，对应选项 D。",
+      "steps": [
+        "审题关键词：period between the birth of the twins and Shakespeare's ___ as a dramatist。",
+        "原文定位句：Nothing is known of the period between the birth of the twins",
+        "词义匹配：emergence 与 as a dramatist 搭配，指“作为剧作家崭露头角”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "二十年间写下百万字，他捕捉了人类全部的情感与冲突，作品至今依然犀利，应填 captured，对应选项 A。",
+      "steps": [
+        "审题关键词：he ___ the full range of human emotions and conflicts。",
+        "原文定位句：In a million words written over 20 years, he … the full range of human emotions and conflicts.",
+        "词义匹配：captured 与 emotions and conflicts 搭配，表示“捕捉、再现”；generated 不合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "莎士比亚以至今依然犀利的精准度，捕捉了人类全部的情感与冲突，空白处应填 precision，对应选项 I。",
+      "steps": [
+        "审题关键词：with a ___ that remains sharp today。",
+        "原文定位句：that remains sharp today 说明此处需要一个表“精准度”的名词。",
+        "词义匹配：precision 表示“精准度”，与 sharp 呼应；exact 是形容词，不能作名词。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "F段指出皮尔森认为有趣的人善于审视平凡事物，那些无聊之事也许其实是个小奇迹，对应选项 F。",
+      "steps": [
+        "审题关键词：Pirson、ordinary things、miraculously interesting。",
+        "原文定位句：Maybe they are actually little miracles.",
+        "同义替换：little miracles 对应“奇迹般地有趣”，F段还强调 they're those who examine the ordinary。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "J段强调，认真倾听对方是让对话双方都感到有趣的重要一环，不能只顾自己说，对应选项 J。",
+      "steps": [
+        "审题关键词：listen to the other party attentively。",
+        "原文定位句：Paying attention to the listener is an important part",
+        "同义替换：paying attention to the listener 对应“认真倾听对方”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "B段指出，如果不能激发别人的好奇心或让对方开心，你很可能显得有点乏味，对应选项 B。",
+      "steps": [
+        "审题关键词：stimulate curiosity、make their life enjoyable、appear boring。",
+        "原文定位句：If you don't arouse someone's curiosity or brighten someone's day",
+        "同义替换：arouse curiosity 对应 stimulate curiosity，dull 即 boring。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "I段引用电视节目制作人莫里西的观点，认为鲜明观点与独特风格让人有趣，对应选项 I。",
+      "steps": [
+        "审题关键词：unique qualities、TV program producer。",
+        "原文定位句：Having a strong point of view, signature style, or being a super-enthusiast",
+        "同义替换：strong point of view、signature style 对应“独特的品质”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "M段结尾指出，只要你主动对别人表现出兴趣，别人也一定会对你产生兴趣，对应选项 M。",
+      "steps": [
+        "审题关键词：be interested in others、sure to be interested in you。",
+        "原文定位句：Show some interest in them and they will definitely show some in you.",
+        "同义替换：definitely 对应 sure，前后半句结构对称。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "C段中作者表示，自己平时算得上一个善于与人交谈的人，分享故事正是其工作，对应选项 C。",
+      "steps": [
+        "审题关键词：the author、usually good at conducting conversations。",
+        "原文定位句：Ordinarily, I think I'm a good conversationalist.",
+        "同义替换：Ordinarily 对应 usually，good conversationalist 对应“善于交谈”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "G段引用哈吉的观点指出，真正有趣的人总是保持持久的求知欲，对事物充满好奇，对应选项 G。",
+      "steps": [
+        "审题关键词：interesting people、always full of curiosity。",
+        "原文定位句：People who are interesting are persistently curious",
+        "同义替换：persistently curious 对应 always full of curiosity。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "A段指出，过多的常规安排也会让人变得极其乏味，生活过于可预测、一成不变，对应选项 A。",
+      "steps": [
+        "审题关键词：falling into a routine、turn a person into an utter bore。",
+        "原文定位句：However, too much of a routine can also make you incredibly boring.",
+        "同义替换：make you incredibly boring 对应 turn a person into an utter bore。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "K段建议用提问等方式引导对方讲述自己的经历，这是成为出色交谈者的策略，对应选项 K。",
+      "steps": [
+        "审题关键词：one strategy、good conversationalist、tell their own stories。",
+        "原文定位句：is to get others to talk about themselves.",
+        "同义替换：get others to talk about themselves 对应“让对方讲述自己的故事”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "E段指出，临时编造出来的、看似有趣的对话，往往并不会收到好的效果，对应选项 E。",
+      "steps": [
+        "审题关键词：made-up conversation、probably turn out to be dull。",
+        "原文定位句：If someone is making up some conversation that might be interesting, it's probably not going to land well.",
+        "同义替换：not going to land well 对应“结果乏味、不受欢迎”。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "怀尔丁教授指出200多个基因影响体重，体重受生物学强烈影响，因此他主张把肥胖视为遗传性疾病，对应选项 C。",
+      "steps": [
+        "审题关键词：Professor John Wilding、argue about obesity。",
+        "原文定位句：more than 200 genes influence weight，并称 body weight is strongly influenced by biology。",
+        "同义替换：基因与生物学影响对应“遗传性疾病”的定性。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：上升的是肥胖人口比例，不是他主张的社会影响。",
+        "B": "无中生有：原文没有提出肥胖普遍到不可忽视这一主张。",
+        "C": "正确：他强调基因与生物学影响，主张肥胖应视为遗传病。",
+        "D": "与原文相反：他认为肥胖已符合疾病的字典定义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "普遍观点认为肥胖是自我造成的，完全应由个人负责，也就是缺乏自我控制所致，对应选项 D。",
+      "steps": [
+        "审题关键词：popular view of obesity。",
+        "原文定位句：the widespread view is that obesity is self-induced",
+        "同义替换：self-induced 对应“缺乏自我控制所致”；基因观点是教授的，不是大众的。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：认为定义模糊的是派尔医生，不是大众。",
+        "B": "无中生有：大众观点没有把肥胖定义为现代病。",
+        "C": "与原文相反：大众观点不认为肥胖与基因有关。",
+        "D": "正确：大众认为肥胖是自我造成、个人须负责的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "反对者担心，把肥胖称为疾病会削弱人的自主性与内在动力，让人不再主动采取行动，对应选项 A。",
+      "steps": [
+        "审题关键词：why are some people opposed to labelling obesity as a disease。",
+        "原文定位句：risks reducing autonomy, disempowering and robbing people of the intrinsic",
+        "同义替换：robbing people of the intrinsic motivation 对应“不再觉得有责任采取行动”。"
+      ],
+      "optionNotes": {
+        "A": "正确：反对者担心这会让人失去改变的内在动力。",
+        "B": "无中生有：原文没有提到肥胖者负担不起医疗费用。",
+        "C": "无中生有：原文没有说肥胖者会焦虑不堪。",
+        "D": "与原文相反：文章认为贴标签有助于减少歧视。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "派尔医生认为疾病的字典定义过于模糊，几乎任何情况都能被归为疾病，即过于宽泛而缺乏清晰度，对应选项 B。",
+      "steps": [
+        "审题关键词：Dr. Richard Pile、dictionary definition of disease。",
+        "原文定位句：is so vague that we can classify almost anything as a disease",
+        "同义替换：so vague that we can classify almost anything as a disease 对应“过于宽泛而缺乏清晰度”。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：他认为定义模糊，而非完全无用。",
+        "B": "正确：他认为定义太宽泛，几乎任何情况都能算疾病。",
+        "C": "无中生有：原文没有讨论该定义对解决患者问题的帮助大小。",
+        "D": "与原文相反：他认为正因定义如此，值得追问该不该这样归类。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "派尔医生担心把肥胖定为疾病未必对患者有益，反而可能让医疗机构和制药业获益，对应选项 D。",
+      "steps": [
+        "审题关键词：Dr. Richard Pile's concern about classifying obesity as a disease。",
+        "原文定位句：may not benefit patients, but it will benefit healthcare providers",
+        "同义替换：may not benefit patients 对应“对患者好处不大”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：他担心的是自主性和动力，不是生活质量。",
+        "B": "无中生有：原文没有说会加速肥胖蔓延。",
+        "C": "无中生有：原文没有提到医生短缺。",
+        "D": "正确：他认为这可能对患者无益，只让相关行业受益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "美国幼教教师中男性仅约百分之三，专家认为这会影响性别角色与认同正在形成的幼儿，对应选项 C。",
+      "steps": [
+        "审题关键词：first paragraph、early childhood education in the U.S.。",
+        "原文定位句：only about three percent of early childhood teachers are male in the U.S.",
+        "同义替换：专家称这会影响幼儿，说明男性教师缺乏带来负面影响。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：多元教师有助性别观念，但首段重点是男性教师太少。",
+        "B": "偷换概念：接触不同互动方式是多元教师的好处，非首段主旨。",
+        "C": "正确：男性教师仅占约百分之三，专家认为这会影响幼儿。",
+        "D": "偷换概念：通过游戏形成认同并非首段内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "赖希-夏皮罗强调，重要的是让孩子看到更多可能性与可走的道路，也就是拓宽孩子的视野，对应选项 A。",
+      "steps": [
+        "审题关键词：Mindi Reich-Shapiro、emphasize in her comment。",
+        "原文定位句：It's important for children to see other possibilities and other paths they can take.",
+        "同义替换：see other possibilities and other paths 对应“拓宽孩子的视野”。"
+      ],
+      "optionNotes": {
+        "A": "正确：她强调要让孩子看到更多可能性和道路。",
+        "B": "无中生有：她的评论没有专门谈父亲的责任。",
+        "C": "无中生有：原文没有提及创建教师教育项目的紧迫性。",
+        "D": "偷换概念：她谈的是孩子的可能性，不是教师如何激励学习。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "受访男教师中许多人报告，他们在幼教职业生涯中遭遇社会或文化上的阻力，对应选项 D。",
+      "steps": [
+        "审题关键词：male teachers、their responses in the study。",
+        "原文定位句：reported facing social or cultural resistance in their careers as early education teachers.",
+        "同义替换：facing social or cultural resistance 对应“感到受到社会与文化偏见”。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说有人建议他们不要拥抱孩子，没说拥抱让他们尴尬。",
+        "B": "无中生有：原文没有说他们要努力跟上女同事。",
+        "C": "以偏概全：部分家长有疑虑只是阻力之一，不能概括全部。",
+        "D": "正确：许多男教师称遭遇社会或文化阻力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "超过七成打算留在幼教行业的男教师表示，加薪是他们长期坚持这一职业的主要动力，对应选项 A。",
+      "steps": [
+        "审题关键词：what is needed、men to commit to early childhood education。",
+        "原文定位句：noted an increased salary was a major motivating factor for them to commit to the career long-term.",
+        "同义替换：increased salary 对应“更高的薪酬”。"
+      ],
+      "optionNotes": {
+        "A": "正确：加薪是男教师长期从教的主要动力。",
+        "B": "无中生有：原文没有提到工作保障问题。",
+        "C": "无中生有：原文没有强调社会认可这一因素。",
+        "D": "以偏概全：低薪才是文中点明的主要问题，并非泛指工作条件。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者建议通过培训与志愿项目等举措，吸引正在考虑转行的男性进入幼教领域，对应选项 B。",
+      "steps": [
+        "审题关键词：the authors of the study recommend、bridge the gender gap。",
+        "原文定位句：They recommend providing young men opportunities to work with children through training and volunteer programs.",
+        "同义替换：providing young men opportunities 对应“吸引潜在男教师进入该领域”。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：有热情只是其中一类对象，建议还包括考虑转行的男性。",
+        "B": "正确：作者建议多措并举吸引潜在男教师进入幼教。",
+        "C": "以偏概全：父亲只是目标群体之一，并非只劝父亲转行。",
+        "D": "无中生有：原文建议的是入行机会，不是晋升机会。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
