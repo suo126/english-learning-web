@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2021-06-1",
+  "contentHash": "0b1cd824b859b54f",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻提到乔的父母没有打压他画画的习惯，而是决定送他上课后美术班来鼓励其创造力，对应选项 B。",
+      "steps": [
+        "审题抓动作：题目问乔的父母决定做什么，注意主语是父母而非老师。",
+        "听音定位第二句：Joe's parents decided to encourage his creativity by sending their son to an after-school art class.",
+        "同义替换锁定答案：sending their son to an after-school art class 与选项 B 的送他上课后美术班完全对应。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：报道未提及父母送乔去纽卡斯尔的足球俱乐部。",
+        "B": "正确：父母决定送乔去课后美术班以鼓励他的创造力。",
+        "C": "与原文相反：父母并非禁止乔在练习册上画画，而是加以鼓励。",
+        "D": "张冠李戴：把乔的作品发到网上的是他的老师，不是父母。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "报道提到纽卡斯尔的第四号餐厅联系乔的老师，询问这名九岁男孩能否来用画作装饰餐厅，对应选项 A。",
+      "steps": [
+        "审题抓主体与动作：题目问第四号餐厅做了什么，关注该餐厅的具体举动。",
+        "听音定位第四句：A restaurant named Number 4 in Newcastle contacted Joe's teacher to ask if the 9-year-old could come and decorate its dining-room.",
+        "排除干扰锁定答案：餐厅是请乔来装饰餐厅，而非粉刷外墙、翻新厨房或请求使用画作，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：该餐厅联系乔的老师，询问乔能否来装饰其餐厅。",
+        "B": "无中生有：原文只说装饰餐厅，未提到粉刷所有建筑外墙。",
+        "C": "无中生有：报道未提及餐厅翻新厨房和所有餐厅。",
+        "D": "偷换概念：餐厅是请乔来作画装饰，并非请求使用其网上画作的许可。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "报道称基尔斯廷·马歇尔在社交媒体发布含泪视频，恳求好心人让她心爱的宠物狗平安归来，对应选项 A。",
+      "steps": [
+        "审题抓人物意图：题目问基尔斯廷·马歇尔想要做什么，关注她的核心诉求。",
+        "听音定位首句：posted a tearful video on social media Wednesday, begging for the safe return of her beloved pet dog.",
+        "同义替换锁定答案：begging for the safe return of her beloved pet dog 即希望宠物狗平安归来，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她发布视频恳求让她心爱的宠物狗平安归来。",
+        "B": "偷换概念：她发布嫌疑人照片是为寻狗，并非旨在辨认嫌疑人身份。",
+        "C": "无中生有：她向公众求助，报道未提及她请求警方帮助。",
+        "D": "偷换概念：发照片是寻找走失狗的手段，不是她想要达成的目的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "报道说明这家人正悬赏 5000 英镑，奖励任何帮助让狗平安回家的人，即提供高额悬赏，对应选项 D。",
+      "steps": [
+        "审题抓家庭举动：题目问报道如何描述这家人，关注他们做了什么。",
+        "听音定位第五句：The family is now offering a 5,000 reward for the safe return of the dog.",
+        "同义替换锁定答案：offering a big reward 与选项 D 的高额悬赏完全一致，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：报道未提及这家人因事件承受巨大痛苦。",
+        "B": "偷换概念：警方正在调查此事，但未说这家人协助调查。",
+        "C": "无中生有：报道未提及将此案诉至地方法院。",
+        "D": "正确：这家人悬赏 5000 英镑给帮助找回狗的人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "店主盖伊·威尔逊表示，这家咖啡馆旨在建设社区而非谋利，为人们搭起相互联系的桥梁，对应选项 B。",
+      "steps": [
+        "审题抓目标：题目问盖伊·威尔逊说咖啡馆的目标是什么。",
+        "听音定位第四、五句：his café aims to build community, rather than profits 以及 provide a bridge for people to connect.",
+        "同义替换锁定答案：build community 与 provide a bridge for people to connect 都指向帮助人们相互联系，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：咖啡馆让顾客随意付费，但未说专门为穷人提供免费餐。",
+        "B": "正确：店主称咖啡馆旨在建设社区，为人们搭建相互联系的桥梁。",
+        "C": "偷换概念：原文说该地区被阶层与财富割裂，咖啡馆促进联系，未说消除阶层差异。",
+        "D": "无中生有：报道未提及为顾客提供一流服务。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "报道指出这家咖啡馆不使用志愿者，而是付薪聘请员工，以保证服务的连贯一致，对应选项 C。",
+      "steps": [
+        "审题抓细节：题目问报道如何描述这家咖啡馆，需逐一核对选项细节。",
+        "听音定位第七句：The café doesn't use volunteers, but pays its staff to ensure consistency in its service.",
+        "原词复现锁定答案：doesn't use volunteers 与选项 C 完全一致，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：咖啡馆每天有两名员工或主管值班，并非无人监督员工。",
+        "B": "与原文相反：咖啡馆不接受捐赠，也不想被视为慈善机构。",
+        "C": "正确：原文明确说该咖啡馆不使用志愿者。",
+        "D": "偷换概念：咖啡馆只在每天早晨营业，并非全天候营业。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "威尔逊说，当人们开始了解周围的人，就会发现彼此并没有那么不同，大多数人总有共同之处，对应选项 D。",
+      "steps": [
+        "审题抓条件：题目问人们相互熟悉后会发生什么，关注其结果。",
+        "听音定位第九、十一句：they realize they're not that different 以及 most people will have something in common with each other.",
+        "同义替换锁定答案：have something in common 即发现有共同之处，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文强调彼此相似、有共同点，未提及沟通的重要性。",
+        "B": "无中生有：报道未提及人们会更频繁地光顾咖啡馆。",
+        "C": "偷换概念：原文说人们会发现彼此相似，而非不再在意自身背景。",
+        "D": "正确：人们会发现彼此并没有那么不同，总有共同之处。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "对话双方围绕周六聚会的开始时间、食物、饮料和音乐逐一商量，讨论的是聚会筹备事宜，对应选项 C。",
+      "steps": [
+        "审题抓主旨：题目问双方主要谈论什么，需归纳对话主题。",
+        "听音定位首句：So what time do you think we should have the party on Saturday? 随后又商量食物、饮料和音乐。",
+        "归纳主题锁定答案：全篇都在安排周六聚会的时间与用品，属于聚会筹备，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话提到保罗提供电脑和音箱，未说这是为他的生日惊喜派对。",
+        "B": "偷换概念：对话谈的是周六聚会筹备，而非周末出游计划。",
+        "C": "正确：两人就周六聚会的时间、食物、饮料和音乐做准备。",
+        "D": "偷换概念：新超市只是买饮料的地点，并非对话主题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士认为自助式食物比让大家围桌用餐更随意，能让客人四处走动、彼此交谈，对应选项 B。",
+      "steps": [
+        "审题抓理由：题目问女士为何认为让客人自助取食是个好主意。",
+        "听音定位第七至九句：people can just help themselves 以及 It's better to let people walk around and talk to each other.",
+        "同义替换锁定答案：let people walk around and talk to each other 对应让客人自由走动交谈，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：女士的理由是让客人自由走动交谈，未提及减轻女主人负担。",
+        "B": "正确：自助形式让客人可以四处走动、自由交谈。",
+        "C": "无中生有：对话未提及自助能节省大量时间和人力。",
+        "D": "无中生有：对话未提到这样能少用桌椅。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "女士说听说那家新超市为吸引顾客提供大幅折扣，因此去那里采购饮料是个好主意，对应选项 A。",
+      "steps": [
+        "审题抓新超市信息：题目问女士如何评价那家新超市。",
+        "听音定位第十八句：I heard that the new supermarket offers some big discounts to attract customers.",
+        "原词复现锁定答案：offers some big discounts 与选项 A 的提供大幅折扣一致，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士听说新超市为吸引顾客提供大幅折扣。",
+        "B": "与原文相反：新超市在城镇另一头，离她家并不近。",
+        "C": "无中生有：对话未提及新超市更宽敞、人更少。",
+        "D": "偷换概念：他们打算买啤酒、葡萄酒和果汁，未说超市卖本地葡萄酒。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "男士建议请保罗带上他的电脑和音箱，这样聚会时就能播放音乐供大家欣赏，对应选项 D。",
+      "steps": [
+        "审题抓建议：题目问男士建议他们请保罗做什么。",
+        "听音定位第二十一句：Maybe we should ask Paul to bring his computer and speakers, so that we can play some music.",
+        "原词复现锁定答案：bring his computer and speakers 与选项 D 完全对应，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话未提及请保罗为聚会做一道菜。",
+        "B": "无中生有：对话未提及让保罗提前十分钟到。",
+        "C": "无中生有：对话未提及让保罗准备开场白。",
+        "D": "正确：男士建议请保罗带上电脑和音箱来播放音乐。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士说买的车不必每天使用，但认为周末有一辆车会非常方便，说明她买车是为周末出行便利，对应选项 D。",
+      "steps": [
+        "审题抓购车原因：题目问女士为什么想要一辆车，关注其用途。",
+        "听音定位第二句：I wouldn't need to use it every day, but I think it would be very convenient to have one for the weekends.",
+        "同义替换锁定答案：convenient to have one for the weekends 即周末出行方便，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她说不必每天用车，未说用于通勤上班。",
+        "B": "无中生有：对话未提及长途旅行。",
+        "C": "偷换概念：迈阿密是她过去住过、拥有过车的地方，并非现在买车用途。",
+        "D": "正确：她明确说周末有车会非常方便。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士说她听说德国车非常可靠，但她尚未决定具体车型，还在慢慢仔细挑选，对应选项 A。",
+      "steps": [
+        "审题抓德国车评价：题目问女士如何评价德国车。",
+        "听音定位第十一句：I've heard that German cars are very reliable, but I haven't decided on a specific model yet.",
+        "原词复现锁定答案：very reliable 与选项 A 的 reliable 完全一致，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士听说德国车非常可靠。",
+        "B": "偷换概念：她希望车小一点以便在城市驾驶，但未说德国车紧凑。",
+        "C": "无中生有：对话未提及德国车空间宽敞。",
+        "D": "偷换概念：易驾驶是她对车型的要求，并非她对德国车的评价。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男士提议把卖二手车朋友的电话给女士，让她向这位懂行的朋友咨询以作参考，对应选项 C。",
+      "steps": [
+        "审题抓建议：题目问男士建议女士做什么。",
+        "听音定位第十六、二十二句：I could give you his phone number if you want 以及 Speaking to an expert would be a good idea.",
+        "归纳建议锁定答案：男士提议女士打电话向懂车的朋友咨询，即寻求其建议，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：朋友卖二手车，但男士是建议咨询，并未直接建议她买二手车。",
+        "B": "无中生有：男士并未建议她相信自己的判断。",
+        "C": "正确：男士提议她打电话向懂车的朋友咨询。",
+        "D": "无中生有：对话未建议她多方比较后再决定。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "男士说他的朋友为人很好，绝不会施压或欺骗女士，表明这位朋友值得信任，对应选项 B。",
+      "steps": [
+        "审题抓朋友品性：题目问从对话能了解到男士朋友的什么特点。",
+        "听音定位第十九句：He's a good friend of mine, and he would never try to pressure you or cheat you.",
+        "同义替换锁定答案：never try to pressure you or cheat you 说明朋友值得信任，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：那位朋友卖的是二手车，不是新车。",
+        "B": "正确：男士保证朋友绝不会施压或欺骗，值得信任。",
+        "C": "偷换概念：朋友家已拥有这门生意，并非正在创业。",
+        "D": "无中生有：对话未说明他是成功的汽车经销商。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章说早期人们允许猪自由觅食，这也使许多猪从农场逃脱并在野外长期生存，对应选项 A。",
+      "steps": [
+        "审题抓早期猪的情况：题目问我们了解到北美早期猪的什么情况。",
+        "听音定位第三、四句：pigs were allowed to wander freely in search of food 以及 many pigs to escape from farms and live in the wild.",
+        "同义替换锁定答案：escape from farms and live in the wild 即许多猪逃出农场变野，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：早期放养使许多猪逃出农场、在野外生活。",
+        "B": "与原文相反：文章开篇即说猪并非北美原产。",
+        "C": "无中生有：文章未提及许多猪在野外觅食时被杀死。",
+        "D": "偷换概念：西班牙和俄罗斯探险者是引入猪的人，而非猎杀猪的人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章指出野猪携带数十种疾病，这些疾病对人类和农场动物都构成严重威胁，对应选项 D。",
+      "steps": [
+        "审题抓威胁人类的原因：题目问野猪为何对人类构成威胁。",
+        "听音定位第六句：They also harbor dozens of diseases that threaten both humans and farm animals.",
+        "同义替换锁定答案：harbor dozens of diseases 即携带大量疾病，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文章未提及野猪经常突然袭击人。",
+        "B": "偷换概念：破坏食物链针对其他野生动物，且非对人类的主要威胁。",
+        "C": "无中生有：文章未提及野猪造成严重环境污染。",
+        "D": "正确：野猪携带数十种威胁人类和农场动物的疾病。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "文章说岛上的鹰开始以本地狐狸为食，狐狸几乎被彻底消灭，即狐狸成了鹰的猎物，对应选项 C。",
+      "steps": [
+        "审题抓岛上狐狸：题目问文章如何描述美国某岛上的本地狐狸。",
+        "听音定位第十四、十五句：The eagles began breeding on the island, and also feeding on a species of native fox 以及 The foxes were almost wiped out completely.",
+        "同义替换锁定答案：feeding on a species of native fox 说明狐狸成为鹰的猎物，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：野猪成了鹰的食物，狐狸也被鹰捕食，并非与野猪和平共处。",
+        "B": "偷换概念：狐狸是被鹰捕食而几乎灭绝，并非食物完全耗尽。",
+        "C": "正确：岛上的鹰以本地狐狸为食，狐狸几乎被彻底消灭。",
+        "D": "与原文相反：文章说狐狸几乎被消灭，而非快速繁殖。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章说一对企业家计划建造并发射一艘飞船，在太空中携带并烘焙咖啡豆，对应选项 B。",
+      "steps": [
+        "审题抓计划：题目问这对企业家计划做什么，关注其具体设想。",
+        "听音定位首句：planning to build and launch a spacecraft that would carry and roast coffee beans in outer space.",
+        "同义替换锁定答案：roast coffee beans in outer space 与选项 B 完全对应，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：计划是在太空烘焙咖啡豆，而非在太空品尝咖啡。",
+        "B": "正确：这对企业家计划在太空烘焙咖啡豆。",
+        "C": "无中生有：文章未提及培育新的咖啡豆品种。",
+        "D": "偷换概念：加压罐用于在太空中烘焙咖啡豆，而非在地面冲泡咖啡。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "文章说在地球上烘焙咖啡豆时，豆子很容易碎裂，并在烘焙机中被慢慢烤焦，对应选项 A。",
+      "steps": [
+        "审题抓地球烘焙：题目问文章如何描述在地球上烘焙的咖啡豆。",
+        "听音定位第四句：on Earth, beans can easily break apart and get burned in the roaster.",
+        "同义替换锁定答案：get burned in the roaster 即容易在烘焙机中被烤焦，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：地球上的咖啡豆容易碎裂并在烘焙机中烤焦。",
+        "B": "偷换概念：在失重环境中豆子才漂浮在加热烤箱里。",
+        "C": "偷换概念：原文的 360 度指均匀受热，而非加热到 360 摄氏度。",
+        "D": "偷换概念：均匀受热是失重环境烘焙的特点，地球烘焙并非如此。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章说 2015 年两家意大利公司合作建造了类似飞船，那是首台为太空使用设计的咖啡机，对应选项 C。",
+      "steps": [
+        "审题抓 2015 年事件：题目问两家意大利公司在 2015 年做了什么。",
+        "听音定位末句：two Italian companies collaborated on the construction of a similar type of spacecraft, which was the first coffee machine designed for use in space.",
+        "同义替换锁定答案：the first coffee machine designed for use in space 即首台太空咖啡机，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文章说不清楚他们一杯咖啡会收多少钱，未提及高价。",
+        "B": "无中生有：公司在迪拜，但未说在那里设立分公司制造烘焙机。",
+        "C": "正确：两家意大利公司合作建造了首台太空咖啡机。",
+        "D": "与原文相反：他们建造了太空咖啡机，并未放弃在太空烘焙咖啡豆的尝试。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章说每年三月这个小镇人口激增，因为它位于一年一度的 Iditarod 越野赛途中，对应选项 B。",
+      "steps": [
+        "审题抓时间与原因：题目问为什么每年三月有很多人来到塔科特纳。",
+        "听音定位第三句：Each March, this tiny village swells up in numbers, because it is located in the middle of a race that takes place every year.",
+        "同义替换锁定答案：located in the middle of a race that takes place every year 即年度赛事经过此地，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文章未提及三月是最佳观光时节。",
+        "B": "正确：小镇位于每年举行的 Iditarod 越野赛途中。",
+        "C": "偷换概念：参赛者是在此休整，并非来清理赛道。",
+        "D": "偷换概念：村民称简为塔科特纳女王是绰号，并非每年选女王。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章说塔科特纳以美味的水果派闻名，参赛者会在这里享用到各式各样的派，对应选项 C。",
+      "steps": [
+        "审题抓特色：题目问塔科特纳以什么闻名。",
+        "听音定位第五句：Lucky for them, Takotna is famous for its delicious fruit pies.",
+        "原词复现锁定答案：famous for its delicious fruit pies 对应美味水果派，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：孩子们在帮忙中练就烘焙技能，但小镇闻名的是水果派。",
+        "B": "无中生有：文章未提及独特的冬季景色。",
+        "C": "正确：塔科特纳以美味的水果派闻名。",
+        "D": "偷换概念：派的口味多样，但闻名的是水果派这一特色，而非泛指食物种类多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章说整个村庄都来帮忙筹备这一年最大的活动，连孩子们也踊跃参与其中，对应选项 B。",
+      "steps": [
+        "审题抓参与者：题目问谁来帮忙筹备这一年一度的活动。",
+        "听音定位第七句：The whole village chips in to help, including the kids, who end up developing their baking skills at an early age.",
+        "同义替换锁定答案：The whole village chips in to help 即整个村庄都来帮忙，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：参赛者是来休整和吃派的客人，不是帮忙筹备的人。",
+        "B": "正确：整个村庄都出力帮忙，包括孩子们。",
+        "C": "无中生有：文章未提及简·牛顿和她的朋友来帮忙。",
+        "D": "偷换概念：简从爱达荷搬来，但并非爱达荷州的人前来帮忙。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章说简·牛顿的水果派吸引了参赛者注意，使村庄因此获得名声，即她帮助小镇出名，对应选项 D。",
+      "steps": [
+        "审题抓简·牛顿：题目问文章如何描述简·牛顿。",
+        "听音定位第十四、十五句：Jan moved from Idaho with her husband in 1972 and opened a restaurant 以及 Her rich and filling-fruit pies quickly got the racers' attention.",
+        "归纳影响锁定答案：她的水果派吸引参赛者，使村庄获得名声，说明她帮助小镇出名，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她在阿拉斯加的塔科特纳开餐馆，而非在爱达荷开。",
+        "B": "偷换概念：她 1972 年与丈夫从爱达荷搬来，并非 1972 年结婚。",
+        "C": "无中生有：她是搬来开餐馆的，文章未说她是来参加比赛的。",
+        "D": "正确：她的水果馅饼使村庄获得名声。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格处作伴随状语，需表示蚂蚁从地下巢穴爬上地面，crawling 与 into the sun's brutal rays 衔接自然，对应选项 C。",
+      "steps": [
+        "审题定位：空格所在句为 But for the Saharan silver ant, 26 from their underground nests，需填现在分词作伴随状语。",
+        "句意分析：蚂蚁从地下巢穴爬出，进入烈日之下再外出觅食，crawling 表示爬行，符合动作逻辑。",
+        "排除干扰：crawling 与 from their underground nests 搭配自然，其他动词均不能与之构成合适搭配，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格前为不定式 to，后接 for food，需填表示觅食的动词，hunt 与 for food 构成搭配，与语境吻合，对应选项 F。",
+      "steps": [
+        "审题定位：空格前为不定式 to，后接 for food，需填动词原形构成固定搭配。",
+        "搭配分析：hunt 与 for food 构成固定搭配，意为觅食，与前文蚂蚁外出觅食的目的吻合。",
+        "排除干扰：备选动词中只有 hunt 能与 for food 构成觅食之意，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰 heat，extreme heat 意为极端酷热，科学家在沙漠最热的一个月里追踪蚂蚁，故填 extreme，对应选项 E。",
+      "steps": [
+        "审题定位：空格修饰 heat，句子说科学家在沙漠中待了一个月，需填形容词。",
+        "语境分析：撒哈拉沙漠温度高达华氏 120 度，extreme heat 即极端酷热，符合语境。",
+        "排除干扰：moderate 意为温和的，与酷热语境相反，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格前有定冠词 the，后接 adapted，指上文反复出现的撒哈拉银蚁，species 意为物种，对应选项 K。",
+      "steps": [
+        "审题定位：空格前为定冠词 the，后接 adapted，需填名词作主语。",
+        "指代分析：上文反复提到撒哈拉银蚁，此处 the species 指这一物种，语义连贯。",
+        "排除干扰：specimens 意为标本，与适应高温的主语不符，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格位于情态动词 can 与动词 melt 之间，literally 意为确实地、毫不夸张地，强调高温能把鞋底熔化，对应选项 G。",
+      "steps": [
+        "审题定位：空格位于情态动词 can 与动词 melt 之间，需填副词修饰 melt。",
+        "语义分析：酷热能把鞋底熔化，literally 表示确实地、毫不夸张地，起强调作用。",
+        "排除干扰：consciously 意为有意识地，与高温熔化的语境无关，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格修饰 triangular hair，thick 意为浓密的，与后文毛发像棱镜般反射光线并保护蚂蚁相呼应，对应选项 M。",
+      "steps": [
+        "审题定位：空格修饰 triangular hair，与后文形成描述，需填形容词。",
+        "语义分析：thick, triangular hair 指浓密的三棱形毛发，像棱镜一样反射光线。",
+        "排除干扰：tiny 虽也可修饰毛发，但浓密更能解释其反光护体的作用，故选 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "句子说博士生用刀把毛发从蚂蚁身上取下，需填表示取下的动词，removed 与 from an ant 搭配，对应选项 J。",
+      "steps": [
+        "审题定位：空格作谓语，主语为博士生 Quentin Willot，后接 the hair from an ant。",
+        "语义分析：removed 与 the hair from an ant 搭配，意为把毛发从蚂蚁身上取下，符合实验操作。",
+        "排除干扰：removed 与 from 搭配表示移除，其他动词均不契合取毛发的语境，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格修饰 knife，tiny 意为很小的，用一把小刀取下蚂蚁的毛发合乎实验场景，对应选项 N。",
+      "steps": [
+        "审题定位：空格修饰 knife，需填形容词说明刀具的特征。",
+        "语义分析：用一把小刀取下蚂蚁的毛发，tiny 意为极小的，符合实验细节。",
+        "排除干扰：thick 已用于修饰毛发，且不能形容取毛发的刀，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格作表语说明蚂蚁降温方法的特点，需填表示独一无二的形容词，among animals 说明在动物中独树一帜，对应选项 O。",
+      "steps": [
+        "审题定位：空格作表语，说明蚂蚁降温方法在动物中的特点。",
+        "语义分析：among animals 意为在动物之中，此处需强调该方法独一无二，突出其罕见。",
+        "排除干扰：extreme 已用于形容高温，且与 among animals 搭配不当，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "介词 in 后接动名词，需填表示改造应用的词，companies are interested in 这些蚂蚁的方法，对应选项 A。",
+      "steps": [
+        "审题定位：介词 in 后接动名词，空格与 these ants' method 构成动宾关系。",
+        "语义分析：companies are interested in 后接动名词，指公司有意改造应用蚂蚁的方法。",
+        "排除干扰：adapting 与 for human use 呼应，表示改造后供人类使用，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "E 段指出高中第一年通常是人生各阶段中抑郁增幅最大的时期之一，与题干抑郁人数激增吻合，对应选项 E。",
+      "steps": [
+        "审题抓关键：题干核心为抑郁（depression）与高中第一年人数急剧增加。",
+        "定位 E 段首句：the first year of high school typically shows one of the greatest increases in depression of any year over the lifespan.",
+        "同义匹配：one of the greatest increases in depression 对应 sharp increase，故匹配 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "G 段指出身体对压力的反应并非仅由成绩决定，成绩下滑只对持固定思维的学生产生更大影响，对应选项 G。",
+      "steps": [
+        "审题抓关键：题干核心为学业表现不是压力反应的唯一决定因素。",
+        "定位 G 段第五句：the body's stress responses are not determined solely by one's grades.",
+        "同义匹配：not determined solely by one's grades 对应 not the only decisive factor，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "J 段说研究者希望进一步了解教师、家长或学校辅导员如何帮助学生正确看待持续的学业或社交困难，对应选项 J。",
+      "steps": [
+        "审题抓关键：题干核心为研究者希望进一步探究家长和学校如何通过改变思维模式帮助学生。",
+        "定位 J 段第四句：We also hope to learn how teachers, parents or school counselors can help students keep their ongoing academic or social difficulties in perspective.",
+        "同义匹配：hope to learn 对应 would like to explore further，teachers, parents or school counselors 对应家长与学校，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "C 段引用研究称，每多一名完成高中学业的学生，当地经济终身受益至少 50 万美元，对应选项 C。",
+      "steps": [
+        "审题抓关键：题干核心为每名高中毕业生为当地经济贡献至少 50 万美元。",
+        "定位 C 段第二句：the lifetime benefit to the local economy for a single additional student who completes high school is half a million dollars or more.",
+        "同义匹配：half a million dollars or more 对应 at least 500,000 dollars，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "H 段说研究者告诉学生，他们的社交地位，即是否被欺凌、排斥或冷落，能够随时间改变，对应选项 H。",
+      "steps": [
+        "审题抓关键：题干核心为学生被告知校内社交地位并非不可改变。",
+        "定位 H 段第二句：we taught them that their social standing—that is, whether they are bullied or excluded or left out—can change over time.",
+        "同义匹配：原文的 can change over time 与题干 not unchangeable 意思一致，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "E 段引用世卫组织报告称，就治疗总成本与生产力损失而言，抑郁症在全球造成的疾病负担最重，对应选项 E。",
+      "steps": [
+        "审题抓关键：题干核心为抑郁症在全球造成巨大经济损失。",
+        "定位 E 段第四句：depression has the greatest burden of disease worldwide, in terms of the total cost of treatment and the loss of productivity.",
+        "同义匹配：total cost of treatment and the loss of productivity 对应 enormous economic losses，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "D 段引用研究称，九年级学生中 50% 的友谊隔一个月就会变化，显示友谊极不稳定，对应选项 D。",
+      "steps": [
+        "审题抓关键：题干核心为九年级学生的友谊很不稳定。",
+        "定位 D 段第四句：50 percent of friendships among ninth graders changed from one month to the next, signaling striking instability in friendships.",
+        "同义匹配：striking instability in friendships 对应 far from stable，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "A 段指出近三分之二的学生会经历成绩急剧下滑的九年级冲击，即超过半数学生如此，对应选项 A。",
+      "steps": [
+        "审题抓关键：题干核心为超过半数学生进入九年级后成绩急剧下滑。",
+        "定位 A 段第四句：nearly two-thirds of students will experience the ninth-grade shock, which refers to a dramatic drop in a student's academic performance.",
+        "同义匹配：nearly two-thirds 即超过半数，dramatic drop 对应 declining sharply，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "I 段实验显示，被告知人是可以改变的学生对压力反应更好，说明学生能被教会以更积极的方式应对压力，对应选项 I。",
+      "steps": [
+        "审题抓关键：题干核心为实验发现学生可被教会以更积极方式应对压力。",
+        "定位 I 段第四句：when students were taught that people can change, they had better responses to stress.",
+        "同义匹配：had better responses to stress 对应 respond to stress in a more positive way，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "F 段指出既然九年级经历如此重要，就值得探索如何应对高中过渡期的学业、社交和情感挑战，对应选项 F。",
+      "steps": [
+        "审题抓关键：题干核心为探究应对高一新生挑战的方法有益。",
+        "定位 F 段首句：it pays to explore what can be done to meet the academic, social and emotional challenges of the transition to high school.",
+        "同义匹配：it pays to explore 对应 it is beneficial to explore，meet the academic, social and emotional challenges 对应 cope with the challenges，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章开篇说教师希望帮助学生为成功的未来做好准备，即帮助学生获得未来成功所需技能，对应选项 C。",
+      "steps": [
+        "审题抓对象：题目问作者如何描述教育工作者，关注首段。",
+        "定位首段第二句：Teachers want to prepare students for a successful future.",
+        "同义替换锁定答案：prepare students for a successful future 对应帮助学生获得未来成功所需技能，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文中说的是科技公司与教育者合作，未提及教育者向公司寻求建议。",
+        "B": "无中生有：文章未说教育者已成功为企业培养劳动力。",
+        "C": "正确：教师希望帮助学生为成功的未来做好准备。",
+        "D": "偷换概念：合作对象是科技公司，但目的是带回传统游戏，而非提高教学效率。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第二段指出 STEM 技能与传统动手创造性活动结合时效果更好，即教育者应把两者融合，对应选项 A。",
+      "steps": [
+        "审题抓途径：题目问教育者如何更好地培养学生的 STEM 技能。",
+        "定位第二段首句：STEM skills are enhanced and more relevant when combined with traditional, hands-on creative activities.",
+        "同义替换锁定答案：combined with traditional, hands-on creative activities 对应与传统动手活动融合，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文主张把 STEM 技能与传统动手创造性活动结合。",
+        "B": "无中生有：文章未提及邀请商界领袖设计课程。",
+        "C": "偷换概念：文章强调的是创造力与动手活动，并非批判性思维。",
+        "D": "偷换概念：文章说游戏可能是答案，但未说是学习的最佳方式。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章说想象力、发现问题与解决问题等能力是孩子们鼓捣小玩意时获得的，即通过动手玩耍自行解决问题，对应选项 B。",
+      "steps": [
+        "审题抓方式：题目问孩子如何获得 21 世纪所需技能。",
+        "定位第三段：These are skills acquired when kids tinker. 前文列举想象力、解决问题、团队合作等能力。",
+        "同义替换锁定答案：acquired when kids tinker 即通过鼓捣小玩意、动手探索获得，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：文章说最重要的 21 世纪技能与具体技术无关。",
+        "B": "正确：孩子们在鼓捣小玩意、动手探索中习得这些能力。",
+        "C": "偷换概念：文章强调技能与高科技产品无关，而非熟悉高科技装置。",
+        "D": "偷换概念：这些技能并非通过团队合作掌握基本原理而来，团队合作只是列举能力之一。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第四段说搭积木这类动手游戏能帮助孩子发现并掌握数学和几何的关键原理，即应鼓励他们动手制作，对应选项 C。",
+      "steps": [
+        "审题抓方法：题目问我们怎样帮助孩子学习数学和几何基础。",
+        "定位第四段第三句：This type of play—especially with building blocks—helps children discover and develop key principles in math and geometry.",
+        "同义替换锁定答案：building blocks 等动手建造活动对应鼓励孩子用手制作，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文章未提及尽早激发兴趣。",
+        "B": "偷换概念：文章强调的是搭积木等动手建造活动，而非多陪孩子玩游戏。",
+        "C": "正确：搭积木等动手制作能帮助孩子掌握数学和几何原理。",
+        "D": "偷换概念：文章说的是自由玩耍和搭积木，未提及随意摆弄计算器。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "第五段建议资源匮乏的学校和社区利用手边任何材料鼓捣制作，以此培养孩子重要的创造者技能，对应选项 B。",
+      "steps": [
+        "审题抓对象：题目问作者建议资源匮乏的学校和社区做什么。",
+        "定位第五段第三、四句：This is especially important for under-resourced schools and communities 以及 Taking whatever materials are handy and tinkering with them is a simple way.",
+        "同义替换锁定答案：taking whatever materials are handy 对应利用现有资源培养创造技能，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章强调培养创造者技能，并非为迎合未来市场需求训练学生。",
+        "B": "正确：利用手边现有材料动手制作，即可培养孩子的创造性技能。",
+        "C": "无中生有：文章未建议用有挑战性的任务来培养创造力。",
+        "D": "无中生有：文章未建议与公司合作改善教学设施。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章首句说从事信息技术工作并不是作者羡慕的职业，表明这份工作对他没有吸引力，对应选项 B。",
+      "steps": [
+        "审题抓态度：题目问作者如何看待从事 IT 工作。",
+        "定位首段首句：Being an information technology, or IT, worker is not a job I envy.",
+        "同义替换锁定答案：not a job I envy 即这份工作不令他羡慕，对应不吸引他，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者明确说 IT 工作不是他羡慕的职业。",
+        "B": "正确：作者开篇即说 IT 工作并非他羡慕的职业。",
+        "C": "无中生有：文章未提及 IT 工作薪酬丰厚。",
+        "D": "偷换概念：作者是不羡慕这份工作，并非说它不符合自己的能力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "文章引用调查称，工作依赖 IT 支持的员工把 IT 视为工作不满的主要来源，说明许多人为此深感沮丧，对应选项 C。",
+      "steps": [
+        "审题抓调查结论：题目问近期调查关于依赖 IT 支持的员工有何发现。",
+        "定位第二段首句：employees who have a job reliant on IT support consider IT a major source of job dissatisfaction.",
+        "同义替换锁定答案：a major source of job dissatisfaction 对应许多员工对 IT 深感沮丧，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：文章说 IT 故障会使员工生产力下降，而非提升。",
+        "B": "与原文相反：文章说故障时质量控制可能荡然无存。",
+        "C": "正确：依赖 IT 的员工把 IT 视为工作不满的主要来源。",
+        "D": "偷换概念：文章强调依赖 IT 带来的困扰，并非说明依赖程度高。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第三段说当 IT 正常运行、好用的机器替员工分担枯燥重复的工作时，员工自信心会增强，对应选项 D。",
+      "steps": [
+        "审题抓正常运行的情形：题目问 IT 正常运行时会发生什么。",
+        "定位第三段第三、四句：employee self-confidence swells 以及 well-functioning machines relieve them of dull tasks.",
+        "同义替换锁定答案：employee self-confidence swells 对应员工对工作更有信心，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章说机器分担枯燥任务，未提及工作效率大幅提升。",
+        "B": "偷换概念：文章说自信心增强，并非变得更依赖机器。",
+        "C": "与原文相反：文章说机器只是替员工分担枯燥重复的任务，并非这类任务不复存在。",
+        "D": "正确：IT 正常运行时员工的自信心会增强。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章指出问题出在企业领导推行 IT 项目时很少考虑这些变化对最终用户的影响，故实施前应考虑对员工的影响，对应选项 D。",
+      "steps": [
+        "审题抓实施前的要求：题目问企业领导在实施新的 IT 项目前应做什么。",
+        "定位第三段末句：This occurs when business leaders implement IT initiatives with little consideration of how those changes will impact the end user.",
+        "正话反说锁定答案：with little consideration of how those changes will impact the end user 说明实施前应考虑员工，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调考虑最终用户即员工的影响，并非顾客的各种期望。",
+        "B": "偷换概念：承诺的效率是项目失败中被打破的，并非要列出的清单。",
+        "C": "无中生有：文章未提及评估培训员工的成本上涨。",
+        "D": "正确：领导实施 IT 项目前应考虑对最终用户即员工的影响。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章结尾建议企业搭建 IT 基础设施时应使其配合员工的工作，而非让员工调整工作去适应 IT 局限，对应选项 A。",
+      "steps": [
+        "审题抓改进途径：题目问企业如何改善员工使用 IT 的体验。",
+        "定位末段：businesses need to set up their IT infrastructure so that it is designed to fit in with their employees' work.",
+        "同义替换锁定答案：designed to fit in with their employees' work 对应设计符合员工需求的系统，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：企业应让 IT 系统设计配合员工的工作需求。",
+        "B": "无中生有：文章说关注员工使用 IT 时的心理体验，并非保证心理健康。",
+        "C": "与原文相反：文章明确反对让员工调整工作去适应 IT 系统。",
+        "D": "无中生有：文章未提及提供定期在职培训。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

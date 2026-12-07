@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2020-12-3",
+  "contentHash": "1a2de93e66b4f908",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "任何扰乱世界工厂的因素都非同小可，此处需填表示要紧、有重大影响的动词，故为 matters，对应选项 K。",
+      "steps": [
+        "审题定位：空白位于 So, any disruption to the world's factories 之后，处于谓语位置，需填不及物动词。",
+        "语境判断：前文说制造业决定城市与帝国的兴衰，可见扰乱工厂后果十分重大。",
+        "词义匹配：matters 意为要紧、关系重大，与 any disruption 作主语搭配通顺。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "工厂装上新传感器与新电脑，是为了更快、更灵活、更高效，此处修饰 quicker 的形容词应为 flexible，对应选项 G。",
+      "steps": [
+        "审题定位：空白处于 quicker, more ___, and more efficient 的并列形容词结构中。",
+        "原文线索：工厂被数字化，装上新传感器和电脑，以提升速度、灵活性与效率。",
+        "词义匹配：flexible 意为灵活的，与 quicker、more efficient 并列最合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "3D 打印机长期以来许诺一个能随时随地按电脑设计制造物品的世界，此处需过去分词 promised，对应选项 M。",
+      "steps": [
+        "审题定位：have long ___ a world where... 需要过去分词，与 have 构成现在完成时。",
+        "原文线索：3D 打印机让人憧憬可按电脑化设计在任何地方制造任何物品。",
+        "词义匹配：promised 意为许诺、使人期待，与 a world where you can make anything 搭配自然。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "这一愿景正越来越接近现实，closer to reality 表示逐步向现实靠近，故此处填现在分词 moving，对应选项 L。",
+      "steps": [
+        "审题定位：That vision is ___ closer to reality，需要现在分词与 is 构成进行时。",
+        "原文线索：前文讲 3D 打印所能带来的图景，此句说这一图景正日益成真。",
+        "词义匹配：moving closer 表示逐步靠近，与 closer to reality 搭配最贴切。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "人类将从许多肮脏、重复又危险的工作中脱身，be spared 表示得以免除，故此处填 spared，对应选项 O。",
+      "steps": [
+        "审题定位：Humans will be ___ many of the dirty, repetitive, and dangerous jobs，需过去分词。",
+        "原文线索：机器人正挣脱牢笼学习新技能，接手这些又脏又累又危险的活。",
+        "词义匹配：be spared 表示被免除、免于从事，与 many of the dirty, repetitive, and dangerous jobs 的语境相符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "这些脏活累活长期以来一直是工厂生活的一个特征，feature 意为特征、特色，故此处填 feature，对应选项 F。",
+      "steps": [
+        "审题定位：a ___ of factory life，前面有冠词 a，需填可数名词单数。",
+        "原文线索：这些肮脏、重复、危险的工作长期存在于工厂生活之中。",
+        "词义匹配：feature 意为特征、特色，与 of factory life 搭配自然。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "效率提高不可避免地意味着更少的人也能完成同样的工作，此处需副词 inevitably 修饰谓语，对应选项 H。",
+      "steps": [
+        "审题定位：Greater efficiency ___ means fewer people can do the same work，空白修饰谓语 means。",
+        "原文线索：效率提升与所需人手减少之间存在直接的因果联系。",
+        "词义匹配：inevitably 意为不可避免地，作副词修饰 means 最贴切。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "发达国家工厂主担心缺少熟练工人，于是把自动化与机器人视为解决办法，故此处填 automation，对应选项 A。",
+      "steps": [
+        "审题定位：see ___ and robots as a solution，空白与 robots 并列，需填名词。",
+        "原文线索：工厂老板担心熟练工人不足，把这一手段与机器人当作解决方案。",
+        "词义匹配：automation 意为自动化，与 robots 并列且对应人手短缺的语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "经济学家认为制造业的快速变革是让世界变得更美好的绝佳机会，此处需形容词 fantastic，对应选项 D。",
+      "steps": [
+        "审题定位：a ___ opportunity to make the world a better place，需要形容词修饰 opportunity。",
+        "原文线索：Helena Leurent 称制造业的快速变革是让世界更好的机会。",
+        "词义匹配：fantastic 意为极好的、了不起的，修饰 opportunity 表达强烈肯定。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "她认为这是一个以不同方式塑造整个制造业体系的机会，shape 意为塑造，故此处填 shape，对应选项 N。",
+      "steps": [
+        "审题定位：an opportunity to ___ that system differently，to 后需动词原形。",
+        "原文线索：她认为可以按不同方式改造制造业体系，并产生重大意义。",
+        "词义匹配：shape 意为塑造，与 that system differently 搭配自然。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "F 段说城市孩子中午回家吃饭，无需携带午餐容器，与题干所称城市学童不需要午餐盒一致，对应选项 F。",
+      "steps": [
+        "审题关键词：not necessary、school kids in cities。",
+        "原文定位：F 段 City kids, on the other hand, went home for lunch and came back.",
+        "同义替换：城市孩子回家吃午饭，不必带饭，故午餐容器对城市学童并非必需。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "J 段指出午餐盒把电视节目带到学校，是极佳的营销工具，印证用电视角色做营销行之有效，对应选项 J。",
+      "steps": [
+        "审题关键词：TV characters、effective marketing strategy。",
+        "原文定位：J 段 It was a great marketing tool because kids were taking that TV show to school with them.",
+        "同义替换：great marketing tool 对应 effective marketing strategy，电视角色带来营销成功。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "O 段说明更小更软的容器流行起来，部分原因是它们能正好放进背包，与题干信息一致，对应选项 O。",
+      "steps": [
+        "审题关键词：smaller lunch boxes、fit easily into backpacks。",
+        "原文定位：O 段 why smaller and softer containers have taken off—they fit into backpacks.",
+        "同义替换：they fit into backpacks 对应 fit easily into backpacks，smaller and softer 对应 smaller。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "C 段指出过去一个世纪学校发生了变化，午餐容器也随之演变，与题干所述午餐盒随学校转变而演变一致，对应选项 C。",
+      "steps": [
+        "审题关键词：evolved、transformation of schools。",
+        "原文定位：C 段 As schools have changed in the past century, the midday meal container has evolved right along with them.",
+        "同义替换：schools have changed 对应 transformation of schools，evolved right along with 对应 evolved along with。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "H 段提到 1950 年阿拉丁公司生产的方形金属餐盒开始出现在学童手中，正是二十世纪五十年代初，对应选项 H。",
+      "steps": [
+        "审题关键词：beginning of the nineteen fifties、metal meal containers、school kids。",
+        "原文定位：H 段 everything changed in the year of 1950，且 some had started to show up in the hands of school kids。",
+        "同义替换：1950 年即五十年代初，金属餐盒开始被学童使用。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "L 段说孩子们每年都央求换一个新午餐盒，以跟上最新角色潮流，与题干所述孩子追求时髦一致，对应选项 L。",
+      "steps": [
+        "审题关键词：eager to get a new lunch box、every year、stay in fashion。",
+        "原文定位：L 段 Kids would beg for a new lunch box every year to keep up with the newest characters.",
+        "同义替换：beg for 对应 eager to get，keep up with the newest characters 对应 stay in fashion。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "D 段提到乡下孩子要步行数英里去上学，与题干所说农村孩子过去长途跋涉上学一致，对应选项 D。",
+      "steps": [
+        "审题关键词：rural kids、walk a long way、old days。",
+        "原文定位：D 段 kids would travel miles to school in the countryside (often on foot).",
+        "同义替换：travel miles 对应 walk a long way，in the countryside 对应 rural。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "A 段作者称自己的午餐盒是最早的珍贵所有物之一，是向幼儿园同学自豪宣示的标志，对应选项 A。",
+      "steps": [
+        "审题关键词：author、proud、childhood。",
+        "原文定位：A 段 My lunch box was one of my first prized possessions, a proud statement to everyone in my kindergarten.",
+        "同义替换：prized possessions 与 a proud statement 对应 proud，kindergarten 对应 childhood。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "M 段认为塑料取代金属的最可能原因是塑料变得更便宜，正是题干所说的价格更低，对应选项 M。",
+      "steps": [
+        "审题关键词：most probable reason、plastic lunch boxes、less expensive。",
+        "原文定位：M 段 The first—and most likely—is that plastic had simply become cheaper.",
+        "同义替换：most likely 对应 most probable，become cheaper 对应 less expensive。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "I 段说金属餐盒十分耐用、可用多年，这对消费者是好事，却不利于制造商，对应选项 I。",
+      "steps": [
+        "审题关键词：durability、benefited consumers。",
+        "原文定位：I 段 But these containers were really durable, lasting years on end. That was great for the consumer, not so much for the manufacturer.",
+        "同义替换：durable 与 lasting years on end 对应 durability，great for the consumer 对应 benefited consumers。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章指出电池改进与价格下降为电动自行车注入新活力并推动其普及，说明其流行始于电池改良，对应选项 C。",
+      "steps": [
+        "审题关键词：What do we learn from the passage about ebikes，整体理解题，需概括全文关于电动自行车的关键信息。",
+        "原文定位：The industry is benefiting from improved batteries as suppliers over the years developed technology for laptops, smartphones and electric cars.",
+        "同义替换：improved batteries 及后文电池降价对应 C 项 improved batteries，说明流行始于电池改良。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说健康与乐趣吸引骑行者，并未比较二者与成本的高下。",
+        "B": "无中生有：原文只说电动车最早出现于 90 年代，未提美国公众何时关注。",
+        "C": "正确：电池改进与降价让电动车重获生机，说明其流行始于电池改良。",
+        "D": "无中生有：全文没有提到环保意识是电动自行车广泛使用的原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "2004 年电动自行车所用电池价格下跌，直接刺激了欧洲销量，正是世纪初销量增长的原因，对应选项 B。",
+      "steps": [
+        "审题关键词：boost in ebike sales in Europe、beginning of the century。",
+        "原文定位：In 2004, the price of batteries used on ebikes fell, spurring European sales.",
+        "同义替换：price fell 对应 falling prices，spurring European sales 对应 boost in ebike sales in Europe。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：销量上升源于电池技术进步与降价，而非整车制造工艺更新。",
+        "B": "正确：2004 年电动自行车电池价格下跌，直接带动欧洲销量上升。",
+        "C": "无中生有：原文未提及短途出行时尚的变化影响欧洲销量。",
+        "D": "偷换概念：原文说电池技术借力电动汽车产业，并非电动汽车制造成本上升。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "Ryan Rzepecki 称这是从普通踏板车转向电动车的长期转变的开端，预示电动自行车销量将继续增长，对应选项 B。",
+      "steps": [
+        "审题关键词：prospect、Ryan Rzepecki，问他对行业前景的判断。",
+        "原文定位：This is the beginning of a long-term shift away from regular pedal to electric bikes, said Jump Bikes CEO Ryan Rzepecki.",
+        "同义替换：a long-term shift away from regular pedal to electric bikes 预示市场将持续扩大、销量增长。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：他并未谈到将加大对自行车电池研发的投入。",
+        "B": "正确：他说这是转向电动车的长期转变的开端，意味着销量将持续增长。",
+        "C": "偷换概念：他谈的是骑行方式转向电动车，并未说行业将靠共享业务盈利。",
+        "D": "无中生有：他没有说自行车会改变人们的日常生活，只强调骑行带来的愉悦。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "Cocalis 发现美国自行车店不愿进电动自行车，部分零售商甚至威胁要弃售该品牌，这正是他迟迟未开发的原因，对应选项 A。",
+      "steps": [
+        "审题关键词：prevented、developing ebikes sooner、Chris Cocalis。",
+        "原文定位：U.S. bike shops weren't interested in stocking ebikes，且 Some retailers warned Cocalis that they'd drop the brand。",
+        "同义替换：interested in stocking ebikes 与 drop the brand 对应 retailers' refusal to deal in ebikes。"
+      ],
+      "optionNotes": {
+        "A": "正确：美国车店不愿进电动自行车，零售商还威胁要弃售该品牌。",
+        "B": "无中生有：原文没有提到传统自行车利润丰厚令他迟迟不开发电动车。",
+        "C": "无中生有：文中未提及用户担心骑行电动自行车的安全风险。",
+        "D": "偷换概念：他公司确实卖高端山地车，但这不是他推迟开发电动车的原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "Cocalis 希望吸引不愿吃苦的一代人，让他们享受骑行而免受爬坡之苦，故认为存在更大机会，对应选项 D。",
+      "steps": [
+        "审题关键词：greater opportunity、Chris Cocalis、believe。",
+        "原文定位：There's tremendous opportunity to get a generation of people for whom suffering isn't their thing。",
+        "同义替换：suffering isn't their thing 与 get the enjoyable part of cycling 对应年轻人追求舒适骑行。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：他并未提到电动车价格进一步下降会带来更大销售机会。",
+        "B": "偷换概念：他强调的是舒适与愉悦，而非公众健康意识的提高。",
+        "C": "与原文相反：原文说骑行者想避开爬坡之苦，而非对爬山兴趣增加。",
+        "D": "正确：他希望吸引不愿吃苦的一代，让他们享受骑行而无爬坡之苦。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章说政治策略家借用全球变暖与气候变化这两个词来影响公众舆论，与题干所问原因一致，对应选项 A。",
+      "steps": [
+        "审题关键词：politicians、use the two terms、why。",
+        "原文定位：Later, political strategists adopted the terms to influence public opinion.",
+        "同义替换：influence public opinion 对应 sway public opinion of the impact of human activities。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说政治策略家借用这两个词来影响公众舆论。",
+        "B": "张冠李戴：准确描述人类活动后果是科学家的目的，不是政治家的。",
+        "C": "无中生有：原文未提及政客使用这两个词是为了赢得更多选票。",
+        "D": "与原文相反：政客意在让公众怀疑气候影响，而非保证现有产业安全。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "国家科学院报告用气候变化更宽泛地指称气温上升带来的众多影响，涵盖的现象更多，对应选项 C。",
+      "steps": [
+        "审题关键词：National Academy of Sciences report、climate change differs from global warming。",
+        "原文定位：while climate change more broadly referred to the numerous effects of this increase。",
+        "同义替换：more broadly referred to the numerous effects 对应 covers more phenomena。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说气候变化一词涵盖更广，并非听起来更含糊。",
+        "B": "无中生有：该报告并未比较两个术语哪个看起来更科学。",
+        "C": "正确：气候变化更宽泛地指称气温上升带来的众多影响，涵盖现象更多。",
+        "D": "张冠李戴：更准确反映现实是后文 NASA 选用气候变化的理由。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文中指出用词在制造公众怀疑中起关键作用，例如刻意选用听起来不那么吓人的说法，对应选项 D。",
+      "steps": [
+        "审题关键词：industrialists、mislead Americans、resort to。",
+        "原文定位：Word use played a critical role in developing that doubt，且 Luntz 建议用 climate change 因其 sounded less scary。",
+        "同义替换：word use 与刻意选用较不吓人的说法对应 deliberate choice of words。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文中未提及工业家编造调查结果来误导美国公众。",
+        "B": "无中生有：原文没有说他们伪造研究结论以制造公众怀疑。",
+        "C": "无中生有：文中未提到他们雇用气候专家来散布不实说法。",
+        "D": "正确：用词在制造怀疑中起关键作用，包括刻意选用不那么吓人的说法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "NASA 选用气候变化一词，是因为它更准确地反映温室气体给地球带来的广泛变化，对应选项 B。",
+      "steps": [
+        "审题关键词：NASA、choose the term climate change、why。",
+        "原文定位：NASA used the term climate change because it more accurately reflects the wide range of changes。",
+        "同义替换：more accurately reflects 对应 for greater precision。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及 NASA 选用该词是为了争取更多研究经费。",
+        "B": "正确：NASA 认为该词能更准确地反映温室气体造成的广泛变化。",
+        "C": "与原文相反：政治需要是政客与工业家的动机，NASA 并未如此考虑。",
+        "D": "无中生有：NASA 没有表示改用该词是为了避免科学争论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者结尾指出，无论怎么称呼，人类行为正在使地球变暖并将带来严重后果，对应选项 C。",
+      "steps": [
+        "审题关键词：author's final conclusion，需看文章结尾的总结句。",
+        "原文定位：human behavior is warming the planet, with grave consequences ahead。",
+        "同义替换：human behavior is warming the planet 对应人类活动对地球有严重影响。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者认为无论怎么称呼，人类行为都在使地球变暖，未判定哪个词更准确。",
+        "B": "偷换概念：作者强调的是人类行为后果严重，而非术语准确性在科学中的重要性。",
+        "C": "正确：结尾指出人类行为正在使地球变暖，并将带来严重后果。",
+        "D": "偷换概念：文章虽谈及政治干预，但结论落在人类活动对地球的严重影响上。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
