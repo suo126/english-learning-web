@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2023-06-3",
+  "contentHash": "8b03b1fdde0d2cde",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格修饰 walk，指抑郁症患者每天散步的改善程度与服药者相当，daily 意为每天的，对应选项 G。",
+      "steps": [
+        "审题关键词：took a ___ walk，需形容词修饰 walk，表示散步的频率。",
+        "原文定位句：depression sufferers who took a（26）walk，说明研究对象是走路的抑郁症患者。",
+        "语义判断：daily walk 指每天散步，与后文同服药者改善相当的研究结论吻合，对应选项 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格作 improvement in their 的中心词，指抑郁症状的改善，symptoms 意为症状，与服药者形成对比，对应选项 N。",
+      "steps": [
+        "审题关键词：improvement in their ___，需名词，指抑郁相关表现。",
+        "原文定位句：showed just as much improvement in their（27）as people taking medicine，说明比较的是症状改善。",
+        "语义判断：symptoms 意为症状，their symptoms 指抑郁症状，与 medicine 的对比语义一致，对应选项 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "be ___ as depressed 为被动结构，classified as 意为被归类为，指参与者不再被归为抑郁，对应选项 D。",
+      "steps": [
+        "审题关键词：could no longer even be ___ as depressed，需过去分词与 as 搭配。",
+        "原文定位句：60-70 percent of the participants in the study could no longer even be，说明比例很高。",
+        "搭配判断：classified 与 as 搭配，意为被归类为，符合六到七成参与者不再属于抑郁的句意，对应选项 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "定语从句 problems that ___ with it 缺谓语，come with 意为伴随而来，指骨质疏松带来的问题，对应选项 F。",
+      "steps": [
+        "审题关键词：all the problems that ___ with it，从句缺谓语，需与 with 搭配。",
+        "原文定位句：People with stronger bones avoid osteoporosis，后接 all the problems that ___ with it。",
+        "搭配判断：come 与 with 搭配，意为随之而来，指伴随骨质疏松而来的问题，对应选项 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格修饰 use it or lose it 这一说法，definitely 意为确实、无疑，强调骨骼不用则废，对应选项 H。",
+      "steps": [
+        "审题关键词：it's ___ use it or lose it，缺副词修饰整个说法。",
+        "原文定位句：To keep your bones strong you have to keep exercising，说明必须持续锻炼。",
+        "语义判断：definitely 意为确实、毫无疑问，加强 use it or lose it 的语气，对应选项 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "与 walked regularly 形成对照，空格修饰 friends，inactive 意为不活跃的，指少活动的朋友，对应选项 K。",
+      "steps": [
+        "审题关键词：than their ___ friends，需形容词，与 walked regularly 形成对比。",
+        "原文定位句：The researchers found that adults who walked regularly had better bone density，说明常走者骨密度更高。",
+        "对比判断：inactive 意为不活跃的，与 regularly 走动的成年人对比，指少活动的朋友，对应选项 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "for 后需动名词，clearing 与 your head 搭配意为清醒头脑，与 blowing off some steam 并列，对应选项 E。",
+      "steps": [
+        "审题关键词：Taking a walk can be great for ___ your head，for 后需动名词。",
+        "原文定位句：Taking a walk can be great for，后面接 clearing 与 blowing off some steam 两种方式。",
+        "语义判断：clearing 与 your head 搭配，意为清醒头脑、理清思路，与 blowing off some steam 并列，对应选项 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "opportunity to ___ with friends and family，需与 with 搭配的动词，bond with 意为建立亲密关系，对应选项 C。",
+      "steps": [
+        "审题关键词：a great opportunity to ___ with friends and family，需与 with 搭配的动词。",
+        "原文定位句：It also provides a great opportunity to，后接与亲友相处的活动。",
+        "搭配判断：bond with 意为与……建立感情纽带，与朋友家人相处的语境一致，对应选项 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "other ___ at home 与 electronics 并列，distractions 意为让人分心的事物，指家中电子设备等干扰，对应选项 I。",
+      "steps": [
+        "审题关键词：far away from electronics and other ___ at home，需复数名词与 electronics 并列。",
+        "原文定位句：far away from electronics and other，说明空格与电子设备同类。",
+        "语义判断：distractions 意为分心之物，与 electronics 同属家中干扰，对应选项 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "see you 后接动名词与 benefits 搭配，reap 意为收获，即收获散步的好处，对应选项 M。",
+      "steps": [
+        "审题关键词：when they see you ___ the benefits of walking，该结构后需动名词。",
+        "原文定位句：the benefits of walking, they'll be encouraged to walk more, too，说明看见你受益会带动他人。",
+        "搭配判断：reap 与 benefits 搭配，意为收获益处，符合看见某人做某事的结构，对应选项 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "F 段说舞狮者走遍唐人街挨家挨户为商家带来来年好运，与题干 door to door 和 New Year wishes 对应，对应选项 F。",
+      "steps": [
+        "审题关键词：perform from door to door、bring New Year wishes to business people。",
+        "原文定位句：Today, the dancers travel across Chinatown going from business to business，说明逐户表演。",
+        "同义替换：from business to business 对应 door to door，bring good luck for the coming year 对应 New Year wishes，故匹配 F 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "C 段说俱乐部同时是青少年的娱乐中心与安全庇护所，并备有电子游戏，对应娱乐且安全的场所，对应选项 C。",
+      "steps": [
+        "审题关键词：also serves as a place for entertainment、youngsters can enjoy themselves safely。",
+        "原文定位句：But the club also acts as a recreation center and safe haven，说明其娱乐与庇护功能。",
+        "同义替换：recreation center 对应 place for entertainment，safe haven 对应 enjoy themselves safely，故匹配 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "J 段说成为合格舞狮者需要有想象力，a sense of imagination 对应题干的 imagination，对应选项 J。",
+      "steps": [
+        "审题关键词：need to have a little imagination、perform well。",
+        "原文定位句：But what makes you a competent lion dancer is that there's a sense of imagination involved，说明想象力是胜任的关键。",
+        "同义替换：competent 对应 perform well，a sense of imagination 对应 a little imagination，故匹配 J 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "E 段说关于舞狮起源的说法各不相同，Stories vary 对应 different versions，came to be 对应 origin，对应选项 E。",
+      "steps": [
+        "审题关键词：different versions about the origin of the lion dance。",
+        "原文定位句：Stories vary about how lion dancing came to be，说明起源传说版本多样。",
+        "同义替换：stories vary 对应 different versions，how lion dancing came to be 对应 origin，故匹配 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "B 段说青少年约占舞狮团成员的一半，about half 对应题干的 50%，故匹配 B 段，对应选项 B。",
+      "steps": [
+        "审题关键词：Some 50% of the members、are teenagers。",
+        "原文定位句：Teenagers comprise about half of the group，直接说明青少年占比。",
+        "同义替换：teenagers 对应 members 中的青少年，about half 对应 50%，故匹配 B 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "L 段引述 Le 的话说重视自己的文化传统并为此深感自豪，pride 对应 proud，对应选项 L。",
+      "steps": [
+        "审题关键词：feels proud of、his cultural tradition。",
+        "原文定位句：I value my culture and tradition，以及 I have a lot of pride in that，说明其自豪感。",
+        "同义替换：have a lot of pride 对应 feels proud，culture and tradition 与题干一致，故匹配 L 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "G 段说一人控制狮头、另一人在布身下配合，与题干两人分工协调的描述一致，对应选项 G。",
+      "steps": [
+        "审题关键词：Two dancers coordinate、one manipulating the lion's head、the other its body。",
+        "原文定位句：As one person controls the head, a second follows under a train of fabric representing the body，说明两人分工。",
+        "同义替换：one person controls the head 对应 one manipulating the lion's head，a second follows under a train of fabric representing the body 对应 the other its body，故匹配 G 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "D 段引述成员 Alvin Chau 的话称俱乐部就是一个大家庭，big family 对应题干的 family 比喻，对应选项 D。",
+      "steps": [
+        "审题关键词：把俱乐部比作家庭，注意 club 与 family 的对应。",
+        "原文定位句：We're a big family，是成员对俱乐部的直接比喻。",
+        "同义替换：a big family 直接对应 a family，且说话者称成员彼此熟识，故匹配 D 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "I 段引述 Chan 的话说应把传统与文化代代相传，pass on 对应 handed down，对应选项 I。",
+      "steps": [
+        "审题关键词：handed down to future generations、part of Chinese culture。",
+        "原文定位句：You need to pass on the traditions and the culture，说明传承传统与文化。",
+        "同义替换：pass on 对应 handed down，traditions and the culture 对应 Chinese culture，故匹配 I 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "L 段说 Le 从小看家人舞狮而产生兴趣，其叔父和父亲都是会员，说明技艺学自长辈，对应选项 L。",
+      "steps": [
+        "审题关键词：learned how to perform from his elders。",
+        "原文定位句：Growing up, I would always watch my family and see the lion dance，说明其技艺来自家庭。",
+        "同义替换：watch my family 对应从长辈处学习，结合叔父与父亲均为会员，故匹配 L 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "原文说员工常把团建当作 nuisance，即讨厌之事，与 annoying 同义，故反对原因是觉得烦人，对应选项 A。",
+      "steps": [
+        "审题关键词：many employees opposed to team-building exercises，问反对原因。",
+        "原文定位句：many employees resent compulsory bonding and often regard these exercises as a nuisance，点明反感。",
+        "同义替换：regard these exercises as a nuisance 对应 consider... annoying，故 A 正确，其余选项文中无依据。"
+      ],
+      "optionNotes": {
+        "A": "正确：nuisance 意为令人讨厌之事，与 annoying 同义，符合文意。",
+        "B": "counter-productive 指适得其反，文中只说员工反感，未提效率下降。",
+        "C": "文中说团建目标是增进和谐，员工并未指其破坏和谐，属偷换概念。",
+        "D": "too demanding 在文中无依据，员工反对的是被强制与打扰私生活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "原文说 Staff are relocated and office spaces redesigned，即重新安排员工与办公空间，与 rearranged 同义，对应选项 B。",
+      "steps": [
+        "审题关键词：what did Dr. Matous and his team do、improve productivity。",
+        "原文定位句：Staff are relocated and office spaces redesigned，即调整人员与办公场所。",
+        "同义替换：staff relocated 与 office spaces redesigned 对应 rearranged the staff and office spaces，故 B 正确。"
+      ],
+      "optionNotes": {
+        "A": "原文 relocated 的是 staff，team leaders 属偷换概念。",
+        "B": "正确：指重新安排员工与办公空间，与 relocated 和 redesigned 对应。",
+        "C": "work schedules 属无中生有，原文谈的是办公空间而非工作时间表。",
+        "D": "cohesive activities 与原文 cohesion 目的不同，属曲解。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "研究发现涉及个人态度的团建被视为 too heavy-handed and intrusive，即对私生活的侵扰，对应选项 D。",
+      "steps": [
+        "审题关键词：研究对某些团建练习的发现（some team-building exercises）。",
+        "原文定位句：were considered too heavy-handed and intrusive，点明这类练习的负面评价。",
+        "同义替换：intrusive 对应 intrusion into employees' private lives，结合 management's interest in their lives，故 D 正确。"
+      ],
+      "optionNotes": {
+        "A": "原文说练习涉及介入个人态度，并非仅以分享为目的，属偷换概念。",
+        "B": "vulnerability 是建立深层联系所需，并非团建所增加，属曲解。",
+        "C": "invariably strengthened 与原文 intrusive 评价相反。",
+        "D": "正确：intrusive 意为侵扰，报告所述即侵入员工私生活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "原文强调自我表露法要成功必须自愿，voluntary 对应员工自愿参与，故 B 项正确，对应选项 B。",
+      "steps": [
+        "审题关键词：self-disclosure approach succeed、increase interpersonal closeness。",
+        "原文定位句：However, to be successful it must be voluntary，点明成功的前提。",
+        "同义替换：voluntary 对应 employees who volunteer to participate，故 B 正确。"
+      ],
+      "optionNotes": {
+        "A": "原文成功关键是自愿，而非表达自由，该项属偷换概念。",
+        "B": "正确：voluntary 对应员工自愿参与，是该方法奏效的必要条件。",
+        "C": "proper order 属无中生有，原文只说 series of questions。",
+        "D": "steps 曲解原文 questions，且未点明自愿这一关键。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "Matous 说借用其他领域的关系方法须 with caution，意即谨慎应用才能奏效，对应选项 D。",
+      "steps": [
+        "审题关键词：various psychological methods borrowed from other fields、Matous 的看法。",
+        "原文定位句：With caution, many relational methods to improve teams and organisations can be borrowed from other fields，点明前提。",
+        "同义替换：with caution 对应 applied cautiously，说明谨慎才能奏效，故 D 正确。"
+      ],
+      "optionNotes": {
+        "A": "in combination 文中未提，原文强调的是如何有效应用于整体。",
+        "B": "prioritise 心理层面属无中生有，文中并无比较。",
+        "C": "原文强调整体大于个人关系之和，该项曲解为只重个体。",
+        "D": "正确：with caution 对应谨慎应用，强调谨慎才有效。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "市民加税是为资助安置无家可归者的住房与社会服务，以应对该县流浪问题，对应选项 A。",
+      "steps": [
+        "审题关键词：citizens 为何 vote to raise their own taxes。",
+        "原文定位句：to fund an enormous multibillion-dollar, 10-year program of housing and social services for the homeless，说明资金用途。",
+        "同义替换：housing and social services for the homeless 对应 combat homelessness，故 A 正确。"
+      ],
+      "optionNotes": {
+        "A": "正确：加税用于安置无家可归者的住房与社会服务，即应对流浪问题。",
+        "B": "service system 过于宽泛，原文特指为无家可归者提供住房与服务。",
+        "C": "原文未提地方基础设施，属无中生有。",
+        "D": "缩小贫富差距文中未提，加税目的并非此，属无中生有。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "原文说人们倾向于把无家可归归咎于受害者自身，blame the victims 对应自己负责，对应选项 C。",
+      "steps": [
+        "审题关键词：what do people tend to believe about the homeless。",
+        "原文定位句：there is a tendency to blame the victims themselves for their condition，点明归咎受害者的倾向。",
+        "同义替换：blame the victims themselves 对应 They are responsible for their own condition，故 C 正确。"
+      ],
+      "optionNotes": {
+        "A": "原文说只有少数人符合那些描述，并非 seldom，与原文相反。",
+        "B": "fast economic development 属无中生有，文中未作此归因。",
+        "C": "正确：blame the victims 即认为无家可归者应自负其责。",
+        "D": "原文说并非大多数精神病人或吸毒者，minority 被偷换为多数。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "原文说住房市场日益无情，人们因失业、被逐出等流落街头，即越来越难负担住房，对应选项 A。",
+      "steps": [
+        "审题关键词：one of the causes、more and more people in Los Angeles to become homeless。",
+        "原文定位句：just as the housing market was growing increasingly unforgiving，点明住房市场因素。",
+        "同义替换：the housing market was growing increasingly unforgiving 对应 difficult to afford a place to live，故 A 正确。"
+      ],
+      "optionNotes": {
+        "A": "正确：住房市场日益无情，说明人们越来越难负担住所。",
+        "B": "原文只说逃离虐待婚姻，未提离婚率上升，属无中生有。",
+        "C": "compelled to take low-paying jobs 属无中生有。",
+        "D": "原文说的是坏运气或失误致贫，并非社会不原谅，属曲解。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "报告显示无家可归人口增长快于新住房供给，即住房增量跟不上需求，与 C 项同义，对应选项 C。",
+      "steps": [
+        "审题关键词：new Los Angeles Homeless Services Authority report。",
+        "原文定位句：the county's homeless population is growing faster than the supply of new housing，点明供需失衡。",
+        "同义替换：growing faster than the supply 对应 falls short of the demand，故 C 正确。"
+      ],
+      "optionNotes": {
+        "A": "job opportunities 属无中生有，报告谈的是住房供给。",
+        "B": "该句是作者让步说法，并非报告结论，属偷换概念。",
+        "C": "正确：无家可归人口增长快于新住房供给，即住房增量不足。",
+        "D": "报告未与人们预测作比较，该项的比较属无中生有。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "原文说多数洛杉矶居民不再震惊或羞愧，no longer either shocked or shamed 正说明他们不再感到震惊，对应选项 D。",
+      "steps": [
+        "审题关键词：how do most Los Angeles residents now feel about homelessness。",
+        "原文定位句：But most Los Angeles residents are no longer either shocked or shamed，点明态度变化。",
+        "同义替换：are no longer either shocked or shamed 对应不再感到震惊，故 D 正确。"
+      ],
+      "optionNotes": {
+        "A": "该项说越来越羞愧，与原文居民不再羞愧正好相反。",
+        "B": "原文说居民感到 scared，并非不再害怕，与原文相反。",
+        "C": "该项意为越来越在意，与原文同情心被无奈取代相反。",
+        "D": "正确：原文说居民不再震惊，D 项正是此意。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

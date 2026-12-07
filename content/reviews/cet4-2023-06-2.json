@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2023-06-2",
+  "contentHash": "bfd53e08aeeff129",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "警方通报一名男子在掀起马桶座圈时被一条四英尺长的蛇咬伤，所幸蛇无毒，对应选项 A。",
+      "steps": [
+        "审题关键词：police report、learn from the police report，问新闻报道的核心事实。",
+        "原文定位句：Police have reported a man being bitten by a 4-foot snake when he lifted his toilet seat.",
+        "同义替换：bitten by a snake 直接对应 A 项；原文说未去医院，B 项与原文相反；蛇并非他的宠物，C 项错误；D 项无中生有。"
+      ],
+      "optionNotes": {
+        "A": "正确：警方报告一名男子掀起马桶座圈时被蛇咬伤。",
+        "B": "与原文相反：蛇无毒，他无需去医院，只在现场接受治疗。",
+        "C": "与原文相反：警方说蛇不属于该男子，他不是宠物主人。",
+        "D": "无中生有：原文只说掀起马桶座圈，没有说他从座圈上摔下。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "报道明确指出蛇的主人是谁仍不清楚，若无人认领可能被送往当地动物园，对应选项 D。",
+      "steps": [
+        "审题关键词：still unclear，问报道中仍未明确的信息。",
+        "原文定位句：It was unclear who the owner was.",
+        "同义替换：who the owner was 对应 D 项 Who owned the snake；蛇已被捕获并送医，A、C 项已有明确说法。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：蛇已被当地动物管理员捕获并送往动物医院。",
+        "B": "偷换概念：原文说蛇因外皮感染接受治疗，不是是否感染不清楚。",
+        "C": "与原文相反：报道明确说蛇被当地动物管理员捕获。",
+        "D": "正确：原文明确说蛇的主人是谁仍不清楚。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "自去年四月起，安德烈娅每周都穿上华丽礼服去倒垃圾，并拍成视频分享到社交媒体，对应选项 A。",
+      "steps": [
+        "审题关键词：Andrea Belcher、since last April、doing。",
+        "原文定位句：Andrea Belcher has been doing something slightly unusual and amusing when she takes out her trash.",
+        "同义替换：takes out her trash 与 get dressed up 对应 A 项；她受电影明星启发，并未参加舞会，B 项错误；C、D 项也偷换了分享对象。"
+      ],
+      "optionNotes": {
+        "A": "正确：她每周都盛装打扮去倒垃圾，并拍视频分享。",
+        "B": "偷换概念：她并未参加舞会，只是穿礼服倒垃圾。",
+        "C": "偷换概念：她是受电影明星照片启发，不是与明星分享照片。",
+        "D": "偷换概念：视频由女儿拍摄，分享的是她自己的装扮。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "安德烈娅说坚持拍视频是因为这种小小的乐趣与疯狂能让人微笑，还能提醒邻居倒垃圾，对应选项 B。",
+      "steps": [
+        "审题关键词：why、kept up her videos、purpose。",
+        "原文定位句：how nice it was to have a little bit of fun and craziness that made people smile.",
+        "同义替换：made people smile 对应 B 项 amuse people；原文未提走红、女儿要求或记录成就，A、C、D 项均无依据。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说她拍视频是为了让自己出名。",
+        "B": "正确：她说这些视频能给人带来乐趣，让人微笑。",
+        "C": "偷换概念：女儿只是拍摄者，原文未说拍视频是为取悦她。",
+        "D": "无中生有：原文没有提到记录个人成就这一目的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "弗兰克餐厅允许没带钱的人从爱心餐板上取一张小票，交给店员即可免费吃饭，对应选项 C。",
+      "steps": [
+        "审题关键词：what、people do、Frank's restaurant。",
+        "原文定位句：Anyone who is hungry and wants something to eat can take one, no questions asked and hand it to the staff for some food.",
+        "同义替换：no questions asked 与 hand it to the staff for some food 对应 C 项；每份约 10 美元由他人预付，不是自己花 10 美元随便吃，A 项错误；100 美元是捐赠起点，不是奖金。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：10 美元是爱心餐的单价，不是随便吃的价格。",
+        "B": "偷换概念：100 美元是捐赠者给员工的善款，不是中奖奖金。",
+        "C": "正确：没带钱的人也能凭爱心小票领到一份餐食。",
+        "D": "与原文相反：原文强调 no questions asked，取餐无需回答问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "店主说爱心餐板的点子源于一位捐赠者给每位员工 100 美元，剩余善款催生了这一做法，对应选项 C。",
+      "steps": [
+        "审题关键词：owner、idea for the board、origin。",
+        "原文定位句：The idea for the board of free meals started after a donor came in with $100 for each member of its staff.",
+        "同义替换：started after a donor came in 对应 C 项 originated from a donation；两名员工只是退回份额，并非他们提出，A 项错误。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：两名员工只是退回自己的份额，并未提出设板。",
+        "B": "无中生有：原文没有说这一做法提升了餐厅知名度。",
+        "C": "正确：爱心餐板源于一位捐赠者给员工的 100 美元善款。",
+        "D": "无中生有：原文未说点子由顾客提出。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "爱心餐板设立两周以来，取餐者不到五十人，而且捐票的人远多于领餐的人，对应选项 B。",
+      "steps": [
+        "审题关键词：what has happened、since the board of free meals was created。",
+        "原文定位句：In fact, there are a lot more people giving tickets than receiving.",
+        "同义替换：giving tickets than receiving 对应 B 项 giving than taking；原文说不到 50 名顾客领取免费餐，A 项把领取说成捐赠，且人数不符。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说不到 50 名顾客领取免费餐，不是提供捐赠。",
+        "B": "正确：原文明确说捐票的人远多于领餐的人。",
+        "C": "无中生有：原文没有说餐厅因此客流大增。",
+        "D": "偷换概念：善意留言写在餐板上，并非大多数员工收到。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "节目介绍今天的嘉宾史蒂夫·平克是麦吉尔大学的心理学家，因此可以确定他的职业，对应选项 A。",
+      "steps": [
+        "审题关键词：learn about the man、identity。",
+        "原文定位句：Our guest today is psychologist Steve Pinker from McGill University.",
+        "同义替换：psychologist 直接对应 A 项；主持人是 Jane，C 项张冠李戴；writer 与 primary school teacher 均未提及。"
+      ],
+      "optionNotes": {
+        "A": "正确：节目明确介绍他是麦吉尔大学的心理学家。",
+        "B": "无中生有：原文没有说他是著名作家。",
+        "C": "偷换概念：主持节目的是 Jane，他是受邀嘉宾。",
+        "D": "无中生有：原文没有提到小学教师身份。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "对话围绕朋友为何突然消失、拉黑社交账号并不再回邮件展开，即朋友突然断联，对应选项 D。",
+      "steps": [
+        "审题关键词：mainly talking about、topic。",
+        "原文定位句：Our question today is why friends suddenly disappear.",
+        "同义替换：friends suddenly disappear 对应 D 项 break off contact all of a sudden；社交账号消失只是表现，A 项范围过窄；父母教养方式只是解释角度，B 项偏离主旨。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：社交账号消失只是朋友断联的一种表现，不是主旨。",
+        "B": "偷换概念：父母教养方式只是解释断联的原因，不是讨论主题。",
+        "C": "偷换概念：不回邮件只是断联的表现之一，不是讨论核心。",
+        "D": "正确：对话主题是朋友为什么会突然消失、断绝联系。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "原文指出，焦虑型依恋的孩子在亲子关系破裂时会大哭大叫，试图让父母回来，对应选项 C。",
+      "steps": [
+        "审题关键词：anxious attachment style、react to a breakdown。",
+        "原文定位句：children with an anxious attachment style scream and cry to get their parents to come back.",
+        "同义替换：scream and cry to get their parents to come back 对应 C 项；shut down 与 ignoring the situation 是回避型孩子的反应，A、D 项混淆。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：关闭自己是回避型孩子的反应，不是焦虑型。",
+        "B": "偷换概念：回避情绪的是另一类孩子，与焦虑型相反。",
+        "C": "正确：焦虑型孩子会大哭大叫，想让父母回来。",
+        "D": "偷换概念：忽视处境是回避型孩子的应对方式。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "男子说对不安全依恋者而言，任何分歧无论多小都意味着关系终结，因此他们会突然消失，对应选项 A。",
+      "steps": [
+        "审题关键词：insecurely attached people、difference、relationship。",
+        "原文定位句：To them, a difference, no matter how small in your eyes, signals the end of the relationship.",
+        "同义替换：signals the end of the relationship 对应 A 项 regard any difference as the end；有效表达感受的是安全依恋者，C 项张冠李戴。"
+      ],
+      "optionNotes": {
+        "A": "正确：不安全依恋者会把任何分歧视为关系结束。",
+        "B": "与原文相反：原文说他们可能攻击、防御或消失，关系更差。",
+        "C": "偷换概念：能有效表达感受想法的是安全依恋者。",
+        "D": "与原文相反：原文没有说他们更重视关系，反而容易断联。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "男子偏爱日本牛仔裤，是因为日本仍用传统织机慢工制作，面料品质更高且更耐穿，对应选项 C。",
+      "steps": [
+        "审题关键词：why、choose to buy jeans made in Japan、reason。",
+        "原文定位句：the fabric they use is of a higher quality and the dyes are natural.",
+        "同义替换：higher quality、more durable 对应 C 项 quality；他说 500 美元有点贵，价格不是选择理由，A 项相反；颜色与设计均未提及。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：他觉得 500 美元偏贵，价格不是选择原因。",
+        "B": "无中生有：整段对话没有提到牛仔裤的颜色。",
+        "C": "正确：他看重日本牛仔裤更高的面料品质和耐用性。",
+        "D": "无中生有：对话没有把设计作为购买理由。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女子感到不解，是因为她原以为美国才是牛仔裤的最佳产地，毕竟这是典型的美国服装，对应选项 A。",
+      "steps": [
+        "审题关键词：why、woman puzzled、man's request。",
+        "原文定位句：I would have thought America made the best jeans because it's a typical American garment.",
+        "同义替换：a typical American garment 对应 A 项；她只是原以为美国品牌最好，并未说美国织机世界最好或款式更多，C、D 项无依据。"
+      ],
+      "optionNotes": {
+        "A": "正确：她认为牛仔裤是典型美国服装，没想到要去日本买。",
+        "B": "偷换概念：她说的是自己原以为美国产的最好，未提品牌知名度。",
+        "C": "偷换概念：更好的传统织机在日本，不在美国。",
+        "D": "无中生有：对话没有比较两国牛仔裤的款式多少。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男子介绍日本牛仔裤时明确说，它们使用的染料是天然的，这是他推崇的原因之一，对应选项 B。",
+      "steps": [
+        "审题关键词：dyes、Japanese jeans。",
+        "原文定位句：Also, the fabric they use is of a higher quality and the dyes are natural.",
+        "同义替换：natural 直接对应 B 项；A 项 artificial 与原文相反；unique 和 special 均不是原文对染料的具体描述。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说染料是天然的，不是人造的。",
+        "B": "正确：原文明确说日本牛仔裤使用天然染料。",
+        "C": "偷换概念：原文用 natural 描述染料，未说独一无二。",
+        "D": "偷换概念：special 是男子的总体评价，不是对染料的具体描述。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话结尾男子承认日本牛仔裤有点贵，但认为能穿好几年又时尚，完全值得这个价，对应选项 D。",
+      "steps": [
+        "审题关键词：at the end、Japanese jeans、man's attitude。",
+        "原文定位句：I think they're totally worth it.",
+        "同义替换：totally worth it 对应 D 项 worth the price；他承认有点贵，但最终态度是值得，C 项只取前半；A、B 项与结尾无关。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：casual trousers 只是女子对牛仔裤的称呼，不是结尾重点。",
+        "B": "无中生有：原文没有说日本牛仔裤受男孩欢迎。",
+        "C": "偷换概念：他只说有点贵，随后强调物有所值。",
+        "D": "正确：他认为虽然贵，但耐穿又时尚，完全值得。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "演讲者说每次走出超级英雄电影，都会产生一种渴望，觉得生活里本应有更多东西，对应选项 A。",
+      "steps": [
+        "审题关键词：how、feel、walks out of a superhero movie。",
+        "原文定位句：I experience a sense of longing, realizing that there should be more in life.",
+        "同义替换：there should be more in life 对应 A 项 desires more in life；想看一遍、想当明星原文均未提，B、D 项无依据。"
+      ],
+      "optionNotes": {
+        "A": "正确：他感到渴望，认为生活中应该有更多东西。",
+        "B": "无中生有：原文没有说他想再看一遍电影。",
+        "C": "偷换概念：原文只说他自己的感受，没有与其他观众比较。",
+        "D": "无中生有：原文没有说他渴望成为超级明星。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "演讲者说每部超级英雄电影的情节都变得相对可预测，从世界遇险到英雄救世套路固定，对应选项 D。",
+      "steps": [
+        "审题关键词：plot、all superhero movies。",
+        "原文定位句：The plot of each superhero film has become relatively predictable.",
+        "同义替换：relatively predictable 直接对应 D 项；原文说情节固定、观众早知结局，并未说很艺术或很复杂，B、C 项相反。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说打斗落地不真实，不是指整个情节不真实。",
+        "B": "与原文相反：精英批评这类电影缺乏艺术性。",
+        "C": "与原文相反：原文说情节相对可预测，即并不复杂。",
+        "D": "正确：原文明确说这类电影的情节相对可预测。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "社会精英批评超级英雄电影太简单、缺乏艺术性，认为它们只是给粉丝提供娱乐，对应选项 D。",
+      "steps": [
+        "审题关键词：elites、think of superhero movies。",
+        "原文定位句：These movies are criticized as being too simple.",
+        "同义替换：too simple 直接对应 D 项；原文提到精英说缺乏艺术性，B 项 misleading 无依据；A、C 项均未在精英的评价中出现。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说超级英雄电影歧视女性。",
+        "B": "无中生有：精英没有说这些电影基本上具有误导性。",
+        "C": "偷换概念：枪战多是影片元素，不是精英的核心批评。",
+        "D": "正确：精英批评这些电影过于简单、缺乏艺术性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章开篇指出讲故事能建立人与人之间的联系，是领导者影响、教导和激励他人的有力手段，对应选项 B。",
+      "steps": [
+        "审题关键词：storytelling、what does the passage say about storytelling。",
+        "原文定位句：Storytelling forges connections among people.",
+        "同义替换：forges connections 对应 B 项 help connect people；highlight leadership 和 inspire creative thinking 均非原文表述，A、C 项偷换。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说讲故事是领导者的手段，不是突出领导力。",
+        "B": "正确：原文说讲故事能在人与人之间建立联系。",
+        "C": "无中生有：原文没有说讲故事能激发创造性思维。",
+        "D": "偷换概念：原文说的是建立普遍联系，不是巩固友谊。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "文章说好故事能让听众进入故事之中，从而更愿意接受学习，这是故事对听众的直接作用，对应选项 B。",
+      "steps": [
+        "审题关键词：good stories、do to listeners。",
+        "原文定位句：They allow the listener to enter the story, making them more open to learning.",
+        "同义替换：more open to learning 直接对应 B 项；背数据点是故事要胜过的方式，A 项相反；记住主旨、参与讨论均未提及。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：文章说故事比背诵数据点更有吸引力。",
+        "B": "正确：好故事让听众更愿意学习。",
+        "C": "无中生有：文章没有说好故事能帮助记住主旨。",
+        "D": "偷换概念：文章说故事比讨论抽象观点更吸引人，不是激发讨论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章指出领导者借助简单的个人故事，可以传达根本价值观，还能展现更平易近人的形象，对应选项 B。",
+      "steps": [
+        "审题关键词：leaders、simple personal story、can do。",
+        "原文定位句：with a simple personal story, they can convey fundamental values.",
+        "同义替换：convey fundamental values 直接对应 B 项；文章说故事让领导者更平易近人，不是激发听众想象，A 项无依据。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章强调的是让领导者更平易近人，不是激发想象。",
+        "B": "正确：领导者可用简单的个人故事传达根本价值观。",
+        "C": "偷换概念：个人故事展现的是自身经验演变，不是丰富经验。",
+        "D": "偷换概念：文章说故事让复杂观点易理解，不是解释深刻思想。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章开篇引用统计数据证明，移民至今仍在为美国做出贡献，并在两项财务指标上表现更佳，对应选项 B。",
+      "steps": [
+        "审题关键词：statistics prove、immigrants。",
+        "原文定位句：immigrants are still contributing to America today—statistics prove it.",
+        "同义替换：still contributing to America 对应 B 项；原文说移民表现更好，并未说人数超过本土出生者，A 项无依据。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说移民人数超过美国本土出生者。",
+        "B": "正确：统计数据证明移民今天仍在为美国做贡献。",
+        "C": "无中生有：原文没有说又有一波移民涌入美国。",
+        "D": "与原文相反：原文强调的是移民持续贡献，不是人数下降。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "统计显示移民比本土出生者更可能创业，且创业成功率更高，说明更多移民是成功的商人，对应选项 D。",
+      "steps": [
+        "审题关键词：immigrants、compared with native-born Americans。",
+        "原文定位句：From 1996 to 2016, the pace at which immigrants started businesses was double that of U.S.-born individuals.",
+        "同义替换：创业速度是本土出生者的两倍且常获成功，对应 D 项；财富五百强中四成有移民创始人或其后代，并非大多数，C 项夸大。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说移民更期待子女经商成功。",
+        "B": "与原文相反：原文说移民在财务表现上优于本土出生者。",
+        "C": "偷换概念：四成财富五百强公司有移民背景创始人，不是大多数。",
+        "D": "正确：移民更常创业且更易成功，是成功的商人。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章说在负债这一财务指标上，移民较少使用信贷，负债水平明显低于本土出生者，对应选项 C。",
+      "steps": [
+        "审题关键词：financial strength、immigrants、debt level。",
+        "原文定位句：This results in significantly lower levels of debt than native-born Americans.",
+        "同义替换：significantly lower levels of debt 对应 C 项；34% 是拉美出生美国人无信贷债务的比例，D 项曲解；19% 是总人口比例，B 项张冠李戴。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说移民的分期贷款负债更低，不是更高。",
+        "B": "偷换概念：19% 是总人口中无信用卡或分期贷款债务的比例。",
+        "C": "正确：移民负债水平显著低于美国本土出生者。",
+        "D": "偷换概念：34% 是拉美出生美国人无信贷债务的比例，不是日常消费。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章解释说移民把故土的价值观念和生活习惯带到美国，这些正是他们实现目标、取得成功的原因，对应选项 A。",
+      "steps": [
+        "审题关键词：immigrants、do、achieve their goals。",
+        "原文定位句：The values and habits they bring from their own homelands help explain some of the success.",
+        "同义替换：values and habits they bring from their own homelands 对应 A 项 traditional values and old habits；原文说他们向亲友而非银行借钱，C 项相反。"
+      ],
+      "optionNotes": {
+        "A": "正确：移民保留故土的价值观和习惯，这助其成功。",
+        "B": "无中生有：原文没有说他们在竞争激烈的行业找工作。",
+        "C": "与原文相反：原文说他们向亲友借钱，而非金融机构。",
+        "D": "无中生有：原文没有提到与本土出生者合作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格位于 be 动词后，需填过去分词表示电站坐落于 Ouarzazate，located 符合句意，对应选项 H。",
+      "steps": [
+        "审题关键词：Noor solar power station、Ouarzazate、地点关系。",
+        "原文定位句：in the city of Ouarzazate 表明电站所在城市。",
+        "词义辨析：located 表示位于某地；scheduled 也可接 be 动词，但后文说项目即将完工，与地点不符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格前为 It's，需填 scheduled 表示预定，即电站预计很快完工，对应选项 O。",
+      "steps": [
+        "审题关键词：It's、to be completed soon、预计完工。",
+        "原文定位句：to be completed soon 表明完工时间将近。",
+        "词义辨析：scheduled 与 be 动词、to be completed 搭配，表示预定、预计做某事，符合语境；initial 是形容词，不能这样搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰 comes，说明摩洛哥当前能源主要来自进口，mostly 表示大部分、主要，对应选项 I。",
+      "steps": [
+        "审题关键词：Morocco's current energy、comes、from imports。",
+        "原文定位句：Morocco's current energy comes 后接空格，from imports 说明能源来源。",
+        "词义辨析：mostly 意为大部分、主要，修饰能源来源比例；just 意为仅仅，与后文五成的可再生能源目标不符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "with 复合结构中 energy demand 与 rise 构成主动关系，填 rising 表示需求以每年 7% 的速度增长，对应选项 N。",
+      "steps": [
+        "审题关键词：demand for energy、annual rate of 7 percent、增长。",
+        "原文定位句：at an annual rate of 7 percent 表明需求逐年上升。",
+        "词义辨析：rising 是现在分词，作 demand 的补足语，表示需求不断上升；其余选项均无增长含义。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格修饰 part，说明新电站对实现可再生能源目标至关重要，crucial 表示关键的，对应选项 C。",
+      "steps": [
+        "审题关键词：the new solar plant、a、part of that goal。",
+        "原文定位句：part of that goal 指 2030 年可再生能源目标。",
+        "词义辨析：crucial 意为至关重要的，符合电站对目标的支撑作用；initial 强调最初，不能表达此意。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "摩洛哥在阿拉伯地区和非洲大陆太阳能领域成为重要的开拓者，pioneer 表示先驱、开拓者，对应选项 L。",
+      "steps": [
+        "审题关键词：Morocco、a big、in the field of solar energy。",
+        "原文定位句：in the field of solar energy in the Arab region 说明其领域地位。",
+        "词义辨析：pioneer 指先驱、开拓者，与后文 forerunner 呼应；ancestor 指祖先，不用于形容国家在能源领域的地位。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "定语从句 many other countries 后缺谓语，depend on 表示依赖外国能源进口，对应选项 D。",
+      "steps": [
+        "审题关键词：many other countries、on foreign imports of energy。",
+        "原文定位句：on foreign imports of energy 是空格后的介词搭配。",
+        "词义辨析：depend on 是固定搭配，意为依赖；insist on 意为坚持，与进口能源的语境不符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "专家认为中东和北非地区在太阳能项目方面拥有巨大潜力，potential 表示潜力，对应选项 M。",
+      "steps": [
+        "审题关键词：Middle East and North Africa、huge、for solar energy projects。",
+        "原文定位句：for solar energy projects 说明潜力所指的领域。",
+        "词义辨析：potential 作名词表示潜力，常与 for 搭配；后文充足的阳光正说明潜力所在。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格作 become 的表语，说明该地区太阳能技术已变得更负担得起，affordable 表示价格可承受的，对应选项 A。",
+      "steps": [
+        "审题关键词：technology、more、in the region。",
+        "原文定位句：technology has become more 后接表语，说明技术变化。",
+        "词义辨析：affordable 表示负担得起的，与太阳能成本下降的语境相符；initial、crucial 均不能描述技术价格。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格修饰 how competitive，强调人们刚意识到太阳能技术究竟多有竞争力，just 表示恰恰、简直，对应选项 G。",
+      "steps": [
+        "审题关键词：a realization of、how competitive solar technologies can be。",
+        "原文定位句：how competitive solar technologies can be 是空格后的从句。",
+        "词义辨析：just 在此修饰 how 从句，表示恰恰、简直，强调竞争程度；perhaps 表推测，语气不符。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "凯里认为这项运动在数字化方面明显做得不够，应借助数字技术让车迷更接近现场体验，对应选项 G。",
+      "steps": [
+        "审题关键词：greater use should be made of digital technology、fans。",
+        "原文定位句：The goal in this is to make the fans connect to the live experience as much as possible",
+        "段落匹配：G 段说体育数字化明显不足，并强调利用工具让车迷连接现场；D 段讲开拓美国市场，F 段讲商业模式，均不涉及数字技术。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "凯里回忆去年摩纳哥大奖赛前的仪式让整座城市连日着迷，他对此深感震撼，对应选项 L。",
+      "steps": [
+        "审题关键词：deeply impressed、ceremony、Monaco race last year。",
+        "原文定位句：being overwhelmed by the ceremony leading up to the event, the way the race charmed the city for days ahead of the start.",
+        "段落匹配：L 段明确写他被赛前仪式震撼，并觉得像超级碗；M 段讲比赛当天的赛车场面，不是仪式。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "凯里的目标之一是提升美国人对一级方程式赛车的兴趣，扩大这项运动在美国的市场，对应选项 D。",
+      "steps": [
+        "审题关键词：One of Chase Carey's goals、appealing to Americans。",
+        "原文定位句：increasing interest in the United States.",
+        "段落匹配：D 段开头说目标之一就是增加美国市场的兴趣；F 段讲新增美国分站，是具体措施，不是目标表述。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "过去四十年执掌一级方程式的是伯尼·埃克莱斯顿，他早年是摩托车零件经销商，对应选项 A。",
+      "steps": [
+        "审题关键词：former motorbike parts dealer、led Formula One、past forty years。",
+        "原文定位句：Bernie Ecclestone, a former motorcycle parts dealer 是过去四十年的领导者",
+        "段落匹配：A 段同时出现四十年、领导者和前摩托车零件经销商三个信息，完全吻合；B 段只说他像独裁者。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "凯里在摩纳哥看赛车时被震撼，认为这种感受可以传递给观众，让观众共享他的体验，对应选项 M。",
+      "steps": [
+        "审题关键词：viewer、feeling、race。",
+        "原文定位句：I think that feeling can be translated to the viewer.",
+        "段落匹配：M 段写他被赛车震撼，并说这种感觉可以传达给观众；L 段讲赛前仪式，未提观众共享感受。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "凯里曾在福克斯广播公司长期担任高级顾问，并参与推动该公司进军体育领域，对应选项 J。",
+      "steps": [
+        "审题关键词：top advisor、major broadcasting company。",
+        "原文定位句：At Fox Broadcasting Company, he was a top advisor for years",
+        "段落匹配：J 段介绍他的职业背景，明确说他在福克斯广播公司任高级顾问多年；K 段讲收购后的任务，不是任职经历。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "凯里的计划之一是改变车迷体验，让观众与赛事参与者之间更容易建立联系，对应选项 F。",
+      "steps": [
+        "审题关键词：connections easier、audience、racers。",
+        "原文定位句：so that connections between the audience and people within the series are easier to make.",
+        "段落匹配：F 段末尾把计划分为两层，第二层就是改善车迷体验、方便观众与赛事人员建立联系；G 段讲数字化工具，是具体手段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "接替埃克莱斯顿的凯里承认自己并非狂热的赛车迷，这是他上任时的一个特点，对应选项 C。",
+      "steps": [
+        "审题关键词：new leader、admitted、not a fierce racing fan。",
+        "原文定位句：who by his own admission is not a fierce racing fan",
+        "段落匹配：C 段介绍凯里接任时，明确说他自认不是狂热赛车迷；E 段讲美国观众不熟悉 F1，与此无关。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "美国体育市场是否还有一级方程式的位置，人们看法不一，因为观众收视习惯仍在变化，对应选项 H。",
+      "steps": [
+        "审题关键词：opinions differ、美国推广、Formula One。",
+        "原文定位句：Opinions vary, particularly because viewing habits among consumers continue to evolve.",
+        "段落匹配：H 段提出 F1 在美国拥挤的体育市场中是否有空间，并明确说意见不一；I 段比较两类粉丝，不是观点分歧。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "凯里团队认为一级方程式比任何其他赛车系列都更强调技术、速度、危险和风险，对应选项 K。",
+      "steps": [
+        "审题关键词：compared with other racing series、speed、danger。",
+        "原文定位句：It's about speed, danger and risk. And Formula One has that more than any other racing series.",
+        "段落匹配：K 段借克雷克斯之口说赛车关乎速度、危险和风险，F1 比其他系列更具备这些特点；L 段讲凯里被仪式吸引。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "超市长期利润微薄，又不断受到电商巨头冲击，客源与利润双双受损，处境艰难，对应选项 B。",
+      "steps": [
+        "审题关键词：problem、What problem have supermarkets been facing。",
+        "原文定位句：Supermarkets have long been suffering as one of the thinnest-margined businesses in existence",
+        "同义替换：thinnest-margined 与 under attack from e-commerce giants 说明利润和客源受挤压，对应 B 项；文中未说被迫采用电商策略，C 项偷换。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说利润微薄、处境艰难，并未说濒临破产。",
+        "B": "正确：超市利润微薄，又受电商冲击，客源和利润受损。",
+        "C": "偷换概念：超市是受电商巨头冲击，不是被迫采用其策略。",
+        "D": "偷换概念：超市被指加剧气候变化，不是难以适应气候变化。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "文章说自助式食品杂货店这一革命性想法最早出现在美国，因此该理念起源于美国，对应选项 B。",
+      "steps": [
+        "审题关键词：idea of a self-service grocery、origin。",
+        "原文定位句：first came about in America 说明这一理念最早出现在美国。",
+        "同义替换：first came about in America 对应 B 项 originated in the United States；King Kullen 只是公认的第一家店，不是提出者，A 项偷换。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：King Kullen 是公认的第一家超市，不是理念提出者。",
+        "B": "正确：自助杂货店理念最早出现在美国。",
+        "C": "偷换概念：有争议的是哪家店最早，不是理念一直受争论。",
+        "D": "与原文相反：原文说现在可能不觉得新潮，但当时是革命。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "超市借鉴福特工厂的效率与标准化，把食品零售重新组织，在当时彻底改变了商品分销方式，对应选项 D。",
+      "steps": [
+        "审题关键词：Fordist factory approach、超市的具体做法。",
+        "原文定位句：Supermarkets may not feel cutting-edge now, but they were a revolution in distribution at the time.",
+        "同义替换：a revolution in distribution 对应 D 项 revolutionized the distribution of goods；B 项 cutting-edge 与原文相反；C 项食品质量未提及。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调的是分销革命，不是笼统的多方面现代化。",
+        "B": "与原文相反：原文说超市现在可能不再显得新潮。",
+        "C": "无中生有：原文没有说超市提高了所售食品的质量。",
+        "D": "正确：超市借鉴福特模式，实现了商品分销的革命。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "超市把牛奶鸡蛋等日常必需品放在最里面，让顾客穿过整间店并被沿途商品吸引，以促成计划外购买，对应选项 C。",
+      "steps": [
+        "审题关键词：typical layout、intended to do、purpose。",
+        "原文定位句：they keep the milk, eggs, and other daily basics all the way back so you'll travel through as much of the store as possible, and be tempted along the way.",
+        "同义替换：be tempted along the way 对应 C 项 make more unplanned purchases；A 项把门口果蔬的作用当成布局目的；B 项与布局意图相反。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：门口摆果蔬是为唤起食欲，不是让顾客只买这些。",
+        "B": "与原文相反：布局故意让必需品难拿，以增加店内走动。",
+        "C": "正确：布局诱导顾客多逛多买，产生计划外消费。",
+        "D": "无中生有：原文没有把愉快购物体验作为布局目的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "人们长期以来担心超市用企业式魔法操纵食欲，也就是用各种狡猾策略推动销售，对应选项 A。",
+      "steps": [
+        "审题关键词：long feared、supermarkets、what。",
+        "原文定位句：We have long feared that this revolution in distribution uses corporate black magic on our appetite.",
+        "同义替换：uses corporate black magic on our appetite 对应 A 项 tricky strategies；黑魔法作用于食欲，不是商品本身，C 项偷换；D 项只是书中的描述。"
+      ],
+      "optionNotes": {
+        "A": "正确：人们担心超市用狡猾手段操纵食欲以促进销售。",
+        "B": "无中生有：原文没有说人们担心超市会取代本地杂货店。",
+        "C": "偷换概念：黑魔法作用于顾客的食欲，不是陈列的商品。",
+        "D": "偷换概念：利用女性弱点是书中说法，不是人们普遍担忧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "传统学年有三个月的暑假，最初是因为美国当时是农业社会，夏天需要孩子帮忙干农活，对应选项 A。",
+      "steps": [
+        "审题关键词：why、three-month summer vacation、traditional school year。",
+        "原文定位句：was first implemented when America was an agricultural society and the summer months were needed for farm work.",
+        "同义替换：summer months were needed for farm work 对应 A 项 help with farm work；文中没有说要学耕作技能，B 项偷换。"
+      ],
+      "optionNotes": {
+        "A": "正确：当时农业社会需要学生在夏天帮忙干农活。",
+        "B": "偷换概念：原文说需要人手干活，不是学习农耕技能。",
+        "C": "无中生有：原文没有说当时社会不重视学业。",
+        "D": "无中生有：原文没有与其他国家的校历作此比较。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "全年制学校除改善学业外，还能让师生关系更密切，并让学生对学校更有归属感，对应选项 D。",
+      "steps": [
+        "审题关键词：benefit、in addition to improving their learning、year-round schooling。",
+        "原文定位句：Teachers and students experience a closer relationship in year-round schools than they do in traditional schools",
+        "同义替换：a closer relationship 对应 D 项 strengthen their relationship with teachers；A 项曲解追回进度的说法；B 项仍属学业；C 项与不感到疏离意思不同。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说暑假后要花时间追回进度，不是教学起点。",
+        "B": "偷换概念：吸收所学仍属学业收益，不是题问的额外好处。",
+        "C": "偷换概念：原文说学生不觉得疏离学校，不是去熟悉学校。",
+        "D": "正确：全年制学校让师生关系更亲近。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "一些儿童发展专家认为，放假对健康发育至关重要，暑假能让孩子到户外活动，因此有助于健康成长，对应选项 D。",
+      "steps": [
+        "审题关键词：childhood development experts、believe、long summer vacation。",
+        "原文定位句：time off from school is vital to healthy development",
+        "同义替换：vital to healthy development 对应 D 项 contributes to students' healthy growth；A、C 项把放假说成为了自学或赖在家，均非专家观点。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：专家说的是健康发育，不是学生自学的需要。",
+        "B": "偷换概念：户外活动是健康发育的途径，不是了解外部世界。",
+        "C": "偷换概念：专家强调户外活动，不是让学生长时间待在家。",
+        "D": "正确：专家认为放假对孩子的健康发育至关重要。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "作者反驳说，多数孩子放假并不在户外玩，而是待在家看电视或玩电子设备，因此暑假对他们益处不大，对应选项 A。",
+      "steps": [
+        "审题关键词：argument against、experts' idea、long summer vacation。",
+        "原文定位句：most stay at home, watching TV or playing games on electronic devices, which hardly benefits them.",
+        "同义替换：hardly benefits them 对应 A 项 does little good to most students；B 项说受益者少，原文说的是户外活动者少。"
+      ],
+      "optionNotes": {
+        "A": "正确：多数孩子待在家看电视玩游戏，暑假对他们几乎没有好处。",
+        "B": "偷换概念：原文说很少有孩子到户外玩，不是只有少数人受益。",
+        "C": "无中生有：原文没有说放假导致学生忽视学业。",
+        "D": "偷换概念：原文说玩电子游戏，未说会上瘾。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章认为美国已从农业经济转向知识经济，传统学年却仍保留农业时代的三个月暑假，因此已经过时，对应选项 C。",
+      "steps": [
+        "审题关键词：author's view、traditional school year、today。",
+        "原文定位句：so it makes sense for the school year to change as well.",
+        "同义替换：makes sense for the school year to change 说明传统学年已不合时宜，对应 C 项 outdated；A 项 well-grounded 相反；B、D 项无依据。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者主张学年应随经济形态改变。",
+        "B": "无中生有：文章没有讨论传统学年是否受文化束缚。",
+        "C": "正确：传统学年源于农业社会，已不适应知识经济。",
+        "D": "无中生有：文章没有说传统学年今天仍广受欢迎。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

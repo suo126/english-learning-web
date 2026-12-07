@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2022-12-2",
+  "contentHash": "4fa4b1b75e9bd755",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻开篇指出，世界风笛乐队锦标赛将于周六在格拉斯哥举行，这是一场风笛乐队比赛，对应选项 D。",
+      "steps": [
+        "审题关键词：What event、take place in Glasgow，问将在格拉斯哥举行什么活动。",
+        "原文定位句：The World Pipe Band Championships will take place in Glasgow on Saturday.",
+        "同义替换：Pipe Band Championships 即风笛乐队锦标赛，对应 D 项 pipe band contest；车展、音乐会、体育比赛均无依据。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：新闻只谈风笛乐队锦标赛，没有提到免费车展。",
+        "B": "偷换概念：这是年度风笛赛事，并非一般意义上的音乐会。",
+        "C": "偷换概念：风笛乐队比赛不是体育竞赛，原文未提任何体育项目。",
+        "D": "正确：原文明确说世界风笛乐队锦标赛将在格拉斯哥举行。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻称，格拉斯哥市议会估计该赛事将为当地经济带来三十万英镑收入，即对当地经济贡献很大，对应选项 C。",
+      "steps": [
+        "审题关键词：Glasgow City Council says、the event will do，问市议会对赛事影响的说法。",
+        "原文定位句：Glasgow City Council says it is estimated to bring，其后接 to the local economy。",
+        "同义替换：带来三十万英镑收入对应 C 项 contribute a lot to the local economy；改善形象、丰富文化、娱乐社区均属无中生有。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只说经济收益，并未提及改善格拉斯哥的城市形象。",
+        "B": "无中生有：原文没有说丰富当地文化，只强调经济贡献。",
+        "C": "正确：原文说赛事带来的收入将进入当地经济，即贡献很大。",
+        "D": "无中生有：原文没有提到娱乐当地社区民众。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻开篇警告，格陵兰岛眼下正发生危险的冰层融化，科学家已为此敲响警钟，对应选项 B。",
+      "steps": [
+        "审题关键词：scientists' warning，问科学家在报道中警告什么。",
+        "原文定位句：scientists are already sounding the alarm about dangerous ice melts going on right now in Greenland.",
+        "同义替换：sounding the alarm about dangerous ice melts 对应 B 项 dangerous ice melts；海平面上升只是冰融化的后果，并非警告内容本身。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：海平面上升是冰融化后的后果，并非科学家警告的现象。",
+        "B": "正确：原文说科学家已就格陵兰危险的冰层融化敲响警钟。",
+        "C": "无中生有：原文没有提到夏季天气模式发生变化。",
+        "D": "与原文相反：原文说冰层正在融化，并非冰盖创纪录增长。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻指出，今年格陵兰的融化季从五月初就开始，比正常情况整整早了一个月，对应选项 C。",
+      "steps": [
+        "审题关键词：this year's ice melting，问今年冰融化有什么特点。",
+        "原文定位句：the melting season began in early May，且 That's a month earlier than normal。",
+        "同义替换：a month earlier than normal 对应 C 项 started a month earlier than usual；五月初并非五月底，原文也未说持续三个月。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说融化季五月初开始，选项却说五月底。",
+        "B": "无中生有：原文只说融化季更早更长，没有说持续三个月。",
+        "C": "正确：a month earlier than normal 与提前一个月完全对应。",
+        "D": "与原文相反：原文讲融化开始得早，并没有说结束得更早。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻称，装有数千英镑现金的包裹不断出现在布莱克霍尔煤矿村的街道上，对应选项 A。",
+      "steps": [
+        "审题关键词：happened on the streets of Blackhall Colliery，问村里街上发生了什么。",
+        "原文定位句：Bundles containing thousands of pounds in cash keep turning up on the streets of Blackhall Colliery.",
+        "同义替换：keep turning up 对应 A 项 kept turning up；现金是居民发现后交给警方，并非警察捡到，也没有失主寻找或现金被偷。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说装有数千英镑现金的包裹不断出现在街上。",
+        "B": "无中生有：原文没有村民寻找丢失现金的报道。",
+        "C": "偷换概念：发现现金的是居民，警察只是接收上交的包裹。",
+        "D": "与原文相反：现金包裹被上交，并未被偷走。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "报道称，现金包裹若两周内无人认领，警方就会把现金原样归还给发现者，对应选项 B。",
+      "steps": [
+        "审题关键词：not claimed in two weeks、police do，问无人认领时警方如何处理。",
+        "原文定位句：The owner has two weeks to collect the cash, which is then returned to the finder if not claimed.",
+        "同义替换：returned to the finder 对应 B 项 return it to the finder；捐给慈善机构、交给政府、登报均无原文依据。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说把钱捐给慈善机构。",
+        "B": "正确：两周内无人认领，现金就归还给发现者。",
+        "C": "无中生有：原文未提把钱交给当地政府。",
+        "D": "张冠李戴：The Northern Echo 是警员接受采访的媒体，并非刊登启事。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "福斯特警员表示，村民捡到巨款立即送交警局，展现出当地强烈的社区精神，对应选项 D。",
+      "steps": [
+        "审题关键词：policeman John Forster say about the villagers，问警员如何评价村民。",
+        "原文定位句：for them to find cash of that amount and instantly think about taking it to the police stations shows the community spirit there is.",
+        "同义替换：shows the community spirit 对应 D 项 a strong community spirit；原文还说这里并不富裕，故 B 项与原文相反。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文赞扬的是社区精神，并非与警方配合的程度。",
+        "B": "与原文相反：原文明确说这不是一个富裕的地区。",
+        "C": "偷换概念：感到困惑的是警方，村民是把捡到的钱送交警局。",
+        "D": "正确：原文说村民的举动展现出当地强烈的社区精神。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "男士在对话开头回答，他生日那天常常感觉怪怪的，像大脑要出毛病一样，对应选项 D。",
+      "steps": [
+        "审题关键词：How does the man often feel on his birthday，问男士生日时的感受。",
+        "原文定位句：I often feel strange on my birthday.",
+        "同义替换：feel strange 直接对应 D 项 Strange；兴奋、高兴、无所谓均与原文不符。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：男士说的是感觉怪异，并非兴奋。",
+        "B": "与原文相反：他对生日感到困扰，谈不上高兴。",
+        "C": "偷换概念：他感到怪异甚至焦虑，不是毫不在意。",
+        "D": "正确：原文直接说生日那天常感觉怪怪的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士说，许多人开始在生日时寻找自身存在的意义，也就是追问人生的意义，对应选项 A。",
+      "steps": [
+        "审题关键词：the woman say、many people tend to do on their birthday，问许多人过生日时的普遍行为。",
+        "原文定位句：Many begin to search for the meaning of their existence.",
+        "同义替换：search for the meaning of their existence 对应 A 项 Search for the meaning of their life；其余选项均未提及。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说许多人开始寻找自身存在的意义。",
+        "B": "无中生有：原文没有提到回顾在校岁月。",
+        "C": "无中生有：原文未说生日时召集亲友。",
+        "D": "无中生有：原文没有提到与朋友谈论未来计划。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士说他喜欢为朋友们庆祝生日，却不愿成为焦点、收礼物和被小题大做，对应选项 C。",
+      "steps": [
+        "审题关键词：the man say about birthday celebrations，问男士对生日庆祝的看法。",
+        "原文定位句：I have wonderful friends and I love celebrating their birthdays. But I don't like being the center of attention",
+        "同义替换：love celebrating their birthdays 对应 C 项 enjoys celebrating others' birthdays；他不愿被关注，故 A、B、D 均错。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：他担心社交媒体让生日更公开，并不想被展示。",
+        "B": "偷换概念：他喜欢庆祝别人的生日，却不喜欢别人为自己大操大办。",
+        "C": "正确：他喜欢为朋友庆生，但不愿成为焦点、收礼物。",
+        "D": "与原文相反：他明确说不喜欢收礼物和被小题大做。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "对话结尾，女士建议把生日看作让大家相聚、一起尽情玩得开心的美好机会，对应选项 B。",
+      "steps": [
+        "审题关键词：the woman suggest、at the end of the conversation，问女士最后的建议。",
+        "原文定位句：see your birthday as an opportunity to bring people together for them to have fun.",
+        "同义替换：bring people together for them to have fun 对应 B 项 socialize and have fun；捐款只是男士提出的想法。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：女士建议面对生日，而非缩小规模来消除焦虑。",
+        "B": "正确：把生日看作让大家相聚、玩得开心的机会。",
+        "C": "偷换概念：与信任的人一起面对是中间建议，不是最后的建议。",
+        "D": "偷换概念：捐款是男士自己提出的想法，并非女士最后建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士说，她终于挤出地铁后整个人疲惫不堪，这趟地铁实在让她精疲力竭，对应选项 A。",
+      "steps": [
+        "审题关键词：the woman say about her subway ride，问女士如何描述这趟地铁。",
+        "原文定位句：Once I did get out, I was totally exhausted.",
+        "同义替换：totally exhausted 对应 A 项 absolutely exhausting；她明确说没有延误，也未提气味或下错站。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说她挤出车厢后完全精疲力竭。",
+        "B": "无中生有：原文说难以呼吸，但没有提到难闻的气味。",
+        "C": "与原文相反：女士明确回答没有发生延误。",
+        "D": "无中生有：她说很难挤出车厢，并未说下错了站。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士说她正在攒钱买一辆小巧可爱的车，但车价还太贵，要等一段时间才够钱，对应选项 A。",
+      "steps": [
+        "审题关键词：why、her own car，问女士为什么还没有自己的车。",
+        "原文定位句：it'll take a while before I have enough money.",
+        "同义替换：还差钱对应 A 项 hasn't saved enough money；她已有驾照，也未提堵车或习惯公交。"
+      ],
+      "optionNotes": {
+        "A": "正确：她还在攒钱，需要一段时间才够买车的钱。",
+        "B": "无中生有：原文谈的是拥挤和费用，没有提担心堵车。",
+        "C": "与原文相反：女士说自己已经有驾照了。",
+        "D": "偷换概念：她抱怨地铁拥挤，并非因习惯公交而不买车。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士说见过太多涉及电动摩托的可怕事故，并把这些车直称为危险的怪物，对应选项 B。",
+      "steps": [
+        "审题关键词：the woman say about electric motorbikes，问女士对电动摩托的看法。",
+        "原文定位句：I've just seen too many horrible accidents involving those dangerous monsters.",
+        "同义替换：dangerous monsters 指电动摩托，对应 B 项 dangerous；嫌贵的是她想买的小汽车，不是电动摩托。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说电动摩托很受欢迎。",
+        "B": "正确：她把电动摩托称为危险怪物，见过太多可怕事故。",
+        "C": "偷换概念：嫌贵的是她想买的小汽车，不是电动摩托。",
+        "D": "无中生有：原文没有提到电动摩托是否环保。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话结尾，女士接受用拼车软件叫车的建议，并打算立刻下载这款软件使用，对应选项 D。",
+      "steps": [
+        "审题关键词：how、get to work、结尾，问女士最终打算怎样上班。",
+        "原文定位句：Not if you use a ride sharing app，随后她说 I'll download one immediately。",
+        "同义替换：ride sharing app 对应 D 项 sharing a ride；公交、慢跑、共享单车都曾被提及，但被否定或未被采纳。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：她说公交耗时翻倍且同样拥挤，并不打算坐公交。",
+        "B": "与原文相反：慢跑因空气污染被否定，她并未选择。",
+        "C": "偷换概念：共享单车只是可能选项，最终选择是拼车软件。",
+        "D": "正确：她用拼车软件叫车，即与他人拼车上班。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章介绍史蒂夫·米勒是科技行业里的一名聋人，在这样的环境中工作多年，对应选项 B。",
+      "steps": [
+        "审题关键词：What do we learn about Steve Miller，问米勒的身份。",
+        "原文定位句：Being a deaf person in tech，以及 it's a good time to be a deaf person in tech, says Miller。",
+        "同义替换：a deaf person in tech 对应 B 项 a deaf person working in IT；他需要翻译，本人并非翻译。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：他开会需要手语翻译，本人并不是翻译。",
+        "B": "正确：原文说他是科技行业的聋人，在 IT 领域工作。",
+        "C": "无中生有：原文没有说他不喜欢在会上发言。",
+        "D": "与原文相反：他说当年没有邮件短信，并非自己不用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "米勒认为，如今语音识别技术的巨大进步让实时把语音转成文字成为可能，对应选项 B。",
+      "steps": [
+        "审题关键词：making things better for people like him，问什么让像他这样的聋人处境改善。",
+        "原文定位句：Big advances in speech recognition technology have enabled communication tools to turn live speech into text in real time",
+        "同义替换：speech recognition technology 直接对应 B 项；得到改善的是沟通工具，不是他的沟通技巧。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：得到改善的是沟通工具，不是他的沟通技巧。",
+        "B": "正确：语音识别技术的巨大进步使实时转写成为可能。",
+        "C": "偷换概念：手语也能转成文字，但原文强调的是语音识别技术。",
+        "D": "无中生有：原文没有说 IT 行业发生了转型。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "视频会议配合唇读，让米勒不再担心自己能否听懂，能轻松理解会议内容，对应选项 C。",
+      "steps": [
+        "审题关键词：benefit、attending meetings via video，问视频会议给他带来什么好处。",
+        "原文定位句：He can employ lip-reading and have meetings via video instead of on the phone，且 He no longer has to worry about whether or not he can understand。",
+        "同义替换：不再担心自己能否听懂，对应 C 项 understand with ease；看到画面只是手段。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到避免被人误解。",
+        "B": "无中生有：原文没有说视频会议便于现场记笔记。",
+        "C": "正确：视频会议让他不再担心能否听懂，理解更轻松。",
+        "D": "偷换概念：看到发言者画面只是手段，目的是听懂内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章说人们回到家时，希望看到能让自己振奋、给自己一个拥抱的温暖色彩，对应选项 D。",
+      "steps": [
+        "审题关键词：upon returning home、want，问人们回家后想要什么。",
+        "原文定位句：when people return home, they want to see colours that cheer them up and give them a hug.",
+        "同义替换：colours that cheer them up 对应 D 项 cheerful colours；原文说纯白墙面不能让人振奋。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说纯白墙面无法让人振奋。",
+        "B": "偷换概念：look after you 是拟人说法，指色彩给人慰藉。",
+        "C": "偷换概念：give them a hug 是比喻，并非真的拥抱家人。",
+        "D": "正确：原文说人们回家想看让人振奋的色彩。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "文章建议，装修时不要因为某种颜色正流行或在杂志上见过就急着选择它，对应选项 A。",
+      "steps": [
+        "审题关键词：avoid doing in home decoration，问装修选色时应避免什么。",
+        "原文定位句：Don't go for a colour because it's in fashion, or you've seen it in a magazine.",
+        "同义替换：because it's in fashion 对应 A 项 because it is fashionable；原文反而建议用橱柜内部试色。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确劝人别因流行或杂志推荐而选颜色。",
+        "B": "与原文相反：原文建议可用橱柜内部空间试色。",
+        "C": "无中生有：原文没有讨论是否要自己动手刷漆。",
+        "D": "偷换概念：原文说窗框可刷亮色，并非所有窗框统一设计。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章指出，把木制框架刷成与墙壁相同的颜色，可以让房间看起来显得更大，对应选项 D。",
+      "steps": [
+        "审题关键词：make a room look bigger，问怎样让房间显得更大。",
+        "原文定位句：One can also paint the wooden frameworks the same colour as the walls, helping the rooms look bigger.",
+        "同义替换：paint the wooden frameworks the same colour as the walls 对应 D 项 Paint the wooden frameworks and walls the same colour；其余做法均未提及。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有建议把橱柜嵌入墙体。",
+        "B": "无中生有：原文没有提到挂风景画。",
+        "C": "偷换概念：原文说天花板可刷漆，但未说要与所有家具同色。",
+        "D": "正确：木框架与墙刷同色能让房间显得更大。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章说家长们越来越明白，给子女读书对支持孩子的成长与发展都至关重要，对应选项 C。",
+      "steps": [
+        "审题关键词：parents increasingly understand，问家长越来越理解什么。",
+        "原文定位句：reading to their children is critical for supporting development, and the message is getting through to them.",
+        "同义替换：critical for supporting development 对应 C 项 is important；每周三次只是调查数据。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：每周三次是调查数据，不是对家长的要求。",
+        "B": "无中生有：原文没有说阅读是每个孩子都能养成的习惯。",
+        "C": "正确：原文说给子女读书对发展至关重要，家长已接受这一观念。",
+        "D": "无中生有：原文没有建议孩子从三岁开始阅读。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "近期研究发现，婴儿期亲子共读的质量与数量可预测日后的词汇和阅读能力，对应选项 C。",
+      "steps": [
+        "审题关键词：recent research、predict children's reading skills，问什么能预测阅读能力。",
+        "原文定位句：both the quality and quantity of shared book reading in infancy predicted later childhood vocabulary and reading skills.",
+        "同义替换：quality and quantity of shared book reading in infancy 对应 C 项；原文强调的是亲子共读，不是孩子自己读书的数量。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调婴儿期的亲子共读，不是孩子自己读了多少本。",
+        "B": "无中生有：原文没有提到大脑发育的速度。",
+        "C": "正确：婴儿期共读的质量与数量能预测日后的阅读能力。",
+        "D": "偷换概念：原文说的是共读，并非一起玩耍的时间。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "研究发现，给婴儿看带具体标签的人脸或物品图片的书，他们能学到更多，对应选项 A。",
+      "steps": [
+        "审题关键词：what kind of books、help babies learn more，问哪类书有助于婴儿学习。",
+        "原文定位句：when parents showed babies books that had faces or objects with specific labels, they learned more.",
+        "同义替换：objects with specific labels 对应 A 项 specifically labeled images；原文未提玩偶、动物或故事书。"
+      ],
+      "optionNotes": {
+        "A": "正确：带具体标签的人脸或物品图片的书让婴儿学得更多。",
+        "B": "无中生有：原文没有提到玩偶和玩具的图片。",
+        "C": "无中生有：原文没有说描写动物生活的书。",
+        "D": "偷换概念：原文强调的是给图像命名，而非故事是否有趣。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章结尾建议家长，要格外用心地为孩子挑选适合与他们一起阅读的书籍，对应选项 B。",
+      "steps": [
+        "审题关键词：parents advised to do、at the end，问结尾给家长的建议。",
+        "原文定位句：parents need to choose the books they share with their children with great care.",
+        "同义替换：with great care 对应 B 项 Choose carefully；原文强调并非所有书都一样，需要精心挑选。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文强调精心挑选，不是读得越多越好。",
+        "B": "正确：家长应格外用心地挑选与孩子共读的书。",
+        "C": "无中生有：原文没有建议与其他家长交流经验。",
+        "D": "无中生有：原文未提家长自己创作绘本。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格处需一个分词，说明三项研究涉及的人数，词库中 involving 意为涉及，对应选项 K。",
+      "steps": [
+        "审题关键词：three studies、more than 18,000 participants，判断空格在名词 studies 后作后置定语。",
+        "原文定位句：The research examined three studies，后接 more than 18,000 participants。",
+        "同义替换/排除依据：studies 与人数之间需表示涉及的现在分词，involving 正合此意，其余选项均不能作此定语。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "此处需与 was 搭配的过去分词，表示养育与更积极的幸福感结果相关联，associated 符合，对应选项 B。",
+      "steps": [
+        "审题关键词：parenthood was、with more positive wellbeing outcomes，判断固定搭配。",
+        "原文定位句：parenthood was，后接 with more positive wellbeing outcomes for dads than for mums。",
+        "同义替换/排除依据：associated 与 was、with 构成固定搭配，表示与……相关联。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "该空需谓语动词，作者指出父亲更可能把玩耍视为一种活动，note 表示指出，对应选项 L。",
+      "steps": [
+        "审题关键词：the authors、that dads were more likely to take，判断主句缺少谓语。",
+        "原文定位句：the authors，后接 that dads were more likely to take。",
+        "同义替换/排除依据：note 作动词意为指出、注意到，后接 that 宾语从句，符合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格前有不定冠词 an，需以元音开头的形容词，additional 意为额外的，对应选项 A。",
+      "steps": [
+        "审题关键词：as an、activity，判断冠词 an 后需元音音素开头的形容词。",
+        "原文定位句：as an，后接 activity both when caring for their kids。",
+        "同义替换/排除依据：additional 意为额外的，与“把玩耍当作额外活动”的语义吻合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "该空与 experience 并列作谓语，需动词原形，cultivate 意为培养，与 closeness 搭配，对应选项 D。",
+      "steps": [
+        "审题关键词：experience positive feelings and、closeness，判断 and 连接的并列谓语。",
+        "原文定位句：experience positive feelings and，后接 closeness with their children。",
+        "同义替换/排除依据：cultivate closeness 意为培养亲密感，与 experience 形成并列。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "该空修饰 symptoms，需形容词，depressive 意为抑郁的，与 fewer 搭配构成抑郁症状，对应选项 E。",
+      "steps": [
+        "审题关键词：fewer、symptoms，判断名词前缺少形容词。",
+        "原文定位句：reporting greater happiness, life satisfaction, and fewer，后者修饰 symptoms。",
+        "同义替换/排除依据：depressive symptoms 指抑郁症状，与父亲幸福感更高的语境相反相成。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "此处用插入语表转折，引出母亲方面并不乐观的结果，however 符合，对应选项 H。",
+      "steps": [
+        "审题关键词：For mums、compared to women without children，判断前后语义转折。",
+        "原文定位句：For mums, ... compared to women without children, the results weren't quite as positive.",
+        "同义替换/排除依据：however 作插入语表示然而，与后文“结果不那么积极”呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "fewer 修饰可数名词复数，此处指更少的积极情绪，emotions 符合，对应选项 G。",
+      "steps": [
+        "审题关键词：fewer positive、作主语补足，判断需可数名词复数。",
+        "原文定位句：but also，后接 and fewer positive，再接 emotions。",
+        "同义替换/排除依据：emotions 意为情绪，positive emotions 与前面 greater trouble 形成对比。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "该空需副词修饰 engaging，说明并非直接从事育儿，directly 符合，对应选项 F。",
+      "steps": [
+        "审题关键词：not while engaging、in childcare，判断动词后缺副词。",
+        "原文定位句：not while engaging，后接 in childcare。",
+        "同义替换/排除依据：directly 意为直接地，说明母亲并非直接投入育儿活动。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "此处需名词，说明育儿方式对幸福感有重要影响，implications 符合，对应选项 I。",
+      "steps": [
+        "审题关键词：have important、for their wellbeing，判断固定搭配。",
+        "原文定位句：This difference suggests that，后接 might have important，再接 for their wellbeing。",
+        "同义替换/排除依据：implications 意为影响，构成对幸福感有重要影响的搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "C 段指出，我们对许多请求说好，并非真想做，而是不愿被看作无礼或不乐于助人，对应选项 C。",
+      "steps": [
+        "审题关键词：grant a request、appear polite and helpful，找“答应请求是为显得礼貌”的段落。",
+        "原文定位句：We say \"yes\" to many requests not because we want to do them, but because we don't want to be seen as rude or unhelpful.",
+        "同义替换/排除依据：don't want to be seen as rude or unhelpful 与 appear polite and helpful 同义，故匹配 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "H 段说，随着能力提升，还要学会对曾经值得把握的机会说不，并称这是难掌握的技能，对应选项 H。",
+      "steps": [
+        "审题关键词：no easy job、opportunities that were once considered worth grasping，找“对过去的好机会说不很难”的段落。",
+        "原文定位句：you also need to learn to say \"no\" to opportunities that were previously good uses of time",
+        "同义替换/排除依据：previously good uses of time 对应 once considered worth grasping，且段末说 a tough skill to master。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "E 段把“不”视为一种时间信用，说不让你保留未来时间，也就是说省下未来的时间，对应选项 E。",
+      "steps": [
+        "审题关键词：decline a request、saving your future time，找“拒绝可节省未来时间”的段落。",
+        "原文定位句：You retain the ability to spend your future time however you want.",
+        "同义替换/排除依据：保留自由支配未来时间的能力即省下未来时间，与题干同义，故匹配 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "B 段提到，人们有时甚至争着去做那些浪费时间的无谓之事，实在令人费解，对应选项 B。",
+      "steps": [
+        "审题关键词：struggle to do things、waste of time，找“人们争着做无谓之事”的段落。",
+        "原文定位句：people will occasionally fight to do things that waste time.",
+        "同义替换/排除依据：fight to do 对应 struggle to do，things that waste time 对应 a waste of time，故匹配 B 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "I 段引用德鲁克的话说，高效率地去做根本不该做的事，是最没有用处的，对应选项 I。",
+      "steps": [
+        "审题关键词：Doing efficiently、not worth doing、most useless，找“高效做无用之事”的段落。",
+        "原文定位句：There is nothing so useless as doing efficiently that which should not be done at all.",
+        "同义替换/排除依据：nothing so useless as 对应 most useless，should not be done at all 对应 not worth doing，故匹配 I 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "C 段指出，在工作中对上级说不尤其困难，这正是该段提供的核心信息，对应选项 C。",
+      "steps": [
+        "审题关键词：especially difficult、decline、superiors，找“拒绝上级特别难”的段落。",
+        "原文定位句：Saying \"no\" to our superiors at work can be particularly difficult.",
+        "同义替换/排除依据：particularly difficult 对应 especially difficult，superiors at work 对应 superiors，故匹配 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "A 段说，我们对太多其实并不想做的事情说了好，这是人们普遍存在的问题，对应选项 A。",
+      "steps": [
+        "审题关键词：agree to do too many things、in fact unwilling，找“答应太多不想做的事”的段落。",
+        "原文定位句：we say \"yes\" to too many things we don't actually want to do.",
+        "同义替换/排除依据：say yes to 对应 agree to do，don't actually want to do 对应 unwilling to do，故匹配 A 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "G 段引用著名企业家乔布斯的话说，创新就是对一千件事情不断地说不，对应选项 G。",
+      "steps": [
+        "审题关键词：famous entrepreneur、innovation、refusal to do an enormous number of things，找“创新即大量拒绝”的段落。",
+        "原文定位句：Innovation is saying，其后为 1,000 things，即对一千件事说不。",
+        "同义替换/排除依据：一千次拒绝对应 refusal to do an enormous number of things，说话者是乔布斯，故匹配 G 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "D 段开篇指出，与他人合作是生活中一个重要组成部分，需要加以重视，对应选项 D。",
+      "steps": [
+        "审题关键词：essential aspect of life、cooperate with other people，找“与人合作很重要”的段落。",
+        "原文定位句：Collaborating with others is an important element of life.",
+        "同义替换/排除依据：Collaborating with others 对应 cooperate with other people，important element 对应 essential aspect，故匹配 D 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "F 段说，拒绝有时被视为只有掌权者才能享有的奢侈，普通人难以做到，对应选项 F。",
+      "steps": [
+        "审题关键词：privilege、not enjoyed by ordinary people，找“拒绝是特权”的段落。",
+        "原文定位句：is sometimes seen as a luxury that only those in power can afford.",
+        "同义替换/排除依据：a luxury that only those in power can afford 对应 a privilege not enjoyed by ordinary people，故匹配 F 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "作者说真正引人注意的是鱼来自哪里，即如今大部分水产品都来自人工养殖，对应选项 B。",
+      "steps": [
+        "审题关键词：remarkable about the fish we eat，问作者认为我们吃的鱼有何特别之处。",
+        "原文定位句：What's really remarkable, though, is where that fish comes from，而 most of our aquatic food now comes from farming rather than fishing。",
+        "同义替换：comes from farming 对应 B 项 mostly farmed；原文没有说鱼繁殖快或历史比人类长。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说鱼繁殖得快。",
+        "B": "正确：真正引人注意的是多数水产品如今来自养殖。",
+        "C": "偷换概念：原文比较的是饲料效率，并非鱼与谷物同样重要。",
+        "D": "无中生有：原文没有说鱼的历史比人类更久。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "作者指出，要保持目前的吃鱼速度，就必须让水产养殖持续发展壮大下去，对应选项 D。",
+      "steps": [
+        "审题关键词：keep consuming fish at the current rate，问按目前速度吃鱼需要做什么。",
+        "原文定位句：To keep eating fish at the current rate, we're definitely going to need to keep aquaculture developing.",
+        "同义替换：keep aquaculture developing 对应 D 项 Expand the scale of fish-farming continuously；野生捕捞量已趋平。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：野生捕捞量已趋平，作者主张发展养殖。",
+        "B": "无中生有：原文没有提到改进捕鱼技术。",
+        "C": "与原文相反：多数鱼类种群已被过度捕捞，难以扩大。",
+        "D": "正确：keep aquaculture developing 即不断扩大养殖规模。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章指出，包括中国在内的三十五个国家，养殖的鱼已经多于野生捕捞量，对应选项 C。",
+      "steps": [
+        "审题关键词：about China、aquatic food，问文中关于中国水产品的说法。",
+        "原文定位句：some 35 countries, including China, now produce more farmed than wild-caught fish.",
+        "同义替换：produce more farmed than wild-caught 对应 C 项 raises more fish than caught from the wild；中国生产的是全球六成养殖鱼。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说中国养殖量已超过野生捕捞，并非更重视捕捞。",
+        "B": "无中生有：原文没有说中国拥有世界最大的渔业资源。",
+        "C": "正确：中国等三十五国养殖的鱼已多于野生捕捞。",
+        "D": "偷换概念：中国生产全球六成养殖鱼，而非全部鱼产品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者说，到 2050 年世界要养活约九十七亿人，水产养殖因此至关重要，对应选项 A。",
+      "steps": [
+        "审题关键词：why、aquaculture is so important，问水产养殖为何重要。",
+        "原文定位句：By 2050, the world will need to feed an estimated 9.7 billion people.",
+        "同义替换：feed an estimated 9.7 billion people 对应 A 项 feeding the world's fast-growing population；原文未提心理健康或均衡饮食。"
+      ],
+      "optionNotes": {
+        "A": "正确：养殖是养活快速增长的世界人口的必需。",
+        "B": "偷换概念：原文说人类需从鱼中获取蛋白质，未说也供动物。",
+        "C": "无中生有：原文没有提到心理健康。",
+        "D": "无中生有：原文未说养殖能保证全球均衡健康的饮食。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者用“并非灵丹妙药”说明，水产养殖在带来好处的同时也可能造成严重问题，对应选项 C。",
+      "steps": [
+        "审题关键词：no silver bullet，问作者借这一说法暗示什么。",
+        "原文定位句：However, aquaculture is no silver bullet. In some southeast Asian countries, shrimp farming does disastrous damage to marine ecosystems.",
+        "同义替换：no silver bullet 意为并非万能良方，后文举虾养殖破坏生态为例，说明养殖也有弊端。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说养殖可能带来严重问题，不只虾养殖有风险。",
+        "B": "与原文相反：原文说养殖对可持续性至关重要。",
+        "C": "正确：并非灵丹妙药，说明养殖也可能造成严重问题。",
+        "D": "无中生有：原文讲的是生态破坏，不是成本高昂。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "诺奖提醒我们，认为穷人和弱势群体是别人的问题，在道德上就是错误的，对应选项 D。",
+      "steps": [
+        "审题关键词：WFP's winning of the Nobel Peace Prize、make us realize，问诺奖让我们认识到什么。",
+        "原文定位句：Its Nobel Prize reminds us all of the moral hazard in imagining that the poor and vulnerable are somebody else's problem.",
+        "同义替换：somebody else's problem 对应 D 项 not our business；moral hazard 指道德上的问题，而非穷人处境危险。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文提到约一成一的人营养不良，但这不是诺奖启示的重点。",
+        "B": "无中生有：原文没有说所有人都可能受粮食不稳定影响。",
+        "C": "偷换概念：moral hazard 指道德风险，并非把穷人留着很危险。",
+        "D": "正确：诺奖提醒我们，认为穷人与己无关在道德上是错误的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "文章说，尽管努力数十年，全球仍有约一成一的人每天营养不良，目标远未实现，对应选项 B。",
+      "steps": [
+        "审题关键词：WFP's effort to eliminate hunger，问世界粮食计划署消除饥饿的努力成效如何。",
+        "原文定位句：Despite decades of effort to eliminate hunger, the latest estimate is that about 11% of people on the planet",
+        "同义替换：despite decades of effort 与 about 11% 的数据说明进展有限，对应 B 项 still far from its goal。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说仍有大量人营养不良，并非已保证充足供应。",
+        "B": "正确：数十年努力后仍有约一成一的人挨饿，目标远未实现。",
+        "C": "无中生有：原文没有评价抗击自然灾害的成效。",
+        "D": "偷换概念：原文说饥饿问题依然严重，并非正在全球阻止饥饿。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "文章指出，附加条件的粮食援助常常扩大贫富差距，使富人更富、穷人更穷，对应选项 A。",
+      "steps": [
+        "审题关键词：food aid is offered at a price、happen，问有偿援助会带来什么后果。",
+        "原文定位句：When aid is offered with heavy conditions attached, like loan repayment or food for resources, it often widens the gap between rich and poor",
+        "同义替换：widens the gap between rich and poor 对应 A 项 The rich will become richer and the poor poorer；原文未提参与意愿或援助可持续性。"
+      ],
+      "optionNotes": {
+        "A": "正确：附加条件的援助常扩大贫富差距，即富人更富穷人更穷。",
+        "B": "无中生有：原文没有说会有更多人愿意参与援助。",
+        "C": "与原文相反：这种有偿援助并未让穷人得到更多食物。",
+        "D": "偷换概念：原文说的是加深贫富差距，不是援助不可持续。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "文章建议科学家与贫困国家的同行分享农业和气候知识，以帮助缓解贫困与饥饿，对应选项 B。",
+      "steps": [
+        "审题关键词：scientists help、poverty and hunger，问科学家可以怎样帮忙。",
+        "原文定位句：By sharing knowledge of agriculture and climate with peers in countries most vulnerable to poverty and hunger, scientists can help reduce these problems.",
+        "同义替换：与贫困国家同行分享知识对应 B 项 sharing expertise with peers in poverty-stricken nations。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有建议与世界金融机构合作。",
+        "B": "正确：与贫困国家同行分享农业和气候知识。",
+        "C": "无中生有：原文未提设立更多食品研究项目。",
+        "D": "偷换概念：原文说的是贫困国家人民自信，不是科学家培养自尊。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者在结尾强调，最贫困国家应依靠自身力量和共享科学知识来解决粮食短缺，对应选项 C。",
+      "steps": [
+        "审题关键词：message、at the end，问作者结尾传达的信息。",
+        "原文定位句：The ability to overcome food shortages that must be built into some of the poorest countries will not come from loans；This ability will be built upon self-confident people using open and shared scientific knowledge。",
+        "同义替换：built into some of the poorest countries、will not come from loans 对应 C 项 Poor nations should enhance their own ability；原文明确否定富国贷款和世界经济机构的作用。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说富国也可能有粮食问题，但重点是穷国自力更生。",
+        "B": "与原文相反：作者并不主张富国更慷慨地提供粮食援助。",
+        "C": "正确：穷国应依靠自身能力解决粮食短缺。",
+        "D": "与原文相反：原文说这种能力不会来自世界经济机构。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
