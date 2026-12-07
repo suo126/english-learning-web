@@ -1,0 +1,769 @@
+{
+  "paperId": "cet4-2021-12-1",
+  "contentHash": "ea6772c04b7ecc05",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻指出两只狗在丹佛转机时都被送错目的地，Buddy 还被误送日本，说明联合航空把两只狗送往了错误地点，对应选项 C。",
+      "steps": [
+        "审题关键词：United Airlines 的失误，四个选项都在描述它的具体行为。",
+        "原文定位：Both of the dogs had been sent to the wrong destinations on connecting flights from Denver，明确两只狗被送错。",
+        "同义替换：sent two dogs to the wrong destinations 与原文 both of the dogs had been sent to the wrong destinations 一致。",
+        "排除：A 项误称在飞往得州的飞机上发现狗，B、D 项把宠物问题偷换成货机或航班混乱。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是狗被误送，并非在飞往得州的飞机上发现狗。",
+        "B": "无中生有：原文未提货机降错机场，属编造细节。",
+        "C": "正确：原文说两只狗在转机时都被送错目的地。",
+        "D": "偷换概念：原文是狗被送错，不是两趟国内航班被弄混。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "联合航空发言人表示将尽快安排把宠物送还主人，也就是尽快纠正这次失误，与尽快改正错误的表述一致，对应选项 A。",
+      "steps": [
+        "审题关键词：spokesperson 以及 they would do after the incident。",
+        "原文定位：We will arrange to return the pets to them as soon as possible，说明承诺尽快送回宠物。",
+        "同义替换：return the pets to them as soon as possible 即纠正错误，对应 correct their mistake as soon as possible。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文承诺尽快把宠物送回主人，即尽快纠正错误。",
+        "B": "无中生有：体检是 Buddy 抵达东京后的事，并非发言人承诺。",
+        "C": "偷换概念：私人包机是航空公司事后送回狗的安排，不是发言人所说的承诺。",
+        "D": "无中生有：原文未提再派飞机继续航程。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "原文提到 Semba 此前已经生过小象，说明她有过生育经历，与已有过幼崽的表述一致，对应选项 B。",
+      "steps": [
+        "审题关键词：mother elephant Semba 的经历。",
+        "原文定位：Semba has given birth before，直接说明她此前生过小象。",
+        "同义替换：has given birth before 与 has had babies before 同义。",
+        "排除：体重一百三十公斤的是幼象，非洲象只说明种类，六只是整个象群数量。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：一百三十公斤是新生幼象的体重，不是母象的。",
+        "B": "正确：原文明说 Semba has given birth before，即此前生过。",
+        "C": "偷换概念：原文只说她是非洲象，并未说她从非洲运来。",
+        "D": "偷换概念：六只是动物园象群总数，并非她的家庭成员数。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "报道引用动物园负责人的话说，这头小象出生过程顺利且没有并发症，与过程顺利的表述一致，对应选项 C。",
+      "steps": [
+        "审题关键词：the birth of the new baby elephant 的情况。",
+        "原文定位：the elephant's birth went smoothly and that there were no complications。",
+        "同义替换：went smoothly 对应 was smooth，且明确没有并发症。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是怀孕持续二十二个月，不是分娩耗时二十二小时。",
+        "B": "与原文相反：原文明确说 there were no complications。",
+        "C": "正确：原文说 birth went smoothly，即分娩过程顺利。",
+        "D": "偷换概念：Dr. Sue Tygielski 是运营主管，不是由她监控分娩。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "原文直接说明这家餐厅建在海面上方的木质结构上，与建在海面之上的表述完全一致，对应选项 D。",
+      "steps": [
+        "审题关键词：restaurant 的位置或特点。",
+        "原文定位：The restaurant was built on a wooden structure above the sea-water。",
+        "同义替换：above the sea-water 与 built above the sea-water 对应。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提餐厅人气旺盛，只讲戒指失而复得的故事。",
+        "B": "偷换概念：三年前是夫妻用餐的时间，不是餐厅开业时间。",
+        "C": "无中生有：原文只说一对夫妻来用餐，并未说常有新婚夫妇光顾。",
+        "D": "正确：原文明说餐厅建在海面上方的木结构上。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "原文说餐厅经理最近决定更换木甲板，并在更换时找到了金戒指等物品，与更换木甲板的表述一致，对应选项 B。",
+      "steps": [
+        "审题关键词：manager 最近决定做什么。",
+        "原文定位：the restaurant manager Ryan Krivoy decided to replace the wooden deck。",
+        "同义替换：replace the wooden deck 与 replace the restaurant's wooden deck 对应。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提扩大海滩生意。",
+        "B": "正确：原文明说经理决定更换餐厅的木甲板。",
+        "C": "偷换概念：发照片到网上的是女服务员，不是经理。",
+        "D": "偷换概念：戒指与银婚无关，原文未提经理庆祝银婚纪念日。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "原文说女服务员把戒指照片发到脸书上，这条帖子被转发约五千次，与在网上发布戒指照片的表述一致，对应选项 C。",
+      "steps": [
+        "审题关键词：waitress 对找回的戒指做了什么。",
+        "原文定位：The restaurant waitress Sasha Formica posted a picture of the ring on Facebook。",
+        "同义替换：posted a picture of the ring on Facebook 对应 posted its picture on Facebook。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：戒指由餐厅寄回，原文未提服务员出售它。",
+        "B": "偷换概念：服务员是把照片发到网上，不是把戒指交给经理。",
+        "C": "正确：原文明说服务员把戒指照片发到脸书上。",
+        "D": "偷换概念：戒指是餐厅寄回给夫妇的，不是服务员立即归还。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士开头表示难以置信猎鸭在许多地方仍然合法，直接对应猎鸭在世界许多地区仍属合法的表述，对应选项 D。",
+      "steps": [
+        "审题关键词：the woman find unbelievable。",
+        "原文定位：I can't believe that duck hunting is still legal in so many parts of the world。",
+        "同义替换：can't believe that duck hunting is still legal 对应 unbelievable 与 remains legal。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：鸭数量下降是客观证据，不是女士感到难以置信的事。",
+        "B": "与原文相反：对话认为气候变化确实影响鸭的生存，而非影响很小。",
+        "C": "无中生有：原文未说澳大利亚、加拿大和美国不吃鸭肉。",
+        "D": "正确：女士难以置信猎鸭在世界许多地方仍然合法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "原文说由于干旱，鸭子的栖息地在近几十年不断缩小，干旱正是栖息地缩小的原因，对应选项 A。",
+      "steps": [
+        "审题关键词：shrinking of ducks' habitats in Australia 的原因。",
+        "原文定位：their habitats have been shrinking in recent decades because of the droughts。",
+        "同义替换：because of the droughts 直接点明原因，对应 droughts。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说栖息地缩小是因为干旱。",
+        "B": "无中生有：对话提到澳大利亚的干旱，未提丛林大火。",
+        "C": "偷换概念：农业是猎鸭历史背景，不是栖息地缩小的原因。",
+        "D": "偷换概念：猎杀是栖息地缩小后的后果之一，不是栖息地缩小的原因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "原文说在西方国家几乎不吃这些禽类的肉，说明其肉不受欢迎，因此没有商业养殖，对应选项 B。",
+      "steps": [
+        "审题关键词：no commercial farming of ducks and geese in Western countries 的原因。",
+        "原文定位：Their meat is hardly eaten in Western countries。",
+        "同义替换：hardly eaten 说明肉不受欢迎，对应 meat is not that popular。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提鸭鹅难以驯化。",
+        "B": "正确：原文说西方几乎不吃其肉，即肉不受欢迎。",
+        "C": "无中生有：原文没有提到养殖是否环保。",
+        "D": "无中生有：原文未从成本角度解释，属无依据推测。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "原文说过去农民曾大量毒杀鸭子，因为鸭子有时会毁坏庄稼，与大量毒杀野鸭的表述一致，对应选项 D。",
+      "steps": [
+        "审题关键词：farmers in her grandfather's time 的行为。",
+        "原文定位：farmers used to poison them in large numbers。",
+        "同义替换：poison them in large numbers 对应 poisoned wild ducks in large numbers。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：传统运动指猎鸭，但女士强调的是农民毒杀鸭子的行为。",
+        "B": "偷换概念：为食物猎杀是十九世纪的情况，不是祖父时代农民的做法。",
+        "C": "无中生有：原文没有提到农民养鸭鹅取蛋。",
+        "D": "正确：原文明说过去农民大量毒杀鸭子。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士询问粉刷费用，并担心施工期间无法住在自己家里，说明她计划重新粉刷房屋，对应选项 A。",
+      "steps": [
+        "审题关键词：the woman planning to do。",
+        "原文定位：So, how much would the paint job cost 与 I could not live here in my own house during those two days。",
+        "同义替换：paint job 与自己的房子对应 have her house repainted。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士全程咨询粉刷房屋的费用与安排。",
+        "B": "偷换概念：家具只需搬开，并非她打算更换旧家具。",
+        "C": "偷换概念：她担心要暂离自家，不是要搬进刚粉刷好的房子。",
+        "D": "偷换概念：计算费用的是男子，女士是来询问报价的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士听到总价三千美元后直言超出预期，说明她最关心的是粉刷工程的花费，对应选项 B。",
+      "steps": [
+        "审题关键词：the woman's chief concern。",
+        "原文定位：this job would come to $3,000 后她说 that's more than I expected。",
+        "归纳：她的反应集中在价格，说明主要顾虑是费用。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：两天工期由男子说明，不是女士的核心担忧。",
+        "B": "正确：女士得知总价后表示超出预期，最关心花费。",
+        "C": "偷换概念：她没有追问我怎么刷，关心的是报价。",
+        "D": "偷换概念：需要两人是男子解释费用的理由，非女士的疑问。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "原文说施工期间她不能住在自己家里，只能去朋友家借住或住酒店，也就是需要另找住处，对应选项 C。",
+      "steps": [
+        "审题关键词：施工期间这位女士不得不做什么。",
+        "原文定位：I would have to stay with a friend or check into a hotel。",
+        "同义替换：stay with a friend or check into a hotel 对应 stay somewhere else。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：需要搬走家具的是施工方，不是她遮盖家具。",
+        "B": "偷换概念：她只是提到可以住朋友家，并未请朋友帮忙刷墙。",
+        "C": "正确：她表示只能借住朋友家或住酒店，即另找住处。",
+        "D": "无中生有：原文未提她需亲自监工。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士最后意识到粉刷房子比预想的麻烦得多，因为要搬家具，还得暂时离开住处，对应选项 B。",
+      "steps": [
+        "审题关键词：come to realize at the end。",
+        "原文定位：painting my house is far more troublesome than I had anticipated。",
+        "同义替换：far more troublesome than I had anticipated 对应 more trouble than she thought。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：她想到借住朋友家，但没提请朋友帮忙刷墙。",
+        "B": "正确：原文明说她意识到粉刷比预想的麻烦得多。",
+        "C": "无中生有：原文没有说应该更早粉刷房子。",
+        "D": "与原文相反：原文说搬家具增加麻烦，并未说搬家具比粉刷更难。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "原文明确指出小学阶段作业的主要目的是培养良好习惯，如学会计划和自律，对应选项 A。",
+      "steps": [
+        "审题关键词：main aim of homework for primary school kids。",
+        "原文定位：At the primary level, the main aim is to cultivate good habits。",
+        "同义替换：cultivate good habits 与 To cultivate good habits 完全一致。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明说小学阶段作业的主要目标是培养好习惯。",
+        "B": "偷换概念：为中学做准备不是原文所说的小学作业目标。",
+        "C": "偷换概念：复习课堂所学是中学阶段延伸学习的内容。",
+        "D": "无中生有：原文没有提到激发学习兴趣。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章建议家长为孩子营造理想的学习环境，使其能迅速进入作业状态并专心完成，对应选项 B。",
+      "steps": [
+        "审题关键词：suggest parents do to help their children。",
+        "原文定位：Creating an ideal working environment will make it easier for them to get down to their assignments quickly。",
+        "同义替换：creating an ideal working environment 对应 create an ideal study environment。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文建议讨论所学内容，并非讨论学业成绩。",
+        "B": "正确：原文建议营造理想的学习环境。",
+        "C": "与原文相反：文章多处建议家长帮助和鼓励，而非让孩子完全独立。",
+        "D": "无中生有：原文未提及时检查作业。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "原文建议面对多项作业时先做自己喜欢的一项，因为这样会让孩子更容易开始，对应选项 C。",
+      "steps": [
+        "审题关键词：children do to deal with multiple assignments。",
+        "原文定位：When there are several different assignments, make sure they begin with one they enjoy。",
+        "同义替换：begin with one they enjoy 对应 start with something they enjoy。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：趁未疲倦做最难任务是第二步，不是面对多任务的第一步。",
+        "B": "与原文相反：原文建议先做喜欢的，最难的放在第二项。",
+        "C": "正确：原文建议先做自己喜欢的那一项。",
+        "D": "无中生有：原文没有按重要性排序的建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "原文说墨西哥石油公司员工若达到特定体重标准，每年可获近三百美元奖励，对应选项 A。",
+      "steps": [
+        "审题关键词：qualify for the bonus in Mexican oil company。",
+        "原文定位：will receive a healthy incentive of almost $300 a year if they meet certain body weight standards。",
+        "同义替换：meet certain body weight standards 对应 meet its body weight standards。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说达到特定体重标准即可获得奖励。",
+        "B": "偷换概念：原文是减重百分之十，不是减三十磅。",
+        "C": "偷换概念：政策看结果指标，不看谁最努力。",
+        "D": "偷换概念：百分之十指减重比例，不是最瘦人群的前百分之十。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "批评者认为体重受基因和环境因素影响、个人难以控制，因此这项奖励政策不公平，对应选项 D。",
+      "steps": [
+        "审题关键词：批评者对这项奖励政策的看法。",
+        "原文定位：a person's weight is influenced by genetic and environmental factors 与 which makes the bonus unfair。",
+        "同义替换：makes the bonus unfair 直接对应 unfair。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有用不切实际评价该政策。",
+        "B": "偷换概念：inconsistent 是另一些专家的说法，批评者的结论是不公平。",
+        "C": "无中生有：原文未提政策难以管理。",
+        "D": "正确：原文明确说该奖励政策不公平。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "专家建议更有效的做法是在员工中倡导健康行为，例如提供健身会员，而不是围绕体重发钱，对应选项 C。",
+      "steps": [
+        "审题关键词：experts propose companies do about workers' wellbeing。",
+        "原文定位：A more productive method of encouraging health among employees is to promote healthy behaviors。",
+        "同义替换：promote healthy behaviors 对应 encourage healthy behaviors。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：专家认为围绕金钱做文章是错误做法，而非提高奖金。",
+        "B": "偷换概念：原文谈的是个人健康行为，不是改善工作环境。",
+        "C": "正确：原文建议公司倡导员工的健康行为。",
+        "D": "偷换概念：提供零食只是举例，且原文强调更健康的饮食。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "原文说活动人士警告英国政府在防止左撇子学生落后于同龄人方面做得不够，对应选项 A。",
+      "steps": [
+        "审题关键词：criticizing the British government 的原因。",
+        "原文定位：the British government is not doing enough to prevent left-handed pupils from falling behind their peers。",
+        "同义替换：not doing enough 对应 has not done enough to help left-handed children。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说政府在帮助左撇子学生方面做得不够。",
+        "B": "无中生有：原文未把左撇子儿童当作残疾人对待。",
+        "C": "无中生有：原文未提为左撇子修建专门设施。",
+        "D": "偷换概念：政府被批评的是缺乏行动，不是忽视相关运动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "近年研究表明左撇子儿童更容易出现学习困难，且智商测试得分也普遍偏低，对应选项 D。",
+      "steps": [
+        "审题关键词：studies in recent years show about left-handed children。",
+        "原文定位：left-handed children are more likely to suffer with learning difficulties and their scores are lower on IQ tests。",
+        "同义替换：suffer with learning difficulties 对应 have more difficulties in learning。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说其智商测试得分更低，而非与其他孩子一样聪明。",
+        "B": "偷换概念：原文提到书写潦草是挑战，不是独特书写风格。",
+        "C": "无中生有：原文讲学习困难和智商得分，未说心理问题。",
+        "D": "正确：原文说左撇子儿童更易出现学习困难。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "活动人士要求教育部记录哪些孩子是左撇子及其学业成就，也就是追踪他们的在校表现，对应选项 D。",
+      "steps": [
+        "审题关键词：demand the department of education do。",
+        "原文定位：They want the department of education to record which children are left-handed and what their educational attainments are。",
+        "同义替换：record which children are left-handed and what their educational attainments are 对应 keep track of left-handed children's school performance。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提惩罚歧视左撇子的教师。",
+        "B": "偷换概念：活动人士关注学业成就与书写，不是心理健康。",
+        "C": "无中生有：原文未提培养多种职业技能。",
+        "D": "正确：原文要求记录左撇子儿童及其学业成绩。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "活动人士指出监狱中左撇子的比例异常之高，并追问这种现象背后的原因何在，对应选项 B。",
+      "steps": [
+        "审题关键词：活动人士想了解狱中左撇子人数为何如此之高。",
+        "原文定位：these prison numbers are unusually high and ask why it is the case。",
+        "同义替换：ask why it is the case 对应选项中对人数居高原因的追问。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只问原因，未提如何减少人数。",
+        "B": "正确：原文说他们追问狱中左撇子比例为何如此之高。",
+        "C": "偷换概念：原文已给出高比例这一事实，追问的是原因不是比例。",
+        "D": "无中生有：原文未问比例是否持续上升。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格处修饰 individuals，表示关系由两个独特的个体组成，unique 意为独特的，与语境契合，对应选项 O。",
+      "steps": [
+        "审题：a relationship is made of two 后接 individuals，空格需形容词修饰个体。",
+        "语义：句意强调关系由两个各不相同的个体组成，unique 意为独特的。",
+        "排除：confused 与 puzzled 指困惑，修饰个体不合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格与 lack 并列，指个体拥有或缺少的性格特质，possess 意为拥有，对应选项 I。",
+      "steps": [
+        "审题：the personality traits these individuals 后接 or lack，空格需与 lack 并列的动词。",
+        "语义：拥有或缺少的性格特质，possess 意为拥有。",
+        "排除：acknowledge 意为承认，assess 意为评估，均不与 traits 直接搭配表拥有。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格说明关系更可能或更不可能持续，endure 意为持久，与前后搭配最契合，对应选项 D。",
+      "steps": [
+        "审题：make a relationship more or less likely to 后接空格，需动词原形。",
+        "语义：性格特质会影响关系能否长久，endure 意为持续、持久。",
+        "排除：possess 与 acknowledge 均不能表示关系持续。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "此处为被动结构，谦逊有时会被误认为缺乏自信，confused 意为混淆的，符合句意，对应选项 C。",
+      "steps": [
+        "审题：Humility can sometimes be 与 with a lack of confidence 之间需过去分词。",
+        "语义：句子表示谦逊有时会被误当作缺乏自信。",
+        "判断：confused 意为混淆的，符合这一被动表达，puzzled 虽指困惑但不贴切。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格前有定冠词 the、后有 of 短语，指谦逊体现美好品质的存在，presence 意为存在，对应选项 J。",
+      "steps": [
+        "审题：indicates the 与 of deeply admirable personal qualities 之间需名词。",
+        "语义：being humble 意味着具备令人钦佩的品质，presence 意为存在。",
+        "排除：status 意为地位，与 of 短语搭配不合语义。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格前有 accurately 修饰，后接 your deficiencies，指准确评估自身不足，assess 意为评估，对应选项 B。",
+      "steps": [
+        "审题：the ability to accurately 后接 your deficiencies，空格需动词原形。",
+        "语义：谦逊意味着能准确评估自己的不足，assess 意为评估。",
+        "排除：acknowledge 意为承认，与 accurately 搭配不如 assess 贴切。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格与 intelligent 形成程度对照，指虽聪明但并非天才，genius 意为天才，对应选项 F。",
+      "steps": [
+        "审题：you are intelligent but realize that you are not a 后需名词。",
+        "语义：intelligent 与更高层次的 genius 形成转折对照。",
+        "排除：status 与 presence 均不能表示人的智力水平。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格后接 mistakes，与 see value 并列，指谦逊者能承认错误，acknowledge 意为承认，对应选项 A。",
+      "steps": [
+        "审题：They can 后接 mistakes, see value in things, 空格需动词原形。",
+        "语义：与 see value 并列，指正视并承认错误，acknowledge 意为承认。",
+        "排除：endure 意为忍受，assess 意为评估，均不如 acknowledge 贴合此处态度。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格作表语，呼应前文研究，表示谦逊对关系大有裨益并不令人意外，surprising 意为令人惊讶的，对应选项 M。",
+      "steps": [
+        "审题：Perhaps it is not 后接 then, that 从句，空格需形容词作表语。",
+        "语义：研究已说明谦逊的价值，因此这并不令人意外，surprising 符合。",
+        "排除：unique 意为独特的，permanent 意为永久的，均不合此处句式。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格修饰动词 rate，表示人们往往对配偶身上的这种品质评价很高，highly 意为高度地，对应选项 G。",
+      "steps": [
+        "审题：people tend to rate this quality 与 in their spouse 之间需副词。",
+        "语义：rate highly 表示评价很高，highly 意为高度地。",
+        "排除：extremely 与 thoroughly 虽为副词，但不与 rate 构成常用搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "H 段说职业女性若未达到兼顾事业与家庭的目标就会感到内疚，与追求高目标失败而内疚的表述一致，对应选项 H。",
+      "steps": [
+        "审题关键词：career women、aim high、feel guilty、their goals。",
+        "原文定位：When women don't reach this ideal, they feel guilty。",
+        "同义替换：don't reach this ideal 对应 fail to achieve their goals，feel guilty 原词复现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "E 段引用联合国数据指出，女性承担的无偿家务几乎是男性的三倍，与女性家务量三倍于男性的表述一致，对应选项 E。",
+      "steps": [
+        "审题关键词：unpaid housework、triple、women 与 men 的家务量对比。",
+        "原文定位：women do nearly three times as much unpaid domestic work as men。",
+        "同义替换：nearly three times 对应 triple，unpaid domestic work 对应 unpaid housework。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "C 段引用研究称女性患严重压力和焦虑的可能性是男性的两倍，与女性持续承受更多严重压力的表述一致，对应选项 C。",
+      "steps": [
+        "审题关键词：报道称女性持续比男性承受更多严重压力。",
+        "原文定位：Women are twice as likely to suffer from severe stress and anxiety as men。",
+        "同义替换：twice as likely to suffer from severe stress 对应 consistently suffer more。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "K 段建议先弄清楚压力来源，并具体找出是什么在困扰自己，以便采取相应的自我照顾措施，对应选项 K。",
+      "steps": [
+        "审题关键词：女性被建议找出压力的具体原因并加以应对。",
+        "原文定位：It is important to understand what causes your stress in the first place。",
+        "同义替换：understand what causes your stress 对应 identify the specific causes，different kinds of self-care 对应采取措施。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "F 段提到女性管理者常表现出乐观、平静等并非真实感受的情绪，与表达并非真心积极情绪的表述一致，对应选项 F。",
+      "steps": [
+        "审题关键词：women managers、expressed positive emotions、didn't really feel。",
+        "原文定位：They expressed optimism, calmness and sympathy even when these were not the emotions that they were actually feeling。",
+        "同义替换：not the emotions that they were actually feeling 对应 didn't really feel。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "I 段说压力被视作常态，女性容易把心脏病发作前的症状当作压力的后果，与把心梗征兆误认为压力症状一致，对应选项 I。",
+      "steps": [
+        "审题关键词：mistake signs of heart attacks、symptoms of stress。",
+        "原文定位：it is easy for women to shrug off those symptoms as simply the consequences of stress。",
+        "同义替换：shrug off those symptoms as simply the consequences of stress 对应 mistake signs of heart attacks for symptoms of stress。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "B 段说应用开发者李女士因忙于照顾家人和工作，压力导致失眠，与忙于工作家庭而失眠的表述一致，对应选项 B。",
+      "steps": [
+        "审题关键词：美国应用开发者、忙于工作与家庭、失眠。",
+        "原文定位：Ms. Li said her stress led to sleeplessness 与 I was so busy caring for other people and work。",
+        "同义替换：caring for other people and work 对应题干中的 attending to work and family，sleeplessness 原词复现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "G 段指出这些无形职责只有在未被完成时才会显现，与情绪劳动只有缺席时才被注意的表述一致，对应选项 G。",
+      "steps": [
+        "审题关键词：情绪劳动、noticed only when it is not done。",
+        "原文定位：These invisible duties become apparent only when you don't do them。",
+        "同义替换：become apparent only when you don't do them 对应 noticed only when it is not done。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "J 段引用乔伊斯医生的话，建议压力变大时寻求健康与保健机构的专业支持，与严重压力下寻求专业帮助的表述一致，对应选项 J。",
+      "steps": [
+        "审题关键词：Dr. Joyce、apart from self-care、professional support、severe stress。",
+        "原文定位：professional support from various health and wellness providers if stress is becoming increasingly overwhelming。",
+        "同义替换：increasingly overwhelming 对应 severe stress，professional support 原词复现。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "D 段提到有人争辩说男性也承受与女性相同的压力，暗示男女之间可能不存在压力差距，对应选项 D。",
+      "steps": [
+        "审题关键词：some people believe、may not exist a stress gap。",
+        "原文定位：Some people may argue that this is merely reported data 与 many men feel the same pressures as women。",
+        "同义替换：men feel the same pressures as women 暗示不存在压力差距。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "作者指出雇主的节省来自把成本转嫁给员工，说明居家办公让雇主受益而员工受损，对应选项 C。",
+      "steps": [
+        "审题关键词：author say about working from home。",
+        "原文定位：these savings result from passing costs on to workers。",
+        "同义替换：passing costs on to workers 对应 benefits employers at the expense of employees。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者认为远程办公未必成常态，办公室仍有优势。",
+        "B": "偷换概念：原文说员工需适应远程办公，但未强调及时适应。",
+        "C": "正确：原文说雇主节省源于把成本转嫁给员工。",
+        "D": "偷换概念：原文说城市可能根本改变，但条件是办公室闲置，非必然。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "反对者指出长时间远程办公会带来孤独、生产率下降和效率低下，与负面影响生产力的表述一致，对应选项 D。",
+      "steps": [
+        "审题关键词：some people oppose working from home 的原因。",
+        "原文定位：others note the loneliness, reduced productivity and inefficiencies of extended remote work。",
+        "同义替换：reduced productivity 对应 negatively impacts productivity。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文提到团队建设是办公室优势，并未说远程办公打击团队精神。",
+        "B": "偷换概念：私人空间成本是作者的估算角度，不是反对者理由。",
+        "C": "无中生有：原文没有提远程办公冲击传统价值观。",
+        "D": "正确：原文明确说远程办公使生产率下降。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "作者估算蒙特利尔的数据，是为把成本从猜测变为有意义的讨论，提供有说服力的依据，对应选项 A。",
+      "steps": [
+        "审题关键词：作者为何要为蒙特利尔做估算。",
+        "原文定位：brings these costs out of the realm of speculation into the realm of meaningful discussion。",
+        "同义替换：meaningful discussion 对应 serious discussion，out of the realm of speculation 对应题干所说提供可信数据。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说估算让成本进入有意义讨论，即提供可信数据。",
+        "B": "偷换概念：估算针对居家办公成本，不是说明工作模式变化。",
+        "C": "偷换概念：估算谈的是成本，不是生产率影响。",
+        "D": "偷换概念：原文聚焦雇主与员工间成本分配，不是宏观经济影响。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者计算发现雇主的节省与员工应得的补偿价值相当，即雇主收益应作为补偿给员工，对应选项 C。",
+      "steps": [
+        "审题关键词：conclude from the author's calculations。",
+        "原文定位：the savings made by employers when their staff works from home are of similar value to the compensation workers should receive。",
+        "同义替换：savings 与 compensation 等值，说明雇主收益应转作员工补偿。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者并未否定居家办公，而是主张补偿到位后重新权衡。",
+        "B": "偷换概念：原文说雇主节省与员工补偿相当，而非双方同等受益。",
+        "C": "正确：原文说雇主节省应与员工应得补偿相当。",
+        "D": "偷换概念：作者主张补偿员工，不是激励员工在家办公。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者列举办公室的活跃氛围与沟通效率等优势，主张搁置远程办公，即条件允许应避免居家办公，对应选项 A。",
+      "steps": [
+        "审题关键词：author's opinion on working from home。",
+        "原文定位：the many advantages of working in offices 与 will encourage employers to shelve the idea of remote work。",
+        "同义替换：shelve the idea of remote work 对应 should be avoided if possible。"
+      ],
+      "optionNotes": {
+        "A": "正确：作者主张搁置远程办公，即应尽量避免。",
+        "B": "偷换概念：作者未说是临时措施，而是讨论其是否应长期推行。",
+        "C": "偷换概念：节省成本是雇主的说法，作者指出其转嫁给员工。",
+        "D": "无中生有：原文未提远程办公影响企业忠诚度。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者开篇指出人类对知识的渴求是推动人类发展的动力，与推动人类社会前进的力量一致，对应选项 B。",
+      "steps": [
+        "审题关键词：author say about curiosity。",
+        "原文定位：The human thirst for knowledge is the driving force behind our successful development as a species。",
+        "同义替换：driving force behind our successful development 对应 pushes human society forward。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说科学家难以定义好奇心，并非非科学家无法理解。",
+        "B": "正确：原文说求知欲是推动人类发展的动力。",
+        "C": "与原文相反：原文说好奇心也有遗传成分且见于动物和婴儿，并非人类独有。",
+        "D": "以偏概全：原文只说好奇心有时带来危险，并非人类失败的主因。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "原文说学界普遍共识是好奇心是一种收集信息的方式，也就是驱动人们寻求信息，对应选项 A。",
+      "steps": [
+        "审题关键词：general understanding of curiosity。",
+        "原文定位：the general consensus is it's some means of information gathering。",
+        "同义替换：means of information gathering 对应 motivates people to seek information。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说好奇心是收集信息的一种方式。",
+        "B": "无中生有：原文说基因与环境交互，未说好奇心注定改变基因。",
+        "C": "偷换概念：原文同时提到好奇心的危险，未比较利弊大小。",
+        "D": "以偏概全：原文说好奇心涵盖多种行为，并非所有人类行为的基础。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "原文说基因与环境以复杂方式相互作用，共同塑造个体及其行为，与基因和环境协同作用的表述一致，对应选项 D。",
+      "steps": [
+        "审题关键词：genes shape people's behavior。",
+        "原文定位：Genes and the environment interact in many complex ways to shape individuals and guide their behavior。",
+        "同义替换：interact 对应 work in conjunction with，共同塑造行为。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说基因与环境共同作用，并非基因决定思维方式。",
+        "B": "无中生有：原文未提基因解释学习上的年龄差异。",
+        "C": "偷换概念：完成巨量学习任务的是婴儿，不是基因使人能承担巨型任务。",
+        "D": "正确：原文说基因与环境相互作用塑造行为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "原文指出大量研究表明婴儿偏好新奇事物，与倾向于追逐新奇之物的表述一致，对应选项 B。",
+      "steps": [
+        "审题关键词：numerous studies show about infants。",
+        "原文定位：Hundreds of studies show that infants prefer novelty。",
+        "同义替换：prefer novelty 对应 prefer to go after all that is novel。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未比较婴儿与成人谁更新奇好奇。",
+        "B": "正确：原文说婴儿偏好新奇的事物。",
+        "C": "偷换概念：原文说婴儿与动物都追求新奇，未比较兴趣差异。",
+        "D": "偷换概念：原文说好奇心也驱动非人类动物，并非婴儿表现出动物行为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "结尾以北极因纽特人为例，说明探索虽带来成就，也有大量失败者付出代价，呼应好奇心的代价，对应选项 A。",
+      "steps": [
+        "审题关键词：因纽特人的例子说明了什么。",
+        "原文定位：what we forget about are the tens of thousands of people that tried and failed to make it in those challenging landscapes。",
+        "归纳：该例说明探索尝试可能失败，即好奇心探索的代价。"
+      ],
+      "optionNotes": {
+        "A": "正确：该例说明探索尝试失败者众，即好奇探索的代价。",
+        "B": "偷换概念：寒冷气候只是背景，例子重点在失败者的代价。",
+        "C": "偷换概念：原文提因纽特人的创造，但例子落点在失败代价。",
+        "D": "偷换概念：原文强调被遗忘的失败者，不是从失败中学习的重要性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

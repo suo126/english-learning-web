@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2022-06-2",
+  "contentHash": "7bb6d47a46228ee4",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "句意为“你有没有花一点时间想一想这些天然香料究竟是什么”，此处需表示片刻的名词，second 与 a 构成固定搭配，对应选项 M。",
+      "steps": [
+        "审题：空格前为 a、后接不定式 to consider，需填名词或量词。",
+        "定位：原文 have you taken a … to consider what these natural flavors actually are，说明此处要表达花片刻时间。",
+        "同义替换：second 与 a 构成固定搭配，表示片刻，与句意吻合，故选 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "研究表明，包装上出现 natural 字样时人会认为食品更健康，perceive 意为认为、感知，对应选项 L。",
+      "steps": [
+        "审题：people 后接 that 从句，空格需填表示“认为、感知”的动词原形。",
+        "定位：原文 when the word “natural” appears on packaging, people … that the food within is indeed healthier。",
+        "同义替换：perceive that 意为“认为”，与从句“食品更健康”吻合，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "天然香料与人工香料在化学上差别不大，空格需与 from 搭配表示“不同于”，differ 符合，对应选项 F。",
+      "steps": [
+        "审题：空格与 much、from 搭配，构成 do not ___ much from 结构，需填不及物动词。",
+        "定位：原句 In truth, natural flavors do not … much, at least chemically speaking, from their flavor-boosting … artificial flavors。",
+        "同义替换：differ from 表示“与……不同”，与 not … much 呼应，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "冒号后的 artificial flavors 解释了天然香料的对应物，counterparts 指同类对应物，对应选项 D。",
+      "steps": [
+        "审题：冒号后的 artificial flavors 解释空格内容，需填表示“对应物、同类”的名词复数。",
+        "定位：原文 their flavor-boosting … : artificial flavors，冒号表明人工香料就是天然香料的对应物。",
+        "同义替换：counterparts 指同类对应物，即人工香料，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "人工香料用化学物质给产品带来某种特定的气味或味道，particular 意为特定的，对应选项 K。",
+      "steps": [
+        "审题：空格修饰 smell or taste，需填形容词。",
+        "定位：原文 artificial flavors use chemicals to give a product a … smell or taste。",
+        "同义替换：particular 意为“特定的”，与不定冠词 a 搭配自然，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "天然香料来源于植物或动物等原料，sources 与 come from 呼应，表示来源，对应选项 N。",
+      "steps": [
+        "审题：plant or animal 后需填复数名词，后文列举的 fruit、vegetable 等提示“来源”。",
+        "定位：原文 Natural flavors come from plant or animal … , like fruit, vegetable, meat, fish or milk。",
+        "同义替换：sources 意为“来源”，与 come from 语义一致，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "天然香料是从植物和动物中提取出来做成特定风味的，extracted 与 from 构成被动，对应选项 H。",
+      "steps": [
+        "审题：are ___ from plants and animals 需填过去分词构成被动。",
+        "定位：原文 natural flavors are … from plants and animals to create specific flavors for processed foods。",
+        "同义替换：extract from 意为“从……提取”，与 are … from 结构吻合，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "但这并不一定让人更容易弄清食品成分，not necessarily 表示不一定，对应选项 J。",
+      "steps": [
+        "审题：does not ___ make，空格修饰动词 make，需填副词。",
+        "定位：原文 But that does not … make it easier to tell what is really in your food。",
+        "同义替换：not necessarily 意为“不一定”，与 not … make 呼应，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "FDA 尚未对该术语作出界定，空格需过去分词与 has not 构成完成时，defined 合适，对应选项 E。",
+      "steps": [
+        "审题：has not ___ the term，需填过去分词，与 has 构成现在完成时。",
+        "定位：原文 Because the Food and Drug Administration (FDA) has not … the term, companies can use it …。",
+        "同义替换：defined 与 the term 搭配，意为“对该术语作出界定”，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格的主语 a specific item 是单数，后接 what 从句作宾语，需填 contains，对应选项 C。",
+      "steps": [
+        "审题：主语 a specific item 为单数，后接 what 引导的宾语从句，需填第三人称单数谓语。",
+        "定位：原文 The FDA doesn't require companies to reveal what additional chemicals a specific item …。",
+        "同义替换：contains 意为“含有”，与单数主语一致，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "C 段指出合法别墅的细节常被从其他网站盗用，与题干“窃取真实度假网站信息”一致，对应选项 C。",
+      "steps": [
+        "审题：关键词为“从真实度假网站窃取预订信息”，需找盗用合法网站内容的段落。",
+        "定位：C 段原文 Details of legitimate villas are often stolen from other sites 直接对应。",
+        "同义替换：legitimate villas 对应 authentic websites，stolen 对应 steal，锁定 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "H 段说一个银行账户被举报后骗子会换用另一个账户，以逃避追查，与题干相符，对应选项 H。",
+      "steps": [
+        "审题：关键词为“更换银行账户、逃避追查”，需找骗子换账户的段落。",
+        "定位：H 段原文 once one bank account gets reported, they simply use another。",
+        "同义替换：use another 对应更换账户，gets reported 对应被追查，锁定 H 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "E 段建议请不参加旅行的人帮忙查看网站，他们可能发现你忽略的问题，对应选项 E。",
+      "steps": [
+        "审题：关键词为“不参加旅行的人”，需找请旁人帮查网站的段落。",
+        "定位：E 段原文 asking someone not going on the holiday to have a look at the website。",
+        "同义替换：have a look at the website 对应查看网站，spot problems 对应发现问题，锁定 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "A 段称越来越多英国人的年度度假变成噩梦，付了钱的房产并不存在，与题干相符，对应选项 A。",
+      "steps": [
+        "审题：关键词为“越来越多英国度假者、别墅并不存在”，需找相应段落。",
+        "定位：A 段原文 For a growing number of people … the property they have paid thousands for does not exist。",
+        "同义替换：a growing number of 对应 more and more，does not exist 对应 nonexistent，锁定 A 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "K 段当事人谷歌代理名字才发现大量投诉，说明预订前网上核查可避免落入陷阱，对应选项 K。",
+      "steps": [
+        "审题：关键词为“预订前网上核查代理名字、避免陷阱”，需找对应段落。",
+        "定位：K 段原文 I Googled the agent's name and there were lots of complaints about him being a fraudster。",
+        "同义替换：Googled the agent's name 对应网上核查，complaints 提示被骗风险，锁定 K 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "F 段引述网络安全专家 Neate 的话称无法确知骗子是谁，与题干“难以识别”一致，对应选项 F。",
+      "steps": [
+        "审题：关键词为“难以识别、据网络安全专家”，需找专家谈识别骗子的段落。",
+        "定位：F 段原文 There is no way to definitely know who they are，由专家 Neate 说出。",
+        "同义替换：definitely know who they are 表示难以确认身份，对应 difficult to identify，锁定 F 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "B 段以 2017 年 1632 起别墅诈骗案说明此类诈骗频发，并提醒消费者警惕，对应选项 B。",
+      "steps": [
+        "审题：关键词为“被提醒、诈骗频发”，需找提醒消费者警惕诈骗的段落。",
+        "定位：B 段原文 Consumers have been warned to be aware of the potential for deception，并以 2017 年案件数量佐证。",
+        "同义替换：warned 对应 alerted，reported cases 之多体现 frequent，锁定 B 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "I 段强调阻止骗子的最终责任在消费者身上，公众须提高警觉，与题干相符，对应选项 I。",
+      "steps": [
+        "审题：关键词为“度假者自我保护”，需找责任落在消费者身上的段落。",
+        "定位：I 段原文 the only way to stop fraudsters appears ultimately to lie in the hands of the consumer。",
+        "同义替换：lie in the hands of the consumer 对应自我保护，public has to learn to be far more aware 佐证，锁定 I 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "E 段把被要求银行转账列为危险信号，并建议改用信用卡等其他支付方式，对应选项 E。",
+      "steps": [
+        "审题：关键词为“建议不要银行转账付款”，需找建议避免银行转账的段落。",
+        "定位：E 段原文 Another potential red flag is being asked to pay by bank transfer。",
+        "同义替换：red flag 提示风险，后文 We generally recommend other forms of payment, like credit card 给出替代方式，锁定 E 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "D 段指出骗子把价格控制在合理区间以免引起怀疑，与题干“定价合理以免被怀疑”一致，对应选项 D。",
+      "steps": [
+        "审题：关键词 reasonable prices 与 not to be suspected，需找定价合理免被怀疑的段落。",
+        "定位：D 段原文 Prices are kept within reasonable ranges to avoid arousing suspicion。",
+        "同义替换：avoid arousing suspicion 对应 not to be suspected，锁定 D 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "以往研究显示 82% 员工认为社交媒体能改善工作关系，60% 认为有助决策，可见多数员工持积极看法，对应选项 A。",
+      "steps": [
+        "审题：previous research 提示看第一段的研究数据。",
+        "定位：原文 Research has shown that 82% of employees think social media can improve work relationships …。",
+        "同义替换：think … can improve 对应 think positively，82% 与 60% 支撑多数，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：多数员工认可社交媒体能改善工作关系、辅助决策。",
+        "B": "无中生有：以往研究只说改善关系与辅助决策，未提提高工作效率。",
+        "C": "以偏概全：研究称能改善工作关系，而非笼统的建立联系。",
+        "D": "无中生有：原文未提员工把大量工作时间花在社交媒体上。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "作者研究发现社交媒体对生产力的削弱远不及对员工留任率的破坏，留任率即忠诚度，对应选项 B。",
+      "steps": [
+        "审题：author's own research 提示看作者本人研究的结论，而非雇主担忧。",
+        "定位：原文 Social media doesn't reduce productivity nearly as much as it kills employee retention。",
+        "同义替换：kills employee retention 对应 does much harm to employee loyalty，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者认为社交媒体对生产力的削弱没有想象中严重。",
+        "B": "正确：研究发现社交媒体严重削弱员工留任率，即忠诚度受损。",
+        "C": "偷换概念：研究关注的是员工留任率，而非工作积极性被扼杀。",
+        "D": "张冠李戴：原文说的是员工认为有助决策，并非影响雇主的决策。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "研究发现与同事在线互动者更有动力，而与外部人员互动者动力更低，效果取决于互动对象，对应选项 C。",
+      "steps": [
+        "审题：effect of online social interactions 提示比较不同互动对象的结果。",
+        "定位：原文 I found employees who engage in online social interactions with co-workers … tend to be more motivated。",
+        "对比：但 when employees interact with individuals outside the organization, they are less motivated，可见效果与互动对象有关，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及互动效果会因员工个体不同而有差异。",
+        "B": "无中生有：研究未比较不同社交媒体平台带来的效果差异。",
+        "C": "正确：与同事互动更积极，与外部人员互动更消极，关键在对象。",
+        "D": "答非所问：原文只说与外部人员互动时动力更低，未提难以测量。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "研究发现 76% 用社交媒体工作的员工对社交媒体上发现的其他机构产生兴趣，即多数在寻找新机会，对应选项 B。",
+      "steps": [
+        "审题：employees using social media for work 提示定位第四段的研究发现。",
+        "定位：原文 76% of employees using social media for work took an interest in other organizations。",
+        "同义替换：took an interest in other organizations 对应 explored new job opportunities，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及员工很少表达内心想法。",
+        "B": "正确：76% 用社交媒体工作的员工关注其他机构，即在找新机会。",
+        "C": "与原文相反：原文建议让员工更愿意协作，而非不愿协作。",
+        "D": "与原文相反：作者明确说社交媒体并未显著降低生产力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者建议管理者用社交媒体表彰员工成就、展示成功经历以降低跳槽意愿，即通过社交媒体认可员工，对应选项 C。",
+      "steps": [
+        "审题：retention risk 提示看结尾给管理者的建议。",
+        "定位：原文 by recognizing employees' accomplishments and giving visibility to employees' success stories。",
+        "同义替换：recognizing employees' accomplishments 意为“认可员工成就”，与降低留任风险的做法一致，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文只提表彰成就，未说要给员工晋升。",
+        "B": "偷换概念：是管理者展示成功故事，而非为员工创造分享机会。",
+        "C": "正确：用社交媒体表彰员工成就、宣传其成功经历以留住员工。",
+        "D": "主体颠倒：是管理者为员工宣传成功经历，而非让员工自我曝光。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "首句指出在教育预算削减的时代，远程学习可能成为常态，预算削减即财政资源缩水，对应选项 B。",
+      "steps": [
+        "审题：mainly accounts for 与 become the norm 提示看首句。",
+        "定位：原文 In the coming era of budget cuts to education, distance learning could become the norm。",
+        "同义替换：budget cuts 对应 shrinking financial resources，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：技术是政策制定者着迷的对象，并非远程学习成为常态的主因。",
+        "B": "正确：教育预算削减使远程学习成为可能，对应财政资源缩水。",
+        "C": "以偏概全：校舍费用昂贵只是预算压力的一部分，非校舍短缺。",
+        "D": "无中生有：原文未提到合格教师缺乏。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "原文列举线下上学的隐性好处，包括与同龄人互动、与老师建立关系，这正是题干所问好处，对应选项 D。",
+      "steps": [
+        "审题：关键词为“线下上学的好处”，看第二段列举的隐性好处。",
+        "定位：原文 Physically attending school has hidden benefits … interacting with peers, and building relationships with teachers。",
+        "同义替换：building relationships 对应 cultivating relationships，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：早起只是所列必要技能之一，并非题干所问的主要好处。",
+        "B": "无中生有：原文只说学校提供餐食，未提营养均衡。",
+        "C": "偷换概念：原文用“会呼吸的人”形容教师，不是指学生成长。",
+        "D": "正确：与同龄人互动、与教师建立关系是线下上学的好处。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "作者认为政策制定者易被最新技术吸引而忽视远程学习的弊端，新技术可能存在潜在缺点，对应选项 A。",
+      "steps": [
+        "审题：latest technology in education 提示看作者对技术的态度。",
+        "定位：原文 fascinated by the latest technology in education and its potential to transform education overnight，前文又说 ignore the disadvantages of distance learning。",
+        "同义替换：disadvantages 对应 potential disadvantages，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：作者提醒新技术有弊端，政策制定者不应被其吸引而盲目推广。",
+        "B": "无中生有：原文未提及技术会使许多教师失业。",
+        "C": "无中生有：原文未说技术会增加学生的经济负担。",
+        "D": "与原文相反：原文对“一夜变革教育”的说法持保留态度。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "原文说教师被期望培养学生，使其在日益严峻的就业市场中立足，即让学生具备未来竞争力，对应选项 D。",
+      "steps": [
+        "审题：teachers are expected to do 提示看第三段对教师的期望。",
+        "定位：原文 enhance their capacity to flourish in an increasingly harsh labor market。",
+        "同义替换：flourish in an increasingly harsh labor market 对应 be competitive in the future，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说培养社交技能，并非领导力。",
+        "B": "无中生有：原文未提把学生提升到管理岗位。",
+        "C": "偷换概念：原文强调适应严酷就业市场，而非宽泛的生活变化。",
+        "D": "正确：教师要让学生能在日益严酷的就业市场中立足、具备竞争力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者强调课堂的力量源于人的温度，技术再先进也只是教师的工具，无法取代人性，对应选项 A。",
+      "steps": [
+        "审题：题干问技术为何无法取代好老师，提示看末段对课堂人性的论述。",
+        "定位：原文 The power of the classroom is rooted in the humanity of the people，技术只是 should simply be a tool of a good teacher。",
+        "同义替换：humanity 对应 lacks humanity，技术仅为工具，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：课堂的力量源于人性，技术无法提供这种人性。",
+        "B": "与原文相反：原文说技术再先进也只是工具，并非不成熟。",
+        "C": "无中生有：原文未说技术无法跟踪学生的成长。",
+        "D": "无中生有：原文未讨论技术能否满足个性化需求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

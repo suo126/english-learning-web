@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2022-06-1",
+  "contentHash": "61963ac8714d03de",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻介绍了一项持续约三十年、追踪逾十万名健康行业从业者的新研究，说明其研究周期长达三十来年，对应选项 D。",
+      "steps": [
+        "审题关键词：new study、learn about，问研究本身的特点。",
+        "原文定位句：They were followed for approximately three decades.",
+        "同义替换：three decades 即约三十年，对应 D 项 as long as some thirty years；其余选项均无原文依据。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：该研究关注含糖饮料的危害，并未研究运动对睡眠的影响。",
+        "B": "偷换概念：参与者都从事健康行业，并非来自各行各业。",
+        "C": "无中生有：新闻并未提到该研究证实了以往研究的结论。",
+        "D": "正确：研究追踪参与者约三十年，即持续了三十来年。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "科学家建议限制含添加糖饮料，主张用其他饮品替代，并认为水是最佳选择，对应选项 B。",
+      "steps": [
+        "审题关键词：scientists' recommendation，问科学家的建议。",
+        "原文定位句：They argue we should replace them with other drinks, with water being the best choice.",
+        "同义替换：replace them with other drinks 且 water 为最佳选择，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文提到的是蔬菜摄入不足，并未建议多吃蔬菜。",
+        "B": "正确：科学家建议用其他饮品替代含糖饮料，水是最佳选择。",
+        "C": "与原文相反：含糖的能量饮料和运动饮料正是应被限制的对象。",
+        "D": "无中生有：原文没有建议人们养成规律锻炼的习惯。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "警方说一名64岁男子上月在高速公路休息站垃圾堆中发现两幅17世纪油画并上交，对应选项 D。",
+      "steps": [
+        "审题关键词：German police、64-year-old man，问警方对该男子的说法。",
+        "原文定位句：Police said a 64-year-old man found the paintings in a garbage pile at a highway rest stop last month.",
+        "同义替换：found the paintings 且为 17th-century oil paintings，对应 D 项。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：是警方公开呼吁寻找画作主人，男子并未询问失物。",
+        "B": "无中生有：原文没有说该男子认识画作的主人。",
+        "C": "偷换概念：画作是他在休息站垃圾堆里发现的，并非他遗留的。",
+        "D": "正确：男子在高速公路休息站发现两幅17世纪油画。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "艺术专家初步鉴定后认为，这两幅带框画均属于原作真迹，而不是仿制品，对应选项 B。",
+      "steps": [
+        "审题关键词：art expert's conclusion、two framed paintings。",
+        "原文定位句：An initial assessment by an art expert concluded the two framed paintings were originals, police said.",
+        "同义替换：originals 直接对应 B 项；两幅画出自不同画家，故其余选项不成立。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：专家初步判断它们是真迹原作，而非仿制品。",
+        "B": "正确：艺术专家初步鉴定两幅带框画为原作。",
+        "C": "无中生有：原文未说画作被意大利男孩偷走，只提到意大利画家。",
+        "D": "与原文相反：两幅画分别出自意大利和荷兰两位画家之手。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "四岁女孩穿越八公里雪林，是为生病的祖母寻求帮助，祖母后来死于心脏病，对应选项 C。",
+      "steps": [
+        "审题关键词：four-year-old girl、attempt to do。",
+        "原文定位句：A four-year-old girl has walked eight kilometers through a snowy forest to seek help for her sick grandmother",
+        "同义替换：seek help for her sick grandmother 对应 C 项 save her sick grandmother。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她与祖父同住，但此行的目的是为生病的祖母求助。",
+        "B": "答非所问：她穿越寒冷地区是为求助，并非想要离开该地区。",
+        "C": "正确：女孩跋涉雪林，是为生病的祖母寻求帮助。",
+        "D": "与原文相反：她是冒着熊和狼的威胁前行，而不是逃离它们。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "报道说女孩的母亲因把未成年人留给年迈亲属照看，正面临刑事案件的起诉，对应选项 A。",
+      "steps": [
+        "审题关键词：girl's mother、learn from the news report。",
+        "原文定位句：As a result, the girl's mother is facing a criminal case.",
+        "同义替换：facing a criminal case 对应 A 项 face a criminal charge。"
+      ],
+      "optionNotes": {
+        "A": "正确：女孩的母亲因把未成年人留给老人照看而面临刑事案件。",
+        "B": "偷换概念：一动不动躺在雪地的是祖母，不是女孩的母亲。",
+        "C": "无中生有：原文没有说母亲在严寒中四处寻找女儿。",
+        "D": "偷换概念：母亲是被儿童服务机构调查，并非在该机构工作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "报道称女孩虽然受到极端寒冷的影响，但据称没有出现任何危及生命的后果，对应选项 C。",
+      "steps": [
+        "审题关键词：what happened to the little girl。",
+        "原文定位句：though she was suffering from the effects of extreme cold, the child reportedly suffered no life-threatening effects.",
+        "同义替换：suffering from the effects of extreme cold 对应 C 项 severe cold。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：在森林待了三天的是去年另一名三岁男孩。",
+        "B": "与原文相反：女孩并未昏迷，还能独自跋涉求助。",
+        "C": "正确：女孩受到了极端寒冷带来的影响。",
+        "D": "无中生有：原文没有说她最终被亲属救出。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士介绍新朋友苏珊来自南非，她的家乡是位于南非西南部的城市开普敦，对应选项 C。",
+      "steps": [
+        "审题关键词：woman、new friend Susan，问关于苏珊的信息。",
+        "原文定位句：It's called Cape Town.",
+        "同义替换：Cape Town 直接对应 C 项 comes from the city of Cape Town。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文只说苏珊社交媒体上的照片很酷，不能推断她热衷摄影。",
+        "B": "无中生有：原文没有说苏珊刚从家乡返回。",
+        "C": "正确：苏珊的家乡是南非城市开普敦。",
+        "D": "偷换概念：女士称赞的是她家乡的照片，并非她的外貌。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士说这座山正是因为顶部平坦而得名桌山，可见它的顶端确实都是平的，对应选项 B。",
+      "steps": [
+        "审题关键词：Table Mountain、woman says。",
+        "原文定位句：The mountain is called Table Mountain because it's flat at the top.",
+        "同义替换：flat at the top 对应 B 项 a flat surface at the top。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有比较桌山与开普敦的知名度。",
+        "B": "正确：桌山因为顶部平坦而得名，故其顶端是平的。",
+        "C": "偷换概念：原文说开普敦绿意盎然且多风，并非说桌山无污染。",
+        "D": "偷换概念：开普敦由欧洲移民建立，不是桌山由此得名。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "对话提到苏珊是白人，并说她本人说自己的祖先来自英国，因此她有英国血统，对应选项 A。",
+      "steps": [
+        "审题关键词：friend Susan、learn from the conversation。",
+        "原文定位句：She says her ancestors were from Britain.",
+        "同义替换：ancestors were from Britain 对应 A 项 British ancestors。"
+      ],
+      "optionNotes": {
+        "A": "正确：苏珊说她的祖先来自英国。",
+        "B": "偷换概念：南非人口构成混杂，但苏珊本人是白人。",
+        "C": "无中生有：原文只说南非有印度裔，没说苏珊在印度长大。",
+        "D": "与原文相反：原文明确说苏珊只会说英语。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士说南非人也踢足球，但足球不如橄榄球受欢迎，可见橄榄球更受青睐，对应选项 D。",
+      "steps": [
+        "审题关键词：rugby in South Africa。",
+        "原文定位句：I think they play football, but it's not as popular as rugby.",
+        "同义替换：not as popular as rugby 即橄榄球比足球更受欢迎，对应 D 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她说不懂规则、觉得复杂，但未称橄榄球极端暴力。",
+        "B": "无中生有：原文没有说橄榄球正在成为全国性运动。",
+        "C": "偷换概念：英国及新西兰等地也流行橄榄球，并非起源于新西兰。",
+        "D": "正确：原文说足球不如橄榄球受欢迎。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士建议这位男士自己动手制作一份学习指南，以缓解本学期沉重的学习压力，对应选项 A。",
+      "steps": [
+        "审题关键词：woman advise the man to do。",
+        "原文定位句：Have you considered making a study guide?",
+        "同义替换：making a study guide 对应 A 项 prepare a study guide。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士建议他制作一份学习指南来缓解压力。",
+        "B": "无中生有：原文没有提到去咨询导师。",
+        "C": "偷换概念：她建议重新整理笔记，并非只是定期复习。",
+        "D": "无中生有：原文没有建议参加减压课程。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士说自己的主要问题是学习文件夹里塞满笔记和练习，而且非常杂乱无章，对应选项 C。",
+      "steps": [
+        "审题关键词：biggest problem、man's studies。",
+        "原文定位句：My main problem is that my study folder is full of notes and worksheets, and is badly disorganized.",
+        "同义替换：main problem 对应 biggest problem，badly disorganized 直接对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：练习纸凌乱只是学习文件夹杂乱的一部分。",
+        "B": "偷换概念：课业负担重是开头提到的困扰，不是他所说的最大问题。",
+        "C": "正确：他的学习文件夹塞满资料且杂乱无章。",
+        "D": "无中生有：原文没有说他记笔记的速度慢。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士自称是一位情感型学习者，需要与信息内容建立情感联系才能真正理解，对应选项 B。",
+      "steps": [
+        "审题关键词：what kind of learner、woman。",
+        "原文定位句：I'm an emotional learner, which means I need to connect to information emotionally to understand it.",
+        "同义替换：emotional learner 直接对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：视觉型学习者只是她举例说明的学习类型。",
+        "B": "正确：女士自称是情感型学习者。",
+        "C": "无中生有：原文没有组织型学习者这一分类。",
+        "D": "偷换概念：逻辑型学习者是她举的另一种类型。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士认为男士可以用颜色和图片代替文字来整理笔记，这样理解起来会更快，对应选项 A。",
+      "steps": [
+        "审题关键词：woman think the man can do with his notes。",
+        "原文定位句：So you think I should arrange my notes using color and pictures in place of text.",
+        "同义替换：arrange my notes using color and pictures 对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士认可用颜色和图片来整理笔记。",
+        "B": "偷换概念：按逻辑重构是逻辑型学习者的方式，不是她的建议。",
+        "C": "无中生有：原文没有让他课后把笔记背下来。",
+        "D": "偷换概念：把笔记编成故事是女士自己的做法，并非给男士的建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章指出黄金法则是一条道德原则，要求你以希望被对待的方式对待他人，对应选项 D。",
+      "steps": [
+        "审题关键词：golden rule、learn from the passage。",
+        "原文定位句：The golden rule is a moral principle which states that you should treat others the way you want to be treated yourself.",
+        "同义替换：moral principle 对应 D 项 a moral principle to guide people's behavior。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：宗教影响人们接触法则的形式，但法则本身不基于宗教。",
+        "B": "无中生有：原文说不同文化和宗教，没有说不同时代解读不同。",
+        "C": "偷换概念：法律和伦理是约束黄金法则的更高原则，不是其定义。",
+        "D": "正确：黄金法则是指导人们行为的道德原则。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "文章说对黄金法则的一项显著批评是，其应用可能在与法律和伦理冲突时产生不良后果，对应选项 C。",
+      "steps": [
+        "审题关键词：notable criticism。",
+        "原文定位句：A notable criticism of the golden rule is that its application can lead to undesirable outcomes",
+        "同义替换：lead to undesirable outcomes 对应 C 项 produce undesirable outcomes。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：批评的重点是后果不良，而不是善意被误解。",
+        "B": "无中生有：原文没有说该法则假设人性本善。",
+        "C": "正确：批评认为应用黄金法则可能带来不良后果。",
+        "D": "无中生有：原文没有提到人际关系的复杂性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "以违法者为例，文章说明多数人和社会选择把法律与伦理置于黄金法则之上，对应选项 B。",
+      "steps": [
+        "审题关键词：example of someone breaking the law、serve to show。",
+        "原文定位句：most individuals and societies choose to place laws and ethical principles above the golden rule.",
+        "同义替换：place laws and ethical principles above 即让位于更重要的原则，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：冲突只是一方面，例子重在说明如何取舍。",
+        "B": "正确：例子说明黄金法则有时须让位于更重要的原则。",
+        "C": "与原文相反：原文讨论的是不遵守法则，而非违反法律。",
+        "D": "无中生有：原文没有把遵守黄金法则列为公民责任的第一步。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "统计显示美国典型管理者仍是白人男性，说明对多样性的追求尚未转化为企业现实，对应选项 B。",
+      "steps": [
+        "审题关键词：current statistics、diversity in large corporations。",
+        "原文定位句：the typical manager in America still tends to be white and male.",
+        "同义替换：desire to bring about diversity has not translated into corporate reality 对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说大公司觉得多样性难以管理。",
+        "B": "正确：企业实际呈现的多样性未达到人们期望的程度。",
+        "C": "与原文相反：统计显示管理者仍以白人男性为主。",
+        "D": "偷换概念：原文说的是愿望未落实，不是没理解多样性概念。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "巴塞尔大学的一个研究团队最新发表的研究，聚焦于人们对职场多样性的态度，对应选项 C。",
+      "steps": [
+        "审题关键词：newly published study、focused on。",
+        "原文定位句：published their new study about people's attitudes towards diversity at work.",
+        "同义替换：people's attitudes towards diversity at work 直接对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究不是关于企业实现多样性的具体举措。",
+        "B": "以偏概全：利弊只是受访者观点的一部分，不是研究主题。",
+        "C": "正确：研究聚焦人们对职场多样性的态度。",
+        "D": "偷换概念：创新想法是多样性的益处之一，不是研究焦点。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "研究发现，当涉及自己的工作团队时，人们往往偏好与自己相似的团队成员，对应选项 A。",
+      "steps": [
+        "审题关键词：findings of the new study show。",
+        "原文定位句：when a person's own work group is involved, they tend to prefer team members who are similar to themselves.",
+        "同义替换：prefer team members who are similar to themselves 对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：研究显示人们倾向与和自己相似的成员共事。",
+        "B": "偷换概念：雇主重视多样性是背景信息，不是研究发现。",
+        "C": "无中生有：原文没有比较雇主与雇员看法的差异。",
+        "D": "与原文相反：原文说在自己受影响时对可行性的疑虑更重。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章说懂得何时在书面与口头交流形式之间转换，是国际商务成功的重要关键，对应选项 D。",
+      "steps": [
+        "审题关键词：major key to success in international business。",
+        "原文定位句：Understanding when it's appropriate to exchange one form for another can be a major key to success in international business.",
+        "同义替换：when it's appropriate to exchange 对应 D 项 Using different forms of communication appropriately。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：关键是适时转换沟通形式，不是挑选签约时机。",
+        "B": "偷换概念：随时改变说法曲解了 exchange one form for another。",
+        "C": "与原文相反：原文强调因文化而异的平衡，并非一律并重。",
+        "D": "正确：恰当使用不同沟通形式是国际商务成功的关键。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章说在中东部分地区，口头协议被视为具有严格约束力，与个人荣誉相关，对应选项 A。",
+      "steps": [
+        "审题关键词：spoken word agreements、Middle East countries。",
+        "原文定位句：In parts of the Middle East, you'll find spoken word agreements are seen as seriously binding.",
+        "同义替换：seen as seriously binding 直接对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：口头协议在中东部分地区被视为极具约束力。",
+        "B": "与原文相反：原文说口头协议与个人荣誉相关，因而受到重视。",
+        "C": "偷换概念：被当作谅解备忘录看待的是书面合同。",
+        "D": "与原文相反：原文说书面合同反而被视为较次要的备忘。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章说西方职场文化高度重视书面文字，这种重视在合同上达到最高程度，对应选项 B。",
+      "steps": [
+        "审题关键词：Western working culture。",
+        "原文定位句：Western working culture tends to place a high value on the written word",
+        "同义替换：place a high value on the written word 且强调 when it comes to contracts，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：最高强度指对合同的重视，不是文化进化的最高阶段。",
+        "B": "正确：西方职场文化高度重视书面合同。",
+        "C": "偷换概念：原文说合同须严格执行，并未称其不可更改。",
+        "D": "无中生有：原文没有说口头协议在西方逐渐减少。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章说日本公司虽已签约，却可能不受合同每个细节约束，条款未必严格执行，对应选项 D。",
+      "steps": [
+        "审题关键词：Japanese firm、view a written contract。",
+        "原文定位句：a Japanese firm may have signed a contract, but they may not feel bound by every detail of it",
+        "同义替换：may not feel bound by every detail 对应 D 项 terms may not be strictly binding。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说日本公司事后可能要求重新谈判条件。",
+        "B": "偷换概念：严格照字面执行是美国、法国和德国的做法。",
+        "C": "无中生有：原文没有说合同能加强商业合作关系。",
+        "D": "正确：日本公司可能不受合同每个细节的严格约束。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "牙齿若只是工具，人们会希望它无论如何咀嚼都不痛，故此处应填表示咀嚼的 chew，对应选项 C。",
+      "steps": [
+        "审题关键词：mere tools、could just ___ under any condition，判断此处需要动词。",
+        "原文语境：why do they feel pain 与 under any condition 形成对照，说明人们希望牙齿随时能咀嚼。",
+        "词义匹配：chew 意为咀嚼，正是牙齿作为工具的本职动作，其余词义不合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "尽管牙齿不适令人烦恼，但牙齿如此敏感其实有充分理由，故此处填 dental，对应选项 G。",
+      "steps": [
+        "审题关键词：In spite of our ___ discomfort、good reason，需要修饰不适的形容词。",
+        "原文定位句：there's a good reason our teeth are so sensitive",
+        "词义匹配：dental 意为牙齿的，dental discomfort 即牙齿不适，其余选项不合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "牙痛是一种防御机制，确保牙齿受损时我们能察觉并采取行动，故填 defense，对应选项 F。",
+      "steps": [
+        "审题关键词：Tooth pain、___ mechanism，判断所填词修饰机制，并促使我们察觉损伤。",
+        "原文定位句：when a tooth is being damaged we'll notice and do something about it",
+        "词义匹配：defense mechanism 即防御机制，说明牙痛的保护作用，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "牙齿磨损到一定程度、下层组织暴露时便会疼痛，故此处填 underneath，对应选项 O。",
+      "steps": [
+        "审题关键词：worn down enough、the tissue ___ is exposed，需表示位置的词。",
+        "原文定位句：where the tissue {{29}} is exposed",
+        "词义匹配：underneath 意为在下面，指暴露的是牙齿下层组织，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "若牙齿不痛，人们可能继续在会损伤牙齿的情形下使用它们，故填 continue，对应选项 E。",
+      "steps": [
+        "审题关键词：If teeth didn't feel pain、we might ___ to use them，需接 to 的动词。",
+        "原文定位句：in situations that damage them",
+        "词义匹配：continue 后接 to do，意为继续做，符合不痛就会继续误用的语境，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "对人类而言，损伤成年牙齿很麻烦，因为人不像鳄鱼能不断换牙，故填 adult，对应选项 A。",
+      "steps": [
+        "审题关键词：for humans、damaging ___ teeth is a problem。",
+        "原文定位句：is a problem because, unlike crocodiles",
+        "词义匹配：adult teeth 指成年人的牙齿，与下文不能再换牙呼应，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "人不像鳄鱼可以不断替换牙齿，成年后无法再换新牙，故填 replace，对应选项 L。",
+      "steps": [
+        "审题关键词：unlike crocodiles、we can't ___ them，需填动词。",
+        "原文定位句：unlike crocodiles, we can't {{32}} them",
+        "词义匹配：replace 意为替换，指人类无法像鳄鱼那样更换牙齿，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "牙齿最内层含有血管和神经，因而能够感到疼痛，故此处填 contains，对应选项 D。",
+      "steps": [
+        "审题关键词：the innermost layer of the tooth、both blood vessels and nerves。",
+        "原文定位句：as that layer of the tooth {{33}} both blood vessels and nerves",
+        "词义匹配：contains 意为含有，说明该层包含血管和神经，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "牙齿敏感者常抱怨由冷热引发的牙痛，故此处填表示引发的 triggered，对应选项 N。",
+      "steps": [
+        "审题关键词：tooth pain ___ by heat or cold，需过去分词作后置定语。",
+        "原文定位句：tooth pain {{34}} by heat or cold",
+        "词义匹配：triggered 与 by 搭配，意为由……引发，符合冷热引发牙痛的语境，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "内层神经感到的疼痛可能与喝很冷的东西有关，故此处填 associated，对应选项 B。",
+      "steps": [
+        "审题关键词：they feel pain、which may be ___ with、drinking something very cold。",
+        "原文定位句：which may be {{35}} with, say, drinking something very cold",
+        "词义匹配：associated 与 with 搭配，意为与……相关，说明疼痛与喝冷饮有关，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "文中建议从公司官网的文字和博客入手，寻找有关公司文化的线索，该信息在 G 段，对应选项 G。",
+      "steps": [
+        "审题关键词：clues about the culture、company's website。",
+        "原文定位句：Start with the most obvious place first: the company's website.",
+        "段落匹配：G 段整段讲如何通过官网了解公司文化，与题干一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "文中说在真正入职之前弄清一家公司的情况可能颇有难度，该信息出现在 D 段，对应选项 D。",
+      "steps": [
+        "审题关键词：difficult to know the real situation、until you become part of it。",
+        "原文定位句：figuring out what a company is like before you actually work there can be a bit of a challenge.",
+        "段落匹配：D 段指出入职前难以了解公司真实情况，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "文中反问能否在一家公司找到全部理想条件，答案是机会渺茫，该内容在 M 段，对应选项 M。",
+      "steps": [
+        "审题关键词：impossible、every expectation met。",
+        "原文定位句：What are my chances of finding all of those things with one employer?",
+        "段落匹配：M 段回答 slim to none，即几乎不可能，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "作者说这份工作在纸面上看似乎完全适合自己，即职位描述令人满意，该内容在 A 段，对应选项 A。",
+      "steps": [
+        "审题关键词：reading its description，即单看职位描述就认为工作理想。",
+        "原文定位句：On paper, the job seemed perfect for me",
+        "段落匹配：A 段首句说这份工作在纸面上看似完美，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "文中建议先写下对前雇主不满意的地方以及自己看重的方面，该建议在 F 段，对应选项 F。",
+      "steps": [
+        "审题关键词：written list、likes and dislikes、previous employment。",
+        "原文定位句：Start by writing down the things you didn't like about previous employers, as well as the parts you really valued.",
+        "段落匹配：F 段建议把好恶写下来列成清单，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "文中说面试结尾的提问环节正是问清迫切文化疑问的好机会，该内容在 K 段，对应选项 K。",
+      "steps": [
+        "审题关键词：at the end of an interview、seize the opportunity、urgent questions。",
+        "原文定位句：That's the perfect opportunity to speak up and get your burning company culture questions answered!",
+        "段落匹配：K 段讲面试末尾应向面试官提问，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "文中强调首先要弄清楚自己究竟想从未来雇主那里得到什么，该内容在 E 段，对应选项 E。",
+      "steps": [
+        "审题关键词：to begin with、clear what they expect from their future employer。",
+        "原文定位句：it's important to have a solid handle on what exactly you want from your employer.",
+        "段落匹配：E 段开篇即说首先要明确自己的期望，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "文中提醒对网上关于公司的评论要持保留态度，不可全信，该提醒在 I 段，对应选项 I。",
+      "steps": [
+        "审题关键词：read with a critical eye、written about a company on the website。",
+        "原文定位句：remember to take the reviews you read with a grain of salt",
+        "段落匹配：I 段谈 Glassdoor 等评论网站，提醒读者批判看待评论。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "文中说公司文化会极大影响你对工作的感受，即与工作满意度相关，该说法在 C 段，对应选项 C。",
+      "steps": [
+        "审题关键词：job satisfaction、company culture。",
+        "原文定位句：Company culture can have a big impact on how you feel about your work",
+        "段落匹配：C 段指出文化影响工作感受，即工作满意度，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "文中说与公司内部人士交谈后，你会带着有用信息进入面试，该内容在 J 段，对应选项 J。",
+      "steps": [
+        "审题关键词：chat with an insider、useful information、prepare for an interview。",
+        "原文定位句：you'll be armed with some pretty powerful and helpful information heading into your interview!",
+        "段落匹配：J 段建议联系在职或前员工交谈，对应题干。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "作者认为选修网课的学生普遍缺乏学习动力，只为拿学分而机械地完成作业，对应选项 B。",
+      "steps": [
+        "审题关键词：students enrolled in online classes、author says。",
+        "原文定位句：students lack the desire to learn, and they simply complete their assignments to receive credit for a passing grade",
+        "同义替换：lack the desire to learn 对应 B 项 unmotivated to learn。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说在线课程便于安排时间，并未说材料容易获取。",
+        "B": "正确：作者认为学生缺乏学习的内在动力。",
+        "C": "偷换概念：按自己节奏学习是网课的宣传说法，不是作者对学生的看法。",
+        "D": "与原文相反：学生只想拿学分，其实会完成作业要求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "作者说网课作业并非为深入互动而设计，而是设计得便于评分，以应对大量学生，对应选项 A。",
+      "steps": [
+        "审题关键词：author think、online course assignments。",
+        "原文定位句：not designed for students to interact with the material in depth but designed to be graded easily",
+        "同义替换：designed to be graded easily 对应 A 项 made convenient to mark。"
+      ],
+      "optionNotes": {
+        "A": "正确：作业设计得易于评分，以应对大量学生。",
+        "B": "与原文相反：作者说作业并非为深入互动而设计。",
+        "C": "无中生有：原文没有说作业基于容易获取的材料。",
+        "D": "偷换概念：要迎合的是学生人数多，不是学生的需求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "作者指出网课中学生在课堂上彼此互动很少，较难建立学习小组和同伴关系，对应选项 D。",
+      "steps": [
+        "审题关键词：disadvantage of online classes、interaction amongst students。",
+        "原文定位句：It can be harder for students to create study groups and form relationships with their peers.",
+        "同义替换：form relationships with their peers 对应 D 项 build relationships with each other。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：直播课多安排在中午，并非上课时间不规律。",
+        "B": "偷换概念：教授答疑时间可能不便，不等于办公室难以进入。",
+        "C": "无中生有：原文没有说教授回复邮件的负担加重。",
+        "D": "正确：网课中学生之间难以互动并建立关系。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "网课需要电脑和稳定网络，并非所有学生都有这些条件，部分人因此处于劣势，对应选项 C。",
+      "steps": [
+        "审题关键词：problem may arise、classes go online。",
+        "原文定位句：Not all students have access to these types of resources",
+        "同义替换：some students can be put at a disadvantage 即部分学生上课会有困难，对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有讨论学生是否更容易缺勤。",
+        "B": "偷换概念：担心设备和网络条件的是学生，而不是老师。",
+        "C": "正确：缺乏设备和网络的学生上网课会有困难。",
+        "D": "偷换概念：受不利影响的是部分学生，不是资源有限的学校。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "作者认为真正的教育应当重视批判性思维能力的培养，而不是一味追求便利，对应选项 D。",
+      "steps": [
+        "审题关键词：key part of genuine education。",
+        "原文定位句：they fail to provide a genuine education with an emphasis on convenience rather than critical thinking",
+        "同义替换：critical thinking 对应 D 项 analytical thinking ability。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：作者没有把获取有用知识视为真正教育的核心。",
+        "B": "偷换概念：原文没有提到在校训练现实生活技能。",
+        "C": "无中生有：原文没有说真正教育在于发展学生个性。",
+        "D": "正确：真正的教育重视培养批判性分析思维。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者认为公开辩论能促进科学界与公众的交流，帮助公众更好地理解科学，对应选项 A。",
+      "steps": [
+        "审题关键词：author think、open debate can do。",
+        "原文定位句：open debate can also promote communication between the scientific community and the public",
+        "同义替换：promote communication between the scientific community and the public 对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：公开辩论能促进公众与科学界的沟通。",
+        "B": "偷换概念：辩论可能引发困惑，不是澄清科学界内部的混乱。",
+        "C": "无中生有：原文没有说辩论能解决大学与政府之间的争端。",
+        "D": "与原文相反：原文承认信息可能被错误使用，辩论并不能防止。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "专家担心公开猜测会让公众误以为现代医学普遍缺乏共识，从而不再信任它，对应选项 B。",
+      "steps": [
+        "审题关键词：recent debate published in The New York Times、arouse concerns among experts。",
+        "原文定位句：some experts worried that such public speculation might lead people to believe that disagreement about the details meant a lack of adequate scientific consensus",
+        "同义替换：lack of adequate scientific consensus 会让公众质疑医学，对应 B 项 distrust。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：专家担心的是公众信任，不是医学研究进展受阻。",
+        "B": "正确：专家担心公开争论会使公众不信任现代医学。",
+        "C": "无中生有：原文没有提到科研经费方面的问题。",
+        "D": "偷换概念：专家担心的是公众以为缺乏共识，而非科学家无法达成共识。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "作者认为焦虑落空，因为如今公众无论辩论在哪举行都能接触到科学讨论，对应选项 C。",
+      "steps": [
+        "审题关键词：why、experts' anxiety seems misplaced。",
+        "原文定位句：These Days the public can access debates about science regardless of where they take place.",
+        "同义替换：the public can access debates 对应 C 项 debates about science are accessible to the public。"
+      ],
+      "optionNotes": {
+        "A": "答非所问：会议辩论式微不是作者认为焦虑落空的核心原因。",
+        "B": "答非所问：可参与辩论的主体增多不是焦虑落空的原因。",
+        "C": "正确：公众如今在任何地方都能接触到科学辩论。",
+        "D": "无中生有：原文没有说科学家可以随意发表意见。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "作者主张不要回避公开辩论，而应让讨论透明且充满活力，即积极拥抱它，对应选项 B。",
+      "steps": [
+        "审题关键词：author suggest scientists do about public debate。",
+        "原文定位句：But rather than avoiding such conversations, let the debates be transparent and vigorous, wherever they are held.",
+        "同义替换：rather than avoiding 即热情接纳，对应 B 项 embrace it with open arms。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：作者要的是辩论本身开放，而非多讨论辩论这件事。",
+        "B": "正确：作者主张科学家积极拥抱公开辩论。",
+        "C": "无中生有：原文没有建议为公开辩论制定新规则。",
+        "D": "与原文相反：作者反对回避和限制公开辩论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者认为科学是不断自我修正的动态过程，而非教科书里固定不变的事实，对应选项 C。",
+      "steps": [
+        "审题关键词：author say about science、last paragraph。",
+        "原文定位句：science is an honorably self-correcting process",
+        "同义替换：self-correcting process 对应 C 项 dynamic and self-improving process。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者主张摒弃科学是教科书里固定事实的观念。",
+        "B": "偷换概念：原文说辩论应显得开放真实，不是科学本身即真实。",
+        "C": "正确：科学是能够自我修正的动态过程。",
+        "D": "与原文相反：作者主张摒弃科学是固定事实集合的观念。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
