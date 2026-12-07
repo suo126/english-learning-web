@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2023-12-3",
+  "contentHash": "71624f94de38a26c",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格所在句说这些健康行为都只关注身体健康，focus on 意为关注、聚焦于，与后面的介词 on 搭配，故选 focus，对应选项 D。",
+      "steps": [
+        "审题关键词：they all ___ on physical health，需要一个能与 on 搭配的动词。",
+        "原文定位句：Each of these behaviors is important, of course, but they all {{26}} on physical health.",
+        "搭配判断：focus on 意为关注、聚焦于，与句意和介词搭配都吻合，对应选项 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格前有介词 to、后有 well-being，需要一个形容词修饰整体健康状况，overall 意为整体的，overall well-being 即整体健康，与句意吻合，对应选项 F。",
+      "steps": [
+        "审题关键词：social health is just as, if not more, important to ___ well-being。",
+        "原文定位句：social health is just as, if not more, important to {{27}} well-being.",
+        "搭配判断：overall well-being 是常见搭配，意为整体健康，对应选项 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "研究说社交圈的强度比健身追踪数据更能指示压力、幸福与健康水平，indicator 意为指标，与 of 搭配通顺，对应选项 E。",
+      "steps": [
+        "审题关键词：was a better ___ of self-reported stress, happiness and well-being levels。",
+        "原文定位句：the strength of a person’s social circle was a better {{28}} of self-reported stress, happiness and well-being levels than fitness tracker data.",
+        "搭配判断：indicator 常与 of 搭配，意为……的指标，与后接的三个名词吻合，对应选项 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "文章把由海量健康数据代表的自我称为「量化的自我」，quantified 意为量化的，修饰 self，与下文 qualified self 形成对照，对应选项 K。",
+      "steps": [
+        "审题关键词：the \" ___ self\" represented by endless amounts of health data。",
+        "原文定位句：That finding suggests that the \" {{29}} self\" represented by endless amounts of health data doesn’t tell the whole {{30}}.",
+        "语义判断：数据可以量化，quantified self 意为量化的自我，与下文 qualified self 相呼应，对应选项 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "此处构成「说明全部情况」的固定表达，指这些健康数据并不能呈现完整的自我面貌，语意通顺，对应选项 N。",
+      "steps": [
+        "审题关键词：doesn’t tell the whole ___。",
+        "原文定位句：doesn’t tell the whole {{30}}.",
+        "固定搭配：tell the whole 后接 story，意为说出全部情况，与句意吻合，对应选项 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "文章说这些方面都没有在任何一项测量中得到反映，reflected 意为被反映，与 are 构成被动语态，修饰 aspects，对应选项 M。",
+      "steps": [
+        "审题关键词：all of these aspects are not ___ in any of these measurements。",
+        "原文定位句：all of these aspects are not {{31}} in any of these measurements.",
+        "语义判断：这些方面在测量中没有得到反映，用被动语态 reflected，对应选项 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格修饰 research，指这一观点得到许多先前研究的支持，prior 意为先前的，prior research 即先前的研究，与后文呼应，对应选项 H。",
+      "steps": [
+        "审题关键词：This idea is supported by plenty of ___ research。",
+        "原文定位句：This idea is supported by plenty of {{32}} research.",
+        "语义判断：后文Studies have shown 说明是已有研究，prior research 意为先前研究，对应选项 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "研究显示，来自朋友、家人或配偶的社会支持与更好的身心健康强烈相关，strongly 意为强烈地，修饰 associated，对应选项 O。",
+      "steps": [
+        "审题关键词：is ___ associated with better mental and physical health。",
+        "原文定位句：social support—whether it comes from friends, family members or a spouse—is {{33}} associated with better mental and physical health.",
+        "搭配判断：strongly 修饰 associated，表示相关程度强烈，对应选项 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "文章说丰富的社交生活能降低压力、改善情绪，并提高疾病的康复率，recovery 意为康复，与 illness、rates 搭配指疾病康复率，对应选项 L。",
+      "steps": [
+        "审题关键词：improve illness ___ rates。",
+        "原文定位句：improve illness {{34}} rates.",
+        "搭配判断：recovery 与 illness、rates 搭配，意为疾病康复率，与 improve 搭配通顺，对应选项 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格后 since 引导原因，强调孤独正成为许多国家普遍的公共健康问题，especially 意为尤其，用于加强语气，对应选项 C。",
+      "steps": [
+        "审题关键词：It’s a significant problem, ___ since loneliness is emerging as a widespread public health problem。",
+        "原文定位句：It’s a significant problem, {{35}} since loneliness is emerging as a widespread public health problem in many countries.",
+        "语义判断：especially 意为尤其，用来强调后面的原因，对应选项 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "C 段说这种益处不仅体现在社交生活上，也体现在教育上，与题干所说的既有利于社交也有利于学业完全一致，对应选项 C。",
+      "steps": [
+        "审题关键词：数字技术对青少年社交和学业的益处。",
+        "原文定位句：This is true not just in terms of their social lives, but their education too.",
+        "匹配依据：该句用 not just 与 but 引出社交和学业两方面，与题干的递进关系一致，对应选项 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "L 段说学生不会核实网上信息，「聪明搜索」是学校急需教授的技能，与题干所说学校应紧急教授核实信息一致，对应选项 L。",
+      "steps": [
+        "审题关键词：urgent、schools teach、verify online information。",
+        "原文定位句：studies show that pupils don’t fact-check information online—\"smart searching\" is a skill schools need to teach urgently.",
+        "匹配依据：fact-check 对应 verify，teach urgently 对应 It is urgent that schools teach，对应选项 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "H 段说尽管错误率保持稳定，学生论文在篇幅和复杂度上都大幅提升，与题干所说文章更长更复杂而错误率不变一致，对应选项 H。",
+      "steps": [
+        "审题关键词：文章更长更复杂、错误率不变。",
+        "原文定位句：even as error rates stayed stable, student essays have blossomed in size and complexity.",
+        "匹配依据：stayed stable 对应 remain unchanged，blossomed in size and complexity 对应更长更复杂，对应选项 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "A 段说报纸的报道并不能真正反映青少年日常社交行为的主流，即给读者呈现了失真的画面，与题干一致，对应选项 A。",
+      "steps": [
+        "审题关键词：报纸报道、青少年行为失真。",
+        "原文定位句：they do not really reflect the great mass of everyday teenage social behaviour.",
+        "匹配依据：do not really reflect 对应 give a false picture，报道的内容并非青少年行为的主流，对应选项 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "M 段说父母应树立良好榜样，整天盯着手机、不读书的父母容易养出同样如此的孩子，与题干建议父母注意自身数字行为一致，对应选项 M。",
+      "steps": [
+        "审题关键词：mind their own digital behaviour、set a good example。",
+        "原文定位句：Parents who stare non-stop at their phones and don’t read books are likely to breed kids who will do the same.",
+        "匹配依据：model good behaviour 与题干 set a good example 对应，父母的行为会影响孩子，对应选项 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "E 段说父母担心孩子不在乎隐私是错的，孩子会花数小时修改设置或用快速删除工具尽量减少网上痕迹，与题干一致，对应选项 E。",
+      "steps": [
+        "审题关键词：与父母看法相反、尽量少留网上痕迹。",
+        "原文定位句：they spend hours changing Facebook settings or using quick-delete sharing tools, such as Snapchat, to minimise their traces.",
+        "匹配依据：minimise their traces 对应 leave as few traces as possible，与父母认为孩子不在乎隐私相反，对应选项 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "I 段明确指出发短信很可能并不会破坏青少年学习正式写作的能力，与题干所说短信不影响学习正式写作一致，对应选项 I。",
+      "steps": [
+        "审题关键词：formal writing、unlikely to be affected by texting。",
+        "原文定位句：teaching teens formal writing is still crucial, but texting probably isn’t destroying their ability to learn it.",
+        "匹配依据：isn’t destroying their ability to learn it 对应 unlikely to be affected，对应选项 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "B 段说新技术总会引发代际恐慌，这种恐慌更多源于成年人的恐惧而非青少年的生活，与题干所说历来引起父母担忧一致，对应选项 B。",
+      "steps": [
+        "审题关键词：historically、new technologies、great fears among parents。",
+        "原文定位句：New technologies always provoke generational panic, which usually has more to do with adult fears than with the lives of teenagers.",
+        "匹配依据：provoke generational panic 与 adult fears 对应题干中的 great fears among parents，对应选项 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "J 段说上世纪八十年代是有线电视而非互联网重创了阅读文化，约四十年前，与题干所说电缆电视严重影响阅读文化一致，对应选项 J。",
+      "steps": [
+        "审题关键词：reading culture、cable television、four decades ago。",
+        "原文定位句：it was cable TV not the internet, that struck a blow at that culture in the 1980s.",
+        "匹配依据：struck a blow at that culture 对应 seriously affected，1980s 距写作时约四十年，对应选项 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "G 段说老师抱怨孩子写作时语言过于随意，还使用短信式的表达，与题干所说老师认为孩子写作太随意、带有短信语言特征一致，对应选项 G。",
+      "steps": [
+        "审题关键词：老师认为写作太随意、带短信语言特征。",
+        "原文定位句：They say that kids use overly casual language and text-speak in writing.",
+        "匹配依据：overly casual language 对应 too casual，text-speak 对应语言带有短信特征，对应选项 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章开篇说少有赛马能像红朗姆那样赢得英国公众的喜爱，如今它仍是最著名、最受爱戴的赛马之一，对应选项 B。",
+      "steps": [
+        "审题关键词：passage 关于 Red Rum 的总体信息。",
+        "原文定位句：few horses have captured the affection of the British public like Red Rum.",
+        "同义替换：captured the affection of the British public 对应 B 项 won enormous fame and love from British people。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "偷换概念：首段只说它赢得公众喜爱，未说早于夺冠。",
+        "B": "正确：它赢得英国公众的喜爱，至今仍是最受爱戴的赛马之一。",
+        "C": "偷换概念：三十年指退役之后的时间，并非成为神话。",
+        "D": "无中生有：文中只提到一位传奇练马师麦凯恩。"
+      }
+    },
+    "q47": {
+      "summary": "文章说对许多马和练马师而言，这种骨病意味着竞赛生涯尚未开始就结束，但对姜格和红朗姆来说，它只是必须跨越的障碍，对应选项 A。",
+      "steps": [
+        "审题关键词：bone disease、mean to himself and his trainer。",
+        "原文定位句：it was just an obstacle to greatness that had to be overcome.",
+        "同义替换：an obstacle to greatness that had to be overcome 对应 A 项 a hindrance they had to get over to excel。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "正确：它只是他们为取得伟大成就必须克服的障碍。",
+        "B": "与原文相反：文章强调这是可克服的障碍，并非无法逾越。",
+        "C": "张冠李戴：竞赛生涯结束是对多数马而言，不是红朗姆。",
+        "D": "偷换概念：原文说障碍必须克服，未说难以独自克服。"
+      }
+    },
+    "q48": {
+      "summary": "文章说红朗姆凭力量、速度和跳跃能力在 1973 年首夺全国大赛冠军，此后又两度夺冠，共三次，对应选项 D。",
+      "steps": [
+        "审题关键词：红朗姆用力量、速度和跳跃能力做了什么。",
+        "原文定位句：His power, speed and jumping ability carried him to his first Grand National title in 1973.",
+        "综合判断：文章随后写它 1974 年再夺冠、1977 年第三次夺冠，均在 1970 年代，对应选项 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "偷换概念：12 岁是 1977 年第三次夺冠时的年龄。",
+        "B": "张冠李戴：1935-1936 是 Reynoldstown 连续夺冠的年份。",
+        "C": "偷换概念：1973 年它首夺冠军，令世界惊讶的是 1977 年。",
+        "D": "正确：它在 1970 年代先后三次夺得全国大赛冠军。"
+      }
+    },
+    "q49": {
+      "summary": "文章说 1977 年它再次参赛时已被普遍认为过了巅峰期，当时它十二岁，没人指望它能名列前茅，对应选项 A。",
+      "steps": [
+        "审题关键词：1977 年重返赛场时人们的看法。",
+        "原文定位句：he was largely regarded as past his prime.",
+        "同义替换：past his prime 对应 A 项 passed the peak of his racing life。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "正确：人们普遍认为它已过巅峰期。",
+        "B": "与原文相反：它当时并不被看好，最终却大胜。",
+        "C": "无中生有：文中说它的魅力早已开始吸引众多粉丝。",
+        "D": "与原文相反：没人指望它重现巅峰时期的辉煌。"
+      }
+    },
+    "q50": {
+      "summary": "文章说红朗姆退役后公众生活与名气丝毫未减，它到各地参加活动，仍是受欢迎的嘉宾，对应选项 D。",
+      "steps": [
+        "审题关键词：what became of Red Rum、after his career ended。",
+        "原文定位句：his public life and fame by no means decreased with the end of his career.",
+        "同义替换：fame by no means decreased 对应 D 项 remained famous and popular。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "偷换概念：脚跟受伤发生在退役之前，并非退役后的生活。",
+        "B": "夸大其词：它只是到各地参加活动，并非几乎所有时间都在旅行。",
+        "C": "偷换概念：它是慈善活动的嘉宾，而非靠慈善活动生活。",
+        "D": "正确：退役后它依然声名显赫、广受欢迎。"
+      }
+    },
+    "q51": {
+      "summary": "文章开头说商界人士常常依据个人感觉或直觉做决定，随后质疑让直觉驱动决策是否明智，对应选项 D。",
+      "steps": [
+        "审题关键词：what does the author say businesspeople often do。",
+        "原文定位句：People in business often make decisions based on their own personal feelings or instincts.",
+        "同义替换：based on their own personal feelings or instincts 对应 D 项 rely on instincts in decision-making。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "偷换概念：文章说人们受未知力量引导令人震惊，而非努力理解它。",
+        "B": "与原文相反：文章说商界人士常被感觉驱动。",
+        "C": "偷换概念：丰富经验只是让依赖直觉变得合理的条件。",
+        "D": "正确：他们常凭个人感觉或直觉做决定。"
+      }
+    },
+    "q52": {
+      "summary": "文章说数据与分析长期以来与明智决策相关联，能减少错误、提高成功几率，所以应考虑系统的数据与分析，对应选项 B。",
+      "steps": [
+        "审题关键词：take into account、make informed decisions。",
+        "原文定位句：Data and analysis have long been associated with informed decisions.",
+        "同义替换：data and analysis 对应 B 项 systematic data and analysis。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "偷换概念：降低错误可能性是数据分析的结果，不是要考虑的因素。",
+        "B": "正确：系统的数据与分析是做出明智决策的依据。",
+        "C": "无中生有：文章未把环境复杂性列为考虑因素。",
+        "D": "偷换概念：个人感觉是文章质疑的对象。"
+      }
+    },
+    "q53": {
+      "summary": "文章说当直觉与数据冲突时，解决办法是把数据与直觉结合使用，以做出尽可能最佳的决策，对应选项 C。",
+      "steps": [
+        "审题关键词：instincts disagree with data、what should people do。",
+        "原文定位句：using data and instincts in conjunction to arrive at the best possible decisions.",
+        "同义替换：using data and instincts in conjunction 对应 C 项 combine the two together。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "偷换概念：经验只能支持直觉，无法解决冲突。",
+        "B": "无中生有：文章没有建议判断两者谁更可靠。",
+        "C": "正确：把数据与直觉结合起来使用。",
+        "D": "与原文相反：文章主张两者结合，而非直觉优先。"
+      }
+    },
+    "q54": {
+      "summary": "文章说在缺乏明确标准、时间资源受限或情况新颖时，唯一可行的做法是依靠直觉，也就是求助于内心智慧，对应选项 C。",
+      "steps": [
+        "审题关键词：factors that limit the practicality of data、what should we do。",
+        "原文定位句：The only feasible option is to rely on what your instincts tell you.",
+        "同义替换：rely on what your instincts tell you 对应 C 项 resort to our inner wisdom。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "与原文相反：此时理性分析并不实用。",
+        "B": "偷换概念：可行的是依靠直觉，而非探索各种选项。",
+        "C": "正确：依靠直觉，即求助于内心的智慧。",
+        "D": "与原文相反：缺乏明确标准正是数据受限的原因。"
+      }
+    },
+    "q55": {
+      "summary": "文章说最佳决策来自把内在智慧与系统数据的知识结合起来，即直觉与数据并用，作者认为这能产生全面的决定，对应选项 A。",
+      "steps": [
+        "审题关键词：怎样才能做出最佳决策。",
+        "原文定位句：combining your inner wisdom with the knowledge of systematic data to make the best decisions.",
+        "同义替换：combining your inner wisdom with the knowledge of systematic data 对应 A 项 applying instincts and data in conjunction。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07",
+      "optionNotes": {
+        "A": "正确：把直觉与数据结合起来使用。",
+        "B": "偷换概念：文章强调直觉与数据结合，而非评估所有因素。",
+        "C": "偷换概念：回忆过去有效做法只是支持直觉的一部分。",
+        "D": "偷换概念：文章反对盲目信任直觉，但不等于完全不用直觉。"
+      }
+    }
+  }
+}

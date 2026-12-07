@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2023-12-2",
+  "contentHash": "9a79d790ba713ddf",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "警察拦下这辆行驶缓慢、不断跨车道漂移的 SUV，是因为他预料司机要么醉驾要么突发疾病，即认为司机有问题，对应选项 C。",
+      "steps": [
+        "审题关键词：警察拦下这辆 SUV 的原因。",
+        "原文定位句：He expected to find a driver who was either very drunk or having a medical emergency.",
+        "归纳：警方根据车辆异常判断司机可能醉驾或生病，对应 C 项 something must be wrong with the driver。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：警察起初并不知道司机是儿童，看到后才吃惊。",
+        "B": "无中生有：原文没有说驾驶座上没人。",
+        "C": "正确：警察以为司机醉驾或突发疾病，才把车拦下。",
+        "D": "偷换概念：车辆确实漂移，但题干问的是拦车原因，即担心司机状态异常。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "男孩后来告诉困惑的警察，他打算一路去加利福尼亚，用三美元买一辆兰博基尼跑车，因此被警察拦下盘问，对应选项 A。",
+      "steps": [
+        "审题关键词：the boy、planning to do。",
+        "原文定位句：he was planning to travel to California and buy a Lamborghini sports car.",
+        "同义替换：buy a Lamborghini sports car 对应 A 项 Buy a sports car。"
+      ],
+      "optionNotes": {
+        "A": "正确：男孩说打算去加州买一辆跑车。",
+        "B": "偷换概念：他确实开车穿过城镇，但这是已经发生的事，不是计划。",
+        "C": "与原文相反：他的目的地是加利福尼亚，不是离开加州。",
+        "D": "无中生有：他没有说要去看姐姐。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "报道说我们尚未理解的是，眼前这些小型设备正在如何改变我们的骨骼，甚至改变身体的形状，对应选项 B。",
+      "steps": [
+        "审题关键词：not yet understood、mobile phones。",
+        "原文定位句：What we have not yet understood is the way the tiny machines in front of us are changing our skeletons",
+        "同义替换：changing our skeletons 对应 B 项 alter human skeletons。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：手机如何改变购物方式是人们已经知道的。",
+        "B": "正确：报道说人们尚未理解手机如何改变人的骨骼。",
+        "C": "无中生有：原文没有提到头痛增多。",
+        "D": "与原文相反：手机如何影响交流也是已知内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "报道把这一过程比作皮肤在持续摩擦或受压时逐渐变硬，可见反复摩擦会让皮肤变硬，这是长期适应，对应选项 C。",
+      "steps": [
+        "审题关键词：skin、rubbed or pressed constantly。",
+        "原文定位句：the skin hardens in response to constant rubbing or pressure.",
+        "同义替换：hardens 直接对应 C 项 It hardens。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说的是变硬，不是变松。",
+        "B": "无中生有：原文没有提到皮肤变亮。",
+        "C": "正确：原文说皮肤持续受摩擦或压迫会变硬。",
+        "D": "与原文相反：原文说的是变硬，不是变软。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "村里要为一只有名的橘猫威尔伯举办生日聚会，它因为经常出现在当地商店而走红，成了小镇明星，对应选项 D。",
+      "steps": [
+        "审题关键词：village、going to do、for Wilbur。",
+        "原文定位句：A village is going to throw a birthday party for an orange cat named Wilbur",
+        "同义替换：throw a birthday party 对应 D 项 Hold a birthday party。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：网上页面是威尔伯已经拥有的，不是村里要做的。",
+        "B": "无中生有：原文没有说请宠物店收养它。",
+        "C": "偷换概念：orange 指橘色，不是要命名一棵橘子树。",
+        "D": "正确：村里要为威尔伯举办生日聚会。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "报道说威尔伯喜欢钻进村里的商店和商户，大部分时间都待在那里，是名副其实的常客，对应选项 B。",
+      "steps": [
+        "审题关键词：报道中这只猫的情况。",
+        "原文定位句：He spends most of his time in shops and businesses around the village.",
+        "同义替换：spends most of his time in shops 对应 B 项 pays regular visits to village shops。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说它大胆又友好，并不好斗。",
+        "B": "正确：原文说它大部分时间待在该村商店里。",
+        "C": "无中生有：它曾坐在医生接待员的椅子上，并没有咬人。",
+        "D": "偷换概念：常去理发店不等于喜欢坐在理发师的椅子上。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "酒吧老板莱斯利·哈珀说，这只猫口味昂贵，只喜欢价格高昂的猫粮，可见它偏爱奢华食物，对应选项 A。",
+      "steps": [
+        "审题关键词：Lesley Harper、say about the cat。",
+        "原文定位句：he is a cat of expensive tastes who likes his high priced cat food.",
+        "同义替换：likes his high priced cat food 对应 A 项 fond of luxury cat food。"
+      ],
+      "optionNotes": {
+        "A": "正确：哈珀说这只猫口味昂贵，喜欢高价猫粮。",
+        "B": "偷换概念：它常待在商店和酒吧，不是村民家里。",
+        "C": "无中生有：原文没有说它认识村里每一个人。",
+        "D": "偷换概念：它是酒吧常客，但哈珀强调的是它的昂贵口味。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "对话一开头两人就在商量去哪里吃午饭，随后逐一比较三明治店、汉堡店和新开的意大利餐厅，对应选项 D。",
+      "steps": [
+        "审题关键词：speakers talking about。",
+        "原文定位句：So, where do you want to go for lunch?",
+        "归纳：全篇围绕午餐地点展开，对应 D 项 Where to have their lunch。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话没有讨论由谁点餐。",
+        "B": "偷换概念：是否吃三明治只是讨论中的一个选项。",
+        "C": "偷换概念：时间只出现在女士两点半要开会这一限制上。",
+        "D": "正确：两人整段对话都在商量去哪里吃午饭。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "两人回忆曾在卡姆登街的三明治店见到电影明星布里吉特·克拉克，当时人群围着她合影，对应选项 C。",
+      "steps": [
+        "审题关键词：where、see Brigette Clark。",
+        "原文定位句：Remember that's where we saw Brigette Clark, the famous movie star.",
+        "指代还原：that 指前文 the Sandwich Place on Camden Street，对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说在附近购物中心见到她。",
+        "B": "偷换概念：意大利餐厅是两人新提议的，不是见到明星的地方。",
+        "C": "正确：两人在卡姆登街的三明治店见到这位明星。",
+        "D": "偷换概念：美式餐厅是另一选项，不是见面地点。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "女士说她两点半前必须赶回办公室，参加一个早已安排好的电话会议，所以现在不能久留，只能改日再聊，对应选项 A。",
+      "steps": [
+        "审题关键词：needs to get back by 2:30、why。",
+        "原文定位句：I need to get back by 2:30 for a conference call.",
+        "同义替换：for a conference call 对应 A 项 There is to be a conference call。"
+      ],
+      "optionNotes": {
+        "A": "正确：她两点半要参加电话会议。",
+        "B": "无中生有：原文没有说要见老板。",
+        "C": "偷换概念：人群围着明星是过去在餐厅的见闻，不是等她。",
+        "D": "无中生有：她没有要和明星合影。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士说杰里米的妻子厨艺很糟，做不出好喝的汤，所以劝他把汤倒掉来和他们一起吃饭，对应选项 B。",
+      "steps": [
+        "审题关键词：why、throw his soup in the bin。",
+        "原文定位句：His wife is a terrible cook. He should throw that soup in the bin and join us.",
+        "同义替换：His wife is a terrible cook 对应 B 项 doesn't think his wife cooks well。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她嫌弃的是杰里米妻子做的汤，不是所有家常汤。",
+        "B": "正确：她认为杰里米的妻子厨艺很差。",
+        "C": "偷换概念：她希望杰里米一起来，但原因是汤难喝，不是他更想外出就餐。",
+        "D": "无中生有：她并没有闻到汤的味道。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "男士到酒店办理入住，对方询问预订并核对姓名，随后要复印护照、安排房间，可见对方是前台接待员，对应选项 C。",
+      "steps": [
+        "审题关键词：who is the man talking to。",
+        "原文定位句：Do you have a reservation with us already? ... all I need is to photocopy your passports",
+        "归纳：核对预订、复印护照、带客入住是前台职责，对应 C 项 receptionist。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：landlady 指出租房屋的女房东，与酒店前台不符。",
+        "B": "偷换概念：对话在办理入住，不是餐厅点餐。",
+        "C": "正确：对方负责核对预订、复印护照并带客人入住。",
+        "D": "偷换概念：对话没有推销商品的内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士说岳父去年四月做过膝盖手术，此后上下楼梯一直非常困难，所以房间被安排在一楼，对应选项 B。",
+      "steps": [
+        "审题关键词：father-in-law。",
+        "原文定位句：My father-in-law has had terrible problems getting up and down stairs since his knee operation last April.",
+        "同义替换：terrible problems getting up and down stairs 对应 B 项 much difficulty。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：去年四月做的是膝盖手术，不是车祸。",
+        "B": "正确：原文说岳父上下楼梯非常困难。",
+        "C": "与原文相反：手术已经做过，不是将要进行。",
+        "D": "偷换概念：住得靠近孩子是房间安排的结果，不是岳父的偏好。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士提出可推荐交通方式，男士说他们正考虑租车，但会比较多方选择，为的是比较价格，对应选项 D。",
+      "steps": [
+        "审题关键词：explore all the options、why。",
+        "原文定位句：that would be very helpful in comparing prices.",
+        "同义替换：comparing prices 直接对应 D 项 To compare prices。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说为了让岳父母高兴。",
+        "B": "偷换概念：孩子喜欢坐船是稍后的话题，不是比较交通选项的目的。",
+        "C": "无中生有：原文没有提到满足好奇心。",
+        "D": "正确：原文说多方比较有助于比价。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话接近尾声时，女士推荐他们乘船出游，说孩子们会喜欢，附近还有很多岛屿可以探索，对应选项 B。",
+      "steps": [
+        "审题关键词：suggest、close to the end。",
+        "原文定位句：I would recommend getting out on a boat trip.",
+        "同义替换：a boat trip 直接对应 B 项 Go on a boat trip。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到当地美术馆。",
+        "B": "正确：女士推荐他们乘船出游。",
+        "C": "偷换概念：岛屿是坐船探索的对象，不是拍照任务。",
+        "D": "偷换概念：手工衣物是夜市商品，不是她推荐的活动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章说人工智能代理在我们生活中扮演越来越有影响力的角色，从推荐朋友到驾驶汽车，对应选项 D。",
+      "steps": [
+        "审题关键词：文章对人工智能代理的总体描述。",
+        "原文定位句：Artificial intelligence agents play ever more influential roles in our lives.",
+        "同义替换：play ever more influential roles 对应 D 项 play increasingly more important roles。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：文章没有比较人类与人工智能的智力。",
+        "B": "偷换概念：推荐新朋友不等于人工智能已经成为我们的朋友。",
+        "C": "偷换概念：文章讨论的是谈判行为，不是笼统的社交行为。",
+        "D": "正确：原文说人工智能代理的作用越来越重要。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "新研究想弄清使用人工智能代理是否会影晌我们的谈判方式，研究发现确实会有影响，对应选项 A。",
+      "steps": [
+        "审题关键词：new study、want to find out。",
+        "原文定位句：it's important to know whether using an artificial intelligence agent might affect how we negotiate.",
+        "同义替换：affect how we negotiate 对应 A 项 effect on the way we negotiate。"
+      ],
+      "optionNotes": {
+        "A": "正确：研究关注人工智能代理是否影响我们的谈判方式。",
+        "B": "无中生有：文章没有比较人工智能与人类谈判者的表现。",
+        "C": "偷换概念：促进商业交易是代理的潜在用途，不是研究问题。",
+        "D": "无中生有：文章没有提到加快法律程序。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "研究发现，当参与者被分配一个人工智能代理替其谈判时，更愿意采用欺骗性策略，以获得更好的结果，对应选项 C。",
+      "steps": [
+        "审题关键词：assigned an AI agent、tend to do。",
+        "原文定位句：Participants were more willing to employ deceptive strategies when assigned an agent to negotiate on their behalf.",
+        "同义替换：employ deceptive strategies 对应 C 项 Use deceptive strategies。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：强硬只是可选择的策略之一，不是研究发现的主要倾向。",
+        "B": "偷换概念：表达同情是显得友善的策略，不是研究结论。",
+        "C": "正确：原文说有人工智能代理时参与者更愿意使用欺骗策略。",
+        "D": "偷换概念：显得友善同样是可选策略之一，不是研究结论。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "研究发现，课程参与者的健康与心理状态明显改善，这些益处课程结束六个月后仍然存在，对应选项 B。",
+      "steps": [
+        "审题关键词：benefits、healthy cooking course。",
+        "原文定位句：These benefits remained six months after the completion of the course.",
+        "同义替换：remained six months after 对应 B 项 still existed six months after。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：学者是研究实施者，并未对益处有不同看法。",
+        "B": "正确：原文说这些益处课程结束六个月后仍在。",
+        "C": "偷换概念：心理益处在不同体重参与者间相同，并非差异很大。",
+        "D": "与原文相反：益处持续到六个月后，不止七周。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "研究显示，即使参与者的饮食没有改变，心理健康的改善仍会出现，说明益处与烹饪信心和烹饪满意度相关，对应选项 C。",
+      "steps": [
+        "审题关键词：mental health benefits、suggest。",
+        "原文定位句：This suggests a link between cooking confidence and satisfaction around cooking, and mental health benefits.",
+        "同义替换：a link between cooking confidence and satisfaction around cooking, and mental health benefits 对应 C 项 linked to cooking confidence。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：体重正常者与超重者获益相同，不是只有正常体重者明显。",
+        "B": "与原文相反：即使饮食未变，心理益处仍出现。",
+        "C": "正确：原文把心理益处与烹饪信心和满意度联系起来。",
+        "D": "偷换概念：多吃果蔬是此前的发现，不能解释本研究的结果。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章说性别在谁从烹饪学习中获益最多这个问题上起作用，课程开始时女性信心远高于男性，对应选项 A。",
+      "steps": [
+        "审题关键词：plays a role、who benefits most。",
+        "原文定位句：Gender plays a part.",
+        "同义替换：Gender plays a part 直接对应 A 项 Gender。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说性别在其中起作用。",
+        "B": "偷换概念：信心是课程改变的指标，不是决定谁获益的因素。",
+        "C": "偷换概念：健康是课程带来的结果，不是影响因素。",
+        "D": "无中生有：文章没有把练习列为决定因素。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "研究表明，我们的个人空间并非单一气泡，而是大小不同、分别适用于不同人群的多个气泡，对应选项 D。",
+      "steps": [
+        "审题关键词：research show、personal space。",
+        "原文定位句：Research shows, however, that we actually have bubbles of different sizes.",
+        "同义替换：bubbles of different sizes 对应 D 项 It varies in size。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：个人空间能隔开他人，但研究强调的是大小不同。",
+        "B": "偷换概念：不适感是气泡被侵犯的结果，不是研究的主要发现。",
+        "C": "与原文相反：文章说个人空间是不可见的气泡。",
+        "D": "正确：研究表明个人空间气泡大小不一。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章说仅仅是熟人进入我们的亲密空间，就会让我们感到不舒服，因为该空间只留给家人和密友，对应选项 A。",
+      "steps": [
+        "审题关键词：仅仅是熟人、进入亲密空间。",
+        "原文定位句：A mere acquaintance entering our intimate space makes us uncomfortable.",
+        "同义替换：makes us uncomfortable 对应 A 项 feel uncomfortable。"
+      ],
+      "optionNotes": {
+        "A": "正确：熟人进入亲密空间会让人不舒服。",
+        "B": "偷换概念：熟人不会因此变成陌生人，原文只是说会不舒服。",
+        "C": "与原文相反：进入亲密空间不会让熟人更亲近。",
+        "D": "无中生有：原文没有说气泡会消失。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章说在四到十二英尺的社交空间里，人们能与新认识的人或完全陌生的人自在地进行日常社交，对应选项 B。",
+      "steps": [
+        "审题关键词：comfortable、new acquaintances or strangers。",
+        "原文定位句：Here people feel comfortable conducting routine social interactions with new acquaintances or total strangers.",
+        "指代还原：Here 指前文的 social space，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：个人空间供朋友和熟人使用，陌生人被排除。",
+        "B": "正确：社交空间适合与陌生人进行日常交往。",
+        "C": "偷换概念：十八英寸是亲密空间的范围。",
+        "D": "偷换概念：两英尺以上范围过宽，原文明确的是四到十二英尺的社交空间。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章说我们三四岁开始形成个人空间感，而气泡的大小会在青少年时期固定下来，此后不再改变，对应选项 D。",
+      "steps": [
+        "审题关键词：sizes of our bubbles、fixed、when。",
+        "原文定位句：The sizes of our bubbles are fixed by our teens.",
+        "同义替换：by our teens 对应 D 项 When we enter our teens。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：恐惧是大脑监测气泡的区域，不是固定时间。",
+        "B": "偷换概念：三四岁是开始形成空间感的年龄，不是气泡固定之时。",
+        "C": "偷换概念：三四岁对应空间感的形成，不是气泡大小固定。",
+        "D": "正确：原文说气泡大小在青少年时期固定。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格前有 however 表示转折，后有 little research，指关于休闲活动影响的研究出奇地少，surprisingly 意为出人意料地，这一空白值得关注，对应选项 O。",
+      "steps": [
+        "审题：there has been {{26}} little research on the influence of leisure activities，空格需副词修饰 little。",
+        "原文定位：there has been {{26}} little research on the influence of leisure activities.",
+        "语义判断：surprisingly little 意为「少得令人意外」，与 however 的转折语气一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "研究招募一百二十九名业余爱好者，考察花在爱好上的时间如何塑造他们的工作生活，shaped 意为塑造、影响，对应选项 N。",
+      "steps": [
+        "审题：how the time spent on their hobbies {{27}} their work life，空格需谓语动词。",
+        "原文定位：look at how the time spent on their hobbies {{27}} their work life.",
+        "语义判断：shape 意为「塑造、影响」，与 how 引导的探究问题契合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "研究发现，当参与者花在休闲活动上的时间超过正常水平时，他们对自身工作能力的信念会增强，normal 意为正常的，对应选项 I。",
+      "steps": [
+        "审题：when participants spent longer than {{28}} on their leisure activity，空格需形容词。",
+        "原文定位：when participants spent longer than {{28}} on their leisure activity",
+        "搭配判断：该结构意为「比平常更久」，是常见搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "但这只适用于爱好严肃且与工作不同，或爱好与工作相似但只是偶尔为之的情况，case 意为情况，对应选项 B。",
+      "steps": [
+        "审题：this was only the {{29}} when they had a serious hobby，空格需名词作表语。",
+        "原文定位：this was only the {{29}} when they had a serious hobby that was dissimilar to their job",
+        "语义判断：该结构意为「情况仅此而已」，是固定表达。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "当爱好与工作相似但只是偶尔随意进行时，投入更多时间仍能增强工作信心，casually 意为随意地、偶尔地，对应选项 C。",
+      "steps": [
+        "审题：they only did it {{30}}，空格需副词修饰 did it。",
+        "原文定位：their hobby was similar to their work but they only did it {{30}}.",
+        "语义判断：casually 意为「随意地」，与前文 serious hobby 形成对照。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "当爱好既严肃又与工作相似时，投入更多时间反而会降低自己的工作效率，efficiency 意为效率，语义通顺，对应选项 D。",
+      "steps": [
+        "审题：spending more time on it actually decreased their work {{31}}，空格需名词。",
+        "原文定位：spending more time on it actually decreased their work {{31}}.",
+        "语义判断：work efficiency 意为「工作效率」，decreased 表示下降。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "若爱好与工作需求相同，人们可能被耗尽精力，无法在工作中表现良好，exhausted 意为精疲力竭的，对应选项 F。",
+      "steps": [
+        "审题：they may be left {{32}} and unable to perform well at their job，空格需形容词作补语。",
+        "原文定位：they may be left {{32}} and unable to perform well at their job.",
+        "语义判断：exhausted 意为「精疲力竭的」，与心理资源被大量占用相呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "如果爱好与职业差别很大，它就不会以同样方式干扰工作，反而能带来新技能，interfere 意为干扰，对应选项 H。",
+      "steps": [
+        "审题：it may not {{33}} in the same way，空格需不及物动词。",
+        "原文定位：if their hobby is quite different from their career, it may not {{33}} in the same way",
+        "语义判断：interfere 意为「干扰、妨碍」，与前文资源被耗尽的情形相对。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "与职业不同的爱好能帮助人们发展其他知识和技能，从而提升工作中的信心，boost 意为提升，对应选项 A。",
+      "steps": [
+        "审题：help them develop other knowledge and skills that can {{34}} their confidence，空格需动词。",
+        "原文定位：develop other knowledge and skills that can {{34}} their confidence at work.",
+        "语义判断：boost confidence 意为「增强信心」，与前文 strengthened 相呼应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "凯利举例说，攀岩与科学家的日常工作相去甚远，他们仍能借助充足资源从工作压力中恢复，removed 意为远离的，对应选项 L。",
+      "steps": [
+        "审题：climbing is so far {{35}} from their day-to-day work activities，空格需形容词。",
+        "原文定位：Since climbing is so far {{35}} from their day-to-day work activities",
+        "搭配判断：该结构意为「与……相去甚远」，是固定搭配。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "D 段说美国是仅有的三个无法定带薪休假的国家之一，目前已有八个州和哥伦比亚特区制定了自己的带薪家庭休假法，对应选项 D。",
+      "steps": [
+        "审题关键词：absence of federal legislation、some states、paid family leave laws。",
+        "原文定位句：eight states and the District of Columbia have their own paid family leave laws.",
+        "匹配依据：各州自订法律正对应题干所说的在联邦立法缺位下自行立法。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "J 段说多数男性和近半女性都承认，在实际生活中照护孩子和家务主要由女性承担，理想与现实存在差距，对应选项 J。",
+      "steps": [
+        "审题关键词：most fathers、did much less childcare、than the mother。",
+        "原文定位句：the majority of men and nearly half of women admitted that in reality the female actually did most of it.",
+        "匹配依据：the female actually did most of it 对应男性做得远少于母亲。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "P 段引述一位父亲的话说，平等的陪产假是职场实现性别平等必不可少、不可或缺的一环，对应选项 P。",
+      "steps": [
+        "审题关键词：according to one father、equal parental leave、gender equality。",
+        "原文定位句：He said equal parental leave is an essential component to creating gender equality in the workplace.",
+        "匹配依据：an essential component 对应 indispensable，gender equality 直接对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "B 段调查显示，八成一受访员工认为父亲休陪产假这一观念已变得更容易被接受，即反对减少，对应选项 B。",
+      "steps": [
+        "审题关键词：one survey、less objection、paternity leave。",
+        "原文定位句：81% of the 1,240 employees surveyed said the notion of fathers taking leave has become more acceptable.",
+        "匹配依据：more acceptable 对应 less objection。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "F 段研究者说，与五年前相比，如今约四分之三的人认为公司对男女休假给予同等支持，这一变化令他震惊，对应选项 F。",
+      "steps": [
+        "审题关键词：compared to five years ago、same support、men and women。",
+        "原文定位句：three-quarters to say it's equally supportive of women and men taking leave",
+        "匹配依据：equally supportive 对应 the same support，句首明确与五年前研究比较。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "I 段说研究显示传统性别角色在工作与家庭中依然存在，即便在自称渴望平等的员工中也是如此，对应选项 I。",
+      "steps": [
+        "审题关键词：自称渴望平等、传统性别角色、工作与家庭。",
+        "原文定位句：traditional gender roles endure both at work",
+        "匹配依据：both at work and at home 与题干完全对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "C 段说超过半数受访员工认为，陪产假政策让职场文化变得更好，即政策改善了职场文化，对应选项 C。",
+      "steps": [
+        "审题关键词：majority of workers、leave policies、improved workplace culture。",
+        "原文定位句：over half said leave policies had made workplace culture better.",
+        "匹配依据：over half 对应 majority，made workplace culture better 对应 improved。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "L 段说尽管有进步，女性进入最高权力职位仍很艰难，《财富》五百强今年仅有三十二位女性首席执行官，对应选项 L。",
+      "steps": [
+        "审题关键词：in spite of progress、women in top positions、extremely small。",
+        "原文定位句：this year's Fortune 500 list, which featured a record 33 female CEOs, but this still represents a tiny fraction of the total.",
+        "匹配依据：a tiny fraction of the total 对应 remains extremely small。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "E 段估计美国只有两成到三成的公司提供带薪陪产假，也就是不足三分之一，覆盖面仍然很小，对应选项 E。",
+      "steps": [
+        "审题关键词：one estimate、less than one third、paid parental leave。",
+        "原文定位句：only 20% to 30% of companies in the US offer paid parental leave.",
+        "匹配依据：20% to 30% 即不足三分之一。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "H 段说此后多起涉及陪产假的诉讼，包括针对摩根大通和雅诗兰黛的案件，促使企业制定性别中立的休假政策，对应选项 H。",
+      "steps": [
+        "审题关键词：lawsuits、pressured companies、gender neutral policies。",
+        "原文定位句：which have helped put pressure on companies to make their parental leave policies gender neutral.",
+        "匹配依据：put pressure on companies 对应 pressured，gender neutral 直接对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章说拥有对手能让人坚持实现目标并提升整体表现，即帮助创业者始终保持目标导向，对应选项 D。",
+      "steps": [
+        "审题关键词：competitive rivalry、benefit entrepreneurs。",
+        "原文定位句：Having a rival can keep you committed to achieving your goals and enhance your overall performance.",
+        "同义替换：keep you committed to achieving your goals 对应 D 项 stay goal-oriented。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章提醒不要急于寻找对手去超越，重点不在胜过他人。",
+        "B": "偷换概念：对手能提升整体表现，但不保证创业成功。",
+        "C": "偷换概念：文章说坚持实现目标，并未说帮助实现长期目标。",
+        "D": "正确：对手能让人专注于目标。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "研究考察了竞争与不道德行为的关系，发现与对手竞争时人们更愿意为获胜而做出不道德行为，对应选项 B。",
+      "steps": [
+        "审题关键词：traps、competing with rivals。",
+        "原文定位句：when people compete against their rivals, they are more willing to behave unethically to win.",
+        "同义替换：behave unethically to win 对应 B 项 resort to unethical means。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章说冒险可能危及企业，但未说策略注定毁掉企业。",
+        "B": "正确：原文说竞争时人们更愿用不道德手段取胜。",
+        "C": "偷换概念：文章没有提到忽视高额人力成本。",
+        "D": "偷换概念：全神贯注求胜会带来赢者通吃心态，但陷阱具体是不道德行为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章建议通过停下来反思什么才是重要的来避免竞争陷阱，即深思真正要紧的事，而非盲目比较，对应选项 A。",
+      "steps": [
+        "审题关键词：advised to do、avoid traps。",
+        "原文定位句：One way to avoid this trap is to stop and reflect on what's important.",
+        "同义替换：reflect on what's important 对应 A 项 Deliberate on what really matters。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文建议停下来反思什么才重要。",
+        "B": "与原文相反：文章警告短期收益会带来长期后果。",
+        "C": "偷换概念：文章说失去诚信有长期后果，并非建议估算后果来避坑。",
+        "D": "偷换概念：反思的是什么重要，不是哪些成功可实现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "文章建议养成批判性思维的习惯，比如考虑对立观点、做成本收益分析，以避免冲动决策，对应选项 A。",
+      "steps": [
+        "审题关键词：如何避免做出冲动又不明智的决定。",
+        "原文定位句：making a habit of engaging in critical thinking, such as considering opposing viewpoints and conducting cost-benefit analyses",
+        "同义替换：该表达对应 A 项所说的进行批判性推理。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文建议养成批判性思维的习惯。",
+        "B": "偷换概念：保持诚信是避免另一个陷阱的建议，不是避免冲动决策的方法。",
+        "C": "无中生有：文章没有建议批评自己过去的糟糕表现。",
+        "D": "偷换概念：文章说求胜心切会致冲动，解决办法是批判性思考。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "文章建议留意自己的情绪状态，主动监测情绪如何影响决策，以克服竞争带来的冒险冲动，即控制情绪避免错误决策，对应选项 D。",
+      "steps": [
+        "审题关键词：overcome risk-inducing effects of rivalry。",
+        "原文定位句：remain attentive to your emotional state and actively monitor how such feelings are affecting your decision-making.",
+        "归纳：留意并监测情绪对决策的影响，即控制情绪，对应 D 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章说的是留意情绪状态，不是关注当前业绩。",
+        "B": "与原文相反：文章担心对手竞争使企业陷入危险，而非建议危害对手。",
+        "C": "偷换概念：原文说监测情绪如何影响决策，而非决策如何影响心态。",
+        "D": "正确：原文建议留意情绪并监测其对决策的影响。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章说这一概念来自技术领域，原本指能同时执行多个任务的操作系统，后来才用于人，对应选项 A。",
+      "steps": [
+        "审题关键词：multitasker、originally refer to。",
+        "原文定位句：an operating system that can execute multiple tasks at the same time.",
+        "同义替换：an operating system that can execute multiple tasks at the same time 对应 A 项。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说该词原指能同时执行多个任务的操作系统。",
+        "B": "偷换概念：能同时完成多项任务的人是对该词的通俗理解，不是原义。",
+        "C": "偷换概念：原文说的是操作系统，不是泛指复杂技术。",
+        "D": "偷换概念：能同时完成多项任务的高效之人是对人的描述，不是原义。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "神经科学专家认为，我们的大脑无法很好处理多任务情形，一旦两项任务都需要注意力，效率就会下降，对应选项 C。",
+      "steps": [
+        "审题关键词：神经科学家、人为何不能真正多任务。",
+        "原文定位句：according to experts in neuroscience, our brains do not handle multitasking situations well.",
+        "同义替换：our brains do not handle multitasking situations well 对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：文章没有说人们接触多任务情境不足。",
+        "B": "偷换概念：人与机器操作系统的比较只是比喻背景，不是科学解释。",
+        "C": "正确：原文说大脑不能很好处理多任务。",
+        "D": "无中生有：文章没有讨论注意力时长能否扩展。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "近期研究得出结论，无论人们是否真的在同时处理多项任务，只要他们认为自己在多任务，这种认知就会对表现产生积极影响，对应选项 B。",
+      "steps": [
+        "审题关键词：recent study、conclusion。",
+        "原文定位句：the mere fact that they perceive this activity as multitasking has a positive effect on their performance.",
+        "同义替换：the mere fact that they perceive this activity as multitasking has a positive effect on their performance 对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是认知带来积极影响，不是因此取得更大成就。",
+        "B": "正确：原文说把活动视为多任务会提升表现。",
+        "C": "偷换概念：文章说心理认知起作用，不是主动心理过程。",
+        "D": "偷换概念：原文没有说处理多任务能提升能力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "商业视角把多任务理解为适应公司各种环境并在规定时间内有效开展不同活动的能力，且这种能力可以教授，对应选项 D。",
+      "steps": [
+        "审题关键词：business world、view multitasking。",
+        "原文定位句：you can not only be multitasking but this ability can also be taught",
+        "同义替换：this ability can also be taught 对应 D 项 can be developed。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：流动型组织更易教授该能力，并非说这是罕见技能。",
+        "B": "偷换概念：公司需要多任务人才，但未说这是所有员工的必备能力。",
+        "C": "偷换概念：文章没有说许多员工缺乏这一素质。",
+        "D": "正确：商业视角认为多任务能力值得拥有且可以培养。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "文章说同时关注多件事会削弱专注力并导致更多错误，可见要把一项任务做好就应避免多任务，对应选项 C。",
+      "steps": [
+        "审题关键词：focus on some task and do it well、imply。",
+        "原文定位句：having to pay attention to several things at once means that the powers of concentration are reduced and that can lead to more mistakes.",
+        "推断：专注力被削弱会出错，故应避免同时处理多项任务，对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：灵活工作方式是商业语境下的说法，不是作者的暗示。",
+        "B": "偷换概念：文章提到错误会增多，但建议不是从错误中学习。",
+        "C": "正确：多任务削弱专注并导致错误，作者暗示应避免多任务。",
+        "D": "偷换概念：提高效率是多任务的好处，不是做好单项任务的办法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

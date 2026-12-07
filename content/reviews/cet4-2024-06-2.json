@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2024-06-2",
+  "contentHash": "c9579a15155fd0ff",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻说捷蓝航空一班从西棕榈滩飞往纽约的航班在起飞后不久撞上飞鸟，被迫掉头降落，对应选项 A。",
+      "steps": [
+        "审题关键词：JetBlue Airlines flight、learn from the news report。",
+        "原文定位句：was forced to turn around and land Sunday morning after the plane struck a bird.",
+        "同义替换：struck a bird 对应 A 项 hit a bird；B 项把 strike 误解为罢工，其余选项无据。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说起飞后不久飞机撞上一只鸟，被迫返航降落。",
+        "B": "偷换词义：原文 struck a bird 指撞鸟，与机组人员罢工无关。",
+        "C": "无中生有：原文只说返航降落，没有提到险些坠机。",
+        "D": "与原文相反：报道明确说机上无人受伤。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "乘客布莱恩·希利说飞机停稳后大家先是完全安静，随后松了一口气，可见乘客感到宽慰，对应选项 C。",
+      "steps": [
+        "审题关键词：Brian Healy、when the plane came to a stop。",
+        "原文定位句：There was total quiet, and then there was relief when the plane came to a stop.",
+        "同义替换：relief 对应 C 项 Relieved；panic、nervous 是停稳前的短暂反应。"
+      ],
+      "optionNotes": {
+        "A": "偷换时间：恐慌是撞鸟那一瞬间的反应，不是飞机停稳后的感受。",
+        "B": "偷换时间：紧张反应发生在飞行途中，停稳后已被宽慰取代。",
+        "C": "正确：原文说飞机停稳后人们松了一口气。",
+        "D": "无中生有：乘客的感受是宽慰，原文没有说心满意足。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻说这条从动物园逃走的致命毒蛇在六天搜捕后又被放回，如今再次溜走，即又一次逃离动物园，对应选项 B。",
+      "steps": [
+        "审题关键词：deadly snake、learn from the news report。",
+        "原文定位句：A deadly snake, which had finally been tracked down after escaping a zoo, has slipped away for the second time.",
+        "同义替换：slipped away for the second time 对应 B 项 escaped the zoo once again。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：第一次抓回后它被放进所谓安全区域，但如今再次出逃。",
+        "B": "正确：原文说这条蛇第二次溜走了。",
+        "C": "与原文相反：第二次逃走后它尚未被抓获。",
+        "D": "偷换时间：六天前那次失踪是第一次，现在它已再次逃走。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻说这条蛇刚来动物园不久，却已经让员工头疼不已，可见员工对它的感受是沮丧无奈，对应选项 D。",
+      "steps": [
+        "审题关键词：zoo staff、feeling about the snake。",
+        "原文定位句：The snake is a relative newcomer to the zoo but has already been frustrating its staff.",
+        "同义替换：frustrating its staff 对应 D 项 Frustrated。"
+      ],
+      "optionNotes": {
+        "A": "偷换词义：squeezed 指蛇从缝隙挤出，不是员工的感受。",
+        "B": "无中生有：员工没有感到受威胁，报道只说蛇有毒且会逃。",
+        "C": "偷换概念：员工是沮丧无奈，而非单纯的失望。",
+        "D": "正确：原文说这条蛇一直让员工感到沮丧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻说电动自行车本月在杰克逊维尔市中心试运行后大受欢迎，但也随之带来安全方面的担忧，对应选项 D。",
+      "steps": [
+        "审题关键词：introduction of electric bikes into Jacksonville。",
+        "原文定位句：But they're leading to safety concerns, mainly at night when some riders don't follow the rules of the road.",
+        "同义替换：leading to safety concerns 对应 D 项 giving rise to safety concerns。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：craze 指风靡一时，并非被谴责为疯狂想法。",
+        "B": "偷换概念：引入电动车是为市中心注入活力，不是丰富夜生活。",
+        "C": "无中生有：原文说担忧来自违规骑行，并未说当地居民质疑。",
+        "D": "正确：原文说电动车带来安全担忧。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻说电动自行车骑行者必须遵守与汽车驾驶员完全相同的所有交通规则，不得闯红灯或逆行，对应选项 C。",
+      "steps": [
+        "审题关键词：electric bike riders、supposed to do。",
+        "原文定位句：Electric bike riders have to follow all the same rules as you would if you were in an automobile.",
+        "同义替换：follow all the same rules as you would if you were in an automobile 对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文要求不得在单行道上逆行，并未禁止进入单行道。",
+        "B": "偷换概念：骑车人和司机都有责任注意安全，但这不是题干所问的规定。",
+        "C": "正确：原文要求骑行者遵守与汽车相同的所有规则。",
+        "D": "无中生有：原文没有说骑车人必须时刻给汽车让路。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "新闻说市议员安娜·坎伯推动把电动自行车引入杰克逊维尔，是为了给市中心带来新的活力，对应选项 B。",
+      "steps": [
+        "审题关键词：Anna Cumber、advocate the introduction、why。",
+        "原文定位句：City Council Member Anna Cumber was instrumental in introducing the electric bikes to Jacksonville as a way to bring new life into downtown.",
+        "同义替换：bring new life into downtown 对应 B 项 bring new life into the city。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到缓解交通拥堵。",
+        "B": "正确：原文说引入电动车是为市中心注入新活力。",
+        "C": "偷换概念：增加交通方式只是客观结果，不是她倡导的目的。",
+        "D": "无中生有：原文未提及减少空气污染。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士建议把金钱变成日常讨论的话题，并且越早开始越好，使它成为本能而不是可怕的事，对应选项 B。",
+      "steps": [
+        "审题关键词：what should we do、topic of money、according to the woman。",
+        "原文定位句：You should make money a regular topic of discussion.",
+        "同义替换：regular topic of discussion 对应 B 项 Discuss it regularly。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：女士主张自然公开地谈论，而非严肃对待。",
+        "B": "正确：女士说应让金钱成为经常讨论的话题。",
+        "C": "与原文相反：她希望金钱不成为 scary subject。",
+        "D": "偷换概念：公开谈论是她们家的做法，题干问的则是核心建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士说要用实际例子让孩子感受到金钱的真实，比如计算优惠券能省多少钱，即引用具体事例，对应选项 C。",
+      "steps": [
+        "审题关键词：money can be made real for children。",
+        "原文定位句：It's also essential to make money real for children through practical examples.",
+        "同义替换：practical examples 对应 C 项 concrete examples。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：货比三家是她们家讨论的话题之一，不是使金钱变真实的方法。",
+        "B": "偷换概念：原文说具体例子比抽象数字更贴近生活，而非让抽象数字变相关。",
+        "C": "正确：原文说要通过实际例子让金钱对孩子变得真实。",
+        "D": "偷换概念：用折扣券只是举例，并非要求去折扣店购物。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士和女士都说会给孩子零花钱，并把金额与倒垃圾、洗碗等家务挂钩，可见共同做法是付钱让孩子帮忙做家务，对应选项 A。",
+      "steps": [
+        "审题关键词：common practice between the man and the woman。",
+        "原文定位句：We also give our kids pocket money, and the amount they get is linked to chores, such as putting the bins out and emptying the dishwasher.",
+        "同义替换：linked to chores 对应 A 项 Paying their kids to help with housework。"
+      ],
+      "optionNotes": {
+        "A": "正确：两人都给孩子零花钱，金额与家务挂钩。",
+        "B": "偷换概念：原文说的是孩子做家务换取零花钱，不是父母分担家务做榜样。",
+        "C": "与原文相反：金额按年龄计算，并非按需要给。",
+        "D": "偷换概念：存礼物钱是女士家的做法，男士并未说自己也这样做。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士说自己总在跟大女儿讲向养老金账户存钱的重要性，还劝她入职后要缴纳养老金，对应选项 D。",
+      "steps": [
+        "审题关键词：always talking about、elder daughter。",
+        "原文定位句：I am always talking to my elder daughter about the importance of saving into a pension.",
+        "同义替换：saving into a pension 直接对应 D 项 The necessity of saving into a pension。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到削减家庭开支。",
+        "B": "偷换概念：向长辈学习是对话结尾的泛泛感慨，不是她常谈的内容。",
+        "C": "偷换概念：看储蓄增长是透明存钱罐的作用，不是她与女儿的话题。",
+        "D": "正确：原文说她总跟大女儿谈存养老金的重要性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "主持人介绍嘉宾约翰·班克斯时说，他是一本畅销新书的作者，这本书已经售出两百万册，对应选项 C。",
+      "steps": [
+        "审题关键词：learn about the man。",
+        "原文定位句：Our guest today is John Banks, the author of the best selling new book, Rewarding Success.",
+        "同义替换：author of the best selling new book 对应 C 项 published a new bestseller。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：他是经济学家和政治顾问，不是成功商人。",
+        "B": "偷换概念：节目叫 Books in Review，但他是受访作者，不是书评人。",
+        "C": "正确：原文说他是畅销新书的作者。",
+        "D": "无中生有：原文没有说他在多家银行工作过。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士说男士书中关于教育的观点最具争议，尤其是用现金奖励成绩好的学生这一提议，对应选项 A。",
+      "steps": [
+        "审题关键词：the most controversial。",
+        "原文定位句：But your ideas about education are the most controversial.",
+        "同义替换：ideas about education 对应 A 项 The man's ideas about education。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士明确说男士关于教育的观点最具争议。",
+        "B": "偷换概念：学术背景只是介绍性内容，并未引发争议。",
+        "C": "无中生有：原文没有提到他试图吸引公众注意。",
+        "D": "偷换概念：书中讨论三个问题，但最具争议的是教育观点，不是所有经济方案。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "男士回应批评时说，他的目标其实是给所有学生更多取得成功的动力，而不是惩罚成绩差的学生，对应选项 B。",
+      "steps": [
+        "审题关键词：real goal。",
+        "原文定位句：my goal is to give all students more incentive to succeed.",
+        "同义替换：all students more incentive to succeed 对应 B 项 motivate all students to be successful。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说要减轻学生经济负担。",
+        "B": "正确：他说目标是让所有学生更有动力取得成功。",
+        "C": "偷换概念：原文说所有学生，并未限定为经济学。",
+        "D": "偷换概念：奖励进步学生是手段，不是给差生提供补救。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "男士说奖励资金可以来自增税，或者从预算的其他领域挪钱到教育，其中增税即提高税收，对应选项 D。",
+      "steps": [
+        "审题关键词：one option for funding、according to the man。",
+        "原文定位句：Well, by increasing taxes or moving money from other areas of the budget into education.",
+        "同义替换：increasing taxes 对应 D 项 Raising taxes。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是把其他预算挪到教育，不是改进学校预算管理。",
+        "B": "无中生有：原文没有提到提高学费。",
+        "C": "无中生有：对话未提及寻求捐赠。",
+        "D": "正确：男士说可以通过增税来筹集奖励资金。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "演讲者说大家总回答自己很忙，于是他发起一项运动，要阻止人们再抱怨自己很忙，别再拿忙当借口，对应选项 B。",
+      "steps": [
+        "审题关键词：发起运动的目的。",
+        "原文定位句：So I'm launching a campaign to stop people complaining about being \"busy.\"",
+        "同义替换：stop people complaining 对应 B 项 prevent people from complaining。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：演讲者说忙是常态，并不因此同情对方。",
+        "B": "正确：原文说发起运动是为了阻止人们抱怨自己忙。",
+        "C": "无中生有：演讲者没有呼吁忙碌的人照顾自己。",
+        "D": "偷换概念：结尾提到关键是优先次序，但运动目的不是帮人理清优先事项。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "演讲者建议下次别人问你好不好时，可以换一种回答方式，也就是不要再说自己很忙，试着给出不同的回答，对应选项 A。",
+      "steps": [
+        "审题关键词：advise us to do、next time someone asks how we are。",
+        "原文定位句：So the next time someone asks you how you are, maybe respond differently.",
+        "推断依据：前文批评「I'm busy」的回答，故换一种回答即避免说自己忙。"
+      ],
+      "optionNotes": {
+        "A": "正确：演讲者建议换一种回答，即不要总说自己忙。",
+        "B": "偷换概念：反思真正目的是演讲者对这句话的解读，不是让对方反思。",
+        "C": "无中生有：原文没有建议详细描述日程。",
+        "D": "与原文相反：原文恰恰劝人不要像大多数忙碌者那样回答。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "在演讲者看来，「我很忙」的回答实际上掩盖了他们没有真正实现自己目标这一事实，只是自欺欺人，对应选项 C。",
+      "steps": [
+        "审题关键词：why、make the I'm busy response。",
+        "原文定位句：the \"I'm busy\" response is really covering up the fact that they're not actually accomplishing their real purpose.",
+        "同义替换：covering up the fact that they're not actually accomplishing their real purpose 对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说成就是努力的结果。",
+        "B": "与原文相反：原文说忙并不代表出色或专业。",
+        "C": "正确：原文说这种回答掩盖了未实现真正目标的事实。",
+        "D": "偷换概念：末句说这是他们对自己的谎言，题干问的却是回答他人的目的。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "演讲者说，声称极限运动的主要功能是减少恐惧，这种说法初听可能有些奇怪，但确实如此，对应选项 A。",
+      "steps": [
+        "审题关键词：may sound strange、about extreme sports。",
+        "原文定位句：It may sound strange to say that their main function is to reduce fear.",
+        "同义替换：reduce fear 对应 A 项 help one reduce fear。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说极限运动的主要功能是减少恐惧，这听起来奇怪。",
+        "B": "偷换概念：文章确实讨论其流行，但奇怪的说法是减少恐惧。",
+        "C": "无中生有：原文说对其它事物的恐惧会降低，不是运动本身变得不具挑战。",
+        "D": "无中生有：原文列举多种项目，但没有说项目多到奇怪。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "演讲者说做极限运动时必须高度专注，否则就会被推向极限，并犯下危险的错误，后果严重，对应选项 C。",
+      "steps": [
+        "审题关键词：highly focused、why。",
+        "原文定位句：You'll be pushed to your limits, and if you aren't focused you'll make dangerous mistakes.",
+        "同义替换：if you aren't focused you'll make dangerous mistakes 对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：突破极限是运动带来的结果，不是专注的原因。",
+        "B": "偷换概念：减少恐惧是极限运动的功能，不是专注的目的。",
+        "C": "正确：原文说不专注就会犯危险错误。",
+        "D": "无中生有：原文没有说专注是为了充分享受运动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "文章说常规锻炼只反复使用相同肌肉，而极限运动能锻炼完全不同的肌肉，从而获得全身锻炼，对应选项 D。",
+      "steps": [
+        "审题关键词：极限运动为何比常规锻炼更有益。",
+        "原文定位句：With extreme sports, you'll be working entirely different muscles, and that means you get an all-over workout.",
+        "同义替换：an all-over workout 对应 D 项 get an all-over workout。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：动机高涨是描述自信心的说法，不是超过常规运动的优势。",
+        "B": "偷换概念：原文说常规锻炼反复使用同样肌肉，并未说会受伤。",
+        "C": "偷换概念：每小时三百卡是篮球的消耗，极限运动可达五百卡。",
+        "D": "正确：原文说极限运动能带来全身锻炼。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "文章说冲突是自然的，因为每个人带来的生活和工作经历不同，性格偏好和处事倾向也各不相同，对应选项 A。",
+      "steps": [
+        "审题关键词：conflict in organizations。",
+        "原文定位句：Conflict is natural.",
+        "同义替换：natural 直接对应 A 项 It is natural。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说冲突是自然的。",
+        "B": "偷换概念：有建设性的冲突才是有用的，题干问的是文章对冲突的基本判断。",
+        "C": "偷换概念：文章说经历和性格因人而异，并非说冲突是个人恩怨。",
+        "D": "偷换概念：建设性冲突至关重要，但这不等于一切冲突都至关重要。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "文章说有些人宁愿不惜代价避免冲突，因为他们还得一起工作，而这样做是为了维持工作场所的和睦，对应选项 D。",
+      "steps": [
+        "审题关键词：avoid conflict at all costs、why。",
+        "原文定位句：something we want to avoid so that we can maintain the harmony of our workplace.",
+        "同义替换：maintain the harmony of our workplace 对应 D 项 maintain workplace harmony。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说冲突被看作负面事物，不是担心自己被负面评价。",
+        "B": "无中生有：原文没有提到害怕被孤立。",
+        "C": "与原文相反：文章鼓励表达不同的性格偏好，而非隐藏。",
+        "D": "正确：原文说人们避免冲突是为了维持职场和睦。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章说建设性冲突能带来更多创新和信任，没有冲突时人们会因害怕引发争执而不敢提出创新想法，对应选项 B。",
+      "steps": [
+        "审题关键词：productive conflict、important for teams and organizations。",
+        "原文定位句：people don't express potentially innovative ideas for fear that they may start conflict with others.",
+        "归纳依据：没有冲突就压抑创新想法，反过来说明冲突能激发创新，对应 B 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文提到增强信任，不是笼统的团队精神。",
+        "B": "正确：文章说建设性冲突能促进创新想法。",
+        "C": "偷换概念：解决问题是冲突讨论的内容之一，不是其重要性所在。",
+        "D": "偷换概念：政策制定只是可能讨论的话题，并非冲突的作用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "文章说如果你处在有信任基础的环境中，冲突就会极具建设性，可见建设性冲突需要以相互信任为基础，对应选项 C。",
+      "steps": [
+        "审题关键词：productive conflict、need as a basis。",
+        "原文定位句：if you're in a place where you have a basis of trust, conflict can be extremely productive.",
+        "同义替换：a basis of trust 对应 C 项 Mutual trust。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：创新思维是冲突的结果，不是其基础。",
+        "B": "无中生有：原文没有提到企业文化。",
+        "C": "正确：原文说有信任基础时冲突才极具建设性。",
+        "D": "无中生有：原文没有说需要健康的心态。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格处需要填入形容词修饰 purpose of action，并与前面的 broader picture 并列，表示行动所指向的最终目的，即行动最终要达成的目标，ultimate 意为最终的，对应选项 O。",
+      "steps": [
+        "审题：abstract speech that focuses on the broader picture and {{26}} purpose of action，空格需形容词修饰 purpose。",
+        "原文定位：abstract speech that focuses on the broader picture and {{26}} purpose of action",
+        "词义匹配：ultimate 意为「最终的」，ultimate purpose 即行动的最终目的，与 broader picture 并列。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于介词 of 之后，需要填入动名词，the means of {{27}} action 意为实现行动的手段，attaining 意为达到、实现，表示达成某种行动所借助的方式，对应选项 B。",
+      "steps": [
+        "审题：the means of {{27}} action，介词 of 后需动名词。",
+        "原文定位：concrete speech focusing on details and the means of {{27}} action.",
+        "搭配判断：该动名词与 means of 搭配，意为「实现行动的手段」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "arrive at this {{28}} 是固定搭配，意为得出这一结论，空格处需要填入表示结论的名词 conclusion，结论正是研究者分析大量博客后得出的，对应选项 C。",
+      "steps": [
+        "审题：To arrive at this {{28}}，空格作 arrive at 的宾语。",
+        "原文定位：To arrive at this {{28}}, the researchers examined the linguistic patterns of men and women",
+        "搭配判断：arrive at 与表示结论的名词搭配，意为「得出结论」。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格处修饰数字 40,000，表示大约四万个英语常用词，approximately 意为大约，常用于约数表达，符合科学计数的严谨语气，对应选项 A。",
+      "steps": [
+        "审题：computed abstractness ratings for {{29}} 40,000 commonly used words，空格修饰数量。",
+        "原文定位：the researchers computed abstractness ratings for {{29}} 40,000 commonly used words",
+        "词义匹配：approximately 意为「大约」，用于约数表达，符合语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "句意是与 table 等具体词相比，justice 这类抽象词更难在脑中形成画面，difficult 意为困难的，与 to visualize 搭配，可见抽象程度越高越难形象化，对应选项 D。",
+      "steps": [
+        "审题：Words that were more {{30}} to visualize，空格需形容词构成系表结构。",
+        "原文定位：Words that were more {{30}} to visualize, for example, \"justice\" or \"morality\"",
+        "语义判断：该形容词与 to visualize 构成系表结构，意为「难以形象化的」，与后文 considered to be more abstract 一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格处修饰比较级 more abstract，需要填入程度副词，significantly 意为显著地，强调男女差异十分明显，符合男性更常使用抽象语言的研究结论，对应选项 M。",
+      "steps": [
+        "审题：men used {{31}} more abstract language，空格修饰比较级。",
+        "原文定位：They found that men used {{31}} more abstract language in their blog posts.",
+        "词义匹配：significantly 意为「显著地」，可修饰比较级，强调差异明显。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "What is the {{32}} of this effect 问这种效应从何而来，后文用男女之间的权力差异来解释其成因，source 意为来源，与 of this effect 搭配自然，对应选项 N。",
+      "steps": [
+        "审题：What is the {{32}} of this effect? 空格作主语中心词。",
+        "原文定位：What is the {{32}} of this effect?",
+        "语义判断：后文用权力差异解释该效应，故 source 意为「来源」，最贴合。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "研究人员在后续实验中操纵人际情境中的权力关系，观察其是否影响抽象表达，manipulated 意为操纵，对应选项 I。",
+      "steps": [
+        "审题：the researchers {{33}} power dynamics in an interpersonal setting，空格需谓语动词。",
+        "原文定位：the researchers {{33}} power dynamics in an interpersonal setting to see if this would influence communicative abstraction.",
+        "语义判断：manipulate 意为「操纵、人为控制」，符合实验设计的语境。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "句意是抽象表达并不反映男女固定不变的倾向，而是在特定情境中逐渐显现，fixed 意为固定的，对应选项 F。",
+      "steps": [
+        "审题：does not reflect a {{34}} tendency of men or women，空格需形容词修饰 tendency。",
+        "原文定位：communicating more abstractly does not reflect a {{34}} tendency of men or women",
+        "语义判断：fixed 意为「固定不变的」，与后文 rather than 引出的情境性形成对比。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "句意是抽象表达并非固定倾向，而是在特定情境中显现出来，emerges 意为出现，与 but rather 呼应，说明它由情境催生，对应选项 E。",
+      "steps": [
+        "审题：but rather {{35}} within specific contexts，but rather 后需与 reflects 并列的谓语。",
+        "原文定位：but rather {{35}} within specific contexts.",
+        "语义判断：emerge 意为「显现、出现」，说明抽象表达由情境催生。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "I 段说我们的大脑天生就追求即时满足，这种本能让我们只顾眼前欲望而忽视长远后果，对应选项 I。",
+      "steps": [
+        "审题关键词：brains、genetically determined、immediate desires。",
+        "原文定位句：Our brains are hard-wired for instant gratification.",
+        "匹配依据：hard-wired 对应 genetically determined，instant gratification 对应 immediate desires。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "C 段把为退休存钱比作把钱完全送给别人，因为在某种意义上大脑把未来的自己当成了陌生人，对应选项 C。",
+      "steps": [
+        "审题关键词：saving for post-work years、giving money away to others。",
+        "原文定位句：saving for retirement is the equivalent of giving money away to someone else entirely.",
+        "匹配依据：the equivalent of giving money away 与题干 like giving money away 完全对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "M 段总结说，在实现目标时享受过程本身比渴望长期收益更重要，可见过程本身更值得关注，对应选项 M。",
+      "steps": [
+        "审题关键词：实现目标、享受过程、长期收益。",
+        "原文定位句：when it comes to achieving your goals, enjoying the process itself is more important than wanting the long-term benefits.",
+        "匹配依据：题干 focus more on enjoying the process 与原文 more important than 结构一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "F 段说，尝试与未来的自己建立更紧密的认同，会促使我们做出更好的长期决定，因为未来自我其实仍是自己，对应选项 F。",
+      "steps": [
+        "审题关键词：未来自我、仍是我们自己、更好的长期决定。",
+        "原文定位句：trying to identify more closely with our future selves will encourage us to make better long-term decisions.",
+        "匹配依据：identify more closely with our future selves 对应题干所说的把未来自我视为仍是自己。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "A 段指出人们寿命延长、退休后需要更多钱，但美国近几十年的储蓄率却不升反降，这一现象令人费解，对应选项 A。",
+      "steps": [
+        "审题关键词：储蓄率下降、寿命延长。",
+        "原文定位句：And yet, savings rates in the U.S. have gone down in recent decades, not up.",
+        "匹配依据：原文说人们更长寿、储蓄率却下降，与题干两层意思完全一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "K 段的研究发现，享乐感对人们两个月后是否仍坚持目标的预测力，远强于目标的重要性，对应选项 K。",
+      "steps": [
+        "审题关键词：享乐感而非重要性、坚持目标。",
+        "原文定位句：enjoyment predicted people's goal persistence two months after setting the goal far more than how important they rated their goal to be",
+        "匹配依据：原文说享乐感的预测力远强于重要性，与题干完全对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "E 段说我们做决定时把当前心情置于不作为的后果之上，也就是优先考虑眼前心态而忽视长远，对应选项 E。",
+      "steps": [
+        "审题关键词：优先考虑当前心态、后果。",
+        "原文定位句：we prioritize our current mood over the consequences of our inaction for the future self.",
+        "匹配依据：prioritize our current mood over the consequences 与题干完全一致。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "L 段举例说，被要求关注好味道而非长期健康益处的人会多吃五成健康食品，可见即时享受更有驱动力，对应选项 L。",
+      "steps": [
+        "审题关键词：多吃健康食品、好味道、长期益处。",
+        "原文定位句：people ate 50% more of a healthy food when directed to focus on the good taste rather than the long-term health benefits.",
+        "匹配依据：原文说关注好味道的人吃得更多，与题干一一对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "B 段说不出的意料之中，人们思考现在的自己时大脑最为活跃，思考现在的他人时最不活跃，对应选项 B。",
+      "steps": [
+        "审题关键词：不出所料、现在的自己、大脑更活跃。",
+        "原文定位句：Unsurprisingly, people's brains were most active when thinking about their current selves",
+        "匹配依据：Unsurprisingly 对应 As was expected，most active 对应 more active。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "G 段说看到自己老年模样的参与者表示，会比对照组多存三成薪水用于退休，可见未来自我的画面确有作用，对应选项 G。",
+      "steps": [
+        "审题关键词：看到老年模样、存更多钱。",
+        "原文定位句：Participants who saw their aged selves said they would save 30% more of their salary for retirement than the control group.",
+        "匹配依据：原文表示实验组会比对照组多存三成，对应题干存得更多。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "作者把意志力比作肌肉，指出要想让它保持强壮就必须不断加以锻炼，也就是需要持续运用，对应选项 B。",
+      "steps": [
+        "审题关键词：strengthen our willpower。",
+        "原文定位句：Willpower is just like a muscle; to keep it strong you need to constantly exercise it.",
+        "同义替换：constantly exercise it 对应 B 项 Apply it continuously。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说意志力是控制自己的能力，不是要把它置于控制之下。",
+        "B": "正确：原文说意志力像肌肉，需要不断锻炼。",
+        "C": "张冠李戴：创业者是开头的引子，作者并未建议向他们学习。",
+        "D": "偷换概念：坚定决心是意志力的定义，不是增强它的方法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "文章说我们日常行为几乎一半属于习惯而非决定，因此这些行为会出于习惯自动完成，无需每次思考，对应选项 A。",
+      "steps": [
+        "审题关键词：almost half of our daily actions、performed。",
+        "原文定位句：Almost half of our daily actions are part of our habits and not decisions",
+        "同义替换：part of our habits 对应 A 项 Out of habit。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说近一半日常行为属于习惯而非决定。",
+        "B": "偷换概念：决心用于描述意志力，不是日常行为的执行方式。",
+        "C": "偷换概念：肌肉只是意志力的比喻，与日常行为无关。",
+        "D": "偷换概念：自律是意志力带来的能力，不是日常行为本身的属性。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "文章说把有价值的结果与习惯联系起来，能帮助人永久坚持该习惯，即预见到期望的结果，对应选项 D。",
+      "steps": [
+        "审题关键词：stick to doing something constructive automatically。",
+        "原文定位句：Having a valuable outcome associated with a habit will help you stick to that habit permanently.",
+        "同义替换：a valuable outcome associated with a habit 对应 D 项 Foreseeing the desired outcome。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：每天坚持是方法之一，但题干问的是让人自动坚持的因素。",
+        "B": "偷换概念：健康只是举例，原文强调的是一般意义上的有价值结果。",
+        "C": "与原文相反：原文说即便有非凡天赋，没有自律和动力也难以成功。",
+        "D": "正确：原文说有有价值的结果与习惯相连，能让人永久坚持。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "文章说自我控制能让人避开无益行为、采纳有益行为，也就是主动采取有助于成功的积极行动，最终走向成功，对应选项 C。",
+      "steps": [
+        "审题关键词：the art of self-control、help us succeed。",
+        "原文定位句：Self-control enables you to avoid behaviors that don't contribute to your success and adopt those that do.",
+        "同义替换：adopt those that do 对应 C 项 take positive actions。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说永远保持头脑清醒。",
+        "B": "偷换概念：自我控制是避免无益行为、采纳有益行为，不是不断改变行为。",
+        "C": "正确：自我控制让人采纳有助于成功的行为。",
+        "D": "与原文相反：自我控制是规避无益行为，而非规避风险。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "文章说自我控制伴随的是延迟满足，因此人容易中途偏离轨道，也就是可能得不到即时回报，对应选项 B。",
+      "steps": [
+        "审题关键词：difficult、maintain self-control、why。",
+        "原文定位句：Because there is a delayed satisfaction associated with self-control, it can be easy to get off track.",
+        "同义替换：delayed satisfaction 对应 B 项 not get immediate rewards。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说多数人不习惯自我控制。",
+        "B": "正确：自我控制带来的是延迟满足，缺少即时回报。",
+        "C": "偷换概念：原文说满足感被延迟，并未说自我控制伴随痛苦。",
+        "D": "偷换概念：原文说从小习惯做起能获得延迟回报，未说回报一定很小。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章通篇讨论科学研究由谁资助、资助方式如何变化以及可能带来的偏见，主旨是科研经费问题，对应选项 D。",
+      "steps": [
+        "审题关键词：mainly discuss、scientific research。",
+        "原文定位句：Today, most scientific research is funded by government grants, companies doing research and development, and non-profit foundations.",
+        "归纳：全文围绕科研资金来源与影响展开，D 项概括最全面。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：若指基础，文章并未讨论科研的基础，而是讨论其资金。",
+        "B": "偷换概念：社会从科学中获益只是开头一句，不是全文主旨。",
+        "C": "无中生有：文章没有讨论科学的前景。",
+        "D": "正确：全文围绕科研经费的来源、变化与偏见展开。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "文章说观鸟者、岩石收藏者等人可以在有限预算内做真正的研究，即资源有限也能研究，对应选项 B。",
+      "steps": [
+        "审题关键词：birdwatchers and rock collectors。",
+        "原文定位句：birdwatchers, rock collectors, and others can do real research on a limited budget.",
+        "同义替换：on a limited budget 对应 B 项 with limited resources。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有说他们难以获得政府资助。",
+        "B": "正确：原文说他们能在有限预算下做真正的研究。",
+        "C": "偷换概念：原文说他们做的是真正的研究，不是业余工作。",
+        "D": "偷换概念：做不了大型研究是常识，原文强调的是小预算也能做研究。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "作者说在一个理想的世界里金钱不成问题，所有科学研究都会完全客观，也就是完全没有偏见，对应选项 A。",
+      "steps": [
+        "审题关键词：in a perfect world。",
+        "原文定位句：In a perfect world, money wouldn't matter—all scientific studies would be completely objective.",
+        "同义替换：completely objective 对应 A 项 totally unbiased。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文说理想世界中所有研究都完全客观、没有偏见。",
+        "B": "偷换概念：独立资助是现实中的一种资金来源，不是理想世界的特征。",
+        "C": "无中生有：原文没有说研究会被负责任地开展。",
+        "D": "无中生有：作者没有提出严格监管的设想。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "作者说这些公司和个人利益团体为科学研究提供了宝贵的资金支持，也就是提供了不应忽视的宝贵资源，对应选项 C。",
+      "steps": [
+        "审题关键词：companies and special interest groups。",
+        "原文定位句：These groups provide invaluable funding for scientific research.",
+        "同义替换：invaluable funding 对应 C 项 valuable resources。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说科学有许多保障机制，并未说这些团体试图破坏。",
+        "B": "偷换概念：企业资助研究是事实，作者强调的却是资金价值，非研究自家产品。",
+        "C": "正确：原文说这些团体为科研提供了宝贵资金。",
+        "D": "偷换概念：开头说社会整体获益，并未说这些团体获益最多。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者建议对产业或特殊利益集团资助的研究格外仔细地审视，即要额外核查其有效性，对应选项 C。",
+      "steps": [
+        "审题关键词：think of、research funded by industry or special interest groups。",
+        "原文定位句：it pays to examine studies funded by industry or special interest groups with extra care.",
+        "同义替换：examine studies funded by industry or special interest groups with extra care 对应 C 项。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说核查结果是否与其他独立研究一致，不是核查建议的可行性。",
+        "B": "偷换概念：误导结果终会被纠正，但作者强调当下要额外审查。",
+        "C": "正确：原文说应以格外谨慎的态度审视这类研究。",
+        "D": "偷换概念：作者建议通过额外审查识别偏见，而非独立地找出隐藏偏见。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
