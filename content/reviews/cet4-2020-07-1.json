@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2020-07-1",
+  "contentHash": "4cb10555496a440a",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻称苏格兰交通大臣建议橙色预警地区民众周三避免出行，这一建议与选项表述一致，对应选项 C。",
+      "steps": [
+        "审题关键词：What were people in parts of Scotland advised to do，锁定政府给出的行动建议。",
+        "原文定位句：The transport minister advised people in parts of Scotland covered by the orange alert to avoid travel on Wednesday.",
+        "同义替换：to avoid travel on Wednesday 与选项 Avoid travel on Wednesday 完全对应，其余建议均属附加提醒。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未建议民众收看天气预报。",
+        "B": "偷换概念：原文只说避免出行，并未要求疏散。",
+        "C": "正确：大臣建议橙色预警地区民众周三避免出行。",
+        "D": "张冠李戴：备足食物饮水是警察对司机的建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "交警负责人呼吁司机出行途中格外注意道路安全，take extra care 即更加留心，对应选项 A。",
+      "steps": [
+        "审题关键词：What did the head of road policing urge drivers to do，抓负责人对司机的敦促。",
+        "原文定位句：I would urge drivers to take extra care on the roads for their journeys.",
+        "同义替换：take extra care on the roads 对应 Pay more attention to the roads，其余选项在原文中找不到依据。"
+      ],
+      "optionNotes": {
+        "A": "正确：负责人敦促司机出行时格外注意道路安全。",
+        "B": "无中生有：原文未建议司机留在更安全的地方。",
+        "C": "偷换概念：原文提到充电手机，并非多带手机。",
+        "D": "无中生有：原文未建议改乘火车回家。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻导语称罗马尼亚湿地在当地社区与多方帮助下重焕生机，即湿地再次兴旺，对应选项 B。",
+      "steps": [
+        "审题关键词：What is the news report mainly about，要求概括新闻主旨而非细节。",
+        "原文定位句：Romania's wetlands are coming back to life thanks to help from local communities, the World Wildlife Fund, and funding from the European Union.",
+        "同义替换：coming back to life 与 thrive again 同义，首句即点明主旨，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文称该地区生物多样性世界第三，并非唯一生态。",
+        "B": "正确：导语表明罗马尼亚湿地正重新焕发生机。",
+        "C": "偷换概念：原文讲的是湿地复苏，未说保护不力。",
+        "D": "偷换概念：原文为 300 种鸟类，200 属于数字错误。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "政府官员提议在未来十年发布禁渔令以保护濒危野生鱼类，over the next decade 即未来十年，对应选项 D。",
+      "steps": [
+        "审题关键词：What did government officials propose to do，关注官方提出的保护措施。",
+        "原文定位句：Government officials proposed to protect the area's endangered wild fish by issuing a fishing ban over the next decade.",
+        "同义替换：issuing a fishing ban over the next decade 即未来十年禁止捕鱼，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文是恢复水道，并非堵塞水道。",
+        "B": "偷换概念：原文说要发布禁渔令，而非恢复旧禁令。",
+        "C": "无中生有：原文未提及使用监测设备。",
+        "D": "正确：官员提议未来十年发布禁渔令保护濒危鱼类。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "新闻开篇交代斯科特在车祸后从药物诱导的昏睡中醒来，可见他一个月前遭遇了车祸，对应选项 A。",
+      "steps": [
+        "审题关键词：What happened to Scott a month ago，注意时间状语一个月前。",
+        "原文定位句：Scott Dunn recently awoke from a medically-induced sleep he'd been in after a car accident.",
+        "同义替换：after a car accident 与 He had a car accident 对应，其余选项均属误读。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文明确说斯科特遭遇车祸后陷入昏睡。",
+        "B": "与原文相反：他因昏迷错过了毕业典礼。",
+        "C": "无中生有：原文说的是车祸，并非心脏病发作。",
+        "D": "偷换概念：礼堂里是同学重办典礼，他未表演。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "斯科特回忆自己醒来时在医院问母亲当天是几号，what date it was 正是询问日期，对应选项 B。",
+      "steps": [
+        "审题关键词：What did Scott ask about when he regained consciousness，抓苏醒后询问的内容。",
+        "原文定位句：I remember waking up in the hospital and asking mom what date it was.",
+        "同义替换：asking mom what date it was 直接对应 What date it was，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：他问的是日期，并非自己遭遇了什么。",
+        "B": "正确：原文说他醒来便问母亲当天是几号。",
+        "C": "偷换概念：他问日期是担心错过典礼，未问典礼时间。",
+        "D": "无中生有：原文未提及他询问自己身在何处。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "斯科特说自己无言以对，因为这么多人都在支持他，可见他被同学的心意深深打动，对应选项 A。",
+      "steps": [
+        "审题关键词：Why was Scott speechless at the graduation ceremony，追问他说不出话的原因。",
+        "原文定位句：I'm speechless to know that so many people are behind me.",
+        "同义替换：so many people are behind me 说明他被同学的支持打动，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：同学们的特别安排让他感动得说不出话。",
+        "B": "与原文相反：他清楚知道自己错过了毕业典礼。",
+        "C": "偷换概念：speechless 指感动无言，并非忘记台词。",
+        "D": "张冠李戴：穿学位服的是同学，不是他的父母。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士说在家办公有得有失，但她觉得孤独感有时难以应对，isolation 即孤立感，对应选项 C。",
+      "steps": [
+        "审题关键词：What does the woman say is the disadvantage of working from home，找她所说的不足。",
+        "原文定位句：Yes and no. I find isolation challenging at times.",
+        "同义替换：isolation challenging 说明孤独感是难处，对应 A sense of isolation，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话中未提及孩子打扰。",
+        "B": "偷换概念：嫌图书馆太安静的是男士，不是在家办公。",
+        "C": "正确：女士坦言孤独感有时让她难以应对。",
+        "D": "无中生有：对话未提到工作时间变长。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士认为图书馆过于安静，缺少灵感与刺激，反而不利于完成工作，安静即症结所在，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the man say is counterproductive to getting work done in the library，找负面因素。",
+        "原文定位句：I find the library a bit too quiet.",
+        "同义替换：a bit too quiet 与 It's too quiet 一致，太静导致缺乏灵感，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及图书馆不供应咖啡。",
+        "B": "正确：男士认为图书馆过于安静，不利工作。",
+        "C": "无中生有：对话未提到免费无线网络。",
+        "D": "偷换概念：他缺的是灵感刺激，并非资料。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "女士喜爱咖啡馆的人声与繁忙，更享受身处外部世界的感觉，这正是她喜欢之处，对应选项 A。",
+      "steps": [
+        "审题关键词：What does the woman like about doing one's work in a café，抓她所喜爱的方面。",
+        "原文定位句：the sense of being out in the world.",
+        "同义替换：the sense of being out in the world 与选项 A 完全一致，其余选项均为干扰。"
+      ],
+      "optionNotes": {
+        "A": "正确：女士喜爱身处外部世界的感觉。",
+        "B": "偷换概念：她喜欢咖啡馆氛围，并非咖啡本身。",
+        "C": "无中生有：原文只谈咖啡馆氛围，未提及咖啡桌。",
+        "D": "以偏概全：原文未说工作条件舒适，重点是氛围。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "女士认为最令咖啡馆老板头疼的是两个人占着一张六人桌办公，即二人占大桌，对应选项 D。",
+      "steps": [
+        "审题关键词：What is most annoying for café owners according to the woman，找最恼人的情形。",
+        "原文定位句：those usually only two of them who occupy a table for six with their laptops and paperwork.",
+        "同义替换：two of them who occupy a table for six 对应二人占六人桌，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说有人消费不多，并非完全不点单。",
+        "B": "以偏概全：带电脑文件是普遍现象，最恼人的是占大桌。",
+        "C": "与原文相反：原文说远程工作者在清闲时段能撑满店面。",
+        "D": "正确：两个人却占用一张六人桌最令老板恼火。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士认为自己的技能与能力应得更高薪水，可见她对目前薪酬并不满意，因此考虑换工作，对应选项 A。",
+      "steps": [
+        "审题关键词：What makes the woman think about changing her job，抓她换工作的动因。",
+        "原文定位句：And I really think my skills and abilities deserve a higher salary.",
+        "同义替换：deserve a higher salary 表明她对薪水不满，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她认为自己应得更高薪水，故对薪酬不满。",
+        "B": "与原文相反：她自信能力出众，绝非不能胜任。",
+        "C": "无中生有：对话未提及她经常加班。",
+        "D": "与原文相反：她尚未找到新工作，正要开始找。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "男士提醒频繁换工作会让未来雇主觉得求职者缺乏忠诚，从而心存戒备、不愿聘用，对应选项 A。",
+      "steps": [
+        "审题关键词：What does the man say about people who keep changing their jobs，关注男士的看法。",
+        "原文定位句：prospective employers might perceive that you lack loyalty.",
+        "同义替换：perceive that you lack loyalty 对应 be considered as less loyal，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：频繁换工作易被未来雇主视为不够忠诚。",
+        "B": "偷换概念：原文担心的是忠诚度，未说晋升机会。",
+        "C": "张冠李戴：多担责任是女士上家公司的情况。",
+        "D": "与原文相反：原文说雇主会迟疑，不会优先录用。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士说即使在公司获得晋升，也未必能获得加薪，因此晋升后可能拿不到涨薪，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the woman say would happen even if she got promoted in her current company，注意假设与结果。",
+        "原文定位句：And even if I get a promotion, I'm not guaranteed to get a raise.",
+        "同义替换：not guaranteed to get a raise 对应 might not get a pay rise，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说每天都要做额外工作。",
+        "B": "正确：她担心晋升后仍无法保证加薪。",
+        "C": "无中生有：对话没有提到假期不足。",
+        "D": "与原文相反：她认为多份工作让她积累经验。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士认为通过从事不同工作，她在多个岗位与行业积累了丰富经验，收获即经验，对应选项 A。",
+      "steps": [
+        "审题关键词：What benefit has the woman gained from changing her jobs frequently，找她自认的收获。",
+        "原文定位句：through having different jobs, I've gathered a lot of experience in different jobs and in different industries.",
+        "同义替换：gathered a lot of experience 直接对应 Experience，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她称频繁换工作让自己积累了丰富经验。",
+        "B": "偷换概念：自信是她求职的心态，不是收获。",
+        "C": "偷换概念：fortune 出自谚语，指好运而非收获。",
+        "D": "无中生有：原文未把机会称为换工作的收益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "讲者对比孤独与独处，指出主动选择的独处其实是一种福气，即独处可以是幸事，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the speaker say about being alone，注意区分 alone 与 lonely。",
+        "原文定位句：In contrast, being alone can actually be a blessing.",
+        "同义替换：can actually be a blessing 与 It can be a blessing 一致，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：令人难受的是孤独，不是独处。",
+        "B": "正确：讲者说主动选择的独处是一种福气。",
+        "C": "偷换概念：无聊又孤独才危险，独处本身不然。",
+        "D": "无中生有：原文未称独处是最舒适的状态。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "讲者称无聊又独处容易导致孤独，应对的诀窍是保持积极行动，因此积极可缓解孤独，对应选项 A。",
+      "steps": [
+        "审题关键词：What does the speaker say helps reduce one's feeling of loneliness，找应对办法。",
+        "原文定位句：The trick is to be active.",
+        "同义替换：The trick is to be active 对应 To be active，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文给出的诀窍就是保持积极行动。",
+        "B": "偷换概念：与朋友相聚是社交安排，不是解决办法。",
+        "C": "无中生有：原文未建议出国旅行。",
+        "D": "无中生有：原文未提及向他人寻求建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "讲者说独处还能让人更高效地处理问题，这正是独处带来的一项实实在在的益处，对应选项 D。",
+      "steps": [
+        "审题关键词：What is an advantage of spending one's time alone，找文中列举的好处。",
+        "原文定位句：Spending time alone also allows you to more efficiently take care of problems.",
+        "同义替换：more efficiently take care of problems 对应 take care of problems more efficiently，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说独处能让人深入思考。",
+        "B": "偷换概念：珍惜与朋友相处是后续效果，不是直接益处。",
+        "C": "无中生有：原文未提及借此识别真正的朋友。",
+        "D": "正确：独处能让人更高效地处理问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "讲者说为父亲干活的人都必须达到他的标准，可见父亲对工作要求十分严格，对应选项 C。",
+      "steps": [
+        "审题关键词：What do we learn about the speaker's father，抓父亲对待工作的态度。",
+        "原文定位句：anybody who worked for Thomas Kahoon had to meet his standards, and that included me.",
+        "同义替换：had to meet his standards 对应 demanding in his work，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：讲者说父亲并不刻薄，只是要求高。",
+        "B": "与原文相反：讲者明确说父亲并不刻薄，并非待人刻薄。",
+        "C": "正确：父亲要求所有人达到他的工作标准。",
+        "D": "无中生有：常加班的是讲者，不是父亲。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "讲者提到他搬入的廉租房区正开始被毒品与帮派暴力困扰，社区治安正在恶化，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the speaker say about the housing project，定位他对居住社区的描述。",
+        "原文定位句：Drugs and gang violence were just beginning to plague the projects.",
+        "同义替换：plague the projects 对应 was plagued by drugs and gang violence，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说他与妻子彼此信任，婚姻牢固。",
+        "B": "正确：社区开始遭毒品与帮派暴力侵扰。",
+        "C": "偷换概念：20 岁是结婚搬出的年龄，并非住 20 年。",
+        "D": "无中生有：原文未说父母会搬进他的新家。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "讲者描述自己在超市做理货员的工作既辛苦又枯燥，hard and tedious 即艰难乏味，对应选项 C。",
+      "steps": [
+        "审题关键词：What do we learn about the speaker as a stock clerk，找他对这份工作的评价。",
+        "原文定位句：It was hard, tedious work.",
+        "同义替换：hard, tedious work 对应 a hard and tedious job，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：除卸货外他还要标价并上架。",
+        "B": "偷换概念：signature 指个人风格，不是签名。",
+        "C": "正确：原文称这份工作既辛苦又单调。",
+        "D": "与原文相反：多数人想周五晚休息，他却主动上工。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "伦敦大学学院科学家用记忆与流畅性测试，对同一批人做了相隔六年的测量，对应选项 C。",
+      "steps": [
+        "审题关键词：By what means did scientists at University College London measure memory loss，问测量手段。",
+        "原文定位句：Scientists at University College London used memory and fluency tests on the same group of people six years apart.",
+        "同义替换：used memory and fluency tests 对应 By using memory and fluency tests，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：记录看电视时长是研究内容，不是测量手段。",
+        "B": "无中生有：原文未说追踪生活习惯。",
+        "C": "正确：科学家使用记忆与流畅性测试测量记忆衰退。",
+        "D": "无中生有：原文没有提到扫描参与者的大脑。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "研究团队认为看电视时警醒而被动的状态会给大脑造成压力，进而导致记忆衰退，对应选项 A。",
+      "steps": [
+        "审题关键词：What contributed to memory decline in the participants，找研究给出的归因。",
+        "原文定位句：television watching may be creating stress on the mind which contributes to memory decline.",
+        "同义替换：television watching may be creating stress on the mind which contributes to memory decline 对应 Watching television for hours，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：研究认为看电视会制造压力并促成记忆衰退。",
+        "B": "与原文相反：玩电子游戏属于有助护脑的活动。",
+        "C": "与原文相反：阅读被列为有益于保持脑力的活动。",
+        "D": "与原文相反：上网被列为保护脑功能的活动。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "研究者称看电视可能是阿尔茨海默病的风险因素，但还需更多研究才能确立关联，对应选项 A。",
+      "steps": [
+        "审题关键词：What do the researchers say about their finding concerning the link between TV viewing and Alzheimer's disease，抓研究结论。",
+        "原文定位句：television viewing may be a risk factor for Alzheimer's disease, but more research is needed to establish a link.",
+        "同义替换：may be a risk factor 对应 may be a potential factor，且关联尚未确立，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：看电视可能成为阿尔茨海默病的风险因素。",
+        "B": "与原文相反：原文未称患者看电视更多。",
+        "C": "与原文相反：研究称关联仍待确立，并未确认。",
+        "D": "与原文相反：原文说看电视是风险因素，并非有益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "研究者建议五十岁以上成年人应让看电视与其他不同活动保持平衡，即兼顾其他活动，对应选项 B。",
+      "steps": [
+        "审题关键词：What do the researchers suggest older people do，找对老年人的具体建议。",
+        "原文定位句：television viewing is balanced with other contrasting activities.",
+        "同义替换：is balanced with other contrasting activities 直接对应 Balance television viewing with other contrasting activities，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：三小时是研究分组标准，不是建议上限。",
+        "B": "正确：研究者建议把看电视与其他活动平衡安排。",
+        "C": "偷换概念：原文提到电视有教育益处，未建议多看。",
+        "D": "无中生有：原文未建议多做体育锻炼。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "富兰克林坚信对科学的追求应当人人可及，accessible 与 to 搭配表示对所有人开放，对应选项 A。",
+      "steps": [
+        "审题：空格作表语，后接 to all，需要一个能与 to 搭配的形容词。",
+        "原文定位句：the pursuit of science should be，后接 to all，上下文强调科学应为所有人共享。",
+        "选词：accessible 与 to 搭配，意为对所有人可及，其余选项词性或语义不合，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "句意说富兰克林的科学贡献在她生前遗憾地被忽视，应填表示未受重视的过去分词，对应选项 J。",
+      "steps": [
+        "审题：空格需补足 were sadly ___ 的被动结构，说明贡献所受的待遇。",
+        "原文定位句：Franklin's contributions to some of the greatest scientific discoveries of our time，谓语为 were sadly。",
+        "选词：sadly 提示负面评价，overlooked 表被忽视，与贡献未获认可吻合，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "六十年后我们庆幸地生活在女性地位大不相同的世界，此处需一个表示庆幸的副词，对应选项 O。",
+      "steps": [
+        "审题：空格位于 are 与 living 之间，需要副词修饰整个状态。",
+        "原文定位句：living in a different world, where women play an important part，下文转向女性地位提升的正面描述。",
+        "选词：thankfully 表庆幸地，与语境感情色彩一致，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "英国大学在推进和促进性别平等方面处于世界领先，与 advancing 并列需填动名词，对应选项 K。",
+      "steps": [
+        "审题：and 连接并列成分，需要与 advancing 形式一致的动名词。",
+        "原文定位句：UK universities are world leaders when it comes to advancing and，后接 gender equality，说明并列关系。",
+        "选词：promoting 与 advancing 近义，构成推进并促进性别平等，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "过去十年英格兰女性攻读理工科全日制本科的人数出现相当大的增长，需填表幅度的形容词，对应选项 E。",
+      "steps": [
+        "审题：空格修饰名词 increase，需要能表示增长幅度的形容词。",
+        "原文定位句：In the past decade, we have seen a，后接 increase in England in the number of women，说明增幅可观。",
+        "选词：considerable 表相当大的，修饰 increase 最贴切，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "上一学年英国高校理工科研究生中女性占比超过一半，account for 在此表示所占比例，对应选项 B。",
+      "steps": [
+        "审题：women 后接 for more than half of，需要能与 for 搭配表比例的动词过去式。",
+        "原文定位句：for more than half of all Stem postgraduates at UK universities，主语为女性人数。",
+        "选词：accounted 与 for 构成 accounted for，意为占，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "数据表明女性越往上走，攀爬通往成功的阶梯就越难，climb 提示此处指的正是阶梯，对应选项 G。",
+      "steps": [
+        "审题：空格位于 the 与 to success 之间，后文 climb 是关键动词。",
+        "原文定位句：Data shows us the，后接 to success gets harder for women to climb，climb 需与空格名词搭配。",
+        "选词：ladder 意为阶梯，与 climb 构成爬梯比喻，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "在高级别层面女性教授仅占四分之一，此处需修饰 levels、表示高级的形容词，对应选项 L。",
+      "steps": [
+        "审题：空格修饰 levels，用来说明职级层次。",
+        "原文定位句：levels, only a quarter of professors are women，与讲师的多数形成对比。",
+        "选词：senior 表高级的，senior levels 指高层职级，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "性别薪酬差距达百分之十三点七，这表明仍需努力让女性晋升并获得公平报酬，对应选项 N。",
+      "steps": [
+        "审题：空格引导结果状语，后面是完整句子 there is still some way to go。",
+        "原文定位句：there is still some way to go to ensure women are rising through the ranks to higher grade positions，前后为数据与推论关系。",
+        "选词：suggesting 表表明，符合由数据推出结论的逻辑，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "句意强调仍需确保女性晋升到更高职位并获得恰当的报酬，需修饰 paid 的副词，对应选项 D。",
+      "steps": [
+        "审题：空格位于 being paid 之后，需要副词修饰支付方式。",
+        "原文定位句：rising through the ranks to higher grade positions，与薪酬差距的论述呼应。",
+        "选词：appropriately 表恰当地，对应公平付酬，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "D 段列举烹饪带来舒适、健康、放松与社交等多重好处，并称其让人彼此相连，对应选项 D。",
+      "steps": [
+        "审题：关键词 benefits people in many ways 与 connect with one another，找列举烹饪益处的段落。",
+        "原文定位句：Shouldn't preparing—and consuming—food be a source of comfort, pride, health, well-being, relaxation, sociability?",
+        "匹配：a source of comfort 等并列好处对应 benefits people in many ways，Something that connects us to other humans 对应 connect with one another，锁定 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "B 段指出食谱、教学视频与烹饪课对拥有电脑、手机或电视的人随处可见，信息甚至过量，对应选项 B。",
+      "steps": [
+        "审题：关键词 abundant information 与 online or on TV，找论述信息获取便利的段落。",
+        "原文定位句：There are plenty of recipes, how-to videos and cooking classes available to anyone who has a computer, smartphone or television.",
+        "匹配：recipes、videos 与 classes 对应 abundant information，television 呼应 on TV，锁定 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "F 段数据显示六十五岁以上者每周在家做饭五次以上的占五成二，年轻人仅三分之一，对应选项 F。",
+      "steps": [
+        "审题：关键词 young people、less cooking 与 elderly，找对比两代人做饭频率的数据。",
+        "原文定位句：52% of those 65 or older cook at home five or more times per week; only a third of young people do.",
+        "匹配：65 or older 的高频做饭比例远高于年轻人，即年轻人做得更少，锁定 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "O 段称烹饪能力的危机源于信心，唯一补救办法是练习，且每次下厨都能提升水平，对应选项 O。",
+      "steps": [
+        "审题：关键词 cooking skills、improved 与 practice，找练习与技能提升的论述。",
+        "原文定位句：the only remedy for that is practice，后文又称 every time you cook, you advance your level of skills。",
+        "匹配：practice 是唯一补救方法，且逐次提升技能，与 improved with practice 吻合，锁定 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "G 段回顾二十世纪五十年代多数家庭由母亲几乎每晚在家做饭，在家吃晚餐相当普遍，对应选项 G。",
+      "steps": [
+        "审题：关键词 mid-20th century、most families 与 at home，锁定年代与家庭用餐方式。",
+        "原文定位句：Back in the 1950s most of us grew up in households where Mom cooked virtually every night.",
+        "匹配：the 1950s 即 mid-20th century，Mom cooked virtually every night 对应多数家庭在家吃晚餐，锁定 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "E 段表明作者致力于鼓励新手与缺少时间精力的人自己做饭，与题干应鼓励此类人下厨相符，对应选项 E。",
+      "steps": [
+        "审题：关键词 short of time or money、encouraged 与 cook for themselves，找面向忙碌者的倡议。",
+        "原文定位句：My mission is to encourage green hands and those lacking time or memory to feed themselves.",
+        "匹配：encourage 对应题干应被鼓励，those lacking time 对应 short of time，锁定 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "J 段指出不在家做饭就会吃错东西，其后果难以估量，即不自己做饭后果严重，对应选项 J。",
+      "steps": [
+        "审题：关键词 not cooked by ourselves 与 serious consequences，找论述外包饮食危害的段落。",
+        "原文定位句：by not cooking at home, we're not eating the right things, and the consequences are hard to overstate.",
+        "匹配：consequences are hard to overstate 对应 serious consequences，锁定 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "M 段建议手头不宽裕者买负担得起的食材自己下厨，并称省钱又吃好只需真正的食物，对应选项 M。",
+      "steps": [
+        "审题：关键词 eat well and still save money 与 cook it themselves，找兼顾省钱与吃好的建议。",
+        "原文定位句：Buy what you can afford, and cook it yourself，后文又称 to save money and still eat well 只需 real food。",
+        "匹配：buy what you can afford 与 save money 对应，cook it yourself 直接对应题干，锁定 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "C 段称近三分之二的人每周吃快餐，日常热量近四分之一来自零食，即相当大比例来自二者，对应选项 C。",
+      "steps": [
+        "审题：关键词 large portion of calories 与 fast food and snacks，找热量来源的数据。",
+        "原文定位句：Nearly two-thirds of us grab fast food once a week, and we get almost 25% of our daily calories from snacks.",
+        "匹配：fast food 每周一次、snacks 占近 25% 热量，合起来比例可观，锁定 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "H 段说明冷冻晚餐虽在四十年代问世，却要等十多年后电视普及才大受欢迎，对应选项 H。",
+      "steps": [
+        "审题：关键词 popularity of TV 与 frozen food，找电视与冷冻食品普及的关系。",
+        "原文定位句：their popularity didn't boom until televisions became popular a decade or so later.",
+        "匹配：didn't boom until televisions became popular 说明电视普及带动冷冻食品流行，锁定 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章开篇断言钱包正走向消亡，heading for extinction 即逐渐消失，对应选项 A。",
+      "steps": [
+        "审题关键词：What is happening to the wallet，找文章对钱包命运的判断。",
+        "原文定位句：The wallet is heading for extinction.",
+        "同义替换：heading for extinction 与 disappearing 同义，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：首句称钱包正走向消亡，即将消失。",
+        "B": "偷换概念：变鼓是作者怀念的周五晚感觉。",
+        "C": "无中生有：原文未说钱包本身变得昂贵。",
+        "D": "偷换概念：文章强调功能消失，而非款式改变。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "文章称在大商场付款日益抽象化，店员以平板电脑收款，交易实为通过电子方式完成，对应选项 B。",
+      "steps": [
+        "审题关键词：How are business transactions done in big modern stores，找大店的付款方式。",
+        "原文定位句：The staff are equipped with iPads to take your payment while you relax on a sofa.",
+        "同义替换：用 iPad 收款属于电子支付，对应 Electronically，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：大额消费恰由店员统一收款。",
+        "B": "正确：大店借助平板电脑等电子方式收款。",
+        "C": "偷换概念：原文说金额抽象化，并非交易方式抽象。",
+        "D": "与原文相反：高端店铺已不设收银台。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "作者觉得赚钱不易，花钱却快得眨眼之间，这种迅速便捷的消费令他不安，对应选项 D。",
+      "steps": [
+        "审题关键词：What makes the author feel uncomfortable nowadays，抓其不安的根源。",
+        "原文定位句：But earning money isn't quick or easy for most of us，紧接着又反问 Isn't it a bit weird that spending it should happen in half a blink of an eye。",
+        "同义替换：spending it should happen in half a blink of an eye 对应 so fast and easy，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说存钱已成为过去。",
+        "B": "偷换概念：周五晚感觉只是怀念的例子，非不安根源。",
+        "C": "与原文相反：原文说赚钱本就不易，并非现在更难。",
+        "D": "正确：作者不安的是花钱快得眨眼即完成。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "作者说明自己在意钱包消亡，是因为它代表着我们物质环境正在发生变化，对应选项 A。",
+      "steps": [
+        "审题关键词：Why does the author choose to write about what's happening to the wallet，问写作动机。",
+        "原文定位句：What bothers me about the death of the wallet is the change it represents in our physical environment.",
+        "同义替换：the change it represents 对应 represents a change，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：钱包承载的是物质环境变化的象征。",
+        "B": "偷换概念：原文未以人人相关作为写作理由。",
+        "C": "偷换概念：文章谈变化，未说传统就此终结。",
+        "D": "与原文相反：作者明说把经济问题留给专家。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "全文流露作者对旧钱包质感的怀念，并称它承载重要之物，可见他舍不得传统钱包，对应选项 C。",
+      "steps": [
+        "审题关键词：What can we infer from the passage about the author，需综合全文推断作者态度。",
+        "原文定位句：represent something that matters，以及 I'll leave the economics to the experts，说明其留恋而非排斥。",
+        "推理：作者怀念钱包的磨损质感与实在感，态度是不舍，而非抗拒变化或反对技术，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：作者只是怀念钱包，并非抗拒社会变化。",
+        "B": "偷换概念：他承认智能手机便利，未反对技术进步。",
+        "C": "正确：作者怀念传统钱包，流露出不舍之情。",
+        "D": "无中生有：原文未说作者在变化的世界中缺乏安全感。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "科学家发现梦见已学会的任务与该活动表现提升相关，即梦见所学有助表现，对应选项 C。",
+      "steps": [
+        "审题关键词：What is scientists' finding about dreaming，找研究结论。",
+        "原文定位句：dreaming about a task we've learned is associated with improved performance in that activity.",
+        "同义替换：is associated with improved performance 对应 betters its performance，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：怪异片段是梦境特征，不是研究结论。",
+        "B": "偷换概念：科幻只是比喻，原文明言研究确有依据。",
+        "C": "正确：梦见所学任务与该任务表现提升相关。",
+        "D": "与原文相反：原文说梦是学习延续，并未干扰睡眠。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "研究发现睡眠时大脑会重放清醒时的活动模式，即再次经历白天的学习活动，对应选项 D。",
+      "steps": [
+        "审题关键词：What happens when one enters a dream state，找入睡后大脑的活动。",
+        "原文定位句：the brain replays the patterns of activity it experienced during waking hours.",
+        "同义替换：replays the patterns of activity it experienced during waking hours 对应 once again experiences the learning activities of the day，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文强调身体静止，大脑在活动。",
+        "B": "无中生有：原文未说神经活动会变得更强烈。",
+        "C": "偷换概念：神经虚拟现实是比喻，并非玩游戏。",
+        "D": "正确：大脑会重放白天经历的活动模式。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "睡着时大脑会从近期接触的信息中提取要点，并整合进已有知识库，即加工吸收新数据，对应选项 C。",
+      "steps": [
+        "审题关键词：What does the brain do while we are sleeping，问睡眠中大脑处理信息的方式。",
+        "原文定位句：drawing what's important from the information and events we've recently encountered，随后 integrating that data into the vast store of what we already know。",
+        "同义替换：drawing 与 integrating that data 即加工并吸收新信息，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文是提取要点，不是系统化全部数据。",
+        "B": "与原文相反：新数据融入旧知识，而非替代。",
+        "C": "正确：大脑提取并整合白天获得的新信息。",
+        "D": "无中生有：原文未提把信息分门别类归档。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "斯蒂克戈尔德建议睡前学习或下午学后小睡，可提高梦到所学材料的几率，对应选项 A。",
+      "steps": [
+        "审题关键词：What does Robert Stickgold suggest about enhancing learning，找他的学习建议。",
+        "原文定位句：studying right before bedtime or taking a nap following a study session in the afternoon might increase the odds of dreaming about the material.",
+        "同义替换：taking a nap following a study session 对应 Having a little sleep after studying，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他建议学后小睡以增加梦到材料的几率。",
+        "B": "与原文相反：原文说的是睡前学习，不是熬夜。",
+        "C": "偷换概念：需梦到所学材料，而非随便做梦。",
+        "D": "偷换概念：提高几率是结果，不是让读者去想几率。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "全文说明睡眠中学习仍在继续，梦到所学能提升表现，故可借梦境促进学习，对应选项 A。",
+      "steps": [
+        "审题关键词：What can be inferred about dreaming from the passage，需综合全文推断。",
+        "原文定位句：the learning process actually continues—in your dreams，且研究表明梦与表现提升相关。",
+        "推理：既然梦到所学能改善表现，可推断我们或可通过做梦增强学习，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：梦到所学能提升表现，可增强学习效果。",
+        "B": "以偏概全：外语只是文中举例，并非泛指语言能力。",
+        "C": "以偏概全：原文只讲一名梦游患者示范舞步。",
+        "D": "以偏概全：迷宫改善只出现在梦到该任务的学生中。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
