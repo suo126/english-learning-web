@@ -45,8 +45,9 @@ interface RawPart {
   referentIdx: number;
 }
 
-// Splits into {{number}} blanks, English words (with optional apostrophe/hyphen), or separators/punctuation
-const TOKEN_RE = /(\{\{\d+\}\}|[A-Za-z]+(?:['’-][A-Za-z]+)*)/g;
+// Splits into {{number}} blanks, English words (with optional internal apostrophe/hyphen
+// and an optional possessive trailing apostrophe), or separators/punctuation.
+const TOKEN_RE = /(\{\{\d+\}\}|[A-Za-z]+(?:['’-][A-Za-z]+)*['’]?)/g;
 
 const BACKBONE_CLASSES: Record<BackboneRole, string> = {
   modifier: "text-[var(--ink-muted)]/55 underline decoration-dotted underline-offset-2",
@@ -379,18 +380,20 @@ export function TokenizedText({
                 e.stopPropagation();
                 info.onSelectBlank(info.questionId);
               }}
-              className={`mx-1 inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-sans text-xs font-semibold align-baseline transition ${pillStyle}`}
+              className={`mx-1 inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 font-sans text-xs font-semibold align-baseline transition ${pillStyle}`}
             >
-              <span>{qNum}</span>
+              <span className="shrink-0 tabular-nums tracking-normal">
+                {qNum}
+              </span>
               {chosenWord ? (
-                <span>
+                <span className="whitespace-nowrap">
                   {chosenWord.key}. {chosenWord.text}
                 </span>
               ) : (
-                <span className="opacity-70">____</span>
+                <span className="whitespace-nowrap opacity-70">____</span>
               )}
               {info.isReview && !isCorrect && correctWord && (
-                <span className="ml-1 rounded bg-white/80 px-1 text-[11px] text-[var(--correct)]">
+                <span className="ml-1 whitespace-nowrap rounded bg-white/80 px-1 text-[11px] text-[var(--correct)]">
                   → {correctWord.key}. {correctWord.text}
                 </span>
               )}
