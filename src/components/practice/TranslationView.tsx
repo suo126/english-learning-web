@@ -55,9 +55,7 @@ export function TranslationView({
       ) : (
         !isReadingOnly && (
           <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
-            {showGradePanel
-              ? "本篇真题未附带固定参考译文。可直接使用上方 15 分制智能批改检查信息完整度、从句句式与表达规范。"
-              : "本篇真题未附带固定参考译文。"}
+            本卷暂未提供参考译文。
           </div>
         )
       )}
@@ -174,18 +172,26 @@ export function TranslationView({
       {/* Right: Reference & Sentence Breakdown */}
       <section className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-6 sm:p-6">
         <h3 className="border-b border-[var(--paper-border)] pb-3 text-sm font-bold text-[var(--ink)]">
-          参考译文与逐句拆解
+          {section.referenceEn ? "参考译文与逐句拆解" : "翻译提示"}
         </h3>
 
-        {showGradePanel && (
-          <SubjectiveGradePanel
-            section={section}
-            kind="translation"
-            text={value}
-            disabled={isStrictBlindExam}
-            onWordClick={onWordClick}
-          />
-        )}
+        {showGradePanel &&
+          (isStrictBlindExam ? (
+            <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+              <div className="mb-1 text-sm font-bold text-[var(--ink)]">
+                四级翻译 15 分制本地估分
+              </div>
+              考试模式下已隐藏实时批改，请交卷或切换至「解析模式 /
+              精学模式」查看估分与建议。
+            </div>
+          ) : (
+            <SubjectiveGradePanel
+              section={section}
+              kind="translation"
+              text={value}
+              onWordClick={onWordClick}
+            />
+          ))}
 
         {!showReference ? (
           <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">
