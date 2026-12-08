@@ -118,6 +118,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
+                "l-sec-a-1-s2",
                 "l-sec-a-1-s3"
               ]
             },
@@ -796,7 +797,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s3"
+                "l-sec-b-2-s4"
               ]
             },
             {
@@ -850,7 +851,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s7"
+                "l-sec-b-2-s8"
               ]
             },
             {
