@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -36,6 +36,8 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authLoaded, setAuthLoaded] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const position = readLastPracticePosition();
@@ -76,12 +78,38 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
     return () => window.removeEventListener("cet4-auth-changed", onAuthChanged);
   }, [loadAuthUser]);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onDocDown = (e: MouseEvent) => {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDocDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileMenuOpen]);
+
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
       setAuthUser(null);
+      setMobileMenuOpen(false);
       window.dispatchEvent(new Event("cet4-auth-changed"));
       router.refresh();
     } catch {
@@ -120,14 +148,15 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--paper-border)] bg-[var(--paper-bg)]/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2 group">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-6">
+        <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-bold text-white shadow-xs">
             C4
           </span>
           <div className="leading-tight whitespace-nowrap">
             <div className="text-sm font-semibold tracking-tight text-[var(--ink)]">
-              CET-4 Studio
+              <span className="sm:hidden">CET-4</span>
+              <span className="hidden sm:inline">CET-4 Studio</span>
             </div>
             <div className="hidden text-[11px] text-[var(--ink-muted)] sm:block">
               四级真题刷题与精读台
@@ -135,9 +164,9 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
           </div>
         </Link>
 
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-3">
           <nav
-            className="flex shrink-0 items-center gap-1 sm:gap-2"
+            className="flex shrink-0 items-center gap-0.5 sm:gap-2"
             aria-label="主导航"
           >
             {items.map((item) => {
@@ -146,7 +175,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-3 sm:text-sm ${
+                  className={`flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-xs font-medium transition-colors sm:min-h-0 sm:gap-1.5 sm:px-3 sm:text-sm ${
                     item.active
                       ? "bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20"
                       : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
@@ -160,39 +189,84 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center border-l border-[var(--paper-border)] pl-2 sm:pl-3">
+          <div
+            ref={mobileMenuRef}
+            className="relative flex shrink-0 items-center border-l border-[var(--paper-border)] pl-1.5 sm:pl-3"
+          >
             {!authLoaded ? (
               <Link
                 href="/login"
-                className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)]/50 hover:text-[var(--ink)]"
+                className="flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)]/50 hover:text-[var(--ink)] sm:min-h-0 sm:px-2.5"
               >
                 <LogIn className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">登录 / 注册</span>
                 <span className="sm:hidden">登录</span>
               </Link>
             ) : authUser ? (
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span
-                  className="flex max-w-[110px] items-center gap-1 truncate text-xs font-medium text-[var(--ink)] sm:max-w-[150px]"
-                  title={authUser.email ?? userLabel}
-                >
-                  <UserCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-                  <span className="truncate">{userLabel}</span>
-                </span>
+              <>
                 <button
                   type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1 text-xs font-medium text-[var(--ink-muted)] transition hover:border-[var(--wrong)]/40 hover:text-[var(--wrong)] disabled:opacity-60"
+                  onClick={() => setMobileMenuOpen((open) => !open)}
+                  aria-expanded={mobileMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label={`账号菜单：${userLabel}`}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] transition hover:border-[var(--accent)]/50 hover:text-[var(--ink)] sm:hidden"
                 >
-                  <LogOut className="h-3 w-3 shrink-0" />
-                  <span>退出</span>
+                  <UserCircle2 className="h-5 w-5 text-[var(--accent)]" />
                 </button>
-              </div>
+                {mobileMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-2 shadow-xl"
+                  >
+                    <div className="px-2 py-1.5">
+                      <div
+                        className="truncate text-xs font-semibold text-[var(--ink)]"
+                        title={userLabel}
+                      >
+                        {userLabel}
+                      </div>
+                      {authUser.email && (
+                        <div className="mt-0.5 truncate text-[10px] text-[var(--ink-muted)]">
+                          {authUser.email}
+                        </div>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleLogout}
+                      disabled={loggingOut}
+                      className="mt-1 flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-xs font-medium text-[var(--ink-muted)] transition hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)] disabled:opacity-60"
+                    >
+                      <LogOut className="h-3.5 w-3.5 shrink-0" />
+                      <span>{loggingOut ? "退出中..." : "退出登录"}</span>
+                    </button>
+                  </div>
+                )}
+                <div className="hidden items-center gap-2 sm:flex">
+                  <span
+                    className="flex max-w-[150px] items-center gap-1 truncate text-xs font-medium text-[var(--ink)]"
+                    title={authUser.email ?? userLabel}
+                  >
+                    <UserCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                    <span className="truncate">{userLabel}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                    className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1 text-xs font-medium text-[var(--ink-muted)] transition hover:border-[var(--wrong)]/40 hover:text-[var(--wrong)] disabled:opacity-60"
+                  >
+                    <LogOut className="h-3 w-3 shrink-0" />
+                    <span>退出</span>
+                  </button>
+                </div>
+              </>
             ) : (
               <Link
                 href="/login"
-                className={`flex items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                className={`flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-2.5 ${
                   pathname === "/login"
                     ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
