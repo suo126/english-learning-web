@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2020-09-2",
+  "contentHash": "953ca0f22ef925b9",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格处缺及物动词，全球航空公司都把深浅不一的蓝色融入客舱座椅，integrate 意为纳入，对应选项 H。",
+      "steps": [
+        "审题看句法：主干 Airlines across the globe 后缺谓语，宾语为 various shades of blue in their cabin seats，空格需及物动词原形。",
+        "原文逻辑：本句从最廉价的廉价航空写到世界最大航司，说明蓝色被普遍纳入客舱座椅设计，下句 There does appear to be some psychology behind it. 转入心理学解释。",
+        "词义辨析：integrate 意为把……纳入整体，与座椅配色契合；imitate 表模仿、symbolizes 为第三人称单数，均不合，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格前构成 it is no 的固定表达，说明各国航空公司齐用蓝色绝非巧合，coincidence 意为巧合，对应选项 B。",
+      "steps": [
+        "审题看搭配：and it is no 之后须接名词，构成“绝非……”的判断句。",
+        "原文逻辑：前句描述全球航司座椅普遍用蓝色，本句强调这一现象背后有心理学原因，可见并非偶然。",
+        "词义辨析：coincidence 意为巧合，与 no 连用表绝非偶然；indication 表迹象、enormous 为形容词，均不能填入，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格与 with 构成固定搭配，蓝色与信任、高效、平静等积极品质相关联，associated 意为关联的，对应选项 A。",
+      "steps": [
+        "审题看搭配：Blue is 之后接空格再加 with，需过去分词构成固定结构，表达“与……相关联”。",
+        "原文定位：本句列举 trust、efficiency、quietness、coolness、reflection 与 calm 等积极品质，说明蓝色被赋予这些正面含义。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "设计师的任务是强化航空公司的品牌并使其更易识别，recognizable 意为易于辨认的，对应选项 L。",
+      "steps": [
+        "审题看结构：make it more 后缺形容词作宾补，it 指代 the airline's brand，意思是让品牌更醒目。",
+        "原文定位：Nigel Goode 说 Our job as designers is to reinforce the airline's brand，随后才谈到识别度问题。",
+        "词义辨析：recognizable 意为容易辨认的，与品牌辨识度契合；enormous 表巨大、natural 表自然，均与品牌无关，故选 L。",
+        "排除依据：principal、stressful 等虽为形容词，但无法与 more 搭配描述品牌特征，故不选。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格位于定语从句谓语位置，主语 interior 为单数，内饰要最大限度地带来舒适，maximizes 意为使最大化，对应选项 I。",
+      "steps": [
+        "审题看语法：定语从句 that 后缺谓语，先行词 an interior 为单数，空格须用动词第三人称单数形式。",
+        "原文定位：设计者的首要关切是打造一种能营造愉悦环境的内饰，to create a pleasant environment 点明其目的。",
+        "词义辨析：maximizes 意为使最大化，与 comfort 搭配自然，且第三人称单数符合主谓一致；integrate 为原形，与主语不符，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "less 后需形容词，蓝色能引发平静感，故旅行体验应少些压力，stressful 意为令人有压力的，对应选项 N。",
+      "steps": [
+        "审题看结构：making the traveling experience less 后需形容词，与 blue is said to induce a feeling of calm 形成对照。",
+        "原文逻辑：整段在解释航司为何选蓝色，即让旅客感到放松，从而减轻旅途的紧张压抑。",
+        "词义辨析：stressful 意为令人有压力的，与 less 连用表减压；natural、earthy 是下文形容色彩的词，不合此处语境，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格作定语修饰 aim，说明营造家一般放松氛围是主要目的，principal 意为主要的，对应选项 K。",
+      "steps": [
+        "审题看结构：The 与 aim 之间需形容词作定语，指航司选用柔和色调的根本目的。",
+        "原文定位：本句后半说 so airlines tend to use soft colors that feel domestic，并解释原因在于打造轻松感。",
+        "词义辨析：principal 意为主要的，与 aim 搭配成“主要目的”；enormous 表巨大、natural 表自然，均不修饰目的，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格与 domestic、earthy 并列刻画色彩质感，强调柔和色调给人的自然感，natural 意为自然的，对应选项 J。",
+      "steps": [
+        "审题看并列：feel domestic 与 and earthy 之间需形容词，三者并列描写色彩的居家质感。",
+        "原文定位：本句说航司偏爱居家、柔软、接近大地的色调，以营造 home-like relaxing feel。",
+        "词义辨析：natural 意为自然的，与 domestic、earthy 同属居家质朴的语义场；stressful 与放松氛围相反，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格用副词修饰 stuck，说明该用色潮流数十年前出现后便一直延续，simply 意为只是，对应选项 M。",
+      "steps": [
+        "审题看词性：has 与 stuck 之间需副词，用来修饰完成时的过去分词。",
+        "原文定位：本句称该潮流 emerged decades ago，并说它至今仍在延续，强调其影响之久。",
+        "词义辨析：simply 意为只是、就这样，与 has 和 stuck 连用表一直保留下来；drastically 表剧烈地，与“延续”语义不合，故选 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "定语从句缺谓语且主语 shade 为单数，蓝色象征可靠与安全，symbolizes 意为象征，对应选项 O。",
+      "steps": [
+        "审题看语法：that 引导定语从句修饰 corporate shade，从句缺谓语，先行词为单数，需第三人称单数动词。",
+        "原文定位：本句称蓝色是保守、随和、适合企业的颜色，并说正是因此老牌航司才普遍采用。",
+        "词义辨析：symbolizes 意为象征，可接 being trustworthy and safe 作宾语；integrate 需“纳入”结构，与“象征”语义不符，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "E 段提到小学课堂庆祝文化节日，却对亚裔美国人遭遇的挑战与不公一带而过，与题干吻合，对应选项 E。",
+      "steps": [
+        "审题关键词：While cultural holidays are celebrated、the injustices experienced by Asian Americans are not exposed、elementary school classrooms。",
+        "原文定位：E 段先写 Elementary school classrooms celebrate cultural holidays，紧接着指出 they're quick to gloss over(掩饰) the challenges and injustices。",
+        "同义替换：quick to gloss over(掩饰) 意为草草带过，正对应题干所说的不公未被揭示，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "B 段写作者在图书馆只找到一本旧书里的一页，整个学校图书馆关于华人移民的资料仅此而已，对应选项 B。",
+      "steps": [
+        "审题关键词：little information、Chinese immigrants、author's school library。",
+        "原文定位：B 段写馆员犹豫后翻开一页，末句说 That was all there was in my entire school library in San Francisco。",
+        "同义替换：that was all there was 对应 little information can be found，说明馆藏资料极度匮乏，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "J 段介绍中学教师 Wilson Wong 暑期办营，带学生了解华工修铁路等贡献，可见其用心，对应选项 J。",
+      "steps": [
+        "审题关键词：middle school teacher、great effort、contributions made by Chinese immigrants。",
+        "原文定位：J 段称 Wong, a middle school teacher during the school year, hopes he's exposing the students to how Chinese Americans contributed to the U.S.",
+        "同义替换：hopes he's exposing the students to how Chinese Americans contributed to the U.S. 对应题干所述积极让学生了解华人贡献，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "F 段统计近一百位推荐学习的美国人，其中无一人是亚裔，说明 K-12 历史人物名单未收录亚裔，对应选项 F。",
+      "steps": [
+        "审题关键词：no Asian Americans、list of historical figures、recommended for study、K-12。",
+        "原文定位：F 段先给出 Of the nearly 100 Americans recommended to be studied 的族裔比例，随后断言 None were Asian American。",
+        "同义替换：none were Asian American 对应 no Asian Americans were included，且统计对象正是推荐学习的美国人，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "H 段指出具备多元文化背景或培训的教师凤毛麟角，难以应对课程挑战，与题干所述明显缺乏相符，对应选项 H。",
+      "steps": [
+        "审题关键词：obvious lack of teachers、multicultural perspective、curriculum challenges。",
+        "原文定位：H 段首句称 Teachers with a multicultural background or training could perhaps overcome such curriculum challenges, but they're few and far between.",
+        "同义替换：few and far between 对应 obvious lack，such curriculum challenges 与题干呼应；后文 65% 白人教师的数据进一步佐证，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "D 段称有色人种学生在课程中看到自己时更投入、成绩更好，说明多元文化课程对其更有效，对应选项 D。",
+      "steps": [
+        "审题关键词：students of ethnic backgrounds、learn better、multicultural curriculum。",
+        "原文定位：D 段第二句 Students of color are more engaged and earn better grades when they see themselves in their studies.",
+        "同义替换：more engaged and earn better grades 对应 learn better，students of color 对应 ethnic backgrounds，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "K 段列举加州立法及多地高中已开设或即将开设族裔研究课，说明此类课程正日益普及，对应选项 K。",
+      "steps": [
+        "审题关键词：more and more high schools、ethnic studies、curriculums。",
+        "原文定位：K 段称 California legislators passed a bill last year that will bring ethnic studies to all its public high schools，并提到波特兰、芝加哥等地已实施或将开设。",
+        "同义替换：implemented or will soon introduce 与题干 more and more 相呼应，school districts 扩展至全州高中，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "G 段引 2016 年研究称亚裔在教材中充其量呈现不足，最糟时沦为种族主义漫画，对应选项 G。",
+      "steps": [
+        "审题关键词：study、K-12 textbooks and teacher manuals、inadequately and improperly represented。",
+        "原文定位：G 段提到 His 2016 study of K-12 social studies textbooks and teacher manuals，结论是 Asian Americans were poorly represented at best, and subjected to racist caricatures(拙劣的模仿) at worst.",
+        "同义替换：poorly represented at best 对应 inadequately represented，subjected to racist caricatures at worst 对应 improperly represented，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "C 段写作者大学选修亚裔美国人历史课后，惊觉成长中读的教科书漏掉了大量相关内容，对应选项 C。",
+      "steps": [
+        "审题关键词：taking a class in college、realized、教材遗漏亚裔信息。",
+        "原文定位：C 段首句说作者大学时选修 introductory class on Asian-American history，随后写道 I realized how much had been missing in my textbooks as I grew up.",
+        "同义替换：how much had been missing 对应题干大量信息被遗漏，in my textbooks 与题干对应，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "I 段引亚裔研究教授的话称关键不在教师背景而在培训，可见其更强调师资培训，对应选项 I。",
+      "steps": [
+        "审题关键词：Asian-American studies professor、greater emphasis、teacher training、teachers' background。",
+        "原文定位：I 段引 Allyson Tintiangco-Cubales 的话，称 it's not so much about the teacher's background, but about training.",
+        "同义替换：该结构表明培训比教师背景更受重视，正合题干 greater emphasis on teacher training，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "第一段说明逆向涂鸦艺术家用清洁工具擦去污垢、在脏墙面上成像，故其把脏墙变成艺术品，对应选项 D。",
+      "steps": [
+        "审题关键词：reverse graffiti，问从文中可了解这一做法的何种特点。",
+        "原文定位：首段称艺术家用清洗刷或高压水管在肮脏表面创作，并点明 the image is made by cleaning away the dirt。",
+        "同义替换：cleaning away the dirt 与 paint them with images 结合可知，作品诞生于被清洁的墙面，即脏墙变为艺术，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：逆向涂鸦靠擦除污垢成像，而非使用颜料作画。",
+        "B": "无中生有：文中只说市政府不满，未提到居民因此受到困扰。",
+        "C": "张冠李戴：骷髅画意在提醒司机污染的后果，并非使其分心。",
+        "D": "正确：艺术家清除墙面污垢，把脏墙变成艺术图像。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "首段末指出逆向涂鸦艺术家的共同目标是引起人们对城市污染的关注，故其意在提高环保意识，对应选项 C。",
+      "steps": [
+        "审题关键词：reverse graffiti artists、try to do，问其创作目的。",
+        "原文定位：首段称 all artists share a common aim: to draw attention to the pollution in our cities。",
+        "同义替换：draw attention to the pollution 对应 raise public awareness of environmental pollution，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：共同目标是揭示污染，而非宣传自身的艺术追求。",
+        "B": "偷换概念：画面虽让墙面整洁，但意在批评污染而非美化环境。",
+        "C": "正确：艺术家以擦除污垢的作品唤起公众对城市污染的重视。",
+        "D": "无中生有：原文未提艺术家对地方政府不满，冲突只是后果。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第二段写 Orion 把圣保罗一条交通隧道变成巨型壁画，说明他选择隧道进行涂鸦创作，对应选项 B。",
+      "steps": [
+        "审题关键词：Alexandre Orion，问其作品与做法呈现何种特点。",
+        "原文定位：第二段称其 turned one of Sao Paulo's transport tunnels into an amazing wall painting in 2006 by getting rid of the dirt。",
+        "同义替换：transport tunnels 与 wall painting 对应 chosen tunnels 与 graffiti art，可见空间载体是隧道，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文仅说画由白色颅骨组成，未评价其画功。",
+        "B": "正确：他把圣保罗一条交通隧道改造成巨型壁画。",
+        "C": "无中生有：他批评车主忽视环境代价，并未主张禁止汽车。",
+        "D": "以偏概全：热衷创作过于笼统，原文强调其表达反污染诉求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第三段写利兹市议会勒令 Moose“改邪归正”，作者反问是否要把洗净的墙面重新弄脏，暗指决定荒唐，对应选项 A。",
+      "steps": [
+        "审题关键词：Leeds City Council's decision、imply，需揣摩作者态度。",
+        "原文定位：市议会称将 take strong action against it，还要 Moose“clean up his act”；作者追问 How was he supposed to do this: by making all property he had cleaned dirty again?",
+        "同义替换：反问句揭示要求自相矛盾、根本无法执行，正对应 absurd，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：作者以反问暗示该要求自相矛盾、荒谬可笑。",
+        "B": "与原文相反：作者用反问嘲讽，并不认可决定有据可依。",
+        "C": "偷换概念：作者质疑其合理性，而非强调决定出人意料。",
+        "D": "与原文相反：作者认为要求荒唐，绝非明智妥当之举。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "末段写圣保罗官员索性清洗全城所有隧道，Orion 的作品无处可存，其创作难以为继，对应选项 D。",
+      "steps": [
+        "审题关键词：Sao Paulo city officials、handle Alexandre Orion's reverse graffiti，问当局如何处置。",
+        "原文定位：官员起初只能清洗他画过的部分，他转而在另一侧继续，于是 they not only cleaned the whole tunnel but every tunnel in Sao Paulo。",
+        "同义替换：清洗全城隧道等于抹去其全部画布，即 made it impossible for him to practice his art，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：清洗全城隧道的是市政人员，而非强迫 Orion 动手。",
+        "B": "偷换概念：原文说采取强硬行动清除涂鸦，并未立法禁止。",
+        "C": "与原文相反：原文明确说当局找不到罪名起诉他。",
+        "D": "正确：全城隧道被清洗，其作品无处留存，创作难以为继。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "首段指出专家担心把零花钱与做家务紧密挂钩未必理想，即这种做法可能并非最佳选择，对应选项 C。",
+      "steps": [
+        "审题关键词：some experts、paying children for doing chores，问其看法。",
+        "原文定位：首段末称 a range of experts expressed concern that tying allowance very closely to chores may not be ideal。",
+        "同义替换：may not be ideal 对应 may not turn out to be the best thing to do，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：专家担忧这种做法未必有益，而非多方受益。",
+        "B": "无中生有：原文未提零花钱能让孩子认识劳动价值。",
+        "C": "正确：专家担心零花钱与家务紧密挂钩可能并不理想。",
+        "D": "无中生有：原文未涉及低收入父母是否接受这种做法。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "Luthar 认为应让孩子明白做家务是为维持家庭运转而非为报酬，即学会分担家庭责任，对应选项 A。",
+      "steps": [
+        "审题关键词：Suniya Luthar、doing chores、help children learn to。",
+        "原文定位：第二段称 she thinks it's important to establish that chores are done not because they will lead to payment, but because they keep the household running。",
+        "同义替换：keep the household running 对应 share family responsibilities，即做家务是为全家运转出力，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：做家务是为让家庭正常运转，即分担家庭责任。",
+        "B": "偷换概念：重点在维持家庭运转，不在认识劳动价值。",
+        "C": "无中生有：原文未提及做家务能培养独立性。",
+        "D": "以偏概全：分担家务并不等于独自管理家务。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "利伯主张把零花钱当作教孩子储蓄、捐赠和消费的手段，也就是借此教其管理金钱，对应选项 B。",
+      "steps": [
+        "审题关键词：Ron Lieber、goal of giving children allowances，问零花钱的目的。",
+        "原文定位：第二段称利伯 advises that allowances be used as a means of showing children how to save, give, and spend on things they care about。",
+        "同义替换：how to save, give, and spend 对应 how to manage money，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提零花钱能增进家庭纽带。",
+        "B": "正确：零花钱用于教孩子储蓄、捐赠与消费，即学理财。",
+        "C": "偷换概念：零花钱是理财教育手段，并非奖励家务的酬劳。",
+        "D": "偷换概念：给零花钱不是为感谢孩子帮忙做家务。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "兰西称孩子约一岁半起便热衷帮父母做家务且不要报酬，可见其有帮助家人的天性，对应选项 A。",
+      "steps": [
+        "审题关键词：David Lancy、18-month-olds，问其对幼儿的判断。",
+        "原文定位：第三段称 At about 18 months of age, Lancy says, most children become eager to help their parents。",
+        "同义替换：become eager to help 对应 a natural instinct to help around the house，且 They do these tasks without payment，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：幼儿一岁半便热衷帮忙做家务，可见其天性。",
+        "B": "偷换概念：原文说此年龄做家务不要报酬，非指其太小无法要钱。",
+        "C": "无中生有：原文未主张让幼儿理解家庭责任。",
+        "D": "与原文相反：原文称幼儿自发想帮忙，无需用激励促成。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "兰西建议不要拒绝孩子六岁前的帮忙意愿，应更早让其参与家务，即接纳其早期请求，对应选项 D。",
+      "steps": [
+        "审题关键词：David Lancy、advise American parents，问其建议。",
+        "原文定位：第三段引其批评 We deny our children's bids to help until they are 6 or 7 years old，并主张 get children involved in housework much earlier。",
+        "同义替换：原文主张更早让孩子参与家务，对应 accept children's early bids to help，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：兰西未建议父母以身作则做家务。",
+        "B": "以偏概全：不付报酬只是附带结果，核心是不再拒绝孩子帮忙。",
+        "C": "无中生有：原文未提出教孩子做家务的方法。",
+        "D": "正确：应尽早接纳孩子想帮忙的请求，而非加以拒绝。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

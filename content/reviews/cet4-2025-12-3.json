@@ -1,0 +1,367 @@
+{
+  "paperId": "cet4-2025-12-3",
+  "contentHash": "ef7d0a13227c80c6",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q26": {
+      "summary": "空格处于 of the world 之前，需填名词表示世界的其余部分；rest 与 the、of 搭配得当，对应选项 M。",
+      "steps": [
+        "审题定句法：throughout the … of the world 处需名词，作介词宾语。",
+        "上下文判断：前半句说美国境内，后半句扩展到世界其他地区，前后形成对照。",
+        "词义替换：rest 与 the、of the world 搭配表示其余部分，故选 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格后接 to create，需填动词；inspired 意为激励，说明环保运动促使纳尔逊萌生创办地球日的想法，对应选项 G。",
+      "steps": [
+        "审题定句法：空格位于主语 Environmental activism during the 1960s 之后，需谓语动词。",
+        "原文定位：本句为 Environmental activism during the 1960s … Wisconsin Senator Gaylord Nelson to create a … celebration。",
+        "词义辨析：inspired 表示激励、促使某人做某事，与环保运动催生地球日之意相符，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰 celebration，需填形容词；首场地球日吸引两千万美国人，可见其全国性，national 意为全国的，对应选项 H。",
+      "steps": [
+        "审题定句法：空格在 a 与 celebration 之间，需形容词修饰名词。",
+        "上下文判断：首场地球日有两千万美国人参与，可见其覆盖全国，而非地方性活动。",
+        "词义辨析：national 意为全国的，最符合庆祝活动的范围，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格在 the 与 of 之间，需填名词；活动旨在让参与者认识环保的重要性，importance 搭配 of 短语，对应选项 E。",
+      "steps": [
+        "审题定句法：in the … of environmental protection 结构需名词，与 of 短语搭配。",
+        "上下文判断：首届地球日的目的是 educating participants，即让参与者接受环保教育。",
+        "词义辨析：importance 与 of environmental protection 搭配，表示环保的重要性，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格后接宾语 support，需填动词；两千万人参与使支持环保立法的力量增强，strengthened 意为加强，对应选项 N。",
+      "steps": [
+        "审题定句法：空格后直接跟宾语 support for legislation，需及物动词过去式。",
+        "上下文判断：两千万人参与，使《清洁空气法》等立法的支持力量变强。",
+        "词义辨析：strengthened 意为加强，与 support 搭配表示增强了立法支持，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "brings 与 together 构成 bring together，表示把世界各地民众汇聚起来，空格处应填该副词，对应选项 O。",
+      "steps": [
+        "审题定句法：brings … citizens and activists 缺一副词，构成固定短语。",
+        "上下文判断：地球日把世界各地民众聚集起来，共同关注环境议题。",
+        "词义辨析：together 与 brings 构成 bring together，表示汇聚，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "such … as 列举结构前需填名词；全球变暖与可再生能源都是环境关切，concerns 意为关切的问题，对应选项 A。",
+      "steps": [
+        "审题定句法：such environmental … as 结构需名词，与后面的举例对应。",
+        "上下文判断：全球变暖与可再生能源都属于环境方面的议题。",
+        "词义辨析：concerns 表示关切的问题，与 such … as 举例结构契合，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格与 organizations 并列，需填复数名词；该网络在 190 个国家集结两万余合作方，partners 意为伙伴，对应选项 I。",
+      "steps": [
+        "审题定句法：20,000 … and organizations 处需与 organizations 并列的复数名词。",
+        "上下文判断：地球日网络在 190 个国家联合两万多个伙伴与机构。",
+        "词义辨析：partners 意为合作伙伴，与 organizations 并列自然，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "空格与 race、gender、income 并列，需填另一类身份名词；geography 指地域，强调不论出身何处，对应选项 D。",
+      "steps": [
+        "审题定句法：regardless of race, gender, income, or … 需与前三项并列的名词。",
+        "上下文判断：句意强调人人不论种族、性别、收入或其他差异，都有权享有健康环境。",
+        "词义辨析：geography 指地域，恰能补足另一类差异，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "空格后接宾语 this mission 且主语为单数，需填第三人称单数动词；pursues 意为践行使命，对应选项 K。",
+      "steps": [
+        "审题定句法：主语 The Earth Day Network 为单数，空格需第三人称单数谓语动词。",
+        "上下文判断：该组织通过教育、公共政策与活动持续推动这一使命。",
+        "词义辨析：pursues 意为追求、从事，与 this mission 搭配表示践行使命，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "D 段引述分析人士称，招聘经理对 45 岁以上求职者有强烈偏见，认为其技能差、适应力低，对应选项 D。",
+      "steps": [
+        "审题关键词：Hiring managers believe unemployed workers over 45 lack good skills and are less adaptable，抓“技能差、适应力低”。",
+        "原文定位：D 段末句 they believe that members of this age group have poor skills and low adaptability。",
+        "同义替换：poor skills 对应 lack good skills，low adaptability 对应 less adaptable，锁定 D 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "A 段指出改行本就困难，被裁员后再就业更是难上加难，与题干两层递进含义完全一致，对应选项 A。",
+      "steps": [
+        "审题关键词：Switching to a new career is difficult and getting reemployed after a layoff is even tougher，注意“更难”的递进。",
+        "原文定位：A 段连续两句 Changing careers is hard 与 Getting back into work after you've been laid off is even harder。",
+        "同义替换：getting back into work 对应 reemployed，even harder 对应 even tougher，锁定 A 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "J 段称最不愿再培训的人多来自历史上处于劣势的社区，与题干“贫困社区者最无兴趣”呼应，对应选项 J。",
+      "steps": [
+        "审题关键词：People from poor neighborhoods tend to have the least interest in retraining，抓“贫困社区”与“最无兴趣”。",
+        "原文定位：J 段称 The people least interested in retraining are more likely to come from historically disadvantaged communities。",
+        "同义替换：least interested in retraining 对应 least interest in retraining，disadvantaged communities 对应 poor neighborhoods，锁定 J 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "F 段末句称多数招聘经理尚不满 45 岁，似乎不愿录用比自己年长的人，与题干所述吻合，对应选项 F。",
+      "steps": [
+        "审题关键词：Hiring managers who are not yet 45 years old seem unwilling to hire people their senior。",
+        "原文定位：F 段末句 the majority of hiring managers are under 45，且 reluctant to hire people older than themselves。",
+        "同义替换：under 45 对应 not yet 45 years old，reluctant 对应 unwilling，锁定 F 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "C 段给出数据：45 岁后失业者近三分之二可能失业逾一年，印证题干“最可能长期失业”，对应选项 C。",
+      "steps": [
+        "审题关键词：Some analysts find age 45+ jobless workers are most likely to be unemployed for more than a year。",
+        "原文定位：C 段称 there's nearly a two in three chance you'll be out of work for over a year。",
+        "同义替换：two in three 对应 most likely，out of work for over a year 对应 unemployed for more than a year，锁定 C 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "I 段提到 45 岁后成功转行者告诉 Generation，教育培训对他们帮助极大，与题干“归功培训”一致，对应选项 I。",
+      "steps": [
+        "审题关键词：People who had succeeded in career change after 45 told a nonprofit organization，抓“成功转行者”与“非营利组织”。",
+        "原文定位：I 段称 Those who had successfully changed careers after 45 told Generation that education and training had been a big help。",
+        "同义替换：a big help 对应 owed a great deal to，Generation 即题干所说的 nonprofit organization，锁定 I 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "G 段称积极参与相关教育培训的年长员工几乎能扭转局面，四分之三经理更愿录用，对应选项 G。",
+      "steps": [
+        "审题关键词：Older workers who actively pursue more education and training have a good chance of being hired。",
+        "原文定位：G 段先称这类员工 turn this pretty much on its head，随后指出 Three-quarters of hiring managers 更愿录用有相关培训的 45 岁以上者。",
+        "同义替换：actively engaged in more education and training 对应 actively pursue，more likely to hire 对应 a good chance of being hired，锁定 G 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "B 段点明新研究结论：更多教育与培训才是真正起作用的因素，即助中年求职者再就业，对应选项 B。",
+      "steps": [
+        "审题关键词：A new study finds that more education and training helps midcareer individuals find a new job。",
+        "原文定位：B 段先问 the one thing that can really make a difference，答以 More education and training，并称其来自 a new study by Generation。",
+        "同义替换：can really make a difference 对应 helps，midcareer individuals 与调查对象吻合，锁定 B 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "L 段指出多亏互联网，学习新技能从未如此容易且便宜，与题干“网络使培训更便利”这一说法吻合，对应选项 L。",
+      "steps": [
+        "审题关键词：Owing to the internet, it is now more convenient than ever to receive training in new skills。",
+        "原文定位：L 段称 it has never been easier or cheaper to gain instruction in new skills，thanks to the internet。",
+        "同义替换：never been easier 对应 more convenient than ever，gain instruction 对应 receive training，锁定 L 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "H 段引述称热衷培训的 45 岁以上求职者失业期更短、获聘更多且更满意，与题干三点均吻合，对应选项 H。",
+      "steps": [
+        "审题关键词：People over 45 stimulated by training suffer shorter periods of unemployment, get more job offers and have greater satisfaction。",
+        "原文定位：H 段引述 those who are excited by training are unemployed for less time, receive more job offers, and are more satisfied by the job offers they receive。",
+        "同义替换：excited by training 对应 stimulated by training，其余三点逐一对应，锁定 H 段。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "首句指出纽约 Eleven Madison Park 成为首家获米其林三星的素食餐厅，对应选项 A。",
+      "steps": [
+        "审题关键词：What do we learn about New York's Eleven Madison Park? 问该餐厅的特点。",
+        "原文定位：首句 New York's Eleven Madison Park has become the first vegan restaurant to be awarded three Michelin stars。",
+        "排除干扰：B 项首个撤肉餐厅、C 项全美闻名地区菜、D 项建店即三星均与原文不符，选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：它是首家获米其林最高三星评级的素食餐厅。",
+        "B": "无中生有：原文未说它是全市首个撤下肉类的餐厅。",
+        "C": "偷换概念：原文称 2011 年菜单以精致荤菜闻名，未提全美地区菜。",
+        "D": "与原文相反：2011 年首次获三星，并非建店即为三星餐厅。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第三段称主厨 Humm 以食物体系不可持续为由撤下肉类，即助力可持续食物体系，对应选项 B。",
+      "steps": [
+        "审题关键词：Why did Daniel Humm decide to remove meat from the menu? 问撤肉的动因。",
+        "原文定位：第三段 citing our unsustainable food system 说明他因食物体系不可持续而决定撤肉。",
+        "同义替换：unsustainable food system 与 sustainable food system 形成反向对应，即为其可持续性出力，选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：Humm 未提及要鼓励更多顾客吃素。",
+        "B": "正确：他以食物体系不可持续为由撤肉，即助力可持续食物体系。",
+        "C": "以偏概全：展示植物性餐饮的可能性是后续影响，不是撤肉的直接原因。",
+        "D": "与原文相反：餐厅早在 2011 年已获三星，撤肉并非为冲三星。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "Humm 承认不确定客人是否会来，却称这是值得冒的险，与“虽不确定成功仍值得一试”一致，对应选项 A。",
+      "steps": [
+        "审题关键词：What did Daniel Humm think of his move? 问他如何评价这一举措。",
+        "原文定位：第四段他承认 it wasn't clear if guests would come，却称其为 a risk worth taking。",
+        "同义替换：不确定客人是否前来对应 unsure of its success，值得冒险对应 worthwhile effort，选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他承认不确定客人是否会来，但认为值得冒这个险。",
+        "B": "以偏概全：为他人开路只是愿景，不是他对自己举措的评价。",
+        "C": "无中生有：原文未说很少有厨师敢冒这一风险。",
+        "D": "偷换概念：他说值得冒险，未论此举在当今餐饮业是否正确。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "米其林 2022 纽约指南称其展现“奢华餐饮的大胆愿景”，即对未来精致餐饮的大胆远见，对应选项 C。",
+      "steps": [
+        "审题关键词：What does Michelin's 2022 New York guide say about Eleven Madison Park's decision? 问指南的评价。",
+        "原文定位：第六段称指南将其评为 a bold vision of luxury dining。",
+        "同义替换：bold vision 对应 daring foresight，luxury dining 指向 future fine dining，选 C。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：升华为艺术形式是米其林对三星厨师的通用说法。",
+        "B": "无中生有：原文未提该评级证明米其林评分体系有效。",
+        "C": "正确：指南称其为奢华餐饮的大胆愿景，即对未来精致餐饮的远见。",
+        "D": "偷换概念：原文说的是决定获认可，并非为把餐厅改造成奢华餐厅。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "三星评级被视作对植物性饮食在烹饪界日益重要地位的明确认可，也标志素食登上顶级餐饮舞台，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the awarding of three Michelin stars to Eleven Madison Park indicate? 问三星评级所传递的信号。",
+        "原文定位：第八段称米其林网站的说法是 in a clear nod to，指向植物性饮食地位上升。",
+        "同义替换：clear nod to 对应 explicit recognition，growing significance 对应 rising importance，选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文称植物性饮食地位上升，未说素食将成主流。",
+        "B": "张冠李戴：Humm 谈的是奢华公司的责任，与三星评级含义无关。",
+        "C": "无中生有：原文未提激励餐厅提供更健康食品。",
+        "D": "正确：米其林借此明确认可植物性饮食在烹饪界日益重要的地位。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "文章开篇指出，随着基因检测流行，人们最关心它究竟有多准确，了解准确性很重要，对应选项 A。",
+      "steps": [
+        "审题关键词：What does the passage say is of importance regarding genetic tests? 问关键所在。",
+        "原文定位：首段指出 it is important to understand how accurate genetic tests are。",
+        "同义替换：understand how accurate 对应 knowing their accuracy，其余选项均偏离这一核心，选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：开篇即强调要了解基因检测究竟有多准确。",
+        "B": "偷换概念：原文关注准确性，而非评估检测的适用性。",
+        "C": "偷换概念：了解哪些信息可信，不等于利用检测提供的信息。",
+        "D": "无中生有：原文未提及权衡基因检测可能带来的后果。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段指出依赖单基因的性状检测结果更可靠，因可直接判断致病性状是否存在，对应选项 D。",
+      "steps": [
+        "审题关键词：What kind of genetic tests tend to be comparatively reliable? 问哪类检测较可靠。",
+        "原文定位：第二段称 tests for traits that depend on a single gene provide much more reliable results。",
+        "同义替换：depend on a single gene 对应 determined by a single gene，选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：基因越复杂，检测结果越难解读，并非更可靠。",
+        "B": "偷换概念：原文说的是单基因性状，未说寻找致病性状的检测。",
+        "C": "偷换概念：所问问题影响准确性，不等于聚焦问题就更可靠。",
+        "D": "正确：依赖单基因的性状检测结果更可靠，因能直接判断。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "同一段称多数潜在健康问题无法仅靠基因检测识别，即检测不能独立判断大多数疾病，对应选项 C。",
+      "steps": [
+        "审题关键词：What do we learn about genetic health tests? 问其局限。",
+        "原文定位：第五段称 most potential health conditions cannot be identified by genetic testing alone。",
+        "同义替换：cannot be identified by genetic testing alone 对应 cannot independently identify，most 对应 the majority，选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文称某些罕见遗传病可被轻易识别。",
+        "B": "无中生有：原文未说检测无法区分遗传与非遗传因素。",
+        "C": "正确：多数潜在健康问题无法仅靠基因检测识别。",
+        "D": "偷换概念：原文只列举生活方式与环境为影响因素，未论区分。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第六段以身高为例说明多基因共同作用难以预测，即难以预知各基因如何相互作用，对应选项 B。",
+      "steps": [
+        "审题关键词：What makes genetic tests for multi-factorial traits tricky to interpret? 问难解读的原因。",
+        "原文定位：第六段称 it's difficult to predict how they will play together。",
+        "同义替换：predict how they will play together 对应 foretelling how the various genes will interact，选 B。"
+      ],
+      "optionNotes": {
+        "A": "以偏概全：原文强调基因间相互作用难测，而非单个基因作用难定。",
+        "B": "正确：原文称难以预测众多基因如何共同发挥作用。",
+        "C": "偷换概念：原文提醒还要考虑非遗传因素，未说难以区分二者。",
+        "D": "无中生有：原文未提识别数百个基因的工作量巨大。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "第七段称据 DNA 预测性格或天赋的检测纯属无稽之谈，科学依据不存在或极弱，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the passage say about DNA tests to predict personality or talents? 问其可信度。",
+        "原文定位：第七段称这类检测 are pure nonsense，科学依据 non-existent or incredibly weak。",
+        "同义替换：pure nonsense 对应 do not make any sense，语气强于“前景不佳”，选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文称这类应用的科学依据不存在或极弱。",
+        "B": "与原文相反：原文把寻找理想伴侣的检测也斥为无稽之谈。",
+        "C": "以偏概全：原文语气更强，称其纯属无稽之谈，并非仅前景不佳。",
+        "D": "正确：原文称其科学依据不存在或极弱，纯属无稽之谈。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

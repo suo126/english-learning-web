@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2023-03-1",
+  "contentHash": "c59e4740d62f96fb",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻导语称非洲领导人计划把非洲大陆变成无边界大陆，拟推单一护照政策，让非洲人免签跨国往来，对应选项 A。",
+      "steps": [
+        "审题抓主旨：What is the news report mainly about? 听新闻导语确定核心事件。",
+        "听音定位导语：African leaders plan to turn the continent into a continent without borders，随后提到 They will introduce a single passport policy。",
+        "同义替换：single passport policy, allowing free movement between countries 说明政策面向非洲人跨国免签，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：新闻称非洲拟推单一护照政策，使非洲人可免签跨国往来。",
+        "B": "偷换概念：13 国之间是免签协议，自贸区尚在筹划阶段。",
+        "C": "无中生有：原文未提出邀请所有非洲国家加入非盟。",
+        "D": "偷换概念：政策面向非洲各国公民，并非专为外国游客设计。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻结尾指出非盟还拟建全洲自由贸易区，理由是非洲内部贸易成本高于其他地区，故该协定将降低非洲国家间贸易成本，对应选项 C。",
+      "steps": [
+        "审题抓受益点：What benefit will a free trade deal bring? 关注自由贸易区的经济作用。",
+        "听音定位句：It also wants to establish a free trade deal across the continent in the near future, as trade within the African continent costs more than any other region。",
+        "同义替换：costs more than any other region 反过来说明协定可 reduce the cost of trade，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及吸引全球投资。",
+        "B": "无中生有：新闻没有说协定会减少贸易逆差。",
+        "C": "正确：非洲内部贸易成本偏高，自贸区将降低这一成本。",
+        "D": "无中生有：原文未提非洲人在世界贸易中扮演更大角色。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "新闻开篇介绍冰岛研究者的新办法：把二氧化碳泵入地下，经火山岩反应使其化为石头，从而应对气候变化，对应选项 D。",
+      "steps": [
+        "审题抓新方法：What new method has been developed? 关注研究者的具体做法。",
+        "听音定位首句：Researchers in Iceland found a new way of tackling climate change by pumping carbon dioxide underground and turning it into stone。",
+        "同义替换：pumping carbon dioxide underground and turning it into stone 与选项 D 的 form stone 完全对应。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：海水是后文提到的替代水源，并非用来冷却火山岩。",
+        "B": "与原文相反：把二氧化碳以气体形式封存是旧方法。",
+        "C": "偷换概念：新方法把气体注入火山岩，并非埋到海底。",
+        "D": "正确：新方法把二氧化碳泵入地下并使其转化为石头。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "新闻指出新技术的潜在困难是耗水量大：每封存一吨二氧化碳需 25 吨水，研究者称或可用海水替代，对应选项 C。",
+      "steps": [
+        "审题抓难点：What is a potential difficulty? 关注 technique 的潜在短板。",
+        "听音定位句：for each ton of carbon dioxide buried, the technique requires 25 tons of water。",
+        "同义替换：requires 25 tons of water 对应 high consumption of water，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说缺少埋藏场地。",
+        "B": "与原文相反：气体两年即成固体，远快于预期。",
+        "C": "正确：每封存一吨二氧化碳就要消耗大量水。",
+        "D": "无中生有：原文未提及能源成本高昂。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "法国磨坊主协会称法国人面包消费量持续下降，比上年人均少吃九克，面包正被更健康便宜的选择取代，对应选项 B。",
+      "steps": [
+        "审题抓现状：What does the news report say about French people's bread consumption? 关注消费量的变化趋势。",
+        "听音定位句：bread consumption is on the decline，并称 French people eating nine grams less than in the previous year。",
+        "同义替换：on the decline 与 has been on the decline 同义，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：报道未提消费量随季节波动。",
+        "B": "正确：协会明确表示面包消费量正在下降。",
+        "C": "偷换概念：担忧的是协会自身行业，并非全国性关切。",
+        "D": "以偏概全：90 克是女性日均量，不是全民平均。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "新闻把饮食改变、转向低热量食物列为面包消费下降的原因之一，并据此解释男女摄入量差距，可见女性偏爱低热量饮食，对应选项 D。",
+      "steps": [
+        "审题关键词：French women、bread consumption，问从报道可推知女性什么。",
+        "听音定位句：the switch to those low in calories，协会将其列为面包消费减少的因素。",
+        "结合下文 This could explain why the difference in consumption between genders is so big，可推知女性更倾向低热量饮食，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提法国女性重视食物多样性。",
+        "B": "与原文相反：法国人正远离法棍面包。",
+        "C": "无中生有：原文没有比较男女做饭多少。",
+        "D": "正确：女性摄入面包少，与转向低热量饮食相符。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "报道把生活方式改变列为第二大原因，称人们花在早餐上的时间越来越少，而早餐本是吃面包的传统时段，对应选项 B。",
+      "steps": [
+        "审题关键词：lifestyle changes，问法国人生活方式有何变化。",
+        "听音定位句：lifestyle changes in the country, with people dedicating less time to breakfast。",
+        "同义替换：dedicating less time to breakfast 与 spend less time eating breakfast 对应，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说在家烤面包的人增多。",
+        "B": "正确：法国人花在早餐上的时间变少了。",
+        "C": "无中生有：报道没有比较水果摄入量。",
+        "D": "偷换概念：黄油配果酱只是传统吃法，并非变化内容。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "男士说希望避开人流高峰，约十点出发，售票员随后报出 10:12 等车次，可见他想在高峰时段之后动身，对应选项 A。",
+      "steps": [
+        "审题关键：When would the man like to leave? 关注出发时间。",
+        "听音定位句：Well, after the rush hour, I think，并补充 We'd like to avoid the crowds if possible。",
+        "同义替换：avoid the crowds 印证 after the rush hour 的含义，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：男士明确表示想在高峰时段之后出发。",
+        "B": "与原文相反：他要避开早高峰，并非清早出发。",
+        "C": "无中生有：对话未表达尽快出发的意思。",
+        "D": "与原文相反：他说的十点并非午餐时间。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "男士订好两张二等座后又问能否给其中一个座位安排靠窗位置，这就是他的额外要求，对应选项 C。",
+      "steps": [
+        "审题关键词：other request，问男士除了订票还有何要求。",
+        "听音定位句：Is there any chance we could have a window seat for one of those?",
+        "排除：两张相邻座位是售票员主动安排，男士只提出靠窗一项，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：男士选择的是二等座。",
+        "B": "偷换概念：相邻座位是售票员主动安排的。",
+        "C": "正确：男士询问能否安排一个靠窗座位。",
+        "D": "无中生有：对话未提出靠出口的座位。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "售票员告知带自行车不加价，只需在站台最远端等候，列车到站时告知列车员即可，对应选项 B。",
+      "steps": [
+        "审题关键词：Where should the man wait? 关注等候位置。",
+        "听音定位句：All you need to do is wait at the far end of the platform。",
+        "直接对应：far end of the platform 与 at the far end of the platform 一致，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：售票员说的是站台最远端。",
+        "B": "正确：带自行车者应在站台最远端等候。",
+        "C": "无中生有：对话中没有提到站台上的黄线。",
+        "D": "无中生有：对话没有提到候车室。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "列车员会把自行车固定在最后一节车厢并交给男士票据，抵达伦敦后把票据交给列车员即可取回，对应选项 D。",
+      "steps": [
+        "审题关键词：collect the bicycles，问取回自行车的做法。",
+        "听音定位句：When you arrive in London, hand the ticket to the guard and he will return the bicycles to you。",
+        "同义替换：hand the ticket to the guard 与选项 D 完全对应，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话并未提到需要排队等候。",
+        "B": "无中生有：对话没有提到行李提取处。",
+        "C": "与原文相反：售票员明确说 no extra cost。",
+        "D": "正确：到站后把票据交给列车员即可取车。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "女士介绍英国曾有众多帽子工厂，二十世纪五十年代后时尚改变、人们不再戴帽，几乎所有工厂都已倒闭，对应选项 C。",
+      "steps": [
+        "审题关键词：hat factories in Britain，问这些工厂的结局。",
+        "听音定位句：So practically all of those factories had to close down。",
+        "同义替换：practically all 对应 nearly all，had to close down 对应 closed down decades ago，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说工厂亏损经营。",
+        "B": "以偏概全：被改造成影院的只是其中一家。",
+        "C": "正确：几乎所有帽子工厂在几十年前就倒闭了。",
+        "D": "与原文相反：工厂因无法适应时尚变化而关闭。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士强调该影院是全国唯一只放映外国电影的影院，这一独特定位正是它与众不同之处，对应选项 A。",
+      "steps": [
+        "审题关键词：special、sets you apart，问影院特别之处。",
+        "听音定位句：the only movie theater in the whole country that only shows foreign movies。",
+        "同义替换：only shows foreign movies 对应 shows foreign movies exclusively，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：该影院是全国唯一专放外国电影的影院。",
+        "B": "偷换概念：1950 年代是帽子工厂关闭的时间。",
+        "C": "无中生有：原文没有说它是伦敦最老的影院。",
+        "D": "偷换概念：影院由帽子工厂改建，并非紧邻工厂。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "主持人在质疑外国片需求时说，他原以为伦敦大多数人不会讲外语，这正是他对伦敦人的看法，对应选项 B。",
+      "steps": [
+        "审题关键词：most people in London，问男士的看法。",
+        "听音定位句：I would have thought that in London, most people don't speak foreign languages。",
+        "直接对应：most people don't speak foreign languages 与选项 B 一致，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话未提社交场合戴帽子。",
+        "B": "正确：男士认为伦敦多数人不会讲外语。",
+        "C": "与原文相反：爱看外国片的是女士的说法。",
+        "D": "无中生有：对话未谈伦敦人去影院的频率。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "女士补充说影院放映的外国片都在屏幕底部配有英文文字，观众听不懂也能读字幕，对应选项 D。",
+      "steps": [
+        "审题关键词：foreign movies shown in London，问女士的说法。",
+        "听音定位句：all movies come with English text at the bottom of the screen。",
+        "同义替换：English text at the bottom of the screen 对应 an English translation on the screen，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说观众主要是移民。",
+        "B": "无中生有：女士未提年轻伦敦人。",
+        "C": "与原文相反：有字幕帮助理解，并未说难以欣赏。",
+        "D": "正确：外国影片在屏幕底部配有英文文字。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "文章介绍数学教师 Astrid Natley 把手机融入课堂，因学校买不起平板电脑，学生可用手机查资料，对应选项 B。",
+      "steps": [
+        "审题关键词：Astrid Natley、math teacher，问关于她的信息。",
+        "听音定位句：Astrid Natley, a secondary school math teacher, incorporates phones into her classroom。",
+        "同义替换：incorporates phones into her classroom 与 incorporates smartphones into her teaching 对应，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：她只说学校没钱买平板，未作替代比较。",
+        "B": "正确：她将手机融入自己的课堂教学。",
+        "C": "与原文相反：她并不禁止学生用手机。",
+        "D": "偷换概念：她视手机为有力工具，而非干扰。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "护士 Helen Lockhart 工作中被禁用手机，因此主张让学生像未来的专业人士那样行事，支持课堂全面禁用手机，对应选项 C。",
+      "steps": [
+        "审题关键词：why、Helen Lockhart、complete ban，问其支持全面禁用的理由。",
+        "听音定位句：We need to teach children how to behave like the professionals they are striving to become。",
+        "同义替换：behave like the professionals 对应 help children grow up to be professionals，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：她谈的是职业规范，不是维护校纪。",
+        "B": "无中生有：原文未提让学生集中注意力。",
+        "C": "正确：她主张教孩子像未来的专业人士那样行事。",
+        "D": "无中生有：原文未谈培养良好学习习惯。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "英语教师 Richard Stone 主张把手机电脑留在家中，课上只呈现书本和笔的世界，即学生课堂只用书本和笔，对应选项 A。",
+      "steps": [
+        "审题关键词：what should students do、Richard Stone，问其课堂主张。",
+        "听音定位句：let's leave phones and laptops at home, and show them a different world in their lessons—one of books and pens。",
+        "同义替换：one of books and pens 说明课堂只用书本和笔，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：他主张课堂上只使用书本和笔。",
+        "B": "偷换概念：减少屏幕时间是他支持禁用的理由。",
+        "C": "与原文相反：他反对在课堂使用电子设备。",
+        "D": "与原文相反：他认为网络不可靠，不宜用于查资料。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "文章开头说六岁的 Kate 帮哥哥擦窗户，以换取母亲承诺的紫色玩偶奖励，对应选项 D。",
+      "steps": [
+        "审题关键词：how、earn the reward，问 Kate 如何获得奖励。",
+        "听音定位句：helped her brother wash windows to get a reward promised by her mother。",
+        "同义替换：helped her brother wash windows 与选项 D 完全一致，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文说的是擦窗户，不是擦厨房地板。",
+        "B": "偷换概念：她帮的是哥哥，不是照顾婴儿。",
+        "C": "无中生有：原文没有提到帮母亲洗碗。",
+        "D": "正确：她帮哥哥擦窗户换得母亲承诺的奖励。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "母亲离开房间后，Kate 在购物页面看到推荐商品，十五分钟内下单了价值逾 350 美元的玩偶，对应选项 A。",
+      "steps": [
+        "审题关键词：after her mother left the room，问 Kate 随后做了什么。",
+        "听音定位句：15 minutes and a few clicks later, with more than $350 worth of dolls in her cart, Kate placed the order。",
+        "同义替换：with more than $350 worth of dolls in her cart 说明她下单大量玩偶，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她一口气下单了 350 多美元的玩偶。",
+        "B": "偷换概念：她先查配送状态，真正做的是下单。",
+        "C": "无中生有：取消订单的是她母亲。",
+        "D": "无中生有：原文未提她改订更贵的玩偶。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "包裹送达后父母不让拆开，父亲提议把玩偶捐给当地儿童医院，全家随后把玩偶全部送到医院游戏室，对应选项 B。",
+      "steps": [
+        "审题关键词：after the packages arrived，问全家采取的行动。",
+        "听音定位句：took all the dolls to the playroom at the children's hospital。",
+        "同义替换：took all the dolls to the playroom at the children's hospital 与选项 B 对应，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：是全家开车送去，未请医院来取。",
+        "B": "正确：全家把玩偶全部送到了儿童医院。",
+        "C": "与原文相反：父母不让拆，后来才与女病童一起拆。",
+        "D": "无中生有：原文未提讨论存放地点。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "澳大利亚研究得出结论：一个人开始上学的时机对其一生有持久影响，这正是题干所问，对应选项 A。",
+      "steps": [
+        "审题关键词：lasting impact、recent research conducted in Australia，问什么影响一生。",
+        "听音定位句：The researchers found that the time when a person starts school has an enduring impact on their lives。",
+        "同义替换：enduring impact 对应 lasting impact，the time when a person starts school 对应选项 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：开始上学的时机对人的一生有持久影响。",
+        "B": "无中生有：研究没有涉及课堂氛围的影响。",
+        "C": "无中生有：研究未讨论就读学校的影响。",
+        "D": "无中生有：原文未涉及与同学的关系。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "研究者已知年长同学成绩更好，仍想弄清究竟是什么造成这些差异，即探究表现差异的成因，对应选项 B。",
+      "steps": [
+        "审题关键词：the purpose of the Australian research，问研究目的。",
+        "听音定位句：wanted to discover what was driving these differences。",
+        "同义替换：what was driving these differences 对应 To find causes for differences in the participants' performance，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提帮助家长择校时间。",
+        "B": "正确：研究旨在找出表现差异的成因。",
+        "C": "偷换概念：运动员只是文中列举的成功者类型。",
+        "D": "无中生有：原文未提为教育政策提建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "原文明确指出第一项研究调查了六百多名高中生，询问其冒险与自信倾向，故参与者是高中生，对应选项 D。",
+      "steps": [
+        "审题关键词：participants、first study，问第一项研究的对象。",
+        "听音定位句：more than 600 high school students were surveyed about their tendency to take risks。",
+        "直接对应：high school students 与选项 D 一致，锁定 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：政治人物是成功者的例子，不是受访者。",
+        "B": "无中生有：原文未提金融分析师。",
+        "C": "偷换概念：职业运动员只是成功者的类型。",
+        "D": "正确：第一项研究调查的是高中生。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "研究者发现年长学生更爱冒险，并指出冒险虽是负面特质，却也是运动员、政治人物等成功者的共同特征，对应选项 C。",
+      "steps": [
+        "审题关键词：one characteristic of successful people，问成功者的特征。",
+        "听音定位句：it's also a characteristic of successful people, including athletes, political leaders and entrepreneurs。",
+        "同义替换：characteristic of successful people 直接指向 risk-taking，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未把领导能力列为成功者特征。",
+        "B": "无中生有：原文未提对工作的投入。",
+        "C": "正确：冒险也是成功人士的共同特征之一。",
+        "D": "偷换概念：自信只是研究者推测的原因，并非所问特征。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格前并列作者、艺术家与儿童三类主语，谓语已完整，需填副词；alike 作副词表示“同样地”，与三类人共同的梦想呼应，对应选项 O。",
+      "steps": [
+        "审题定位：Authors, artists and children {{26}} have dreamed of such a gift from the sea，主语并列完整，只缺修饰谓语的成分。",
+        "句法判断：have dreamed 前应填副词，说明三类人“同样”有过这一梦想。",
+        "词义辨析：alike 可作副词表示“同样地”，与句意吻合，故选 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于 found itself 之后，需用过去分词构成被动；struck 表示“遭受侵袭”，与彩蛋涌上海岛的语境相符，对应选项 D。",
+      "steps": [
+        "审题定位：Lying just off the North Sea coast, it found itself {{27}} by an invasion of colored plastic eggs，空格后为 by 短语。",
+        "句法判断：found itself 后接过去分词构成被动，表示小岛遭到侵袭。",
+        "词义辨析：struck 表示“袭击、侵袭”，struck by 搭配自然，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "固定结构 much to the 后需名词，表示孩子们的反应；delight 意为“喜悦”，彩蛋里有玩具正合孩子心意，对应选项 L。",
+      "steps": [
+        "审题定位：much to the {{28}} of local children，of 前需名词，构成“令某人……”的固定表达。",
+        "语境推断：because the eggs contained toys，孩子们因此十分欢喜。",
+        "词义辨析：delight 表示“快乐、喜悦”，填入后与 much to the 构成固定表达，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "空格后接宾语从句，需填及物动词；警方推断彩蛋来自一艘丢失部分货物的货轮，suspect 表示“怀疑、推测”，对应选项 C。",
+      "steps": [
+        "审题定位：Police {{29}} the eggs came from a freighter，空格后为完整从句作宾语。",
+        "语境推断：后文称货轮在异常风暴中丢失部分货物，说明警方是推测而非目击。",
+        "词义辨析：suspect 后可接宾语从句，表示“怀疑、认为”，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "空格被副词 unusually 修饰并修饰 storm，需填形容词；后文称其为 2006 年以来最严重的风暴，intense 意为“强烈”，对应选项 I。",
+      "steps": [
+        "审题定位：during an unusually {{30}} storm，空格前有副词、后接名词，应填形容词。",
+        "语境推断：the worst to hit Germany's northeastern coast since 2006 说明风暴异常猛烈。",
+        "词义辨析：intense 意为“强烈的、剧烈的”，修饰 storm 恰当，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "空格与 off 构成短语动词，需填过去式；市长随即说最终发现这是个大麻烦，说明喜悦很快消退，wore 构成 wore off，对应选项 A。",
+      "steps": [
+        "审题定位：the joy of the moment {{31}} off，空格后接 off，应填动词过去式。",
+        "语境推断：市长随后说 but then we realized that this is a huge，可见喜悦很快消退。",
+        "词义辨析：wear off 意为“逐渐消失”，过去式 wore 与全文时态一致，故选 A。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "空格在 was so 后作表语，需填形容词；市长说起初觉得神奇，因为一切都如此色彩缤纷，colorful 正合此意，对应选项 M。",
+      "steps": [
+        "审题定位：because everything was so {{32}}，系动词后需形容词作表语。",
+        "语境推断：前文称小岛遭 an invasion of colored plastic eggs，彩蛋颜色鲜艳引人惊叹。",
+        "词义辨析：colorful 意为“色彩缤纷的”，与 colored plastic eggs 呼应，故选 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "空格受 huge 修饰并作表语，需填名词；市长转折说最终这是一场大混乱，mess 意为“一团糟”，对应选项 H。",
+      "steps": [
+        "审题定位：this is a huge {{33}} in the end，冠词加形容词后应接名词。",
+        "语境推断：but then 表明态度由惊叹转为负面，塑料垃圾遍布全岛。",
+        "词义辨析：mess 指“混乱、糟糕局面”，与巨大麻烦的语义相符，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "介词 for 后需名词作宾语，指垃圾所危害的对象；塑料袋等冲上海岛会危及野生动物，wildlife 正合此意，对应选项 B。",
+      "steps": [
+        "审题定位：can cause serious problems for {{34}}，介词 for 后需名词。",
+        "语境推断：塑料垃圾冲上海岛，受影响的应是岛上的野生生物。",
+        "词义辨析：wildlife 为不可数名词，表示“野生动植物”，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "主语 They 指彩蛋，空格后接宾语 notes，需填过去式动词；bore 是 bear 的过去式，表示“带有”，彩蛋里带着远方纸条，对应选项 N。",
+      "steps": [
+        "审题定位：They {{35}} notes from afar，空格后接名词宾语，需及物动词过去式。",
+        "语境推断：后文说孩子们收到的纸条用俄语写成，可见彩蛋里带有来自远方的信息。",
+        "词义辨析：bear 表示“带有、写有”，过去式 bore 与上下文时态一致，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "H 段指出当今社会许多人对带连字符的姓氏感到反感，有人觉得势利，有人觉得恼人，与题干所述仍不被接受一致，对应选项 H。",
+      "steps": [
+        "审题关键词：still、name hyphenation、unacceptable。",
+        "原文定位：H 段 a large portion of today's society is annoyed by the hyphenated name。",
+        "同义替换：annoyed by 与 unacceptable 对应，still 照应 today's society。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "D 段称最常见的折中办法是把新娘的姓氏与新郎的姓氏用连字符合在一起，与题干所述合并两人姓氏一致，对应选项 D。",
+      "steps": [
+        "审题关键词：compromise、in most cases、combines the couple's last names。",
+        "原文定位：D 段 the most popular compromise is to hyphenate your last name and the last name of your groom。",
+        "同义替换：most popular 与 in most cases 对应，hyphenate 两姓即 combine 两人姓氏。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "I 段称无论未婚夫坚持让你改姓是否算危险信号，这件事都值得认真考虑，与题干“是否强烈在意都要考虑”一致，对应选项 I。",
+      "steps": [
+        "审题关键词：consider、whether he feels strongly about it or not、adopting her groom's last name。",
+        "原文定位：it is still something that you should take into consideration。",
+        "同义替换：insisting on your adopting his last name 对应 whether he feels strongly about it or not。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "A 段开篇称结婚这件事本身就可能相当有压力，随后列举筹备仪式、合并家庭等琐事，与题干所述一致，对应选项 A。",
+      "steps": [
+        "审题关键词：preparations、causes a lot of stress。",
+        "原文定位：A 段 the act of getting married can be quite stressful。",
+        "同义替换：the act of getting married 对应 making preparations for marriage，stressful 对应 stress。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "J 段称把两人姓氏用连字符合并，能让双方至少在争论中各自“胜出”一点，与题干所述双赢方案一致，对应选项 J。",
+      "steps": [
+        "审题关键词：win-win、arguments、what name to adopt。",
+        "原文定位：J 段 Hyphenating the two names is a way for each person to, at least a little bit, “win” the argument。",
+        "同义替换：each person 都能“win” the argument，说明双方各有所得，即 win-win。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "B 段称过去新娘改用夫姓、完全抛弃娘家姓是惯例，保留本姓被视为禁忌，与题干所述曾不被社会接受一致，对应选项 B。",
+      "steps": [
+        "审题关键词：used to、socially unacceptable、retain her maiden name。",
+        "原文定位：B 段 The act of keeping her own last name was considered taboo。",
+        "同义替换：considered taboo 对应 socially unacceptable，used to 由 Once upon a time 提示。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "E 段指出连字符姓氏能帮助女性连接个人与职业生活，保留婚前取得的学历、成果所代表的那重身份，对应选项 E。",
+      "steps": [
+        "审题关键词：maintain connections with their past achievements。",
+        "原文定位：E 段 It allows you to stay connected to accomplishments that you achieved before you got married。",
+        "同义替换：stay connected to accomplishments 对应 maintain connections with their past achievements。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "G 段称名字承载个人建立的身份，连字符姓氏既尊重这一身份，也尊重传统与夫家的身份，与题干一致，对应选项 G。",
+      "steps": [
+        "审题关键词：preserve her own identity、respecting tradition。",
+        "原文定位：G 段 hyphenation allows you to respect that while also respecting tradition。",
+        "同义替换：respect that 对应 preserve her own identity，while also respecting tradition 直接对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "L 段结尾强调无论双方保留、另造还是合并姓氏，最重要的是彼此相爱并共同生活，与题干所述一致，对应选项 L。",
+      "steps": [
+        "审题关键词：no matter what name、most important、truly love each other。",
+        "原文定位：L 段 what matters is that you love each other and are going to be joining your lives together。",
+        "同义替换：what matters 对应 most important，love each other 直接对应。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "F 段称保留本姓、改用夫姓或用连字符合并姓氏在法律上同样可行，新娘可自由选择，与题干一致，对应选项 F。",
+      "steps": [
+        "审题关键词：legally speaking、free to choose whatever name。",
+        "原文定位：F 段 is as legal as simply adopting his name or as simply keeping your own。",
+        "同义替换：as legal as 表明几种做法法律地位相同，即可以自由选择。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "首段指出最聪明的人和最强领导者有时也会犯他人不犯的错误，尤其在需要常识的简单情境中，对应选项 A。",
+      "steps": [
+        "审题关键词：brightest people、learn from the passage。",
+        "原文定位：The brightest people and strongest leaders sometimes make errors others don't, especially in situations that require common sense。",
+        "同义替换：make errors 对应 make silly mistakes，situations that require common sense 对应 straightforward situations。"
+      ],
+      "optionNotes": {
+        "A": "正确：聪明人在需要常识的简单情境中会犯别人不犯的错。",
+        "B": "偷换概念：原文说逻辑盲区，并非对自身弱点视而不见。",
+        "C": "无中生有：原文未提及聪明人受周围人仰慕。",
+        "D": "无中生有：原文未讨论聪明人性格上的差异。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第二段解释逻辑盲区源于聪明人对自己推理能力过度自信，即过于相信自己的思考能力，对应选项 B。",
+      "steps": [
+        "审题关键词：accounts for、logical blind spots。",
+        "原文定位：These blind spots exist because smart people tend to be overconfident in their reasoning abilities。",
+        "同义替换：overconfident in their reasoning abilities 对应 too much faith in their ability to think。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文强调其推理能力过强，并非思维不理性。",
+        "B": "正确：盲区源自聪明人对自身推理能力的过度自信。",
+        "C": "无中生有：原文未提行为科学或对此无知。",
+        "D": "无中生有：原文未说聪明人过度关注工作。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第四段引用专家观点称，对聪明人而言犯错如同遭受人身攻击，因此被指出错误时容易觉得受冒犯，对应选项 D。",
+      "steps": [
+        "审题关键词：found to be wrong、react。",
+        "原文定位：For smart people, being wrong can feel like a personal attack。",
+        "同义替换：feel like a personal attack 说明会觉得受冒犯，对应 get offended。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说聪明人把错误归咎他人。",
+        "B": "与原文相反：原文称聪明人很难坦然接受自己犯错。",
+        "C": "偷换概念：原文用 personal attack 描述感受，并非震惊。",
+        "D": "正确：被指出错误时，聪明人会觉得像遭受人身攻击。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "第五段称难以接受反馈这一倾向不仅妨碍成长与表现，还会损害个人和职业关系，对应选项 A。",
+      "steps": [
+        "审题关键词：difficult to accept suggestions、what may happen。",
+        "原文定位：Not only does this tendency hinder their growth and performance, it can lead to harmful relationships。",
+        "同义替换：harmful relationships, both personally and professionally 对应 suffer in their professional and private life。"
+      ],
+      "optionNotes": {
+        "A": "正确：难以纳谏会损害聪明人的职业与个人关系。",
+        "B": "无中生有：原文未提对管理能力失去信心。",
+        "C": "偷换概念：原文说影响成长表现，并非错误更多。",
+        "D": "无中生有：原文没有提到情绪方面的压力。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "末段说高成就者因事情来得容易而要求过苛，把标准定得太高并不断施压，共事者因而承受越来越大压力，对应选项 C。",
+      "steps": [
+        "审题关键词：working with or under、overachieving people。",
+        "原文定位：they push people too hard，并称 They set the bar too high。",
+        "同义替换：push people too hard 与 set the bar too high 对应 under increasing pressure。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未评价下属是否投入大量努力。",
+        "B": "无中生有：提高目标的是高成就者自己，非下属。",
+        "C": "正确：高成就者标准过高并不断施压，身边人压力日增。",
+        "D": "与原文相反：他们嫌人做事太慢，而非下属用时更少。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "首段指出难民因新的雇主标准或技能要求难以延续原职业，国务院因此推出在线学习方案，目的即助其达到新的就业标准，对应选项 D。",
+      "steps": [
+        "审题关键词：why、launching an online learning program。",
+        "原文定位：unable to continue on their previous career path due to a new set of employer standards。",
+        "同义替换：a new set of employer standards 对应 new employment standards。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：项目旨在提升就业技能，并非帮其定居。",
+        "B": "以偏概全：重点是达到雇主标准，不止尽量多学技能。",
+        "C": "偷换概念：项目提供职业证书，并非攻读高等学位。",
+        "D": "正确：项目针对难民难以满足新就业标准的问题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "第二段介绍该合作让全球难民免费修读数千门在线课程，并可免费获得职业证书，即免费提供大量课程，对应选项 A。",
+      "steps": [
+        "审题关键词：Coursera for Refugees、what do we know。",
+        "原文定位：The platform will allow refugees worldwide to take thousands of online courses for free。",
+        "同义替换：thousands of online courses for free 对应 a wide range of courses free of charge。"
+      ],
+      "optionNotes": {
+        "A": "正确：该平台让全球难民免费修读数千门在线课程。",
+        "B": "偷换概念：平台提供课程，并非数据服务。",
+        "C": "偷换概念：可获职业证书，并非各种学科学位。",
+        "D": "无中生有：项目不直接提供工作机会。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "第三段称随着全球移民危机加剧，就业正成为全球性难题，即难民更难找到工作，对应选项 D。",
+      "steps": [
+        "审题关键词：consequence、global migrant crisis。",
+        "原文定位：As the world migrant crisis intensifies, employment is becoming a global concern。",
+        "同义替换：employment is becoming a global concern 说明难民求职更加困难。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未说接收国不稳定加剧。",
+        "B": "偷换概念：原文说移民危机加剧，未说经济危机。",
+        "C": "无中生有：原文未提难民在迁徙中死亡。",
+        "D": "正确：移民危机加剧使就业成为全球难题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "第四段指出 Coursera 多数课程用英语讲授，虽有翻译计划，语言障碍仍是难民上网课的一大难关，对应选项 C。",
+      "steps": [
+        "审题关键词：causes、difficulty in taking online courses。",
+        "原文定位：most of the classes on Coursera are in English。",
+        "同义替换：language barriers can be a big obstacle 对应 lack of language skills。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提文化环境造成困难。",
+        "B": "偷换概念：学术要求变化是就业受阻原因，非网课障碍。",
+        "C": "正确：课程以英语为主，语言障碍是主要困难。",
+        "D": "无中生有：原文未提教学平台差异。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "末段引用 2015 年联合研究，称 72% 的慕课学习者此后获得职业收益，即大多数人从中受益，对应选项 B。",
+      "steps": [
+        "审题关键词：joint study、MOOCs、several years ago。",
+        "原文定位：In 2015, a joint study found 72% of people taking the MOOCs saw career benefits afterwards。",
+        "同义替换：saw career benefits afterwards 对应 benefited most of the learners。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究关注职业收益，未提经济困难。",
+        "B": "正确：联合研究显示 72% 的学习者获得职业收益。",
+        "C": "偷换概念：显示获益，并非改变职业道路。",
+        "D": "无中生有：研究未提提供最需要的职业技能。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}

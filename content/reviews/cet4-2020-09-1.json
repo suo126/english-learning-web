@@ -1,0 +1,767 @@
+{
+  "paperId": "cet4-2020-09-1",
+  "contentHash": "48d8e9763fd5d52f",
+  "updatedAt": "2026-12-07",
+  "questions": {
+    "q1": {
+      "summary": "新闻指出照片中较厚的云层是下方船只航行的迹象，船只航行时排出废气颗粒促成云的形成，对应选项 A。",
+      "steps": [
+        "审题抓关键词：What has caused the thick clouds，明确问的是照片中较厚云层的成因。",
+        "听音定位：原文称 NASA officials explained those thicker clouds are signs of ship traffic below。",
+        "同义替换：ship traffic below 与 Ship traffic in the Atlantic 呼应，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：原文指出厚云层正是下方船只往来航行的迹象。",
+        "B": "无中生有：原文未提及海洋暖流对云层形成的影响。",
+        "C": "张冠李戴：汽车尾气只是类比，并非欧洲汽车尾气所致。",
+        "D": "无中生有：发电厂排放颗粒在原文中并未出现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q2": {
+      "summary": "新闻末尾称这类云可能对全球气候产生某种影响，但科学家尚不确定具体影响，对应选项 D。",
+      "steps": [
+        "审题定位观点：What do NASA officials think about the thick clouds，问官方对厚云层的看法。",
+        "听音定位：原文称 It's likely that these sorts of clouds are having some effect on the global climate。",
+        "同义替换：having some effect on the global climate 与 affecting the world's climate 同义，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文并未要求人们严肃对待厚云层。",
+        "B": "偷换概念：原文谈的是气候影响，并未提及渔业。",
+        "C": "无中生有：原文没有提到航班受到干扰或威胁。",
+        "D": "正确：官方认为这些云可能影响全球气候。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q3": {
+      "summary": "超市员工因接连遭遇顾客暴力与辱骂，超过五十人签署联名信，要求商店常设保安，对应选项 C。",
+      "steps": [
+        "审题关键词：For what purpose did the staff at a supermarket in Melbourne sign a letter，问员工签信的目的。",
+        "听音定位：More than 50 workers at the store have signed a letter calling for a permanent security guard。",
+        "同义替换：calling for a permanent security guard 直接对应 call for a permanent security guard，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：联名信中并未提到提高工资的诉求。",
+        "B": "无中生有：原文也未涉及改善医疗保健的要求。",
+        "C": "正确：员工联名要求商店常设一名保安。",
+        "D": "张冠李戴：主管是被威胁的对象，并非要被解雇。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q4": {
+      "summary": "超市发言人回应称，商店已对不良行为采取强硬措施，包括禁止一名顾客入店，对应选项 A。",
+      "steps": [
+        "审题关键词：What did the spokesman of the supermarket say，锁定超市发言人的回应内容。",
+        "听音定位：原文称 the store had taken strong action in response to incidents。",
+        "同义替换：had taken strong action 与 It had already taken strong action 一致，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：发言人强调商店已采取强硬措施回应事件。",
+        "B": "无中生有：发言人没有提到优先满足顾客需求。",
+        "C": "无中生有：原文未承诺会认真对待员工的诉求。",
+        "D": "无中生有：报道中没有提及向警方寻求帮助。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q5": {
+      "summary": "报道称周三早上前往华沙的司机发现公路被倾倒的大量液态巧克力堵住，无法通行，对应选项 B。",
+      "steps": [
+        "审题关键词：drivers on the motorway to Warsaw find，问司机路上的发现。",
+        "听音定位：found the road blocked by an unusual obstacle: tons of liquid chocolate。",
+        "同义替换：the road blocked 直接对应 The road was blocked，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：路面洒满的是巧克力，并非洪水。",
+        "B": "正确：司机发现道路被大量液态巧克力堵住。",
+        "C": "偷换概念：消防员把清理比作除雪，并非道路结冰。",
+        "D": "偷换概念：洒落的是液态巧克力，不是汽油。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q6": {
+      "summary": "报道称一辆运送巧克力的卡车撞上路边护栏后翻车，车身堵住两条车道并造成事故，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the report say about the accident，问事故本身的情况。",
+        "听音定位：A truck carrying the sweet load hit a road barrier and overturned。",
+        "同义替换：hit a road barrier and overturned 与 A truck hit a barrier and overturned 一致，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "曲解原文：卡车是撞上护栏翻车，并未冲入巧克力池。",
+        "B": "无中生有：报道没有提到大雪使驾驶变得困难。",
+        "C": "无中生有：原文没有司机打瞌睡的任何信息。",
+        "D": "正确：一辆卡车撞上护栏后发生侧翻。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q7": {
+      "summary": "消防员代表告诉当地电视台，清除这些黏稠的巧克力比应对积雪还要艰难，对应选项 B。",
+      "steps": [
+        "审题关键词：firefighters' representative、tell the local TV，问其表态内容。",
+        "听音定位：removing the chocolate was worse than dealing with snow。",
+        "同义替换：worse than dealing with snow 说明任务艰巨，对应 a hard task to remove，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文强调清理艰难，并未说耗时很长。",
+        "B": "正确：代表称清除巧克力比除雪还要艰难。",
+        "C": "无中生有：原文没有提及是否有乘客受伤。",
+        "D": "与原文相反：原文说已联系制造商，并非联络困难。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q8": {
+      "summary": "女士说她正攒钱买新手机，并发现用现金付款比用支付软件更能省钱，于是重新使用现金，对应选项 A。",
+      "steps": [
+        "审题关键词：Why did the woman decide to go back to cash，问其改用现金的原因。",
+        "听音定位：I'm trying to save money for a new phone。",
+        "同义替换：save money for a new phone 对应 She wanted to save for a new phone，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她为买新手机攒钱，用现金更能省钱。",
+        "B": "无中生有：对话并未讨论现金支付是否更安全。",
+        "C": "无中生有：原文没有提到使用现金可享折扣。",
+        "D": "无中生有：她并未说曾被支付软件诈骗过。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q9": {
+      "summary": "女士认为用手机点按确认键付款时，人对金钱价值的感知会减弱，也较少做心算，对应选项 D。",
+      "steps": [
+        "审题关键词：according to the woman、use apps for payment，问女士的看法。",
+        "听音定位：we have less connection with the value of our money when we just tap the Approve buttons。",
+        "同义替换：less connection with the value of our money 对应 less aware of the value of their money，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话没有说手机支付能省时省事。",
+        "B": "偷换概念：原文讲对金钱价值感知变弱，并非购物更容易。",
+        "C": "偷换概念：原文说易买非必需品，未说获得更大乐趣。",
+        "D": "正确：女士认为手机支付让人对钱的价值感知变弱。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q10": {
+      "summary": "男士承认自改用手机支付后，可能更容易购买更多小额或非必需品，购物倾向发生变化，对应选项 B。",
+      "steps": [
+        "审题关键词：the man tend to buy，问男士自己的购物倾向。",
+        "听音定位：I may have developed a tendency to buy more small or non-essential items。",
+        "同义替换：non-essential items 与 More non-essential things 对应，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：原文说的是小额或非必需品，并非贵重物品。",
+        "B": "正确：男士承认手机支付后更易购买非必需品。",
+        "C": "偷换概念：原文中的非必需品不等于日常必需品。",
+        "D": "无中生有：对话中没有提到购买电子产品。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q11": {
+      "summary": "男士以现金消费能意识到余钱有限为例，认为电子支付让人少做心算，可能导致过度消费，对应选项 C。",
+      "steps": [
+        "审题关键词：What does the man think of electronic payment，问男士对电子支付的看法。",
+        "听音定位：But if we're spending electronically, we are less likely to make that mental calculation。",
+        "同义替换：结合 I stopped using my credit card because I found I was spending excessively，对应 excessive spending，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话没有讨论电子支付提高购物效率。",
+        "B": "偷换概念：原文关注消费金额，并非购物方式的变化。",
+        "C": "正确：男士担心电子支付弱化心算，导致过度消费。",
+        "D": "无中生有：对话未提及电子支付更受年轻人青睐。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q12": {
+      "summary": "男士致电是因为送来的椅子与他上周在店里选购的款式不符，属家具交付问题，对应选项 C。",
+      "steps": [
+        "审题关键词：Why did the man call the woman，问男士来电的缘由。",
+        "听音定位：these are not the chairs my wife and I selected in your store last week。",
+        "归纳：送来的椅子与所订不符属交付问题，对应 a problem with the furniture delivered，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：他已购买家具，并非还要下单订购。",
+        "B": "偷换概念：讨论的是货不对版，不是更改送货时间。",
+        "C": "正确：送来的椅子与所订款式不符，属交付问题。",
+        "D": "无中生有：通话中男士并未提出退款要求。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q13": {
+      "summary": "女士请男士描述送到公寓的椅子的具体外观，以便核对订单并确认送错了货，对应选项 B。",
+      "steps": [
+        "审题关键词：What did the woman ask the man to do，问女士的要求。",
+        "听音定位：Do you mind describing the chairs that were delivered to your apartment。",
+        "同义替换：describing the chairs 与 Describe the furniture he received 对应，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：女士提出派车取回，并非让男士自己送。",
+        "B": "正确：女士请男士描述他收到的椅子。",
+        "C": "偷换概念：取回的是送错的椅子，并非让他去提货。",
+        "D": "无中生有：没有建议男士改买其他品牌的家具。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q14": {
+      "summary": "女士核对订单后承认送货出现混淆，承诺派车取回送错的椅子并换成所购款式，对应选项 A。",
+      "steps": [
+        "审题关键词：What did the woman promise to do，问她承诺采取的行动。",
+        "听音定位：We will send a van to collect those four and replace them with the Milano you purchased。",
+        "同义替换：collect those four and replace them 即纠正送错货的错误，对应 Correct their mistake，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：她承诺取回送错的椅子并换成所购款式。",
+        "B": "无中生有：原文没有提及改进服务流程的承诺。",
+        "C": "偷换概念：她向男士本人道歉，并未向其妻子道歉。",
+        "D": "无中生有：对话中并未提出退还货款。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q15": {
+      "summary": "对话即将结束时，女士再次为订单混淆及由此带来的麻烦向男士表示歉意，对应选项 C。",
+      "steps": [
+        "审题关键词：at the end of the conversation，关注对话收尾处的话语。",
+        "听音定位：Once again, I'm sorry for the confusion and trouble caused。",
+        "同义替换：Once again, I'm sorry 与 apologized to the man once more 对应，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：结尾没有向男士推荐任何新款式。",
+        "B": "无中生有：也没有赠送礼品或提供优惠。",
+        "C": "正确：女士在对话结尾再次向男士道歉。",
+        "D": "张冠李戴：核对其余物品由男士完成，并非女士结尾所为。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q16": {
+      "summary": "节目根据近藤麻理惠的畅销书改编，她上门向杂乱人家传授整理收纳方法，主题是整理家居，对应选项 B。",
+      "steps": [
+        "审题关键词：What is Marie Kondo's TV show about，问节目的主题。",
+        "听音定位：a home improvement show based on her wildly popular book The Life-Changing Magic of Tidying Up。",
+        "同义替换：a home improvement show 与 Tidying Up 均指向整理家居，对应 Tidying up one's home，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：书只是节目的蓝本，节目本身并非读书节目。",
+        "B": "正确：节目主题是帮助人们整理家居。",
+        "C": "偷换概念：节目是上门示范，并非与人分享心得。",
+        "D": "偷换概念：捐赠是节目带动的现象，并非节目主题。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q17": {
+      "summary": "近藤法要求逐一检视物品，凡能带来喜悦的就留下，没有这种感觉的致谢后丢弃，对应选项 A。",
+      "steps": [
+        "审题关键词：What things can be kept，问留存物品的判断标准。",
+        "听音定位：原文要求 examine each item，以 to see if it sparks joy 为标准，并说 If it does, you keep it。",
+        "同义替换：sparks joy 对应 make one happy，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：能带来喜悦的物品才会被留下。",
+        "B": "无中生有：原文没有按物品是否稀有来取舍。",
+        "C": "无中生有：也没有提到物品占据空间的大小。",
+        "D": "无中生有：更未以价格高低作为取舍标准。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q18": {
+      "summary": "今年一月，一家旧书店一周内就收到相当于平时一个月的图书捐赠，有人一次捐出五十多箱书，对应选项 C。",
+      "steps": [
+        "审题关键词：one used bookstore、this January，问该书店的情况。",
+        "听音定位：One used bookstore received a month's worth of books in donations in a week。",
+        "同义替换：一周内收到一个月量的图书，说明捐赠量惊人，对应 an incredibly large number of donated books，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：书店并未加入城市的清洁活动。",
+        "B": "与原文相反：五十多箱书是收到的捐赠，不是卖出的。",
+        "C": "正确：书店一周内收到相当于一个月量的捐赠图书。",
+        "D": "与原文相反：原文说今年一月并非淡季，捐赠十分踊跃。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q19": {
+      "summary": "十二岁的迈克发起“Mike's Lunches of Love”，亲自给镇上无家可归者送去免费餐食，对应选项 A。",
+      "steps": [
+        "审题关键词：What does Mike Hannon do to help people，问他的具体善举。",
+        "听音定位：Mike delivers meals to the homeless。",
+        "同义替换：delivers meals 对应 Give free meals，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：迈克给无家可归者送去免费餐食。",
+        "B": "偷换概念：他只送餐食，并未给无家可归者提供住所。",
+        "C": "偷换概念：是迈克做好午餐送人，并非帮人做饭。",
+        "D": "无中生有：原文未提及要求地方政府做出改变。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q20": {
+      "summary": "迈克表示自己不图赞扬，希望这些善举能带动他人在各自城镇传递正能量，对应选项 D。",
+      "steps": [
+        "审题关键词：What does Mike hope others will do，问他对他人行为的期望。",
+        "听音定位：He hopes his acts of charity will influence others to spread positive actions。",
+        "同义替换：influence others 即希望他人效仿其做法，对应 Following his example，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文没有提到加强彼此间的合作。",
+        "B": "偷换概念：他希望传播善举，并非增进他人理解。",
+        "C": "无中生有：赢得全国支持并非他本人的诉求。",
+        "D": "正确：他希望他人效仿自己的善举。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q21": {
+      "summary": "全国各地的人纷纷寄来亲手制作的特制袋子，支持迈克帮助有需要者的行动，对应选项 D。",
+      "steps": [
+        "审题关键词：people all over the country、responding，问全国民众的回应方式。",
+        "听音定位：People from all over the country are sending special handcrafted bags。",
+        "同义替换：sending special handcrafted bags 对应 Sending him hand-made bags，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是寄手工袋子，不是传播他的事迹。",
+        "B": "无中生有：人们寄来袋子，并未给他写感谢信。",
+        "C": "偷换概念：效仿他行善是迈克的期望，不是民众做法。",
+        "D": "正确：全国各地民众寄来手工制作的特制袋子。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q22": {
+      "summary": "研究让两组大学生完成单词搜索拼图，第一组手机放在视线内，第二组手机被移出测试区，对应选项 A。",
+      "steps": [
+        "审题关键词：both groups required to do，问两组学生共同的任务。",
+        "听音定位：two groups of college students were given word search puzzles。",
+        "同义替换：were given word search puzzles 对应 solve word search puzzles，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：两组学生都要完成单词搜索拼图。",
+        "B": "无中生有：发送手机短信并非实验任务。",
+        "C": "偷换概念：研究关注手机干扰，并不测试视力。",
+        "D": "无中生有：没有要求学生安装音频设备。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q23": {
+      "summary": "第二组拼到一半时手机响起，此后多名学生难以集中注意力，变得焦虑且表现更差，对应选项 B。",
+      "steps": [
+        "审题关键词：students in the second test group、after the phone rang，问铃声后的表现。",
+        "听音定位：Many of the students in that group were unable to focus from then on。",
+        "同义替换：unable to focus 对应 could no longer concentrate on their task，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：铃声停下后他们仍无法集中注意力。",
+        "B": "正确：不少学生此后无法集中注意力完成任务。",
+        "C": "无中生有：学生并没有抓起手机回拨电话。",
+        "D": "无中生有：也没有人要求实验者挂断电话。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q24": {
+      "summary": "文章称手机使用最显著的影响是睡眠时间减少，进而导致健康变差和体重增加，对应选项 C。",
+      "steps": [
+        "审题关键词：most dramatic impact，问手机使用最严重的影响。",
+        "听音定位：Perhaps the most dramatic impact is the reduction in the amount of sleep。",
+        "同义替换：reduction in the amount of sleep 对应 A reduction in the amount of sleep，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文提到焦虑，但未称其为最显著影响。",
+        "B": "无中生有：文章没有讨论运动时间减少的问题。",
+        "C": "正确：最显著的影响是睡眠时间减少。",
+        "D": "偷换概念：成绩变差是另一后果，并非最显著影响。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q25": {
+      "summary": "讲者指出科技虽是好工具，但人们应认识到其负面扰害，否则对后代的影响会更大，对应选项 C。",
+      "steps": [
+        "审题关键词：What does the speaker suggest，问讲者的建议。",
+        "听音定位：Technology is a great tool; however, it's important to recognize its downsides。",
+        "同义替换：recognize its downsides 对应 Realize the disruptive effects，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：讲者并未建议保护年轻一代的视力。",
+        "B": "偷换概念：生产率下降是问题之一，并非建议。",
+        "C": "正确：讲者建议人们认识科技的负面扰害。",
+        "D": "偷换概念：保证睡眠只是举例，不是核心建议。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q26": {
+      "summary": "空格修饰 ups and downs，需形容词表示“正常的”；normal 意为寻常的涨跌，与上下文吻合，对应选项 I。",
+      "steps": [
+        "审题定句法：空格修饰 ups and downs，位于定冠词与名词之间，需填形容词。",
+        "上下文线索：后句以 not so much the ups, but 作对比，说明市场起伏属寻常现象。",
+        "词义匹配：normal 表示“正常的”，与投资市场正常涨跌契合，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q27": {
+      "summary": "空格位于 but 之后需副词加强语气，说话人强调正是下跌令人焦虑，definitely 意为“确实地”，对应选项 E。",
+      "steps": [
+        "审题定词性：句式为 not so much the ups, but 引出的对照结构，空格处需副词。",
+        "语义判断：说话人强调真正让人焦虑的是下跌，需要一个加强语气的副词。",
+        "词义辨析：definitely 意为“确实地”，符合强调语气，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q28": {
+      "summary": "空格修饰 percentage，需形容词；负债引发的财务压力中相当大比例的案例涉及信用卡与贷款，considerable 意为“相当大的”，对应选项 D。",
+      "steps": [
+        "审题定词性：空格位于 a 与 percentage 之间修饰名词，需填形容词。",
+        "语义线索：后文 credit cards and loans will be a central element 说明该比例不小。",
+        "词义辨析：considerable 表示“相当大的”，符合语境，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q29": {
+      "summary": "第三类为继承性财务压力，空格处需副词表推测；作者称它或许是最鲜为人知的一类，possibly 意为“可能”，对应选项 J。",
+      "steps": [
+        "审题定词性：空格夹在 the third type of stress and 与 the least known 之间，需副词。",
+        "语义判断：作者对该类压力是否最不为人知持保留态度，需表推测的副词。",
+        "词义辨析：possibly 表“可能”，与不确定语气一致，故选 J。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q30": {
+      "summary": "父母常在钱的问题上争吵，空格需与 fought 并列的过去式动词；argued 意为“争论”，贴合语境，对应选项 B。",
+      "steps": [
+        "审题定形式：空格与 fought about money 并列，需一个过去式动词。",
+        "语义线索：fought about money 提示此处谈父母因钱发生的争执。",
+        "词义匹配：argued 与 fought 语义相近，且同为过去式，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q31": {
+      "summary": "钱成了压力话题，坐下来规划成了不受欢迎的提议；空格处需名词，proposition 意为“建议、主张”，对应选项 K。",
+      "steps": [
+        "审题定词性：an unattractive 后接名词，空格需可数名词充当中心词。",
+        "语义线索：钱成为压力话题，因此坐下来规划便成了一件不受欢迎的事。",
+        "词义匹配：proposition 意为“建议、主张”，与“规划”这一提议相符，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q32": {
+      "summary": "有继承性财务焦虑的人往往沿两种模式行事；空格处需谓语动词，tend to 表示“倾向于”，对应选项 N。",
+      "steps": [
+        "审题定句法：Those suffering inherited financial anxiety 之后缺少谓语，空格需动词。",
+        "语义线索：Either 与 Alternatively 表明下文列举两种常见做法。",
+        "词义匹配：tend to 表示“往往、倾向于”，与两种模式并存相符，故选 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q33": {
+      "summary": "有人把头埋进沙里，回避查看财务报表、做预算与谈钱；空格需动词原形，avoid 意为“回避”，对应选项 C。",
+      "steps": [
+        "审题定形式：they would 之后需动词原形，且后接动名词 examining。",
+        "语义线索：put their head in the sand 比喻逃避，说明他们不愿面对财务问题。",
+        "词义匹配：avoid 后接动名词，语义与“逃避”吻合，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q34": {
+      "summary": "另一些人走向另一个极端，对一切做微观分析；空格处需名词，extreme 意为“极端”，对应选项 F。",
+      "steps": [
+        "审题定搭配：空格处与 the other 构成固定表达，需名词。",
+        "语义对照：前句讲回避，Alternatively 引出相反做法，即过度分析。",
+        "词义匹配：extreme 意为“极端”，与“另一极端”完全对应，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q35": {
+      "summary": "过度分析一切直至完全不采取行动；空格需名词与 complete 搭配，inaction 意为“不作为”，对应选项 G。",
+      "steps": [
+        "审题定词性：to the point of complete 之后需名词，complete 作定语。",
+        "语义线索：micro-analyze everything 说明他们因顾虑太多而迟迟不行动。",
+        "词义匹配：inaction 意为“不作为”，符合分析到极致却不动手的语境，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q36": {
+      "summary": "H 段把屏幕与电子设备称为又一个小偷，偷走孩子的游戏时间，并援引数据说明儿童每日看屏幕时长，对应选项 H。",
+      "steps": [
+        "审题关键词：Increased use of digital devices、steals away children's playtime。",
+        "原文定位：H 段首句 Another playtime thief: the growing proportion of kids' time spent in front of screens and digital devices。",
+        "同义替换：playtime thief 与 in front of screens and digital devices 对应题干“数字设备偷走游戏时间”，故选 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q37": {
+      "summary": "E 段指出自 2001 年教育改革以来，公立学校不断增加应试准备时间，挤占了课间休息，对应选项 E。",
+      "steps": [
+        "审题关键词：Since the beginning of this century、recess 被学术活动挤占。",
+        "原文定位：Since the adoption of sweeping education reforms in 2001, public schools have steadily increased the amount of time devoted to preparing for standardized tests。",
+        "同义替换：增加应试准备时间对应课间时间被移作学术活动，故选 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q38": {
+      "summary": "L 段称孩子或许并不排斥玩耍，但儿科医生的新处方可能遭家长怀疑，家长应欢迎这条简单可行的建议，对应选项 L。",
+      "steps": [
+        "审题关键词：kids welcome、parents may doubt its feasibility。",
+        "原文定位：Play may not be a hard sell to kids，而 the pediatricians' new prescription may meet with skepticism from parents。",
+        "同义替换：may meet with skepticism 对应 parents may doubt，故选 L。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q39": {
+      "summary": "G 段援引教育者与儿童权益倡导者的话，称幼儿游戏缺失对儿童本人以及国家和世界都是悲剧，对应选项 G。",
+      "steps": [
+        "审题关键词：some professionals、deprivation of young children's playtime、the country and the world。",
+        "原文定位：G 段称 the loss of play in early childhood 是 a tragedy, both for the children themselves and for our nation and world。",
+        "同义替换：loss of play 对应 deprivation，论及的对象从儿童本人扩及国家和世界，故选 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q40": {
+      "summary": "D 段指出父母与孩子一起游戏能筑起一道屏障，抵御贫困等各类压力带来的伤害，对应选项 D。",
+      "steps": [
+        "审题关键词：By playing with children、prevent them from being harmed by stress。",
+        "原文定位：When parents engage in play with their children, it builds a wall against the harmful effects of all kinds of stress。",
+        "同义替换：builds a wall against the harmful effects 对应 prevent them from being harmed，故选 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q41": {
+      "summary": "I 段引述儿科医生约格曼的看法，称孩子主动投入、亲身探索才学得更好，被动看屏幕则不然，对应选项 I。",
+      "steps": [
+        "审题关键词：Dr. Michael Yogman、digital devices、discourages kids from active discovery。",
+        "原文定位：I 段称 For young children, it's much too passive，并说 kids really learn better when they're actively engaged。",
+        "同义替换：too passive 与 actively engaged 的反差说明看屏幕阻碍主动探索，故选 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q42": {
+      "summary": "C 段指出家长多年忙于挑玩具、选课程，如今让孩子单纯玩耍在他们看来像是退步，而医生坚称并非如此，对应选项 C。",
+      "steps": [
+        "审题关键词：letting children simply play、sound like going backwards、parents。",
+        "原文定位：letting them simply play 被家长视为 could seem like a step backward。",
+        "同义替换：could seem like a step backward 对应 may sound like going backwards，故选 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q43": {
+      "summary": "K 段引述约格曼的话，认为家长事无巨细地安排孩子每一分钟，并不利于孩子成长，对应选项 K。",
+      "steps": [
+        "审题关键词：Dr. Michael Yogman、schedule children's time、may not be helpful。",
+        "原文定位：The notion that as parents we need to schedule every minute of their time is not doing them a great service。",
+        "同义替换：not doing them a great service 对应 may not be helpful to their growth，故选 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q44": {
+      "summary": "F 段提到洛杉矶四分之一教师表示根本没有自由游戏时间，并称三成幼儿园班级没有课间休息，对应选项 F。",
+      "steps": [
+        "审题关键词：one quarter of teachers、an American city、kindergarten、no time for playing freely。",
+        "原文定位：One in four Los Angeles teachers reported there was no time at all for free play。",
+        "同义替换：One in four 对应 one quarter，no time at all for free play 对应 had no time for playing freely，故选 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q45": {
+      "summary": "B 段引述约格曼的话，称无论粗野打闹、户外游戏还是社交或假装游戏，孩子都能从中学会即兴创造，对应选项 B。",
+      "steps": [
+        "审题关键词：no matter what kind of play、learning how to create things。",
+        "原文定位：B 段先说 Whether it's rough physical play, outdoor play or social or pretend play，再指出 kids derive important lessons from the chance to make things up as they go。",
+        "同义替换：make things up as they go 对应 learning how to create things，故选 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q46": {
+      "summary": "文章指出迎合社会对“完美”身材与外貌的期待，会带来焦虑、抑郁等身心伤害，对应选项 D。",
+      "steps": [
+        "审题关键词：adverse impact on people，问什么会给人带来负面影响。",
+        "原文定位：第二段称 Trying to live up to the images of perfect models and movie heroes has a dark side。",
+        "同义替换：live up to the images of perfect models 即迎合社会对外貌的期待，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说整容花费高昂，并非其本身造成伤害。",
+        "B": "偷换概念：原文是模仿完美模特与影星的形象，不是生活方式。",
+        "C": "与原文相反：原文说追求完美另有代价，并非不计成本即可。",
+        "D": "正确：迎合社会外貌期待会带来焦虑与抑郁等伤害。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q47": {
+      "summary": "第三段指出研究者发现体重指数与工资和收入相关，超重或肥胖者尤其女性在职场明显吃亏，对应选项 B。",
+      "steps": [
+        "审题关键词：researchers found、people's earnings，问收入与什么有关。",
+        "原文定位：Researchers have shown that body mass index is related to wages and income。",
+        "同义替换：body mass index is related to wages and income 对应薪水与体重体型相关，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说的是体重指数与收入相关，不是社会地位。",
+        "B": "正确：研究发现体重指数与工资和收入有关。",
+        "C": "偷换概念：原文说男性受影响较小，并非收入对男性不重要。",
+        "D": "无中生有：文章未讨论收入与个人贡献是否对等。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q48": {
+      "summary": "第四段提出此前无人探讨的另一个问题：个人对自身体型的认知是否影响收入等职场成功指标，对应选项 C。",
+      "steps": [
+        "审题关键词：recent study focus on，问作者新研究的焦点。",
+        "原文定位：Does a person's own perception of body image matter to earnings and other indicators of success in the workplace?",
+        "同义替换：own perception of body image matter to earnings 对应 self-perception of body image impacts one's workplace success，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：新研究并非梳理职场竞争力指标的文献。",
+        "B": "偷换概念：研究聚焦体型自我认知，不是成功所需特质。",
+        "C": "正确：研究关注体型自我认知是否影响职场成功。",
+        "D": "偷换概念：老板的认知属既有研究，新研究看自我认知。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q49": {
+      "summary": "研究发现体重认知偏差并不会损害员工的职场表现，作者称这一结果令人欣慰，对应选项 B。",
+      "steps": [
+        "审题关键词：What is the finding of the author's recent research，问研究得出的结论。",
+        "原文定位：our finding that misperceived weight does not harm workers is more heartening。",
+        "同义替换：misperceived weight does not harm workers 对应题干中员工未因体重认知偏差在职场受害，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：研究说的是认知偏差无害，不是超重本身无害。",
+        "B": "正确：体重认知偏差不会对员工职场表现造成不利影响。",
+        "C": "无中生有：文章未说自尊心能对抗职场性别不平等。",
+        "D": "偷换概念：性别处罚现象存在，但不是本研究的发现。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q50": {
+      "summary": "末段主张把体型纳入反歧视法的保护范围，并指出密歇根州已禁止体重与身高歧视，对应选项 A。",
+      "steps": [
+        "审题关键词：help improve the condition in the labor market，问作者的建议。",
+        "原文定位：changing discrimination laws to include body type as a category would also help。",
+        "同义替换：include body type 即禁止以体型为由的歧视，对应 Banning discrimination on the basis of employees' body image，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：作者主张立法禁止基于体型的歧视。",
+        "B": "偷换概念：作者谈的是体型歧视，而非扩大性别保护范围。",
+        "C": "无中生有：文章未建议帮助员工改变自身审美观。",
+        "D": "与原文相反：作者主张把体型纳入保护，不是排除在外。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q51": {
+      "summary": "作者开篇称工作与生活的平衡已死，随后解释并非劝人放弃追求，而是认为平衡这一概念从来无益，对应选项 D。",
+      "steps": [
+        "审题关键词：The work-life balance is dead，理解这句判断的真实含义。",
+        "原文定位：the concept of balance has never been helpful, because it's too limiting。",
+        "同义替换：never been helpful 对应 contributes little，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：作者明言并非让人放弃充实的生活。",
+        "B": "与原文相反：作者也说不必二选一而牺牲个人生活。",
+        "C": "偷换概念：作者承认存在工作与生活问题，只是否定平衡概念。",
+        "D": "正确：平衡概念对实现充实生活帮助甚微。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q52": {
+      "summary": "作者指出我们指称事物的方式会影响思考，并进而影响行动，因此语言的作用举足轻重，对应选项 A。",
+      "steps": [
+        "审题关键词：our use of language，问作者对语言使用的看法。",
+        "原文定位：how we refer to things matters because it affects our thinking and therefore our actions。",
+        "同义替换：affects our thinking and therefore our actions 对应 impacts how we think and behave，故选 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：语言影响我们的思考，并进而影响行动。",
+        "B": "无中生有：原文没有说语言会随时间推移而变化。",
+        "C": "偷换概念：原文强调语言塑造思维，而不只是反映交流。",
+        "D": "无中生有：文章没有讨论个人之间使用语言的差异。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q53": {
+      "summary": "作者认为理想状态下我们都从事令自己自豪、能赋予意义与目标的工作，并称工作是对社会的贡献，对应选项 C。",
+      "steps": [
+        "审题关键词：in an ideal world，问理想状态下人们如何工作。",
+        "原文定位：we're all doing work that we're proud of and that provides meaning and purpose to us。",
+        "同义替换：provides meaning and purpose 对应 meaningful work，并呼应工作是对社会的贡献，故选 C。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：原文说工作维持家庭生计，不是改善亲友生活。",
+        "B": "偷换概念：原文说工作未必每天带来喜悦，理想是有意义。",
+        "C": "正确：理想状态是从事有意义并贡献社会的工作。",
+        "D": "无中生有：文章未提及工作能否充分发挥个人才能。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q54": {
+      "summary": "作者建议把生活看作不断演变、持续变化的过程，而非一步走错就出问题的高风险事业，对应选项 B。",
+      "steps": [
+        "审题关键词：What does the author say about life，问作者对生活的界定。",
+        "原文定位：think of life as something that is ever evolving and changing。",
+        "同义替换：ever evolving and changing 即 dynamic，故选 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文并没有说生活是循环往复的。",
+        "B": "正确：作者认为生活不断演变，是动态变化的过程。",
+        "C": "偷换概念：fulfilling 是作者用于工作与生活的目标词。",
+        "D": "与原文相反：作者反对把生活视为高风险事业。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    },
+    "q55": {
+      "summary": "作者呼吁告别“工作与生活平衡”的说法，转而追求工作与生活的充实，少些平衡、多些生活，对应选项 D。",
+      "steps": [
+        "审题关键词：What does the author advise us to do，问作者的倡议。",
+        "原文定位：think bigger and better about work-life fulfillment to do a little less balancing and a lot more living。",
+        "同义替换：work-life fulfillment 对应 a more fulfilling life，故选 D。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：作者没有建议把生活尽量简化。",
+        "B": "偷换概念：作者主张不再谈平衡，而非用更简单的说法谈。",
+        "C": "与原文相反：作者反对继续围绕平衡做调整。",
+        "D": "正确：作者建议追求更有意义、更充实的生活。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-07"
+    }
+  }
+}
