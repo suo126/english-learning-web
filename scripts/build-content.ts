@@ -14,9 +14,11 @@ import type {
   ClientTranslationSection,
   ClientWritingSection,
   MissingPaperPart,
+  PaperAudioStatus,
   PaperCompleteness,
   PaperManifestEntry,
   PapersManifest,
+  PaperUnitSummary,
 } from "../src/lib/papers/types";
 import {
   PaperSchema,
@@ -191,6 +193,9 @@ function computeCompletenessAndAudio(
   completeness: PaperCompleteness;
   missingParts: MissingPaperPart[];
   audio: PaperManifestEntry["audio"];
+  audioStatus: PaperAudioStatus;
+  hasAudio: boolean;
+  missingAudioUnits: number;
 } {
   const listeningUnits = paper.parts.listening?.units ?? [];
   const readingUnits = paper.parts.reading?.units ?? [];
@@ -227,6 +232,26 @@ function computeCompletenessAndAudio(
     completeness = "full";
   }
 
+  let audioStatus: PaperAudioStatus;
+  let hasAudio = false;
+  let missingAudioUnits = 0;
+
+  if (listeningUnits.length === 0) {
+    audioStatus = "reading_only";
+  } else if (resolvedAudio.status === "disabled") {
+    audioStatus = "disabled";
+  } else if (mountedUnits === 0) {
+    audioStatus = "missing";
+    missingAudioUnits = listeningUnits.length;
+  } else if (mountedUnits < listeningUnits.length) {
+    audioStatus = "partial";
+    hasAudio = true;
+    missingAudioUnits = listeningUnits.length - mountedUnits;
+  } else {
+    audioStatus = "complete";
+    hasAudio = true;
+  }
+
   return {
     completeness,
     missingParts,
@@ -242,7 +267,66 @@ function computeCompletenessAndAudio(
             url: resolvedAudio.audioUrl,
             durationSec: resolvedAudio.durationSec,
           },
+    audioStatus,
+    hasAudio,
+    missingAudioUnits,
   };
+}
+
+function buildUnitsSummary(paper: Paper): PaperUnitSummary[] {
+  const units: PaperUnitSummary[] = [];
+
+  if (paper.parts.writing) {
+    units.push({
+      part: "writing",
+      unitId: paper.parts.writing.id,
+      label: paper.parts.writing.topicType
+        ? `Part I · 写作（${paper.parts.writing.topicType}）`
+        : "Part I · 写作",
+      questionCount: 1,
+    });
+  }
+
+  for (const u of paper.parts.listening?.units ?? []) {
+    units.push({
+      part: "listening",
+      unitId: u.id,
+      label: u.sectionLabel,
+      questionCount: u.questions.length,
+    });
+  }
+
+  for (const u of paper.parts.reading?.units ?? []) {
+    const isGenericTitle =
+      !u.title ||
+      u.title === "Banked Cloze" ||
+      /^Careful Reading(?:\s*[·•-]\s*Passage\s+(?:One|Two|\d+))?$/i.test(
+        u.title.trim()
+      ) ||
+      u.sectionLabel.includes(u.title);
+    const label = isGenericTitle
+      ? u.sectionLabel
+      : `${u.sectionLabel} · ${u.title}`;
+    units.push({
+      part: "reading",
+      unitId: u.id,
+      label,
+      questionCount: u.questions.length,
+    });
+  }
+
+  if (paper.parts.translation) {
+    units.push({
+      part: "translation",
+      unitId: paper.parts.translation.id,
+      label: paper.parts.translation.topicTag
+        ? `Part IV · 翻译（${paper.parts.translation.topicTag}）`
+        : "Part IV · 翻译",
+      questionCount: 1,
+    });
+  }
+
+  return units;
 }
 
 function main() {
@@ -311,9 +395,15 @@ function main() {
       0
     );
 
-    const { completeness, missingParts, audio } = computeCompletenessAndAudio(
-      paper
-    );
+    const {
+      completeness,
+      missingParts,
+      audio,
+      audioStatus,
+      hasAudio,
+      missingAudioUnits,
+    } = computeCompletenessAndAudio(paper);
+    const unitsSummary = buildUnitsSummary(paper);
 
     const manifestEntry: PaperManifestEntry = {
       id: paper.id,
@@ -337,6 +427,10 @@ function main() {
       completeness,
       missingParts,
       audio,
+      audioStatus,
+      hasAudio,
+      missingAudioUnits,
+      unitsSummary,
       contentHash,
       hasReviews,
       published,

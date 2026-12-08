@@ -25,16 +25,21 @@ interface HomeOverviewPayload {
 
 export function HomeOverview({ paperCount }: { paperCount: number }) {
   const [overview, setOverview] = useState<HomeOverviewPayload | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const loadOverview = useCallback(() => {
     let alive = true;
+    setLoading(true);
     fetch("/api/me/overview", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: HomeOverviewPayload | null) => {
         if (alive && data?.stats) setOverview(data);
       })
       .catch(() => {
-        // personal numbers stay at their placeholder when the API is unreachable
+        // personal numbers fall back to placeholder when the API is unreachable
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
       });
     return () => {
       alive = false;
@@ -72,18 +77,32 @@ export function HomeOverview({ paperCount }: { paperCount: number }) {
           href="/review"
           className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-4 py-3 text-center transition hover:border-[var(--accent)]/40"
         >
-          <div className="text-xl font-bold text-[var(--wrong)]">
-            {unresolvedWrongs ?? "—"}
-          </div>
+          {loading ? (
+            <div
+              className="mx-auto my-1 h-5 w-10 animate-pulse rounded-md bg-[var(--paper-subtle)]"
+              aria-label="加载待攻克错题数"
+            />
+          ) : (
+            <div className="text-xl font-bold text-[var(--wrong)]">
+              {unresolvedWrongs ?? "—"}
+            </div>
+          )}
           <div className="text-xs text-[var(--ink-muted)]">待攻克错题</div>
         </Link>
         <Link
           href="/review?tab=vocab"
           className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-4 py-3 text-center transition hover:border-[var(--accent)]/40"
         >
-          <div className="text-xl font-bold text-[var(--accent)]">
-            {learningVocab ?? "—"}
-          </div>
+          {loading ? (
+            <div
+              className="mx-auto my-1 h-5 w-10 animate-pulse rounded-md bg-[var(--paper-subtle)]"
+              aria-label="加载复习中生词数"
+            />
+          ) : (
+            <div className="text-xl font-bold text-[var(--accent)]">
+              {learningVocab ?? "—"}
+            </div>
+          )}
           <div className="text-xs text-[var(--ink-muted)]">复习中生词</div>
         </Link>
       </div>

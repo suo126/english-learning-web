@@ -13,18 +13,23 @@ import {
   ArrowRight,
   BookOpen,
   ChevronDown,
+  Clock,
   FileCheck2,
   Headphones,
   History,
   Languages,
+  ListTree,
   PenTool,
   Search,
+  VolumeX,
   X,
 } from "lucide-react";
 import type {
   MissingPaperPart,
+  PaperAudioStatus,
   PaperCompleteness,
   PaperManifestEntry,
+  PaperUnitSummary,
 } from "@/lib/papers/types";
 import {
   buildResumeHref,
@@ -41,9 +46,24 @@ interface PaperProgressMeta {
   unresolvedWrongs: number;
 }
 
+interface PaperAudioMeta {
+  audioStatus: PaperAudioStatus;
+  hasAudio: boolean;
+  missingAudioUnits: number;
+}
+
+interface LocalDraftMeta {
+  answeredCount: number;
+  hasSubjectiveDraft: boolean;
+  hasMatchingHash: boolean;
+}
+
 interface PaperStatsResponse {
   papers: Array<{
     id: string;
+    hasAudio?: boolean;
+    audioStatus?: PaperAudioStatus;
+    missingAudioUnits?: number;
     stats: {
       attemptCount: number;
       bestScore: number | null;
@@ -55,6 +75,15 @@ interface PaperStatsResponse {
       } | null;
     };
   }>;
+}
+
+interface OverviewContinueResponse {
+  continue?: {
+    paperId: string;
+    scope: string;
+    mode: string;
+    updatedAt: string;
+  } | null;
 }
 
 interface PaperLibraryClientProps {
@@ -83,7 +112,7 @@ const COMPLETENESS_BADGE: Record<
     hint: "听力、阅读、写作、翻译齐全",
   },
   no_audio: {
-    text: "无音频",
+    text: "缺音频",
     cls: "bg-amber-50 text-amber-800 border-amber-200",
     hint: "本卷暂无音频，可做阅读/写作/翻译",
   },
@@ -98,14 +127,45 @@ const COMPLETENESS_BADGE: Record<
     hint: "本卷无听力，只能测阅读（约 40 分钟）",
   },
   no_writing: {
-    text: "缺写作/翻译",
+    text: "缺写译卷",
     cls: "bg-violet-50 text-violet-700 border-violet-200",
-    hint: "部分主观题暂缺",
+    hint: "包含听力与阅读，缺写作/翻译",
   },
   skeleton: {
     text: "内容待补",
     cls: "bg-rose-50 text-rose-700 border-rose-200",
     hint: "本卷内容尚不完整",
+  },
+};
+
+const AUDIO_STATUS_BADGE: Record<
+  PaperAudioStatus,
+  { text: string; cls: string; hasSound: boolean }
+> = {
+  complete: {
+    text: "全卷可听",
+    cls: "border-teal-200 bg-teal-50 text-teal-800",
+    hasSound: true,
+  },
+  partial: {
+    text: "部分篇缺",
+    cls: "border-amber-200 bg-amber-50 text-amber-800",
+    hasSound: true,
+  },
+  reading_only: {
+    text: "无听力",
+    cls: "border-slate-200 bg-slate-50 text-slate-600",
+    hasSound: false,
+  },
+  missing: {
+    text: "无听力",
+    cls: "border-amber-200 bg-amber-50 text-amber-800",
+    hasSound: false,
+  },
+  disabled: {
+    text: "音频关闭",
+    cls: "border-slate-200 bg-slate-50 text-slate-600",
+    hasSound: false,
   },
 };
 
@@ -119,39 +179,217 @@ const MISSING_PART_LABEL: Record<MissingPaperPart, string> = {
 const INITIAL_VISIBLE_COUNT = 12;
 const LIBRARY_STATE_KEY = "cet4-library-state";
 
-type LibraryFilter =
+type PaperCategoryFilter =
   | "all"
   | "full"
-  | "with_audio"
+  | "missing_subjective"
   | "reading_only"
-  | "incomplete"
-  | "practiced";
+  | "other_incomplete";
+
+type AudioFilter = "all" | "with_audio" | "no_audio";
+type ProgressFilter = "all" | "unstarted" | "in_progress" | "completed";
+type PaperProgressState = "unstarted" | "in_progress" | "completed";
 
 interface LibraryState {
   query: string;
   selectedYear: string;
-  selectedType: LibraryFilter;
+  selectedType: PaperCategoryFilter | string;
+  selectedAudio?: AudioFilter;
+  selectedStatus?: ProgressFilter;
   showAll: boolean;
   scrollY: number;
 }
 
-function isLibraryFilter(value: unknown): value is LibraryFilter {
+function isCategoryFilter(value: unknown): value is PaperCategoryFilter {
   return (
     value === "all" ||
     value === "full" ||
-    value === "with_audio" ||
+    value === "missing_subjective" ||
     value === "reading_only" ||
-    value === "incomplete" ||
-    value === "practiced"
+    value === "other_incomplete"
   );
+}
+
+function isAudioFilter(value: unknown): value is AudioFilter {
+  return value === "all" || value === "with_audio" || value === "no_audio";
+}
+
+function isProgressFilter(value: unknown): value is ProgressFilter {
+  return (
+    value === "all" ||
+    value === "unstarted" ||
+    value === "in_progress" ||
+    value === "completed"
+  );
+}
+
+function getPaperCategory(
+  p: PaperManifestEntry
+): Exclude<PaperCategoryFilter, "all"> {
+  if (p.completeness === "full") return "full";
+  if (p.counts.listeningUnits === 0 || p.completeness === "reading_only") {
+    return "reading_only";
+  }
+  if (p.completeness === "no_writing") return "missing_subjective";
+  return "other_incomplete";
+}
+
+function getEffectiveAudioStatus(
+  paper: PaperManifestEntry,
+  audioByPaper: Record<string, PaperAudioMeta>
+): PaperAudioStatus {
+  const dynamicStatus = audioByPaper[paper.id]?.audioStatus;
+  if (dynamicStatus) return dynamicStatus;
+  if (paper.audioStatus) return paper.audioStatus;
+  if (paper.counts.listeningUnits === 0) return "reading_only";
+  if (paper.audio.status === "disabled") return "disabled";
+  if (paper.completeness === "partial_audio") return "partial";
+  if (paper.audio.status === "ok") return "complete";
+  return "missing";
+}
+
+function computeRealMaxScore(paper: PaperManifestEntry): {
+  maxScore: number;
+  badgeText: string;
+} {
+  const hasWriting = paper.counts.writing > 0;
+  const hasListening = paper.counts.listeningUnits > 0;
+  const hasReading = paper.counts.readingUnits > 0;
+  const hasTranslation = paper.counts.translation > 0;
+
+  const total =
+    (hasWriting ? 106.5 : 0) +
+    (hasListening ? 248.5 : 0) +
+    (hasReading ? 248.5 : 0) +
+    (hasTranslation ? 106.5 : 0);
+
+  const scoreStr = Number.isInteger(total) ? String(total) : total.toFixed(1);
+
+  if (hasWriting && hasListening && hasReading && hasTranslation) {
+    return { maxScore: total, badgeText: "满分 710" };
+  }
+  if (!hasListening && !hasWriting && !hasTranslation && hasReading) {
+    return { maxScore: total, badgeText: `满分 ${scoreStr}（仅阅读）` };
+  }
+  const missingNames: string[] = [];
+  if (!hasListening) missingNames.push("无听力");
+  if (!hasWriting && !hasTranslation) {
+    missingNames.push("缺写译");
+  } else {
+    if (!hasWriting) missingNames.push("缺写作");
+    if (!hasTranslation) missingNames.push("缺翻译");
+  }
+  if (!hasReading) missingNames.push("缺阅读");
+
+  return {
+    maxScore: total,
+    badgeText:
+      missingNames.length > 0
+        ? `满分 ${scoreStr}（${missingNames.join("·")}）`
+        : `满分 ${scoreStr}`,
+  };
+}
+
+function scanLocalDrafts(
+  papers: PaperManifestEntry[]
+): Record<string, LocalDraftMeta> {
+  if (typeof window === "undefined") return {};
+  const byId = new Map<string, PaperManifestEntry>();
+  for (const p of papers) {
+    byId.set(p.id, p);
+  }
+
+  const drafts: Record<string, LocalDraftMeta> = {};
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith("cet4-draft:")) continue;
+      const parts = key.split(":");
+      if (parts.length < 2) continue;
+
+      let matchedPaper: PaperManifestEntry | undefined;
+      let hasMatchingHash = false;
+
+      const tail = parts[parts.length - 1];
+      const prev = parts.length >= 3 ? parts[parts.length - 2] : "";
+      if (byId.has(tail)) {
+        matchedPaper = byId.get(tail);
+      } else if (prev && byId.has(prev)) {
+        const candidate = byId.get(prev)!;
+        if (tail === candidate.contentHash) {
+          matchedPaper = candidate;
+          hasMatchingHash = true;
+        }
+      }
+
+      if (!matchedPaper) continue;
+
+      const raw = window.localStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw) as {
+          answers?: Record<string, unknown>;
+          writingText?: unknown;
+          translationText?: unknown;
+        };
+        const answeredCount =
+          parsed.answers && typeof parsed.answers === "object"
+            ? Object.values(parsed.answers).filter(
+                (v) => typeof v === "string" && v.trim().length > 0
+              ).length
+            : 0;
+        const hasSubjectiveDraft =
+          (typeof parsed.writingText === "string" &&
+            parsed.writingText.trim().length > 0) ||
+          (typeof parsed.translationText === "string" &&
+            parsed.translationText.trim().length > 0);
+
+        if (answeredCount === 0 && !hasSubjectiveDraft) continue;
+
+        const existing = drafts[matchedPaper.id];
+        if (
+          !existing ||
+          (hasMatchingHash && !existing.hasMatchingHash) ||
+          (hasMatchingHash === existing.hasMatchingHash &&
+            answeredCount > existing.answeredCount)
+        ) {
+          drafts[matchedPaper.id] = {
+            answeredCount,
+            hasSubjectiveDraft,
+            hasMatchingHash,
+          };
+        }
+      } catch {
+        // ignore malformed draft JSON
+      }
+    }
+  } catch {
+    // ignore inaccessible localStorage
+  }
+  return drafts;
+}
+
+function getPaperProgressState(
+  prog: PaperProgressMeta | undefined,
+  draft: LocalDraftMeta | undefined
+): PaperProgressState {
+  if (prog && prog.attemptCount > 0) return "completed";
+  if (draft && (draft.answeredCount > 0 || draft.hasSubjectiveDraft)) {
+    return "in_progress";
+  }
+  return "unstarted";
 }
 
 function filterPapers(
   papers: PaperManifestEntry[],
   progressByPaper: Record<string, PaperProgressMeta>,
+  draftByPaper: Record<string, LocalDraftMeta>,
+  audioByPaper: Record<string, PaperAudioMeta>,
   query: string,
   selectedYear: string,
-  selectedType: LibraryFilter
+  selectedType: PaperCategoryFilter,
+  selectedAudio: AudioFilter,
+  selectedStatus: ProgressFilter
 ): PaperManifestEntry[] {
   const q = query.trim().toLowerCase();
   return papers.filter((p) => {
@@ -163,19 +401,24 @@ function filterPapers(
       }
     }
 
-    if (selectedType === "full" && p.completeness !== "full") return false;
-    if (selectedType === "with_audio" && p.audio.status !== "ok") return false;
-    if (selectedType === "reading_only" && p.counts.listeningQuestions > 0) {
+    if (selectedType !== "all" && getPaperCategory(p) !== selectedType) {
       return false;
     }
-    if (selectedType === "incomplete" && p.completeness === "full") {
-      return false;
+
+    if (selectedAudio !== "all") {
+      const audioStatus = getEffectiveAudioStatus(p, audioByPaper);
+      const isPlayable =
+        audioStatus === "complete" || audioStatus === "partial";
+      if (selectedAudio === "with_audio" && !isPlayable) return false;
+      if (selectedAudio === "no_audio" && isPlayable) return false;
     }
-    if (
-      selectedType === "practiced" &&
-      (progressByPaper[p.id]?.attemptCount ?? 0) === 0
-    ) {
-      return false;
+
+    if (selectedStatus !== "all") {
+      const state = getPaperProgressState(
+        progressByPaper[p.id],
+        draftByPaper[p.id]
+      );
+      if (state !== selectedStatus) return false;
     }
 
     if (q) {
@@ -196,18 +439,58 @@ function filterPapers(
   });
 }
 
+function groupUnitsByPart(units: PaperUnitSummary[]): Array<{
+  key: string;
+  title: string;
+  items: PaperUnitSummary[];
+}> {
+  const listening = units.filter((u) => u.part === "listening");
+  const reading = units.filter((u) => u.part === "reading");
+  const subjective = units.filter(
+    (u) => u.part === "writing" || u.part === "translation"
+  );
+  const groups: Array<{ key: string; title: string; items: PaperUnitSummary[] }> =
+    [];
+  if (reading.length > 0) {
+    groups.push({ key: "reading", title: "阅读理解", items: reading });
+  }
+  if (listening.length > 0) {
+    groups.push({ key: "listening", title: "听力理解", items: listening });
+  }
+  if (subjective.length > 0) {
+    groups.push({ key: "subjective", title: "写作与翻译", items: subjective });
+  }
+  return groups;
+}
+
 export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const [query, setQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("all");
-  const [selectedType, setSelectedType] = useState<LibraryFilter>("all");
+  const [selectedType, setSelectedType] =
+    useState<PaperCategoryFilter>("all");
+  const [selectedAudio, setSelectedAudio] = useState<AudioFilter>("all");
+  const [selectedStatus, setSelectedStatus] = useState<ProgressFilter>("all");
   const [showAll, setShowAll] = useState(false);
   const [lastPosition, setLastPosition] =
     useState<LastPracticePosition | null>(null);
+  const [overviewContinuePaperId, setOverviewContinuePaperId] = useState<
+    string | null
+  >(null);
   const [restored, setRestored] = useState(false);
   const [progressByPaper, setProgressByPaper] = useState<
     Record<string, PaperProgressMeta>
   >({});
+  const [audioByPaper, setAudioByPaper] = useState<
+    Record<string, PaperAudioMeta>
+  >({});
+  const [draftByPaper, setDraftByPaper] = useState<
+    Record<string, LocalDraftMeta>
+  >({});
+  const [statusLoading, setStatusLoading] = useState(true);
   const [totalAttempts, setTotalAttempts] = useState<number | null>(null);
+  const [openUnitDrawerIds, setOpenUnitDrawerIds] = useState<
+    Record<string, boolean>
+  >({});
 
   const restoredRef = useRef(false);
   const restorePendingRef = useRef(false);
@@ -217,9 +500,18 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     query,
     selectedYear,
     selectedType,
+    selectedAudio,
+    selectedStatus,
     showAll,
   });
-  stateRef.current = { query, selectedYear, selectedType, showAll };
+  stateRef.current = {
+    query,
+    selectedYear,
+    selectedType,
+    selectedAudio,
+    selectedStatus,
+    showAll,
+  };
 
   const persistLibraryState = useCallback(() => {
     if (!restoredRef.current) return;
@@ -231,6 +523,8 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           query: state.query,
           selectedYear: state.selectedYear,
           selectedType: state.selectedType,
+          selectedAudio: state.selectedAudio,
+          selectedStatus: state.selectedStatus,
           showAll: state.showAll,
           scrollY: scrollYRef.current,
         } satisfies LibraryState)
@@ -255,8 +549,20 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       if (typeof saved.selectedYear === "string") {
         setSelectedYear(saved.selectedYear);
       }
-      if (isLibraryFilter(saved.selectedType)) {
+      if (isCategoryFilter(saved.selectedType)) {
         setSelectedType(saved.selectedType);
+      } else if (saved.selectedType === "with_audio") {
+        setSelectedAudio("with_audio");
+      } else if (saved.selectedType === "practiced") {
+        setSelectedStatus("completed");
+      } else if (saved.selectedType === "incomplete") {
+        setSelectedType("missing_subjective");
+      }
+      if (isAudioFilter(saved.selectedAudio)) {
+        setSelectedAudio(saved.selectedAudio);
+      }
+      if (isProgressFilter(saved.selectedStatus)) {
+        setSelectedStatus(saved.selectedStatus);
       }
       if (typeof saved.scrollY === "number" && saved.scrollY >= 0) {
         restoredScrollYRef.current = saved.scrollY;
@@ -270,6 +576,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       const index = papers.findIndex((p) => p.id === position.paperId);
       if (index >= INITIAL_VISIBLE_COUNT) setShowAll(true);
     }
+    setDraftByPaper(scanLocalDrafts(papers));
 
     restoredRef.current = true;
     restorePendingRef.current = true;
@@ -323,6 +630,8 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     query,
     selectedYear,
     selectedType,
+    selectedAudio,
+    selectedStatus,
     showAll,
     persistLibraryState,
   ]);
@@ -337,39 +646,85 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     };
   }, [persistLibraryState]);
 
-  // Personal progress lives behind the guest cookie, so it is fetched after the
-  // static page paints instead of being read from the database during render.
-  useEffect(() => {
+  const fetchProgressAndAudio = useCallback(() => {
     let alive = true;
-    fetch("/api/papers", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: PaperStatsResponse | null) => {
-        if (!alive || !data?.papers) return;
-        const next: Record<string, PaperProgressMeta> = {};
-        let attempts = 0;
-        for (const item of data.papers) {
-          attempts += item.stats.attemptCount;
-          if (item.stats.attemptCount > 0 || item.stats.unresolvedWrong > 0) {
-            next[item.id] = {
-              attemptCount: item.stats.attemptCount,
-              latestCorrect: item.stats.latestAttempt?.objectiveCorrect ?? 0,
-              latestTotal: item.stats.latestAttempt?.objectiveTotal ?? 0,
-              latestEstimatedScore:
-                item.stats.latestAttempt?.estimatedScore ?? null,
-              unresolvedWrongs: item.stats.unresolvedWrong,
-            };
+    setStatusLoading(true);
+    setDraftByPaper(scanLocalDrafts(papers));
+    setLastPosition(readLastPracticePosition());
+
+    Promise.all([
+      fetch("/api/papers", { cache: "no-store" })
+        .then((res) => (res.ok ? (res.json() as Promise<PaperStatsResponse>) : null))
+        .catch(() => null),
+      fetch("/api/me/overview", { cache: "no-store" })
+        .then((res) =>
+          res.ok ? (res.json() as Promise<OverviewContinueResponse>) : null
+        )
+        .catch(() => null),
+    ])
+      .then(([papersData, overviewData]) => {
+        if (!alive) return;
+        if (papersData?.papers) {
+          const nextProgress: Record<string, PaperProgressMeta> = {};
+          const nextAudio: Record<string, PaperAudioMeta> = {};
+          let attempts = 0;
+          for (const item of papersData.papers) {
+            attempts += item.stats.attemptCount;
+            if (
+              item.stats.attemptCount > 0 ||
+              item.stats.unresolvedWrong > 0
+            ) {
+              nextProgress[item.id] = {
+                attemptCount: item.stats.attemptCount,
+                latestCorrect: item.stats.latestAttempt?.objectiveCorrect ?? 0,
+                latestTotal: item.stats.latestAttempt?.objectiveTotal ?? 0,
+                latestEstimatedScore:
+                  item.stats.latestAttempt?.estimatedScore ?? null,
+                unresolvedWrongs: item.stats.unresolvedWrong,
+              };
+            }
+            if (item.audioStatus) {
+              nextAudio[item.id] = {
+                audioStatus: item.audioStatus,
+                hasAudio: Boolean(item.hasAudio),
+                missingAudioUnits: item.missingAudioUnits ?? 0,
+              };
+            }
           }
+          setProgressByPaper(nextProgress);
+          setAudioByPaper(nextAudio);
+          setTotalAttempts(attempts);
         }
-        setProgressByPaper(next);
-        setTotalAttempts(attempts);
+        setOverviewContinuePaperId(overviewData?.continue?.paperId ?? null);
       })
-      .catch(() => {
-        // progress badges stay empty when the API is unreachable
+      .finally(() => {
+        if (alive) setStatusLoading(false);
       });
+
     return () => {
       alive = false;
     };
-  }, []);
+  }, [papers]);
+
+  useEffect(() => {
+    const cancel = fetchProgressAndAudio();
+    const onAuthChanged = () => {
+      fetchProgressAndAudio();
+    };
+    const onStorageOrFocus = () => {
+      setDraftByPaper(scanLocalDrafts(papers));
+      setLastPosition(readLastPracticePosition());
+    };
+    window.addEventListener("cet4-auth-changed", onAuthChanged);
+    window.addEventListener("focus", onStorageOrFocus);
+    window.addEventListener("storage", onStorageOrFocus);
+    return () => {
+      cancel();
+      window.removeEventListener("cet4-auth-changed", onAuthChanged);
+      window.removeEventListener("focus", onStorageOrFocus);
+      window.removeEventListener("storage", onStorageOrFocus);
+    };
+  }, [fetchProgressAndAudio, papers]);
 
   const availableYears = useMemo(() => {
     const years = Array.from(
@@ -382,31 +737,65 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
   const counts = useMemo(() => {
     let full = 0;
-    let withAudio = 0;
+    let missingSubjective = 0;
     let readingOnly = 0;
-    let incomplete = 0;
-    let practiced = 0;
-    for (const p of papers) {
-      if (p.completeness === "full") full += 1;
-      if (p.audio.status === "ok") withAudio += 1;
-      if (p.counts.listeningQuestions === 0) readingOnly += 1;
-      if (p.completeness !== "full") incomplete += 1;
-      if ((progressByPaper[p.id]?.attemptCount ?? 0) > 0) practiced += 1;
-    }
-    return { full, withAudio, readingOnly, incomplete, practiced };
-  }, [papers, progressByPaper]);
+    let otherIncomplete = 0;
+    let withAudio = 0;
+    let noAudio = 0;
+    let unstarted = 0;
+    let inProgress = 0;
+    let completed = 0;
 
+    for (const p of papers) {
+      const cat = getPaperCategory(p);
+      if (cat === "full") full += 1;
+      else if (cat === "missing_subjective") missingSubjective += 1;
+      else if (cat === "reading_only") readingOnly += 1;
+      else otherIncomplete += 1;
+
+      const audioStatus = getEffectiveAudioStatus(p, audioByPaper);
+      if (audioStatus === "complete" || audioStatus === "partial") {
+        withAudio += 1;
+      } else {
+        noAudio += 1;
+      }
+
+      const state = getPaperProgressState(
+        progressByPaper[p.id],
+        draftByPaper[p.id]
+      );
+      if (state === "completed") completed += 1;
+      else if (state === "in_progress") inProgress += 1;
+      else unstarted += 1;
+    }
+
+    return {
+      full,
+      missingSubjective,
+      readingOnly,
+      otherIncomplete,
+      withAudio,
+      noAudio,
+      unstarted,
+      inProgress,
+      completed,
+    };
+  }, [papers, audioByPaper, progressByPaper, draftByPaper]);
+
+  const resumePaperId = lastPosition?.paperId ?? overviewContinuePaperId;
   const lastPaper = useMemo(
     () =>
-      lastPosition
-        ? papers.find((p) => p.id === lastPosition.paperId) ?? null
+      resumePaperId
+        ? papers.find((p) => p.id === resumePaperId) ?? null
         : null,
-    [lastPosition, papers]
+    [resumePaperId, papers]
   );
   const lastPositionHref =
-    lastPaper && lastPosition
+    lastPaper && lastPosition?.paperId === lastPaper.id
       ? buildResumeHref(lastPaper.id, lastPosition)
-      : null;
+      : lastPaper
+        ? `/practice/${lastPaper.id}`
+        : null;
   const lastQuestionLabel = getQuestionNumberLabel(
     lastPosition?.questionId ?? null
   );
@@ -416,20 +805,46 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       filterPapers(
         papers,
         progressByPaper,
+        draftByPaper,
+        audioByPaper,
         query,
         selectedYear,
-        selectedType
+        selectedType,
+        selectedAudio,
+        selectedStatus
       ),
-    [papers, progressByPaper, query, selectedYear, selectedType]
+    [
+      papers,
+      progressByPaper,
+      draftByPaper,
+      audioByPaper,
+      query,
+      selectedYear,
+      selectedType,
+      selectedAudio,
+      selectedStatus,
+    ]
   );
 
   const isFiltering =
-    query.trim().length > 0 || selectedYear !== "all" || selectedType !== "all";
+    query.trim().length > 0 ||
+    selectedYear !== "all" ||
+    selectedType !== "all" ||
+    selectedAudio !== "all" ||
+    selectedStatus !== "all";
   const visiblePapers =
     isFiltering || showAll
       ? filteredPapers
       : filteredPapers.slice(0, INITIAL_VISIBLE_COUNT);
   const hiddenCount = filteredPapers.length - visiblePapers.length;
+
+  const resetAllFilters = () => {
+    setQuery("");
+    setSelectedYear("all");
+    setSelectedType("all");
+    setSelectedAudio("all");
+    setSelectedStatus("all");
+  };
 
   return (
     <section className="space-y-4">
@@ -486,8 +901,17 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 </button>
               )}
             </div>
-            <span className="hidden text-xs text-[var(--ink-muted)] md:inline">
-              {totalAttempts === null ? "累计提交 —" : `累计提交 ${totalAttempts} 次`}
+            <span className="hidden text-xs text-[var(--ink-muted)] md:inline-flex md:items-center">
+              {statusLoading ? (
+                <span
+                  className="inline-block h-4 w-24 animate-pulse rounded bg-[var(--paper-subtle)]"
+                  aria-label="加载累计提交次数"
+                />
+              ) : totalAttempts === null ? (
+                "累计提交 —"
+              ) : (
+                `累计提交 ${totalAttempts} 次`
+              )}
             </span>
           </div>
         </div>
@@ -524,22 +948,31 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           ))}
         </div>
 
-        {/* Type / Completeness / Progress Filter Pills */}
+        {/* Mutually Exclusive Type Filter Pills */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
-            类型：
+            卷型：
           </span>
           {(
             [
               { id: "all", label: `全部 (${papers.length})` },
               { id: "full", label: `完整卷 (${counts.full})` },
-              { id: "with_audio", label: `有音频 (${counts.withAudio})` },
+              {
+                id: "missing_subjective",
+                label: `缺写译卷 (${counts.missingSubjective})`,
+              },
               {
                 id: "reading_only",
                 label: `仅阅读 30 题 (${counts.readingOnly})`,
               },
-              { id: "incomplete", label: `内容待补 (${counts.incomplete})` },
-              { id: "practiced", label: `已刷过 (${counts.practiced})` },
+              ...(counts.otherIncomplete > 0
+                ? [
+                    {
+                      id: "other_incomplete" as const,
+                      label: `其他待补 (${counts.otherIncomplete})`,
+                    },
+                  ]
+                : []),
             ] as const
           ).map((item) => (
             <button
@@ -556,6 +989,62 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
             </button>
           ))}
         </div>
+
+        {/* Audio & Progress Status Filters */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              音频：
+            </span>
+            {(
+              [
+                { id: "all", label: "全部" },
+                { id: "with_audio", label: `有音频 (${counts.withAudio})` },
+                { id: "no_audio", label: `无听力 (${counts.noAudio})` },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedAudio(item.id)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  selectedAudio === item.id
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              状态：
+            </span>
+            {(
+              [
+                { id: "all", label: "全部" },
+                { id: "unstarted", label: `未做 (${counts.unstarted})` },
+                { id: "in_progress", label: `进行中 (${counts.inProgress})` },
+                { id: "completed", label: `已完成 (${counts.completed})` },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedStatus(item.id)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  selectedStatus === item.id
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Paper Cards Grid */}
@@ -565,11 +1054,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           {isFiltering && (
             <button
               type="button"
-              onClick={() => {
-                setQuery("");
-                setSelectedYear("all");
-                setSelectedType("all");
-              }}
+              onClick={resetAllFilters}
               className="ml-2 font-medium text-[var(--accent)] underline"
             >
               重置筛选条件
@@ -581,11 +1066,21 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           <div className="grid gap-5 md:grid-cols-2">
             {visiblePapers.map((paper) => {
               const prog = progressByPaper[paper.id];
+              const draft = draftByPaper[paper.id];
+              const progressState = getPaperProgressState(prog, draft);
               const diff =
                 DIFFICULTY_LABEL[paper.difficulty] ?? DIFFICULTY_LABEL.medium;
               const badge =
                 COMPLETENESS_BADGE[paper.completeness] ??
                 COMPLETENESS_BADGE.skeleton;
+              const effectiveAudioStatus = getEffectiveAudioStatus(
+                paper,
+                audioByPaper
+              );
+              const audioBadge =
+                AUDIO_STATUS_BADGE[effectiveAudioStatus] ??
+                AUDIO_STATUS_BADGE.missing;
+              const scoreMeta = computeRealMaxScore(paper);
               const isSample = paper.id === "sample-cet4";
               const isLastPositionPaper =
                 lastPosition?.paperId === paper.id;
@@ -593,6 +1088,11 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 paper.id,
                 isLastPositionPaper ? lastPosition : null
               );
+              const unitsSummary = paper.unitsSummary ?? [];
+              const unitDrawerOpen = Boolean(openUnitDrawerIds[paper.id]);
+              const unitGroups = unitDrawerOpen
+                ? groupUnitsByPart(unitsSummary)
+                : [];
 
               return (
                 <article
@@ -622,11 +1122,26 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                           {isSample ? "演示卷" : paper.examType}
                         </span>
                         <span className="text-xs font-medium text-[var(--ink-muted)]">
-                          {paper.year} 年 {paper.month} 月 · 第 {paper.setNumber}{" "}
-                          套
+                          {paper.year} 年 {paper.month} 月 · 第{" "}
+                          {paper.setNumber} 套
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${audioBadge.cls}`}
+                          title={
+                            effectiveAudioStatus === "partial"
+                              ? `部分听力篇目缺失音频`
+                              : audioBadge.text
+                          }
+                        >
+                          {audioBadge.hasSound ? (
+                            <Headphones className="h-3 w-3" />
+                          ) : (
+                            <VolumeX className="h-3 w-3" />
+                          )}
+                          <span>{audioBadge.text}</span>
+                        </span>
                         <span
                           className={`rounded-full border px-2 py-0.5 text-xs font-medium ${badge.cls}`}
                           title={badge.hint}
@@ -641,9 +1156,14 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       </div>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-bold text-[var(--ink)]">
-                      {paper.title}
-                    </h3>
+                    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-lg font-bold text-[var(--ink)]">
+                        {paper.title}
+                      </h3>
+                      <span className="rounded-md border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+                        {scoreMeta.badgeText}
+                      </span>
+                    </div>
 
                     {paper.description && (
                       <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
@@ -692,7 +1212,9 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                           className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           <Headphones className="h-3.5 w-3.5" />
-                          <span>听力 ({paper.counts.listeningQuestions}题)</span>
+                          <span>
+                            听力 ({paper.counts.listeningQuestions}题)
+                          </span>
                         </Link>
                       )}
                       {paper.counts.writing > 0 && (
@@ -714,12 +1236,73 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                         </Link>
                       )}
                     </div>
+
+                    {/* Single-Unit Direct Practice Drawer */}
+                    {unitsSummary.length > 0 && (
+                      <div className="mt-2.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenUnitDrawerIds((prev) => ({
+                              ...prev,
+                              [paper.id]: !prev[paper.id],
+                            }))
+                          }
+                          aria-expanded={unitDrawerOpen}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)]/70 px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <ListTree className="h-3.5 w-3.5" />
+                          <span>单篇专练（{unitsSummary.length} 篇）</span>
+                          <ChevronDown
+                            className={`h-3 w-3 transition-transform ${
+                              unitDrawerOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        {unitDrawerOpen && (
+                          <div className="mt-2 space-y-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 text-xs">
+                            {unitGroups.map((group) => (
+                              <div key={group.key}>
+                                <div className="mb-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                                  {group.title}
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {group.items.map((unit) => (
+                                    <Link
+                                      key={unit.unitId}
+                                      href={`/practice/${paper.id}?part=${unit.part}&unit=${encodeURIComponent(unit.unitId)}`}
+                                      className="inline-flex max-w-full items-center gap-1 rounded-md border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1 text-[11px] text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                                    >
+                                      <span className="truncate max-w-[220px]">
+                                        {unit.label}
+                                      </span>
+                                      {(unit.part === "listening" ||
+                                        unit.part === "reading") && (
+                                        <span className="shrink-0 text-[10px] text-[var(--ink-muted)]">
+                                          {unit.questionCount}题
+                                        </span>
+                                      )}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Footer Progress & Primary Action */}
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--paper-border)] pt-4">
                     <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)]">
-                      {prog && prog.attemptCount > 0 ? (
+                      {statusLoading ? (
+                        <span
+                          className="inline-block h-4 w-36 animate-pulse rounded bg-[var(--paper-subtle)]"
+                          aria-label="加载做题进度"
+                        />
+                      ) : progressState === "completed" && prog ? (
                         <>
                           <span className="inline-flex items-center gap-1 font-medium text-[var(--correct)]">
                             <FileCheck2 className="h-3.5 w-3.5" />
@@ -734,6 +1317,13 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                             </span>
                           )}
                         </>
+                      ) : progressState === "in_progress" && draft ? (
+                        <span className="inline-flex items-center gap-1 font-medium text-amber-700">
+                          <Clock className="h-3.5 w-3.5" />
+                          {draft.answeredCount > 0
+                            ? `进行中 ${draft.answeredCount}/${paper.counts.totalObjectiveQuestions} 题`
+                            : "进行中 · 已暂存主观题草稿"}
+                        </span>
                       ) : (
                         <span>
                           尚未开始 · 共 {paper.counts.totalObjectiveQuestions}{" "}
@@ -747,9 +1337,11 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-95"
                     >
                       <span>
-                        {prog && prog.attemptCount > 0
+                        {progressState === "completed"
                           ? "继续刷题 / 复盘"
-                          : "开始刷题"}
+                          : progressState === "in_progress"
+                            ? "继续作答"
+                            : "开始刷题"}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
