@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  ArrowUpDown,
   BarChart3,
   BookMarked,
   Check,
@@ -17,6 +18,7 @@ import {
   Keyboard,
   Layers,
   Plus,
+  RotateCcw,
   Save,
   Search,
   Sparkles,
@@ -65,9 +67,13 @@ export function ReviewClient({
   const [wrongSearch, setWrongSearch] = useState("");
   const [wrongVisibleLimit, setWrongVisibleLimit] = useState(20);
   const [cleaningUnanswered, setCleaningUnanswered] = useState(false);
+  const [confirmCleanupOpen, setConfirmCleanupOpen] = useState(false);
 
   const [vocabFilter, setVocabFilter] = useState<"all" | "learning" | "mastered">(
     "all"
+  );
+  const [vocabSort, setVocabSort] = useState<"recent" | "alpha" | "due">(
+    "recent"
   );
   const [vocabSearch, setVocabSearch] = useState("");
   const [vocabVisibleLimit, setVocabVisibleLimit] = useState(20);
@@ -76,12 +82,54 @@ export function ReviewClient({
   const [revealedVocabIds, setRevealedVocabIds] = useState<Record<number, boolean>>(
     {}
   );
+  const [expandedMeaningIds, setExpandedMeaningIds] = useState<
+    Record<number, boolean>
+  >({});
+
+  // Toast & 5-second undo delete state
+  const [toast, setToast] = useState<{
+    kind: "error" | "info";
+    message: string;
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{
+    item: VocabEntryRow;
+    index: number;
+  } | null>(null);
+  const pendingDeleteRef = useRef<{
+    item: VocabEntryRow;
+    index: number;
+    timer: number;
+  } | null>(null);
 
   // Inline note drafts
   const [wrongNotes, setWrongNotes] = useState<Record<number, string>>(() =>
     Object.fromEntries(initialWrongs.map((w) => [w.id, w.note]))
   );
   const [savedNoticeId, setSavedNoticeId] = useState<number | null>(null);
+
+  useEffect(() => {
+    setWrongs(initialWrongs);
+    setWrongNotes(Object.fromEntries(initialWrongs.map((w) => [w.id, w.note])));
+  }, [initialWrongs]);
+
+  useEffect(() => {
+    setVocabs(initialVocab);
+  }, [initialVocab]);
+
+  const showToast = useCallback(
+    (next: { kind: "error" | "info"; message: string }) => {
+      setToast(next);
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = window.setTimeout(() => {
+        setToast(null);
+        toastTimerRef.current = null;
+      }, 4000);
+    },
+    []
+  );
 
   // Quick manual add vocab (collapsible so mobile vocab list starts cleanly)
   const [showAddVocabForm, setShowAddVocabForm] = useState(false);
@@ -186,21 +234,23 @@ export function ReviewClient({
   const handleCleanupUnanswered = async () => {
     const unansweredCount = wrongs.filter((w) => w.userAnswer === "未答").length;
     if (unansweredCount === 0) return;
-    if (
-      !window.confirm(
-        `确定一键清理 ${unansweredCount} 条「未答」历史占位记录吗？（真正做错的题目会完整保留）`
-      )
-    ) {
-      return;
-    }
     setCleaningUnanswered(true);
+    setConfirmCleanupOpen(false);
     try {
       const res = await fetch("/api/review/wrong?cleanup=unanswered", {
         method: "DELETE",
       });
       if (res.ok) {
         setWrongs((prev) => prev.filter((w) => w.userAnswer !== "未答"));
+        showToast({
+          kind: "info",
+          message: `已清理 ${unansweredCount} 条「未答」历史占位记录`,
+        });
+      } else {
+        showToast({ kind: "error", message: "清理失败，请稍后重试" });
       }
+    } catch {
+      showToast({ kind: "error", message: "清理失败，请检查网络连接" });
     } finally {
       setCleaningUnanswered(false);
     }
@@ -255,11 +305,95 @@ export function ReviewClient({
     }
   };
 
-  const handleDeleteVocab = async (id: number) => {
-    const res = await fetch(`/api/review/vocab?id=${id}`, { method: "DELETE" });
-    if (res.ok) {
-      setVocabs((prev) => prev.filter((v) => v.id !== id));
+  const commitVocabDelete = useCallback(
+    async (
+      item: VocabEntryRow,
+      originalIndex: number,
+      keepalive = false
+    ) => {
+      try {
+        const res = await fetch(`/api/review/vocab?id=${item.id}`, {
+          method: "DELETE",
+          keepalive,
+        });
+        if (!keepalive && !res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch {
+        if (!keepalive) {
+          setVocabs((prev) => {
+            if (prev.some((v) => v.id === item.id)) return prev;
+            const next = [...prev];
+            next.splice(Math.min(originalIndex, next.length), 0, item);
+            return next;
+          });
+          showToast({
+            kind: "error",
+            message: `删除生词「${item.word}」失败，已恢复`,
+          });
+        }
+      }
+    },
+    [showToast]
+  );
+
+  const flushPendingDelete = useCallback(
+    (keepalive = false) => {
+      const current = pendingDeleteRef.current;
+      if (!current) return;
+      window.clearTimeout(current.timer);
+      pendingDeleteRef.current = null;
+      if (!keepalive) {
+        setPendingDelete(null);
+      }
+      void commitVocabDelete(current.item, current.index, keepalive);
+    },
+    [commitVocabDelete]
+  );
+
+  useEffect(() => {
+    const onPageHide = () => flushPendingDelete(true);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      flushPendingDelete(true);
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, [flushPendingDelete]);
+
+  const handleDeleteVocab = (item: VocabEntryRow) => {
+    // Commit any previous pending delete immediately before starting the new 5s undo window
+    if (pendingDeleteRef.current) {
+      flushPendingDelete(false);
     }
+    const idx = vocabs.findIndex((v) => v.id === item.id);
+    const originalIndex = idx >= 0 ? idx : 0;
+    setVocabs((prev) => prev.filter((v) => v.id !== item.id));
+
+    const timer = window.setTimeout(() => {
+      pendingDeleteRef.current = null;
+      setPendingDelete(null);
+      void commitVocabDelete(item, originalIndex, false);
+    }, 5000);
+
+    pendingDeleteRef.current = { item, index: originalIndex, timer };
+    setPendingDelete({ item, index: originalIndex });
+  };
+
+  const handleUndoDeleteVocab = () => {
+    const current = pendingDeleteRef.current;
+    if (!current) return;
+    window.clearTimeout(current.timer);
+    pendingDeleteRef.current = null;
+    setPendingDelete(null);
+    setVocabs((prev) => {
+      if (prev.some((v) => v.id === current.item.id)) return prev;
+      const next = [...prev];
+      next.splice(Math.min(current.index, next.length), 0, current.item);
+      return next;
+    });
   };
 
   const paperOptions = useMemo(() => {
@@ -311,7 +445,7 @@ export function ReviewClient({
 
   const filteredVocabs = useMemo(() => {
     const q = vocabSearch.trim().toLowerCase();
-    return vocabs.filter((v) => {
+    const list = vocabs.filter((v) => {
       if (vocabFilter === "learning" && v.mastered !== 0) return false;
       if (vocabFilter === "mastered" && v.mastered !== 1) return false;
       if (q) {
@@ -320,7 +454,35 @@ export function ReviewClient({
       }
       return true;
     });
-  }, [vocabs, vocabFilter, vocabSearch]);
+
+    const sorted = [...list];
+    if (vocabSort === "alpha") {
+      sorted.sort((a, b) =>
+        a.word.localeCompare(b.word, "en", { sensitivity: "base" })
+      );
+    } else if (vocabSort === "due") {
+      sorted.sort((a, b) => {
+        const aDue = a.mastered === 0 && isVocabDue(a) ? 0 : 1;
+        const bDue = b.mastered === 0 && isVocabDue(b) ? 0 : 1;
+        if (aDue !== bDue) return aDue - bDue;
+        if (a.mastered !== b.mastered) return a.mastered - b.mastered;
+        const aNext = a.nextReviewAt ? Date.parse(a.nextReviewAt) : 0;
+        const bNext = b.nextReviewAt ? Date.parse(b.nextReviewAt) : 0;
+        if (aNext !== bNext) return aNext - bNext;
+        return (b.createdAt || b.updatedAt).localeCompare(
+          a.createdAt || a.updatedAt
+        );
+      });
+    } else {
+      sorted.sort((a, b) => {
+        const cmp = (b.createdAt || b.updatedAt).localeCompare(
+          a.createdAt || a.updatedAt
+        );
+        return cmp !== 0 ? cmp : b.id - a.id;
+      });
+    }
+    return sorted;
+  }, [vocabs, vocabFilter, vocabSearch, vocabSort]);
 
   const visibleVocabs = filteredVocabs.slice(0, vocabVisibleLimit);
 
@@ -338,7 +500,7 @@ export function ReviewClient({
             错题与生词本
           </h1>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            所有记录自动保存在本地 · 待攻克错题 {unresolvedCount} 道 · 复习中生词{" "}
+            做题与生词记录保存在游客档案中，登录后自动合并 · 待攻克错题 {unresolvedCount} 道 · 复习中生词{" "}
             {learningVocabCount} 个
           </p>
         </div>
@@ -423,15 +585,37 @@ export function ReviewClient({
               </button>
             ))}
             {legacyUnansweredCount > 0 && (
-              <button
-                type="button"
-                disabled={cleaningUnanswered}
-                onClick={handleCleanupUnanswered}
-                className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-medium text-amber-900 transition hover:bg-amber-100 disabled:opacity-50"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>清理历史「未答」({legacyUnansweredCount})</span>
-              </button>
+              confirmCleanupOpen ? (
+                <div className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs text-amber-900">
+                  <span>清理 {legacyUnansweredCount} 条「未答」？</span>
+                  <button
+                    type="button"
+                    disabled={cleaningUnanswered}
+                    onClick={handleCleanupUnanswered}
+                    className="rounded bg-amber-700 px-2 py-0.5 font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
+                  >
+                    确认
+                  </button>
+                  <button
+                    type="button"
+                    disabled={cleaningUnanswered}
+                    onClick={() => setConfirmCleanupOpen(false)}
+                    className="rounded border border-amber-300 bg-white px-2 py-0.5 font-medium text-amber-900 hover:bg-amber-100"
+                  >
+                    取消
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={cleaningUnanswered}
+                  onClick={() => setConfirmCleanupOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-medium text-amber-900 transition hover:bg-amber-100 disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>清理历史「未答」({legacyUnansweredCount})</span>
+                </button>
+              )
             )}
           </div>
         ) : tab === "vocab" ? (
@@ -486,6 +670,25 @@ export function ReviewClient({
                 {f.label}
               </button>
             ))}
+            <label className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-[var(--ink-muted)]">
+              <ArrowUpDown className="h-3.5 w-3.5" />
+              <span className="sr-only">排序方式</span>
+              <select
+                value={vocabSort}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val === "recent" || val === "alpha" || val === "due") {
+                    setVocabSort(val);
+                  }
+                }}
+                aria-label="生词排序方式"
+                className="bg-transparent text-xs font-medium text-[var(--ink)] focus:outline-none"
+              >
+                <option value="recent">最近收藏</option>
+                <option value="due">待复习优先</option>
+                <option value="alpha">字母 A-Z</option>
+              </select>
+            </label>
           </div>
         ) : null}
       </div>
@@ -597,13 +800,31 @@ export function ReviewClient({
           )}
 
           {filteredWrongs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
-              当前筛选下暂无错题记录。去{" "}
-              <Link href="/" className="text-[var(--accent)] underline">
-                卷库刷题
-              </Link>{" "}
-              交卷后，做错的题目会自动归集到这里。
-            </div>
+            wrongs.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
+                暂无错题记录。去{" "}
+                <Link href="/" className="text-[var(--accent)] underline">
+                  卷库刷题
+                </Link>{" "}
+                交卷后，做错的题目会自动归集到这里。
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
+                当前筛选下没有匹配的错题，换个关键词或筛选条件试试。
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWrongFilter("all");
+                    setWrongPaperFilter("all");
+                    setWrongErrorTagFilter("all");
+                    setWrongSearch("");
+                  }}
+                  className="ml-2 font-medium text-[var(--accent)] underline"
+                >
+                  重置筛选
+                </button>
+              </div>
+            )
           ) : (
             <>
               {visibleWrongs.map((item) => {
@@ -779,6 +1000,7 @@ export function ReviewClient({
               }
               onSpeak={speakWord}
               onClose={() => setStudyMode(null)}
+              onError={(message) => showToast({ kind: "error", message })}
             />
           )}
 
@@ -886,14 +1108,43 @@ export function ReviewClient({
           )}
 
           {filteredVocabs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
-              暂无生词记录。在阅读或听力页面点击任意英文单词即可弹出释义并一键加入生词本。
-            </div>
+            vocabs.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
+                暂无生词记录。在阅读或听力页面点击任意英文单词即可弹出释义并一键加入生词本。
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
+                <span>没有匹配的生词，换个关键词试试</span>
+                <div className="mt-3 flex justify-center gap-2">
+                  {vocabSearch.trim().length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setVocabSearch("")}
+                      className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      清空搜索
+                    </button>
+                  )}
+                  {vocabFilter !== "all" && (
+                    <button
+                      type="button"
+                      onClick={() => setVocabFilter("all")}
+                      className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      查看全部生词
+                    </button>
+                  )}
+                </div>
+              </div>
+            )
           ) : (
             <>
               <div className="grid gap-3 md:grid-cols-2">
                 {visibleVocabs.map((v) => {
                   const isHidden = maskMeanings && !revealedVocabIds[v.id];
+                  const isLongMeaning =
+                    v.meaning.length > 56 || v.meaning.includes("\n");
+                  const isMeaningExpanded = Boolean(expandedMeaningIds[v.id]);
                   return (
                     <article
                       key={v.id}
@@ -935,10 +1186,10 @@ export function ReviewClient({
                             </button>
                             <button
                               type="button"
-                              onClick={() => handleDeleteVocab(v.id)}
+                              onClick={() => handleDeleteVocab(v)}
                               className="rounded-lg p-2 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
-                              title="删除生词"
-                              aria-label="删除生词"
+                              title="移出生词本"
+                              aria-label="移出生词本"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -960,9 +1211,31 @@ export function ReviewClient({
                               点击显示释义（自测模式）
                             </button>
                           ) : (
-                            <p className="text-sm leading-relaxed text-[var(--ink)]">
-                              {v.meaning}
-                            </p>
+                            <div>
+                              <p
+                                className={`text-sm leading-relaxed text-[var(--ink)] ${
+                                  isLongMeaning && !isMeaningExpanded
+                                    ? "line-clamp-2"
+                                    : ""
+                                }`}
+                              >
+                                {v.meaning}
+                              </p>
+                              {isLongMeaning && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedMeaningIds((prev) => ({
+                                      ...prev,
+                                      [v.id]: !prev[v.id],
+                                    }))
+                                  }
+                                  className="mt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                                >
+                                  {isMeaningExpanded ? "收起" : "展开完整释义"}
+                                </button>
+                              )}
+                            </div>
                           )}
                         </div>
 
@@ -1005,6 +1278,43 @@ export function ReviewClient({
                 </div>
               )}
             </>
+          )}
+        </div>
+      )}
+      {/* Floating Undo & Status Toast */}
+      {(pendingDelete || toast) && (
+        <div className="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2">
+          {pendingDelete && (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--paper-border)] bg-[var(--ink)] px-4 py-2.5 text-xs text-white shadow-lg">
+              <span>已移出生词「{pendingDelete.item.word}」 · 5 秒内可撤销</span>
+              <button
+                type="button"
+                onClick={handleUndoDeleteVocab}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1 font-semibold text-white hover:brightness-110"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span>撤销</span>
+              </button>
+            </div>
+          )}
+          {toast && (
+            <div
+              className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs shadow-lg ${
+                toast.kind === "error"
+                  ? "border-rose-200 bg-rose-50 text-rose-800"
+                  : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)]"
+              }`}
+            >
+              <span>{toast.message}</span>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                className="rounded p-0.5 opacity-70 hover:opacity-100"
+                aria-label="关闭提示"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
           )}
         </div>
       )}

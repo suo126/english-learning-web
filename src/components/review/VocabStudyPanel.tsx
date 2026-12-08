@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
+  AlertCircle,
   CheckCircle2,
   Eye,
   Keyboard,
   Layers,
+  Loader2,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -27,6 +29,7 @@ interface VocabStudyPanelProps {
   onRated: (updated: VocabEntryRow) => void;
   onSpeak: (word: string) => void;
   onClose: () => void;
+  onError?: (message: string) => void;
 }
 
 function maskWordInSentence(sentence: string, word: string): string {
@@ -41,6 +44,7 @@ export function VocabStudyPanel({
   onRated,
   onSpeak,
   onClose,
+  onError,
 }: VocabStudyPanelProps) {
   // Snapshot both queue IDs and entry objects for the current session so parent queue
   // recalculation after `onRated` never blanks out in-progress or re-queued cards.
@@ -52,7 +56,10 @@ export function VocabStudyPanel({
   );
   const [currentIdx, setCurrentIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const [pendingIds, setPendingIds] = useState<Record<number, boolean>>({});
+  const [inFlightCount, setInFlightCount] = useState(0);
+  const [localError, setLocalError] = useState<string | null>(null);
+  const pendingIdsRef = useRef<Set<number>>(new Set());
 
   // Dictation state
   const [typed, setTyped] = useState("");
@@ -71,6 +78,7 @@ export function VocabStudyPanel({
       : null;
 
   const isFinished = sessionIds.length === 0 || currentIdx >= sessionIds.length;
+  const isCurrentPending = currentItem ? Boolean(pendingIds[currentItem.id]) : false;
 
   const previewIntervals = useMemo(() => {
     if (!currentItem) return null;
@@ -82,9 +90,9 @@ export function VocabStudyPanel({
     };
   }, [currentItem]);
 
-  const advanceCard = (requeueCurrent: boolean) => {
-    if (requeueCurrent && currentItem) {
-      setSessionIds((prev) => [...prev, currentItem.id]);
+  const advanceCard = (requeueCurrent: boolean, targetId?: number) => {
+    if (requeueCurrent && targetId !== undefined) {
+      setSessionIds((prev) => [...prev, targetId]);
     }
     setCurrentIdx((i) => i + 1);
     setRevealed(false);
@@ -94,32 +102,96 @@ export function VocabStudyPanel({
   };
 
   const handleRate = async (rating: Sm2Rating) => {
-    if (!currentItem || saving) return;
-    setSaving(true);
+    if (!currentItem) return;
+    if (pendingIdsRef.current.has(currentItem.id)) return;
+
+    const prevIdx = currentIdx;
+    const prevItem = currentItem;
+    const prevRevealed = revealed;
+    const requeued = rating === "again";
+    const wasGood = rating === "good" || rating === "easy";
+
+    pendingIdsRef.current.add(prevItem.id);
+    setPendingIds((prev) => ({ ...prev, [prevItem.id]: true }));
+    setInFlightCount((c) => c + 1);
+    setLocalError(null);
+
+    // Optimistic SM-2 calculation & immediate card flip
+    const now = new Date();
+    const nextSm2 = computeNextSm2(prevItem, rating, now);
+    const optimisticItem: VocabEntryRow = {
+      ...prevItem,
+      reviewCount: nextSm2.reviewCount,
+      easeFactor: nextSm2.easeFactor,
+      intervalDays: nextSm2.intervalDays,
+      nextReviewAt: nextSm2.nextReviewAt,
+      mastered: nextSm2.mastered,
+      updatedAt: now.toISOString(),
+    };
+
+    setSessionItems((prev) => ({
+      ...prev,
+      [prevItem.id]: optimisticItem,
+    }));
+    onRated(optimisticItem);
+    setReviewedCount((c) => c + 1);
+    if (wasGood) {
+      setGoodCount((c) => c + 1);
+    }
+    advanceCard(requeued, prevItem.id);
+
     try {
       const res = await fetch("/api/review/vocab", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: currentItem.id, rating }),
+        body: JSON.stringify({ id: prevItem.id, rating }),
       });
-      if (res.ok) {
-        const json = (await res.json()) as { item?: VocabEntryRow };
-        if (json.item) {
-          const updatedItem = json.item;
-          setSessionItems((prev) => ({
-            ...prev,
-            [updatedItem.id]: updatedItem,
-          }));
-          onRated(updatedItem);
-        }
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
       }
-      setReviewedCount((c) => c + 1);
-      if (rating === "good" || rating === "easy") {
-        setGoodCount((c) => c + 1);
+      const json = (await res.json()) as { item?: VocabEntryRow };
+      if (!json.item) {
+        throw new Error("Missing updated vocab item");
       }
-      advanceCard(rating === "again");
+      const updatedItem = json.item;
+      setSessionItems((prev) => ({
+        ...prev,
+        [updatedItem.id]: updatedItem,
+      }));
+      onRated(updatedItem);
+    } catch {
+      // Rollback optimistic update and restore the failed card
+      setSessionItems((prev) => ({
+        ...prev,
+        [prevItem.id]: prevItem,
+      }));
+      onRated(prevItem);
+      if (requeued) {
+        setSessionIds((prev) => {
+          const lastIdx = prev.lastIndexOf(prevItem.id);
+          if (lastIdx > prevIdx) {
+            return [...prev.slice(0, lastIdx), ...prev.slice(lastIdx + 1)];
+          }
+          return prev;
+        });
+      }
+      setReviewedCount((c) => Math.max(0, c - 1));
+      if (wasGood) {
+        setGoodCount((c) => Math.max(0, c - 1));
+      }
+      setCurrentIdx(prevIdx);
+      setRevealed(prevRevealed);
+      const errMessage = `「${prevItem.word}」复习记录保存失败，已回滚，请重试`;
+      setLocalError(errMessage);
+      onError?.(errMessage);
     } finally {
-      setSaving(false);
+      pendingIdsRef.current.delete(prevItem.id);
+      setPendingIds((prev) => {
+        const next = { ...prev };
+        delete next[prevItem.id];
+        return next;
+      });
+      setInFlightCount((c) => Math.max(0, c - 1));
     }
   };
 
@@ -144,6 +216,7 @@ export function VocabStudyPanel({
     setShowHint(false);
     setReviewedCount(0);
     setGoodCount(0);
+    setLocalError(null);
   };
 
   return (
@@ -159,10 +232,18 @@ export function VocabStudyPanel({
             )}
           </span>
           <div>
-            <div className="text-sm font-bold text-[var(--ink)]">
-              {mode === "flashcard"
-                ? "SM-2 间隔重复闪卡复习"
-                : "听写拼写自测模式"}
+            <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
+              <span>
+                {mode === "flashcard"
+                  ? "SM-2 间隔重复闪卡复习"
+                  : "听写拼写自测模式"}
+              </span>
+              {inFlightCount > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                  <span>保存中</span>
+                </span>
+              )}
             </div>
             <div className="text-[11px] text-[var(--ink-muted)]">
               {isFinished
@@ -181,6 +262,23 @@ export function VocabStudyPanel({
           <span>退出复习</span>
         </button>
       </div>
+
+      {localError && (
+        <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-800">
+          <span className="inline-flex items-center gap-1.5">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{localError}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setLocalError(null)}
+            className="rounded p-0.5 hover:bg-rose-100"
+            aria-label="关闭错误提示"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
 
       {isFinished ? (
         <div className="space-y-4 py-6 text-center">
@@ -392,7 +490,7 @@ export function VocabStudyPanel({
                 <button
                   key={btn.rating}
                   type="button"
-                  disabled={saving}
+                  disabled={isCurrentPending}
                   onClick={() => handleRate(btn.rating)}
                   className={`flex flex-col items-center rounded-xl border px-3 py-2.5 text-xs font-semibold transition disabled:opacity-50 ${btn.cls}`}
                 >

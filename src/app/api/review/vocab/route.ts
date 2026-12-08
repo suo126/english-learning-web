@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
-import { vocabEntries } from "@/lib/db/schema";
-import { normalizeWord } from "@/lib/dict/service";
+import { dictCache, vocabEntries } from "@/lib/db/schema";
+import { normalizeWord, wordCandidates } from "@/lib/dict/service";
 import { computeNextSm2 } from "@/lib/vocab/sm2";
 
 export const dynamic = "force-dynamic";
@@ -64,12 +64,32 @@ export async function POST(req: Request) {
   const db = await ensureDbReady();
   const now = new Date().toISOString();
 
+  let resolvedPhonetic = parsed.data.phonetic.trim();
+  if (!resolvedPhonetic) {
+    const candidates = wordCandidates(normalized);
+    if (candidates.length > 0) {
+      const cachedRows = await db
+        .select({ word: dictCache.word, phonetic: dictCache.phonetic })
+        .from(dictCache)
+        .where(inArray(dictCache.word, candidates));
+      for (const candidate of candidates) {
+        const hit = cachedRows.find(
+          (row) => row.word === candidate && row.phonetic.trim().length > 0
+        );
+        if (hit) {
+          resolvedPhonetic = hit.phonetic.trim();
+          break;
+        }
+      }
+    }
+  }
+
   await db
     .insert(vocabEntries)
     .values({
       userId: identity.userId,
       word: normalized,
-      phonetic: parsed.data.phonetic,
+      phonetic: resolvedPhonetic,
       meaning: parsed.data.meaning,
       contextSentence: parsed.data.contextSentence,
       paperId: parsed.data.paperId ?? null,
@@ -83,7 +103,7 @@ export async function POST(req: Request) {
     .onConflictDoUpdate({
       target: [vocabEntries.userId, vocabEntries.word],
       set: {
-        phonetic: parsed.data.phonetic || undefined,
+        phonetic: resolvedPhonetic || undefined,
         meaning: parsed.data.meaning,
         contextSentence: parsed.data.contextSentence || undefined,
         paperId: parsed.data.paperId ?? undefined,
