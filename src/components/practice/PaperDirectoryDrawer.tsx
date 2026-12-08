@@ -139,7 +139,10 @@ export function PaperDirectoryDrawer({
         className="absolute inset-0 cursor-default bg-black/40 backdrop-blur-[2px]"
         tabIndex={-1}
       />
-      <div className="absolute inset-x-0 bottom-0 flex max-h-[82vh] flex-col rounded-t-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[26rem] sm:rounded-none sm:rounded-l-2xl">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute inset-x-0 bottom-0 flex max-h-[82vh] flex-col rounded-t-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[26rem] sm:rounded-none sm:rounded-l-2xl"
+      >
         <div className="flex items-start justify-between gap-2 border-b border-[var(--paper-border)] px-4 py-3">
           <div className="min-w-0">
             <p className="text-base font-bold text-[var(--ink)]">试卷目录 · 答题卡</p>

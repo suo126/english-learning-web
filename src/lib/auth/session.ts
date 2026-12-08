@@ -232,8 +232,8 @@ export async function resolveIdentity(req?: Request): Promise<ResolvedIdentity> 
  * Read-only identity resolution for Server Components that cannot set cookies.
  * Returns null if no valid session or guest cookie exists in the request.
  */
-export async function peekIdentity(): Promise<ResolvedIdentity | null> {
-  const rawSession = await readCookieValue(undefined, SESSION_COOKIE_NAME);
+export async function peekIdentity(req?: Request): Promise<ResolvedIdentity | null> {
+  const rawSession = await readCookieValue(req, SESSION_COOKIE_NAME);
   const verifiedSession = verifySessionCookieValue(rawSession);
   if (verifiedSession) {
     const resolved = await findUserFollowingMerge(verifiedSession.userId);
@@ -249,7 +249,7 @@ export async function peekIdentity(): Promise<ResolvedIdentity | null> {
     }
   }
 
-  const rawGuest = await readCookieValue(undefined, GUEST_COOKIE_NAME);
+  const rawGuest = await readCookieValue(req, GUEST_COOKIE_NAME);
   const verifiedGuestId = verifySignedGuestCookieValue(rawGuest);
   if (verifiedGuestId) {
     const resolved = await findUserFollowingMerge(verifiedGuestId);

@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { peekIdentity } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
+  // Read-only identity peek: avoid minting a competing guest cookie in parallel
+  // with /api/me/paper or /api/me/overview on first visit.
+  const identity = await peekIdentity(req);
   const user =
-    identity.kind === "account"
+    identity && identity.kind === "account"
       ? {
           id: identity.userId,
           kind: identity.kind,
@@ -15,11 +17,8 @@ export async function GET(req: Request) {
         }
       : null;
 
-  return applySessionCookies(
-    NextResponse.json(
-      { user },
-      { status: 200, headers: { "Cache-Control": "no-store" } }
-    ),
-    identity
+  return NextResponse.json(
+    { user },
+    { status: 200, headers: { "Cache-Control": "no-store" } }
   );
 }

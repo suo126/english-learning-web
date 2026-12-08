@@ -44,6 +44,7 @@ import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import {
   estimateObjectiveAnswers,
   getPaperRealMaxScore,
+  gradeObjectiveSubmission,
   isObjectiveAnswerCorrect,
   type PaperSectionPart,
   type ScoreReport,
@@ -771,7 +772,7 @@ export function PracticeWorkspace({
             resolvedAudioStatus === "disabled"
               ? "音频服务当前已暂停"
               : "本卷暂无可用听力音频"
-          }，进入考试模式将跳过听力部分（记录 skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分。`,
+          }，进入考试模式将自动跳过听力部分，成绩报告中的估分仅覆盖阅读部分。`,
       confirmLabel: "确认跳过听力并进入",
     };
   }, [isReadingOnlyPaper, resolvedAudioStatus]);
@@ -975,32 +976,123 @@ export function PracticeWorkspace({
             elapsedSec?: number;
             listeningTimes?: Record<string, number>;
           };
-          if (parsed.answers) setAnswers(parsed.answers);
-          if (parsed.eliminated) setEliminated(parsed.eliminated);
-          if (Array.isArray(parsed.flaggedQuestionIds)) {
-            setFlaggedQuestionIds(
-              parsed.flaggedQuestionIds.filter(
+          const draftAnswers = parsed.answers ?? {};
+          const draftFlags = Array.isArray(parsed.flaggedQuestionIds)
+            ? parsed.flaggedQuestionIds.filter(
                 (id): id is string => typeof id === "string"
               )
+            : [];
+          const hasDraftAnswers = Object.values(draftAnswers).some(
+            (v) => typeof v === "string" && v.trim().length > 0
+          );
+          const hasSnapAnswers =
+            snapshot !== null &&
+            Object.values(snapshot.answers ?? {}).some(
+              (v) => typeof v === "string" && v.trim().length > 0
             );
-          }
+          const resolvedAnswers =
+            !hasDraftAnswers && hasSnapAnswers && snapshot
+              ? snapshot.answers
+              : draftAnswers;
+          const resolvedEliminated =
+            !hasDraftAnswers && hasSnapAnswers && snapshot
+              ? snapshot.eliminated ?? {}
+              : parsed.eliminated ?? {};
+          const resolvedFlags =
+            draftFlags.length > 0
+              ? draftFlags
+              : snapshot && Array.isArray(snapshot.flaggedQuestionIds)
+                ? snapshot.flaggedQuestionIds
+                : [];
+          const resolvedWriting =
+            typeof parsed.writingText === "string" &&
+            parsed.writingText.length > 0
+              ? parsed.writingText
+              : snapshot?.writingText ?? "";
+          const resolvedTranslation =
+            typeof parsed.translationText === "string" &&
+            parsed.translationText.length > 0
+              ? parsed.translationText
+              : snapshot?.translationText ?? "";
+          const resolvedElapsed =
+            typeof parsed.elapsedSec === "number" && parsed.elapsedSec > 0
+              ? parsed.elapsedSec
+              : snapshot &&
+                  typeof snapshot.elapsedSec === "number" &&
+                  snapshot.elapsedSec >= 0
+                ? snapshot.elapsedSec
+                : typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0
+                  ? parsed.elapsedSec
+                  : 0;
+
+          setAnswers(resolvedAnswers);
+          setEliminated(resolvedEliminated);
+          setFlaggedQuestionIds(resolvedFlags);
           if (
             parsed.readingHighlights &&
             typeof parsed.readingHighlights === "object"
           ) {
             setReadingHighlights(parsed.readingHighlights);
           }
-          if (typeof parsed.writingText === "string")
-            setWritingText(parsed.writingText);
-          if (typeof parsed.translationText === "string")
-            setTranslationText(parsed.translationText);
-          if (typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0)
-            setElapsedSec(parsed.elapsedSec);
+          if (resolvedWriting) setWritingText(resolvedWriting);
+          if (resolvedTranslation) setTranslationText(resolvedTranslation);
+          if (resolvedElapsed >= 0) setElapsedSec(resolvedElapsed);
           if (parsed.listeningTimes && typeof parsed.listeningTimes === "object") {
             listeningTimeMapRef.current = { ...parsed.listeningTimes };
             setDraftVersion((v) => v + 1);
           }
-          if (snapshot) applySnapshot(snapshot);
+          if (snapshot) {
+            applySnapshot(snapshot);
+            hydratedRef.current = true;
+            return;
+          }
+          // If no local submission snapshot exists yet, still check whether the
+          // server has a latest full-paper attempt so reload recovers review mode.
+          if (latestAttempt && latestAttempt.scope === "full") {
+            try {
+              const parsedAttempt = JSON.parse(latestAttempt.answersJson) as {
+                objective?: Record<string, string>;
+                subjective?: { writingText?: string; translationText?: string };
+              };
+              const attemptObj = parsedAttempt.objective ?? {};
+              const attemptWriting =
+                parsedAttempt.subjective?.writingText ?? resolvedWriting;
+              const attemptTranslation =
+                parsedAttempt.subjective?.translationText ??
+                resolvedTranslation;
+              const finalAnswers = hasDraftAnswers ? resolvedAnswers : attemptObj;
+              if (!hasDraftAnswers && Object.keys(attemptObj).length > 0) {
+                setAnswers(attemptObj);
+              }
+              if (attemptWriting) setWritingText(attemptWriting);
+              if (attemptTranslation) setTranslationText(attemptTranslation);
+              const reconstructedReport = gradeObjectiveSubmission(
+                paper,
+                finalAnswers,
+                "full",
+                {
+                  subjective: {
+                    writingText: attemptWriting,
+                    translationText: attemptTranslation,
+                  },
+                }
+              );
+              applySnapshot({
+                report: reconstructedReport,
+                meta: { scope: "full" },
+                answers: finalAnswers,
+                eliminated: resolvedEliminated,
+                flaggedQuestionIds: resolvedFlags,
+                writingText: attemptWriting,
+                translationText: attemptTranslation,
+                elapsedSec: resolvedElapsed,
+                skippedParts: reconstructedReport.skippedParts,
+                submittedAt: latestAttempt.submittedAt,
+              });
+            } catch {
+              // ignore malformed attempt JSON
+            }
+          }
           hydratedRef.current = true;
           return;
         }
@@ -1032,16 +1124,27 @@ export function PracticeWorkspace({
     }
 
     if (latestAttempt) {
+      let attemptObjective: Record<string, string> = {};
+      let attemptWriting = "";
+      let attemptTranslation = "";
+      let attemptEliminated: Record<string, string[]> = {};
       try {
         const parsed = JSON.parse(latestAttempt.answersJson) as {
           objective?: Record<string, string>;
           subjective?: { writingText?: string; translationText?: string };
         };
-        if (parsed.objective) setAnswers(parsed.objective);
-        if (parsed.subjective?.writingText)
+        if (parsed.objective) {
+          attemptObjective = parsed.objective;
+          setAnswers(parsed.objective);
+        }
+        if (parsed.subjective?.writingText) {
+          attemptWriting = parsed.subjective.writingText;
           setWritingText(parsed.subjective.writingText);
-        if (parsed.subjective?.translationText)
+        }
+        if (parsed.subjective?.translationText) {
+          attemptTranslation = parsed.subjective.translationText;
           setTranslationText(parsed.subjective.translationText);
+        }
       } catch {
         // ignore
       }
@@ -1050,13 +1153,42 @@ export function PracticeWorkspace({
           string,
           string[]
         >;
-        if (parsedElim) setEliminated(parsedElim);
+        if (parsedElim) {
+          attemptEliminated = parsedElim;
+          setEliminated(parsedElim);
+        }
       } catch {
         // ignore
+      }
+      if (latestAttempt.scope === "full") {
+        const reconstructedReport = gradeObjectiveSubmission(
+          paper,
+          attemptObjective,
+          "full",
+          {
+            subjective: {
+              writingText: attemptWriting,
+              translationText: attemptTranslation,
+            },
+          }
+        );
+        applySnapshot({
+          report: reconstructedReport,
+          meta: { scope: "full" },
+          answers: attemptObjective,
+          eliminated: attemptEliminated,
+          flaggedQuestionIds: [],
+          writingText: attemptWriting,
+          translationText: attemptTranslation,
+          elapsedSec: 0,
+          skippedParts: reconstructedReport.skippedParts,
+          submittedAt: latestAttempt.submittedAt,
+        });
       }
     }
     hydratedRef.current = true;
   }, [
+    paper,
     storageKey,
     submissionStorageKey,
     legacyStorageKey,
@@ -1680,7 +1812,7 @@ export function PracticeWorkspace({
       kind: "skip_listening",
       title: "确认跳过听力部分？",
       description:
-        "跳过后本次模考将记录为仅测阅读（skippedParts: ['listening']），成绩报告中的估分仅覆盖阅读部分，并跳转至阅读模块。",
+        "跳过后本次模考将仅测阅读部分，成绩报告中的估分仅覆盖阅读，并立即跳转至阅读模块。",
       confirmLabel: "确认跳过听力",
     });
   }, []);
@@ -2546,7 +2678,6 @@ export function PracticeWorkspace({
       }`}
       onClick={() => {
         if (selectedWord) setSelectedWord(null);
-        if (sheetOpen) setSheetOpen(false);
       }}
     >
       {toastMessage && (
@@ -3562,7 +3693,7 @@ export function PracticeWorkspace({
                         {allObjectiveQuestions.length}
                       </span>
                     </span>
-                    <span className="block truncate text-[10px] font-normal text-[var(--ink-muted)]">
+                    <span className="hidden truncate text-[10px] font-normal text-[var(--ink-muted)] sm:block">
                       本篇 {currentUnitProgressLabel} · 全卷未答 {globalUnanswered}
                     </span>
                   </span>
@@ -3580,6 +3711,7 @@ export function PracticeWorkspace({
                     setDirectoryFilter("flagged");
                     setSheetOpen(true);
                   }}
+                  aria-label={`标旗 ${flaggedCount}`}
                   title={
                     flaggedCount === 0
                       ? "还没有标旗题目：点题目旁的旗标即可标记，稍后回来集中查看"
@@ -3587,9 +3719,10 @@ export function PracticeWorkspace({
                   }
                   className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-50 sm:px-2.5"
                 >
-                  <Flag className="h-3.5 w-3.5" />
-                  <span>
-                    标旗 <strong className="font-mono">{flaggedCount}</strong>
+                  <Flag className="h-3.5 w-3.5 shrink-0" />
+                  <span className="whitespace-nowrap">
+                    <span className="hidden sm:inline">标旗 </span>
+                    <strong className="font-mono">{flaggedCount}</strong>
                   </span>
                 </button>
 
