@@ -110,6 +110,24 @@ export function WordPopover({
 
   if (!selected) return null;
 
+  const manualMeaning = customMeaning.trim();
+  const hasUsableDefinition = Boolean(
+    data &&
+      data.status === "ok" &&
+      (data.zhSummary.trim().length > 0 ||
+        data.meanings.some((group) =>
+          group.definitions.some((def) => def.en.trim().length > 0)
+        ))
+  );
+  const canSaveVocab =
+    !loading &&
+    !saving &&
+    !saved &&
+    (hasUsableDefinition || manualMeaning.length > 0);
+  const savedWord = (data?.originalWord || selected.word)
+    .replace(/['’]$/, "")
+    .trim();
+
   const speakFallback = (w: string) => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       const utter = new SpeechSynthesisUtterance(w);
@@ -129,18 +147,20 @@ export function WordPopover({
   };
 
   const handleSaveVocab = async () => {
+    if (!canSaveVocab) return;
     const meaningText =
-      customMeaning.trim() ||
-      data?.zhSummary ||
-      data?.meanings[0]?.definitions[0]?.en ||
-      "待补充释义";
+      manualMeaning ||
+      data?.zhSummary?.trim() ||
+      data?.meanings[0]?.definitions[0]?.en?.trim() ||
+      "";
+    if (!meaningText || !savedWord) return;
     setSaving(true);
     try {
       const res = await fetch("/api/review/vocab", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          word: data?.word || selected.word,
+          word: savedWord,
           phonetic: data?.phonetic || "",
           meaning: meaningText,
           contextSentence: selected.contextSentence,
@@ -157,7 +177,7 @@ export function WordPopover({
   // Clamp desktop floating popover inside viewport; on mobile (<640px) CSS docks it cleanly as a bottom card
   const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-  const width = 336;
+  const width = Math.min(336, Math.max(0, vw - 24));
   const left = Math.max(12, Math.min(selected.x - width / 2, vw - width - 12));
   const top =
     selected.y + 300 > vh ? Math.max(64, selected.y - 280) : selected.y + 12;
@@ -166,7 +186,7 @@ export function WordPopover({
     <div
       ref={popoverRef}
       onClick={(e) => e.stopPropagation()}
-      className="fixed z-50 w-[336px] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl max-sm:!bottom-20 max-sm:!left-3 max-sm:!right-3 max-sm:!top-auto max-sm:!w-auto"
+      className="fixed z-50 w-[min(336px,calc(100vw_-_24px))] max-w-[calc(100vw_-_24px)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl max-sm:!bottom-20 max-sm:!left-3 max-sm:!right-3 max-sm:!top-auto max-sm:!w-auto"
       style={{ left, top }}
       role="dialog"
       aria-label="点词释义"
@@ -175,13 +195,14 @@ export function WordPopover({
         <div>
           <div className="flex items-center gap-2">
             <span className="font-reading text-lg font-bold text-[var(--ink)]">
-              {data?.word || selected.word}
+              {selected.word}
             </span>
             <button
               type="button"
               onClick={playPronunciation}
-              className="rounded-md p-1.5 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--accent)]"
               title="朗读发音"
+              aria-label="朗读发音"
             >
               <Volume2 className="h-4 w-4" />
             </button>
@@ -192,6 +213,11 @@ export function WordPopover({
           {data?.matchedWord && data.matchedWord !== data.word && (
             <div className="text-[10px] text-[var(--ink-muted)]">
               已按原形 {data.matchedWord} 查询
+            </div>
+          )}
+          {data?.properNoun && (
+            <div className="text-[10px] text-[var(--ink-muted)]">
+              专有名词，保留原词大小写
             </div>
           )}
         </div>
@@ -228,7 +254,7 @@ export function WordPopover({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)]"
             aria-label="关闭"
           >
             <X className="h-4 w-4" />
@@ -250,7 +276,7 @@ export function WordPopover({
             <button
               type="button"
               onClick={() => setRetryTick((tick) => tick + 1)}
-              className="rounded-lg border border-[var(--wrong)]/40 px-2.5 py-1 text-[11px] font-medium text-[var(--wrong)] hover:bg-[var(--wrong-soft)]"
+              className="min-h-[40px] rounded-lg border border-[var(--wrong)]/40 px-3 text-[11px] font-medium text-[var(--wrong)] hover:bg-[var(--wrong-soft)]"
             >
               重试
             </button>
@@ -260,14 +286,31 @@ export function WordPopover({
         {!loading && data && data.status === "not-found" && (
           <div className="space-y-1.5 text-[var(--ink-muted)]">
             <p>
-              词典未收录「{data.word}」，可能是专有名词或罕见变形。可手动填写释义加入生词本：
+              {data.properNoun
+                ? `「${selected.word}」疑似专有名词，词典暂未收录标准释义。可手动填写释义加入生词本：`
+                : `词典未收录「${selected.word}」，可能是专有名词或罕见变形。可手动填写释义加入生词本：`}
             </p>
             <input
               type="text"
               value={customMeaning}
               onChange={(e) => setCustomMeaning(e.target.value)}
               placeholder="输入中文释义..."
-              className="w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[40px] w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+        )}
+
+        {!loading && data && data.status === "upstream-error" && (
+          <div className="space-y-1.5 text-[var(--ink-muted)]">
+            <p>
+              在线词典暂不可用，未能获取「{selected.word}」的释义。可手动填写释义加入生词本：
+            </p>
+            <input
+              type="text"
+              value={customMeaning}
+              onChange={(e) => setCustomMeaning(e.target.value)}
+              placeholder="输入中文释义..."
+              className="min-h-[40px] w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
         )}
@@ -315,9 +358,9 @@ export function WordPopover({
         </p>
         <button
           type="button"
-          disabled={loading || saving || saved}
+          disabled={!canSaveVocab}
           onClick={handleSaveVocab}
-          className={`flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+          className={`flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
             saved
               ? "bg-[var(--correct-soft)] text-[var(--correct)]"
               : "bg-[var(--accent)] text-white hover:brightness-95 disabled:opacity-50"
@@ -332,6 +375,16 @@ export function WordPopover({
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               <span>保存中...</span>
+            </>
+          ) : loading ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span>查词中…</span>
+            </>
+          ) : !hasUsableDefinition && !manualMeaning ? (
+            <>
+              <BookmarkPlus className="h-3.5 w-3.5" />
+              <span>暂无可用释义</span>
             </>
           ) : (
             <>
