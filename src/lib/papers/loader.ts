@@ -8,15 +8,11 @@ import {
 import { readContentText } from "@/lib/content/store";
 import { resolvePaperAudio } from "./audio";
 import { readPapersManifest } from "./manifest";
+import type { PaperAudioStatus } from "./types";
+
+export type { PaperAudioStatus };
 
 export const PAPERS_DIR = path.join(process.cwd(), "content", "papers");
-
-export type PaperAudioStatus =
-  | "complete"
-  | "partial"
-  | "missing"
-  | "reading_only"
-  | "disabled";
 
 export interface PaperSummary {
   id: string;
@@ -88,7 +84,8 @@ export function listPaperSummaries(): PaperSummary[] {
     .map((p) => {
       const hasListening = p.counts.listeningUnits > 0;
       const resolvedAudio = resolvePaperAudio(p.id);
-      const hasAudio = hasListening && resolvedAudio.status === "ok";
+      const hasMappedAudio =
+        resolvedAudio.status === "ok" || Boolean(resolvedAudio.entry);
 
       let audioStatus: PaperAudioStatus;
       if (!hasListening) {
@@ -97,11 +94,15 @@ export function listPaperSummaries(): PaperSummary[] {
         audioStatus = "disabled";
       } else if (p.completeness === "partial_audio") {
         audioStatus = "partial";
-      } else if (resolvedAudio.status === "ok") {
+      } else if (hasMappedAudio) {
         audioStatus = "complete";
       } else {
         audioStatus = "missing";
       }
+
+      const hasAudio =
+        hasListening &&
+        (audioStatus === "complete" || audioStatus === "partial");
 
       return {
         id: p.id,
@@ -127,7 +128,7 @@ export function listPaperSummaries(): PaperSummary[] {
         missingAudioUnits:
           !hasListening || audioStatus === "complete" || audioStatus === "disabled"
             ? 0
-            : p.counts.listeningUnits,
+            : p.missingAudioUnits ?? p.counts.listeningUnits,
       } satisfies PaperSummary;
     });
 }

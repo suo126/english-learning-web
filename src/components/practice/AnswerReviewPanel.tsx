@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  AlertCircle, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
+  AlertCircle, ArrowLeftRight, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
   Crosshair, Flag, Loader2, NotebookPen, RefreshCw, Tag, Volume2, XCircle,
 } from "lucide-react";
 import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
@@ -358,6 +358,50 @@ export function AnswerReviewPanel({
                 </p>
               </div>
 
+              {result.review.paraphrases && result.review.paraphrases.length > 0 && (
+                <div className="space-y-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/80 p-3">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
+                    <ArrowLeftRight className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    <span>同义替换对仗</span>
+                  </div>
+                  <div className="space-y-2">
+                    {result.review.paraphrases.map((pair, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] p-2.5 text-xs"
+                      >
+                        <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
+                          <div className="rounded-md bg-[var(--paper-bg)] px-2.5 py-1.5">
+                            <div className="mb-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
+                              原文短语
+                            </div>
+                            <div className="font-reading leading-snug text-[var(--ink)]">
+                              {pair.source}
+                            </div>
+                          </div>
+                          <div className="hidden text-center text-xs font-bold text-[var(--accent)] sm:block">
+                            ↔
+                          </div>
+                          <div className="rounded-md bg-[var(--accent-soft)]/60 px-2.5 py-1.5">
+                            <div className="mb-0.5 text-[10px] font-semibold text-[var(--accent)]">
+                              选项改写
+                            </div>
+                            <div className="font-reading leading-snug text-[var(--ink)]">
+                              {pair.option}
+                            </div>
+                          </div>
+                        </div>
+                        {pair.note && (
+                          <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                            {pair.note}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {result.review.steps.length > 0 && (
                 <div className="space-y-1.5">
                   <div className="text-xs font-semibold text-[var(--ink)]">解题步骤</div>
@@ -404,8 +448,26 @@ export function AnswerReviewPanel({
               )}
             </>
           ) : (
-            <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 py-3 text-center text-xs text-[var(--ink-muted)]">
-              本卷暂无精析
+            <div className="space-y-2">
+              <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 py-3 text-center text-xs text-[var(--ink-muted)]">
+                {result.reviewCoverage && result.reviewCoverage.reviewed > 0
+                  ? `本卷 ${result.reviewCoverage.reviewed}/${result.reviewCoverage.total} 题有逐题精析，本题暂未收录精析`
+                  : "本卷暂无逐题精析"}
+              </div>
+              {result.fallbackExplanation && (
+                <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3">
+                  <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--ink-muted)]">
+                    <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+                      <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      题库简注
+                    </span>
+                    <span>来自题库原始简注</span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[var(--ink)]">
+                    {result.fallbackExplanation}
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -456,7 +518,7 @@ export function AnswerReviewPanel({
             value={noteText}
             onChange={(e) => handleNoteChange(e.target.value)}
             rows={2}
-            placeholder="记录本题错因、同义替换或易错词汇（自动保存在本地）…"
+            placeholder="记录本题错因、同义替换或易错词汇（保存在当前浏览器笔记中）…"
             className="w-full rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
           />
         </div>

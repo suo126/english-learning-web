@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Languages, PenTool } from "lucide-react";
 import type { StudyMode } from "@/lib/practice/modes";
 import type { WritingSection } from "@/lib/schema/paper";
+import { countEnglishWords } from "@/lib/scoring/word-count";
 import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
@@ -14,11 +15,6 @@ interface WritingViewProps {
   value: string;
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
-}
-
-function countEnglishWords(text: string): number {
-  const tokens = text.trim().match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g);
-  return tokens ? tokens.length : 0;
 }
 
 export function WritingView({
@@ -55,8 +51,8 @@ export function WritingView({
       {!hasAnyReference && !isReadingOnly && (
         <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
           {showGradePanel
-            ? "本篇真题未附带固定范文。可直接使用上方 15 分制智能批改检查词数、段落结构、衔接词与语法规范。"
-            : "本篇真题未附带固定审题要点或参考范文。"}
+            ? "本卷暂未提供参考范文。"
+            : "本卷暂未提供审题要点或参考范文。"}
         </div>
       )}
 
@@ -213,6 +209,9 @@ export function WritingView({
               placeholder="Write your CET-4 essay here..."
               className="font-reading w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-relaxed text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
             />
+            <p className="mt-1.5 text-right text-[10px] text-[var(--ink-muted)]">
+              按英文词数统计（中文字符不计入）
+            </p>
           </div>
         )}
       </section>
@@ -225,7 +224,7 @@ export function WritingView({
       >
         <div className="flex items-center justify-between border-b border-[var(--paper-border)] pb-3">
           <h3 className="text-sm font-bold text-[var(--ink)]">
-            审题思路与参考范文
+            {modelEssay.length > 0 ? "审题思路与参考范文" : "审题思路"}
           </h3>
           {showReference && hasEssayZh && (
             <button
@@ -239,15 +238,23 @@ export function WritingView({
           )}
         </div>
 
-        {showGradePanel && (
-          <SubjectiveGradePanel
-            section={section}
-            kind="writing"
-            text={value}
-            disabled={isStrictBlindExam}
-            onWordClick={onWordClick}
-          />
-        )}
+        {showGradePanel &&
+          (isStrictBlindExam ? (
+            <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+              <div className="mb-1 text-sm font-bold text-[var(--ink)]">
+                四级作文 15 分制本地估分
+              </div>
+              考试模式下已隐藏实时批改，请交卷或切换至「解析模式 /
+              精学模式」查看估分与建议。
+            </div>
+          ) : (
+            <SubjectiveGradePanel
+              section={section}
+              kind="writing"
+              text={value}
+              onWordClick={onWordClick}
+            />
+          ))}
 
         {!showReference ? (
           <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">

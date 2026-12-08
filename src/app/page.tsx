@@ -20,13 +20,13 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>2020–2025 历年四级真题 · 离线可刷</span>
+              <span>2020–2025 历年四级真题 · 精读与模考</span>
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
               英语四级刷题与精读卷库
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-              支持单篇精练与整卷模考、原声听力 A-B 复读、点词即查与一键生词本。所有做题记录、错题笔记与生词沉淀均安全保存在本地，支持随时导出 Markdown 复盘。
+              支持单篇精练与整卷模考、原声听力 A-B 复读、点词即查与 SM-2 间隔重复生词本。做题记录、错题笔记与生词沉淀均保存在游客档案中，登录后自动合并，支持随时导出 Markdown 复盘。
             </p>
           </div>
 

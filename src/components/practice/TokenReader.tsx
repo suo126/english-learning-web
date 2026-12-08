@@ -122,6 +122,8 @@ export function TokenReader({
   const [quickPickQuestionId, setQuickPickQuestionId] = useState<string | null>(
     null
   );
+  // Inline feedback for the Banked Cloze word bank (occupied / cleared / locked)
+  const [bankHint, setBankHint] = useState<string | null>(null);
 
   // Offline built-in reading analysis (ships with the app, no network / no AI)
   const [analysis, setAnalysis] = useState<ReadingUnitAnalysis | null>(() =>
@@ -195,6 +197,7 @@ export function TokenReader({
     setHighlightedSentenceIds([]);
     setOpenParaZh({});
     setQuickPickQuestionId(null);
+    setBankHint(null);
     setShowBackbone(false);
     setPinnedSentenceId(null);
     setPinnedExpanded(false);
@@ -399,11 +402,10 @@ export function TokenReader({
     [isStrictBlindExam]
   );
 
-  const getSentenceZh = useCallback(
-    (s: Sentence) =>
-      s.zh || analysis?.sentenceTranslations?.[s.id] || "",
-    [analysis]
-  );
+  // Only the paper's own built-in sentence translation counts as a "译文".
+  // The offline analysis bundle is not a translation source, so it must not
+  // make the "双语对照" toggle appear on papers that ship without translations.
+  const getSentenceZh = useCallback((s: Sentence) => s.zh?.trim() || "", []);
 
   const getStemZh = useCallback(
     (q: ObjectiveQuestion, qAnalysis?: ReadingQuestionAnalysis | null) =>
@@ -430,6 +432,20 @@ export function TokenReader({
         p.sentences.some((s) => Boolean(getSentenceZh(s)))
       ),
     [unit.paragraphs, getSentenceZh]
+  );
+
+  // Whether any question stem/option actually carries a built-in Chinese
+  // translation. Used to avoid promising a "译" button that does not exist.
+  const hasAnyQuestionZh = useMemo(
+    () =>
+      questionsToRender.some((q) => {
+        const qAnalysis = questionAnalysisById.get(q.id);
+        return (
+          Boolean(getStemZh(q, qAnalysis)) ||
+          (q.options ?? []).some((opt) => Boolean(getOptionZh(opt, qAnalysis)))
+        );
+      }),
+    [questionsToRender, questionAnalysisById, getStemZh, getOptionZh]
   );
 
   const pinnedSentenceInfo = useMemo(() => {
@@ -516,16 +532,22 @@ export function TokenReader({
     [quickPickQuestionId, questionsToRender]
   );
 
+  const isQuestionEditableForBank = useCallback(
+    (q: ObjectiveQuestion) =>
+      !(studyMode === "study" && checkedQuestionIds.has(q.id)),
+    [studyMode, checkedQuestionIds]
+  );
+
   const activeBankTargetQuestion = useMemo(() => {
     if (unit.type !== "banked_cloze" || !canInteractAnswer) return null;
-    const isEditable = (q: ObjectiveQuestion) =>
-      !(studyMode === "study" && checkedQuestionIds.has(q.id));
     return (
       questionsToRender.find(
-        (q) => q.id === focusedQuestionId && isEditable(q)
+        (q) => q.id === focusedQuestionId && isQuestionEditableForBank(q)
       ) ??
-      questionsToRender.find((q) => isEditable(q) && !answers[q.id]) ??
-      questionsToRender.find((q) => isEditable(q)) ??
+      questionsToRender.find(
+        (q) => isQuestionEditableForBank(q) && !answers[q.id]
+      ) ??
+      questionsToRender.find(isQuestionEditableForBank) ??
       null
     );
   }, [
@@ -534,13 +556,13 @@ export function TokenReader({
     focusedQuestionId,
     answers,
     canInteractAnswer,
-    studyMode,
-    checkedQuestionIds,
+    isQuestionEditableForBank,
   ]);
 
   const handleOpenBlankPicker = (questionId: string) => {
     if (isReadingOnly) return;
     onFocusQuestion(questionId);
+    setBankHint(null);
     const qChecked =
       showResultMarks ||
       (studyMode === "study" && checkedQuestionIds.has(questionId));
@@ -566,6 +588,100 @@ export function TokenReader({
         setQuickPickQuestionId(null);
       }
       onFocusQuestion(next.id);
+      setBankHint(null);
+    }
+  };
+
+  // Banked Cloze word-bank click contract:
+  // - word already selected for the active blank -> clear that blank
+  // - word occupied by another blank -> never overwrite; jump to that blank
+  // - otherwise fill the active blank, advancing only to the next empty blank
+  const handleBankWordClick = (itemKey: string) => {
+    if (!canInteractAnswer || !activeBankTargetQuestion) return;
+    const target = activeBankTargetQuestion;
+    onFocusQuestion(target.id);
+
+    if (answers[target.id] === itemKey) {
+      onSelectAnswer(target.id, "");
+      setBankHint(`已清除第 ${target.number} 空的作答，可重新选词。`);
+      return;
+    }
+
+    const occupying = questionsToRender.filter(
+      (q) => q.id !== target.id && answers[q.id] === itemKey
+    );
+    if (occupying.length > 0) {
+      const nums = occupying.map((q) => q.number).join("、");
+      const first = occupying[0];
+      onFocusQuestion(first.id);
+      if (isQuestionEditableForBank(first)) {
+        if (quickPickQuestionId) setQuickPickQuestionId(first.id);
+        setBankHint(`该词已用于第 ${nums} 题，再次点击可取消。`);
+      } else {
+        setBankHint(
+          `该词已用于第 ${nums} 题（已核对），如需修改请先重做该题。`
+        );
+      }
+      return;
+    }
+
+    onSelectAnswer(target.id, itemKey);
+    setBankHint(null);
+    const nextEmpty = questionsToRender.find(
+      (q) =>
+        q.id !== target.id && isQuestionEditableForBank(q) && !answers[q.id]
+    );
+    if (nextEmpty) {
+      onFocusQuestion(nextEmpty.id);
+      if (quickPickQuestionId) setQuickPickQuestionId(nextEmpty.id);
+    } else if (quickPickQuestionId) {
+      setQuickPickQuestionId(null);
+    }
+  };
+
+  // Same contract for the inline quick-picker drawer opened from {{n}} blanks.
+  const handleQuickPickWord = (itemKey: string) => {
+    const current = quickPickQuestion;
+    if (!current || !canInteractAnswer) return;
+    onFocusQuestion(current.id);
+
+    if (answers[current.id] === itemKey) {
+      onSelectAnswer(current.id, "");
+      setBankHint(`已清除第 ${current.number} 空的作答，可重新选词。`);
+      return;
+    }
+
+    const occupying = questionsToRender.filter(
+      (q) => q.id !== current.id && answers[q.id] === itemKey
+    );
+    if (occupying.length > 0) {
+      const nums = occupying.map((q) => q.number).join("、");
+      const first = occupying[0];
+      onFocusQuestion(first.id);
+      if (isQuestionEditableForBank(first)) {
+        setQuickPickQuestionId(first.id);
+        setBankHint(`该词已用于第 ${nums} 题，再次点击可取消。`);
+      } else {
+        setBankHint(
+          `该词已用于第 ${nums} 题（已核对），如需修改请先重做该题。`
+        );
+      }
+      return;
+    }
+
+    onSelectAnswer(current.id, itemKey);
+    setBankHint(null);
+    const idx = questionsToRender.findIndex((q) => q.id === current.id);
+    const nextQ =
+      questionsToRender
+        .slice(idx + 1)
+        .find((q) => isQuestionEditableForBank(q) && !answers[q.id]) ??
+      questionsToRender.slice(idx + 1).find(isQuestionEditableForBank);
+    if (nextQ) {
+      setQuickPickQuestionId(nextQ.id);
+      onFocusQuestion(nextQ.id);
+    } else {
+      setQuickPickQuestionId(null);
     }
   };
 
@@ -1006,7 +1122,7 @@ export function TokenReader({
                           key={q.id}
                           type="button"
                           onClick={() => onFocusQuestion(q.id)}
-                          className={`inline-flex h-7 min-w-7 items-center justify-center rounded-lg border px-2 text-xs font-bold transition ${
+                          className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border px-2 text-xs font-bold tabular-nums tracking-normal transition ${
                             active
                               ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                               : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
@@ -1019,7 +1135,7 @@ export function TokenReader({
                   </div>
                   <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
                     <div className="flex items-start gap-2">
-                      <span className="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-[var(--ink)] px-1.5 text-xs font-bold text-white">
+                      <span className="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[var(--ink)] px-1.5 text-xs font-bold tabular-nums tracking-normal text-white">
                         {activeQ.number}
                       </span>
                       <p className="text-sm font-medium leading-snug text-[var(--ink)]">
@@ -1119,6 +1235,12 @@ export function TokenReader({
                         : unit.type === "long_reading"
                           ? "点击段落字母选答案 · 点击英文单词查词 · 点「译」看单句译文"
                           : "点击左侧 A/B/C/D 或空白处选答案 · 点击英文单词查词 · 点「译」看单句译文"}
+                  {allowShowZh && !hasAnyZh && !hasAnyQuestionZh && (
+                    <span className="text-[var(--ink-muted)]/80">
+                      {" "}
+                      · 本卷暂未提供内置译文
+                    </span>
+                  )}
                 </span>
                 <div className="flex items-center gap-2">
                   {unit.type === "long_reading" && canInteractAnswer && (
@@ -1171,32 +1293,9 @@ export function TokenReader({
                           disabled={!activeBankTargetQuestion}
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (!canInteractAnswer || !activeBankTargetQuestion)
-                              return;
-                            onSelectAnswer(
-                              activeBankTargetQuestion.id,
-                              item.key
-                            );
-                            // Auto-advance to next unanswered editable blank & keep inline picker synced
-                            const nextEmpty = questionsToRender.find(
-                              (q) =>
-                                q.id !== activeBankTargetQuestion.id &&
-                                !(
-                                  studyMode === "study" &&
-                                  checkedQuestionIds.has(q.id)
-                                ) &&
-                                !answers[q.id]
-                            );
-                            if (nextEmpty) {
-                              onFocusQuestion(nextEmpty.id);
-                              if (quickPickQuestionId) {
-                                setQuickPickQuestionId(nextEmpty.id);
-                              }
-                            } else if (quickPickQuestionId) {
-                              setQuickPickQuestionId(null);
-                            }
+                            handleBankWordClick(item.key);
                           }}
-                          className={`rounded-lg border px-2 py-1.5 text-left transition disabled:cursor-default ${
+                          className={`min-h-[40px] rounded-lg border px-2 py-1.5 text-left transition disabled:cursor-default ${
                             isSelectedForActive
                               ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/40"
                               : used
@@ -1216,8 +1315,13 @@ export function TokenReader({
                               </span>
                             </span>
                             {used && (
-                              <span className="shrink-0 rounded bg-white/80 px-1 text-[10px] font-semibold text-[var(--ink-muted)]">
-                                {usedNums.join(",")}
+                              <span
+                                className="shrink-0 whitespace-nowrap rounded bg-white/80 px-1 text-[10px] font-semibold tabular-nums tracking-normal text-[var(--ink-muted)]"
+                                title={`已用于第 ${usedNums.join("、")} 空`}
+                              >
+                                {usedNums.length === 1
+                                  ? `第${usedNums[0]}题`
+                                  : `${usedNums.join("、")}题`}
                               </span>
                             )}
                           </div>
@@ -1232,6 +1336,15 @@ export function TokenReader({
                       );
                     })}
                   </div>
+                  {bankHint && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-900"
+                    >
+                      {bankHint}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1259,7 +1372,8 @@ export function TokenReader({
                 const isStemZhOpen = Boolean(openStemZh[q.id]);
                 const shouldShowStemZhBlock =
                   allowShowZh &&
-                  (isStemZhOpen || (showAllZh && Boolean(stemZh)));
+                  Boolean(stemZh) &&
+                  (isStemZhOpen || showAllZh);
                 const isHintOpen =
                   studyMode === "study" &&
                   !isQuestionChecked &&
@@ -1288,7 +1402,7 @@ export function TokenReader({
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 flex-1 items-start gap-2">
                         <span
-                          className={`mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold ${
+                          className={`mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs font-bold tabular-nums tracking-normal ${
                             isQuestionChecked
                               ? isCorrect
                                 ? "bg-[var(--correct-soft)] text-[var(--correct)]"
@@ -1323,19 +1437,11 @@ export function TokenReader({
                               第 {q.number} 空 · 请选择词库中对应字母
                             </p>
                           )}
-                          {shouldShowStemZhBlock &&
-                            (stemZh ? (
-                              <p className="rounded-lg border-l-2 border-[var(--accent)]/50 bg-[var(--paper-bg)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                                {stemZh}
-                              </p>
-                            ) : (
-                              <div
-                                onClick={(e) => e.stopPropagation()}
-                                className="flex flex-wrap items-center gap-1 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1.5 text-[11px] text-[var(--ink-muted)]"
-                              >
-                                <span>本题暂无内置题干译文，可先自行翻译后核对原文。</span>
-                              </div>
-                            ))}
+                          {shouldShowStemZhBlock && stemZh && (
+                            <p className="rounded-lg border-l-2 border-[var(--accent)]/50 bg-[var(--paper-bg)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                              {stemZh}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -1345,6 +1451,7 @@ export function TokenReader({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                onFocusQuestion(q.id);
                                 onToggleFlag(q.id);
                               }}
                               aria-pressed={isFlagged}
@@ -1369,11 +1476,12 @@ export function TokenReader({
                               />
                             </button>
                           )}
-                          {allowShowZh && q.prompt && (
+                          {allowShowZh && Boolean(stemZh) && (
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                onFocusQuestion(q.id);
                                 setOpenStemZh((prev) => ({
                                   ...prev,
                                   [q.id]: !prev[q.id],
@@ -1403,6 +1511,7 @@ export function TokenReader({
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
+                                    onFocusQuestion(q.id);
                                     locateEvidence(evIds);
                                   }}
                                   className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
@@ -1415,6 +1524,7 @@ export function TokenReader({
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
+                                    onFocusQuestion(q.id);
                                     setPinnedSentenceId((prev) =>
                                       prev === evIds[0] ? null : evIds[0]
                                     );
@@ -1437,7 +1547,10 @@ export function TokenReader({
                     {/* Non-spoiler Locate Hint Toggle in Study Mode (pre-check) */}
                     {studyMode === "study" && !isQuestionChecked && (
                       <div
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onFocusQuestion(q.id);
+                        }}
                         className="mt-2.5"
                       >
                         <button
@@ -1603,16 +1716,26 @@ export function TokenReader({
                               onContextMenu={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
-                                if (canInteractQuestion)
-                                  onToggleEliminate(q.id, opt.key);
+                                if (!canInteractQuestion) return;
+                                onFocusQuestion(q.id);
+                                // Selected and eliminated are mutually exclusive.
+                                if (!isElim && isPicked) {
+                                  onSelectAnswer(q.id, "");
+                                }
+                                onToggleEliminate(q.id, opt.key);
                               }}
                               className={`flex w-full items-stretch rounded-xl border transition ${btnCls}`}
                             >
                               <div
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  if (canInteractQuestion)
-                                    onSelectAnswer(q.id, opt.key);
+                                  if (!canInteractQuestion) return;
+                                  onFocusQuestion(q.id);
+                                  // Picking an eliminated option restores it first.
+                                  if (isElim) {
+                                    onToggleEliminate(q.id, opt.key);
+                                  }
+                                  onSelectAnswer(q.id, opt.key);
                                 }}
                                 className={`flex flex-1 items-start gap-2.5 px-3 py-2 text-left text-xs ${
                                   canInteractQuestion
@@ -1629,10 +1752,14 @@ export function TokenReader({
                                   disabled={!canInteractQuestion}
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    if (canInteractQuestion)
-                                      onSelectAnswer(q.id, opt.key);
+                                    if (!canInteractQuestion) return;
+                                    onFocusQuestion(q.id);
+                                    if (isElim) {
+                                      onToggleEliminate(q.id, opt.key);
+                                    }
+                                    onSelectAnswer(q.id, opt.key);
                                   }}
-                                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition disabled:cursor-default ${
+                                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums tracking-normal transition disabled:cursor-default ${
                                     canInteractQuestion ? "cursor-pointer" : ""
                                   } ${badgeCls}`}
                                   aria-label={`选择选项 ${opt.key}`}
@@ -1668,28 +1795,21 @@ export function TokenReader({
                                       </span>
                                     )}
                                   </div>
-                                  {shouldShowOptZhBlock &&
-                                    (optZh ? (
-                                      <span className="mt-1 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                                        {optZh}
-                                      </span>
-                                    ) : (
-                                      <span
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[var(--ink-muted)]"
-                                      >
-                                        <span>本选项暂无内置译文，可先在原文中定位其出处。</span>
-                                      </span>
-                                    ))}
+                                  {shouldShowOptZhBlock && optZh && (
+                                    <span className="mt-1 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                                      {optZh}
+                                    </span>
+                                  )}
                                 </div>
                               </div>
                               {(allowShowZh || canInteractQuestion) && (
                                 <div className="flex shrink-0 items-stretch border-l border-[var(--paper-border)]/70">
-                                  {allowShowZh && (
+                                  {allowShowZh && Boolean(optZh) && (
                                     <button
                                       type="button"
                                       onClick={(e) => {
                                         e.stopPropagation();
+                                        onFocusQuestion(q.id);
                                         setOpenOptionZh((prev) => ({
                                           ...prev,
                                           [optZhKey]: !prev[optZhKey],
@@ -1720,9 +1840,13 @@ export function TokenReader({
                                       type="button"
                                       onClick={(e) => {
                                         e.stopPropagation();
+                                        onFocusQuestion(q.id);
+                                        if (!isElim && isPicked) {
+                                          onSelectAnswer(q.id, "");
+                                        }
                                         onToggleEliminate(q.id, opt.key);
                                       }}
-                                      className={`flex items-center justify-center px-2.5 transition ${
+                                      className={`flex min-h-[36px] min-w-[36px] items-center justify-center px-2.5 transition ${
                                         allowShowZh
                                           ? "border-l border-[var(--paper-border)]/70"
                                           : ""
@@ -1793,20 +1917,30 @@ export function TokenReader({
                               onClick={(e) => {
                                 e.stopPropagation();
                                 if (!canInteractQuestion) return;
+                                onFocusQuestion(q.id);
                                 if (touchEliminateMode) {
+                                  if (!isElim && isPicked) {
+                                    onSelectAnswer(q.id, "");
+                                  }
                                   onToggleEliminate(q.id, label);
                                 } else {
+                                  if (isElim) {
+                                    onToggleEliminate(q.id, label);
+                                  }
                                   onSelectAnswer(q.id, label);
                                 }
                               }}
                               onContextMenu={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
-                                if (canInteractQuestion) {
-                                  onToggleEliminate(q.id, label);
+                                if (!canInteractQuestion) return;
+                                onFocusQuestion(q.id);
+                                if (!isElim && isPicked) {
+                                  onSelectAnswer(q.id, "");
                                 }
+                                onToggleEliminate(q.id, label);
                               }}
-                              className={`relative h-8 rounded-lg border text-xs font-bold transition disabled:cursor-default sm:w-9 ${pillCls} ${
+                              className={`relative h-10 rounded-lg border text-xs font-bold tabular-nums tracking-normal transition disabled:cursor-default sm:h-9 sm:w-9 ${pillCls} ${
                                 isElim && canInteractQuestion
                                   ? "opacity-35 line-through"
                                   : ""
@@ -1839,17 +1973,31 @@ export function TokenReader({
                         <select
                           disabled={!canInteractQuestion}
                           value={selected}
-                          onChange={(e) =>
-                            onSelectAnswer(q.id, e.target.value)
-                          }
-                          className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-80"
+                          onChange={(e) => {
+                            onFocusQuestion(q.id);
+                            setBankHint(null);
+                            onSelectAnswer(q.id, e.target.value);
+                          }}
+                          className="min-h-[40px] rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-80"
                         >
                           <option value="">-- 选择词库选项 --</option>
-                          {unit.wordBank.map((w) => (
-                            <option key={w.key} value={w.key}>
-                              {w.key}. {w.text}
-                            </option>
-                          ))}
+                          {unit.wordBank.map((w) => {
+                            const usedByOtherNums = (
+                              usedBankByNumbers.get(w.key) ?? []
+                            ).filter((num) => num !== q.number);
+                            return (
+                              <option
+                                key={w.key}
+                                value={w.key}
+                                disabled={usedByOtherNums.length > 0}
+                              >
+                                {w.key}. {w.text}
+                                {usedByOtherNums.length > 0
+                                  ? `（已用于第 ${usedByOtherNums.join("、")} 题）`
+                                  : ""}
+                              </option>
+                            );
+                          })}
                         </select>
                         {isQuestionChecked && (
                           <span className="text-xs font-semibold text-[var(--correct)]">
@@ -2060,7 +2208,7 @@ export function TokenReader({
           >
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[var(--accent)] px-1.5 text-xs font-bold text-white">
+                <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-[var(--accent)] px-1.5 text-xs font-bold tabular-nums tracking-normal text-white">
                   {quickPickQuestion.number}
                 </span>
                 <span className="text-xs font-semibold text-[var(--ink)]">
@@ -2069,8 +2217,14 @@ export function TokenReader({
                 {answers[quickPickQuestion.id] && (
                   <button
                     type="button"
-                    onClick={() => onSelectAnswer(quickPickQuestion.id, "")}
-                    className="rounded-md border border-[var(--paper-border)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)] hover:border-[var(--wrong)] hover:text-[var(--wrong)]"
+                    onClick={() => {
+                      onFocusQuestion(quickPickQuestion.id);
+                      onSelectAnswer(quickPickQuestion.id, "");
+                      setBankHint(
+                        `已清除第 ${quickPickQuestion.number} 空的作答，可重新选词。`
+                      );
+                    }}
+                    className="min-h-[36px] rounded-md border border-[var(--paper-border)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)] hover:border-[var(--wrong)] hover:text-[var(--wrong)]"
                   >
                     清除已选
                   </button>
@@ -2080,7 +2234,7 @@ export function TokenReader({
                 <button
                   type="button"
                   onClick={() => handleStepQuickPick(-1)}
-                  className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--paper-border)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   title="上一空"
                   aria-label="上一空"
                 >
@@ -2089,7 +2243,7 @@ export function TokenReader({
                 <button
                   type="button"
                   onClick={() => handleStepQuickPick(1)}
-                  className="rounded-md border border-[var(--paper-border)] p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--paper-border)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   title="下一空"
                   aria-label="下一空"
                 >
@@ -2098,13 +2252,23 @@ export function TokenReader({
                 <button
                   type="button"
                   onClick={() => setQuickPickQuestionId(null)}
-                  className="ml-1 rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                  className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                   aria-label="关闭快速选词"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
+
+            {bankHint && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mb-2.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-900"
+              >
+                {bankHint}
+              </div>
+            )}
 
             <div className="grid grid-cols-3 gap-1.5 text-xs sm:grid-cols-5">
               {unit.wordBank.map((item) => {
@@ -2118,29 +2282,8 @@ export function TokenReader({
                   <button
                     key={item.key}
                     type="button"
-                    onClick={() => {
-                      onSelectAnswer(quickPickQuestion.id, item.key);
-                      const idx = questionsToRender.findIndex(
-                        (q) => q.id === quickPickQuestion.id
-                      );
-                      const isEditable = (itemQ: ObjectiveQuestion) =>
-                        !(
-                          studyMode === "study" &&
-                          checkedQuestionIds.has(itemQ.id)
-                        );
-                      const nextQ =
-                        questionsToRender
-                          .slice(idx + 1)
-                          .find((q) => isEditable(q) && !answers[q.id]) ??
-                        questionsToRender.slice(idx + 1).find(isEditable);
-                      if (nextQ) {
-                        setQuickPickQuestionId(nextQ.id);
-                        onFocusQuestion(nextQ.id);
-                      } else {
-                        setQuickPickQuestionId(null);
-                      }
-                    }}
-                    className={`rounded-lg border px-2 py-1.5 text-left transition ${
+                    onClick={() => handleQuickPickWord(item.key)}
+                    className={`min-h-[40px] rounded-lg border px-2 py-1.5 text-left transition ${
                       isCurrent
                         ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                         : usedElsewhere
@@ -2164,8 +2307,8 @@ export function TokenReader({
                         </span>
                       </span>
                       {usedElsewhere && (
-                        <span className="shrink-0 text-[10px] opacity-75">
-                          {usedNums[0]}
+                        <span className="shrink-0 whitespace-nowrap text-[10px] tabular-nums tracking-normal opacity-75">
+                          第{usedNums[0]}题
                         </span>
                       )}
                     </div>

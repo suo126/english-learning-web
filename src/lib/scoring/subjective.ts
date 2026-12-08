@@ -1,4 +1,5 @@
 import type { TranslationSection, WritingSection } from "@/lib/schema/paper";
+import { extractEnglishWords } from "./word-count";
 
 export interface SubjectiveDimensionScore {
   label: string;
@@ -142,7 +143,7 @@ export function projectScore106(score15: number): number {
 
 export function computeTextMetrics(text: string): SubjectiveTextMetrics {
   const trimmed = text.trim();
-  const words = trimmed.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? [];
+  const words = extractEnglishWords(trimmed);
   const wordCount = words.length;
 
   const paragraphs = trimmed

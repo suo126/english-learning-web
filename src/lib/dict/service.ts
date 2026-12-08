@@ -17,6 +17,10 @@ export type DictLookupStatus = "ok" | "not-found" | "upstream-error";
 
 export interface DictLookupResult {
   word: string;
+  /** The clicked token with its original capitalization/punctuation preserved. */
+  originalWord?: string;
+  /** Heuristic flag: the token looks like a proper noun or acronym. */
+  properNoun?: boolean;
   phonetic: string;
   audioUrl: string;
   zhSummary: string;
@@ -35,6 +39,139 @@ const MAX_CANDIDATES = 5;
 const MAX_GLOSS_TARGETS = 3;
 
 /**
+ * Capitalized words that are overwhelmingly sentence-initial function words or
+ * common nouns. A single leading capital is ambiguous without sentence
+ * position, so these are not treated as proper nouns.
+ */
+const COMMON_CAPITALIZED_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "this",
+  "that",
+  "these",
+  "those",
+  "it",
+  "he",
+  "she",
+  "they",
+  "we",
+  "you",
+  "i",
+  "his",
+  "her",
+  "its",
+  "their",
+  "our",
+  "my",
+  "your",
+  "in",
+  "on",
+  "at",
+  "for",
+  "with",
+  "by",
+  "from",
+  "as",
+  "to",
+  "of",
+  "about",
+  "after",
+  "before",
+  "during",
+  "however",
+  "although",
+  "though",
+  "when",
+  "while",
+  "if",
+  "because",
+  "since",
+  "so",
+  "but",
+  "and",
+  "or",
+  "there",
+  "here",
+  "many",
+  "most",
+  "some",
+  "all",
+  "both",
+  "each",
+  "every",
+  "such",
+  "what",
+  "which",
+  "who",
+  "whom",
+  "whose",
+  "why",
+  "how",
+  "where",
+  "first",
+  "second",
+  "third",
+  "finally",
+  "moreover",
+  "therefore",
+  "thus",
+  "also",
+  "then",
+  "now",
+  "today",
+  "recently",
+  "according",
+  "research",
+  "studies",
+  "students",
+  "people",
+  "experts",
+  "scientists",
+  "parents",
+  "teachers",
+  "children",
+  "young",
+  "old",
+  "more",
+  "less",
+  "fewer",
+  "better",
+  "worse",
+  "new",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "not",
+  "no",
+  "yes",
+  "do",
+  "does",
+  "did",
+  "is",
+  "are",
+  "was",
+  "were",
+  "be",
+  "been",
+  "being",
+  "have",
+  "has",
+  "had",
+  "can",
+  "could",
+  "may",
+  "might",
+  "must",
+  "should",
+  "would",
+  "will",
+  "shall",
+]);
+
+/**
  * Normalizes a clicked token: typographic apostrophes/dashes are folded to
  * ASCII, surrounding quotes/punctuation are stripped. Keeping the internal
  * apostrophe matters: `student’s` and `student's` must normalize to the same
@@ -49,6 +186,42 @@ export function normalizeWord(raw: string): string {
     .toLowerCase()
     .replace(/^[^a-z]+/, "")
     .replace(/[^a-z]+$/, "");
+}
+
+/**
+ * Best-effort proper-noun detection used only to decide whether a machine
+ * translation is trustworthy. It deliberately errs toward treating ambiguous
+ * sentence-initial capitals as ordinary words (see the suffix/common-word
+ * exclusions); acronyms, internal capitals, and Title Case phrases are clear.
+ */
+export function isLikelyProperNoun(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  const words = trimmed.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? [];
+  if (words.length === 0) return false;
+
+  if (words.length > 1) {
+    // New York / Lao Zi / Central Park: every word is capitalized.
+    return words.every((part) => /^[A-Z]/.test(part));
+  }
+
+  const letters = words[0];
+  if (!letters) return false;
+  // ChatGPT / iPhone / McDonald's
+  if (/[a-z][A-Z]/.test(letters)) return true;
+  // CET / AI / NASA
+  if (letters.length >= 2 && letters === letters.toUpperCase()) return true;
+
+  if (/^[A-Z]/.test(trimmed)) {
+    const lower = letters.toLowerCase();
+    if (COMMON_CAPITALIZED_WORDS.has(lower)) return false;
+    // Inflected/common forms are far more likely to be sentence-initial
+    // ordinary words than proper nouns.
+    if (/(?:s|ed|ing|ly)$/.test(lower)) return false;
+    return true;
+  }
+
+  return false;
 }
 
 function isDoubledConsonant(stem: string): boolean {
@@ -199,6 +372,25 @@ async function fetchYoudaoGloss(word: string): Promise<GlossOutcome> {
   }
 }
 
+function isAcceptableMyMemoryGloss(word: string, text: string): boolean {
+  const cleaned = text.replace(/\s+/g, " ").trim();
+  if (!cleaned) return false;
+  const zhChars = cleaned.match(/[㐀-鿿]/g) ?? [];
+  if (zhChars.length === 0) return false;
+  // Sentence-length output and sentence punctuation are translation noise, not
+  // a dictionary gloss.
+  if (cleaned.length > 24) return false;
+  if (/[。！？!?]/.test(cleaned)) return false;
+  const lettersOnly = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+  // An echo of the English headword is not a translation.
+  if (lettersOnly(cleaned) === lettersOnly(word)) return false;
+  // A one-character gloss for a long English word is usually a fragment.
+  if (zhChars.length === 1 && word.replace(/[^A-Za-z]/g, "").length > 3) {
+    return false;
+  }
+  return true;
+}
+
 async function fetchMyMemoryGloss(word: string): Promise<GlossOutcome> {
   try {
     const res = await fetchWithTimeout(
@@ -210,7 +402,10 @@ async function fetchMyMemoryGloss(word: string): Promise<GlossOutcome> {
       responseData?: { translatedText?: string };
     };
     const text = json.responseData?.translatedText?.trim() ?? "";
-    if (text.toLowerCase() === word.toLowerCase()) {
+    if (!isAcceptableMyMemoryGloss(word, text)) {
+      // A definitive "no usable gloss" rather than a service failure: the
+      // popover should honestly say the word is not covered, not that the
+      // dictionary is offline.
       return { text: "", unavailable: false };
     }
     return { text: cleanGloss(text), unavailable: false };
@@ -287,7 +482,12 @@ interface CachedRowLike {
   source: string;
 }
 
-function resultFromCache(row: CachedRowLike, word: string): DictLookupResult {
+function resultFromCache(
+  row: CachedRowLike,
+  word: string,
+  originalWord: string,
+  properNoun: boolean
+): DictLookupResult {
   let meanings: DictMeaningGroup[] = [];
   try {
     meanings = JSON.parse(row.meaningsJson) as DictMeaningGroup[];
@@ -296,6 +496,8 @@ function resultFromCache(row: CachedRowLike, word: string): DictLookupResult {
   }
   return {
     word,
+    originalWord,
+    ...(properNoun ? { properNoun: true } : {}),
     phonetic: row.phonetic,
     audioUrl: row.audioUrl,
     zhSummary: row.zhSummary,
@@ -308,11 +510,19 @@ function resultFromCache(row: CachedRowLike, word: string): DictLookupResult {
 }
 
 function isUsableCacheRow(row: CachedRowLike): boolean {
-  // Legacy rows written before the Youdao fallback existed either have no
-  // Chinese gloss (Worker could not reach MyMemory) or contain low-quality
-  // machine output. Ignore them so the next click upgrades the entry.
-  if (row.source === "mymemory") return false;
-  return HAS_CJK.test(row.zhSummary);
+  if (!HAS_CJK.test(row.zhSummary)) return false;
+  const sources = row.source.split("+");
+  if (sources.includes("mymemory") || sources.includes("mymemory-v2")) {
+    // Legacy machine-translation-only rows (including the earlier `mymemory`
+    // and `mymemory-v2` formats) are not trusted. A row is only usable when a
+    // dictionary entry, Youdao gloss, or the bundled glossary anchors it.
+    return (
+      sources.includes("dictionaryapi") ||
+      sources.includes("youdao") ||
+      sources.includes("offline-glossary")
+    );
+  }
+  return true;
 }
 
 /**
@@ -327,7 +537,27 @@ export async function lookupWord(
   const word = normalizeWord(rawWord);
   if (!word) return null;
 
+  const originalWord = rawWord.trim().slice(0, 128);
+  const properNoun = isLikelyProperNoun(rawWord);
   const candidates = wordCandidates(word);
+
+  if (candidates.length === 0) {
+    // Multi-word phrases, single letters, and non-English tokens have no
+    // dictionary candidate. Return an honest miss instead of querying with an
+    // empty candidate list; the original case is still preserved for display.
+    return {
+      word,
+      originalWord,
+      ...(properNoun ? { properNoun: true } : {}),
+      phonetic: "",
+      audioUrl: "",
+      zhSummary: "",
+      meanings: [],
+      source: "offline-miss",
+      fromCache: false,
+      status: "not-found",
+    };
+  }
 
   // The cache is an optimization only: a missing/unreachable database must not
   // take word lookup down with it.
@@ -350,7 +580,7 @@ export async function lookupWord(
         ...cached.filter((row) => row.word !== word),
       ];
       const hit = ordered.find(isUsableCacheRow);
-      if (hit) return resultFromCache(hit, word);
+      if (hit) return resultFromCache(hit, word, originalWord, properNoun);
     } catch (err) {
       console.error("[dict] cache read failed:", err);
     }
@@ -388,7 +618,10 @@ export async function lookupWord(
     if (outcome.unavailable) glossUnavailable = true;
   }
 
-  if (!zhSummary) {
+  if (!zhSummary && dictData && !properNoun) {
+    // MyMemory is only used to supplement a word that dictionaryapi already
+    // confirmed, and never for likely proper nouns/acronyms. This keeps
+    // machine-translation noise out of the popover and the cache.
     for (const target of glossTargets.slice(0, 2)) {
       const outcome = await fetchMyMemoryGloss(target);
       if (outcome.text) {
@@ -432,6 +665,8 @@ export async function lookupWord(
 
   const result: DictLookupResult = {
     word,
+    originalWord,
+    ...(properNoun ? { properNoun: true } : {}),
     phonetic: dictData?.phonetic ?? "",
     audioUrl: dictData?.audioUrl ?? "",
     zhSummary,
@@ -443,7 +678,8 @@ export async function lookupWord(
     ...(offlineFallback ? { offlineFallback: true } : {}),
   };
 
-  if (status === "ok" && db) {
+  const myMemoryOnly = glossSource === "mymemory" && !dictData;
+  if (status === "ok" && db && !myMemoryOnly) {
     try {
       await db
         .insert(dictCache)

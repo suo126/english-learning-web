@@ -17,9 +17,9 @@ export default function RootLayout({
 
   return (
     <html lang="zh-CN">
-      <body className="min-h-screen flex flex-col">
+      <body className="flex min-h-screen w-full flex-col">
         <TopNav defaultPaperId={defaultPaperId} />
-        <main className="flex-1">{children}</main>
+        <main className="w-full min-w-0 flex-1">{children}</main>
       </body>
     </html>
   );

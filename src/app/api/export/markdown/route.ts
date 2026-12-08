@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, inArray } from "drizzle-orm";
 import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
-import { vocabEntries, wrongQuestions } from "@/lib/db/schema";
+import { dictCache, vocabEntries, wrongQuestions } from "@/lib/db/schema";
+import { normalizeWord, wordCandidates } from "@/lib/dict/service";
 
 export const dynamic = "force-dynamic";
 
@@ -76,12 +77,70 @@ export async function GET(req: Request) {
     lines.push("_暂无生词记录。_");
     lines.push("");
   } else {
-    lines.push("| 单词 | 音标 | 释义 | 原文例句 | 笔记 | 状态 |");
-    lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
+    const missingPhoneticKeys = new Set<string>();
     for (const v of vocabs) {
-      lines.push(
-        `| **${escapePipe(v.word)}** | ${escapePipe(v.phonetic || "-")} | ${escapePipe(v.meaning)} | ${escapePipe(v.contextSentence || "-")} | ${escapePipe(v.note || "-")} | ${v.mastered ? "已掌握" : "复习中"} |`
-      );
+      if (v.phonetic.trim()) continue;
+      const norm = normalizeWord(v.word);
+      if (!norm) continue;
+      for (const candidate of wordCandidates(norm)) {
+        missingPhoneticKeys.add(candidate);
+      }
+    }
+
+    const cachedPhonetics = new Map<string, string>();
+    if (missingPhoneticKeys.size > 0) {
+      const keys = Array.from(missingPhoneticKeys);
+      const chunkSize = 200;
+      for (let i = 0; i < keys.length; i += chunkSize) {
+        const rows = await db
+          .select({ word: dictCache.word, phonetic: dictCache.phonetic })
+          .from(dictCache)
+          .where(inArray(dictCache.word, keys.slice(i, i + chunkSize)));
+        for (const row of rows) {
+          if (row.phonetic.trim()) {
+            cachedPhonetics.set(row.word, row.phonetic.trim());
+          }
+        }
+      }
+    }
+
+    const resolvedVocabs = vocabs.map((v) => {
+      let resolvedPhonetic = v.phonetic.trim();
+      if (!resolvedPhonetic) {
+        const norm = normalizeWord(v.word);
+        if (norm) {
+          for (const candidate of wordCandidates(norm)) {
+            const hit = cachedPhonetics.get(candidate);
+            if (hit) {
+              resolvedPhonetic = hit;
+              break;
+            }
+          }
+        }
+      }
+      return { ...v, resolvedPhonetic };
+    });
+
+    const hasAnyPhonetic = resolvedVocabs.some(
+      (v) => v.resolvedPhonetic.length > 0
+    );
+
+    if (hasAnyPhonetic) {
+      lines.push("| 单词 | 音标 | 释义 | 原文例句 | 笔记 | 状态 |");
+      lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
+      for (const v of resolvedVocabs) {
+        lines.push(
+          `| **${escapePipe(v.word)}** | ${escapePipe(v.resolvedPhonetic || "-")} | ${escapePipe(v.meaning)} | ${escapePipe(v.contextSentence || "-")} | ${escapePipe(v.note || "-")} | ${v.mastered ? "已掌握" : "复习中"} |`
+        );
+      }
+    } else {
+      lines.push("| 单词 | 释义 | 原文例句 | 笔记 | 状态 |");
+      lines.push("| :--- | :--- | :--- | :--- | :--- |");
+      for (const v of resolvedVocabs) {
+        lines.push(
+          `| **${escapePipe(v.word)}** | ${escapePipe(v.meaning)} | ${escapePipe(v.contextSentence || "-")} | ${escapePipe(v.note || "-")} | ${v.mastered ? "已掌握" : "复习中"} |`
+        );
+      }
     }
     lines.push("");
   }

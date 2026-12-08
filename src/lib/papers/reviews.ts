@@ -27,6 +27,12 @@ const IsoDateSchema = z
 
 export const ReviewSourceSchema = z.enum(["human", "upstream"]);
 
+export const ParaphrasePairSchema = z.object({
+  source: z.string().trim().min(1),
+  option: z.string().trim().min(1),
+  note: z.string().trim().min(1).optional(),
+});
+
 export const QuestionReviewSchema = z.object({
   summary: z.string().trim().min(1),
   steps: z.array(z.string().trim().min(1)),
@@ -40,6 +46,7 @@ export const QuestionReviewSchema = z.object({
       z.string().trim().min(1)
     )
     .optional(),
+  paraphrases: z.array(ParaphrasePairSchema).optional(),
   source: ReviewSourceSchema,
   reviewedAt: IsoDateSchema,
 });

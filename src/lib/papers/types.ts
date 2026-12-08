@@ -25,6 +25,20 @@ export type MissingPaperPart =
   | "writing"
   | "translation";
 
+export type PaperAudioStatus =
+  | "complete"
+  | "partial"
+  | "missing"
+  | "reading_only"
+  | "disabled";
+
+export interface PaperUnitSummary {
+  part: "listening" | "reading" | "writing" | "translation";
+  unitId: string;
+  label: string;
+  questionCount: number;
+}
+
 export interface PaperManifestEntry {
   id: string;
   examType: "cet4" | "cet6";
@@ -51,6 +65,10 @@ export interface PaperManifestEntry {
     url: string | null;
     durationSec: number | null;
   };
+  audioStatus: PaperAudioStatus;
+  hasAudio: boolean;
+  missingAudioUnits?: number;
+  unitsSummary?: PaperUnitSummary[];
   contentHash: string;
   hasReviews: boolean;
   published: boolean;
@@ -138,10 +156,17 @@ export interface ClientPaper {
 
 export type StaticReviewSource = "human" | "upstream";
 
+export interface ReviewParaphrasePair {
+  source: string;
+  option: string;
+  note?: string;
+}
+
 export interface StaticQuestionReview {
   summary: string;
   steps: string[];
   optionNotes?: Record<string, string>;
+  paraphrases?: ReviewParaphrasePair[];
   source: StaticReviewSource;
   reviewedAt: string;
 }
@@ -151,10 +176,17 @@ export interface AnswerCheckAudioRange {
   endMs: number;
 }
 
+export interface ReviewCoverageInfo {
+  reviewed: number;
+  total: number;
+}
+
 export interface AnswerCheckResponse {
   isCorrect: boolean;
   correctAnswer: string;
   evidenceSentenceIds: string[];
   audioRange: AnswerCheckAudioRange | null;
   review: StaticQuestionReview | null;
+  reviewCoverage?: ReviewCoverageInfo;
+  fallbackExplanation?: string | null;
 }
