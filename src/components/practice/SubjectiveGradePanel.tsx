@@ -80,7 +80,7 @@ export function SubjectiveGradePanel({
 
       {disabled && (
         <p className="text-[11px] text-[var(--ink-muted)]">
-          考试模式下已隐藏实时批改，请交卷或切换至「复盘态 / 做题态」后查看估分与建议。
+          考试模式下已隐藏实时批改，请交卷或切换至「解析模式 / 精学模式」后查看估分与建议。
         </p>
       )}
 
