@@ -291,27 +291,37 @@
                 {
                   "id": "l-c1-s1",
                   "en": "In many crowded metropolitan areas, summer asphalt roofs absorb sunlight all afternoon and push evening temperatures sharply higher.",
-                  "zh": "在许多拥挤的大都市区，夏季的沥青屋顶整个下午都在吸收阳光，使夜间气温急剧升高。"
+                  "zh": "在许多拥挤的大都市区，夏季的沥青屋顶整个下午都在吸收阳光，使夜间气温急剧升高。",
+                  "startMs": 92480,
+                  "endMs": 100750
                 },
                 {
                   "id": "l-c1-s2",
                   "en": "To counter this heat island effect, urban planners are increasingly turning flat rooftops into lightweight gardens planted with drought-resistant herbs and grasses.",
-                  "zh": "为了缓解这种热岛效应，城市规划者越来越多地把平屋顶改造成种植耐旱草本植物的轻质屋顶花园。"
+                  "zh": "为了缓解这种热岛效应，城市规划者越来越多地把平屋顶改造成种植耐旱草本植物的轻质屋顶花园。",
+                  "startMs": 102185,
+                  "endMs": 111945
                 },
                 {
                   "id": "l-c1-s3",
                   "en": "Field measurements across twelve office buildings showed that planted roofs lowered indoor cooling demand by nearly twenty percent during peak July weeks.",
-                  "zh": "对十二栋办公楼的实地测量表明，在七月高温高峰周内，绿化屋顶将室内制冷需求降低了近百分之二十。"
+                  "zh": "对十二栋办公楼的实地测量表明，在七月高温高峰周内，绿化屋顶将室内制冷需求降低了近百分之二十。",
+                  "startMs": 113490,
+                  "endMs": 122035
                 },
                 {
                   "id": "l-c1-s4",
                   "en": "Beyond saving electricity, soil layers also act like giant sponges, soaking up heavy rain before it overwhelms aging street drains.",
-                  "zh": "除了省电之外，土壤层还像巨大的海绵一样，在大雨冲垮老旧街道排水系统前先将其吸收。"
+                  "zh": "除了省电之外，土壤层还像巨大的海绵一样，在大雨冲垮老旧街道排水系统前先将其吸收。",
+                  "startMs": 123490,
+                  "endMs": 132825
                 },
                 {
                   "id": "l-c1-s5",
                   "en": "Although structural checks add upfront cost, researchers conclude that green roofs typically pay for themselves within seven to ten years.",
-                  "zh": "尽管结构检测会增加前期成本，研究人员仍得出结论：绿色屋顶通常在七到十年内即可收回成本。"
+                  "zh": "尽管结构检测会增加前期成本，研究人员仍得出结论：绿色屋顶通常在七到十年内即可收回成本。",
+                  "startMs": 134240,
+                  "endMs": 142580
                 }
               ]
             }

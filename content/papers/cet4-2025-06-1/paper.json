@@ -271,7 +271,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-a-2-s4"
+                "l-sec-a-2-s8"
               ]
             }
           ],
@@ -701,7 +701,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-b-1-s11"
+                "l-sec-b-1-s10"
               ]
             },
             {
@@ -846,13 +846,15 @@
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Fixed?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 673460,
+                  "endMs": 674150
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "What do you mean?",
                   "speaker": "W",
-                  "startMs": 674130,
+                  "startMs": 674150,
                   "endMs": 675190
                 },
                 {
@@ -1074,7 +1076,8 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s13"
+                "l-sec-b-2-s14",
+                "l-sec-b-2-s15"
               ]
             },
             {
@@ -1128,6 +1131,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
+                "l-sec-b-2-s33",
                 "l-sec-b-2-s34"
               ]
             }
@@ -1467,7 +1471,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-c-2-s7"
+                "l-sec-c-2-s8"
               ]
             },
             {

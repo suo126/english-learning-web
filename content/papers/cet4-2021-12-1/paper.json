@@ -276,7 +276,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-a-2-s4"
+                "l-sec-a-2-s8"
               ]
             },
             {
@@ -303,7 +303,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-a-2-s13"
+                "l-sec-a-2-s12"
               ]
             }
           ],
@@ -1027,7 +1027,8 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s19"
+                "l-sec-b-2-s11",
+                "l-sec-b-2-s12"
               ]
             },
             {
@@ -1054,7 +1055,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s4"
+                "l-sec-b-2-s24"
               ]
             },
             {
@@ -1408,7 +1409,8 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-c-2-s1"
+                "l-sec-c-2-s5",
+                "l-sec-c-2-s6"
               ]
             },
             {
@@ -1639,7 +1641,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-c-3-s12"
+                "l-sec-c-3-s13"
               ]
             }
           ],

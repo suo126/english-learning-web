@@ -143,7 +143,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-a-1-s3"
+                "l-sec-a-1-s9"
               ]
             }
           ],
@@ -811,7 +811,9 @@
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "Yes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 694170,
+                  "endMs": 695130
                 },
                 {
                   "id": "l-sec-b-2-s17",
@@ -992,7 +994,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s3"
+                "l-sec-b-2-s11"
               ]
             },
             {
@@ -1019,7 +1021,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s16"
+                "l-sec-b-2-s17"
               ]
             },
             {
@@ -1046,7 +1048,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s15"
+                "l-sec-b-2-s27"
               ]
             },
             {
@@ -1235,7 +1237,8 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-c-1-s3"
+                "l-sec-c-1-s6",
+                "l-sec-c-1-s7"
               ]
             },
             {
@@ -1337,16 +1340,18 @@
                   "id": "l-sec-c-2-s10",
                   "en": "To date, his online page to raise funds has brought in more than $44,000 and counting, raising more than $17,000 in just one day, with the help of many famous actors and others.",
                   "startMs": 1122400,
-                  "endMs": 1142180
+                  "endMs": 1138810
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "People from all over the country are sending special handcrafted bags to help the young man with his mission to help those in need."
+                  "en": "People from all over the country are sending special handcrafted bags to help the young man with his mission to help those in need.",
+                  "startMs": 1138810,
+                  "endMs": 1147130
                 },
                 {
                   "id": "l-sec-c-2-s12",
                   "en": "Many are hoping the simple act of kindness spreads.",
-                  "startMs": 1146660,
+                  "startMs": 1147130,
                   "endMs": 1151700
                 },
                 {
@@ -1410,7 +1415,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-c-2-s13"
+                "l-sec-c-2-s7"
               ]
             },
             {
@@ -1581,7 +1586,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-c-3-s3"
+                "l-sec-c-3-s5"
               ]
             },
             {
@@ -1635,7 +1640,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-c-3-s1"
+                "l-sec-c-3-s10"
               ]
             }
           ],

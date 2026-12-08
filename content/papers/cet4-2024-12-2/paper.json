@@ -256,7 +256,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-a-2-s2"
+                "l-sec-a-2-s1"
               ]
             },
             {
@@ -430,7 +430,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-a-3-s3"
+                "l-sec-a-3-s8"
               ]
             }
           ],
@@ -608,7 +608,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-b-1-s4"
+                "l-sec-b-1-s7"
               ]
             },
             {
@@ -860,7 +860,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s3"
+                "l-sec-b-2-s6"
               ]
             },
             {
@@ -1274,7 +1274,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-c-2-s6"
+                "l-sec-c-2-s7"
               ]
             },
             {

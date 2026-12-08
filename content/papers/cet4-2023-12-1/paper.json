@@ -271,7 +271,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-a-2-s2"
+                "l-sec-a-2-s8"
               ]
             }
           ],
@@ -376,7 +376,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-a-3-s3"
+                "l-sec-a-3-s5"
               ]
             },
             {
@@ -653,7 +653,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-b-1-s1"
+                "l-sec-b-1-s7"
               ]
             },
             {
@@ -707,7 +707,8 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-b-1-s17"
+                "l-sec-b-1-s22",
+                "l-sec-b-1-s23"
               ]
             },
             {
@@ -734,7 +735,8 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-b-1-s3"
+                "l-sec-b-1-s25",
+                "l-sec-b-1-s26"
               ]
             }
           ],
@@ -1141,7 +1143,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-c-1-s1"
+                "l-sec-c-1-s2"
               ]
             },
             {
@@ -1168,7 +1170,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-c-1-s7"
+                "l-sec-c-1-s8"
               ]
             },
             {
@@ -1384,7 +1386,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-c-2-s10"
+                "l-sec-c-2-s15"
               ]
             }
           ],
@@ -1600,7 +1602,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-c-3-s10"
+                "l-sec-c-3-s13"
               ]
             }
           ],

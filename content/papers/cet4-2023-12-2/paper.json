@@ -112,7 +112,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-a-1-s1"
+                "l-sec-a-1-s2"
               ]
             },
             {
@@ -403,7 +403,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-a-3-s1"
+                "l-sec-a-3-s4"
               ]
             },
             {
@@ -430,7 +430,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-a-3-s8"
+                "l-sec-a-3-s11"
               ]
             }
           ],
@@ -784,7 +784,7 @@
               ],
               "answer": "B",
               "evidenceSentenceIds": [
-                "l-sec-b-1-s34"
+                "l-sec-b-1-s33"
               ]
             }
           ],
@@ -823,13 +823,15 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Good afternoon.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 621440,
+                  "endMs": 622310
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "Yes, we reserved our rooms yesterday morning on your website for three nights.",
                   "speaker": "M",
-                  "startMs": 622110,
+                  "startMs": 622310,
                   "endMs": 627230
                 },
                 {
@@ -1008,7 +1010,7 @@
               ],
               "answer": "C",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s4"
+                "l-sec-b-2-s27"
               ]
             },
             {
@@ -1062,7 +1064,7 @@
               ],
               "answer": "D",
               "evidenceSentenceIds": [
-                "l-sec-b-2-s19"
+                "l-sec-b-2-s20"
               ]
             },
             {
@@ -1485,7 +1487,7 @@
               ],
               "answer": "A",
               "evidenceSentenceIds": [
-                "l-sec-c-2-s14"
+                "l-sec-c-2-s15"
               ]
             }
           ],
