@@ -38,6 +38,8 @@ import { AnswerReviewPanel } from "./AnswerReviewPanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface ListeningPlayerProps {
+  /** Sticky offset for the audio bar; defaults to just under the TopNav. */
+  stickyTopClassName?: string;
   paperId: string;
   contentHash?: string;
   userId?: string;
@@ -148,6 +150,7 @@ function formatSec(sec: number): string {
 }
 
 export function ListeningPlayer({
+  stickyTopClassName = "top-14",
   paperId,
   contentHash,
   userId,
@@ -595,7 +598,12 @@ export function ListeningPlayer({
     0,
     Math.min(unitDurationSec, currentSec - displayStartSec)
   );
-  const remainingSec = Math.max(0, unitDurationSec - relativeSec);
+  // P0-B: the remaining time belongs to the audio track only and must never
+  // render negative (the exam countdown lives in the workspace header).
+  const remainingSec =
+    Number.isFinite(unitDurationSec) && unitDurationSec > 0
+      ? Math.max(0, unitDurationSec - relativeSec)
+      : 0;
 
   // Resolve which unit corresponds to a given timestamp (ms) on a shared paper-level track
   const findUnitIdByTimeMs = useCallback(
@@ -1202,9 +1210,11 @@ export function ListeningPlayer({
       )}
 
       {/* Audio Control Bar (sticky so controls stay reachable while scrolling) */}
-      <section className="sticky top-14 z-20 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-3.5 shadow-sm backdrop-blur sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+      <section
+        className={`sticky z-20 max-w-full overflow-x-hidden rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-3.5 shadow-sm backdrop-blur sm:p-4 ${stickyTopClassName}`}
+      >
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
             <span
               className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                 isExamMode
@@ -1273,7 +1283,7 @@ export function ListeningPlayer({
           </div>
 
           {/* Right-side Controls: Exam actions OR Speed + Script Mask + Bilingual Toggles */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             {isExamMode && hasAudio ? (
               <>
                 {examSessionActive && examManualBrowsing && onExamResumeFollow && (
@@ -1507,7 +1517,7 @@ export function ListeningPlayer({
                   </div>
                   <span className="shrink-0 font-mono text-xs text-[var(--ink-muted)]">
                     {durationReady
-                      ? `剩余 -${formatSec(remainingSec)}`
+                      ? `剩余 ${formatSec(remainingSec)}`
                       : "--:--"}
                   </span>
                 </div>
@@ -1802,14 +1812,14 @@ export function ListeningPlayer({
                             <button
                               type="button"
                               onClick={() => playSentence(sentence, false)}
-                              className={`rounded-md p-1.5 transition ${
+                              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition ${
                                 isActive
                                   ? "bg-[var(--accent)] text-white"
                                   : "bg-white text-[var(--ink-muted)] ring-1 ring-[var(--paper-border)] hover:text-[var(--accent)]"
                               }`}
                               title={`跳转到 ${formatSec(sentence.startMs / 1000 - sliceStartSec)}`}
                             >
-                              <Play className="h-3 w-3" />
+                              <Play className="h-3.5 w-3.5" />
                             </button>
                             <button
                               type="button"
@@ -1818,14 +1828,14 @@ export function ListeningPlayer({
                                   ? setLoopSentenceId(null)
                                   : playSentence(sentence, true)
                               }
-                              className={`rounded-md p-1.5 transition ${
+                              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition ${
                                 isLooping
                                   ? "bg-[var(--accent)] text-white"
                                   : "bg-white text-[var(--ink-muted)] ring-1 ring-[var(--paper-border)] hover:text-[var(--accent)]"
                               }`}
                               title={isLooping ? "取消单句循环" : "单句循环精听"}
                             >
-                              <Repeat1 className="h-3 w-3" />
+                              <Repeat1 className="h-3.5 w-3.5" />
                             </button>
                           </div>
                         )}
@@ -2160,8 +2170,10 @@ export function ListeningPlayer({
                                 onContextMenu={(e) => {
                                   e.preventDefault();
                                   e.stopPropagation();
-                                  if (canInteractAnswer)
+                                  if (canInteractAnswer) {
+                                    onFocusQuestion(q.id);
                                     onToggleEliminate(q.id, opt.key);
+                                  }
                                 }}
                                 className={`flex w-full items-stretch rounded-xl border transition ${btnCls}`}
                               >
@@ -2169,8 +2181,10 @@ export function ListeningPlayer({
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    if (canInteractAnswer)
+                                    if (canInteractAnswer) {
+                                      onFocusQuestion(q.id);
                                       onSelectAnswer(q.id, opt.key);
+                                    }
                                   }}
                                   className={`flex flex-1 items-start gap-2.5 px-3 py-2 text-left text-xs ${
                                     isElim && canInteractAnswer
@@ -2203,6 +2217,7 @@ export function ListeningPlayer({
                                     type="button"
                                     onClick={(e) => {
                                       e.stopPropagation();
+                                      onFocusQuestion(q.id);
                                       onToggleEliminate(q.id, opt.key);
                                     }}
                                     className={`flex shrink-0 items-center justify-center border-l border-[var(--paper-border)]/70 px-2.5 transition ${
