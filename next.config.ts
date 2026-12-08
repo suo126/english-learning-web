@@ -5,10 +5,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   serverExternalPackages: ["@libsql/client"],
   outputFileTracingIncludes: {
-    // Route handlers score an answer by reading exactly one paper/review file.
+    // Papers, reviews, and translations are read from the R2 `CONTENT` bucket on
+    // Workers and from `process.cwd()/content` locally, so do not trace them here.
     "/api/*": [
-      "./content/papers/**/paper.json",
-      "./content/reviews/**/*.json",
       "./content/audio-manifest.json",
       "./src/generated/papers-manifest.json",
       "./src/generated/sessions/*.json",
