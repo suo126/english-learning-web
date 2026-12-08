@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowLeft,
@@ -11,18 +11,19 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   Clock,
   Flag,
   Headphones,
   Languages,
   LayoutGrid,
   Loader2,
+  Pause,
   PenTool,
+  Play,
   Radio,
   RotateCcw,
   Send,
-  X,
+  Settings2,
 } from "lucide-react";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
 import type { PaperCompleteness } from "@/lib/papers/types";
@@ -40,13 +41,32 @@ import {
 } from "@/lib/practice/modes";
 import { writeLastPracticePosition } from "@/lib/practice/last-position";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
-import type { ScoreReport, SkippablePaperPart } from "@/lib/scoring/cet4";
+import {
+  estimateObjectiveAnswers,
+  getPaperRealMaxScore,
+  isObjectiveAnswerCorrect,
+  type PaperSectionPart,
+  type ScoreReport,
+  type SkippablePaperPart,
+} from "@/lib/scoring/cet4";
 import type {
   ReadingWrongRecord,
   UnitAttemptRecord,
 } from "@/lib/practice/types";
 import { ListeningPlayer } from "./ListeningPlayer";
+import {
+  PaperDirectoryDrawer,
+  type DirectoryGroup,
+} from "./PaperDirectoryDrawer";
 import type { PaperAudioInfo } from "./PracticePaperClient";
+import {
+  ConfirmDialog,
+  SubmitConfirmSheet,
+  type SubmitScope,
+  type SubmitSheetEstimate,
+  type SubmitSheetPartRow,
+  type SubmitSheetQuestionRef,
+} from "./SubmitConfirmSheet";
 import { TokenReader } from "./TokenReader";
 import { TranslationView } from "./TranslationView";
 import { WordPopover, type SelectedWordState } from "./WordPopover";
@@ -84,7 +104,7 @@ interface PracticeWorkspaceProps {
 }
 
 interface ExamSkipDialogState {
-  kind: "enter_exam" | "skip_listening" | "submit_without_listening";
+  kind: "enter_exam" | "skip_listening";
   title: string;
   description: string;
   confirmLabel: string;
@@ -106,10 +126,98 @@ interface AnswerSheetGroup {
   questions: FlatNavQuestion[];
 }
 
+interface TimerSettings {
+  /** Exam countdown reaching zero submits automatically (opt-in). */
+  examAutoSubmit: boolean;
+  /** Practice / study shows a countdown by default (opt-in). */
+  practiceCountdown: boolean;
+}
+
+interface SubmitSheetState {
+  scope: SubmitScope;
+  scopeValue: string;
+  scopeLabel: string;
+  rows: SubmitSheetPartRow[];
+  estimate: SubmitSheetEstimate;
+  answeredCount: number;
+  objectiveTotal: number;
+  flaggedCount: number;
+  blockedEmpty: boolean;
+  notice: string | null;
+  pendingSkippedParts: SkippablePaperPart[];
+  errorMessage: string | null;
+}
+
+interface SubmissionSnapshotMeta {
+  scope: "full" | "unit";
+  unitId?: string;
+  unitLabel?: string;
+}
+
+interface SubmissionSnapshot {
+  report: ScoreReport;
+  meta: SubmissionSnapshotMeta;
+  answers: Record<string, string>;
+  eliminated: Record<string, string[]>;
+  flaggedQuestionIds: string[];
+  writingText: string;
+  translationText: string;
+  elapsedSec: number;
+  skippedParts: SkippablePaperPart[];
+  submittedAt: string;
+}
+
+interface ConfirmDialogState {
+  title: string;
+  description?: string;
+  confirmLabel: string;
+  tone?: "default" | "danger";
+  onConfirm: () => void;
+}
+
+/** CET-4 suggested minutes per module; a full paper sums to 125 minutes. */
+const PART_SUGGESTED_MINUTES: Record<PaperSectionPart, number> = {
+  writing: 30,
+  listening: 25,
+  reading: 40,
+  translation: 30,
+};
+
+const TIMER_SETTINGS_STORAGE_KEY = "cet4-timer-settings:v1";
+const DEFAULT_TIMER_SETTINGS: TimerSettings = {
+  examAutoSubmit: false,
+  practiceCountdown: false,
+};
+
+const PART_LABELS: Record<ActivePartKey, string> = {
+  reading: "阅读",
+  listening: "听力",
+  writing: "写作",
+  translation: "翻译",
+};
+
 function formatTimer(sec: number): string {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
+  const safe = Math.max(0, Math.floor(sec));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function emptyDraftPayload() {
+  return {
+    answers: {},
+    eliminated: {},
+    flaggedQuestionIds: [],
+    readingHighlights: {},
+    writingText: "",
+    translationText: "",
+    elapsedSec: 0,
+    listeningTimes: {},
+  };
 }
 
 export function PracticeWorkspace({
@@ -124,6 +232,7 @@ export function PracticeWorkspace({
   userId,
 }: PracticeWorkspaceProps) {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   const hasListeningUnits = (paper.parts.listening?.units.length ?? 0) > 0;
   const isReadingOnlyPaper =
@@ -203,15 +312,98 @@ export function PracticeWorkspace({
     };
   }, [paper]);
 
+  // Question metadata used by the submit sheet, directory drawer and the
+  // word-bank duplicate guard (#38 / P1-D).
+  const questionMetaById = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        number: number;
+        unitId: string;
+        unitLabel: string;
+        part: "listening" | "reading";
+        isBankedCloze: boolean;
+      }
+    >();
+    paper.parts.listening?.units.forEach((u) => {
+      u.questions.forEach((q) => {
+        map.set(q.id, {
+          number: q.number,
+          unitId: u.id,
+          unitLabel: `${u.sectionLabel} · ${u.title}`,
+          part: "listening",
+          isBankedCloze: false,
+        });
+      });
+    });
+    paper.parts.reading?.units.forEach((u) => {
+      u.questions.forEach((q) => {
+        map.set(q.id, {
+          number: q.number,
+          unitId: u.id,
+          unitLabel: `${u.sectionLabel} · ${u.title}`,
+          part: "reading",
+          isBankedCloze: u.type === "banked_cloze",
+        });
+      });
+    });
+    return map;
+  }, [paper]);
+
   // Determine initial part & unit from URL query params (?part=...&unit=...&q=...&mode=...)
+  // Issue #41-3: an invalid ?part= / ?unit= must fall back to a legal default and
+  // report a one-time correction message so the caller can fix the URL.
   const initialSelection = useMemo(() => {
     const qUnit = searchParams.get("unit");
-    const qPart = searchParams.get("part") as ActivePartKey | null;
+    const qPartRaw = searchParams.get("part");
     const urlMode = normalizeStudyModeParam(searchParams.get("mode"));
     const qFocus = searchParams.get("q");
 
-    let part: ActivePartKey = "reading";
-    let unitId = paper.parts.reading?.units[0]?.id ?? "";
+    const isPartKey = (value: string | null): value is ActivePartKey =>
+      value === "reading" ||
+      value === "listening" ||
+      value === "writing" ||
+      value === "translation";
+
+    const defaultPart: ActivePartKey = paper.parts.reading
+      ? "reading"
+      : paper.parts.listening
+        ? "listening"
+        : paper.parts.writing
+          ? "writing"
+          : "translation";
+    const defaultUnitId =
+      defaultPart === "reading"
+        ? paper.parts.reading?.units[0]?.id ?? ""
+        : defaultPart === "listening"
+          ? paper.parts.listening?.units[0]?.id ?? ""
+          : defaultPart === "writing"
+            ? paper.parts.writing?.id ?? "part1-writing"
+            : paper.parts.translation?.id ?? "part4-translation";
+
+    let part: ActivePartKey = defaultPart;
+    let unitId = defaultUnitId;
+    let correction: string | null = null;
+
+    if (qPartRaw) {
+      if (!isPartKey(qPartRaw) || !paper.parts[qPartRaw]) {
+        correction =
+          qPartRaw === "listening" && !paper.parts.listening
+            ? `本卷未收录听力模块，已为你切换至${PART_LABELS[defaultPart]}`
+            : `链接中的模块「${qPartRaw}」在本卷不存在，已切换至${PART_LABELS[defaultPart]}`;
+      } else {
+        part = qPartRaw;
+        if (qPartRaw === "listening") {
+          unitId = paper.parts.listening?.units[0]?.id ?? "";
+        } else if (qPartRaw === "reading") {
+          unitId = paper.parts.reading?.units[0]?.id ?? "";
+        } else if (qPartRaw === "writing") {
+          unitId = paper.parts.writing?.id ?? "part1-writing";
+        } else {
+          unitId = paper.parts.translation?.id ?? "part4-translation";
+        }
+      }
+    }
 
     if (qUnit) {
       const lHit = paper.parts.listening?.units.find((u) => u.id === qUnit);
@@ -228,24 +420,14 @@ export function PracticeWorkspace({
       } else if (paper.parts.translation?.id === qUnit) {
         part = "translation";
         unitId = qUnit;
+      } else {
+        correction =
+          correction ??
+          `链接中的篇目「${qUnit}」不存在，已切换至${PART_LABELS[part]}的默认篇目`;
       }
-    } else if (qPart && paper.parts[qPart]) {
-      part = qPart;
-      if (qPart === "listening") {
-        unitId = paper.parts.listening?.units[0]?.id ?? "";
-      } else if (qPart === "reading") {
-        unitId = paper.parts.reading?.units[0]?.id ?? "";
-      } else if (qPart === "writing") {
-        unitId = paper.parts.writing?.id ?? "part1-writing";
-      } else if (qPart === "translation") {
-        unitId = paper.parts.translation?.id ?? "part4-translation";
-      }
-    } else if (!paper.parts.reading && paper.parts.listening) {
-      part = "listening";
-      unitId = paper.parts.listening.units[0]?.id ?? "";
     }
 
-    return { part, unitId, urlMode, focusQuestionId: qFocus };
+    return { part, unitId, urlMode, focusQuestionId: qFocus, correction };
   }, [paper, searchParams]);
 
   const [activePart, setActivePart] = useState<ActivePartKey>(
@@ -272,6 +454,8 @@ export function PracticeWorkspace({
 
   // Main draft state (strictly preserved across all mode switches)
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const answersRef = useRef<Record<string, string>>({});
+  answersRef.current = answers;
   const [eliminated, setEliminated] = useState<Record<string, string[]>>({});
   const [flaggedQuestionIds, setFlaggedQuestionIds] = useState<string[]>([]);
   const [readingHighlights, setReadingHighlights] = useState<
@@ -334,11 +518,34 @@ export function PracticeWorkspace({
     null
   );
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [onlyFlagged, setOnlyFlagged] = useState(false);
+  const [directoryFilter, setDirectoryFilter] = useState<
+    "all" | "unanswered" | "flagged"
+  >("all");
   const [modeMenuOpen, setModeMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const [draftVersion, setDraftVersion] = useState(0);
+
+  // P0-A submit pre-check sheet + self-owned confirm dialog (no window.confirm)
+  const [submitSheet, setSubmitSheet] = useState<SubmitSheetState | null>(null);
+  const [confirmState, setConfirmState] = useState<ConfirmDialogState | null>(
+    null
+  );
+  // Issue #39: latest judged submission, used to restore review state on re-entry
+  const [submissionSnapshot, setSubmissionSnapshot] =
+    useState<SubmissionSnapshot | null>(null);
+  const [readingOnlyView, setReadingOnlyView] = useState(false);
+
+  // P0-B exam countdown / practice stopwatch settings
+  const [timerSettings, setTimerSettings] = useState<TimerSettings>(
+    DEFAULT_TIMER_SETTINGS
+  );
+  const [timerPaused, setTimerPaused] = useState(false);
+  const [timerSettingsOpen, setTimerSettingsOpen] = useState(false);
+  const timerSettingsRef = useRef<HTMLDivElement | null>(null);
+  const [examIntroDismissed, setExamIntroDismissed] = useState(false);
+  const timeoutHandledRef = useRef(false);
+  const urlCorrectionHandledRef = useRef(false);
 
   // Real exam continuous listening session state & skipped parts tracking
   const [skippedParts, setSkippedParts] = useState<SkippablePaperPart[]>([]);
@@ -371,6 +578,32 @@ export function PracticeWorkspace({
       ? `cet4-draft:${userId}:${paper.id}:${contentHash}`
       : `cet4-draft:${userId}:${paper.id}`
     : null;
+  const submissionStorageKey = userId
+    ? contentHash
+      ? `cet4-submission:${userId}:${paper.id}:${contentHash}`
+      : `cet4-submission:${userId}:${paper.id}`
+    : null;
+
+  // Honest full-paper ceiling + exam timing derived from the modules the paper
+  // actually contains (writing 30 / listening 25 / reading 40 / translation 30).
+  const paperRealMax = useMemo(() => getPaperRealMaxScore(paper), [paper]);
+  const suggestedTotalMinutes = useMemo(() => {
+    let total = 0;
+    if (paper.parts.writing) total += PART_SUGGESTED_MINUTES.writing;
+    if (hasListeningUnits) total += PART_SUGGESTED_MINUTES.listening;
+    if ((paper.parts.reading?.units.length ?? 0) > 0) {
+      total += PART_SUGGESTED_MINUTES.reading;
+    }
+    if (paper.parts.translation) total += PART_SUGGESTED_MINUTES.translation;
+    return total;
+  }, [paper, hasListeningUnits]);
+  const suggestedTotalSec = suggestedTotalMinutes * 60;
+
+  /** Issue #39: re-entering a fully submitted paper lands in review mode. */
+  const reviewMode =
+    submissionSnapshot !== null &&
+    scoreReport !== null &&
+    lastSubmitMeta?.scope === "full";
 
   const latestDraftRef = useRef({
     answers,
@@ -440,6 +673,54 @@ export function PracticeWorkspace({
       }
     };
   }, []);
+
+  // Load & persist timer preferences (auto-submit / practice countdown display)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(TIMER_SETTINGS_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<TimerSettings>;
+      setTimerSettings({
+        examAutoSubmit: Boolean(parsed.examAutoSubmit),
+        practiceCountdown: Boolean(parsed.practiceCountdown),
+      });
+    } catch {
+      // ignore malformed settings
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        TIMER_SETTINGS_STORAGE_KEY,
+        JSON.stringify(timerSettings)
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [timerSettings]);
+
+  // Close the timer settings popover on outside click / Escape
+  useEffect(() => {
+    if (!timerSettingsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTimerSettingsOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        timerSettingsRef.current &&
+        !timerSettingsRef.current.contains(e.target as Node)
+      ) {
+        setTimerSettingsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [timerSettingsOpen]);
 
   const readModeDecisionFromStorage = useCallback(
     (unitId: string, urlMode: StudyMode | null = null) => {
@@ -555,6 +836,26 @@ export function PracticeWorkspace({
     showToast,
   ]);
 
+  // Issue #41-3: fix an illegal ?part= / ?unit= link once, toast the fallback,
+  // and replace the URL so refresh / sharing keeps working.
+  useEffect(() => {
+    if (urlCorrectionHandledRef.current) return;
+    if (!initialSelection.correction) return;
+    urlCorrectionHandledRef.current = true;
+    showToast(initialSelection.correction);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("part", initialSelection.part);
+    if (initialSelection.unitId) {
+      url.searchParams.set("unit", initialSelection.unitId);
+    } else {
+      url.searchParams.delete("unit");
+    }
+    url.searchParams.delete("q");
+    lastSyncedSearchRef.current = url.search;
+    router.replace(`${url.pathname}${url.search}`, { scroll: false });
+  }, [initialSelection, router, showToast]);
+
   // Remember most recently visited paper + exact part/unit/question for quick resume
   useEffect(() => {
     writeLastPracticePosition({
@@ -608,9 +909,46 @@ export function PracticeWorkspace({
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [examSessionActive]);
 
-  // Hydrate answers & listeningTimes from localStorage draft OR latest saved SQLite attempt
+  // Hydrate answers & listeningTimes from localStorage draft OR latest saved
+  // SQLite attempt, then restore the latest judged submission (Issue #39) so a
+  // fully submitted paper reopens in review mode with the last report.
   useEffect(() => {
     hydratedRef.current = false;
+    let snapshot: SubmissionSnapshot | null = null;
+    if (submissionStorageKey) {
+      try {
+        const rawSnapshot = localStorage.getItem(submissionStorageKey);
+        if (rawSnapshot) {
+          const parsed = JSON.parse(rawSnapshot) as SubmissionSnapshot;
+          if (parsed && parsed.report && parsed.answers) snapshot = parsed;
+        }
+      } catch {
+        // ignore malformed snapshot
+      }
+    }
+
+    const applySnapshot = (snap: SubmissionSnapshot) => {
+      setSubmissionSnapshot(snap);
+      setScoreReport(snap.report);
+      setLastSubmitMeta(
+        snap.meta.scope === "full"
+          ? { scope: "full" }
+          : { scope: "unit", unitLabel: snap.meta.unitLabel }
+      );
+      setSkippedParts(
+        Array.isArray(snap.skippedParts) ? snap.skippedParts : []
+      );
+      setSubmittedUnits((prev) => {
+        const next = { ...prev };
+        if (snap.meta.scope === "full") {
+          for (const id of allUnitIds) next[id] = true;
+        } else if (snap.meta.unitId) {
+          next[snap.meta.unitId] = true;
+        }
+        return next;
+      });
+    };
+
     if (storageKey) {
       try {
         let savedRaw = localStorage.getItem(storageKey);
@@ -662,12 +1000,35 @@ export function PracticeWorkspace({
             listeningTimeMapRef.current = { ...parsed.listeningTimes };
             setDraftVersion((v) => v + 1);
           }
+          if (snapshot) applySnapshot(snapshot);
           hydratedRef.current = true;
           return;
         }
       } catch {
         // ignore malformed local draft
       }
+    }
+
+    if (snapshot) {
+      setAnswers(snapshot.answers ?? {});
+      setEliminated(snapshot.eliminated ?? {});
+      setFlaggedQuestionIds(
+        Array.isArray(snapshot.flaggedQuestionIds)
+          ? snapshot.flaggedQuestionIds
+          : []
+      );
+      if (typeof snapshot.writingText === "string") {
+        setWritingText(snapshot.writingText);
+      }
+      if (typeof snapshot.translationText === "string") {
+        setTranslationText(snapshot.translationText);
+      }
+      if (typeof snapshot.elapsedSec === "number" && snapshot.elapsedSec >= 0) {
+        setElapsedSec(snapshot.elapsedSec);
+      }
+      applySnapshot(snapshot);
+      hydratedRef.current = true;
+      return;
     }
 
     if (latestAttempt) {
@@ -695,7 +1056,13 @@ export function PracticeWorkspace({
       }
     }
     hydratedRef.current = true;
-  }, [storageKey, legacyStorageKey, latestAttempt]);
+  }, [
+    storageKey,
+    submissionStorageKey,
+    legacyStorageKey,
+    latestAttempt,
+    allUnitIds,
+  ]);
 
   // Persist draft locally only AFTER hydration completes
   useEffect(() => {
@@ -720,14 +1087,19 @@ export function PracticeWorkspace({
     return () => window.removeEventListener("pagehide", onPageHide);
   }, [saveDraftNow]);
 
-  // Timer ticks only in active answering modes (study / exam / wrong)
+  // The workspace clock. Study / wrong modes count up (pausable); exam mode
+  // counts toward the paper's suggested time and only starts after the exam
+  // intro card is dismissed. A submitted paper is frozen (#39).
   useEffect(() => {
     if (studyMode === "analysis" || studyMode === "reading") return;
+    if (reviewMode) return;
+    if (studyMode === "exam" && !examIntroDismissed) return;
+    if (studyMode !== "exam" && timerPaused) return;
     const id = window.setInterval(() => {
       setElapsedSec((prev) => prev + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [studyMode]);
+  }, [studyMode, reviewMode, examIntroDismissed, timerPaused]);
 
   // Keep URL query synchronized gently so refreshing preserves part & unit
   const syncUrlLocation = useCallback(
@@ -821,12 +1193,69 @@ export function PracticeWorkspace({
     }
   }, [syncUrlLocation]);
 
-  const handleSelectAnswer = useCallback((questionId: string, key: string) => {
-    setAnswers((prev) => ({ ...prev, [questionId]: key }));
-  }, []);
+  // Issue #38: selecting an answer focuses that question, lifts an eliminated
+  // option, supports clearing with an empty key, and blocks reusing a word-bank
+  // letter across two blanks of the same unit.
+  const handleSelectAnswer = useCallback(
+    (questionId: string, key: string) => {
+      const meta = questionMetaById.get(questionId);
+      if (key && meta?.isBankedCloze) {
+        const duplicate = Object.entries(answersRef.current).find(
+          ([otherId, otherKey]) =>
+            otherId !== questionId &&
+            otherKey === key &&
+            questionMetaById.get(otherId)?.unitId === meta.unitId
+        );
+        if (duplicate) {
+          const dupMeta = questionMetaById.get(duplicate[0]);
+          showToast(
+            `字母 ${key} 已被第 ${dupMeta?.number ?? "?"} 题使用，选词填空每个字母只能使用一次。`
+          );
+          if (typeof window !== "undefined") {
+            window.setTimeout(() => {
+              setFocusedQuestionId(duplicate[0]);
+            }, 0);
+          }
+          return;
+        }
+      }
+
+      setFocusedQuestionId(questionId);
+      if (key) {
+        setEliminated((prev) => {
+          const current = prev[questionId];
+          if (!current || !current.includes(key)) return prev;
+          return {
+            ...prev,
+            [questionId]: current.filter((option) => option !== key),
+          };
+        });
+      }
+      setAnswers((prev) => {
+        if (key) return { ...prev, [questionId]: key };
+        if (!(questionId in prev)) return prev;
+        const next = { ...prev };
+        delete next[questionId];
+        return next;
+      });
+    },
+    [questionMetaById, showToast]
+  );
 
   const handleSelectWrongAnswer = useCallback(
     (questionId: string, key: string) => {
+      setFocusedQuestionId(questionId);
+      // #38: choosing an eliminated option always un-eliminates it.
+      if (key) {
+        setEliminated((prev) => {
+          const current = prev[questionId];
+          if (!current || !current.includes(key)) return prev;
+          return {
+            ...prev,
+            [questionId]: current.filter((option) => option !== key),
+          };
+        });
+      }
       setWrongModeAnswers((prev) => ({ ...prev, [questionId]: key }));
     },
     []
@@ -1042,30 +1471,21 @@ export function PracticeWorkspace({
     [wrongSubmittedUnits, wrongSessionIds]
   );
 
-  const switchUnitOrPart = (nextPart: ActivePartKey, nextUnitId: string) => {
-    // During active exam continuous playback:
-    // - Leaving listening module requires confirmation and aborts the continuous audio session
-    // - Switching between listening units enters manual pre-read browsing without stopping audio
-    if (examSessionActive) {
-      if (nextPart !== "listening") {
-        if (
-          !window.confirm(
-            "全真模考听力正在连续播放中，离开听力模块将中断本次模考连播。确认离开吗？"
-          )
-        ) {
-          return;
-        }
-        resetExamContinuousSession();
-      } else {
-        setActivePart("listening");
-        setActiveUnitId(nextUnitId);
-        setSelectedWord(null);
-        setFocusedQuestionId(null);
-        setModeMenuOpen(false);
-        setExamManualBrowsing(nextUnitId !== examPlayingUnitIdRef.current);
-        syncUrlLocation("listening", nextUnitId);
-        return;
-      }
+  const performSwitchUnitOrPart = (
+    nextPart: ActivePartKey,
+    nextUnitId: string
+  ) => {
+    // During active exam continuous playback, switching between listening units
+    // enters manual pre-read browsing without stopping the audio.
+    if (examSessionActive && nextPart === "listening") {
+      setActivePart("listening");
+      setActiveUnitId(nextUnitId);
+      setSelectedWord(null);
+      setFocusedQuestionId(null);
+      setModeMenuOpen(false);
+      setExamManualBrowsing(nextUnitId !== examPlayingUnitIdRef.current);
+      syncUrlLocation("listening", nextUnitId);
+      return;
     }
 
     if (nextUnitId !== activeUnitId) {
@@ -1090,6 +1510,25 @@ export function PracticeWorkspace({
       setSheetOpen(false);
     }
     syncUrlLocation(nextPart, nextUnitId);
+  };
+
+  const switchUnitOrPart = (nextPart: ActivePartKey, nextUnitId: string) => {
+    if (examSessionActive && nextPart !== "listening") {
+      setConfirmState({
+        title: "中断模考听力连播？",
+        description:
+          "全真模考听力正在连续播放中，离开听力模块将中断本次模考连播，但作答与计时都会保留。",
+        confirmLabel: "确认离开",
+        tone: "danger",
+        onConfirm: () => {
+          setConfirmState(null);
+          resetExamContinuousSession();
+          performSwitchUnitOrPart(nextPart, nextUnitId);
+        },
+      });
+      return;
+    }
+    performSwitchUnitOrPart(nextPart, nextUnitId);
   };
 
   const switchPart = (part: ActivePartKey) => {
@@ -1118,6 +1557,11 @@ export function PracticeWorkspace({
       }
       setStudyMode(nextMode);
       setSelectedWord(null);
+      if (nextMode === "exam") {
+        setExamIntroDismissed(false);
+        timeoutHandledRef.current = false;
+        setReadingOnlyView(false);
+      }
       if (
         nextMode === "analysis" ||
         nextMode === "reading" ||
@@ -1149,6 +1593,23 @@ export function PracticeWorkspace({
     ]
   );
 
+  const performModeChange = (nextMode: StudyMode) => {
+    if (nextMode !== "exam") {
+      resetExamContinuousSession();
+    }
+
+    if (
+      nextMode === "exam" &&
+      (isReadingOnlyPaper || !hasPlayableListeningAudio)
+    ) {
+      examSkipDismissedRef.current = false;
+      setExamSkipDialog(buildExamSkipDialog());
+      return;
+    }
+
+    applyModeChange(nextMode, nextMode === "exam" ? [] : undefined);
+  };
+
   const handleModeChange = (nextMode: StudyMode) => {
     if (nextMode === "wrong" && currentUnitWrongIds.length === 0) {
       return;
@@ -1160,27 +1621,22 @@ export function PracticeWorkspace({
     }
 
     if (examSessionActive && nextMode !== "exam") {
-      if (
-        !window.confirm(
-          "全真模考听力正在连续播放中，切换学习模式将中断本次模考连播。确认切换吗？"
-        )
-      ) {
-        return;
-      }
-      resetExamContinuousSession();
-    } else if (nextMode !== "exam") {
-      resetExamContinuousSession();
-    }
-
-    if (
-      nextMode === "exam" &&
-      (isReadingOnlyPaper || !hasPlayableListeningAudio)
-    ) {
-      setExamSkipDialog(buildExamSkipDialog());
+      setConfirmState({
+        title: "切换学习模式？",
+        description:
+          "全真模考听力正在连续播放中，切换学习模式将中断本次模考连播，但作答与计时都会保留，可随时回来继续。",
+        confirmLabel: "确认切换",
+        tone: "danger",
+        onConfirm: () => {
+          setConfirmState(null);
+          resetExamContinuousSession();
+          performModeChange(nextMode);
+        },
+      });
       return;
     }
 
-    applyModeChange(nextMode, nextMode === "exam" ? [] : undefined);
+    performModeChange(nextMode);
   };
 
   const handleReadListeningTranscript = useCallback(() => {
@@ -1229,29 +1685,7 @@ export function PracticeWorkspace({
     });
   }, []);
 
-  const jumpToQuestion = (q: FlatNavQuestion) => {
-    if (examSessionActive) {
-      if (q.part !== "listening") {
-        if (
-          !window.confirm(
-            "全真模考听力正在连续播放中，跳转到非听力题目将中断本次模考连播。确认跳转吗？"
-          )
-        ) {
-          return;
-        }
-        resetExamContinuousSession();
-      } else {
-        setActivePart("listening");
-        setActiveUnitId(q.unitId);
-        setFocusedQuestionId(q.id);
-        setSelectedWord(null);
-        setSheetOpen(false);
-        setExamManualBrowsing(q.unitId !== examPlayingUnitIdRef.current);
-        syncUrlLocation("listening", q.unitId);
-        return;
-      }
-    }
-
+  const performJumpToQuestion = (q: FlatNavQuestion) => {
     if (q.unitId !== activeUnitId) {
       cleanupSubmittedWrongSession(activeUnitId);
       saveDraftNow();
@@ -1273,8 +1707,36 @@ export function PracticeWorkspace({
     setFocusedQuestionId(q.id);
     setSelectedWord(null);
     setSheetOpen(false);
-    setOnlyFlagged(false);
     syncUrlLocation(q.part, q.unitId);
+  };
+
+  const jumpToQuestion = (q: FlatNavQuestion) => {
+    if (examSessionActive) {
+      if (q.part === "listening") {
+        setActivePart("listening");
+        setActiveUnitId(q.unitId);
+        setFocusedQuestionId(q.id);
+        setSelectedWord(null);
+        setSheetOpen(false);
+        setExamManualBrowsing(q.unitId !== examPlayingUnitIdRef.current);
+        syncUrlLocation("listening", q.unitId);
+        return;
+      }
+      setConfirmState({
+        title: "中断模考听力连播？",
+        description:
+          "全真模考听力正在连续播放中，跳转到非听力题目将中断本次模考连播，但作答与计时都会保留。",
+        confirmLabel: "确认跳转",
+        tone: "danger",
+        onConfirm: () => {
+          setConfirmState(null);
+          resetExamContinuousSession();
+          performJumpToQuestion(q);
+        },
+      });
+      return;
+    }
+    performJumpToQuestion(q);
   };
 
   const activeReadingUnit =
@@ -1387,138 +1849,268 @@ export function PracticeWorkspace({
     }
   }, [paper.id]);
 
-  const handleSubmit = async (
-    targetScope: "full" | "unit",
-    options?: {
-      skipConfirm?: boolean;
-      overrideSkippedParts?: SkippablePaperPart[];
+  type OpenSubmitSheetOptions = {
+    overrideSkippedParts?: SkippablePaperPart[];
+    notice?: string | null;
+  };
+
+  /**
+   * P0-A / P1-D: builds the submit pre-check sheet. Empty papers open in a
+   * blocking warning state instead of firing a request (#33); skipped
+   * listening and missing modules are recorded honestly (#35).
+   */
+  const buildSubmitSheet = (
+    scope: SubmitScope,
+    options?: OpenSubmitSheetOptions
+  ): SubmitSheetState | null => {
+    const unit = activeObjectiveUnit;
+    if (scope === "unit" && !unit) return null;
+
+    const hasSubjectiveText = Boolean(
+      writingText.trim() || translationText.trim()
+    );
+
+    const baseSkipped: SkippablePaperPart[] =
+      scope === "unit"
+        ? []
+        : options?.overrideSkippedParts ??
+          (skippedParts.length > 0
+            ? skippedParts
+            : isReadingOnlyPaper && studyMode === "exam"
+              ? ["listening"]
+              : []);
+    const pendingSkippedParts = Array.from(
+      new Set<SkippablePaperPart>(baseSkipped)
+    );
+
+    const listeningFlat = allObjectiveQuestions.filter(
+      (q) => q.part === "listening"
+    );
+    const readingFlat = allObjectiveQuestions.filter(
+      (q) => q.part === "reading"
+    );
+    const answeredListening = listeningFlat.filter((q) =>
+      Boolean(answers[q.id])
+    ).length;
+
+    let notice = options?.notice ?? null;
+    if (
+      scope === "full" &&
+      studyMode === "exam" &&
+      listeningFlat.length > 0 &&
+      answeredListening === 0 &&
+      !pendingSkippedParts.includes("listening")
+    ) {
+      pendingSkippedParts.push("listening");
+      notice =
+        notice ??
+        "你在考试模式下尚未作答任何听力题，本次将按「跳过听力」交卷，估分仅按阅读口径折算。若想补答听力，可先点「稍后交卷」。";
     }
+    if (
+      scope === "full" &&
+      examSessionActive &&
+      !pendingSkippedParts.includes("listening")
+    ) {
+      notice =
+        notice ??
+        "听力连播仍在进行中，交卷后会立即中断播放并进入复盘解析。";
+    }
+
+    const scopeValue = scope === "unit" && unit ? unit.id : "full";
+    const unitPart: "listening" | "reading" = activeListeningUnit
+      ? "listening"
+      : "reading";
+    const scopeQuestions = scope === "unit" ? currentUnitQuestions : [];
+    const scopeLabel =
+      scope === "unit" && unit
+        ? `${unit.sectionLabel} · ${unit.title}`
+        : "整卷";
+
+    const flaggedIn = (questions: FlatNavQuestion[]) =>
+      questions.filter((q) => flaggedSet.has(q.id)).length;
+    const unansweredIn = (questions: FlatNavQuestion[]) =>
+      questions
+        .filter((q) => !answers[q.id])
+        .map<SubmitSheetQuestionRef>((q) => ({
+          questionId: q.id,
+          number: q.number,
+          part: q.part,
+          unitId: q.unitId,
+        }));
+
+    const objectiveRow = (
+      part: "listening" | "reading",
+      label: string,
+      questions: FlatNavQuestion[]
+    ): SubmitSheetPartRow => ({
+      part,
+      label,
+      present: questions.length > 0,
+      answered: questions.filter((q) => Boolean(answers[q.id])).length,
+      total: questions.length,
+      flagged: flaggedIn(questions),
+      subjective: false,
+      unanswered: unansweredIn(questions),
+      subjectiveEmpty: false,
+    });
+
+    const rows: SubmitSheetPartRow[] =
+      scope === "unit" && unit
+        ? [
+            {
+              part: unitPart,
+              label: scopeLabel,
+              present: true,
+              answered: scopeQuestions.filter((q) => Boolean(answers[q.id]))
+                .length,
+              total: scopeQuestions.length,
+              flagged: flaggedIn(scopeQuestions),
+              subjective: false,
+              unanswered: unansweredIn(scopeQuestions),
+              subjectiveEmpty: false,
+            },
+          ]
+        : [
+            {
+              part: "writing",
+              label: "写作",
+              present: Boolean(paper.parts.writing),
+              answered: writingText.trim() ? 1 : 0,
+              total: 1,
+              flagged: 0,
+              subjective: true,
+              unanswered: [],
+              subjectiveEmpty:
+                Boolean(paper.parts.writing) && !writingText.trim(),
+            },
+            objectiveRow("listening", "听力", listeningFlat),
+            objectiveRow("reading", "阅读", readingFlat),
+            {
+              part: "translation",
+              label: "翻译",
+              present: Boolean(paper.parts.translation),
+              answered: translationText.trim() ? 1 : 0,
+              total: 1,
+              flagged: 0,
+              subjective: true,
+              unanswered: [],
+              subjectiveEmpty:
+                Boolean(paper.parts.translation) && !translationText.trim(),
+            },
+          ];
+
+    const estimateRaw = estimateObjectiveAnswers(paper, answers, scopeValue, {
+      skippedParts: pendingSkippedParts,
+    });
+    const estimate: SubmitSheetEstimate = {
+      answeredCount: estimateRaw.answeredCount,
+      objectiveTotal: estimateRaw.objectiveTotal,
+      objectiveMaxScore:
+        scope === "unit"
+          ? estimateRaw.scopeMaxScore
+          : estimateRaw.objectiveMaxScore,
+      answeredMaxScore: estimateRaw.answeredMaxScore,
+      realMaxScore: estimateRaw.realMaxScore,
+      missingParts: estimateRaw.missingParts,
+      missingWritingTranslation:
+        estimateRaw.missingParts.includes("writing") ||
+        estimateRaw.missingParts.includes("translation"),
+    };
+
+    const blockedEmpty =
+      estimateRaw.answeredCount === 0 &&
+      (scope === "unit" || !hasSubjectiveText);
+
+    return {
+      scope,
+      scopeValue,
+      scopeLabel,
+      rows,
+      estimate,
+      answeredCount: estimateRaw.answeredCount,
+      objectiveTotal: estimateRaw.objectiveTotal,
+      flaggedCount:
+        scope === "unit" ? flaggedIn(scopeQuestions) : flaggedCount,
+      blockedEmpty,
+      notice,
+      pendingSkippedParts,
+      errorMessage: null,
+    };
+  };
+
+  const openSubmitSheet = (
+    scope: SubmitScope,
+    options?: OpenSubmitSheetOptions
   ) => {
-    const isUnitSubmit = targetScope === "unit" && activeObjectiveUnit !== null;
-
-    if (!options?.skipConfirm) {
-      if (isUnitSubmit && activeObjectiveUnit) {
-        const unitTotal = currentUnitQuestions.length;
-        const unitUnanswered = unitTotal - currentUnitAnsweredCount;
-        if (currentUnitAnsweredCount === 0) {
-          if (
-            !window.confirm(
-              `本篇（${activeObjectiveUnit.sectionLabel}）尚未勾选任何选项，确认直接提交查看答案与解析吗？`
-            )
-          ) {
-            return;
-          }
-        } else if (unitUnanswered > 0) {
-          if (
-            !window.confirm(
-              `本篇已完成 ${currentUnitAnsweredCount}/${unitTotal} 题，还有 ${unitUnanswered} 题未作答。确认现在提交本篇判分吗？（未作答题目不会计入错题本）`
-            )
-          ) {
-            return;
-          }
-        }
-      } else {
-        const listeningQuestions =
-          paper.parts.listening?.units.flatMap((u) => u.questions) ?? [];
-        const answeredListening = listeningQuestions.filter((q) =>
-          Boolean(answers[q.id])
-        ).length;
-        const effectiveSkippedForCheck =
-          options?.overrideSkippedParts ?? skippedParts;
-
-        if (
-          studyMode === "exam" &&
-          hasListeningUnits &&
-          answeredListening === 0 &&
-          !effectiveSkippedForCheck.includes("listening")
-        ) {
-          setExamSkipDialog({
-            kind: "submit_without_listening",
-            title: "听力部分未作答，确认跳过听力交卷？",
-            description:
-              "你在考试模式下尚未作答任何听力题。确认将记录 skippedParts: ['listening'] 并按仅阅读部分估分。",
-            confirmLabel: "确认跳过听力并交卷",
-          });
-          return;
-        }
-
-        const total = allObjectiveQuestions.length;
-        const unanswered = total - answeredCount;
-        const activeExamPrefix = examSessionActive
-          ? "【全真模考听力仍在播放中】"
-          : "";
-        if (answeredCount === 0) {
-          if (
-            !window.confirm(
-              `${activeExamPrefix}当前尚未勾选任何客观题选项，确认直接整卷交卷判分吗？`
-            )
-          ) {
-            return;
-          }
-        } else if (unanswered > 0) {
-          if (
-            !window.confirm(
-              `${activeExamPrefix}当前已完成 ${answeredCount}/${total} 道客观题，还有 ${unanswered} 题未作答。确认现在整卷交卷判分吗？（未作答题目不会计入错题本）`
-            )
-          ) {
-            return;
-          }
-        } else if (examSessionActive) {
-          if (
-            !window.confirm(
-              "全真模考听力仍在播放中，确认提前交卷并解锁复盘吗？"
-            )
-          ) {
-            return;
-          }
-        }
-      }
+    if (submittingScope !== null) return;
+    const sheet = buildSubmitSheet(scope, options);
+    if (!sheet) {
+      showToast("当前没有可提交的篇目，请刷新页面后重试。");
+      return;
     }
+    setSubmitSheet(sheet);
+    setExamSkipDialog(null);
+    setSheetOpen(false);
+    setModeMenuOpen(false);
+    if (sheet.blockedEmpty) {
+      showToast(
+        scope === "full"
+          ? "还没有作答任何题目，请至少作答 1 题后再交卷。"
+          : "本篇还没有作答任何题目，请至少作答 1 题后再交卷。"
+      );
+    }
+  };
 
-    const submitSkippedParts: SkippablePaperPart[] = isUnitSubmit
-      ? []
-      : Array.from(
-          new Set(
-            options?.overrideSkippedParts ??
-              (skippedParts.length > 0
-                ? skippedParts
-                : isReadingOnlyPaper && studyMode === "exam"
-                  ? ["listening"]
-                  : [])
-          )
-        );
-
-    setSubmittingScope(isUnitSubmit ? "unit" : "full");
+  const executeSubmit = async (sheet: SubmitSheetState) => {
+    if (sheet.blockedEmpty || submittingScope !== null) return;
+    setSubmitSheet((prev) => (prev ? { ...prev, errorMessage: null } : prev));
+    setSubmittingScope(sheet.scope);
     try {
-      const scopeValue =
-        isUnitSubmit && activeObjectiveUnit ? activeObjectiveUnit.id : "full";
       const res = await fetch("/api/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           paperId: paper.id,
-          scope: scopeValue,
+          scope: sheet.scopeValue,
           mode: studyMode === "exam" ? "exam" : "practice",
           answers,
           eliminated,
           subjective: { writingText, translationText },
-          skippedParts: submitSkippedParts,
+          skippedParts: sheet.pendingSkippedParts,
           durationSec: elapsedSec,
         }),
       });
-      if (!res.ok) throw new Error("提交失败");
-      const json = (await res.json()) as { report: ScoreReport };
-      setScoreReport(json.report);
-      setLastSubmitMeta({
-        scope: isUnitSubmit ? "unit" : "full",
-        unitLabel: isUnitSubmit ? activeObjectiveUnit?.sectionLabel : undefined,
-      });
+      const json = (await res.json().catch(() => null)) as {
+        report?: ScoreReport;
+        error?: string;
+        deduplicated?: boolean;
+        submittedAt?: string;
+      } | null;
+      if (!res.ok || !json?.report) {
+        const message =
+          json?.error ?? `交卷失败（HTTP ${res.status}），请稍后重试。`;
+        setSubmitSheet((prev) =>
+          prev
+            ? { ...prev, errorMessage: message }
+            : { ...sheet, errorMessage: message }
+        );
+        showToast(message);
+        return;
+      }
 
-      if (isUnitSubmit && activeObjectiveUnit) {
-        setSubmittedUnits((prev) => ({
-          ...prev,
-          [activeObjectiveUnit.id]: true,
-        }));
+      const report = json.report;
+      const isUnit = sheet.scope === "unit";
+      setScoreReport(report);
+      setLastSubmitMeta({
+        scope: sheet.scope,
+        unitLabel: isUnit ? sheet.scopeLabel : undefined,
+      });
+      if (sheet.scope === "full") {
+        setSkippedParts(report.skippedParts);
+      }
+
+      if (isUnit) {
+        setSubmittedUnits((prev) => ({ ...prev, [sheet.scopeValue]: true }));
       } else {
         setSubmittedUnits((prev) => {
           const next = { ...prev };
@@ -1528,46 +2120,116 @@ export function PracticeWorkspace({
         resetExamContinuousSession();
       }
 
+      const snapshot: SubmissionSnapshot = {
+        report,
+        meta: {
+          scope: sheet.scope,
+          unitId: isUnit ? sheet.scopeValue : undefined,
+          unitLabel: isUnit ? sheet.scopeLabel : undefined,
+        },
+        answers,
+        eliminated,
+        flaggedQuestionIds,
+        writingText,
+        translationText,
+        elapsedSec,
+        skippedParts: sheet.scope === "full" ? report.skippedParts : [],
+        submittedAt: json.submittedAt ?? new Date().toISOString(),
+      };
+      setSubmissionSnapshot(snapshot);
+      if (submissionStorageKey) {
+        try {
+          localStorage.setItem(submissionStorageKey, JSON.stringify(snapshot));
+        } catch {
+          // ignore quota errors
+        }
+      }
+
+      setSubmitSheet(null);
       setSheetOpen(false);
       await refreshPaperTracking().catch(() => {});
       window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(
+        json.deduplicated
+          ? "已判分：与最近一次提交完全一致，记录已合并，不会重复计入成绩。"
+          : isUnit
+            ? "本篇已提交判分。"
+            : "整卷已交卷判分，可查看成绩与解析。"
+      );
     } catch {
-      alert("提交判分失败，请检查本地服务状态。");
+      const message =
+        "网络异常，提交未完成。你的作答已保存在本机，请检查网络后重试。";
+      setSubmitSheet((prev) =>
+        prev
+          ? { ...prev, errorMessage: message }
+          : { ...sheet, errorMessage: message }
+      );
+      showToast(message);
     } finally {
       setSubmittingScope(null);
     }
   };
 
+  const buildSubmitSheetRef = useRef(buildSubmitSheet);
+  buildSubmitSheetRef.current = buildSubmitSheet;
+  const openSubmitSheetRef = useRef(openSubmitSheet);
+  openSubmitSheetRef.current = openSubmitSheet;
+  const executeSubmitRef = useRef(executeSubmit);
+  executeSubmitRef.current = executeSubmit;
+
+  // P0-B: the exam countdown reaching zero opens the submit sheet, and only
+  // submits automatically when the user opted in via timer settings.
+  useEffect(() => {
+    if (studyMode !== "exam" || reviewMode) return;
+    if (!examIntroDismissed) return;
+    if (suggestedTotalSec <= 0) return;
+    if (elapsedSec < suggestedTotalSec) return;
+    if (timeoutHandledRef.current) return;
+    timeoutHandledRef.current = true;
+    const sheet = buildSubmitSheetRef.current("full", {
+      notice:
+        "考试时间已到。请核对下方各模块作答情况；未作答题目按 0 分计入估分。",
+    });
+    if (!sheet) return;
+    if (timerSettings.examAutoSubmit && !sheet.blockedEmpty) {
+      void executeSubmitRef.current(sheet);
+      return;
+    }
+    setSubmitSheet(sheet);
+    setSheetOpen(false);
+    showToast(
+      sheet.blockedEmpty
+        ? "考试时间已到，但还没有作答任何题目，请先作答再交卷。"
+        : "考试时间已到，请确认后交卷。"
+    );
+  }, [
+    studyMode,
+    reviewMode,
+    examIntroDismissed,
+    elapsedSec,
+    suggestedTotalSec,
+    timerSettings.examAutoSubmit,
+    showToast,
+  ]);
+
   const handleExamAllAudioFinished = useCallback(() => {
     setExamSessionActive(false);
     setExamAudioFinished(true);
     setExamManualBrowsing(false);
-    const total = allObjectiveQuestions.length;
-    const answered = allObjectiveQuestions.filter((q) =>
-      Boolean(answers[q.id])
-    ).length;
-    const shouldSubmitNow = window.confirm(
-      `整卷听力已播放完毕！当前已完成 ${answered}/${total} 道客观题。\n\n点击「确定」立即整卷交卷并进入复盘解析；点击「取消」留在当前页面手动核对后再交卷。`
-    );
-    if (shouldSubmitNow) {
-      void handleSubmit("full", { skipConfirm: true });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allObjectiveQuestions, answers]);
+    openSubmitSheetRef.current("full", {
+      notice:
+        "整卷听力已播放完毕，请核对各模块作答情况后再交卷；交卷后自动判分并进入复盘解析。",
+    });
+  }, []);
 
   const handleExamForceSubmit = useCallback(() => {
-    if (
-      !window.confirm(
-        "确定放弃继续听音并立即强制交卷吗？交卷后将立即判分并解锁完整原文与解析。"
-      )
-    ) {
-      return;
-    }
-    void handleSubmit("full", { skipConfirm: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [answers, eliminated, writingText, translationText, elapsedSec]);
+    openSubmitSheetRef.current("full", {
+      notice:
+        "你选择了放弃继续听音并立即交卷。交卷后会中断听力播放、立即判分并解锁完整原文与解析。",
+    });
+  }, []);
 
-  const handleWrongSubmit = async () => {
+  const performWrongSubmit = async () => {
     if (!activeObjectiveUnit || wrongQuestionsForUnit.length === 0) return;
 
     const scopedWrongAnswers: Record<string, string> = {};
@@ -1575,18 +2237,7 @@ export function PracticeWorkspace({
       const val = wrongModeAnswers[q.id]?.trim();
       if (val) scopedWrongAnswers[q.id] = val;
     }
-
-    const answeredInWrong = Object.keys(scopedWrongAnswers).length;
-    if (answeredInWrong === 0) {
-      alert("请至少作答 1 道错题后再提交重考。");
-      return;
-    }
-    if (answeredInWrong < wrongQuestionsForUnit.length) {
-      const ok = window.confirm(
-        `本篇待攻克错题共 ${wrongQuestionsForUnit.length} 题，已作答 ${answeredInWrong} 题。确认现在提交判分吗？（未作答题目将保持待攻克状态）`
-      );
-      if (!ok) return;
-    }
+    if (Object.keys(scopedWrongAnswers).length === 0) return;
 
     const snapshotIds = wrongQuestionsForUnit.map((q) => q.id);
     setSubmittingScope("wrong");
@@ -1603,8 +2254,16 @@ export function PracticeWorkspace({
           durationSec: elapsedSec,
         }),
       });
-      if (!res.ok) throw new Error("提交失败");
-      const json = (await res.json()) as { report: ScoreReport };
+      const json = (await res.json().catch(() => null)) as {
+        report?: ScoreReport;
+        error?: string;
+      } | null;
+      if (!res.ok || !json?.report) {
+        showToast(
+          json?.error ?? `错题重考提交失败（HTTP ${res.status}），请稍后重试。`
+        );
+        return;
+      }
 
       const retestCorrect = wrongQuestionsForUnit.filter(
         (q) =>
@@ -1630,11 +2289,37 @@ export function PracticeWorkspace({
 
       await refreshPaperTracking().catch(() => {});
       window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("错题重考已判分，结果已同步到错题本。");
     } catch {
-      alert("错题重考提交失败，请检查本地服务状态。");
+      showToast("网络异常，错题重考提交未完成，请稍后重试。");
     } finally {
       setSubmittingScope(null);
     }
+  };
+
+  const handleWrongSubmit = () => {
+    if (!activeObjectiveUnit || wrongQuestionsForUnit.length === 0) return;
+
+    const answeredInWrong = wrongQuestionsForUnit.filter((q) =>
+      Boolean(wrongModeAnswers[q.id]?.trim())
+    ).length;
+    if (answeredInWrong === 0) {
+      showToast("请至少作答 1 道错题后再提交重考。");
+      return;
+    }
+    if (answeredInWrong < wrongQuestionsForUnit.length) {
+      setConfirmState({
+        title: "提交错题重考判分？",
+        description: `本篇待攻克错题共 ${wrongQuestionsForUnit.length} 题，已作答 ${answeredInWrong} 题。未作答题目将保持待攻克状态。`,
+        confirmLabel: "提交判分",
+        onConfirm: () => {
+          setConfirmState(null);
+          void performWrongSubmit();
+        },
+      });
+      return;
+    }
+    void performWrongSubmit();
   };
 
   const handleRetryRemainingWrongs = () => {
@@ -1643,14 +2328,7 @@ export function PracticeWorkspace({
     setLastSubmitMeta(null);
   };
 
-  const handleReset = () => {
-    if (
-      !window.confirm(
-        "确定清空当前作答记录（含作文与翻译草稿）重新做一遍吗？（历史成绩和错题本仍会保留）"
-      )
-    ) {
-      return;
-    }
+  const performReset = () => {
     setAnswers({});
     setEliminated({});
     setFlaggedQuestionIds([]);
@@ -1666,15 +2344,29 @@ export function PracticeWorkspace({
     setElapsedSec(0);
     setSkippedParts([]);
     setExamSkipDialog(null);
+    setSubmissionSnapshot(null);
+    setExamAudioFinished(false);
+    setExamIntroDismissed(false);
+    setTimerPaused(false);
+    setDirectoryFilter("all");
+    timeoutHandledRef.current = false;
     listeningTimeMapRef.current = {};
     resetExamContinuousSession();
     setStudyMode("study");
     setSheetOpen(false);
-    setOnlyFlagged(false);
     setModeMenuOpen(false);
     if (storageKey) {
       try {
-        localStorage.removeItem(storageKey);
+        // Write an empty draft (instead of deleting) so the hydration effect
+        // stops resurrecting the old answers from history.
+        localStorage.setItem(storageKey, JSON.stringify(emptyDraftPayload()));
+      } catch {
+        // ignore storage errors
+      }
+    }
+    if (submissionStorageKey) {
+      try {
+        localStorage.removeItem(submissionStorageKey);
       } catch {
         // ignore storage errors
       }
@@ -1692,6 +2384,20 @@ export function PracticeWorkspace({
     syncUrlLocation(activePart, activeUnitId);
   };
 
+  const handleReset = () => {
+    setConfirmState({
+      title: "重新开考 / 清空作答？",
+      description:
+        "将清空本卷的作答、作文与翻译草稿、标旗与排除标记，计时归零并解除已交卷状态，重新以「学习模式」开始。历史成绩与错题本仍会保留。",
+      confirmLabel: "清空并重新开考",
+      tone: "danger",
+      onConfirm: () => {
+        setConfirmState(null);
+        performReset();
+      },
+    });
+  };
+
   const activeUnitSubmitted =
     studyMode === "wrong"
       ? Boolean(wrongSubmittedUnits[activeUnitId])
@@ -1700,6 +2406,104 @@ export function PracticeWorkspace({
     STUDY_MODE_LIST.find((m) => m.id === studyMode) ?? STUDY_MODE_LIST[0];
   const hideBottomBar = studyMode === "analysis" || studyMode === "reading";
   const submitting = submittingScope !== null;
+
+  // P0-B: exam countdown derived only from the exam timer, never from audio
+  // progress. Tones escalate inside the last five minutes.
+  const examRemainingSec = Math.max(0, suggestedTotalSec - elapsedSec);
+  const examCountdownTone =
+    examRemainingSec <= 60
+      ? "border-rose-300 bg-rose-50 text-rose-700"
+      : examRemainingSec <= 300
+        ? "border-amber-300 bg-amber-50 text-amber-800"
+        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)]";
+  const judged =
+    Boolean(scoreReport) || Object.values(submittedUnits).some(Boolean);
+  const globalUnanswered = allObjectiveQuestions.length - answeredCount;
+  const currentUnitProgressLabel = activeObjectiveUnit
+    ? `已答 ${currentUnitAnsweredCount}/${currentUnitQuestions.length}`
+    : activePart === "writing"
+      ? writingText.trim()
+        ? "已填写"
+        : "未填写"
+      : activePart === "translation"
+        ? translationText.trim()
+          ? "已填写"
+          : "未填写"
+        : "—";
+  const readingOnlyEstimate497 =
+    scoreReport?.readingScore248 != null
+      ? Math.round((scoreReport.readingScore248 / 248.5) * 497)
+      : null;
+  const readingOnlyProjected710 =
+    scoreReport?.readingScore248 != null
+      ? Math.round((scoreReport.readingScore248 / 248.5) * 710)
+      : null;
+
+  // P1-D: unified directory / answer-card groups (writing & translation as
+  // subjective rows, listening & reading expanded per unit).
+  const directoryGroups = useMemo<DirectoryGroup[]>(() => {
+    const groups: DirectoryGroup[] = [];
+    if (paper.parts.writing) {
+      groups.push({
+        kind: "subjective",
+        part: "writing",
+        unitId: paper.parts.writing.id,
+        label: "写作",
+        filled: Boolean(writingText.trim()),
+      });
+    }
+    const buildObjectiveGroup = (
+      part: "listening" | "reading",
+      unit: {
+        id: string;
+        sectionLabel: string;
+        title: string;
+        questions: { id: string; number: number; answer: string }[];
+      }
+    ): DirectoryGroup => ({
+      kind: "objective",
+      part,
+      unitId: unit.id,
+      sectionLabel: unit.sectionLabel,
+      title: unit.title,
+      questions: unit.questions.map((q) => {
+        const answered = Boolean(answers[q.id]);
+        return {
+          id: q.id,
+          number: q.number,
+          answered,
+          flagged: flaggedSet.has(q.id),
+          isWrong:
+            Boolean(submittedUnits[unit.id]) &&
+            answered &&
+            !isObjectiveAnswerCorrect(answers[q.id] ?? "", q.answer),
+        };
+      }),
+    });
+    paper.parts.listening?.units.forEach((u) =>
+      groups.push(buildObjectiveGroup("listening", u))
+    );
+    paper.parts.reading?.units.forEach((u) =>
+      groups.push(buildObjectiveGroup("reading", u))
+    );
+    if (paper.parts.translation) {
+      groups.push({
+        kind: "subjective",
+        part: "translation",
+        unitId: paper.parts.translation.id,
+        label: "翻译",
+        filled: Boolean(translationText.trim()),
+      });
+    }
+    return groups;
+  }, [
+    paper,
+    answers,
+    flaggedSet,
+    submittedUnits,
+    writingText,
+    translationText,
+  ]);
 
   const handleConfirmExamSkipDialog = () => {
     const dialog = examSkipDialog;
@@ -1732,15 +2536,6 @@ export function PracticeWorkspace({
         syncUrlLocation("reading", firstReadingUnitId);
       }
       return;
-    }
-
-    if (dialog.kind === "submit_without_listening") {
-      const nextSkipped: SkippablePaperPart[] = ["listening"];
-      setSkippedParts(nextSkipped);
-      void handleSubmit("full", {
-        skipConfirm: true,
-        overrideSkippedParts: nextSkipped,
-      });
     }
   };
 
@@ -1778,71 +2573,151 @@ export function PracticeWorkspace({
             <h1 className="text-base font-bold text-[var(--ink)] sm:text-lg">
               {paper.title}
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-md bg-[var(--paper-subtle)] px-2 py-0.5 font-mono text-xs text-[var(--ink-muted)]">
-              <Clock className="h-3 w-3" />
-              {formatTimer(elapsedSec)}
-            </span>
+            {reviewMode && (
+              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                <CheckCircle2 className="h-3 w-3" />
+                已交卷 · 复盘
+              </span>
+            )}
           </div>
 
-          {/* Part Tabs */}
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {paper.parts.reading && (
+          {/* P0-B: exam countdown vs practice count-up (optional countdown) */}
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {studyMode === "exam" && !reviewMode ? (
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${examCountdownTone}`}
+                title="全真模考倒计时，归零时会弹出发卷确认"
+              >
+                <Clock className="h-3.5 w-3.5" />
+                剩余 {formatTimer(examRemainingSec)}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--ink)]">
+                <Clock className="h-3.5 w-3.5" />
+                {!reviewMode && timerSettings.practiceCountdown
+                  ? `剩余 ${formatTimer(Math.max(0, suggestedTotalSec - elapsedSec))}`
+                  : `已用 ${formatTimer(elapsedSec)}`}
+              </span>
+            )}
+            <span className="text-[11px] text-[var(--ink-muted)]">
+              建议 {suggestedTotalMinutes} 分钟 · 本模块{PART_LABELS[activePart]}{" "}
+              {PART_SUGGESTED_MINUTES[activePart]} 分钟
+            </span>
+            {studyMode !== "exam" && !reviewMode && (
               <button
                 type="button"
-                onClick={() => switchPart("reading")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activePart === "reading"
-                    ? "bg-[var(--ink)] text-white"
-                    : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                onClick={() => setTimerPaused((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                  timerPaused
+                    ? "border-amber-300 bg-amber-50 text-amber-800"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
+                title="暂停后答题时间不再累计；阅读 / 分析模式本身不计时"
               >
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>阅读 ({paper.parts.reading.units.length}篇)</span>
+                {timerPaused ? (
+                  <>
+                    <Play className="h-3 w-3" />
+                    继续计时
+                  </>
+                ) : (
+                  <>
+                    <Pause className="h-3 w-3" />
+                    暂停计时
+                  </>
+                )}
               </button>
             )}
-            {paper.parts.listening && (
+            <div ref={timerSettingsRef} className="relative">
               <button
                 type="button"
-                onClick={() => switchPart("listening")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activePart === "listening"
-                    ? "bg-[var(--ink)] text-white"
-                    : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setTimerSettingsOpen((v) => !v);
+                }}
+                aria-haspopup="dialog"
+                aria-expanded={timerSettingsOpen}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                  timerSettingsOpen
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
+                title="计时与交卷设置"
               >
-                <Headphones className="h-3.5 w-3.5" />
-                <span>听力 ({paper.parts.listening.units.length}段)</span>
+                <Settings2 className="h-3 w-3" />
+                计时设置
               </button>
-            )}
-            {paper.parts.writing && (
+              {timerSettingsOpen && (
+                <div
+                  role="dialog"
+                  aria-label="计时与交卷设置"
+                  onClick={(e) => e.stopPropagation()}
+                  className="absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xl ring-1 ring-black/5"
+                >
+                  <p className="text-[11px] font-semibold text-[var(--ink)]">
+                    计时与交卷
+                  </p>
+                  <label className="mt-2 flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-2">
+                    <input
+                      type="checkbox"
+                      checked={timerSettings.examAutoSubmit}
+                      onChange={(e) =>
+                        setTimerSettings((prev) => ({
+                          ...prev,
+                          examAutoSubmit: e.target.checked,
+                        }))
+                      }
+                      className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
+                    />
+                    <span>
+                      <span className="block text-xs font-semibold text-[var(--ink)]">
+                        倒计时结束自动交卷
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                        仅在全真模考生效；关闭后时间到会弹出发卷确认，由你决定何时交卷。
+                      </span>
+                    </span>
+                  </label>
+                  <label className="mt-1.5 flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-2">
+                    <input
+                      type="checkbox"
+                      checked={timerSettings.practiceCountdown}
+                      onChange={(e) =>
+                        setTimerSettings((prev) => ({
+                          ...prev,
+                          practiceCountdown: e.target.checked,
+                        }))
+                      }
+                      className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
+                    />
+                    <span>
+                      <span className="block text-xs font-semibold text-[var(--ink)]">
+                        练习模式显示倒计时
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                        打开后练习模式按建议用时倒计时显示；默认正向累计已用时间。
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              )}
+            </div>
+            {studyMode === "exam" && !reviewMode && (
               <button
                 type="button"
-                onClick={() => switchPart("writing")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activePart === "writing"
-                    ? "bg-[var(--ink)] text-white"
-                    : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
+                onClick={() => handleModeChange("study")}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-1 text-[11px] font-semibold text-[var(--ink-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                title="退出全真模考，作答与计时会保留"
               >
-                <PenTool className="h-3.5 w-3.5" />
-                <span>写作</span>
-              </button>
-            )}
-            {paper.parts.translation && (
-              <button
-                type="button"
-                onClick={() => switchPart("translation")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activePart === "translation"
-                    ? "bg-[var(--ink)] text-white"
-                    : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Languages className="h-3.5 w-3.5" />
-                <span>翻译</span>
+                退出考试
               </button>
             )}
           </div>
+
+          {reviewMode && (
+            <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+              已交卷：计时已停止，答案与解析保持解锁；需要重做可点右下角「重新开考」。
+            </p>
+          )}
         </div>
 
         {/* Learning Mode Dropdown Selector + Reset */}
@@ -1984,6 +2859,66 @@ export function PracticeWorkspace({
         </div>
       </div>
 
+        {/* P0-B module switch strip: sticky under TopNav (top-14) so 写作 / 听力 / 阅读 / 翻译 stay reachable */}
+        <div className="sticky top-14 z-20 -mx-4 mb-4 flex items-center gap-1.5 overflow-x-auto border-b border-[var(--paper-border)] bg-[var(--paper-bg)]/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+          {paper.parts.reading && (
+            <button
+              type="button"
+              onClick={() => switchPart("reading")}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activePart === "reading"
+                  ? "bg-[var(--ink)] text-white"
+                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>阅读 ({paper.parts.reading.units.length}篇)</span>
+            </button>
+          )}
+          {paper.parts.listening && (
+            <button
+              type="button"
+              onClick={() => switchPart("listening")}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activePart === "listening"
+                  ? "bg-[var(--ink)] text-white"
+                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <Headphones className="h-3.5 w-3.5" />
+              <span>听力 ({paper.parts.listening.units.length}段)</span>
+            </button>
+          )}
+          {paper.parts.writing && (
+            <button
+              type="button"
+              onClick={() => switchPart("writing")}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activePart === "writing"
+                  ? "bg-[var(--ink)] text-white"
+                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <PenTool className="h-3.5 w-3.5" />
+              <span>写作</span>
+            </button>
+          )}
+          {paper.parts.translation && (
+            <button
+              type="button"
+              onClick={() => switchPart("translation")}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activePart === "translation"
+                  ? "bg-[var(--ink)] text-white"
+                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <Languages className="h-3.5 w-3.5" />
+              <span>翻译</span>
+            </button>
+          )}
+        </div>
+
       {/* Audio / Paper Availability Header Banner */}
       {isReadingOnlyPaper ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-sky-200 bg-sky-50/80 px-4 py-3 text-xs text-sky-950">
@@ -2017,61 +2952,166 @@ export function PracticeWorkspace({
         </div>
       ) : null}
 
-      {/* Score Banner after submission */}
+      {/* P0-B: exam pre-start confirmation card (3 guarantees) */}
+      {studyMode === "exam" && !examIntroDismissed && !reviewMode && (
+        <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50/80 p-4">
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-amber-950">
+                全真模考 · 开考确认
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-amber-900">
+                本卷建议用时 {suggestedTotalMinutes} 分钟（按本卷收录模块折算：写作
+                30 / 听力 25 / 阅读 40 / 翻译 30 分钟）。点「开始答题」后计时立即开始。
+              </p>
+            </div>
+          </div>
+          <ul className="mt-3 space-y-1.5 text-xs text-amber-950">
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
+              <span>
+                全真计时 {suggestedTotalMinutes} 分钟（按本卷模块折算）；倒计时归零会弹出发卷确认，可在「计时设置」中开启自动交卷。
+              </span>
+            </li>
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
+              <span>客观题交卷后自动判分，并解锁原文与解析。</span>
+            </li>
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
+              <span>中途退出会自动保存作答与计时，可随时续考。</span>
+            </li>
+          </ul>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setExamIntroDismissed(true)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white transition hover:brightness-95"
+            >
+              <Play className="h-3.5 w-3.5" />
+              开始答题
+            </button>
+            <button
+              type="button"
+              onClick={() => handleModeChange("study")}
+              className="inline-flex h-10 items-center rounded-xl border border-amber-300 bg-white px-3.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+            >
+              退出考试
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Score Banner after submission (#35 honest score reporting) */}
       {scoreReport && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-[var(--correct-soft)] px-5 py-4">
-          <div className="flex items-center gap-3">
-            <Award className="h-7 w-7 shrink-0 text-[var(--correct)]" />
-            <div>
-              <div className="text-sm font-bold text-[var(--correct)]">
-                {lastSubmitMeta?.scope === "wrong"
-                  ? `错题重考完成（${lastSubmitMeta.unitLabel ?? "本篇错题"}）· 本次攻克 ${lastSubmitMeta.wrongCorrect ?? 0} / ${lastSubmitMeta.wrongTotal ?? 0} 题`
-                  : lastSubmitMeta?.scope === "unit"
-                    ? `本篇判分完成（${lastSubmitMeta.unitLabel ?? "单篇练习"}）· 正确 ${scoreReport.objectiveCorrect} / ${scoreReport.objectiveTotal} 题（正确率 ${scoreReport.accuracyPercent}%）`
-                    : `整卷判分完成 · 客观题正确 ${scoreReport.objectiveCorrect} / ${scoreReport.objectiveTotal} 题（正确率 ${scoreReport.accuracyPercent}%）`}
-              </div>
-              <div className="mt-0.5 text-xs text-emerald-900/80">
-                {lastSubmitMeta?.scope === "wrong" ? (
-                  <>
-                    做对的错题已在错题本自动标为「已攻克」，且「本篇记录」已同步更新；仍保留你的主草稿不变。
-                  </>
-                ) : lastSubmitMeta?.scope === "unit" ? (
-                  <>
-                    本次为单篇精练判分，仅将已作答的错题同步至错题本（未作答题目不污染错题本），本篇已显示标准答案与解析。
-                  </>
-                ) : (
-                  <>
-                    折合四级 710 分制估分约{" "}
-                    <strong>{scoreReport.projectedTotal710}</strong> 分
-                    {scoreReport.listeningScore248 !== null
-                      ? `（听力 ${scoreReport.listeningScore248}/248.5`
-                      : ""}
-                    {scoreReport.readingScore248 !== null
-                      ? `${scoreReport.listeningScore248 !== null ? " · " : "（"}阅读 ${scoreReport.readingScore248}/248.5）`
-                      : scoreReport.listeningScore248 !== null
-                        ? "）"
+        <div className="mb-4 rounded-2xl border border-emerald-200 bg-[var(--correct-soft)] px-4 py-4 sm:px-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex min-w-0 items-start gap-3">
+              <Award className="mt-0.5 h-6 w-6 shrink-0 text-[var(--correct)]" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-[var(--correct)]">
+                  {lastSubmitMeta?.scope === "wrong"
+                    ? `错题重考完成（${lastSubmitMeta.unitLabel ?? "本篇错题"}）· 本次攻克 ${lastSubmitMeta.wrongCorrect ?? 0} / ${lastSubmitMeta.wrongTotal ?? 0} 题`
+                    : lastSubmitMeta?.scope === "unit"
+                      ? `本篇判分完成（${lastSubmitMeta.unitLabel ?? "单篇练习"}）· 已答 ${scoreReport.answeredCount} / ${scoreReport.objectiveTotal} 题 · 答对 ${scoreReport.objectiveCorrect} / ${scoreReport.answeredCount} 题（已答正确率 ${scoreReport.answeredAccuracyPercent}%）`
+                      : `整卷判分完成 · 已答 ${scoreReport.answeredCount} / ${scoreReport.objectiveTotal} 题 · 答对 ${scoreReport.objectiveCorrect} / ${scoreReport.answeredCount} 题（已答正确率 ${scoreReport.answeredAccuracyPercent}%）`}
+                </div>
+                <div className="mt-1 text-xs leading-relaxed text-emerald-900/80">
+                  {lastSubmitMeta?.scope === "wrong" ? (
+                    <>
+                      做对的错题已在错题本自动标为「已攻克」，且「本篇记录」已同步更新；仍保留你的主草稿不变。
+                    </>
+                  ) : lastSubmitMeta?.scope === "unit" ? (
+                    <>
+                      本次为单篇精练判分，仅将已作答的错题同步至错题本（未作答题目不污染错题本），本篇已显示标准答案与解析。整卷估分按未作答题目计 0 分折算。
+                    </>
+                  ) : scoreReport.hasOnlySubjective ? (
+                    <>本次仅提交了主观题，主观题不参与客观自动判分。</>
+                  ) : scoreReport.isFullPaperAttempt &&
+                    scoreReport.estimatedObjective497 !== null ? (
+                    <>
+                      按未作答计 0 分折算：客观题{" "}
+                      <strong>{scoreReport.estimatedObjective497}</strong>/
+                      {scoreReport.objectiveMaxScore} 分
+                      {scoreReport.listeningScore248 !== null
+                        ? `（听力 ${scoreReport.listeningScore248}/248.5`
                         : ""}
-                    · 已作答的错题已自动同步至错题本。
-                    {scoreReport.isReadingOnlyEstimate && (
-                      <span className="mt-1 block font-medium text-amber-900">
-                        {scoreReport.skippedParts.includes("listening")
-                          ? "说明：本次已跳过听力，以上估分仅覆盖阅读部分。"
-                          : "说明：本卷无听力部分，以上估分仅覆盖阅读部分。"}
-                      </span>
-                    )}
-                  </>
+                      {scoreReport.readingScore248 !== null
+                        ? `${scoreReport.listeningScore248 !== null ? " · " : "（"}阅读 ${scoreReport.readingScore248}/248.5）`
+                        : scoreReport.listeningScore248 !== null
+                          ? "）"
+                          : ""}
+                      {scoreReport.realMaxScore === 710
+                        ? `，折合四级 710 分制估分约 ${scoreReport.projectedTotal710} 分`
+                        : `，折合本卷真实满分 ${scoreReport.realMaxScore} 分制估分约 ${scoreReport.projectedRealMaxScore} 分`}
+                      · 已作答的错题已自动同步至错题本。
+                    </>
+                  ) : (
+                    <>已作答的错题已自动同步至错题本。</>
+                  )}
+                </div>
+                {lastSubmitMeta?.scope === "full" &&
+                  scoreReport.answeredCount > 0 &&
+                  scoreReport.objectiveCorrect === scoreReport.answeredCount && (
+                    <p className="mt-1 text-xs font-semibold text-emerald-900">
+                      本次无错题，继续保持！
+                    </p>
+                  )}
+                {lastSubmitMeta?.scope === "full" &&
+                  scoreReport.isReadingOnlyEstimate &&
+                  scoreReport.readingScore248 !== null && (
+                    <div className="mt-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/70 px-3 py-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[var(--ink)]">
+                          {readingOnlyView ? "仅阅读口径" : "整卷口径"}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setReadingOnlyView((v) => !v)}
+                          className="inline-flex h-8 items-center rounded-lg border border-[var(--accent)]/40 bg-[var(--paper-surface)] px-2.5 text-[11px] font-semibold text-[var(--accent)] transition hover:bg-[var(--accent-soft)]"
+                        >
+                          {readingOnlyView
+                            ? "按整卷口径查看"
+                            : "按仅阅读口径查看估分"}
+                        </button>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                        {readingOnlyView
+                          ? `仅阅读口径：阅读 ${scoreReport.readingScore248}/248.5，折合 497 分制约 ${readingOnlyEstimate497} 分、710 分制约 ${readingOnlyProjected710} 分。`
+                          : scoreReport.skippedParts.includes("listening")
+                            ? "本次已跳过听力，以上估分仅覆盖阅读部分（未作答听力按 0 分计入）。"
+                            : "本卷无听力部分，以上估分仅覆盖阅读部分。"}
+                      </p>
+                    </div>
+                  )}
+                {scoreReport.missingParts.some(
+                  (p) => p === "writing" || p === "translation"
+                ) && (
+                  <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-[11px] font-medium leading-relaxed text-amber-900">
+                    本卷缺
+                    {scoreReport.missingParts.includes("writing") ? "写作" : ""}
+                    {scoreReport.missingParts.includes("writing") &&
+                    scoreReport.missingParts.includes("translation")
+                      ? " / "
+                      : ""}
+                    {scoreReport.missingParts.includes("translation")
+                      ? "翻译"
+                      : ""}
+                    ，真实满分 {scoreReport.realMaxScore} 分，710 折算仅覆盖客观题。
+                  </p>
                 )}
               </div>
             </div>
-          </div>
 
-          <Link
-            href="/review"
-            className="inline-flex items-center gap-1 rounded-lg bg-[var(--correct)] px-3.5 py-2 text-xs font-semibold text-white hover:brightness-95"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            <span>去错题与生词本复盘</span>
-          </Link>
+            <Link
+              href="/review"
+              className="inline-flex items-center gap-1 rounded-lg bg-[var(--correct)] px-3.5 py-2 text-xs font-semibold text-white hover:brightness-95"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              <span>去错题与生词本复盘</span>
+            </Link>
+          </div>
         </div>
       )}
 
@@ -2193,6 +3233,7 @@ export function PracticeWorkspace({
       {activePart === "listening" && activeListeningUnit && (
         <ListeningPlayer
           key={draftVersion}
+          stickyTopClassName="top-[6.5rem]"
           paperId={paper.id}
           contentHash={contentHash}
           userId={userId}
@@ -2322,155 +3363,113 @@ export function PracticeWorkspace({
         onClose={() => setSelectedWord(null)}
       />
 
-      {/* Expandable Section-Grouped Answer Sheet Drawer (only in study / exam) */}
-      {sheetOpen && !hideBottomBar && studyMode !== "wrong" && (
-        <div
-          role="dialog"
-          aria-label="全卷答题卡"
-          onClick={(e) => e.stopPropagation()}
-          className="fixed inset-x-3 bottom-[4.25rem] z-40 mx-auto max-w-4xl rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-2xl ring-1 ring-black/5 sm:inset-x-6 sm:p-5"
-        >
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-border)] pb-2.5">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-[var(--ink)]">
-                答题卡总览（已答 {answeredCount} /{" "}
-                {allObjectiveQuestions.length}）
-              </span>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-muted)]">
-                <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" />
-                  已答
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm border border-[var(--paper-border)] bg-[var(--paper-bg)]" />
-                  未答
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--correct)]" />
-                  已判对
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--wrong)]" />
-                  已判错
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm border border-amber-400 bg-amber-100" />
-                  已标记
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setOnlyFlagged((v) => !v)}
-                aria-pressed={onlyFlagged}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                  onlyFlagged
-                    ? "border-amber-400 bg-amber-100 text-amber-900"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-900"
-                }`}
-              >
-                <Flag className="h-3 w-3" />
-                <span>
-                  只看标记 ({flaggedCount})
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSheetOpen(false);
-                  setOnlyFlagged(false);
-                }}
-                className="rounded-lg p-1 text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-                aria-label="收起答题卡"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+      {/* P1-D: unified paper directory / answer sheet drawer */}
+      <PaperDirectoryDrawer
+        open={sheetOpen && !hideBottomBar && studyMode !== "wrong"}
+        onClose={() => setSheetOpen(false)}
+        groups={directoryGroups}
+        currentUnitId={activeUnitId}
+        judged={judged}
+        initialFilter={directoryFilter}
+        onJumpToQuestion={(unitId, part, questionId) => {
+          const target = allObjectiveQuestions.find(
+            (item) => item.id === questionId && item.unitId === unitId
+          );
+          if (target) {
+            jumpToQuestion(target);
+            return;
+          }
+          switchUnitOrPart(part, unitId);
+        }}
+        onJumpToUnit={(unitId) => {
+          const part = paper.parts.listening?.units.some(
+            (unit) => unit.id === unitId
+          )
+            ? "listening"
+            : "reading";
+          switchUnitOrPart(part, unitId);
+        }}
+        onJumpToPart={(part) => switchPart(part)}
+      />
 
-          <div className="max-h-[52vh] space-y-3.5 overflow-y-auto pr-1">
-            {onlyFlagged && flaggedCount === 0 && (
-              <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/60 px-4 py-10 text-center text-xs text-amber-900">
-                暂无标记题目 · 在题号旁点旗标即可标记
-              </div>
-            )}
-            {answerSheetGroups.map((group) => {
-              const groupQuestions = onlyFlagged
-                ? group.questions.filter((q) => flaggedSet.has(q.id))
-                : group.questions;
-              if (groupQuestions.length === 0) return null;
-              const gAnswered = groupQuestions.filter((q) =>
-                Boolean(answers[q.id])
-              ).length;
-              return (
-                <div key={group.key}>
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[var(--ink)]">
-                      {group.label}
-                    </span>
-                    <span className="text-[11px] text-[var(--ink-muted)]">
-                      {gAnswered}/{groupQuestions.length}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {groupQuestions.map((q) => {
-                      const picked = answers[q.id];
-                      const isCurrent =
-                        activeUnitId === q.unitId && focusedQuestionId === q.id;
-                      const unitDone = Boolean(submittedUnits[q.unitId]);
-                      const isFlagged = flaggedSet.has(q.id);
-                      let pillCls =
-                        "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)]";
-                      if (unitDone) {
-                        pillCls =
-                          picked === q.answer
-                            ? "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)] font-bold"
-                            : "border-[var(--wrong)] bg-[var(--wrong-soft)] text-[var(--wrong)] font-bold";
-                      } else if (picked) {
-                        pillCls =
-                          "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-bold";
-                      }
+      {/* P0-A: submit pre-check sheet (also used by exam auto-ask flows) */}
+      <SubmitConfirmSheet
+        open={Boolean(submitSheet)}
+        scope={submitSheet?.scope ?? "full"}
+        scopeLabel={submitSheet?.scopeLabel ?? "整卷"}
+        rows={submitSheet?.rows ?? []}
+        estimate={
+          submitSheet?.estimate ?? {
+            answeredCount,
+            objectiveTotal: allObjectiveQuestions.length,
+            objectiveMaxScore: paperRealMax.objectiveMax,
+            answeredMaxScore: 0,
+            realMaxScore: paperRealMax.totalMax,
+            missingParts: paperRealMax.missingParts,
+            missingWritingTranslation:
+              paperRealMax.missingSubjectiveParts.length > 0,
+          }
+        }
+        answeredCount={submitSheet?.answeredCount ?? answeredCount}
+        objectiveTotal={
+          submitSheet?.objectiveTotal ?? allObjectiveQuestions.length
+        }
+        flaggedCount={submitSheet?.flaggedCount ?? flaggedCount}
+        blockedEmpty={submitSheet?.blockedEmpty ?? false}
+        submitting={submitting}
+        errorMessage={submitSheet?.errorMessage ?? null}
+        notice={submitSheet?.notice ?? null}
+        skippedParts={submitSheet?.pendingSkippedParts ?? skippedParts}
+        onJumpToQuestion={(question) => {
+          const target = allObjectiveQuestions.find(
+            (item) => item.id === question.questionId
+          );
+          setSubmitSheet(null);
+          if (target) {
+            jumpToQuestion(target);
+          } else {
+            switchUnitOrPart(question.part, question.unitId);
+          }
+        }}
+        onJumpToPart={(part) => {
+          setSubmitSheet(null);
+          switchPart(part);
+        }}
+        onConfirm={() => {
+          if (submitSheet) void executeSubmit(submitSheet);
+        }}
+        onClose={() => {
+          if (!submitting) setSubmitSheet(null);
+        }}
+      />
 
-                      return (
-                        <button
-                          key={q.id}
-                          type="button"
-                          onClick={() => jumpToQuestion(q)}
-                          className={`relative h-8 min-w-8 rounded-lg border px-2 text-xs transition ${pillCls} ${
-                            isFlagged ? "ring-2 ring-amber-400/70" : ""
-                          } ${
-                            isCurrent ? "ring-2 ring-[var(--accent)]/50" : ""
-                          }`}
-                          title={`第 ${q.number} 题（${group.label}）`}
-                        >
-                          {q.number}
-                          {isFlagged && (
-                            <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-amber-500" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      {/* Self-owned confirm dialog (no window.confirm anywhere) */}
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title ?? ""}
+        description={confirmState?.description}
+        confirmLabel={confirmState?.confirmLabel}
+        tone={confirmState?.tone}
+        onConfirm={() => {
+          const action = confirmState?.onConfirm;
+          setConfirmState(null);
+          action?.();
+        }}
+        onCancel={() => setConfirmState(null)}
+      />
 
-      {/* Compact Sticky Bottom Bar (hidden in analysis & reading modes) */}
+      {/* Compact sticky bottom bar (#32: 390px-safe, never clipped) */}
       {!hideBottomBar && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/95 shadow-lg backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-30 w-full max-w-full overflow-x-hidden border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/95 shadow-lg backdrop-blur"
         >
           {studyMode === "wrong" ? (
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6">
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 overflow-x-hidden px-3 py-2 sm:gap-3 sm:px-6">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
+                <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                  <span>
+                  <span className="truncate">
                     本篇错题重考进度{" "}
                     <strong className="font-mono">
                       {wrongAnsweredCount}/{wrongQuestionsForUnit.length}
@@ -2493,16 +3492,20 @@ export function PracticeWorkspace({
                       <button
                         type="button"
                         onClick={handleRetryRemainingWrongs}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
-                        <span>继续重考剩余 {currentUnitWrongIds.length} 题</span>
+                        <span>
+                          继续重考剩余{" "}
+                          <span className="hidden sm:inline">错题</span>
+                          {currentUnitWrongIds.length} 题
+                        </span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => handleModeChange("study")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span>返回精学模式</span>
@@ -2513,7 +3516,12 @@ export function PracticeWorkspace({
                     type="button"
                     disabled={submitting || wrongQuestionsForUnit.length === 0}
                     onClick={handleWrongSubmit}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50"
+                    title={
+                      wrongQuestionsForUnit.length === 0
+                        ? "本篇暂无错题可重考"
+                        : "提交本篇错题重考"
+                    }
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50"
                   >
                     {submittingScope === "wrong" ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2526,53 +3534,67 @@ export function PracticeWorkspace({
               </div>
             </div>
           ) : (
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
-              {/* Left: Answer Sheet Drawer Toggle + Current Unit Pills (sm+) */}
-              <div className="flex min-w-0 flex-1 items-center gap-2">
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 overflow-x-hidden px-3 py-2 sm:gap-3 sm:px-6">
+              {/* Left: directory, flags, current-unit pills */}
+              <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => {
+                    setDirectoryFilter("all");
                     setSheetOpen((v) => !v);
-                    setOnlyFlagged(false);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  title="打开试卷目录，按模块查看已答 / 未答 / 标旗"
+                  className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left transition sm:px-3 ${
                     sheetOpen
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
                   }`}
                 >
-                  <LayoutGrid className="h-3.5 w-3.5" />
-                  <span>
-                    答题卡{" "}
-                    <strong className="font-mono">
-                      {answeredCount}/{allObjectiveQuestions.length}
-                    </strong>
+                  <LayoutGrid className="h-4 w-4 shrink-0" />
+                  <span className="min-w-0 leading-tight">
+                    <span className="block truncate text-xs font-semibold">
+                      <span className="sm:hidden">
+                        目录
+                        {globalUnanswered > 0 ? `·未答${globalUnanswered}` : ""}
+                      </span>
+                      <span className="hidden sm:inline">
+                        试卷目录 · 已答 {answeredCount}/
+                        {allObjectiveQuestions.length}
+                      </span>
+                    </span>
+                    <span className="block truncate text-[10px] font-normal text-[var(--ink-muted)]">
+                      本篇 {currentUnitProgressLabel} · 全卷未答 {globalUnanswered}
+                    </span>
                   </span>
-                  {sheetOpen ? (
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  ) : (
-                    <ChevronUp className="h-3.5 w-3.5" />
-                  )}
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 transition ${
+                      sheetOpen ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
 
                 <button
                   type="button"
                   disabled={flaggedCount === 0}
                   onClick={() => {
-                    setOnlyFlagged(true);
+                    setDirectoryFilter("flagged");
                     setSheetOpen(true);
                   }}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-50"
-                  title="打开答题卡，只看已标记的题目"
+                  title={
+                    flaggedCount === 0
+                      ? "还没有标旗题目：点题目旁的旗标即可标记，稍后回来集中查看"
+                      : `已标旗 ${flaggedCount} 题，打开目录只看标旗`
+                  }
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-50 sm:px-2.5"
                 >
                   <Flag className="h-3.5 w-3.5" />
                   <span>
-                    标记 <strong className="font-mono">{flaggedCount}</strong>
+                    标旗 <strong className="font-mono">{flaggedCount}</strong>
                   </span>
                 </button>
 
                 {currentUnitQuestions.length > 0 && (
-                  <div className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 sm:flex">
+                  <div className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 lg:flex">
                     <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
                       本篇:
                     </span>
@@ -2598,7 +3620,7 @@ export function PracticeWorkspace({
                           key={q.id}
                           type="button"
                           onClick={() => jumpToQuestion(q)}
-                          className={`h-7 min-w-7 shrink-0 rounded-md border px-1.5 text-xs transition ${pillCls} ${
+                          className={`h-8 min-w-8 shrink-0 rounded-md border px-1.5 text-xs transition ${pillCls} ${
                             isCurrent ? "ring-2 ring-[var(--accent)]/40" : ""
                           }`}
                           title={`第 ${q.number} 题`}
@@ -2611,41 +3633,82 @@ export function PracticeWorkspace({
                 )}
               </div>
 
-              {/* Right: Dual-scope Submit Buttons */}
-              <div className="flex shrink-0 items-center gap-2">
-                {activeObjectiveUnit && hasMultipleObjectiveUnits && !examSessionActive && (
-                  <button
-                    type="button"
-                    disabled={submitting}
-                    onClick={() => handleSubmit("unit")}
-                    className="inline-flex items-center gap-1 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 disabled:opacity-50"
-                    title={`仅判分当前篇目（${activeObjectiveUnit.sectionLabel}，${currentUnitAnsweredCount}/${currentUnitQuestions.length}）`}
-                  >
-                    {submittingScope === "unit" ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
+              {/* Right: review badge or dual-scope submit */}
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                {reviewMode ? (
+                  <>
+                    <span className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800">
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                    )}
-                    <span>
-                      {submittedUnits[activeObjectiveUnit.id]
-                        ? "重新提交本篇"
-                        : "提交本篇"}
+                      <span>
+                        已交卷<span className="hidden sm:inline"> · 复盘</span>
+                      </span>
                     </span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      title="清空本卷作答与计时，重新开始一次模考"
+                      className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>重新开考</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {activeObjectiveUnit &&
+                      hasMultipleObjectiveUnits &&
+                      !examSessionActive && (
+                        <button
+                          type="button"
+                          disabled={submitting}
+                          onClick={() => openSubmitSheet("unit")}
+                          className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 disabled:opacity-50 sm:px-3"
+                          title={
+                            submitting
+                              ? "正在提交，请稍候…"
+                              : `仅判分当前篇目（${activeObjectiveUnit.sectionLabel}，已答 ${currentUnitAnsweredCount}/${currentUnitQuestions.length}）`
+                          }
+                        >
+                          {submittingScope === "unit" ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          )}
+                          <span>
+                            <span className="sm:hidden">交本篇</span>
+                            <span className="hidden sm:inline">
+                              {submittedUnits[activeObjectiveUnit.id]
+                                ? "重新提交本篇"
+                                : "提交本篇"}
+                            </span>
+                          </span>
+                        </button>
+                      )}
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => openSubmitSheet("full")}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:px-4"
+                      title={
+                        submitting
+                          ? "正在提交，请稍候…"
+                          : "整卷交卷：先核对各模块作答情况，再判分"
+                      }
+                    >
+                      {submittingScope === "full" ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Send className="h-3.5 w-3.5" />
+                      )}
+                      <span>
+                        <span className="sm:hidden">交卷</span>
+                        <span className="hidden sm:inline">
+                          {scoreReport ? "再次整卷交卷" : "整卷交卷"}
+                        </span>
+                      </span>
+                    </button>
+                  </>
                 )}
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => handleSubmit("full")}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:px-4"
-                >
-                  {submittingScope === "full" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Send className="h-3.5 w-3.5" />
-                  )}
-                  <span>{scoreReport ? "再次整卷交卷" : "整卷交卷"}</span>
-                </button>
               </div>
             </div>
           )}
