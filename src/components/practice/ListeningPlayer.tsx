@@ -1758,7 +1758,9 @@ export function ListeningPlayer({
                   : "考试模式已隐藏听力原文"}
               </p>
               <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                提交后将自动恢复完整听力原文、中文译文、深度精析与三级精准回听。
+                {hasAnyZh
+                  ? "提交后将自动恢复完整听力原文、中文译文、精析与精准回听。"
+                  : "提交后将自动恢复完整听力原文、精析与精准回听。"}
               </p>
               {!hasAudio && (
                 <button
