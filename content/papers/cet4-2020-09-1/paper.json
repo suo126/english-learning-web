@@ -811,7 +811,9 @@
                 {
                   "id": "l-sec-b-2-s16",
                   "en": "Yes.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 694170,
+                  "endMs": 695130
                 },
                 {
                   "id": "l-sec-b-2-s17",
@@ -1342,7 +1344,9 @@
                 },
                 {
                   "id": "l-sec-c-2-s11",
-                  "en": "People from all over the country are sending special handcrafted bags to help the young man with his mission to help those in need."
+                  "en": "People from all over the country are sending special handcrafted bags to help the young man with his mission to help those in need.",
+                  "startMs": 1138810,
+                  "endMs": 1147130
                 },
                 {
                   "id": "l-sec-c-2-s12",

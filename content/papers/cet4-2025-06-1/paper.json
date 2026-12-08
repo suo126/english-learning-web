@@ -846,7 +846,9 @@
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Fixed?",
-                  "speaker": "W"
+                  "speaker": "W",
+                  "startMs": 673460,
+                  "endMs": 674150
                 },
                 {
                   "id": "l-sec-b-2-s14",

@@ -150,7 +150,9 @@
                 },
                 {
                   "id": "l-sec-a-2-s3",
-                  "en": "Mayor Anne Hidalgo promoted the first World Car-Free Day last year."
+                  "en": "Mayor Anne Hidalgo promoted the first World Car-Free Day last year.",
+                  "startMs": 164870,
+                  "endMs": 170060
                 },
                 {
                   "id": "l-sec-a-2-s4",
@@ -709,7 +711,9 @@
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "Really?",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 623200,
+                  "endMs": 623660
                 },
                 {
                   "id": "l-sec-b-2-s4",

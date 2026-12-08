@@ -823,7 +823,9 @@
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "Good afternoon.",
-                  "speaker": "M"
+                  "speaker": "M",
+                  "startMs": 621440,
+                  "endMs": 622310
                 },
                 {
                   "id": "l-sec-b-2-s5",
