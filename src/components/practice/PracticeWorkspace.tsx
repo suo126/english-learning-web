@@ -567,6 +567,7 @@ export function PracticeWorkspace({
   activeUnitIdRef.current = activeUnitId;
 
   const hydratedRef = useRef(false);
+  const skipNextSaveRef = useRef(false);
   const listeningTimeMapRef = useRef<Record<string, number>>({});
   const lastListeningSaveAtRef = useRef(0);
   const modeMenuRef = useRef<HTMLDivElement | null>(null);
@@ -1028,11 +1029,21 @@ export function PracticeWorkspace({
           setAnswers(resolvedAnswers);
           setEliminated(resolvedEliminated);
           setFlaggedQuestionIds(resolvedFlags);
+          latestDraftRef.current = {
+            ...latestDraftRef.current,
+            answers: resolvedAnswers,
+            eliminated: resolvedEliminated,
+            flaggedQuestionIds: resolvedFlags,
+            writingText: resolvedWriting,
+            translationText: resolvedTranslation,
+            elapsedSec: resolvedElapsed,
+          };
           if (
             parsed.readingHighlights &&
             typeof parsed.readingHighlights === "object"
           ) {
             setReadingHighlights(parsed.readingHighlights);
+            latestDraftRef.current.readingHighlights = parsed.readingHighlights;
           }
           if (resolvedWriting) setWritingText(resolvedWriting);
           if (resolvedTranslation) setTranslationText(resolvedTranslation);
@@ -1043,6 +1054,7 @@ export function PracticeWorkspace({
           }
           if (snapshot) {
             applySnapshot(snapshot);
+            skipNextSaveRef.current = true;
             hydratedRef.current = true;
             return;
           }
@@ -1063,9 +1075,16 @@ export function PracticeWorkspace({
               const finalAnswers = hasDraftAnswers ? resolvedAnswers : attemptObj;
               if (!hasDraftAnswers && Object.keys(attemptObj).length > 0) {
                 setAnswers(attemptObj);
+                latestDraftRef.current.answers = attemptObj;
               }
-              if (attemptWriting) setWritingText(attemptWriting);
-              if (attemptTranslation) setTranslationText(attemptTranslation);
+              if (attemptWriting) {
+                setWritingText(attemptWriting);
+                latestDraftRef.current.writingText = attemptWriting;
+              }
+              if (attemptTranslation) {
+                setTranslationText(attemptTranslation);
+                latestDraftRef.current.translationText = attemptTranslation;
+              }
               const reconstructedReport = gradeObjectiveSubmission(
                 paper,
                 finalAnswers,
@@ -1093,6 +1112,7 @@ export function PracticeWorkspace({
               // ignore malformed attempt JSON
             }
           }
+          skipNextSaveRef.current = true;
           hydratedRef.current = true;
           return;
         }
@@ -1102,13 +1122,25 @@ export function PracticeWorkspace({
     }
 
     if (snapshot) {
+      const snapFlags = Array.isArray(snapshot.flaggedQuestionIds)
+        ? snapshot.flaggedQuestionIds
+        : [];
       setAnswers(snapshot.answers ?? {});
       setEliminated(snapshot.eliminated ?? {});
-      setFlaggedQuestionIds(
-        Array.isArray(snapshot.flaggedQuestionIds)
-          ? snapshot.flaggedQuestionIds
-          : []
-      );
+      setFlaggedQuestionIds(snapFlags);
+      latestDraftRef.current = {
+        ...latestDraftRef.current,
+        answers: snapshot.answers ?? {},
+        eliminated: snapshot.eliminated ?? {},
+        flaggedQuestionIds: snapFlags,
+        writingText: typeof snapshot.writingText === "string" ? snapshot.writingText : "",
+        translationText:
+          typeof snapshot.translationText === "string" ? snapshot.translationText : "",
+        elapsedSec:
+          typeof snapshot.elapsedSec === "number" && snapshot.elapsedSec >= 0
+            ? snapshot.elapsedSec
+            : 0,
+      };
       if (typeof snapshot.writingText === "string") {
         setWritingText(snapshot.writingText);
       }
@@ -1119,6 +1151,7 @@ export function PracticeWorkspace({
         setElapsedSec(snapshot.elapsedSec);
       }
       applySnapshot(snapshot);
+      skipNextSaveRef.current = true;
       hydratedRef.current = true;
       return;
     }
@@ -1172,6 +1205,13 @@ export function PracticeWorkspace({
             },
           }
         );
+        latestDraftRef.current = {
+          ...latestDraftRef.current,
+          answers: attemptObjective,
+          eliminated: attemptEliminated,
+          writingText: attemptWriting,
+          translationText: attemptTranslation,
+        };
         applySnapshot({
           report: reconstructedReport,
           meta: { scope: "full" },
@@ -1186,6 +1226,7 @@ export function PracticeWorkspace({
         });
       }
     }
+    skipNextSaveRef.current = true;
     hydratedRef.current = true;
   }, [
     paper,
@@ -1198,6 +1239,10 @@ export function PracticeWorkspace({
 
   // Persist draft locally only AFTER hydration completes
   useEffect(() => {
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
     saveDraftNow();
   }, [
     saveDraftNow,
