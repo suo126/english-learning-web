@@ -85,6 +85,23 @@ export async function POST(req: Request) {
   const paperReview = await readReviewForPaperFromStore(paperId, loaded.contentHash);
   const review = paperReview?.questions[questionId] ?? null;
 
+  const allObjectiveQuestionIds: string[] = [
+    ...(loaded.paper.parts.listening?.units.flatMap((u) =>
+      u.questions.map((q) => q.id)
+    ) ?? []),
+    ...(loaded.paper.parts.reading?.units.flatMap((u) =>
+      u.questions.map((q) => q.id)
+    ) ?? []),
+  ];
+  const reviewedCount = paperReview
+    ? allObjectiveQuestionIds.filter((id) => Boolean(paperReview.questions[id]))
+        .length
+    : 0;
+  const fallbackExplanation =
+    !review && located.question.explanation?.trim()
+      ? located.question.explanation.trim()
+      : null;
+
   return NextResponse.json(
     {
       isCorrect,
@@ -92,6 +109,11 @@ export async function POST(req: Request) {
       evidenceSentenceIds: located.evidenceSentenceIds,
       audioRange: located.audioRange,
       review,
+      reviewCoverage: {
+        reviewed: reviewedCount,
+        total: allObjectiveQuestionIds.length,
+      },
+      fallbackExplanation,
     },
     {
       status: 200,
