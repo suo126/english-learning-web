@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic hybrid CET-4 past paper fetcher -> apps/cet4-studio/raw/<paperId>/
+Deterministic hybrid CET-4 past paper fetcher -> raw/<paperId>/
 Combines public GitHub open sources cleanly (no browser scraping, no OCR dependency):
   1. Objective sections (25 Listening + transcripts + 30 Reading + answers):
      https://github.com/boshi-xixixi/shuatou-cet4 (MIT, 2015-2026)
