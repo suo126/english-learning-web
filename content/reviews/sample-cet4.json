@@ -1,7 +1,7 @@
 {
   "paperId": "sample-cet4",
   "contentHash": "cb7caf1c67279164",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-10",
   "questions": {
     "q1": {
       "summary": "馆长说明修建太阳能阅读舱的原因是调查发现夜班工作者与大学生在晚上九点后缺少安静空间，对应选项 B。",
@@ -17,7 +17,269 @@
         "D": "与原文相反：原文明确表示免费开放使用，不按小时收费。"
       },
       "source": "upstream",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-10"
+    },
+    "q2": {
+      "summary": "新闻结尾明确说明若为期六个月的试点受欢迎，该市计划明年春天在地铁站附近增设三十座阅读舱，对应选项 B。",
+      "steps": [
+        "审题抓时间与条件关键词：plan to do next spring if the pilot succeeds。",
+        "听音定位结尾句：If the six-month pilot proves popular, the city plans to place thirty additional pods near subway stations next spring.",
+        "同义替换核对：place thirty additional pods → Install thirty more reading pods，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "偷换概念：six-month 指试点周期，并非延长图书借阅期限。",
+        "B": "正确：与明年春天在地铁站附近增设三十座阅读舱的计划完全一致。",
+        "C": "曲解数字：原文每座玻璃亭最多容纳两人，未提及扩建至六人。",
+        "D": "与原文相反：原文说明凭免费手机通行证全天开放，未计划改为付费会员。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q3": {
+      "summary": "女生在对话开头明确说明超过四十个学生社团报名交换二手教材、冬衣和小型电子产品，对应选项 B。",
+      "steps": [
+        "审题抓核心动作与对象：student clubs planning to exchange at Saturday's market。",
+        "听音定位女生首轮回答：Over forty student clubs have signed up to swap used textbooks, winter coats, and small electronics.",
+        "同义替换核对：swap → exchange；used textbooks → Second-hand textbooks，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：对话未提及手工零食或有机蔬菜。",
+        "B": "正确：与二手教材、冬衣和小型电子产品的交换清单完全吻合。",
+        "C": "无中生有：原文没有提到艺术海报和音乐会门票。",
+        "D": "无中生有：对话未涉及实验器材或运动服。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q4": {
+      "summary": "女生表示学生会捐赠了三百个帆布袋，来访者缴纳少量可退还押金即可借用，对应选项 A。",
+      "steps": [
+        "审题抓方式关键词：How can visitors obtain a canvas tote bag。",
+        "听音定位对话中段：the student union donated three hundred canvas tote bags that visitors can borrow with a small refundable deposit.",
+        "直接对应：borrow with a small refundable deposit 与选项 A 逐字吻合，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：准确复现缴纳少量可退还押金借用帆布袋的方式。",
+        "B": "无中生有：原文未设置购买两本二手教材才能领袋的条件。",
+        "C": "张冠李戴：学生会只是捐赠帆布袋，并未要求来访者注册为志愿者。",
+        "D": "无中生有：市集禁用一次性塑料袋，并未推出用五个塑料袋兑换的规则。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q5": {
+      "summary": "女生在对话末尾说明将由四名工科志愿者负责免费维修摊位，对应选项 C。",
+      "steps": [
+        "审题抓人物关键词：Who will staff the free repair corner。",
+        "听音定位对话尾句：Four engineering volunteers will run a free table to fix loose bicycle brakes, laptop chargers, and broken umbrella frames.",
+        "同义替换核对：run a free table → staff the free repair corner，主体为 Four engineering volunteers，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "原词干扰：原文虽提到修理自行车刹车，但并非由校外车行老板负责。",
+        "B": "无中生有：对话未提及校园后勤维修人员参与。",
+        "C": "正确：直接对应四名工科志愿者负责免费维修角。",
+        "D": "张冠李戴：Daniel 与 Maya 是在讨论市集筹备，并非亲自驻守维修角。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q6": {
+      "summary": "短文第二句明确指出城市规划者把平屋顶改造成种植耐旱草本植物和草类的轻质花园，对应选项 B。",
+      "steps": [
+        "审题抓对象关键词：What kind of plants ... for lightweight rooftop gardens。",
+        "听音定位第二句：urban planners are increasingly turning flat rooftops into lightweight gardens planted with drought-resistant herbs and grasses.",
+        "直接匹配：drought-resistant herbs and grasses 与选项 B 完全一致，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文不符：屋顶花园强调轻质和耐旱，未提及需要深层灌溉的高大果树。",
+        "B": "正确：与原文耐旱草本植物和草类的表述完全一致。",
+        "C": "无中生有：原文讨论露天平屋顶，未提及玻璃温室中的热带花卉。",
+        "D": "无中生有：原文未提及每周采收的时令蔬菜。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q7": {
+      "summary": "短文第四句指出除省电外，屋顶土壤层像大海绵一样吸收强降雨，减轻老旧街道排水系统压力，对应选项 A。",
+      "steps": [
+        "审题抓递进关系关键词：additional benefit of rooftop soil layers ... besides energy savings。",
+        "听音定位第四句：Beyond saving electricity, soil layers also act like giant sponges, soaking up heavy rain before it overwhelms aging street drains.",
+        "同义替换核对：Beyond saving electricity → besides energy savings；soaking up heavy rain before it overwhelms aging street drains → Absorbing heavy rainfall to relieve street drainage systems，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：精准概括土壤层吸收暴雨以缓解街道排水压力的额外益处。",
+        "B": "无中生有：短文未提及郊区住宅转售价值翻倍。",
+        "C": "与原文相反：末句提到仍需进行结构检测（structural checks），并未免去安全检查。",
+        "D": "无中生有：原文没有提到土壤层在阴天发太阳能电。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q8": {
+      "summary": "短文末句指出研究人员认为绿色屋顶通常在七到十年内即可收回成本，对应选项 B。",
+      "steps": [
+        "审题抓时长关键词：How long ... green roofs to recover their cost。",
+        "听音定位尾句：researchers conclude that green roofs typically pay for themselves within seven to ten years.",
+        "同义替换核对：pay for themselves → recover their cost，时间段为 within seven to ten years，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "数字不符：两到三年短于原文给出的七到十年回本周期。",
+        "B": "正确：与原文七到十年内收回成本的结论完全吻合。",
+        "C": "原词干扰：twenty 出现在上文降低近 20% 制冷需求中，并非回本年限。",
+        "D": "无中生有：短文未提及国家航空公司补贴。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q26": {
+      "summary": "空格位于系动词 feels 后需填形容词作表语，结合 across 多项任务语境表示注意力“分散”，对应选项 M。",
+      "steps": [
+        "判断词性：定位句 their attention feels {{26}} across messaging apps, short videos, and urgent course deadlines 中，feels 后缺形容词作表语。",
+        "结合语境：后文列举聊天软件、短视频和课程截止日期，且介词 across 提示注意力被分散到多处。",
+        "筛选词库：形容词候选词中 scattered（分散的）最契合注意力支离破碎的含义，锁定 M。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q27": {
+      "summary": "空格修饰复数名词 notifications 需填形容词，结合令人精疲力竭的语境表示“接连不断的”，对应选项 C。",
+      "steps": [
+        "判断词性：定位句 When faced with {{27}} notifications 中，名词 notifications 前需形容词作定语。",
+        "结合语境：后半句提到 even motivated learners often end the evening feeling mentally drained，说明消息通知频繁不断。",
+        "筛选词库：constant（不断的）准确描述持续弹出的通知，锁定 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q28": {
+      "summary": "空格位于介词短语 leads to 后需填名词作宾语，单纯依赖意志力很快导致“精疲力竭”，对应选项 F。",
+      "steps": [
+        "判断词性：定位句 relying solely on willpower quickly leads to {{28}} 中，leads to 为介词短语，后接名词作宾语。",
+        "结合语境：承接上文 mentally drained，指出单靠意志力硬撑很快就会耗尽精力。",
+        "筛选词库：词库中不可数名词 exhaustion（精疲力竭）语义贴合，锁定 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q29": {
+      "summary": "空格位于 small amounts of 后需填不可数名词，举把手机放另一房间为例说明给分心习惯增加“阻力”，对应选项 G。",
+      "steps": [
+        "判断词性：定位句 add small amounts of {{29}} to distracting habits 中，small amounts of 后应填不可数名词。",
+        "结合语境：破折号后的例子 such as leaving a phone in another room 体现刻意增加执行分心行为的门槛与阻力。",
+        "筛选词库：friction（阻力，摩擦）符合行为设计中增加阻碍的语义，锁定 G。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q30": {
+      "summary": "空格处于 making study tools immediately + 形容词结构中，与隐藏手机对比表示让学习工具在桌上“清晰可见”，对应选项 O。",
+      "steps": [
+        "判断词性：定位句 making study tools immediately {{30}} on the desk 属于 make + 宾语 + 形容词宾补结构，需填形容词。",
+        "结合语境：while 连接对比关系，前文把手机移出视线，后文则让学习工具在书桌上一眼可见。",
+        "筛选词库：visible（可见的）与 on the desk 形成自然搭配，锁定 O。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q31": {
+      "summary": "空格修饰名词短语 daily routine 需填形容词，以泡早茶为例强调“规律可预测的”日常，对应选项 K。",
+      "steps": [
+        "判断词性：定位句 Linking a five-minute vocabulary review to a {{31}} daily routine 中，冠词 a 与名词短语间缺形容词。",
+        "结合语境：后文举例 like pouring morning tea，说明该日常行为每天固定发生、具有可预测性。",
+        "筛选词库：predictable（可预测的）最符合固定日常习惯的特征，锁定 K。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q32": {
+      "summary": "空格位于 a reliable mental 后需填单数可数名词，将固定日常转化为启动复习的心理“触发点”，对应选项 N。",
+      "steps": [
+        "判断词性：定位句 turns that routine into a reliable mental {{32}} 中，形容词 reliable mental 后缺单数可数名词。",
+        "结合语境：把背单词与泡早茶绑定后，泡茶动作就会自动提示并启动学习行为。",
+        "筛选词库：trigger（触发，诱因）可作可数名词，精准表达习惯养成中的触发线索，锁定 N。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q33": {
+      "summary": "空格位于系动词 stay 后需填形容词，与周末突击对比表示每天十五分钟“持续一致”，对应选项 B。",
+      "steps": [
+        "判断词性：定位句 learners who stay {{33}} for fifteen minutes each day 中，系动词 stay 后缺形容词作表语。",
+        "结合语境：前文 Rather than chasing dramatic weekend study marathons 构成对比，强调每日稳定坚持。",
+        "筛选词库：consistent（持续一致的）与 for fifteen minutes each day 完美契合，锁定 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q34": {
+      "summary": "空格修饰动词 rebuild 需填副词，句首 Over several weeks 提示信心是在数周内“逐渐地”重建，对应选项 H。",
+      "steps": [
+        "判断词性：定位句 Over several weeks, these modest steps {{34}} rebuild confidence 中，主语与谓语动词之间需副词修饰。",
+        "结合语境：时间状语 Over several weeks 与 modest steps 表明变化是循序渐进发生的。",
+        "筛选词库：副词候选词中 gradually（逐渐地）语义最为准确，锁定 H。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q35": {
+      "summary": "空格处于 help students do sth. 结构中需填动词原形，与 calm concentration 搭配表示“维持”专注力，对应选项 I。",
+      "steps": [
+        "判断词性：定位句 help students {{35}} calm concentration during long exam sessions 中，help sb. 后接动词原形。",
+        "结合语境：在漫长的考试过程中需要保持沉着的专注状态，动作对象为 calm concentration。",
+        "筛选词库：动词原形中 maintain（维持）与 concentration 构成地道动宾搭配，锁定 I。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q36": {
+      "summary": "C 段说明游客停留更久能让家庭旅馆和面包店直接受益，并使消费分散到乡村、缓解历史广场拥挤，对应选项 C。",
+      "steps": [
+        "审题抓关键词：Staying longer、spreads tourist revenue to small local businesses、reduces congestion at major landmarks。",
+        "回文定位 C 段：Small family-run guesthouses and neighborhood bakeries benefit directly when visitors linger for a week 与 distribute spending more evenly across rural districts and ease crowd pressure on famous historic squares。",
+        "同义替换核对：linger for a week → Staying longer；ease crowd pressure on famous historic squares → reduces congestion at major landmarks，锁定 C。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q37": {
+      "summary": "E 段指出一年只有五天年假的员工认为花一整天坐观光火车换乘过于奢侈耗时，对应选项 E。",
+      "steps": [
+        "审题抓关键词：very few annual vacation days、daytime train journeys too time-consuming。",
+        "回文定位 E 段：Employees with limited paid leave often argue that spending an entire day on scenic rail connections is a luxury they cannot afford when they only get five vacation days a year。",
+        "同义替换核对：only get five vacation days a year → very few annual vacation days；spending an entire day on scenic rail connections → daytime train journeys too time-consuming，锁定 E。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q38": {
+      "summary": "D 段援引交通部估算称用电力城际列车替代一次短途航班可减少约八成碳足迹，对应选项 D。",
+      "steps": [
+        "审题抓关键词：electric train over a short domestic flight、dramatically lowers carbon emissions。",
+        "回文定位 D 段：replacing a single 500-kilometer short-haul flight with an electric intercity train cuts a passenger's carbon footprint by roughly eighty percent。",
+        "同义替换核对：short-haul flight → short domestic flight；cuts a passenger's carbon footprint by roughly eighty percent → dramatically lowers carbon emissions per traveler，锁定 D。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q39": {
+      "summary": "F 段介绍夕发朝至的卧铺列车将行车时间转为睡眠休息，让旅客醒来即可游览而不浪费工作日假期，对应选项 F。",
+      "steps": [
+        "审题抓关键词：Night sleeper trains、while resting、do not waste leave days。",
+        "回文定位 F 段：promoting overnight sleeper trains that turn travel hours into rest time 与 sleep in compact private cabins, and wake up ready to explore a new city without losing a workday。",
+        "同义替换核对：overnight sleeper trains → Night sleeper trains；without losing a workday → do not waste leave days，锁定 F。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q40": {
+      "summary": "B 段指出多国铁路运营商报告灵活的多日区域通票销量连续三个夏季超过短途假日机票套餐，对应选项 B。",
+      "steps": [
+        "审题抓关键词：Multi-day regional rail passes、more popular than short-haul flight packages、three summers in a row。",
+        "回文定位 B 段：flexible multi-day regional passes have outsold short-haul holiday flight bundles for three consecutive summers。",
+        "同义替换核对：outsold → been more popular than；three consecutive summers → three summers in a row，锁定 B。"
+      ],
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
     },
     "q46": {
       "summary": "第一段指出人们乘电梯超十秒就本能掏手机，把无聊视作必须立即修复的小故障，对应选项 B。",
@@ -33,7 +295,7 @@
         "D": "无中生有：第一段未提及与陌生人聊天。"
       },
       "source": "upstream",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-10"
     },
     "q47": {
       "summary": "第二段说明大脑不再被迫响应外部提醒时会切入默认模式网络，有助于白日梦并联结遥远记忆，对应选项 A。",
@@ -49,7 +311,135 @@
         "D": "无中生有：第二段未提及遗忘老师或主管的指示。"
       },
       "source": "upstream",
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-10"
+    },
+    "q48": {
+      "summary": "第三段实验表明先花十五分钟抄写电话簿号码的受试者随后产出的原创点子显著更多，说明短暂枯燥任务可提升创造力，对应选项 B。",
+      "steps": [
+        "审题定位实验：What did the phone-directory experiment reveal。",
+        "回文定位第三段：participants who spent fifteen minutes copying phone numbers from a directory later produced significantly more original uses for everyday objects 以及 dull, low-effort tasks freed the mind to wander productively。",
+        "同义替换核对：dull, low-effort tasks → Performing a dull task briefly；produced significantly more original uses → boost subsequent creativity，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：浏览有趣网页的对照组在创意产出上不如抄写电话簿组，且原文未测记忆准确率。",
+        "B": "正确：准确概括短暂枯燥任务能促进随后创造力提升的实验结论。",
+        "C": "无中生有：第三段未将抄写号码与散步的减压效果作对比。",
+        "D": "与原文相反：原文明确写到 without completely shutting down alertness，警觉度并未降为零。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q49": {
+      "summary": "第四段对比指出长期无聊与焦虑冲动相关，而短暂放空则起到心理重启键的作用，对应选项 B。",
+      "steps": [
+        "审题定位段落与对比对象：Paragraph 4 distinguish chronic boredom from brief idleness。",
+        "回文定位第四段：That does not mean chronic boredom is healthy 与 Persistent lack of meaning in school or work is associated with anxiety and impulsive behavior, whereas brief moments of quiet idleness act as a mental reset button。",
+        "同义替换核对：associated with anxiety and impulsive behavior → harms mental health；act as a mental reset button → refreshes the mind，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "张冠李戴：原文是长期无聊引发焦虑，短暂放空有益心理，选项把两者颠倒了。",
+        "B": "正确：精准呈现第四段用 whereas 连接的鲜明对比。",
+        "C": "以偏概全：原文肯定短暂安静放空的积极作用，并未主张将其从课堂彻底清除。",
+        "D": "无中生有：第四段未限定只有老年人能从安静放空中受益。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q50": {
+      "summary": "第五段首句说明设计师和教育者正在尝试在头脑风暴会议前开展短暂的无手机散步，对应选项 C。",
+      "steps": [
+        "审题抓人物与动作：practical step ... educators and designers testing。",
+        "回文定位第五段：Designers and educators are therefore experimenting with short phone-free walks before brainstorming sessions。",
+        "同义替换核对：experimenting with → testing；short phone-free walks before brainstorming sessions → Taking short walks without phones prior to brainstorming，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：原文未提及在大学图书馆永久禁用笔记本电脑。",
+        "B": "偷换概念：抄写电话簿是第三段的实验室实验，并非用于替代小组讨论。",
+        "C": "正确：与头脑风暴前进行短暂无手机散步的做法完全一致。",
+        "D": "无中生有：原文建议给大脑十分钟放空，而非把会议延长两小时。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q51": {
+      "summary": "第二段指出退役车载电池仍保留七至八成原始容量，非常适合用于住宅或微电网的固定式储能，对应选项 A。",
+      "steps": [
+        "审题抓原因关键词：Why are retired electric vehicle batteries still useful before final recycling。",
+        "回文定位第二段：most lithium-ion packs still retain seventy to eighty percent of their original storage capacity 与 the batteries remain well suited for stationary energy storage。",
+        "同义替换核对：retain seventy to eighty percent of their original storage capacity → keep most of their capacity；stationary energy storage → stationary power storage，锁定 A。"
+      ],
+      "optionNotes": {
+        "A": "正确：完整概括保留大部分容量及适合固定式储能两大原因。",
+        "B": "无中生有：原文未提及在普通家用熔炉中熔化电池。",
+        "C": "无中生有：原文并未说静置一年能自动恢复满额续航。",
+        "D": "无中生有：文章没有提到拆下后不再需要安全外壳。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q52": {
+      "summary": "第三段指出电池回收当前最大瓶颈并非化学工艺，而是胶粘模组和多种不兼容外壳导致的缓慢手工拆解，对应选项 B。",
+      "steps": [
+        "审题抓核心障碍：currently the primary obstacle in battery recycling plants。",
+        "回文定位第三段：the biggest bottleneck today is not chemistry but mechanical disassembly: glued modules and dozens of incompatible casing designs still force technicians to take packs apart slowly by hand。",
+        "同义替换核对：biggest bottleneck → primary obstacle；take packs apart slowly by hand → Slow manual disassembly，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与原文相反：第三段首句明确说明化学回收工厂可提取超过 90% 的贵金属，并非不足一半。",
+        "B": "正确：精准对应胶粘模组、多样外壳及缓慢手工拆解这一最大瓶颈。",
+        "C": "无中生有：原文未提及全球缺乏退役电动汽车。",
+        "D": "无中生有：原文未提到太阳能供应商缺乏兴趣。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q53": {
+      "summary": "第四段说明扫描外壳二维码后，自动化机器人可迅速识别内部精确化学配方并在数分钟内拆解模组，对应选项 B。",
+      "steps": [
+        "审题抓工具与作用：How will digital battery passports help recycling facilities。",
+        "回文定位第四段：regulators and automakers are pushing for digital battery passports and standardized fasteners 与 By scanning a QR code on the casing, automated robots will soon identify the exact chemical mix inside and unbolt modules in minutes rather than hours。",
+        "同义替换核对：identify the exact chemical mix inside → quickly identify internal chemistry via QR codes，锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "无中生有：数字电池护照用于回收拆解识别，与免缴交易登记费无关。",
+        "B": "正确：直接对应机器人扫描二维码快速识别内部化学成分的作用。",
+        "C": "偷换概念：原文仅提到公路行驶八到十年，未提及将质保延长至二十年。",
+        "D": "无中生有：原文未提及用再生塑料纤维替代锂。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q54": {
+      "summary": "第三段首句明确提到现代化学回收工厂能够提取超过百分之九十的锂、钴、镍等高价值金属，对应选项 C。",
+      "steps": [
+        "审题抓比例数字：How much of key metals like cobalt and nickel can modern chemical recovery reclaim。",
+        "回文定位第三段首句：modern chemical recovery plants can extract over ninety percent of valuable metals such as lithium, cobalt, and nickel。",
+        "直接对应：extract over ninety percent 与选项 C Over ninety percent 完全一致，锁定 C。"
+      ],
+      "optionNotes": {
+        "A": "数字不符：原文未出现百分之三十这一比例。",
+        "B": "张冠李戴：70%–80% 是第二段退役电池保留的储电容量，并非化学回收率。",
+        "C": "正确：与超过百分之九十的金属提取率完全吻合。",
+        "D": "数字不符：原文为超过 90%，远高于不到 10%。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
+    },
+    "q55": {
+      "summary": "作者既肯定退役电池储能与九成以上金属回收价值，又客观看待拆解瓶颈并看好二维码与机器人方案，态度务实乐观，对应选项 B。",
+      "steps": [
+        "审题判断态度题：author's overall attitude toward the future of EV battery recycling。",
+        "通读全文把握基调：首段破除填埋担忧（retired automotive packs rarely belong in a landfill），中段客观指出拆解瓶颈（the biggest bottleneck today），末段展望机器人几分钟内拆解（automated robots will soon ... unbolt modules in minutes rather than hours）。",
+        "归纳态度：正视现实障碍同时对技术与规范前景持积极态度，即务实乐观（Pragmatically optimistic），锁定 B。"
+      ],
+      "optionNotes": {
+        "A": "与基调相反：作者反驳了电池进填埋场的悲观担忧，并强调解决方案正在推进。",
+        "B": "正确：兼顾当前瓶颈与未来自动化回收前景，体现务实乐观态度。",
+        "C": "与基调不符：作者积极介绍多项技术进展与监管举措，并非冷漠旁观。",
+        "D": "与基调相反：作者支持电池梯次利用与标准化回收，绝非强烈反对。"
+      },
+      "source": "upstream",
+      "reviewedAt": "2026-12-10"
     }
   }
 }

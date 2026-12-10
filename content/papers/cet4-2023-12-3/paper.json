@@ -17,7 +17,7 @@
     "writing": {
       "id": "part1-writing",
       "title": "Part I Writing",
-      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on what in their university impresses them most. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on a teacher or mentor whose guidance has deeply inspired their personal growth. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
       "timeLimitMinutes": 30,
       "minWords": 120,
       "maxWords": 180
@@ -1183,7 +1183,7 @@
       "title": "Part IV Translation",
       "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
       "timeLimitMinutes": 30,
-      "sourceZh": "改革开放以来，中国人民生活水平不断提高，这在人们的饮食（diet）变化上得到充分体现。如今，人们不再满足于吃得饱，而是追求吃得更加安全、更加营养、更加健康，食物也愈来愈丰富多样，不再限于本地的农产品。物流业（logistics industry）的发展使人们很容易品尝到全国各地的特产。毫无疑问，食品质量与饮食结构的改善为增进人们健康提供了有力的保障。"
+      "sourceZh": "近年来，参观博物馆在中国年轻人中蔚然成风，成为周末和节假日的热门文化活动。为了让沉睡的文物“活”起来，全国各地的博物馆不断创新展陈方式，综合运用虚拟现实（virtual reality）、互动投影和线上导览等技术，为观众带来沉浸式体验。此外，兼具传统美学与实用价值的文创产品也深受游客喜爱。博物馆热不仅拉近了公众与历史的距离，也进一步增强了人们的文化自信。"
     }
   }
 }

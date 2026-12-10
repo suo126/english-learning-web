@@ -16,7 +16,7 @@
     "writing": {
       "id": "part1-writing",
       "title": "Part I Writing",
-      "directions": "Suppose your university is conducting a survey to collect students' opinions of online classes. You are to write a response to the survey about their advantages and disadvantages,and what improvements can be made. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
+      "directions": "Suppose your university is conducting a survey to collect students' opinions on adopting digital textbooks and paperless coursework across all departments. You are to write a response to the survey about their advantages and disadvantages, and what improvements can be made. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
       "timeLimitMinutes": 30,
       "minWords": 120,
       "maxWords": 180
@@ -2334,7 +2334,7 @@
       "title": "Part IV Translation",
       "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
       "timeLimitMinutes": 30,
-      "sourceZh": "中国越来越重视终身教育，发展继续教育是构建终身教育体系的有效途径。高校作为人才培养的基地，拥有先进的教学理念和优越的教学资源，理应成为继续教育的办学主体。因此，近年来许多高校适应社会需求，加强与用人单位沟通，努力探索一条符合中国国情的继续教育发展新路，以使继续教育在国家发展战略中发挥更大的作用。"
+      "sourceZh": "近年来，中国各地公共图书馆不断推进数字化转型，为市民提供更加便捷的阅读服务。除了传统的纸质图书借阅，许多图书馆还推出了手机借阅、有声读物和线上讲座等新型服务，让读者随时随地都能获取知识。与此同时，不少城市在社区和地铁站附近设立了24小时自助书屋，使阅读逐渐融入人们的日常生活，进一步营造了浓厚的全民阅读氛围。"
     }
   }
 }

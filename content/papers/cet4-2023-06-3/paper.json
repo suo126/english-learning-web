@@ -17,7 +17,7 @@
     "writing": {
       "id": "part1-writing",
       "title": "Part I Writing",
-      "directions": "Suppose the student union of your university is organizing an online discussion on college students doing community service. You are to write an essay on its benefits and the service you can provide to the community. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
+      "directions": "Suppose the student union of your university is organizing an online discussion on peer mentoring programs for freshmen. You are to write an essay on the benefits of peer mentoring and the practical support you can offer to younger students. You will have 30 minutes for the task. You should write at least 120 words but no more than 180 words.",
       "timeLimitMinutes": 30,
       "minWords": 120,
       "maxWords": 180
@@ -1151,7 +1151,7 @@
       "title": "Part IV Translation",
       "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
       "timeLimitMinutes": 30,
-      "sourceZh": "中国政府一直大力推行义务教育(compulsory education),以使每个儿童都享有受教育的机会。自 1986 年《义务教育法》生效以来，经过不懈努力，实现了在全国推行义务教育的目标。如今，在中国，儿童年满六周岁开始上小学，从小学到初中一共接受九年义务教育。从 2008 年秋季学期开始，义务教育阶段学生无须缴纳学费。随着一系列教育改革举措的实施，中国义务教育的质量也有显著提高。"
+      "sourceZh": "近年来，中国高度重视现代职业教育（vocational education）的发展，致力于培养更多高素质技术技能人才。许多职业院校积极推进校企合作，将企业真实项目引入课堂，使学生在学习理论知识的同时积累实践经验。如今，从智能制造到数字服务，各行各业对专业技能人才的需求持续增长。随着社会观念的转变和支持政策的落地，职业教育正为越来越多年轻人打开宽广的成才通道。"
     }
   }
 }

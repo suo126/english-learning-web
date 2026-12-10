@@ -16,7 +16,7 @@
     "writing": {
       "id": "part1-writing",
       "title": "Part I Writing",
-      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on the recent development in their hometown. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on a memorable field trip or outdoor journey that broadened their horizons. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
       "timeLimitMinutes": 30,
       "minWords": 120,
       "maxWords": 180
@@ -2769,7 +2769,7 @@
       "title": "Part IV Translation",
       "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
       "timeLimitMinutes": 30,
-      "sourceZh": "改革开放以来，中国人的饮食（diet）发生了显著变化。过去由于经济落后，食品种类有限、数量不足，人们仅仅满足于吃得饱。如今中国经济快速发展，食品不仅更加丰富多样，质量也大幅提高。随着生活水平不断提升，人们对饮食的要求越来越高，更加注重吃得营养健康。因此，目前市场上推出的低脂、低糖、有机食品受到人们的普遍欢迎。"
+      "sourceZh": "近十多年来，移动支付（mobile payment）在中国迅速普及，深刻改变了人们的日常消费方式。过去出门购物往往需要携带现金和银行卡，如今只需一部智能手机，就能轻松完成餐饮结算、交通出行和水电缴费等各类交易。与此同时，便捷的支付工具也帮助无数街边小店和农村商户拓宽了销售渠道。安全高效的数字支付体系不仅提升了交易效率，也让现代生活更加省心便利。"
     }
   }
 }
