@@ -139,7 +139,7 @@ function validateReviews(
     if (!paper) {
       const paperDir = path.join(PAPERS_ROOT, expectedPaperId);
       if (fs.existsSync(path.join(paperDir, "paper.json"))) {
-        const paperRes = validatePaperDirectory(paperDir);
+        const paperRes = validatePaperDirectory(paperDir, { allowRemoteAudio: true });
         if (paperRes.ok && paperRes.paper) {
           paper = paperRes.paper;
           validatedPapers.set(expectedPaperId, paper);
@@ -270,7 +270,7 @@ function validateTranslations(
     if (!paper) {
       const paperDir = path.join(PAPERS_ROOT, expectedPaperId);
       if (fs.existsSync(path.join(paperDir, "paper.json"))) {
-        const paperRes = validatePaperDirectory(paperDir);
+        const paperRes = validatePaperDirectory(paperDir, { allowRemoteAudio: true });
         if (paperRes.ok && paperRes.paper) {
           paper = paperRes.paper;
           validatedPapers.set(expectedPaperId, paper);
@@ -433,7 +433,7 @@ function main() {
   const validatedPapers = new Map<string, Paper>();
 
   for (const dir of dirs) {
-    const result = validatePaperDirectory(dir);
+    const result = validatePaperDirectory(dir, { allowRemoteAudio: true });
     if (!result.ok) {
       console.error(`[FAIL] ${result.folderId}:`);
       for (const issue of result.issues) {

@@ -1977,6 +1977,9 @@ export function TokenReader({
                             onFocusQuestion(q.id);
                             setBankHint(null);
                             onSelectAnswer(q.id, e.target.value);
+                            // Move focus off the native select so the F flag shortcut
+                            // (a window-level keydown) keeps working after a pick.
+                            e.currentTarget.blur();
                           }}
                           className="min-h-[40px] rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-80"
                         >

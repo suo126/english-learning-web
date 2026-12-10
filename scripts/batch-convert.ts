@@ -227,7 +227,7 @@ async function callLlmJson(
   const apiKey = process.env.LLM_API_KEY?.trim();
   if (!apiKey) {
     throw new Error(
-      "Missing LLM_API_KEY in apps/cet4-studio/.env.local (or set env var, or use --from-draft)"
+      "Missing LLM_API_KEY in .env.local (repo root) (or set env var, or use --from-draft)"
     );
   }
   const baseUrl = (

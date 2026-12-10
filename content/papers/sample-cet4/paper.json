@@ -7,7 +7,11 @@
   "month": 6,
   "setNumber": 1,
   "difficulty": "medium",
-  "tags": ["全题型示例", "含句级时间戳", "支持降级A-B复读"],
+  "tags": [
+    "全题型示例",
+    "含句级时间戳",
+    "支持降级A-B复读"
+  ],
   "description": "原创 CET-4 标准结构示例卷，覆盖写作、三类听力（含句级同步与无时间戳 A-B 复读降级演示）、选词填空/长篇匹配/仔细阅读及汉译英。",
   "parts": {
     "writing": {
@@ -99,35 +103,35 @@
                   "en": "Good evening. Here is a campus and city news report.",
                   "zh": "晚上好。以下是一则校园与城市新闻报道。",
                   "startMs": 0,
-                  "endMs": 5005
+                  "endMs": 4342
                 },
                 {
                   "id": "l-a1-s2",
                   "en": "Earlier this week, the municipal library opened twelve solar-powered reading pods outside its main building.",
                   "zh": "本周早些时候，市图书馆在主楼外启用了十二座太阳能阅读舱。",
-                  "startMs": 5455,
-                  "endMs": 12995
+                  "startMs": 5418,
+                  "endMs": 12310
                 },
                 {
                   "id": "l-a1-s3",
                   "en": "Each glass booth seats up to two visitors and stays open twenty-four hours a day through a free mobile booking pass.",
                   "zh": "每座玻璃阅读亭最多可容纳两位读者，凭免费的手机预约通行证全天二十四小时开放。",
-                  "startMs": 13445,
-                  "endMs": 20840
+                  "startMs": 13418,
+                  "endMs": 20182
                 },
                 {
                   "id": "l-a1-s4",
                   "en": "Library director Helen Zhou explained that the pods were built after surveys showed night-shift workers and university students lacked quiet spaces after nine p.m.",
                   "zh": "图书馆馆长周海伦解释说，此前调查显示夜班工作者和大学生在晚上九点后缺乏安静的学习空间，因此修建了这些阅读舱。",
-                  "startMs": 21290,
-                  "endMs": 31850
+                  "startMs": 21258,
+                  "endMs": 31190
                 },
                 {
                   "id": "l-a1-s5",
                   "en": "If the six-month pilot proves popular, the city plans to place thirty additional pods near subway stations next spring.",
                   "zh": "如果为期六个月的试点广受欢迎，该市计划明年春天在地铁站附近再增设三十座阅读舱。",
-                  "startMs": 32300,
-                  "endMs": 41065
+                  "startMs": 32266,
+                  "endMs": 40374
                 }
               ]
             }
@@ -139,13 +143,31 @@
               "prompt": "Why did the municipal library decide to build the solar-powered reading pods?",
               "promptZh": "市图书馆为何决定修建太阳能阅读舱？",
               "options": [
-                { "key": "A", "text": "To reduce electricity bills inside its main building.", "zh": "为了降低主楼内部的电费支出。" },
-                { "key": "B", "text": "To offer quiet late-night study spaces for students and night-shift workers.", "zh": "为了给学生和夜班工作者提供深夜安静空间。" },
-                { "key": "C", "text": "To replace aging subway waiting lounges across the city.", "zh": "为了取代全市老旧的地铁候车区。" },
-                { "key": "D", "text": "To charge visitors an hourly fee for private meeting rooms.", "zh": "为了向读者按小时收取私密会议室费用。" }
+                {
+                  "key": "A",
+                  "text": "To reduce electricity bills inside its main building.",
+                  "zh": "为了降低主楼内部的电费支出。"
+                },
+                {
+                  "key": "B",
+                  "text": "To offer quiet late-night study spaces for students and night-shift workers.",
+                  "zh": "为了给学生和夜班工作者提供深夜安静空间。"
+                },
+                {
+                  "key": "C",
+                  "text": "To replace aging subway waiting lounges across the city.",
+                  "zh": "为了取代全市老旧的地铁候车区。"
+                },
+                {
+                  "key": "D",
+                  "text": "To charge visitors an hourly fee for private meeting rooms.",
+                  "zh": "为了向读者按小时收取私密会议室费用。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["l-a1-s4"],
+              "evidenceSentenceIds": [
+                "l-a1-s4"
+              ],
               "explanation": "定位句指出调查显示夜班工作者和大学生在晚上九点后缺乏安静空间（lacked quiet spaces after nine p.m.），与选项 B 同义对应。"
             },
             {
@@ -154,13 +176,31 @@
               "prompt": "What does the city plan to do next spring if the pilot succeeds?",
               "promptZh": "如果试点成功，该市计划明年春天做什么？",
               "options": [
-                { "key": "A", "text": "Extend library lending periods to six months.", "zh": "将图书借阅期延长至六个月。" },
-                { "key": "B", "text": "Install thirty more reading pods near subway stations.", "zh": "在地铁站附近增设三十座阅读舱。" },
-                { "key": "C", "text": "Expand each glass booth to seat six visitors.", "zh": "把每个玻璃亭扩建至可坐六人。" },
-                { "key": "D", "text": "Require paid memberships for overnight access.", "zh": "要求夜间使用办理付费会员。" }
+                {
+                  "key": "A",
+                  "text": "Extend library lending periods to six months.",
+                  "zh": "将图书借阅期延长至六个月。"
+                },
+                {
+                  "key": "B",
+                  "text": "Install thirty more reading pods near subway stations.",
+                  "zh": "在地铁站附近增设三十座阅读舱。"
+                },
+                {
+                  "key": "C",
+                  "text": "Expand each glass booth to seat six visitors.",
+                  "zh": "把每个玻璃亭扩建至可坐六人。"
+                },
+                {
+                  "key": "D",
+                  "text": "Require paid memberships for overnight access.",
+                  "zh": "要求夜间使用办理付费会员。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["l-a1-s5"],
+              "evidenceSentenceIds": [
+                "l-a1-s5"
+              ],
               "explanation": "结尾句明确提到“place thirty additional pods near subway stations next spring”，直接对应选项 B。"
             }
           ]
@@ -171,7 +211,7 @@
           "sectionLabel": "Section B · 长对话",
           "title": "Zero-Waste Campus Market",
           "directions": "In this section, you will hear a long conversation between two students. Answer Questions 3 to 5 based on the conversation.",
-          "audioStartMs": 41965,
+          "audioStartMs": 41694,
           "audioEndMs": 91465,
           "transcript": [
             {
@@ -182,48 +222,48 @@
                   "speaker": "M",
                   "en": "Hi Maya, how are the preparations going for Saturday's zero-waste campus market?",
                   "zh": "嗨 Maya，周六零废弃校园市集的筹备进展怎么样了？",
-                  "startMs": 41965,
-                  "endMs": 48100
+                  "startMs": 41994,
+                  "endMs": 47446
                 },
                 {
                   "id": "l-b1-s2",
                   "speaker": "W",
                   "en": "Mostly on track, Daniel. Over forty student clubs have signed up to swap used textbooks, winter coats, and small electronics.",
                   "zh": "基本按计划进行，Daniel。已有四十多个学生社团报名交换二手教材、冬衣和小型电子产品。",
-                  "startMs": 48550,
-                  "endMs": 59175
+                  "startMs": 48522,
+                  "endMs": 58518
                 },
                 {
                   "id": "l-b1-s3",
                   "speaker": "M",
                   "en": "That sounds huge. Are we still banning single-use plastic bags at every stall?",
                   "zh": "听起来规模很大。我们还是在所有摊位禁用一次性塑料袋吗？",
-                  "startMs": 59625,
-                  "endMs": 66340
+                  "startMs": 59626,
+                  "endMs": 65686
                 },
                 {
                   "id": "l-b1-s4",
                   "speaker": "W",
                   "en": "Yes, and the student union donated three hundred canvas tote bags that visitors can borrow with a small refundable deposit.",
                   "zh": "是的，学生会捐赠了三百个帆布袋，来访者交一点可退还押金就能借用。",
-                  "startMs": 66790,
-                  "endMs": 75410
+                  "startMs": 66762,
+                  "endMs": 74742
                 },
                 {
                   "id": "l-b1-s5",
                   "speaker": "M",
                   "en": "Smart idea. What about the repair corner you mentioned last week?",
                   "zh": "好主意。你上周提到的维修角安排得怎么样了？",
-                  "startMs": 75860,
-                  "endMs": 81510
+                  "startMs": 75978,
+                  "endMs": 80854
                 },
                 {
                   "id": "l-b1-s6",
                   "speaker": "W",
                   "en": "Four engineering volunteers will run a free table to fix loose bicycle brakes, laptop chargers, and broken umbrella frames.",
                   "zh": "四名工科志愿者将负责一个免费维修摊位，帮忙修理松动的自行车刹车、笔记本充电器和折断的伞骨。",
-                  "startMs": 81960,
-                  "endMs": 91465
+                  "startMs": 82026,
+                  "endMs": 90806
                 }
               ]
             }
@@ -235,13 +275,31 @@
               "prompt": "What are student clubs planning to exchange at Saturday's market?",
               "promptZh": "学生社团计划在周六的市集上交换什么物品？",
               "options": [
-                { "key": "A", "text": "Handmade snacks and organic vegetables.", "zh": "手工零食和有机蔬菜。" },
-                { "key": "B", "text": "Second-hand textbooks, winter coats, and small electronics.", "zh": "二手教材、冬衣和小型电子产品。" },
-                { "key": "C", "text": "Art posters and concert tickets.", "zh": "艺术海报和音乐会门票。" },
-                { "key": "D", "text": "Laboratory equipment and sports uniforms.", "zh": "实验器材和运动服。" }
+                {
+                  "key": "A",
+                  "text": "Handmade snacks and organic vegetables.",
+                  "zh": "手工零食和有机蔬菜。"
+                },
+                {
+                  "key": "B",
+                  "text": "Second-hand textbooks, winter coats, and small electronics.",
+                  "zh": "二手教材、冬衣和小型电子产品。"
+                },
+                {
+                  "key": "C",
+                  "text": "Art posters and concert tickets.",
+                  "zh": "艺术海报和音乐会门票。"
+                },
+                {
+                  "key": "D",
+                  "text": "Laboratory equipment and sports uniforms.",
+                  "zh": "实验器材和运动服。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["l-b1-s2"],
+              "evidenceSentenceIds": [
+                "l-b1-s2"
+              ],
               "explanation": "女生明确提到超过四十个社团报名交换二手教材、冬衣和小型电子产品（used textbooks, winter coats, and small electronics）。"
             },
             {
@@ -250,13 +308,31 @@
               "prompt": "How can visitors obtain a canvas tote bag at the market?",
               "promptZh": "来访者在市集上如何获得帆布袋？",
               "options": [
-                { "key": "A", "text": "By borrowing one with a small refundable deposit.", "zh": "支付少量可退还押金借用。" },
-                { "key": "B", "text": "By purchasing at least two used textbooks.", "zh": "购买至少两本二手教材赠送。" },
-                { "key": "C", "text": "By registering as a volunteer for the student union.", "zh": "注册成为学生会志愿者。" },
-                { "key": "D", "text": "By trading in five plastic shopping bags.", "zh": "用五个塑料购物袋兑换。" }
+                {
+                  "key": "A",
+                  "text": "By borrowing one with a small refundable deposit.",
+                  "zh": "支付少量可退还押金借用。"
+                },
+                {
+                  "key": "B",
+                  "text": "By purchasing at least two used textbooks.",
+                  "zh": "购买至少两本二手教材赠送。"
+                },
+                {
+                  "key": "C",
+                  "text": "By registering as a volunteer for the student union.",
+                  "zh": "注册成为学生会志愿者。"
+                },
+                {
+                  "key": "D",
+                  "text": "By trading in five plastic shopping bags.",
+                  "zh": "用五个塑料购物袋兑换。"
+                }
               ],
               "answer": "A",
-              "evidenceSentenceIds": ["l-b1-s4"],
+              "evidenceSentenceIds": [
+                "l-b1-s4"
+              ],
               "explanation": "定位句提到学生会捐赠了 300 个帆布袋，来访者可凭少量可退押金借用（borrow with a small refundable deposit）。"
             },
             {
@@ -265,13 +341,31 @@
               "prompt": "Who will staff the free repair corner?",
               "promptZh": "谁来负责免费维修角？",
               "options": [
-                { "key": "A", "text": "Local bicycle shop owners.", "zh": "当地自行车店老板。" },
-                { "key": "B", "text": "Campus maintenance staff.", "zh": "校园后勤维修人员。" },
-                { "key": "C", "text": "Four engineering student volunteers.", "zh": "四名工科学生志愿者。" },
-                { "key": "D", "text": "Daniel and Maya themselves.", "zh": "Daniel 和 Maya 本人。" }
+                {
+                  "key": "A",
+                  "text": "Local bicycle shop owners.",
+                  "zh": "当地自行车店老板。"
+                },
+                {
+                  "key": "B",
+                  "text": "Campus maintenance staff.",
+                  "zh": "校园后勤维修人员。"
+                },
+                {
+                  "key": "C",
+                  "text": "Four engineering student volunteers.",
+                  "zh": "四名工科学生志愿者。"
+                },
+                {
+                  "key": "D",
+                  "text": "Daniel and Maya themselves.",
+                  "zh": "Daniel 和 Maya 本人。"
+                }
               ],
               "answer": "C",
-              "evidenceSentenceIds": ["l-b1-s6"],
+              "evidenceSentenceIds": [
+                "l-b1-s6"
+              ],
               "explanation": "最后一句指出四名工科志愿者（Four engineering volunteers）负责免费修理自行车刹车、充电器和伞骨。"
             }
           ]
@@ -282,7 +376,7 @@
           "sectionLabel": "Section C · 听力篇章（无句级时间戳降级演示）",
           "title": "Urban Rooftop Gardens",
           "directions": "In this section, you will hear a short passage. Notice this unit omits sentence-level timestamps on purpose to demonstrate graceful fallback to manual A-B loop controls.",
-          "audioStartMs": 92365,
+          "audioStartMs": 92030,
           "audioEndMs": 143430,
           "transcript": [
             {
@@ -292,36 +386,36 @@
                   "id": "l-c1-s1",
                   "en": "In many crowded metropolitan areas, summer asphalt roofs absorb sunlight all afternoon and push evening temperatures sharply higher.",
                   "zh": "在许多拥挤的大都市区，夏季的沥青屋顶整个下午都在吸收阳光，使夜间气温急剧升高。",
-                  "startMs": 92480,
-                  "endMs": 100750
+                  "startMs": 92330,
+                  "endMs": 100950
                 },
                 {
                   "id": "l-c1-s2",
                   "en": "To counter this heat island effect, urban planners are increasingly turning flat rooftops into lightweight gardens planted with drought-resistant herbs and grasses.",
                   "zh": "为了缓解这种热岛效应，城市规划者越来越多地把平屋顶改造成种植耐旱草本植物的轻质屋顶花园。",
-                  "startMs": 102185,
-                  "endMs": 111945
+                  "startMs": 102090,
+                  "endMs": 112150
                 },
                 {
                   "id": "l-c1-s3",
                   "en": "Field measurements across twelve office buildings showed that planted roofs lowered indoor cooling demand by nearly twenty percent during peak July weeks.",
                   "zh": "对十二栋办公楼的实地测量表明，在七月高温高峰周内，绿化屋顶将室内制冷需求降低了近百分之二十。",
-                  "startMs": 113490,
-                  "endMs": 122035
+                  "startMs": 113322,
+                  "endMs": 122230
                 },
                 {
                   "id": "l-c1-s4",
                   "en": "Beyond saving electricity, soil layers also act like giant sponges, soaking up heavy rain before it overwhelms aging street drains.",
                   "zh": "除了省电之外，土壤层还像巨大的海绵一样，在大雨冲垮老旧街道排水系统前先将其吸收。",
-                  "startMs": 123490,
-                  "endMs": 132825
+                  "startMs": 123338,
+                  "endMs": 133014
                 },
                 {
                   "id": "l-c1-s5",
                   "en": "Although structural checks add upfront cost, researchers conclude that green roofs typically pay for themselves within seven to ten years.",
                   "zh": "尽管结构检测会增加前期成本，研究人员仍得出结论：绿色屋顶通常在七到十年内即可收回成本。",
-                  "startMs": 134240,
-                  "endMs": 142580
+                  "startMs": 134090,
+                  "endMs": 142774
                 }
               ]
             }
@@ -333,13 +427,31 @@
               "prompt": "What kind of plants are commonly chosen for lightweight rooftop gardens?",
               "promptZh": "轻质屋顶花园通常会选择哪类植物？",
               "options": [
-                { "key": "A", "text": "Tall fruit trees requiring deep irrigation.", "zh": "需要深层灌溉的高大果树。" },
-                { "key": "B", "text": "Drought-resistant herbs and grasses.", "zh": "耐旱草本植物与草类。" },
-                { "key": "C", "text": "Tropical flowers grown in glass greenhouses.", "zh": "种植在玻璃温室里的热带花卉。" },
-                { "key": "D", "text": "Seasonal vegetables harvested every week.", "zh": "每周采收的时令蔬菜。" }
+                {
+                  "key": "A",
+                  "text": "Tall fruit trees requiring deep irrigation.",
+                  "zh": "需要深层灌溉的高大果树。"
+                },
+                {
+                  "key": "B",
+                  "text": "Drought-resistant herbs and grasses.",
+                  "zh": "耐旱草本植物与草类。"
+                },
+                {
+                  "key": "C",
+                  "text": "Tropical flowers grown in glass greenhouses.",
+                  "zh": "种植在玻璃温室里的热带花卉。"
+                },
+                {
+                  "key": "D",
+                  "text": "Seasonal vegetables harvested every week.",
+                  "zh": "每周采收的时令蔬菜。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["l-c1-s2"],
+              "evidenceSentenceIds": [
+                "l-c1-s2"
+              ],
               "explanation": "文中明确指出轻质屋顶花园种植的是耐旱草本与草类（drought-resistant herbs and grasses）。"
             },
             {
@@ -348,13 +460,31 @@
               "prompt": "What additional benefit of rooftop soil layers is mentioned besides energy savings?",
               "promptZh": "除了节能之外，文章还提到屋顶土壤层的哪项额外益处？",
               "options": [
-                { "key": "A", "text": "Absorbing heavy rainfall to relieve street drainage systems.", "zh": "吸收强降雨以缓解街道排水系统压力。" },
-                { "key": "B", "text": "Doubling the resale value of suburban houses.", "zh": "让郊区住宅的转售价值翻倍。" },
-                { "key": "C", "text": "Eliminating the need for roof safety inspections.", "zh": "免去屋顶安全检查的需要。" },
-                { "key": "D", "text": "Generating solar electricity during cloudy days.", "zh": "在阴天产生太阳能电力。" }
+                {
+                  "key": "A",
+                  "text": "Absorbing heavy rainfall to relieve street drainage systems.",
+                  "zh": "吸收强降雨以缓解街道排水系统压力。"
+                },
+                {
+                  "key": "B",
+                  "text": "Doubling the resale value of suburban houses.",
+                  "zh": "让郊区住宅的转售价值翻倍。"
+                },
+                {
+                  "key": "C",
+                  "text": "Eliminating the need for roof safety inspections.",
+                  "zh": "免去屋顶安全检查的需要。"
+                },
+                {
+                  "key": "D",
+                  "text": "Generating solar electricity during cloudy days.",
+                  "zh": "在阴天产生太阳能电力。"
+                }
               ],
               "answer": "A",
-              "evidenceSentenceIds": ["l-c1-s4"],
+              "evidenceSentenceIds": [
+                "l-c1-s4"
+              ],
               "explanation": "定位句将土壤层比作大海绵（giant sponges），在暴雨压垮老旧街道排水管前吸收雨水。"
             },
             {
@@ -363,13 +493,31 @@
               "prompt": "How long do researchers estimate it takes for green roofs to recover their cost?",
               "promptZh": "研究人员估计绿色屋顶需要多长时间收回成本？",
               "options": [
-                { "key": "A", "text": "Within two to three years.", "zh": "两到三年内。" },
-                { "key": "B", "text": "Within seven to ten years.", "zh": "七到十年内。" },
-                { "key": "C", "text": "After at least twenty years.", "zh": "至少二十年后。" },
-                { "key": "D", "text": "Only if subsidized by national airlines.", "zh": "只有在国家航空公司补贴的情况下。" }
+                {
+                  "key": "A",
+                  "text": "Within two to three years.",
+                  "zh": "两到三年内。"
+                },
+                {
+                  "key": "B",
+                  "text": "Within seven to ten years.",
+                  "zh": "七到十年内。"
+                },
+                {
+                  "key": "C",
+                  "text": "After at least twenty years.",
+                  "zh": "至少二十年后。"
+                },
+                {
+                  "key": "D",
+                  "text": "Only if subsidized by national airlines.",
+                  "zh": "只有在国家航空公司补贴的情况下。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["l-c1-s5"],
+              "evidenceSentenceIds": [
+                "l-c1-s5"
+              ],
               "explanation": "尾句指出绿色屋顶通常在 7 到 10 年内收回成本（pay for themselves within seven to ten years）。"
             }
           ]
@@ -387,21 +535,81 @@
           "title": "Micro-Habits and Digital Focus",
           "directions": "Fill in each blank (26–35) with one word from the word bank below. You may not use any of the words more than once.",
           "wordBank": [
-            { "key": "A", "text": "briefly", "zh": "短暂地 (adv.)" },
-            { "key": "B", "text": "consistent", "zh": "持续一致的 (adj.)" },
-            { "key": "C", "text": "constant", "zh": "不断的 (adj.)" },
-            { "key": "D", "text": "convert", "zh": "转化 (v.)" },
-            { "key": "E", "text": "deliberately", "zh": "刻意地 (adv.)" },
-            { "key": "F", "text": "exhaustion", "zh": "精疲力竭 (n.)" },
-            { "key": "G", "text": "friction", "zh": "阻力，摩擦 (n.)" },
-            { "key": "H", "text": "gradually", "zh": "逐渐地 (adv.)" },
-            { "key": "I", "text": "maintain", "zh": "维持 (v.)" },
-            { "key": "J", "text": "overwhelmed", "zh": "不堪重负的 (adj.)" },
-            { "key": "K", "text": "predictable", "zh": "可预测的 (adj.)" },
-            { "key": "L", "text": "restore", "zh": "恢复 (v.)" },
-            { "key": "M", "text": "scattered", "zh": "分散的 (adj.)" },
-            { "key": "N", "text": "trigger", "zh": "触发，诱因 (n./v.)" },
-            { "key": "O", "text": "visible", "zh": "可见的 (adj.)" }
+            {
+              "key": "A",
+              "text": "briefly",
+              "zh": "短暂地 (adv.)"
+            },
+            {
+              "key": "B",
+              "text": "consistent",
+              "zh": "持续一致的 (adj.)"
+            },
+            {
+              "key": "C",
+              "text": "constant",
+              "zh": "不断的 (adj.)"
+            },
+            {
+              "key": "D",
+              "text": "convert",
+              "zh": "转化 (v.)"
+            },
+            {
+              "key": "E",
+              "text": "deliberately",
+              "zh": "刻意地 (adv.)"
+            },
+            {
+              "key": "F",
+              "text": "exhaustion",
+              "zh": "精疲力竭 (n.)"
+            },
+            {
+              "key": "G",
+              "text": "friction",
+              "zh": "阻力，摩擦 (n.)"
+            },
+            {
+              "key": "H",
+              "text": "gradually",
+              "zh": "逐渐地 (adv.)"
+            },
+            {
+              "key": "I",
+              "text": "maintain",
+              "zh": "维持 (v.)"
+            },
+            {
+              "key": "J",
+              "text": "overwhelmed",
+              "zh": "不堪重负的 (adj.)"
+            },
+            {
+              "key": "K",
+              "text": "predictable",
+              "zh": "可预测的 (adj.)"
+            },
+            {
+              "key": "L",
+              "text": "restore",
+              "zh": "恢复 (v.)"
+            },
+            {
+              "key": "M",
+              "text": "scattered",
+              "zh": "分散的 (adj.)"
+            },
+            {
+              "key": "N",
+              "text": "trigger",
+              "zh": "触发，诱因 (n./v.)"
+            },
+            {
+              "key": "O",
+              "text": "visible",
+              "zh": "可见的 (adj.)"
+            }
           ],
           "paragraphs": [
             {
@@ -460,70 +668,90 @@
               "id": "q26",
               "number": 26,
               "answer": "M",
-              "evidenceSentenceIds": ["r-a-s1"],
+              "evidenceSentenceIds": [
+                "r-a-s1"
+              ],
               "explanation": "系动词 feels 后接形容词作表语，across 提示注意力“分散”在多个应用之间，故选 M (scattered)。"
             },
             {
               "id": "q27",
               "number": 27,
               "answer": "C",
-              "evidenceSentenceIds": ["r-a-s2"],
+              "evidenceSentenceIds": [
+                "r-a-s2"
+              ],
               "explanation": "修饰复数名词 notifications，表示“接连不断的通知”，故选 C (constant)。"
             },
             {
               "id": "q28",
               "number": 28,
               "answer": "F",
-              "evidenceSentenceIds": ["r-a-s3"],
+              "evidenceSentenceIds": [
+                "r-a-s3"
+              ],
               "explanation": "leads to 后需名词作宾语；只靠意志力很快导致“精疲力竭”，故选 F (exhaustion)。"
             },
             {
               "id": "q29",
               "number": 29,
               "answer": "G",
-              "evidenceSentenceIds": ["r-a-s4"],
+              "evidenceSentenceIds": [
+                "r-a-s4"
+              ],
               "explanation": "small amounts of 后接不可数名词，后文“把手机放另一个房间”正是给分心行为增加“阻力”，故选 G (friction)。"
             },
             {
               "id": "q30",
               "number": 30,
               "answer": "O",
-              "evidenceSentenceIds": ["r-a-s4"],
+              "evidenceSentenceIds": [
+                "r-a-s4"
+              ],
               "explanation": "make sth. + adj. 结构，与把手机藏起来形成对比，让学习工具在桌上“清晰可见”，故选 O (visible)。"
             },
             {
               "id": "q31",
               "number": 31,
               "answer": "K",
-              "evidenceSentenceIds": ["r-a-s5"],
+              "evidenceSentenceIds": [
+                "r-a-s5"
+              ],
               "explanation": "修饰 daily routine，如每天固定的泡早茶，强调“规律可预期的”，故选 K (predictable)。"
             },
             {
               "id": "q32",
               "number": 32,
               "answer": "N",
-              "evidenceSentenceIds": ["r-a-s5"],
+              "evidenceSentenceIds": [
+                "r-a-s5"
+              ],
               "explanation": "a reliable mental + 可数单数名词，把固定日常变成启动学习的心理“触发点”，故选 N (trigger)。"
             },
             {
               "id": "q33",
               "number": 33,
               "answer": "B",
-              "evidenceSentenceIds": ["r-a-s6"],
+              "evidenceSentenceIds": [
+                "r-a-s6"
+              ],
               "explanation": "stay 后接形容词，与周末突击对比，强调每天十五分钟“持续连贯”，故选 B (consistent)。"
             },
             {
               "id": "q34",
               "number": 34,
               "answer": "H",
-              "evidenceSentenceIds": ["r-a-s7"],
+              "evidenceSentenceIds": [
+                "r-a-s7"
+              ],
               "explanation": "修饰动词 rebuild 需副词，前文 Over several weeks 提示“逐渐地”，故选 H (gradually)。"
             },
             {
               "id": "q35",
               "number": 35,
               "answer": "I",
-              "evidenceSentenceIds": ["r-a-s7"],
+              "evidenceSentenceIds": [
+                "r-a-s7"
+              ],
               "explanation": "help sb. do sth. 需动词原形，与 concentration 搭配表示“维持专注”，故选 I (maintain)。"
             }
           ]
@@ -639,7 +867,10 @@
               "prompt": "Staying longer in one area spreads tourist revenue to small local businesses and reduces congestion at major landmarks.",
               "promptZh": "在一个地区停留更久能把旅游收入分散给本地小商户，并减轻热门地标的拥挤。",
               "answer": "C",
-              "evidenceSentenceIds": ["r-b-pC-s1", "r-b-pC-s2"],
+              "evidenceSentenceIds": [
+                "r-b-pC-s1",
+                "r-b-pC-s2"
+              ],
               "explanation": "C 段提到家庭旅馆与社区面包店受益，且消费更均匀分布并缓解历史广场人流压力（ease crowd pressure）。"
             },
             {
@@ -648,7 +879,9 @@
               "prompt": "Workers who have very few annual vacation days may find daytime train journeys too time-consuming.",
               "promptZh": "年假很少的上班族可能会觉得白天的火车旅程过于耗时。",
               "answer": "E",
-              "evidenceSentenceIds": ["r-b-pE-s2"],
+              "evidenceSentenceIds": [
+                "r-b-pE-s2"
+              ],
               "explanation": "E 段指出带薪假有限（only get five vacation days）的员工觉得花一整天坐火车换乘负担不起。"
             },
             {
@@ -657,7 +890,9 @@
               "prompt": "Choosing an electric train over a short domestic flight dramatically lowers carbon emissions per traveler.",
               "promptZh": "选择电力列车替代短途航班能大幅降低每位旅客的碳排放。",
               "answer": "D",
-              "evidenceSentenceIds": ["r-b-pD-s2"],
+              "evidenceSentenceIds": [
+                "r-b-pD-s2"
+              ],
               "explanation": "D 段给出了具体估算：电力城际列车替代 500 公里短途航班可降低约 80% 的碳足迹。"
             },
             {
@@ -666,7 +901,10 @@
               "prompt": "Night sleeper trains allow travelers to cover long distances while resting so they do not waste leave days.",
               "promptZh": "夜间卧铺列车让旅客在休息中完成长途出行，避免浪费假期。",
               "answer": "F",
-              "evidenceSentenceIds": ["r-b-pF-s1", "r-b-pF-s2"],
+              "evidenceSentenceIds": [
+                "r-b-pF-s1",
+                "r-b-pF-s2"
+              ],
               "explanation": "F 段介绍了夕发朝至卧铺列车如何把行程时间转化为睡眠休息，不占用工作日。"
             },
             {
@@ -675,7 +913,9 @@
               "prompt": "Multi-day regional rail passes have been more popular than short-haul flight packages for three summers in a row.",
               "promptZh": "多日区域铁路通票已连续三个夏天比短途航班套餐更受欢迎。",
               "answer": "B",
-              "evidenceSentenceIds": ["r-b-pB-s2"],
+              "evidenceSentenceIds": [
+                "r-b-pB-s2"
+              ],
               "explanation": "B 段明确指出多日区域通票销量连续三个夏季超过短途假日机票套餐（outsold ... for three consecutive summers）。"
             }
           ]
@@ -770,13 +1010,32 @@
               "prompt": "How do people today generally treat brief moments of boredom according to Paragraph 1?",
               "promptZh": "根据第一段，如今人们通常如何对待短暂的无聊时刻？",
               "options": [
-                { "key": "A", "text": "They welcome them as chances to reflect on daily goals.", "zh": "欢迎它们，视为反思日常目标的机会。" },
-                { "key": "B", "text": "They view them as an annoyance to erase immediately with phones.", "zh": "将其视为需要立刻用手机消除的小故障/烦恼。" },
-                { "key": "C", "text": "They complain that elevators move too slowly in tall buildings.", "zh": "抱怨高楼里的电梯运行太慢。" },
-                { "key": "D", "text": "They prefer chatting with strangers rather than staying silent.", "zh": "宁愿和陌生人聊天也不愿保持沉默。" }
+                {
+                  "key": "A",
+                  "text": "They welcome them as chances to reflect on daily goals.",
+                  "zh": "欢迎它们，视为反思日常目标的机会。"
+                },
+                {
+                  "key": "B",
+                  "text": "They view them as an annoyance to erase immediately with phones.",
+                  "zh": "将其视为需要立刻用手机消除的小故障/烦恼。"
+                },
+                {
+                  "key": "C",
+                  "text": "They complain that elevators move too slowly in tall buildings.",
+                  "zh": "抱怨高楼里的电梯运行太慢。"
+                },
+                {
+                  "key": "D",
+                  "text": "They prefer chatting with strangers rather than staying silent.",
+                  "zh": "宁愿和陌生人聊天也不愿保持沉默。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["r-c1-p1-s1", "r-c1-p1-s2"],
+              "evidenceSentenceIds": [
+                "r-c1-p1-s1",
+                "r-c1-p1-s2"
+              ],
               "explanation": "第一段指出人们在电梯里本能掏手机，把无聊当成必须立刻修复的小故障（minor technical failure that must be fixed immediately），对应 B。"
             },
             {
@@ -785,13 +1044,31 @@
               "prompt": "What happens when the brain stops reacting to constant external alerts?",
               "promptZh": "当大脑停止对持续的外界提醒作出反应时会发生什么？",
               "options": [
-                { "key": "A", "text": "It enters a network that helps connect unrelated memories.", "zh": "进入有助于联结遥远记忆的默认模式网络。" },
-                { "key": "B", "text": "It rapidly loses the ability to process spoken language.", "zh": "迅速丧失处理口语的能力。" },
-                { "key": "C", "text": "It forces the body into immediate deep sleep.", "zh": "迫使身体立刻进入深度睡眠。" },
-                { "key": "D", "text": "It forgets recent instructions from teachers or managers.", "zh": "遗忘老师或主管最近的指示。" }
+                {
+                  "key": "A",
+                  "text": "It enters a network that helps connect unrelated memories.",
+                  "zh": "进入有助于联结遥远记忆的默认模式网络。"
+                },
+                {
+                  "key": "B",
+                  "text": "It rapidly loses the ability to process spoken language.",
+                  "zh": "迅速丧失处理口语的能力。"
+                },
+                {
+                  "key": "C",
+                  "text": "It forces the body into immediate deep sleep.",
+                  "zh": "迫使身体立刻进入深度睡眠。"
+                },
+                {
+                  "key": "D",
+                  "text": "It forgets recent instructions from teachers or managers.",
+                  "zh": "遗忘老师或主管最近的指示。"
+                }
               ],
               "answer": "A",
-              "evidenceSentenceIds": ["r-c1-p2-s2"],
+              "evidenceSentenceIds": [
+                "r-c1-p2-s2"
+              ],
               "explanation": "第二段明确说明此时大脑进入默认模式网络，与白日梦和联结遥远记忆（linking distant memories）密切相关。"
             },
             {
@@ -800,13 +1077,32 @@
               "prompt": "What did the phone-directory experiment reveal?",
               "promptZh": "电话簿抄写实验揭示了什么？",
               "options": [
-                { "key": "A", "text": "Browsing entertaining sites improves memory accuracy.", "zh": "浏览娱乐网站能提高记忆准确率。" },
-                { "key": "B", "text": "Performing a dull task briefly can boost subsequent creativity.", "zh": "短暂从事单调任务有助于提升随后的创造力。" },
-                { "key": "C", "text": "Copying numbers reduces stress more effectively than walking.", "zh": "抄写号码比散步更能缓解压力。" },
-                { "key": "D", "text": "Alertness drops to zero whenever people feel bored.", "zh": "只要人感到无聊，警觉度就会降为零。" }
+                {
+                  "key": "A",
+                  "text": "Browsing entertaining sites improves memory accuracy.",
+                  "zh": "浏览娱乐网站能提高记忆准确率。"
+                },
+                {
+                  "key": "B",
+                  "text": "Performing a dull task briefly can boost subsequent creativity.",
+                  "zh": "短暂从事单调任务有助于提升随后的创造力。"
+                },
+                {
+                  "key": "C",
+                  "text": "Copying numbers reduces stress more effectively than walking.",
+                  "zh": "抄写号码比散步更能缓解压力。"
+                },
+                {
+                  "key": "D",
+                  "text": "Alertness drops to zero whenever people feel bored.",
+                  "zh": "只要人感到无聊，警觉度就会降为零。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["r-c1-p3-s1", "r-c1-p3-s2"],
+              "evidenceSentenceIds": [
+                "r-c1-p3-s1",
+                "r-c1-p3-s2"
+              ],
               "explanation": "第三段实验中，先花 15 分钟做枯燥抄写任务的受试者随后产出的原创点子显著更多，故选 B。"
             },
             {
@@ -815,13 +1111,32 @@
               "prompt": "How does Paragraph 4 distinguish chronic boredom from brief idleness?",
               "promptZh": "第四段如何区分长期无聊与短暂放空？",
               "options": [
-                { "key": "A", "text": "Chronic boredom builds discipline, while brief idleness causes anxiety.", "zh": "长期无聊培养自律，短暂放空引发焦虑。" },
-                { "key": "B", "text": "Chronic boredom harms mental health, while brief idleness refreshes the mind.", "zh": "长期无聊损害心理健康，短暂放空则起到心理重启作用。" },
-                { "key": "C", "text": "Both forms should be completely eliminated from classrooms.", "zh": "两种形式都应从课堂中彻底清除。" },
-                { "key": "D", "text": "Only older adults experience the benefits of quiet idleness.", "zh": "只有老年人才能从安静放空中受益。" }
+                {
+                  "key": "A",
+                  "text": "Chronic boredom builds discipline, while brief idleness causes anxiety.",
+                  "zh": "长期无聊培养自律，短暂放空引发焦虑。"
+                },
+                {
+                  "key": "B",
+                  "text": "Chronic boredom harms mental health, while brief idleness refreshes the mind.",
+                  "zh": "长期无聊损害心理健康，短暂放空则起到心理重启作用。"
+                },
+                {
+                  "key": "C",
+                  "text": "Both forms should be completely eliminated from classrooms.",
+                  "zh": "两种形式都应从课堂中彻底清除。"
+                },
+                {
+                  "key": "D",
+                  "text": "Only older adults experience the benefits of quiet idleness.",
+                  "zh": "只有老年人才能从安静放空中受益。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["r-c1-p4-s1", "r-c1-p4-s2"],
+              "evidenceSentenceIds": [
+                "r-c1-p4-s1",
+                "r-c1-p4-s2"
+              ],
               "explanation": "第四段通过 whereas 形成对比：长期缺乏意义感与焦虑和冲动相关，而短暂放空是 mental reset button（心理重启键）。"
             },
             {
@@ -830,13 +1145,31 @@
               "prompt": "What practical step are some educators and designers testing?",
               "promptZh": "一些教育者和设计师正在尝试什么实用做法？",
               "options": [
-                { "key": "A", "text": "Banning laptops from university libraries permanently.", "zh": "在大学图书馆永久禁用笔记本电脑。" },
-                { "key": "B", "text": "Replacing group discussions with solitary phone-book copying.", "zh": "用独自抄电话簿替代小组讨论。" },
-                { "key": "C", "text": "Taking short walks without phones prior to brainstorming.", "zh": "在头脑风暴前进行短暂的无手机散步。" },
-                { "key": "D", "text": "Extending brainstorming meetings by two extra hours.", "zh": "把头脑风暴会议延长两小时。" }
+                {
+                  "key": "A",
+                  "text": "Banning laptops from university libraries permanently.",
+                  "zh": "在大学图书馆永久禁用笔记本电脑。"
+                },
+                {
+                  "key": "B",
+                  "text": "Replacing group discussions with solitary phone-book copying.",
+                  "zh": "用独自抄电话簿替代小组讨论。"
+                },
+                {
+                  "key": "C",
+                  "text": "Taking short walks without phones prior to brainstorming.",
+                  "zh": "在头脑风暴前进行短暂的无手机散步。"
+                },
+                {
+                  "key": "D",
+                  "text": "Extending brainstorming meetings by two extra hours.",
+                  "zh": "把头脑风暴会议延长两小时。"
+                }
               ],
               "answer": "C",
-              "evidenceSentenceIds": ["r-c1-p5-s1"],
+              "evidenceSentenceIds": [
+                "r-c1-p5-s1"
+              ],
               "explanation": "末段首句明确提到“short phone-free walks before brainstorming sessions”，与选项 C 完全一致。"
             }
           ]
@@ -916,13 +1249,32 @@
               "prompt": "Why are retired electric vehicle batteries still useful before final recycling?",
               "promptZh": "为何退役的电动汽车电池在最终回收前仍然有用？",
               "options": [
-                { "key": "A", "text": "They keep most of their capacity and work well for stationary power storage.", "zh": "它们仍保留大部分容量，很适合用于固定式储能。" },
-                { "key": "B", "text": "They can be melted down easily in ordinary household furnaces.", "zh": "它们可以在普通家用熔炉中轻松熔化。" },
-                { "key": "C", "text": "They automatically regain full driving range after resting for a year.", "zh": "静置一年后它们会自动恢复满额续航。" },
-                { "key": "D", "text": "They require no safety enclosure once removed from cars.", "zh": "从汽车拆下后就不再需要安全外壳。" }
+                {
+                  "key": "A",
+                  "text": "They keep most of their capacity and work well for stationary power storage.",
+                  "zh": "它们仍保留大部分容量，很适合用于固定式储能。"
+                },
+                {
+                  "key": "B",
+                  "text": "They can be melted down easily in ordinary household furnaces.",
+                  "zh": "它们可以在普通家用熔炉中轻松熔化。"
+                },
+                {
+                  "key": "C",
+                  "text": "They automatically regain full driving range after resting for a year.",
+                  "zh": "静置一年后它们会自动恢复满额续航。"
+                },
+                {
+                  "key": "D",
+                  "text": "They require no safety enclosure once removed from cars.",
+                  "zh": "从汽车拆下后就不再需要安全外壳。"
+                }
               ],
               "answer": "A",
-              "evidenceSentenceIds": ["r-c2-p2-s1", "r-c2-p2-s2"],
+              "evidenceSentenceIds": [
+                "r-c2-p2-s1",
+                "r-c2-p2-s2"
+              ],
               "explanation": "第二段指出退役电池仍保留 70%–80% 容量，非常适合固定式储能（stationary energy storage），故选 A。"
             },
             {
@@ -931,13 +1283,31 @@
               "prompt": "What is currently the primary obstacle in battery recycling plants?",
               "promptZh": "电池回收工厂目前面临的首要障碍是什么？",
               "options": [
-                { "key": "A", "text": "Chemical plants cannot recover more than half of the lithium.", "zh": "化工厂无法回收超过一半的锂。" },
-                { "key": "B", "text": "Slow manual disassembly caused by glued parts and varied casings.", "zh": "胶粘部件和多样化外壳导致拆解只能缓慢手工进行。" },
-                { "key": "C", "text": "A global shortage of retired electric vehicles.", "zh": "全球范围内缺乏退役电动汽车。" },
-                { "key": "D", "text": "Lack of interest from solar power providers.", "zh": "太阳能供应商缺乏兴趣。" }
+                {
+                  "key": "A",
+                  "text": "Chemical plants cannot recover more than half of the lithium.",
+                  "zh": "化工厂无法回收超过一半的锂。"
+                },
+                {
+                  "key": "B",
+                  "text": "Slow manual disassembly caused by glued parts and varied casings.",
+                  "zh": "胶粘部件和多样化外壳导致拆解只能缓慢手工进行。"
+                },
+                {
+                  "key": "C",
+                  "text": "A global shortage of retired electric vehicles.",
+                  "zh": "全球范围内缺乏退役电动汽车。"
+                },
+                {
+                  "key": "D",
+                  "text": "Lack of interest from solar power providers.",
+                  "zh": "太阳能供应商缺乏兴趣。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["r-c2-p3-s2"],
+              "evidenceSentenceIds": [
+                "r-c2-p3-s2"
+              ],
               "explanation": "第三段明确指出最大瓶颈不是化学回收而是机械拆解（glued modules and dozens of incompatible casing designs），对应 B。"
             },
             {
@@ -946,13 +1316,32 @@
               "prompt": "How will digital battery passports help recycling facilities?",
               "promptZh": "数字电池护照将如何帮助回收设施？",
               "options": [
-                { "key": "A", "text": "By allowing drivers to trade cars without registration fees.", "zh": "让车主免缴登记费交易车辆。" },
-                { "key": "B", "text": "By letting robots quickly identify internal chemistry via QR codes.", "zh": "让机器人通过二维码快速识别内部化学成分。" },
-                { "key": "C", "text": "By extending highway warranty periods to twenty years.", "zh": "将公路质保期延长至二十年。" },
-                { "key": "D", "text": "By replacing lithium with recycled plastic fibers.", "zh": "用再生塑料纤维替代锂。" }
+                {
+                  "key": "A",
+                  "text": "By allowing drivers to trade cars without registration fees.",
+                  "zh": "让车主免缴登记费交易车辆。"
+                },
+                {
+                  "key": "B",
+                  "text": "By letting robots quickly identify internal chemistry via QR codes.",
+                  "zh": "让机器人通过二维码快速识别内部化学成分。"
+                },
+                {
+                  "key": "C",
+                  "text": "By extending highway warranty periods to twenty years.",
+                  "zh": "将公路质保期延长至二十年。"
+                },
+                {
+                  "key": "D",
+                  "text": "By replacing lithium with recycled plastic fibers.",
+                  "zh": "用再生塑料纤维替代锂。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["r-c2-p4-s1", "r-c2-p4-s2"],
+              "evidenceSentenceIds": [
+                "r-c2-p4-s1",
+                "r-c2-p4-s2"
+              ],
               "explanation": "第四段指出扫描二维码后，自动化机器人即可识别精确化学配方并快速拆解模组。"
             },
             {
@@ -961,13 +1350,31 @@
               "prompt": "How much of key metals like cobalt and nickel can modern chemical recovery reclaim?",
               "promptZh": "现代化学回收工艺能回收多少钴、镍等关键金属？",
               "options": [
-                { "key": "A", "text": "Roughly thirty percent.", "zh": "大约百分之三十。" },
-                { "key": "B", "text": "Around seventy percent.", "zh": "大约百分之七十。" },
-                { "key": "C", "text": "Over ninety percent.", "zh": "超过百分之九十。" },
-                { "key": "D", "text": "Less than ten percent.", "zh": "不到百分之十。" }
+                {
+                  "key": "A",
+                  "text": "Roughly thirty percent.",
+                  "zh": "大约百分之三十。"
+                },
+                {
+                  "key": "B",
+                  "text": "Around seventy percent.",
+                  "zh": "大约百分之七十。"
+                },
+                {
+                  "key": "C",
+                  "text": "Over ninety percent.",
+                  "zh": "超过百分之九十。"
+                },
+                {
+                  "key": "D",
+                  "text": "Less than ten percent.",
+                  "zh": "不到百分之十。"
+                }
               ],
               "answer": "C",
-              "evidenceSentenceIds": ["r-c2-p3-s1"],
+              "evidenceSentenceIds": [
+                "r-c2-p3-s1"
+              ],
               "explanation": "第三段首句明确提到“extract over ninety percent of valuable metals such as lithium, cobalt, and nickel”。"
             },
             {
@@ -976,13 +1383,32 @@
               "prompt": "What is the author's overall attitude toward the future of EV battery recycling?",
               "promptZh": "作者对电动汽车电池回收的未来持什么总体态度？",
               "options": [
-                { "key": "A", "text": "Deeply pessimistic.", "zh": "极度悲观。" },
-                { "key": "B", "text": "Pragmatically optimistic.", "zh": "务实乐观。" },
-                { "key": "C", "text": "Indifferent and detached.", "zh": "冷漠旁观。" },
-                { "key": "D", "text": "Strongly opposed.", "zh": "强烈反对。" }
+                {
+                  "key": "A",
+                  "text": "Deeply pessimistic.",
+                  "zh": "极度悲观。"
+                },
+                {
+                  "key": "B",
+                  "text": "Pragmatically optimistic.",
+                  "zh": "务实乐观。"
+                },
+                {
+                  "key": "C",
+                  "text": "Indifferent and detached.",
+                  "zh": "冷漠旁观。"
+                },
+                {
+                  "key": "D",
+                  "text": "Strongly opposed.",
+                  "zh": "强烈反对。"
+                }
               ],
               "answer": "B",
-              "evidenceSentenceIds": ["r-c2-p1-s2", "r-c2-p4-s2"],
+              "evidenceSentenceIds": [
+                "r-c2-p1-s2",
+                "r-c2-p4-s2"
+              ],
               "explanation": "作者既客观指出了当前拆解瓶颈，又肯定了梯次储能、高比例金属回收及标准化/机器人拆解的前景，整体属于务实乐观（Pragmatically optimistic）。"
             }
           ]

@@ -46,7 +46,7 @@ export default function HomePage() {
         <p className="mt-2.5 pl-6 leading-relaxed">
           在{" "}
           <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
-            apps/cet4-studio/content/papers/&lt;paperId&gt;/
+            content/papers/&lt;paperId&gt;/
           </code>{" "}
           下放入符合 Schema 的{" "}
           <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
@@ -58,7 +58,7 @@ export default function HomePage() {
           </code>
           ），执行{" "}
           <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
-            pnpm --filter @vibe/cet4-studio validate:papers
+            pnpm validate:papers
           </code>{" "}
           通过校验、重新构建生成 manifest 后刷新页面即可出现。
         </p>

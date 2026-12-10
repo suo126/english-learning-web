@@ -3,7 +3,7 @@
 Deterministic parallel batch ingest for 2020-2025 CET-4 past papers.
 Downloads verified open GitHub sources, generates strict Core-only `paper.draft.json`
 + `raw.md` + `audio.mp3` into `raw/cet4-YYYY-MM-S/`, ready for
-`pnpm --filter @vibe/cet4-studio batch:convert -- --from-draft`.
+`pnpm batch:convert -- --from-draft`.
 
 Sources:
   - Objective 55Q / 30Q structured text: https://github.com/boshi-xixixi/shuatou-cet4 (MIT)
