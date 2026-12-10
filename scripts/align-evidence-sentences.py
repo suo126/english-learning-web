@@ -12,7 +12,7 @@ Populates `evidenceSentenceIds` for objective questions across all real
     monotonic order prior for Careful Reading.
 
 Usage:
-  python apps/cet4-studio/scripts/align-evidence-sentences.py
+  python scripts/align-evidence-sentences.py
 """
 
 from __future__ import annotations

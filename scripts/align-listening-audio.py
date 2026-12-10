@@ -9,9 +9,9 @@ against the known official transcript in paper.json to populate:
   - sentence.startMs / sentence.endMs (when high-confidence match is found)
 
 Usage:
-  python apps/cet4-studio/scripts/align-listening-audio.py --paper cet4-2025-12-1
-  python apps/cet4-studio/scripts/align-listening-audio.py --all --limit 5
-  python apps/cet4-studio/scripts/align-listening-audio.py --all
+  python scripts/align-listening-audio.py --paper cet4-2025-12-1
+  python scripts/align-listening-audio.py --all --limit 5
+  python scripts/align-listening-audio.py --all
 """
 
 from __future__ import annotations

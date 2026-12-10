@@ -39,68 +39,68 @@
                 {
                   "id": "l-sec-a-1-s1",
                   "en": "U.S. families are looking to the winter with fear as energy costs soar.",
-                  "startMs": 41020,
-                  "endMs": 46900
+                  "startMs": 40522,
+                  "endMs": 47030
                 },
                 {
                   "id": "l-sec-a-1-s2",
                   "en": "A number of factors are creating a bad situation: Global energy consumption is up, but supplies have been reduced.",
-                  "startMs": 47460,
-                  "endMs": 54820
+                  "startMs": 47114,
+                  "endMs": 54998
                 },
                 {
                   "id": "l-sec-a-1-s3",
                   "en": "The Energy Department projects heating bills will jump 28% this winter for those who rely on natural gas.",
-                  "startMs": 55460,
-                  "endMs": 62820
+                  "startMs": 55306,
+                  "endMs": 62934
                 },
                 {
                   "id": "l-sec-a-1-s4",
                   "en": "Natural gas is used by nearly half of U.S. households for heat.",
-                  "startMs": 63480,
-                  "endMs": 67860
+                  "startMs": 63274,
+                  "endMs": 67830
                 },
                 {
                   "id": "l-sec-a-1-s5",
                   "en": "Heating oil is projected to be 27% higher and electricity 10% higher.",
-                  "startMs": 68300,
-                  "endMs": 74040
+                  "startMs": 68074,
+                  "endMs": 74070
                 },
                 {
                   "id": "l-sec-a-1-s6",
                   "en": "That comes against inflation rates that accelerated last month with consumer prices growing 6.6%.",
-                  "startMs": 74460,
-                  "endMs": 81660
+                  "startMs": 74282,
+                  "endMs": 81737
                 },
                 {
                   "id": "l-sec-a-1-s7",
                   "en": "That's the fastest pace in four decades.",
-                  "startMs": 82220,
-                  "endMs": 84960
+                  "startMs": 81767,
+                  "endMs": 85238
                 },
                 {
                   "id": "l-sec-a-1-s8",
                   "en": "The pain will be especially acute in parts of the country that heavily rely on heating oil to keep homes warm.",
-                  "startMs": 85460,
-                  "endMs": 92320
+                  "startMs": 85322,
+                  "endMs": 92310
                 },
                 {
                   "id": "l-sec-a-1-s9",
                   "en": "It's projected to cost more than $2,300 to heat a typical home with heating oil this winter.",
-                  "startMs": 92900,
-                  "endMs": 100180
+                  "startMs": 92586,
+                  "endMs": 100278
                 },
                 {
                   "id": "l-sec-a-1-s10",
                   "en": "Last month, the federal government added $1 billion in funding to Low Income Home Energy Assistance Program, bringing the total to $4.8 billion.",
-                  "startMs": 100860,
-                  "endMs": 111320
+                  "startMs": 100650,
+                  "endMs": 111830
                 },
                 {
                   "id": "l-sec-a-1-s11",
                   "en": "But that represents a reduction from last year's energy assistance package of over $8 billion.",
-                  "startMs": 111320,
-                  "endMs": 118280
+                  "startMs": 112170,
+                  "endMs": 118870
                 }
               ]
             }
@@ -177,56 +177,56 @@
                 {
                   "id": "l-sec-a-2-s1",
                   "en": "Many Americans think they make healthy food choices, but they may be viewing their diet too optimistically.",
-                  "startMs": 167340,
-                  "endMs": 176580
+                  "startMs": 166858,
+                  "endMs": 176790
                 },
                 {
                   "id": "l-sec-a-2-s2",
                   "en": "That's the main finding of a new study by researchers at the U.S. Department of Agriculture in Stoneville, Mississippi.",
-                  "startMs": 177540,
-                  "endMs": 184260
+                  "startMs": 177130,
+                  "endMs": 184534
                 },
                 {
                   "id": "l-sec-a-2-s4",
                   "en": "The study aimed to identify disconnects between how healthily Americans think they eat and how they actually do.",
-                  "startMs": 185200,
-                  "endMs": 193000
+                  "startMs": 184842,
+                  "endMs": 193046
                 },
                 {
                   "id": "l-sec-a-2-s5",
                   "en": "For the study, the researchers asked participants to rate their diet as excellent, very good, good, fair or poor.",
-                  "startMs": 193060,
-                  "endMs": 201980
+                  "startMs": 193610,
+                  "endMs": 201910
                 },
                 {
                   "id": "l-sec-a-2-s6",
                   "en": "Folks also completed 24-hour food questionnaires.",
-                  "startMs": 202600,
-                  "endMs": 206720
+                  "startMs": 202218,
+                  "endMs": 206678
                 },
                 {
                   "id": "l-sec-a-2-s7",
                   "en": "Then, the researchers compared answers to see how well responses to the two exercises matched up.",
-                  "startMs": 206980,
-                  "endMs": 213880
+                  "startMs": 206730,
+                  "endMs": 213558
                 },
                 {
                   "id": "l-sec-a-2-s8",
                   "en": "Of more than 9,700 people, roughly 85 percent were off base when asked to rate the quality of their diet, and almost all overestimated how healthy it was.",
-                  "startMs": 214380,
-                  "endMs": 229060
+                  "startMs": 214218,
+                  "endMs": 227766
                 },
                 {
                   "id": "l-sec-a-2-s9",
                   "en": "Those who rated their diet as poor tended to be far more accurate.",
-                  "startMs": 229060,
-                  "endMs": 232920
+                  "startMs": 228074,
+                  "endMs": 233142
                 },
                 {
                   "id": "l-sec-a-2-s10",
                   "en": "Their rating matched that of the researchers more than nine times out of ten.",
-                  "startMs": 233680,
-                  "endMs": 238240
+                  "startMs": 233450,
+                  "endMs": 238614
                 }
               ]
             }
@@ -303,50 +303,50 @@
                 {
                   "id": "l-sec-a-3-s1",
                   "en": "It was a heartwarming moment that dozens of Indian rescuers rallied together to use a crane in order to save an elephant trapped at the bottom of a 20-foot well.",
-                  "startMs": 288760,
-                  "endMs": 299620
+                  "startMs": 288458,
+                  "endMs": 300017
                 },
                 {
                   "id": "l-sec-a-3-s2",
                   "en": "The massive rescue effort took place last week close to an army camp.",
-                  "startMs": 299620,
-                  "endMs": 305040
+                  "startMs": 300047,
+                  "endMs": 304886
                 },
                 {
                   "id": "l-sec-a-3-s3",
                   "en": "The elephant wandered out of the jungle and fell into the well.",
-                  "startMs": 305560,
-                  "endMs": 309200
+                  "startMs": 305354,
+                  "endMs": 309302
                 },
                 {
                   "id": "l-sec-a-3-s4",
                   "en": "The army officers heard a noise coming from the well and realized an elephant was trapped deep inside.",
-                  "startMs": 309880,
-                  "endMs": 316220
+                  "startMs": 309674,
+                  "endMs": 316470
                 },
                 {
                   "id": "l-sec-a-3-s5",
                   "en": "The officers then threw in some food for the creature and called the local forest department for help.",
-                  "startMs": 317020,
-                  "endMs": 323300
+                  "startMs": 316842,
+                  "endMs": 323222
                 },
                 {
                   "id": "l-sec-a-3-s6",
                   "en": "Video of the rescue operation shows how the team used a crane to lift up the huge animal out of the well and onto the back of a truck.",
-                  "startMs": 324100,
-                  "endMs": 333180
+                  "startMs": 323818,
+                  "endMs": 333334
                 },
                 {
                   "id": "l-sec-a-3-s7",
                   "en": "It was then taken to an examining room for evaluation of any injuries.",
-                  "startMs": 333980,
-                  "endMs": 338540
+                  "startMs": 333706,
+                  "endMs": 338902
                 },
                 {
                   "id": "l-sec-a-3-s8",
                   "en": "The elephant was kept under close supervision for a few days before it was successfully released back into the wild.",
-                  "startMs": 339480,
-                  "endMs": 347240
+                  "startMs": 339306,
+                  "endMs": 347318
                 }
               ]
             }
@@ -451,134 +451,134 @@
                   "id": "l-sec-b-1-s1",
                   "en": "I need to stop at the bank to withdraw some cash.",
                   "speaker": "M",
-                  "startMs": 446150,
-                  "endMs": 449950
+                  "startMs": 447274,
+                  "endMs": 450102
                 },
                 {
                   "id": "l-sec-b-1-s2",
                   "en": "Why not just pay with your phone?",
                   "speaker": "W",
-                  "startMs": 450670,
-                  "endMs": 452330
+                  "startMs": 450474,
+                  "endMs": 452804
                 },
                 {
                   "id": "l-sec-b-1-s3",
                   "en": "Well, actually, I've stopped using online payments for the past three months now.",
                   "speaker": "M",
-                  "startMs": 452850,
-                  "endMs": 457370
+                  "startMs": 452834,
+                  "endMs": 457174
                 },
                 {
                   "id": "l-sec-b-1-s4",
                   "en": "Stopped paying online?",
                   "speaker": "W",
-                  "startMs": 457370,
-                  "endMs": 459350
+                  "startMs": 457450,
+                  "endMs": 459318
                 },
                 {
                   "id": "l-sec-b-1-s5",
                   "en": "Oh, you must be worried that online payments aren't secure.",
                   "speaker": "W",
-                  "startMs": 459770,
-                  "endMs": 463390
+                  "startMs": 459562,
+                  "endMs": 463446
                 },
                 {
                   "id": "l-sec-b-1-s6",
                   "en": "No, they are safe.",
                   "speaker": "M",
-                  "startMs": 464150,
-                  "endMs": 465610
+                  "startMs": 463658,
+                  "endMs": 465750
                 },
                 {
                   "id": "l-sec-b-1-s7",
                   "en": "But paying online is too convenient and I spent too much money on things I didn't need.",
                   "speaker": "M",
-                  "startMs": 466090,
-                  "endMs": 471370
+                  "startMs": 465898,
+                  "endMs": 471318
                 },
                 {
                   "id": "l-sec-b-1-s8",
                   "en": "Oh, impulse purchases can be an issue for me, too.",
                   "speaker": "W",
-                  "startMs": 472090,
-                  "endMs": 475850
+                  "startMs": 471658,
+                  "endMs": 475894
                 },
                 {
                   "id": "l-sec-b-1-s9",
                   "en": "I've definitely bought clothes and shoes I didn't need because they were on sale, and paying with my phone was so easy.",
                   "speaker": "W",
-                  "startMs": 476130,
-                  "endMs": 483570
+                  "startMs": 476106,
+                  "endMs": 483638
                 },
                 {
                   "id": "l-sec-b-1-s10",
                   "en": "But I've found that if I review my spending every night, that keeps me from spending too much.",
                   "speaker": "W",
-                  "startMs": 483570,
-                  "endMs": 489710
+                  "startMs": 483946,
+                  "endMs": 489846
                 },
                 {
                   "id": "l-sec-b-1-s11",
                   "en": "I tried that strategy, but it just didn't work, because I'd be busy studying all day.",
                   "speaker": "M",
-                  "startMs": 490470,
-                  "endMs": 495810
+                  "startMs": 490154,
+                  "endMs": 495154
                 },
                 {
                   "id": "l-sec-b-1-s12",
                   "en": "Then, when I was tired and hungry, I'd use my phone to order food, like burgers and other junk, instead of going to the canteen, where I could get a healthier meal for half the price.",
                   "speaker": "M",
-                  "startMs": 495910,
-                  "endMs": 506330
+                  "startMs": 495184,
+                  "endMs": 506614
                 },
                 {
                   "id": "l-sec-b-1-s13",
                   "en": "Well, what do you do now then?",
                   "speaker": "W",
-                  "startMs": 506890,
-                  "endMs": 508790
+                  "startMs": 506644,
+                  "endMs": 508854
                 },
                 {
                   "id": "l-sec-b-1-s14",
                   "en": "It seems like you'd have the same problems with cash.",
                   "speaker": "W",
-                  "startMs": 509050,
-                  "endMs": 511710
+                  "startMs": 508938,
+                  "endMs": 511926
                 },
                 {
                   "id": "l-sec-b-1-s15",
                   "en": "I go to the bank once a week, and the rest of the time I keep my bank card at home, so I can't get more cash out.",
                   "speaker": "M",
-                  "startMs": 511710,
-                  "endMs": 519230
+                  "startMs": 512234,
+                  "endMs": 519254
                 },
                 {
                   "id": "l-sec-b-1-s16",
                   "en": "And I also have a notebook where I record my expenses.",
                   "speaker": "M",
-                  "startMs": 519910,
-                  "endMs": 523150
+                  "startMs": 519754,
+                  "endMs": 523414
                 },
                 {
                   "id": "l-sec-b-1-s17",
                   "en": "But what prevents you from just going to the bank and getting more money, if you want to buy something?",
                   "speaker": "W",
-                  "startMs": 523770,
-                  "endMs": 528730
+                  "startMs": 523594,
+                  "endMs": 528982
                 },
                 {
                   "id": "l-sec-b-1-s18",
                   "en": "The first month I did withdraw extra cash twice, but I felt guilty about it.",
                   "speaker": "M",
-                  "startMs": 529550,
-                  "endMs": 534650
+                  "startMs": 529386,
+                  "endMs": 534409
                 },
                 {
                   "id": "l-sec-b-1-s19",
                   "en": "And after that I refused to spend more than what I had budgeted, and by now it's just a habit.",
                   "speaker": "M",
-                  "startMs": 534650,
-                  "endMs": 541270
+                  "startMs": 534439,
+                  "endMs": 541142
                 }
               ]
             }
@@ -710,99 +710,99 @@
                   "id": "l-sec-b-2-s1",
                   "en": "Please hear me out.",
                   "speaker": "M",
-                  "startMs": 629190,
-                  "endMs": 632180
+                  "startMs": 630762,
+                  "endMs": 632022
                 },
                 {
                   "id": "l-sec-b-2-s2",
                   "en": "I don't want our son to spend his afternoons doing something he hates, even if it might prepare him for the future.",
                   "speaker": "M",
-                  "startMs": 632620,
-                  "endMs": 639280
+                  "startMs": 632266,
+                  "endMs": 639350
                 },
                 {
                   "id": "l-sec-b-2-s3",
                   "en": "What about getting him to join a sport, like soccer?",
                   "speaker": "M",
-                  "startMs": 639880,
-                  "endMs": 642800
+                  "startMs": 639658,
+                  "endMs": 642902
                 },
                 {
                   "id": "l-sec-b-2-s4",
                   "en": "From all the running and training, he could become quite athletic.",
                   "speaker": "M",
-                  "startMs": 643340,
-                  "endMs": 646420
+                  "startMs": 643210,
+                  "endMs": 647471
                 },
                 {
                   "id": "l-sec-b-2-s5",
                   "en": "Not to mention the great physical benefits from exercising outside every day.",
                   "speaker": "M",
-                  "startMs": 646980,
-                  "endMs": 651900
+                  "startMs": 647501,
+                  "endMs": 652150
                 },
                 {
                   "id": "l-sec-b-2-s6",
                   "en": "Um, I don't think he should be doing something so challenging with all his breathing issues.",
                   "speaker": "W",
-                  "startMs": 652920,
-                  "endMs": 657880
+                  "startMs": 652170,
+                  "endMs": 658070
                 },
                 {
                   "id": "l-sec-b-2-s7",
                   "en": "What about playing an indoor sport, like badminton?",
                   "speaker": "W",
-                  "startMs": 658620,
-                  "endMs": 661520
+                  "startMs": 658410,
+                  "endMs": 661750
                 },
                 {
                   "id": "l-sec-b-2-s8",
                   "en": "The environment is easier to control, and he can still get a good workout, in addition to improving his hand-eye coordination.",
                   "speaker": "W",
-                  "startMs": 662220,
-                  "endMs": 669320
+                  "startMs": 662058,
+                  "endMs": 669654
                 },
                 {
                   "id": "l-sec-b-2-s9",
                   "en": "Besides, I could teach him some of the basics from my time as a badminton player.",
                   "speaker": "W",
-                  "startMs": 670220,
-                  "endMs": 674780
+                  "startMs": 669994,
+                  "endMs": 674998
                 },
                 {
                   "id": "l-sec-b-2-s10",
                   "en": "Um, I'm thinking team sports should be the way to go.",
                   "speaker": "M",
-                  "startMs": 676360,
-                  "endMs": 679600
+                  "startMs": 675434,
+                  "endMs": 679097
                 },
                 {
                   "id": "l-sec-b-2-s11",
                   "en": "There's nothing like playing as part of a unit to accomplish a goal like winning a game or even a championship.",
                   "speaker": "M",
-                  "startMs": 679600,
-                  "endMs": 685880
+                  "startMs": 679127,
+                  "endMs": 686134
                 },
                 {
                   "id": "l-sec-b-2-s12",
                   "en": "He could try basketball since many of the courts are indoors now and it's a sport that could help him understand team spirit while cooperating with others.",
                   "speaker": "M",
-                  "startMs": 686720,
-                  "endMs": 695800
+                  "startMs": 686506,
+                  "endMs": 695958
                 },
                 {
                   "id": "l-sec-b-2-s13",
                   "en": "Maybe he could even join the school basketball team when he's ready.",
                   "speaker": "M",
-                  "startMs": 696760,
-                  "endMs": 700220
+                  "startMs": 696394,
+                  "endMs": 700246
                 },
                 {
                   "id": "l-sec-b-2-s14",
                   "en": "Oh, oh, what about volleyball?",
                   "speaker": "W",
-                  "startMs": 700820,
-                  "endMs": 702820
+                  "startMs": 700618,
+                  "endMs": 702790
                 },
                 {
                   "id": "l-sec-b-2-s15",
@@ -961,92 +961,92 @@
                 {
                   "id": "l-sec-c-1-s1",
                   "en": "Lift-off is usually the most environmentally harmful stage of any space mission, with vast quantities of fuel burnt up in a matter of minutes.",
-                  "startMs": 851990,
-                  "endMs": 863570
+                  "startMs": 853706,
+                  "endMs": 863670
                 },
                 {
                   "id": "l-sec-c-1-s2",
                   "en": "For instance, SpaceX's Falcon 9 gets through 112 tonnes of refined fuel, emitting about 336 tonnes of CO₂.",
-                  "startMs": 864230,
-                  "endMs": 873970
+                  "startMs": 863946,
+                  "endMs": 874614
                 },
                 {
                   "id": "l-sec-c-1-s3",
                   "en": "This is the equivalent produced by your average car driving almost 70 times around the world.",
-                  "startMs": 873970,
-                  "endMs": 881410
+                  "startMs": 874922,
+                  "endMs": 881430
                 },
                 {
                   "id": "l-sec-c-1-s4",
                   "en": "As well as greenhouse gases, rocket engines emit particles that destroy ozone.",
-                  "startMs": 882330,
-                  "endMs": 887470
+                  "startMs": 882154,
+                  "endMs": 887670
                 },
                 {
                   "id": "l-sec-c-1-s5",
                   "en": "These issues are growing more pressing with the emergence of commercial spaceflight.",
-                  "startMs": 888130,
-                  "endMs": 892790
+                  "startMs": 887946,
+                  "endMs": 892886
                 },
                 {
                   "id": "l-sec-c-1-s6",
                   "en": "There were 114 space launches in 2020, but there may be up to 1,000 per year in future.",
-                  "startMs": 893510,
-                  "endMs": 901350
+                  "startMs": 893290,
+                  "endMs": 901430
                 },
                 {
                   "id": "l-sec-c-1-s7",
                   "en": "Sustainable fuels are the top priority to enable greener space travel.",
-                  "startMs": 901700,
-                  "endMs": 907840
+                  "startMs": 902282,
+                  "endMs": 907830
                 },
                 {
                   "id": "l-sec-c-1-s8",
                   "en": "Current spacecraft use a variety of fuels, but most are based on fossil fuels.",
-                  "startMs": 908760,
-                  "endMs": 914100
+                  "startMs": 908266,
+                  "endMs": 914198
                 },
                 {
                   "id": "l-sec-c-1-s9",
                   "en": "One potentially greener option is liquid hydrogen and oxygen.",
-                  "startMs": 914800,
-                  "endMs": 919060
+                  "startMs": 914538,
+                  "endMs": 919190
                 },
                 {
                   "id": "l-sec-c-1-s10",
                   "en": "Hydrogen can be obtained sustainably by using solar power to break water down into oxygen and hydrogen.",
-                  "startMs": 919880,
-                  "endMs": 927240
+                  "startMs": 919562,
+                  "endMs": 927382
                 },
                 {
                   "id": "l-sec-c-1-s11",
                   "en": "Reusable rockets can cut down on some of the waste associated with spaceflight.",
-                  "startMs": 927500,
-                  "endMs": 933640
+                  "startMs": 928138,
+                  "endMs": 933622
                 },
                 {
                   "id": "l-sec-c-1-s12",
                   "en": "Traditionally, boosters, fuel tanks and other components are treated as expendable.",
-                  "startMs": 934220,
-                  "endMs": 939840
+                  "startMs": 933994,
+                  "endMs": 939926
                 },
                 {
                   "id": "l-sec-c-1-s13",
                   "en": "But guiding them back to Earth in a controlled manner opens new possibilities — most components from the Falcon 9 can be reused up to 100 times.",
-                  "startMs": 940400,
-                  "endMs": 951200
+                  "startMs": 940234,
+                  "endMs": 952569
                 },
                 {
                   "id": "l-sec-c-1-s14",
                   "en": "Truly environmentally friendly space travel is still some way off.",
-                  "startMs": 951490,
-                  "endMs": 957510
+                  "startMs": 952599,
+                  "endMs": 957334
                 },
                 {
                   "id": "l-sec-c-1-s15",
                   "en": "But we already have many of the technologies needed to start limiting its impact on our planet.",
-                  "startMs": 957830,
-                  "endMs": 964430
+                  "startMs": 957674,
+                  "endMs": 964406
                 }
               ]
             }
@@ -1150,74 +1150,74 @@
                 {
                   "id": "l-sec-c-2-s1",
                   "en": "Helping to look after a pet can facilitate numerous aspects of a child's emotional development.",
-                  "startMs": 1038040,
-                  "endMs": 1045840
+                  "startMs": 1039498,
+                  "endMs": 1045974
                 },
                 {
                   "id": "l-sec-c-2-s2",
                   "en": "Research shows that reading to a loyal and nonjudgmental companion, such as a dog or cat, can encourage reluctant readers to read aloud, which will in turn boost their self-confidence.",
-                  "startMs": 1046660,
-                  "endMs": 1059220
+                  "startMs": 1046442,
+                  "endMs": 1059414
                 },
                 {
                   "id": "l-sec-c-2-s3",
                   "en": "Having a companion to talk to about their feelings can also help children feel secure and develop communication skills.",
-                  "startMs": 1060220,
-                  "endMs": 1068300
+                  "startMs": 1059882,
+                  "endMs": 1068406
                 },
                 {
                   "id": "l-sec-c-2-s4",
                   "en": "A household pet can also cultivate a child's sense of responsibility as their parent explains the necessary processes of keeping their pet happy and healthy.",
-                  "startMs": 1069680,
-                  "endMs": 1080480
+                  "startMs": 1069386,
+                  "endMs": 1080534
                 },
                 {
                   "id": "l-sec-c-2-s5",
                   "en": "As a child matures, they can then take on more of the daily responsibilities, boosting their sense of independence.",
-                  "startMs": 1080610,
-                  "endMs": 1088110
+                  "startMs": 1081162,
+                  "endMs": 1088342
                 },
                 {
                   "id": "l-sec-c-2-s6",
                   "en": "Pets also provide a fantastic subject for research and learning.",
-                  "startMs": 1089780,
-                  "endMs": 1093440
+                  "startMs": 1089290,
+                  "endMs": 1093526
                 },
                 {
                   "id": "l-sec-c-2-s7",
                   "en": "Parents can encourage their child to research their favourite pets at the library or during a supervised internet search.",
-                  "startMs": 1094360,
-                  "endMs": 1101480
+                  "startMs": 1093866,
+                  "endMs": 1101746
                 },
                 {
                   "id": "l-sec-c-2-s8",
                   "en": "Taking children along to the pet shop to buy food and supplies will support their cognitive development as their passion for learning flourishes.",
-                  "startMs": 1102680,
-                  "endMs": 1111280
+                  "startMs": 1101776,
+                  "endMs": 1111318
                 },
                 {
                   "id": "l-sec-c-2-s9",
                   "en": "A child's physical development can benefit greatly from taking pets for walks in the fresh air.",
-                  "startMs": 1112340,
-                  "endMs": 1117960
+                  "startMs": 1112138,
+                  "endMs": 1117974
                 },
                 {
                   "id": "l-sec-c-2-s10",
                   "en": "Even their fine-motor skills can be utilised in taking care of a beloved animal.",
-                  "startMs": 1118520,
-                  "endMs": 1123360
+                  "startMs": 1118314,
+                  "endMs": 1123446
                 },
                 {
                   "id": "l-sec-c-2-s11",
                   "en": "When responsibilities are well paced and communicated, a child can benefit greatly from involvement in bringing up a happy and healthy pet.",
-                  "startMs": 1124520,
-                  "endMs": 1132860
+                  "startMs": 1124394,
+                  "endMs": 1132950
                 },
                 {
                   "id": "l-sec-c-2-s12",
                   "en": "And of course, if a child doesn't have a pet in their own household, they can still benefit from all of the above when visiting a friend who does.",
-                  "startMs": 1133900,
-                  "endMs": 1142980
+                  "startMs": 1133706,
+                  "endMs": 1142934
                 }
               ]
             }
@@ -1321,92 +1321,92 @@
                 {
                   "id": "l-sec-c-3-s1",
                   "en": "A new bill in the Ohio legislature would require state public colleges and universities to send prospective students a packet of information.",
-                  "startMs": 1219480,
-                  "endMs": 1228220
+                  "startMs": 1219178,
+                  "endMs": 1228342
                 },
                 {
                   "id": "l-sec-c-3-s2",
                   "en": "This would include costs of college, grants and scholarships.",
-                  "startMs": 1229100,
-                  "endMs": 1233340
+                  "startMs": 1228746,
+                  "endMs": 1233622
                 },
                 {
                   "id": "l-sec-c-3-s3",
                   "en": "It would also include expected monthly loan payments and projected salary after college.",
-                  "startMs": 1234160,
-                  "endMs": 1240540
+                  "startMs": 1234026,
+                  "endMs": 1240694
                 },
                 {
                   "id": "l-sec-c-3-s4",
                   "en": "State Representative Adam Mathews is one of the two legislators who proposed the bill.",
-                  "startMs": 1240900,
-                  "endMs": 1247340
+                  "startMs": 1241546,
+                  "endMs": 1247286
                 },
                 {
                   "id": "l-sec-c-3-s5",
                   "en": "He said it would give prospective students more information about what to expect once they graduate.",
-                  "startMs": 1248010,
-                  "endMs": 1254410
+                  "startMs": 1247818,
+                  "endMs": 1254550
                 },
                 {
                   "id": "l-sec-c-3-s6",
                   "en": "\"Putting that information in front of them will give them the best opportunity to match their skills and their dreams to what our schools can provide,\" said Mathews.",
-                  "startMs": 1255420,
-                  "endMs": 1264720
+                  "startMs": 1255242,
+                  "endMs": 1265494
                 },
                 {
                   "id": "l-sec-c-3-s7",
                   "en": "He notes that the state can only regulate public institutions in this way, but he hopes private institutions in Ohio follow the lead of the state and post similar information.",
-                  "startMs": 1264720,
-                  "endMs": 1278930
+                  "startMs": 1266442,
+                  "endMs": 1279062
                 },
                 {
                   "id": "l-sec-c-3-s8",
                   "en": "He believes giving out this information will help Ohio's colleges and universities to be more competitive.",
-                  "startMs": 1279590,
-                  "endMs": 1286390
+                  "startMs": 1279402,
+                  "endMs": 1286774
                 },
                 {
                   "id": "l-sec-c-3-s9",
                   "en": "The information will highlight what a great value they have for their very reasonable cost.",
-                  "startMs": 1287170,
-                  "endMs": 1292790
+                  "startMs": 1286954,
+                  "endMs": 1292822
                 },
                 {
                   "id": "l-sec-c-3-s10",
                   "en": "Ohio's schools are already competitive.",
-                  "startMs": 1293110,
-                  "endMs": 1296670
+                  "startMs": 1293642,
+                  "endMs": 1296886
                 },
                 {
                   "id": "l-sec-c-3-s11",
                   "en": "The state attracts more undergraduate students than it sends to colleges out of state.",
-                  "startMs": 1297270,
-                  "endMs": 1302790
+                  "startMs": 1297034,
+                  "endMs": 1302806
                 },
                 {
                   "id": "l-sec-c-3-s12",
                   "en": "Many colleges and universities currently provide similar information on their websites.",
-                  "startMs": 1303820,
-                  "endMs": 1309120
+                  "startMs": 1303498,
+                  "endMs": 1309334
                 },
                 {
                   "id": "l-sec-c-3-s13",
                   "en": "This includes tuition, fees, graduation rates and more.",
-                  "startMs": 1309980,
-                  "endMs": 1315280
+                  "startMs": 1309642,
+                  "endMs": 1315190
                 },
                 {
                   "id": "l-sec-c-3-s14",
                   "en": "But students need to search for the information.",
-                  "startMs": 1315620,
-                  "endMs": 1318280
+                  "startMs": 1315466,
+                  "endMs": 1318454
                 },
                 {
                   "id": "l-sec-c-3-s15",
                   "en": "This bill would require the universities and colleges to send a packet directly to students.",
-                  "startMs": 1318920,
-                  "endMs": 1325160
+                  "startMs": 1318730,
+                  "endMs": 1325270
                 }
               ]
             }

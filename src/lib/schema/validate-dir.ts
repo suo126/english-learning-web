@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { readAudioManifest } from "../papers/audio";
 import {
   PaperSchema,
   resolveUnitAudioFile,
@@ -26,6 +27,14 @@ export interface DirectoryValidationResult {
   };
 }
 
+export interface DirectoryValidationOptions {
+  /**
+   * When true, an audio reference that has no local file is accepted if
+   * content/audio-manifest.json lists the paper (audio is hosted on R2/CDN).
+   */
+  allowRemoteAudio?: boolean;
+}
+
 /**
  * Validates a raw JSON object as a Paper and checks all referenced audio files
  * against `assetDir` (used by both `validate-paper.ts` and `batch-convert.ts`).
@@ -33,7 +42,8 @@ export interface DirectoryValidationResult {
 export function validatePaperObjectWithAssets(
   raw: unknown,
   assetDir: string,
-  expectedFolderId: string
+  expectedFolderId: string,
+  options: DirectoryValidationOptions = {}
 ): DirectoryValidationResult {
   const parsed = PaperSchema.safeParse(raw);
   if (!parsed.success) {
@@ -69,9 +79,13 @@ export function validatePaperObjectWithAssets(
     }
     const target = path.resolve(resolvedDir, relAudio);
     if (!target.startsWith(resolvedDir) || !fs.existsSync(target)) {
+      if (options.allowRemoteAudio && readAudioManifest().papers[expectedFolderId]) {
+        // Audio lives in the R2 bucket (content/audio-manifest.json), not in the repo.
+        return;
+      }
       issues.push({
         path: refPath,
-        message: `Audio file "${relAudio}" not found inside ${expectedFolderId}/`,
+        message: `Audio file "${relAudio}" not found inside ${expectedFolderId}/ and no content/audio-manifest.json entry for "${expectedFolderId}"`,
       });
     }
   };
@@ -148,7 +162,10 @@ export function validatePaperObjectWithAssets(
   };
 }
 
-export function validatePaperDirectory(dirPath: string): DirectoryValidationResult {
+export function validatePaperDirectory(
+  dirPath: string,
+  options: DirectoryValidationOptions = {}
+): DirectoryValidationResult {
   const folderId = path.basename(dirPath);
   const jsonPath = path.join(dirPath, "paper.json");
 
@@ -177,5 +194,5 @@ export function validatePaperDirectory(dirPath: string): DirectoryValidationResu
     };
   }
 
-  return validatePaperObjectWithAssets(raw, dirPath, folderId);
+  return validatePaperObjectWithAssets(raw, dirPath, folderId, options);
 }
