@@ -62,7 +62,7 @@ pnpm survey:translations
 - **卷数与题量**：共 **38** 套卷、**152** 个阅读单元（每卷 4 个单元：`banked_cloze` / `long_reading` / 2×`careful_reading`），合计 **3,842** 句阅读正文、**755** 条阅读题干（`long_reading` + `careful_reading`）、**1,520** 条选项、**570** 个选词填空词库词条。
 - **`paper.json` 内嵌译文现状**：仅 `sample-cet4` 内嵌了完整阅读译文（37 句、15 题干、40 选项、15 词库词）；其余 **37 套真题的 `paper.json` 覆盖数均为 0**。
 - **异常句检测（单句词数 > 80 或含换行）**：**0 条异常**（全库 3,842 句均已干净切句，无未切开的大段脏数据或异常换行）。
-- **Sidecar 当前状态**：38 套均为 `missing`。
+- **Sidecar 当前状态**：全库 38 套（37 套真题 + `sample-cet4`）均已生成 `content/translations/<paperId>.json`，`build-translation` 逐套 0 ERROR。
 
 <details>
 <summary>38 套卷逐卷盘点明细（`pnpm survey:translations` 实测输出）</summary>

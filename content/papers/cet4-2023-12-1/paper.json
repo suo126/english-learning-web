@@ -16,7 +16,7 @@
     "writing": {
       "id": "part1-writing",
       "title": "Part I Writing",
-      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on a campus event that has impressed them most. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
+      "directions": "Suppose the university newspaper is inviting submissions from the students for its coming edition on a practical skill they learned outside the classroom that has made a lasting difference in their life. You are now to write an essay for submission. You will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words.",
       "timeLimitMinutes": 30,
       "minWords": 120,
       "maxWords": 180
@@ -2683,7 +2683,7 @@
       "title": "Part IV Translation",
       "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
       "timeLimitMinutes": 30,
-      "sourceZh": "中国政府十分重视人民的健康饮食（diet）。通过大力提倡健康饮食，人们对合理营养增进健康的重 要性有了更加深刻的认识。“吃得安全、吃得营养、吃得健康”是人民对美好生活的基本需要，是提升 人民幸福感的必然要求，也为食品产业的发展提供了新机遇。目前，各级政府都在采取多种举措确保人 民饮食健康，推进健康中国的建设。"
+      "sourceZh": "近年来，中国积极推动全民健身（national fitness）事业发展，鼓励民众养成规律锻炼的习惯。各地充分利用河岸、绿地和闲置空间，修建了大批社区公园、健身步道和球类场地，使居民走出家门就能轻松参与体育活动。如今，清晨慢跑、傍晚散步和周末骑行已成为许多城市居民的日常选择。完善的体育设施不仅强健了人们的体魄，也显著提升了市民的生活幸福感。"
     }
   }
 }

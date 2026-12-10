@@ -3,9 +3,9 @@
 每套卷一个文件 `content/reviews/<paperId>.json`，schema 见 `src/lib/papers/reviews.ts`，
 并以该卷的 `contentHash`（`src/lib/papers/hash.ts`）钉死；卷面教学内容一变，旧精析自动失效。
 
-已覆盖：`sample-cet4`、`cet4-2025-12-1`、`cet4-2025-12-2`、`cet4-2025-06-1`、`cet4-2025-06-2`、
-`cet4-2025-06-3`、`cet4-2024-12-1`、`cet4-2024-12-2`、`cet4-2024-12-3`。
-其余卷仍显示「本卷暂无精析」，用 `scripts/survey-reviews.ts` 看剩余清单。
+已覆盖：全库 38 套均有精析（`scripts/survey-reviews.ts` 显示 `need-review=0`、`need-Qs=0`），
+其中 `sample-cet4` 已补齐听力 q2–q8、选词 q26–q35、长篇匹配 q36–q40、仔细阅读 Passage Two q48–q55，达到 33/33。
+新增卷时用 `scripts/survey-reviews.ts` 看剩余清单。
 
 ## 流程
 
