@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  BookMarked,
   BookOpenCheck,
   Check,
   CheckCircle2,
@@ -43,6 +44,7 @@ import type {
   Sentence,
 } from "@/lib/schema/paper";
 import { AnswerReviewPanel } from "./AnswerReviewPanel";
+import { PassageVocabDrawer } from "./PassageVocabDrawer";
 import { TokenizedText } from "./TokenizedText";
 
 interface TokenReaderProps {
@@ -61,6 +63,7 @@ interface TokenReaderProps {
   paperAttempts?: UnitAttemptRecord[];
   unitWrongs?: ReadingWrongRecord[];
   readingHighlights?: Record<string, string[]>;
+  vocabStatusMap?: Map<string, "learning" | "mastered">;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
   onToggleFlag?: (questionId: string) => void;
@@ -106,6 +109,7 @@ export function TokenReader({
   highlightSentenceIds: externalHighlightSentenceIds,
   unitWrongs = [],
   readingHighlights,
+  vocabStatusMap,
   onSelectAnswer,
   onToggleEliminate,
   onToggleFlag,
@@ -134,6 +138,8 @@ export function TokenReader({
 
   // Passage enhancement controls
   const [showBackbone, setShowBackbone] = useState(false);
+  const [showVocabMarks, setShowVocabMarks] = useState(true);
+  const [showCoreVocab, setShowCoreVocab] = useState(false);
   const [interactionTool, setInteractionTool] = useState<"lookup" | "highlight">(
     "lookup"
   );
@@ -733,10 +739,37 @@ export function TokenReader({
     }
   };
 
+  const handlePassageMouseUp = useCallback(() => {
+    if (!allowWordLookup || effectiveTool !== "lookup") return;
+    if (typeof window === "undefined") return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    const raw = sel.toString().replace(/\s+/g, " ").trim();
+    if (!raw.includes(" ")) return;
+    // Match 2-4 English words (phrase lookup, e.g. "account for", "in terms of")
+    if (
+      !/^[A-Za-z]+(?:['’-][A-Za-z]+)*(?: [A-Za-z]+(?:['’-][A-Za-z]+)*){1,3}$/.test(
+        raw
+      )
+    ) {
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) return;
+    const contextNode = range.commonAncestorContainer;
+    const contextText = (contextNode.textContent ?? raw)
+      .replace(/\{\{(\d+)\}\}/g, "___")
+      .trim()
+      .slice(0, 260);
+    onWordClick(raw, contextText || raw, rect);
+  }, [allowWordLookup, effectiveTool, onWordClick]);
+
   return (
     <div className="grid gap-5 lg:grid-cols-12">
       {/* Left Pane: Passage */}
       <section
+        onMouseUp={handlePassageMouseUp}
         className={`rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs sm:p-6 ${
           isReadingOnly
             ? "lg:col-span-12"
@@ -819,6 +852,38 @@ export function TokenReader({
               </button>
             )}
 
+            {allowWordLookup && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShowCoreVocab((v) => !v)}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                    showCoreVocab
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                  title="查看本篇高频核心词汇表"
+                >
+                  <BookMarked className="h-3.5 w-3.5" />
+                  <span>核心词</span>
+                </button>
+                {vocabStatusMap && vocabStatusMap.size > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowVocabMarks((v) => !v)}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                      showVocabMarks
+                        ? "border-amber-300 bg-amber-50 text-amber-900"
+                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                    title="正文自动用琥珀虚线标出生词本复习中的词"
+                  >
+                    <span>{showVocabMarks ? "生词标注: 开" : "生词标注: 关"}</span>
+                  </button>
+                )}
+              </>
+            )}
+
             {allowShowZh && hasAnyZh && (
               <button
                 type="button"
@@ -835,6 +900,16 @@ export function TokenReader({
             )}
           </div>
         </div>
+
+        {/* P1-2: Passage Core High-Frequency Vocab Preview Drawer */}
+        {allowWordLookup && showCoreVocab && (
+          <PassageVocabDrawer
+            paragraphs={unit.paragraphs}
+            vocabStatusMap={vocabStatusMap}
+            onWordClick={onWordClick}
+            onClose={() => setShowCoreVocab(false)}
+          />
+        )}
 
         {/* Backbone Legend Strip */}
         {canUseBackbone && showBackbone && (
@@ -996,6 +1071,8 @@ export function TokenReader({
                           onJumpToReferent={(targetId) =>
                             jumpToSentences([targetId])
                           }
+                          vocabStatusMap={vocabStatusMap}
+                          showVocabMarks={allowWordLookup && showVocabMarks}
                           onWordClick={onWordClick}
                           blankResolver={
                             unit.type === "banked_cloze"

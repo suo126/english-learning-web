@@ -36,6 +36,7 @@ import {
 import { isVocabDue } from "@/lib/vocab/sm2";
 import { StatsDashboard } from "./StatsDashboard";
 import { VocabStudyPanel, type VocabStudyMode } from "./VocabStudyPanel";
+import { WrongStudyPanel } from "./WrongStudyPanel";
 
 interface ReviewClientProps {
   initialWrongs: WrongQuestionRow[];
@@ -68,8 +69,13 @@ export function ReviewClient({
           ? "flashcard"
           : null
       : null;
+  const initialWrongSrsOpen =
+    initialTab === "wrong" &&
+    autostartParam === "wrong-srs" &&
+    initialWrongs.some((w) => w.status === "unresolved");
 
   const [tab, setTab] = useState<"wrong" | "vocab" | "stats">(initialTab);
+  const [wrongSrsOpen, setWrongSrsOpen] = useState(initialWrongSrsOpen);
   const [wrongs, setWrongs] = useState<WrongQuestionRow[]>(initialWrongs);
   const [vocabs, setVocabs] = useState<VocabEntryRow[]>(initialVocab);
 
@@ -505,6 +511,16 @@ export function ReviewClient({
   const visibleVocabs = filteredVocabs.slice(0, vocabVisibleLimit);
 
   const unresolvedCount = wrongs.filter((w) => w.status === "unresolved").length;
+  const dueWrongs = useMemo(() => {
+    const nowMs = Date.now();
+    return wrongs.filter((w) => {
+      if (w.status !== "unresolved") return false;
+      if (!w.nextReviewAt) return true;
+      const ms = Date.parse(w.nextReviewAt);
+      return Number.isNaN(ms) || ms <= nowMs;
+    });
+  }, [wrongs]);
+  const wrongSrsQueue = dueWrongs.length > 0 ? dueWrongs : wrongs.filter((w) => w.status === "unresolved");
   const learningVocabCount = vocabs.filter((v) => v.mastered === 0).length;
   const dueVocabs = useMemo(() => vocabs.filter((v) => isVocabDue(v)), [vocabs]);
   const studyQueue = dueVocabs.length > 0 ? dueVocabs : vocabs;
@@ -602,6 +618,20 @@ export function ReviewClient({
                 {f.label}
               </button>
             ))}
+            {wrongSrsQueue.length > 0 && !wrongSrsOpen && (
+              <button
+                type="button"
+                onClick={() => setWrongSrsOpen(true)}
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1 font-semibold text-white shadow-xs transition hover:brightness-95"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>
+                  {dueWrongs.length > 0
+                    ? `SRS 到期连刷 (${dueWrongs.length})`
+                    : `错题集中连刷 (${wrongSrsQueue.length})`}
+                </span>
+              </button>
+            )}
             {legacyUnansweredCount > 0 && (
               confirmCleanupOpen ? (
                 <div className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs text-amber-900">
@@ -717,6 +747,18 @@ export function ReviewClient({
       {/* Wrong Questions Tab */}
       {tab === "wrong" && (
         <div className="space-y-3">
+          {wrongSrsOpen && wrongSrsQueue.length > 0 && (
+            <WrongStudyPanel
+              queue={wrongSrsQueue}
+              onUpdated={(updated) =>
+                setWrongs((prev) =>
+                  prev.map((w) => (w.id === updated.id ? updated : w))
+                )
+              }
+              onClose={() => setWrongSrsOpen(false)}
+            />
+          )}
+
           {/* Paper Filter + Search */}
           {wrongs.length > 0 && (
             <div className="flex flex-col gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xs sm:flex-row sm:items-center">

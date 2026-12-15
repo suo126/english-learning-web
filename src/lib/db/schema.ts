@@ -173,9 +173,31 @@ export const subjectiveGrades = sqliteTable(
   ]
 );
 
+export const userPaperState = sqliteTable(
+  "user_paper_state",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .default("legacy")
+      .references(() => users.id, { onDelete: "cascade" }),
+    paperId: text("paper_id").notNull(),
+    highlightsJson: text("highlights_json").notNull().default("{}"),
+    notesJson: text("notes_json").notNull().default("{}"),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (table) => [
+    uniqueIndex("user_paper_state_user_paper_idx").on(
+      table.userId,
+      table.paperId
+    ),
+  ]
+);
+
 export type UserRow = typeof users.$inferSelect;
 export type AttemptRow = typeof attempts.$inferSelect;
 export type WrongQuestionRow = typeof wrongQuestions.$inferSelect;
 export type VocabEntryRow = typeof vocabEntries.$inferSelect;
 export type DictCacheRow = typeof dictCache.$inferSelect;
 export type SubjectiveGradeRow = typeof subjectiveGrades.$inferSelect;
+export type UserPaperStateRow = typeof userPaperState.$inferSelect;

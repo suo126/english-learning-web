@@ -168,7 +168,14 @@ export function WordPopover({
           unitId,
         }),
       });
-      if (res.ok) setSaved(true);
+      if (res.ok) {
+        setSaved(true);
+        window.dispatchEvent(
+          new CustomEvent("cet4-vocab-changed", {
+            detail: { word: savedWord.toLowerCase(), status: "learning" },
+          })
+        );
+      }
     } finally {
       setSaving(false);
     }

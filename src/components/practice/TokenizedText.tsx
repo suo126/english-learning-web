@@ -31,6 +31,8 @@ interface TokenizedTextProps {
   showBackbone?: boolean;
   showReferents?: boolean;
   onJumpToReferent?: (sentenceId: string) => void;
+  vocabStatusMap?: Map<string, "learning" | "mastered">;
+  showVocabMarks?: boolean;
 }
 
 type BackboneRole = "turn" | "predicate" | "subject" | "object" | "modifier";
@@ -187,6 +189,8 @@ export function TokenizedText({
   showBackbone = false,
   showReferents = false,
   onJumpToReferent,
+  vocabStatusMap,
+  showVocabMarks = false,
 }: TokenizedTextProps) {
   const activeBackbone = Boolean(showBackbone && anatomy);
   const activeReferents = Boolean(
@@ -406,6 +410,21 @@ export function TokenizedText({
     if (part.kind === "word") {
       const tokKey = sentenceId ? `tok:${sentenceId}:${part.partIdx}` : "";
       const isHighlighted = Boolean(tokKey && highlightedTokens?.has(tokKey));
+      const lowerToken = part.text.toLowerCase().replace(/['’]s?$/, "");
+      const vocabState =
+        showVocabMarks && allowWordLookup && vocabStatusMap
+          ? (vocabStatusMap.get(lowerToken) ??
+            (lowerToken.endsWith("s")
+              ? vocabStatusMap.get(lowerToken.slice(0, -1))
+              : undefined) ??
+            (lowerToken.endsWith("ed")
+              ? vocabStatusMap.get(lowerToken.slice(0, -2))
+              : undefined) ??
+            (lowerToken.endsWith("ing")
+              ? vocabStatusMap.get(lowerToken.slice(0, -3))
+              : undefined))
+          : undefined;
+      const isLearningVocab = vocabState === "learning";
       const canHighlightClick =
         interactionTool === "highlight" &&
         Boolean(onToggleTokenHighlight) &&
@@ -415,10 +434,11 @@ export function TokenizedText({
         allowWordLookup &&
         part.referentIdx < 0;
 
-      if (canHighlightClick || canLookupClick || isHighlighted) {
+      if (canHighlightClick || canLookupClick || isHighlighted || isLearningVocab) {
         return (
           <span
             key={`w-${part.partIdx}`}
+            title={isLearningVocab ? "生词本复习中（点击查看释义）" : undefined}
             onClick={
               canHighlightClick
                 ? (e) => {
@@ -428,6 +448,8 @@ export function TokenizedText({
                 : canLookupClick
                   ? (e) => {
                       e.stopPropagation();
+                      const selText = window.getSelection()?.toString().trim() ?? "";
+                      if (selText.includes(" ")) return;
                       onWordClick(
                         part.text,
                         cleanContextSentence,
@@ -439,7 +461,9 @@ export function TokenizedText({
             className={`rounded transition-colors ${
               isHighlighted
                 ? "bg-amber-200/90 text-amber-950 px-[2px]"
-                : "px-[1px]"
+                : isLearningVocab
+                  ? "border-b-2 border-dashed border-amber-500/75 bg-amber-50/45 px-[1px]"
+                  : "px-[1px]"
             } ${
               canHighlightClick
                 ? "cursor-pointer hover:bg-amber-100/80"

@@ -464,7 +464,11 @@ export function HomeOverview({ paperCount }: { paperCount: number }) {
           </Link>
 
           <Link
-            href="/review?tab=wrong&filter=unresolved"
+            href={
+              dueWrong > 0
+                ? "/review?tab=wrong&filter=unresolved&autostart=wrong-srs"
+                : "/review?tab=wrong&filter=unresolved"
+            }
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium transition ${
               dueWrong > 0
                 ? "border-[var(--wrong)]/30 bg-[var(--wrong-soft)] text-[var(--wrong)] hover:border-[var(--wrong)]"

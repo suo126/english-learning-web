@@ -235,6 +235,36 @@ export async function mergeGuestIntoAccount(
       args: [guestId, guestId],
     },
     {
+      sql: `INSERT INTO user_paper_state (
+        user_id, paper_id, highlights_json, notes_json, updated_at
+      )
+      SELECT
+        ?, paper_id, highlights_json, notes_json, ?
+      FROM user_paper_state
+      WHERE user_id = ?
+        AND (SELECT merged_into FROM users WHERE id = ?) IS NULL
+        AND true
+      ON CONFLICT(user_id, paper_id) DO UPDATE SET
+        highlights_json = CASE
+          WHEN user_paper_state.highlights_json = '{}' OR TRIM(user_paper_state.highlights_json) = ''
+            THEN excluded.highlights_json
+          ELSE user_paper_state.highlights_json
+        END,
+        notes_json = CASE
+          WHEN user_paper_state.notes_json = '{}' OR TRIM(user_paper_state.notes_json) = ''
+            THEN excluded.notes_json
+          ELSE user_paper_state.notes_json
+        END,
+        updated_at = excluded.updated_at`,
+      args: [accountId, now, guestId, guestId],
+    },
+    {
+      sql: `DELETE FROM user_paper_state
+      WHERE user_id = ?
+        AND (SELECT merged_into FROM users WHERE id = ?) IS NULL`,
+      args: [guestId, guestId],
+    },
+    {
       sql: `UPDATE users
       SET target_exam_date = COALESCE(
         target_exam_date,

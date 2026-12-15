@@ -146,6 +146,15 @@ const INIT_STATEMENTS = [
   );`,
   `CREATE UNIQUE INDEX IF NOT EXISTS subjective_user_paper_kind_hash_idx ON subjective_grades(user_id, paper_id, kind, text_hash);`,
   `CREATE INDEX IF NOT EXISTS subjective_user_paper_kind_time_idx ON subjective_grades(user_id, paper_id, kind, updated_at);`,
+  `CREATE TABLE IF NOT EXISTS user_paper_state (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL DEFAULT 'legacy' REFERENCES users(id) ON DELETE CASCADE,
+    paper_id TEXT NOT NULL,
+    highlights_json TEXT NOT NULL DEFAULT '{}',
+    notes_json TEXT NOT NULL DEFAULT '{}',
+    updated_at TEXT NOT NULL
+  );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS user_paper_state_user_paper_idx ON user_paper_state(user_id, paper_id);`,
 ];
 
 async function getTableColumns(

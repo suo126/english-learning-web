@@ -19,6 +19,7 @@ const PatchWrongSchema = z
     note: z.string().optional(),
     status: z.enum(["unresolved", "resolved"]).optional(),
     errorTags: z.array(z.string()).optional(),
+    reviewOutcome: z.enum(["correct", "wrong"]).optional(),
   })
   .refine(
     (data) =>
@@ -71,15 +72,8 @@ export async function PATCH(req: Request) {
   }
 
   const db = await ensureDbReady();
-  const updates: Partial<typeof wrongQuestions.$inferInsert> = {
-    updatedAt: new Date().toISOString(),
-  };
-  if (parsed.data.note !== undefined) updates.note = parsed.data.note;
-  if (parsed.data.status !== undefined) updates.status = parsed.data.status;
-  if (parsed.data.errorTags !== undefined) {
-    updates.errorTags = serializeErrorTags(parsed.data.errorTags);
-  }
-
+  const nowDate = new Date();
+  const nowIso = nowDate.toISOString();
   const whereCondition =
     typeof parsed.data.id === "number"
       ? and(
@@ -91,6 +85,53 @@ export async function PATCH(req: Request) {
           eq(wrongQuestions.paperId, parsed.data.paperId as string),
           eq(wrongQuestions.questionId, parsed.data.questionId as string)
         );
+
+  const updates: Partial<typeof wrongQuestions.$inferInsert> = {
+    updatedAt: nowIso,
+  };
+  if (parsed.data.note !== undefined) updates.note = parsed.data.note;
+  if (parsed.data.status !== undefined) updates.status = parsed.data.status;
+  if (parsed.data.errorTags !== undefined) {
+    updates.errorTags = serializeErrorTags(parsed.data.errorTags);
+  }
+
+  // P1-3: SRS scheduling for cross-paper wrong question review sessions
+  if (parsed.data.reviewOutcome) {
+    const existingRows = await db
+      .select()
+      .from(wrongQuestions)
+      .where(whereCondition)
+      .limit(1);
+    const existing = existingRows[0];
+    if (!existing) {
+      return applySessionCookies(
+        NextResponse.json({ error: "Wrong question not found" }, { status: 404 }),
+        identity
+      );
+    }
+    updates.lastAnsweredAt = nowIso;
+    if (parsed.data.reviewOutcome === "correct") {
+      const nextStreak = existing.correctStreak + 1;
+      updates.correctStreak = nextStreak;
+      if (nextStreak >= 2) {
+        updates.status = "resolved";
+        updates.nextReviewAt = null;
+      } else {
+        updates.status = "unresolved";
+        // First correct recall -> revisit in 3 days to confirm mastery
+        updates.nextReviewAt = new Date(
+          nowDate.getTime() + 3 * 24 * 60 * 60 * 1000
+        ).toISOString();
+      }
+    } else {
+      updates.wrongCount = existing.wrongCount + 1;
+      updates.correctStreak = 0;
+      updates.status = "unresolved";
+      updates.nextReviewAt = new Date(
+        nowDate.getTime() + 24 * 60 * 60 * 1000
+      ).toISOString();
+    }
+  }
 
   await db.update(wrongQuestions).set(updates).where(whereCondition);
 

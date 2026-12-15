@@ -58,6 +58,10 @@ import type { SubjectiveGradeReport } from "@/lib/scoring/subjective";
 import { ListeningPlayer } from "./ListeningPlayer";
 import { DrillBanner } from "./DrillBanner";
 import {
+  buildOfficialMockStages,
+  TimedMockExamBar,
+} from "./TimedMockExamBar";
+import {
   PaperDirectoryDrawer,
   type DirectoryGroup,
 } from "./PaperDirectoryDrawer";
@@ -1711,6 +1715,18 @@ export function PracticeWorkspace({
   };
 
   const switchPart = (part: ActivePartKey) => {
+    if (
+      stagedMockActive &&
+      studyMode === "exam" &&
+      !reviewMode &&
+      activeMockStage &&
+      !activeMockStage.allowedParts.includes(part)
+    ) {
+      showToast(
+        `当前处于「${activeMockStage.label}」限时阶段，完成本阶段或点击「进入下一阶段」后解锁其他模块。`
+      );
+      return;
+    }
     let nextUnitId = "";
     if (part === "reading") {
       nextUnitId = paper.parts.reading?.units[0]?.id ?? "";
@@ -2684,6 +2700,116 @@ export function PracticeWorkspace({
     translationText,
   ]);
 
+  const [vocabStatusMap, setVocabStatusMap] = useState<
+    Map<string, "learning" | "mastered">
+  >(() => new Map());
+
+  useEffect(() => {
+    let alive = true;
+    const loadVocab = () => {
+      fetch("/api/review/vocab", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then(
+          (
+            data: {
+              items?: Array<{ word: string; mastered: number }>;
+            } | null
+          ) => {
+            if (!alive || !Array.isArray(data?.items)) return;
+            const next = new Map<string, "learning" | "mastered">();
+            for (const row of data.items) {
+              const key = row.word.trim().toLowerCase();
+              if (key) next.set(key, row.mastered === 1 ? "mastered" : "learning");
+            }
+            setVocabStatusMap(next);
+          }
+        )
+        .catch(() => {});
+    };
+
+    loadVocab();
+    const onVocabChanged = (e: Event) => {
+      const detail = (e as CustomEvent<{ word?: string; status?: "learning" | "mastered" }>).detail;
+      if (detail?.word && detail?.status) {
+        setVocabStatusMap((prev) => {
+          const next = new Map(prev);
+          next.set(detail.word!.toLowerCase(), detail.status!);
+          return next;
+        });
+      } else {
+        loadVocab();
+      }
+    };
+    window.addEventListener("cet4-vocab-changed", onVocabChanged);
+    return () => {
+      alive = false;
+      window.removeEventListener("cet4-vocab-changed", onVocabChanged);
+    };
+  }, []);
+
+  // P1-3: Cloud sync for reading highlights (hydrate from Turso + debounced PATCH)
+  const cloudHighlightsHydratedRef = useRef(false);
+  const cloudHighlightsTimerRef = useRef<number | null>(null);
+  const lastSyncedHighlightsJsonRef = useRef<string>("{}");
+
+  useEffect(() => {
+    let alive = true;
+    cloudHighlightsHydratedRef.current = false;
+    fetch(`/api/me/paper-state?paperId=${encodeURIComponent(paper.id)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { highlights?: Record<string, string[]> } | null) => {
+        if (!alive) return;
+        const cloud = data?.highlights ?? {};
+        if (Object.keys(cloud).length > 0) {
+          setReadingHighlights((prev) => {
+            const merged: Record<string, string[]> = { ...cloud };
+            for (const [uId, keys] of Object.entries(prev)) {
+              merged[uId] = Array.from(new Set([...(merged[uId] ?? []), ...keys]));
+            }
+            lastSyncedHighlightsJsonRef.current = JSON.stringify(merged);
+            return merged;
+          });
+        } else {
+          lastSyncedHighlightsJsonRef.current = "{}";
+        }
+        cloudHighlightsHydratedRef.current = true;
+      })
+      .catch(() => {
+        cloudHighlightsHydratedRef.current = true;
+      });
+    return () => {
+      alive = false;
+    };
+  }, [paper.id]);
+
+  useEffect(() => {
+    if (!cloudHighlightsHydratedRef.current) return;
+    const serialized = JSON.stringify(readingHighlights);
+    if (serialized === lastSyncedHighlightsJsonRef.current) return;
+    if (cloudHighlightsTimerRef.current !== null) {
+      window.clearTimeout(cloudHighlightsTimerRef.current);
+    }
+    cloudHighlightsTimerRef.current = window.setTimeout(() => {
+      cloudHighlightsTimerRef.current = null;
+      lastSyncedHighlightsJsonRef.current = serialized;
+      fetch("/api/me/paper-state", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paperId: paper.id,
+          highlights: readingHighlights,
+        }),
+      }).catch(() => {});
+    }, 800);
+    return () => {
+      if (cloudHighlightsTimerRef.current !== null) {
+        window.clearTimeout(cloudHighlightsTimerRef.current);
+      }
+    };
+  }, [paper.id, readingHighlights]);
+
   const handleSubjectiveGraded = useCallback(
     (kind: "writing" | "translation", graded: SubjectiveGradeReport) => {
       setScoreReport((prev) => {
@@ -2723,6 +2849,74 @@ export function PracticeWorkspace({
     },
     []
   );
+
+  // P1-4: 1:1 Official CET-4 3-stage timed mock flow (Writing -> Listening -> Reading+Translation)
+  const [stagedMockActive, setStagedMockActive] = useState(false);
+  const [stagedMockIndex, setStagedMockIndex] = useState(0);
+  const officialMockStages = useMemo(
+    () =>
+      buildOfficialMockStages({
+        writing: Boolean(paper.parts.writing),
+        listening: hasPlayableListeningAudio && !skippedParts.includes("listening"),
+        reading: Boolean(paper.parts.reading),
+        translation: Boolean(paper.parts.translation),
+      }),
+    [paper, hasPlayableListeningAudio, skippedParts]
+  );
+  const activeMockStage = stagedMockActive
+    ? officialMockStages[stagedMockIndex] ?? null
+    : null;
+
+  const navigateToPartDirect = (part: ActivePartKey) => {
+    let nextUnitId = "";
+    if (part === "reading") {
+      nextUnitId = paper.parts.reading?.units[0]?.id ?? "";
+    } else if (part === "listening") {
+      nextUnitId = paper.parts.listening?.units[0]?.id ?? "";
+    } else if (part === "writing") {
+      nextUnitId = paper.parts.writing?.id ?? "part1-writing";
+    } else if (part === "translation") {
+      nextUnitId = paper.parts.translation?.id ?? "part4-translation";
+    }
+    if (nextUnitId) {
+      performSwitchUnitOrPart(part, nextUnitId);
+    }
+  };
+
+  const handleStartOfficialStagedMock = () => {
+    if (officialMockStages.length === 0) {
+      setExamIntroDismissed(true);
+      return;
+    }
+    setExamIntroDismissed(true);
+    setStagedMockActive(true);
+    setStagedMockIndex(0);
+    navigateToPartDirect(officialMockStages[0].defaultPart);
+    showToast(`已开启 1:1 分阶段官方模考：当前阶段「${officialMockStages[0].label}」`);
+  };
+
+  const handleAdvanceMockStage = (nextIdx: number) => {
+    const nextStage = officialMockStages[nextIdx];
+    if (!nextStage) {
+      setStagedMockActive(false);
+      openSubmitSheet("full");
+      return;
+    }
+    setStagedMockIndex(nextIdx);
+    navigateToPartDirect(nextStage.defaultPart);
+    showToast(`已进入下一阶段：${nextStage.label}`);
+  };
+
+  const handleFinishStagedMock = () => {
+    setStagedMockActive(false);
+    openSubmitSheet("full");
+  };
+
+  useEffect(() => {
+    if (studyMode !== "exam" || reviewMode) {
+      setStagedMockActive(false);
+    }
+  }, [studyMode, reviewMode]);
 
   const handleConfirmExamSkipDialog = () => {
     const dialog = examSkipDialog;
@@ -3210,8 +3404,19 @@ export function PracticeWorkspace({
               className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white transition hover:brightness-95"
             >
               <Play className="h-3.5 w-3.5" />
-              开始答题
+              自由顺序开考
             </button>
+            {officialMockStages.length >= 2 && (
+              <button
+                type="button"
+                onClick={handleStartOfficialStagedMock}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
+                title="严格按四级考场顺序分阶段倒计时：写作 30m → 听力 25m → 阅读+翻译 70m"
+              >
+                <Clock className="h-3.5 w-3.5" />
+                1:1 分阶段官方模考
+              </button>
+            )}
             <button
               type="button"
               onClick={() => handleModeChange("study")}
@@ -3222,6 +3427,24 @@ export function PracticeWorkspace({
           </div>
         </div>
       )}
+
+      {/* P1-4: Active 1:1 Official CET-4 Staged Mock Progress Bar */}
+      {stagedMockActive &&
+        studyMode === "exam" &&
+        !reviewMode &&
+        officialMockStages.length > 0 && (
+          <TimedMockExamBar
+            stages={officialMockStages}
+            stageIndex={stagedMockIndex}
+            paused={timerPaused}
+            onAdvanceStage={handleAdvanceMockStage}
+            onFinishAllStages={handleFinishStagedMock}
+            onExit={() => {
+              setStagedMockActive(false);
+              showToast("已退出分阶段限制，可自由切换模块继续作答。");
+            }}
+          />
+        )}
 
       {/* Score Banner after submission (#35 honest score reporting) */}
       {scoreReport && (
@@ -3461,6 +3684,7 @@ export function PracticeWorkspace({
             (w) => w.unitId === activeReadingUnit.id
           )}
           readingHighlights={readingHighlights}
+          vocabStatusMap={vocabStatusMap}
           onSelectAnswer={
             studyMode === "wrong"
               ? handleSelectWrongAnswer

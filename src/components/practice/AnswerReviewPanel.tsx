@@ -124,6 +124,39 @@ export function AnswerReviewPanel({
   onHighlightEvidenceRef.current = onHighlightEvidence;
   const onResultLoadedRef = useRef(onResultLoaded);
   onResultLoadedRef.current = onResultLoaded;
+  const cloudNoteTimerRef = useRef<number | null>(null);
+
+  const scheduleCloudNoteSync = useCallback(
+    (nextTags: string[], nextNote: string) => {
+      if (cloudNoteTimerRef.current !== null) {
+        window.clearTimeout(cloudNoteTimerRef.current);
+      }
+      cloudNoteTimerRef.current = window.setTimeout(() => {
+        cloudNoteTimerRef.current = null;
+        fetch("/api/me/paper-state", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paperId,
+            questionNote: {
+              questionId,
+              tags: nextTags,
+              note: nextNote,
+            },
+          }),
+        }).catch(() => {});
+      }, 600);
+    },
+    [paperId, questionId]
+  );
+
+  useEffect(() => {
+    return () => {
+      if (cloudNoteTimerRef.current !== null) {
+        window.clearTimeout(cloudNoteTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -136,7 +169,39 @@ export function AnswerReviewPanel({
     const stored = readStoredNote(noteKey);
     setErrorTags(stored.tags);
     setNoteText(stored.note);
-  }, [noteKey]);
+
+    let alive = true;
+    fetch(`/api/me/paper-state?paperId=${encodeURIComponent(paperId)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            notes?: Record<string, StoredQuestionNote>;
+          } | null
+        ) => {
+          if (!alive || !data?.notes) return;
+          const cloudNote = data.notes[questionId];
+          if (!cloudNote) return;
+          const cloudTime = Date.parse(cloudNote.updatedAt || "");
+          const localTime = Date.parse(stored.updatedAt || "");
+          if (
+            !stored.updatedAt ||
+            (!Number.isNaN(cloudTime) &&
+              (Number.isNaN(localTime) || cloudTime > localTime))
+          ) {
+            setErrorTags(cloudNote.tags ?? []);
+            setNoteText(cloudNote.note ?? "");
+            writeStoredNote(noteKey, cloudNote);
+          }
+        }
+      )
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [noteKey, paperId, questionId]);
 
   useEffect(() => {
     const cached = answerCheckCache.get(cacheKey);
@@ -202,19 +267,21 @@ export function AnswerReviewPanel({
       setErrorTags((prev) => {
         const next = prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag];
         writeStoredNote(noteKey, { tags: next, note: noteText, updatedAt: new Date().toISOString() });
+        scheduleCloudNoteSync(next, noteText);
         return next;
       });
       onToggleWrongErrorTag?.(questionId, tag);
     },
-    [noteKey, noteText, onToggleWrongErrorTag, questionId]
+    [noteKey, noteText, onToggleWrongErrorTag, questionId, scheduleCloudNoteSync]
   );
 
   const handleNoteChange = useCallback(
     (nextNote: string) => {
       setNoteText(nextNote);
       writeStoredNote(noteKey, { tags: errorTags, note: nextNote, updatedAt: new Date().toISOString() });
+      scheduleCloudNoteSync(errorTags, nextNote);
     },
-    [errorTags, noteKey]
+    [errorTags, noteKey, scheduleCloudNoteSync]
   );
 
   const sortedOptionNotes = useMemo(() => {

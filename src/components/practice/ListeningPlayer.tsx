@@ -10,6 +10,7 @@ import {
   EyeOff,
   Flag,
   Headphones,
+  Keyboard,
   Languages,
   Lock,
   LogOut,
@@ -35,6 +36,7 @@ import type {
   Sentence,
 } from "@/lib/schema/paper";
 import { AnswerReviewPanel } from "./AnswerReviewPanel";
+import { ListeningDictationSentence } from "./ListeningDictationSentence";
 import { TokenizedText } from "./TokenizedText";
 
 interface ListeningPlayerProps {
@@ -140,7 +142,7 @@ interface ActiveReplayRange {
   sentenceIds: string[];
 }
 
-const SPEEDS = [0.75, 1.0, 1.25, 1.5];
+const SPEEDS = [0.75, 0.85, 1.0, 1.15, 1.25, 1.5];
 
 function formatSec(sec: number): string {
   const safe = Math.max(0, Math.floor(sec));
@@ -400,6 +402,16 @@ export function ListeningPlayer({
   );
   const [peekedIds, setPeekedIds] = useState<Record<string, boolean>>({});
   const [showZh, setShowZh] = useState(false);
+
+  // P1-1: Intensive Listening Dictation mode + keyboard shortcuts hint
+  const [dictationMode, setDictationMode] = useState(false);
+  const [dictationHint, setDictationHint] = useState(true);
+  const [dictationAutoLoop, setDictationAutoLoop] = useState(true);
+  const [dictationResetSeed, setDictationResetSeed] = useState(0);
+  const [dictationSolvedMap, setDictationSolvedMap] = useState<
+    Record<string, boolean>
+  >({});
+  const [showShortcutsHint, setShowShortcutsHint] = useState(false);
 
   // Sentence-loop & 3-level replay range state
   const [loopSentenceId, setLoopSentenceId] = useState<string | null>(null);
@@ -1129,6 +1141,178 @@ export function ListeningPlayer({
     ? Math.max(0, Math.min(100, (displayedRelativeSec / unitDurationSec) * 100))
     : 0;
 
+  // Reset dictation progress when switching listening units
+  useEffect(() => {
+    setDictationSolvedMap({});
+    setDictationResetSeed((s) => s + 1);
+  }, [unit.id]);
+
+  const handleDictationSentenceStatus = useCallback(
+    (sentenceId: string, solved: boolean) => {
+      setDictationSolvedMap((prev) =>
+        prev[sentenceId] === solved ? prev : { ...prev, [sentenceId]: solved }
+      );
+    },
+    []
+  );
+
+  const dictationSolvedCount = useMemo(
+    () => Object.values(dictationSolvedMap).filter(Boolean).length,
+    [dictationSolvedMap]
+  );
+
+  // P1-1: Desktop intensive-listening keyboard shortcuts (disabled in strict exam or while typing)
+  const shortcutHandlersRef = useRef({
+    togglePlay,
+    nudgeSec,
+    playSentence,
+    activeSentenceId,
+    loopSentenceId,
+    speed,
+    allSentences,
+    hasSentenceTimestamps,
+  });
+  shortcutHandlersRef.current = {
+    togglePlay,
+    nudgeSec,
+    playSentence,
+    activeSentenceId,
+    loopSentenceId,
+    speed,
+    allSentences,
+    hasSentenceTimestamps,
+  };
+
+  useEffect(() => {
+    if (!hasAudio || isExamMode || isExamLocked) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey) return;
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      const h = shortcutHandlersRef.current;
+
+      // Allow Alt+R even while typing in a dictation blank to replay current sentence
+      if (e.altKey && (e.key === "r" || e.key === "R")) {
+        e.preventDefault();
+        const cur =
+          h.allSentences.find((s) => s.id === h.activeSentenceId) ??
+          h.allSentences[0];
+        if (cur && cur.startMs !== undefined) {
+          h.playSentence(cur, h.loopSentenceId === cur.id);
+        }
+        return;
+      }
+
+      if (isTyping || e.altKey) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        h.togglePlay();
+        return;
+      }
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        const dir = e.key === "ArrowLeft" ? -1 : 1;
+        if (h.hasSentenceTimestamps) {
+          const timed = h.allSentences.filter((s) => s.startMs !== undefined);
+          if (timed.length > 0) {
+            const curIdx = timed.findIndex((s) => s.id === h.activeSentenceId);
+            const nextIdx =
+              curIdx < 0
+                ? 0
+                : Math.max(0, Math.min(timed.length - 1, curIdx + dir));
+            h.playSentence(timed[nextIdx], false);
+            return;
+          }
+        }
+        h.nudgeSec(dir * 5);
+        return;
+      }
+
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        const cur =
+          h.allSentences.find((s) => s.id === h.activeSentenceId) ??
+          h.allSentences[0];
+        if (cur && cur.startMs !== undefined) {
+          h.playSentence(cur, h.loopSentenceId === cur.id);
+        } else {
+          h.nudgeSec(-3);
+        }
+        return;
+      }
+
+      if (e.key === "l" || e.key === "L") {
+        e.preventDefault();
+        if (!h.hasSentenceTimestamps) return;
+        const cur =
+          h.allSentences.find((s) => s.id === h.activeSentenceId) ??
+          h.allSentences[0];
+        if (!cur || cur.startMs === undefined) return;
+        if (h.loopSentenceId === cur.id) {
+          setLoopSentenceId(null);
+        } else {
+          h.playSentence(cur, true);
+        }
+        return;
+      }
+
+      if (e.key === "[" || e.key === "]") {
+        e.preventDefault();
+        const curIdx = SPEEDS.indexOf(h.speed);
+        const safeIdx = curIdx >= 0 ? curIdx : SPEEDS.indexOf(1.0);
+        const nextIdx = Math.max(
+          0,
+          Math.min(SPEEDS.length - 1, safeIdx + (e.key === "]" ? 1 : -1))
+        );
+        setSpeed(SPEEDS[nextIdx]);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [hasAudio, isExamMode, isExamLocked]);
+
+  const activeListeningStep: "blind" | "dictation" | "en" | "bilingual" =
+    blindMask
+      ? "blind"
+      : dictationMode
+        ? "dictation"
+        : showZh && hasAnyZh
+          ? "bilingual"
+          : "en";
+
+  const applyListeningStep = (
+    step: "blind" | "dictation" | "en" | "bilingual"
+  ) => {
+    if (step === "blind") {
+      setBlindMask(true);
+      setDictationMode(false);
+      setShowZh(false);
+      setPeekedIds({});
+    } else if (step === "dictation") {
+      setBlindMask(false);
+      setDictationMode(true);
+      setShowZh(false);
+      setPeekedIds({});
+    } else if (step === "en") {
+      setBlindMask(false);
+      setDictationMode(false);
+      setShowZh(false);
+    } else {
+      setBlindMask(false);
+      setDictationMode(false);
+      setShowZh(true);
+    }
+  };
+
   return (
     <div className="space-y-4">
       {/* Hidden native audio element — mounted only when audioUrl is playable */}
@@ -1341,45 +1525,80 @@ export function ListeningPlayer({
                   </div>
                 )}
 
-                {hasAudio && !hideScriptCompletely && !isReadingOnly && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setBlindMask((v) => !v);
-                      setPeekedIds({});
-                    }}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                      blindMask
-                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                        : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                    }`}
+                {!hideScriptCompletely && (
+                  <div
+                    className="flex items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] p-0.5 text-xs"
+                    role="group"
+                    aria-label="四步精听切换"
                   >
-                    {blindMask ? (
-                      <>
-                        <EyeOff className="h-3.5 w-3.5" />
-                        <span>盲听遮盖中</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>显示原文</span>
-                      </>
+                    {hasAudio && !isReadingOnly && (
+                      <button
+                        type="button"
+                        onClick={() => applyListeningStep("blind")}
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                          activeListeningStep === "blind"
+                            ? "bg-[var(--accent)] text-white"
+                            : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        <EyeOff className="h-3 w-3" />
+                        <span>盲听</span>
+                      </button>
                     )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => applyListeningStep("dictation")}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                        activeListeningStep === "dictation"
+                          ? "bg-[var(--accent)] text-white"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      <Keyboard className="h-3 w-3" />
+                      <span>挖空听写</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyListeningStep("en")}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                        activeListeningStep === "en"
+                          ? "bg-[var(--accent)] text-white"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      <Eye className="h-3 w-3" />
+                      <span>英文</span>
+                    </button>
+                    {allowShowZh && hasAnyZh && (
+                      <button
+                        type="button"
+                        onClick={() => applyListeningStep("bilingual")}
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                          activeListeningStep === "bilingual"
+                            ? "bg-[var(--accent)] text-white"
+                            : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        <Languages className="h-3 w-3" />
+                        <span>双语</span>
+                      </button>
+                    )}
+                  </div>
                 )}
 
-                {allowShowZh && hasAnyZh && (
+                {hasAudio && (
                   <button
                     type="button"
-                    onClick={() => setShowZh((v) => !v)}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                      showZh
+                    onClick={() => setShowShortcutsHint((v) => !v)}
+                    className={`hidden items-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium transition sm:inline-flex ${
+                      showShortcutsHint
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                         : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                     }`}
+                    title="查看桌面端精听快捷键"
                   >
-                    <Languages className="h-3.5 w-3.5" />
-                    <span>{showZh ? "隐藏译文" : "双语对照"}</span>
+                    <Keyboard className="h-3.5 w-3.5" />
+                    <span>快捷键</span>
                   </button>
                 )}
               </>
@@ -1607,6 +1826,49 @@ export function ListeningPlayer({
             )}
 
             {/* Exam Mode Guidance Banner */}
+            {showShortcutsHint && !isExamMode && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-[11px] text-[var(--ink-muted)]">
+                <span>
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    Space
+                  </kbd>{" "}
+                  播放/暂停
+                </span>
+                <span>
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    ←
+                  </kbd>{" "}
+                  /{" "}
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    →
+                  </kbd>{" "}
+                  {hasSentenceTimestamps ? "上一句/下一句" : "快退/快进 5 秒"}
+                </span>
+                <span>
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    R
+                  </kbd>{" "}
+                  重听当前句（输入中按 Alt+R）
+                </span>
+                <span>
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    L
+                  </kbd>{" "}
+                  单句循环开关
+                </span>
+                <span>
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    [
+                  </kbd>{" "}
+                  /{" "}
+                  <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)] ring-1 ring-[var(--paper-border)]">
+                    ]
+                  </kbd>{" "}
+                  调节倍速
+                </span>
+              </div>
+            )}
+
             {isExamMode && (
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-1.5 text-[11px] text-amber-950">
                 <span>
@@ -1774,14 +2036,52 @@ export function ListeningPlayer({
             </div>
           ) : (
             <div className="space-y-2.5">
-              <div className="mb-2 flex items-center justify-between text-xs text-[var(--ink-muted)]">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
                 <span>
-                  {blindMask
-                    ? "盲听模式：点击任意被遮盖的句子可单独偷看"
-                    : hasSentenceTimestamps
-                      ? "点击句子左侧播放键跳转，点击循环图标单句精听，点单词查释义"
-                      : "点单词可查释义并加入生词本"}
+                  {dictationMode
+                    ? `逐句关键词听写模式：已攻克 ${dictationSolvedCount} / ${allSentences.length} 句（点输入框自动播放该句，Alt+R 重听）`
+                    : blindMask
+                      ? "盲听模式：点击任意被遮盖的句子可单独偷看"
+                      : hasSentenceTimestamps
+                        ? "点击句子左侧播放键跳转，点击循环图标单句精听，点单词查释义"
+                        : "点单词可查释义并加入生词本"}
                 </span>
+                {dictationMode && (
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <label className="inline-flex cursor-pointer items-center gap-1 text-[var(--ink)]">
+                      <input
+                        type="checkbox"
+                        checked={dictationHint}
+                        onChange={(e) => setDictationHint(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-[var(--accent)]"
+                      />
+                      <span>首字母提示</span>
+                    </label>
+                    {hasSentenceTimestamps && (
+                      <label className="inline-flex cursor-pointer items-center gap-1 text-[var(--ink)]">
+                        <input
+                          type="checkbox"
+                          checked={dictationAutoLoop}
+                          onChange={(e) =>
+                            setDictationAutoLoop(e.target.checked)
+                          }
+                          className="h-3.5 w-3.5 accent-[var(--accent)]"
+                        />
+                        <span>点空自动循环本句</span>
+                      </label>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDictationSolvedMap({});
+                        setDictationResetSeed((s) => s + 1);
+                      }}
+                      className="rounded-md border border-[var(--paper-border)] bg-white px-2 py-0.5 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    >
+                      重置听写
+                    </button>
+                  </div>
+                )}
               </div>
 
               {allSentences.map((sentence, idx) => {
@@ -1862,6 +2162,25 @@ export function ListeningPlayer({
                             </span>
                             <Eye className="h-3.5 w-3.5" />
                           </button>
+                        ) : dictationMode ? (
+                          <ListeningDictationSentence
+                            sentenceId={sentence.id}
+                            speaker={sentence.speaker}
+                            text={sentence.en}
+                            resetSeed={dictationResetSeed}
+                            showFirstLetterHint={dictationHint}
+                            allowWordLookup={allowWordLookup}
+                            onWordClick={onWordClick}
+                            onFocusSentence={() => {
+                              if (
+                                hasSentenceTimestamps &&
+                                sentence.startMs !== undefined
+                              ) {
+                                playSentence(sentence, dictationAutoLoop);
+                              }
+                            }}
+                            onStatusChange={handleDictationSentenceStatus}
+                          />
                         ) : (
                           <>
                             <p className="font-reading text-[15px] leading-relaxed text-[var(--ink)]">

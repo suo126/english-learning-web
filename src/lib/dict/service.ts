@@ -182,10 +182,22 @@ export function normalizeWord(raw: string): string {
     .slice(0, 128)
     .replace(/[’‘`´]/g, "'")
     .replace(/[‐‑‒–—−]/g, "-")
+    .replace(/\s+/g, " ")
     .trim()
     .toLowerCase()
     .replace(/^[^a-z]+/, "")
     .replace(/[^a-z]+$/, "");
+}
+
+const PHRASE_RE = /^[a-z][a-z'-]*(?: [a-z][a-z'-]*){1,3}$/;
+
+export function isLookupPhrase(normalized: string): boolean {
+  return (
+    normalized.includes(" ") &&
+    normalized.length >= 4 &&
+    normalized.length <= 48 &&
+    PHRASE_RE.test(normalized)
+  );
 }
 
 /**
@@ -542,9 +554,93 @@ export async function lookupWord(
   const candidates = wordCandidates(word);
 
   if (candidates.length === 0) {
-    // Multi-word phrases, single letters, and non-English tokens have no
-    // dictionary candidate. Return an honest miss instead of querying with an
-    // empty candidate list; the original case is still preserved for display.
+    // Support 2–4 word English phrases (e.g. "account for", "take advantage of")
+    // via dict_cache -> Youdao -> MyMemory.
+    if (isLookupPhrase(word)) {
+      let phraseDb: Awaited<ReturnType<typeof ensureDbReady>> | null = null;
+      try {
+        phraseDb = await ensureDbReady();
+      } catch {
+        phraseDb = null;
+      }
+
+      if (phraseDb) {
+        try {
+          const cached = await phraseDb
+            .select()
+            .from(dictCache)
+            .where(inArray(dictCache.word, [word]))
+            .limit(1);
+          if (cached[0] && HAS_CJK.test(cached[0].zhSummary)) {
+            return resultFromCache(cached[0], word, originalWord, properNoun);
+          }
+        } catch {
+          // ignore cache read error
+        }
+      }
+
+      const youdao = await fetchYoudaoGloss(word);
+      let phraseZh = youdao.text;
+      let phraseSource = phraseZh ? "youdao" : "";
+      let phraseUnavailable = youdao.unavailable;
+
+      if (!phraseZh) {
+        const mm = await fetchMyMemoryGloss(word);
+        if (mm.text) {
+          phraseZh = mm.text;
+          phraseSource = "mymemory-phrase";
+        } else if (mm.unavailable) {
+          phraseUnavailable = true;
+        }
+      }
+
+      const phraseStatus: DictLookupStatus = phraseZh
+        ? "ok"
+        : phraseUnavailable
+          ? "upstream-error"
+          : "not-found";
+
+      if (phraseStatus === "ok" && phraseDb) {
+        try {
+          await phraseDb
+            .insert(dictCache)
+            .values({
+              word,
+              phonetic: "",
+              audioUrl: "",
+              zhSummary: phraseZh,
+              meaningsJson: "[]",
+              source: phraseSource,
+              fetchedAt: new Date().toISOString(),
+            })
+            .onConflictDoUpdate({
+              target: dictCache.word,
+              set: {
+                zhSummary: phraseZh,
+                source: phraseSource,
+                fetchedAt: new Date().toISOString(),
+              },
+            });
+        } catch {
+          // ignore cache write error
+        }
+      }
+
+      return {
+        word,
+        originalWord,
+        ...(properNoun ? { properNoun: true } : {}),
+        phonetic: "",
+        audioUrl: "",
+        zhSummary: phraseZh,
+        meanings: [],
+        source: phraseSource || "offline-miss",
+        fromCache: false,
+        status: phraseStatus,
+      };
+    }
+
+    // Single letters and non-English tokens have no dictionary candidate.
     return {
       word,
       originalWord,
