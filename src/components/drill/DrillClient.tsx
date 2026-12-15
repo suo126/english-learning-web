@@ -85,6 +85,9 @@ export function DrillClient({ papers }: DrillClientProps) {
   const [selectedTopic, setSelectedTopic] = useState<DrillTopicId>(() =>
     isValidDrillTopicId(topicParam) ? topicParam : "careful_reading"
   );
+  const [selectedExamType, setSelectedExamType] = useState<
+    "all" | "cet4" | "cet6"
+  >("all");
   const [selectedYear, setSelectedYear] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<
     "unpracticed_first" | "all" | "with_wrongs"
@@ -149,10 +152,26 @@ export function DrillClient({ papers }: DrillClientProps) {
     };
   }, [loadPersonalData]);
 
+  const availableExamTypes = useMemo(() => {
+    const set = new Set<"cet4" | "cet6">();
+    for (const p of papers) {
+      if (p.id !== "sample-cet4") set.add(p.examType);
+    }
+    return Array.from(set);
+  }, [papers]);
+
+  const scopedPapers = useMemo(
+    () =>
+      selectedExamType === "all"
+        ? papers
+        : papers.filter((p) => p.examType === selectedExamType),
+    [papers, selectedExamType]
+  );
+
   // Flatten all published units across all papers (excluding sample-cet4 by default unless only paper)
   const allUnits = useMemo<IndexedDrillUnit[]>(() => {
     const list: IndexedDrillUnit[] = [];
-    for (const paper of papers) {
+    for (const paper of scopedPapers) {
       const units = paper.unitsSummary ?? [];
       const dynamicHasAudio = progressByPaper[paper.id]?.hasAudio;
       const paperHasAudio =
@@ -177,7 +196,7 @@ export function DrillClient({ papers }: DrillClientProps) {
       }
     }
     return list;
-  }, [papers, progressByPaper]);
+  }, [scopedPapers, progressByPaper]);
 
   const countsByTopic = useMemo(() => {
     const map: Record<DrillTopicId, { total: number; playable: number }> = {
@@ -296,6 +315,38 @@ export function DrillClient({ papers }: DrillClientProps) {
 
   return (
     <div className="space-y-6">
+      {/* Adaptive CET-4 / CET-6 Level Switcher (activates automatically when CET-6 papers exist) */}
+      {availableExamTypes.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-3 text-xs shadow-xs">
+          <span className="font-semibold text-[var(--ink-muted)]">
+            题库级别：
+          </span>
+          {(
+            [
+              { id: "all", label: "全部（四六级）" },
+              { id: "cet4", label: "大学英语四级 CET-4" },
+              { id: "cet6", label: "大学英语六级 CET-6" },
+            ] as const
+          ).map((lvl) => (
+            <button
+              key={lvl.id}
+              type="button"
+              onClick={() => {
+                setSelectedExamType(lvl.id);
+                setSelectedYear("all");
+              }}
+              className={`rounded-lg border px-3 py-1 font-semibold transition ${
+                selectedExamType === lvl.id
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              {lvl.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Topic Selector Grid grouped by Reading / Listening / Subjective */}
       <div className="space-y-5">
         {GROUP_META.map((group) => {

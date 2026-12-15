@@ -20,6 +20,7 @@ import {
   Pause,
   PenTool,
   Play,
+  Printer,
   Radio,
   RotateCcw,
   Send,
@@ -3270,8 +3271,18 @@ export function PracticeWorkspace({
 
           <button
             type="button"
+            onClick={() => window.print()}
+            className="no-print inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--accent)]/50 hover:text-[var(--ink)]"
+            title="以 A4 清爽排版打印本篇或另存为 PDF"
+          >
+            <Printer className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">打印/PDF</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            className="no-print inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
             title="清空本次草稿重做"
           >
             <RotateCcw className="h-3.5 w-3.5" />

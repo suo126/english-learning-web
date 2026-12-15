@@ -11,6 +11,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { StudyStatsSummary } from "@/lib/scoring/stats";
+import { StudyShareCardButton } from "./StudyShareCardButton";
 
 interface StatsDashboardProps {
   stats: StudyStatsSummary;
@@ -124,13 +125,16 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
             )}
           </p>
         </div>
-        <Link
-          href={stats.recommendedPracticeHref}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
-        >
-          <span>{stats.recommendedPracticeLabel}</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <StudyShareCardButton stats={stats} />
+          <Link
+            href={stats.recommendedPracticeHref}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+          >
+            <span>{stats.recommendedPracticeLabel}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">

@@ -13,6 +13,141 @@
   --correct-soft: #eaf7f1;
   --wrong: #c83e3e;
   --wrong-soft: #fdeeee;
+  --reading-scale: 1;
+  --reading-leading: 1.75;
+}
+
+/* Eye-care Sage Green Theme */
+html[data-theme="sage"] {
+  --paper-bg: #eef4ed;
+  --paper-surface: #f7faf6;
+  --paper-subtle: #e2ece0;
+  --paper-border: #cddbc9;
+  --ink: #1d2b22;
+  --ink-muted: #4f6356;
+  --accent: #2c7a52;
+  --accent-soft: #e1f1e7;
+  --correct: #18794e;
+  --correct-soft: #ddf3e7;
+  --wrong: #c53b3b;
+  --wrong-soft: #fceaea;
+}
+
+/* Night Dark Theme (low-glare charcoal + warm off-white ink) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper-bg: #15171a;
+  --paper-surface: #1e2126;
+  --paper-subtle: #272b32;
+  --paper-border: #343942;
+  --ink: #e8e6e1;
+  --ink-muted: #9da3ad;
+  --accent: #f08344;
+  --accent-soft: #31231b;
+  --correct: #43b581;
+  --correct-soft: #1a2d24;
+  --wrong: #ef6c6c;
+  --wrong-soft: #331e21;
+}
+
+/* Ensure utility surfaces using bg-white/tinted pastel pills stay readable in dark mode */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/90 {
+  background-color: #252930 !important;
+}
+
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-amber-50\/70,
+html[data-theme="dark"] .bg-amber-50\/80,
+html[data-theme="dark"] .bg-amber-50\/85,
+html[data-theme="dark"] .bg-amber-50\/95 {
+  background-color: #2c2519 !important;
+  color: #f3d299 !important;
+}
+
+html[data-theme="dark"] .text-amber-950,
+html[data-theme="dark"] .text-amber-900,
+html[data-theme="dark"] .text-amber-800 {
+  color: #f3d299 !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50,
+html[data-theme="dark"] .bg-emerald-50\/70,
+html[data-theme="dark"] .bg-emerald-50\/80 {
+  background-color: #192b23 !important;
+}
+
+html[data-theme="dark"] .text-emerald-950,
+html[data-theme="dark"] .text-emerald-900,
+html[data-theme="dark"] .text-emerald-800,
+html[data-theme="dark"] .text-emerald-700 {
+  color: #8ee0b8 !important;
+}
+
+html[data-theme="dark"] .bg-rose-50,
+html[data-theme="dark"] .bg-rose-50\/60,
+html[data-theme="dark"] .bg-rose-50\/90 {
+  background-color: #311d21 !important;
+}
+
+html[data-theme="dark"] .text-rose-900,
+html[data-theme="dark"] .text-rose-800,
+html[data-theme="dark"] .text-rose-700 {
+  color: #f7a6ae !important;
+}
+
+html[data-theme="dark"] .bg-sky-50,
+html[data-theme="dark"] .bg-sky-50\/80 {
+  background-color: #182734 !important;
+}
+
+html[data-theme="dark"] .text-sky-950,
+html[data-theme="dark"] .text-sky-800 {
+  color: #93d0f7 !important;
+}
+
+html[data-theme="dark"] .bg-teal-50 {
+  background-color: #172b2b !important;
+}
+
+html[data-theme="dark"] .text-teal-800 {
+  color: #7cdbd6 !important;
+}
+
+html[data-theme="dark"] .bg-violet-50 {
+  background-color: #271f36 !important;
+}
+
+html[data-theme="dark"] .text-violet-700 {
+  color: #c8b3f8 !important;
+}
+
+html[data-theme="dark"] .bg-\[var\(--ink\)\] {
+  background-color: #2f343d !important;
+  color: #f4f2ed !important;
+  border: 1px solid #484f5c;
+}
+
+/* Reading typography scales */
+html[data-reading-size="sm"] {
+  --reading-scale: 0.94;
+}
+html[data-reading-size="md"] {
+  --reading-scale: 1;
+}
+html[data-reading-size="lg"] {
+  --reading-scale: 1.14;
+}
+
+html[data-reading-leading="compact"] {
+  --reading-leading: 1.55;
+}
+html[data-reading-leading="normal"] {
+  --reading-leading: 1.75;
+}
+html[data-reading-leading="relaxed"] {
+  --reading-leading: 2.05;
 }
 
 html,
@@ -25,10 +160,13 @@ body {
     -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .font-reading {
   font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-size: calc(1em * var(--reading-scale));
+  line-height: var(--reading-leading);
 }
 
 /* Subtle custom scrollbars for split reading panes */
@@ -45,4 +183,48 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #bfb6a5;
+}
+
+/* P2-2: A4 Print-friendly PDF Export Layout */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  html[data-theme="dark"],
+  html[data-theme="sage"],
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    --paper-bg: #ffffff;
+    --paper-surface: #ffffff;
+    --paper-subtle: #f5f5f5;
+    --paper-border: #cccccc;
+    --ink: #111111;
+    --ink-muted: #444444;
+  }
+
+  header,
+  nav,
+  audio,
+  .no-print,
+  .fixed {
+    display: none !important;
+  }
+
+  .sticky {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  section,
+  article,
+  .rounded-2xl {
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    break-inside: avoid-page;
+  }
 }

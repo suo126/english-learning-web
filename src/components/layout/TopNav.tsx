@@ -16,6 +16,7 @@ import {
   buildResumeHref,
   readLastPracticePosition,
 } from "@/lib/practice/last-position";
+import { AppearancePopover } from "./AppearancePopover";
 
 interface TopNavProps {
   defaultPaperId: string;
@@ -145,7 +146,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
     {
       href: "/review",
       label: "错题与生词本",
-      shortLabel: "错题本",
+      shortLabel: "错题",
       icon: BookmarkCheck,
       active: pathname.startsWith("/review"),
     },
@@ -188,7 +189,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
                       : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <Icon className="hidden h-4 w-4 shrink-0 sm:inline-block" />
                   <span className="sm:hidden">{item.shortLabel}</span>
                   <span className="hidden sm:inline">{item.label}</span>
                 </Link>
@@ -198,8 +199,9 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
 
           <div
             ref={mobileMenuRef}
-            className="relative flex shrink-0 items-center border-l border-[var(--paper-border)] pl-1.5 sm:pl-3"
+            className="relative flex shrink-0 items-center gap-1.5 border-l border-[var(--paper-border)] pl-1.5 sm:gap-2 sm:pl-3"
           >
+            <AppearancePopover />
             {!authLoaded ? (
               <Link
                 href="/login"

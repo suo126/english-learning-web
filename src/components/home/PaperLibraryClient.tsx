@@ -189,15 +189,21 @@ type PaperCategoryFilter =
 type AudioFilter = "all" | "with_audio" | "no_audio";
 type ProgressFilter = "all" | "unstarted" | "in_progress" | "completed";
 type PaperProgressState = "unstarted" | "in_progress" | "completed";
+type ExamTypeFilter = "all" | "cet4" | "cet6";
 
 interface LibraryState {
   query: string;
+  selectedExamType?: ExamTypeFilter;
   selectedYear: string;
   selectedType: PaperCategoryFilter | string;
   selectedAudio?: AudioFilter;
   selectedStatus?: ProgressFilter;
   showAll: boolean;
   scrollY: number;
+}
+
+function isExamTypeFilter(value: unknown): value is ExamTypeFilter {
+  return value === "all" || value === "cet4" || value === "cet6";
 }
 
 function isCategoryFilter(value: unknown): value is PaperCategoryFilter {
@@ -386,6 +392,7 @@ function filterPapers(
   draftByPaper: Record<string, LocalDraftMeta>,
   audioByPaper: Record<string, PaperAudioMeta>,
   query: string,
+  selectedExamType: ExamTypeFilter,
   selectedYear: string,
   selectedType: PaperCategoryFilter,
   selectedAudio: AudioFilter,
@@ -393,6 +400,10 @@ function filterPapers(
 ): PaperManifestEntry[] {
   const q = query.trim().toLowerCase();
   return papers.filter((p) => {
+    if (selectedExamType !== "all" && p.examType !== selectedExamType) {
+      return false;
+    }
+
     if (selectedYear !== "all") {
       if (selectedYear === "sample") {
         if (p.id !== "sample-cet4") return false;
@@ -465,6 +476,8 @@ function groupUnitsByPart(units: PaperUnitSummary[]): Array<{
 
 export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const [query, setQuery] = useState("");
+  const [selectedExamType, setSelectedExamType] =
+    useState<ExamTypeFilter>("all");
   const [selectedYear, setSelectedYear] = useState<string>("all");
   const [selectedType, setSelectedType] =
     useState<PaperCategoryFilter>("all");
@@ -498,6 +511,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const scrollYRef = useRef(0);
   const stateRef = useRef({
     query,
+    selectedExamType,
     selectedYear,
     selectedType,
     selectedAudio,
@@ -506,6 +520,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   });
   stateRef.current = {
     query,
+    selectedExamType,
     selectedYear,
     selectedType,
     selectedAudio,
@@ -521,6 +536,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         LIBRARY_STATE_KEY,
         JSON.stringify({
           query: state.query,
+          selectedExamType: state.selectedExamType,
           selectedYear: state.selectedYear,
           selectedType: state.selectedType,
           selectedAudio: state.selectedAudio,
@@ -546,6 +562,9 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     }
     if (saved) {
       if (typeof saved.query === "string") setQuery(saved.query);
+      if (isExamTypeFilter(saved.selectedExamType)) {
+        setSelectedExamType(saved.selectedExamType);
+      }
       if (typeof saved.selectedYear === "string") {
         setSelectedYear(saved.selectedYear);
       }
@@ -628,6 +647,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   }, [
     restored,
     query,
+    selectedExamType,
     selectedYear,
     selectedType,
     selectedAudio,
@@ -726,14 +746,32 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     };
   }, [fetchProgressAndAudio, papers]);
 
+  const availableExamTypes = useMemo(() => {
+    const set = new Set<"cet4" | "cet6">();
+    for (const p of papers) {
+      set.add(p.examType);
+    }
+    return Array.from(set);
+  }, [papers]);
+
+  const examScopedPapers = useMemo(
+    () =>
+      selectedExamType === "all"
+        ? papers
+        : papers.filter((p) => p.examType === selectedExamType),
+    [papers, selectedExamType]
+  );
+
   const availableYears = useMemo(() => {
     const years = Array.from(
       new Set(
-        papers.filter((p) => p.id !== "sample-cet4").map((p) => p.year)
+        examScopedPapers
+          .filter((p) => p.id !== "sample-cet4")
+          .map((p) => p.year)
       )
     ).sort((a, b) => b - a);
     return years;
-  }, [papers]);
+  }, [examScopedPapers]);
 
   const counts = useMemo(() => {
     let full = 0;
@@ -746,7 +784,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     let inProgress = 0;
     let completed = 0;
 
-    for (const p of papers) {
+    for (const p of examScopedPapers) {
       const cat = getPaperCategory(p);
       if (cat === "full") full += 1;
       else if (cat === "missing_subjective") missingSubjective += 1;
@@ -780,7 +818,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       inProgress,
       completed,
     };
-  }, [papers, audioByPaper, progressByPaper, draftByPaper]);
+  }, [examScopedPapers, audioByPaper, progressByPaper, draftByPaper]);
 
   const resumePaperId = lastPosition?.paperId ?? overviewContinuePaperId;
   const lastPaper = useMemo(
@@ -808,6 +846,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         draftByPaper,
         audioByPaper,
         query,
+        selectedExamType,
         selectedYear,
         selectedType,
         selectedAudio,
@@ -819,6 +858,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       draftByPaper,
       audioByPaper,
       query,
+      selectedExamType,
       selectedYear,
       selectedType,
       selectedAudio,
@@ -828,6 +868,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
   const isFiltering =
     query.trim().length > 0 ||
+    selectedExamType !== "all" ||
     selectedYear !== "all" ||
     selectedType !== "all" ||
     selectedAudio !== "all" ||
@@ -840,6 +881,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
   const resetAllFilters = () => {
     setQuery("");
+    setSelectedExamType("all");
     setSelectedYear("all");
     setSelectedType("all");
     setSelectedAudio("all");
@@ -916,6 +958,44 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           </div>
         </div>
 
+        {/* Adaptive Exam Level Switcher (auto-activates once CET-6 papers exist) */}
+        {availableExamTypes.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              级别：
+            </span>
+            {(
+              [
+                { id: "all", label: `全部 (${papers.length})` },
+                {
+                  id: "cet4",
+                  label: `四级 CET-4 (${papers.filter((p) => p.examType === "cet4").length})`,
+                },
+                {
+                  id: "cet6",
+                  label: `六级 CET-6 (${papers.filter((p) => p.examType === "cet6").length})`,
+                },
+              ] as const
+            ).map((lvl) => (
+              <button
+                key={lvl.id}
+                type="button"
+                onClick={() => {
+                  setSelectedExamType(lvl.id);
+                  setSelectedYear("all");
+                }}
+                className={`rounded-lg border px-2.5 py-1 font-semibold transition ${
+                  selectedExamType === lvl.id
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {lvl.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Year Filter Pills */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
@@ -955,7 +1035,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           </span>
           {(
             [
-              { id: "all", label: `全部 (${papers.length})` },
+              { id: "all", label: `全部 (${examScopedPapers.length})` },
               { id: "full", label: `完整卷 (${counts.full})` },
               {
                 id: "missing_subjective",
