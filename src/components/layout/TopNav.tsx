@@ -162,9 +162,8 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
             C4
           </span>
           <div className="leading-tight whitespace-nowrap">
-            <div className="text-sm font-semibold tracking-tight text-[var(--ink)]">
-              <span className="sm:hidden">CET-4</span>
-              <span className="hidden sm:inline">CET-4 Studio</span>
+            <div className="hidden text-sm font-semibold tracking-tight text-[var(--ink)] sm:block">
+              CET-4 Studio
             </div>
             <div className="hidden text-[11px] text-[var(--ink-muted)] sm:block">
               四级真题刷题与精读台
