@@ -2879,7 +2879,14 @@ export function PracticeWorkspace({
       nextUnitId = paper.parts.translation?.id ?? "part4-translation";
     }
     if (nextUnitId) {
-      performSwitchUnitOrPart(part, nextUnitId);
+      saveDraftNow();
+      setActivePart(part);
+      setActiveUnitId(nextUnitId);
+      setSelectedWord(null);
+      setFocusedQuestionId(null);
+      setModeMenuOpen(false);
+      setStudyMode("exam");
+      syncUrlLocation(part, nextUnitId);
     }
   };
 
