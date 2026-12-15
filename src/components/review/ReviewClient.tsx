@@ -50,8 +50,24 @@ export function ReviewClient({
 }: ReviewClientProps) {
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
+  const filterParam = searchParams.get("filter");
+  const autostartParam = searchParams.get("autostart");
   const initialTab: "wrong" | "vocab" | "stats" =
     tabParam === "vocab" ? "vocab" : tabParam === "stats" ? "stats" : "wrong";
+  const initialWrongFilter: "all" | "unresolved" | "resolved" =
+    filterParam === "unresolved"
+      ? "unresolved"
+      : filterParam === "resolved"
+        ? "resolved"
+        : "all";
+  const initialStudyMode: VocabStudyMode | null =
+    initialTab === "vocab" && initialVocab.length > 0
+      ? autostartParam === "dictation"
+        ? "dictation"
+        : autostartParam === "flashcard"
+          ? "flashcard"
+          : null
+      : null;
 
   const [tab, setTab] = useState<"wrong" | "vocab" | "stats">(initialTab);
   const [wrongs, setWrongs] = useState<WrongQuestionRow[]>(initialWrongs);
@@ -59,7 +75,7 @@ export function ReviewClient({
 
   // Filters & Pagination
   const [wrongFilter, setWrongFilter] = useState<"all" | "unresolved" | "resolved">(
-    "all"
+    initialWrongFilter
   );
   const [wrongPaperFilter, setWrongPaperFilter] = useState<string>("all");
   const [wrongErrorTagFilter, setWrongErrorTagFilter] = useState<string>("all");
@@ -77,7 +93,9 @@ export function ReviewClient({
   );
   const [vocabSearch, setVocabSearch] = useState("");
   const [vocabVisibleLimit, setVocabVisibleLimit] = useState(20);
-  const [studyMode, setStudyMode] = useState<VocabStudyMode | null>(null);
+  const [studyMode, setStudyMode] = useState<VocabStudyMode | null>(
+    initialStudyMode
+  );
   const [maskMeanings, setMaskMeanings] = useState(false);
   const [revealedVocabIds, setRevealedVocabIds] = useState<Record<number, boolean>>(
     {}

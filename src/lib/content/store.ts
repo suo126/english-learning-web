@@ -17,6 +17,7 @@ const LOCAL_ROOTS: Record<string, string> = {
   papers: path.join(process.cwd(), "content", "papers"),
   reviews: path.join(process.cwd(), "content", "reviews"),
   translations: path.join(process.cwd(), "content", "translations"),
+  "reading-analysis": path.join(process.cwd(), "content", "reading-analysis"),
 };
 
 interface R2ObjectLike {

@@ -32,8 +32,19 @@ export type PaperAudioStatus =
   | "reading_only"
   | "disabled";
 
+export type PaperUnitSubType =
+  | "section_a"
+  | "section_b"
+  | "section_c"
+  | "banked_cloze"
+  | "long_reading"
+  | "careful_reading"
+  | "writing"
+  | "translation";
+
 export interface PaperUnitSummary {
   part: "listening" | "reading" | "writing" | "translation";
+  subType?: PaperUnitSubType;
   unitId: string;
   label: string;
   questionCount: number;

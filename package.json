@@ -25,6 +25,7 @@
     "precheck:translations": "tsx scripts/build-content.ts",
     "check:translations": "tsx scripts/check-translations.ts",
     "check:dict": "tsx scripts/check-dict-lookup.ts",
+    "build:reading-analysis": "tsx scripts/build-reading-analysis.ts",
     "merge:draft": "tsx scripts/merge-draft.ts",
     "batch:convert": "tsx scripts/batch-convert.ts",
     "db:push": "drizzle-kit push"

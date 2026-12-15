@@ -194,6 +194,16 @@ export async function mergeGuestIntoAccount(
     },
     {
       sql: `UPDATE users
+      SET target_exam_date = COALESCE(
+        target_exam_date,
+        (SELECT target_exam_date FROM users WHERE id = ? AND merged_into IS NULL)
+      ),
+      updated_at = ?
+      WHERE id = ?`,
+      args: [guestId, now, accountId],
+    },
+    {
+      sql: `UPDATE users
       SET merged_into = ?, updated_at = ?
       WHERE id = ? AND merged_into IS NULL`,
       args: [accountId, now, guestId],

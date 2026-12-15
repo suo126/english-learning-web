@@ -279,6 +279,7 @@ function buildUnitsSummary(paper: Paper): PaperUnitSummary[] {
   if (paper.parts.writing) {
     units.push({
       part: "writing",
+      subType: "writing",
       unitId: paper.parts.writing.id,
       label: paper.parts.writing.topicType
         ? `Part I · 写作（${paper.parts.writing.topicType}）`
@@ -290,6 +291,7 @@ function buildUnitsSummary(paper: Paper): PaperUnitSummary[] {
   for (const u of paper.parts.listening?.units ?? []) {
     units.push({
       part: "listening",
+      subType: u.section,
       unitId: u.id,
       label: u.sectionLabel,
       questionCount: u.questions.length,
@@ -309,6 +311,7 @@ function buildUnitsSummary(paper: Paper): PaperUnitSummary[] {
       : `${u.sectionLabel} · ${u.title}`;
     units.push({
       part: "reading",
+      subType: u.type,
       unitId: u.id,
       label,
       questionCount: u.questions.length,
@@ -318,6 +321,7 @@ function buildUnitsSummary(paper: Paper): PaperUnitSummary[] {
   if (paper.parts.translation) {
     units.push({
       part: "translation",
+      subType: "translation",
       unitId: paper.parts.translation.id,
       label: paper.parts.translation.topicTag
         ? `Part IV · 翻译（${paper.parts.translation.topicTag}）`

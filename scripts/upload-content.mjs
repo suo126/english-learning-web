@@ -117,6 +117,17 @@ function collectFiles() {
       files.push({ key: `translations/${name}`, file: path.join(translationsDir, name) });
     }
   }
+
+  const readingAnalysisDir = path.join(root, "content", "reading-analysis");
+  if (fs.existsSync(readingAnalysisDir)) {
+    for (const name of fs.readdirSync(readingAnalysisDir).sort()) {
+      if (!name.endsWith(".json")) continue;
+      files.push({
+        key: `reading-analysis/${name}`,
+        file: path.join(readingAnalysisDir, name),
+      });
+    }
+  }
   return files;
 }
 

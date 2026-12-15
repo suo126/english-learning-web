@@ -55,6 +55,7 @@ import type {
   UnitAttemptRecord,
 } from "@/lib/practice/types";
 import { ListeningPlayer } from "./ListeningPlayer";
+import { DrillBanner } from "./DrillBanner";
 import {
   PaperDirectoryDrawer,
   type DirectoryGroup,
@@ -2735,6 +2736,8 @@ export function PracticeWorkspace({
           <span>{toastMessage}</span>
         </div>
       )}
+      {/* Cross-paper Topic Drill Progress Banner */}
+      <DrillBanner paperId={paper.id} activeUnitId={activeUnitId} />
       {/* Workspace Header Toolbar */}
       <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>

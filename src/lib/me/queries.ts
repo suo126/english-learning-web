@@ -1,9 +1,70 @@
 import { and, desc, eq } from "drizzle-orm";
 import { ensureDbReady } from "@/lib/db";
-import { attempts, vocabEntries, wrongQuestions } from "@/lib/db/schema";
+import { attempts, users, vocabEntries, wrongQuestions } from "@/lib/db/schema";
 import { listPaperSummaries } from "@/lib/papers/loader";
 import { computeStudyStats } from "@/lib/scoring/stats";
 import { isVocabDue } from "@/lib/vocab/sm2";
+
+const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Formats a Date or ISO string into a YYYY-MM-DD key in Asia/Shanghai (UTC+8). */
+export function toBeijingDateKey(input: string | Date): string | null {
+  const ms = typeof input === "string" ? Date.parse(input) : input.getTime();
+  if (Number.isNaN(ms)) return null;
+  const shifted = new Date(ms + BEIJING_OFFSET_MS);
+  const y = shifted.getUTCFullYear();
+  const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(shifted.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Computes consecutive study streak days (UTC+8) and active date keys within
+ * the trailing 28-day window.
+ */
+export function computeActivitySummary(
+  timestamps: Array<string | null | undefined>,
+  now: Date = new Date()
+): {
+  streakDays: number;
+  todayActive: boolean;
+  recentActivityDates: string[];
+} {
+  const activeSet = new Set<string>();
+  for (const ts of timestamps) {
+    if (!ts) continue;
+    const key = toBeijingDateKey(ts);
+    if (key) activeSet.add(key);
+  }
+
+  const todayMs = now.getTime();
+  const todayKey = toBeijingDateKey(now);
+  const todayActive = todayKey ? activeSet.has(todayKey) : false;
+
+  // Streak counts backwards from today if active today, otherwise from yesterday
+  let streakDays = 0;
+  let offset = todayActive ? 0 : 1;
+  while (offset < 3650) {
+    const key = toBeijingDateKey(new Date(todayMs - offset * ONE_DAY_MS));
+    if (key && activeSet.has(key)) {
+      streakDays += 1;
+      offset += 1;
+    } else {
+      break;
+    }
+  }
+
+  const recentActivityDates: string[] = [];
+  for (let i = 27; i >= 0; i -= 1) {
+    const key = toBeijingDateKey(new Date(todayMs - i * ONE_DAY_MS));
+    if (key && activeSet.has(key)) {
+      recentActivityDates.push(key);
+    }
+  }
+
+  return { streakDays, todayActive, recentActivityDates };
+}
 
 function isDueTimestamp(
   nextReviewAt: string | null | undefined,
@@ -58,7 +119,15 @@ export async function getUserPaperProgress(userId: string, paperId: string) {
  */
 export async function getUserOverviewData(userId: string) {
   const db = await ensureDbReady();
-  const [userAttempts, userWrongs, userVocab] = await Promise.all([
+  const [userRows, userAttempts, userWrongs, userVocab] = await Promise.all([
+    db
+      .select({
+        targetExamDate: users.targetExamDate,
+        displayName: users.displayName,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1),
     db
       .select()
       .from(attempts)
@@ -91,9 +160,21 @@ export async function getUserOverviewData(userId: string) {
     (v) => v.mastered === 0 && isVocabDue(v, now)
   ).length;
 
+  const activityTimestamps: Array<string | null | undefined> = [
+    ...userAttempts.map((a) => a.submittedAt),
+    ...userVocab.map((v) => v.updatedAt),
+    ...userWrongs.map((w) => w.lastAnsweredAt ?? w.updatedAt),
+  ];
+  const activity = computeActivitySummary(activityTimestamps, now);
+  const profileRow = userRows[0] ?? null;
+
   const latest = userAttempts[0] ?? null;
 
   return {
+    profile: {
+      targetExamDate: profileRow?.targetExamDate ?? null,
+      displayName: profileRow?.displayName ?? null,
+    },
     stats: {
       totalAttempts: fullStats.totalAttempts,
       totalUnresolvedWrongs: fullStats.totalUnresolvedWrongs,
@@ -101,6 +182,19 @@ export async function getUserOverviewData(userId: string) {
       masteredVocab: fullStats.masteredVocab,
       practicedPapersCount: fullStats.practicedPapersCount,
     },
+    streakDays: activity.streakDays,
+    todayActive: activity.todayActive,
+    recentActivityDates: activity.recentActivityDates,
+    weakestCategory: fullStats.weakestCategory
+      ? {
+          key: fullStats.weakestCategory.key,
+          label: fullStats.weakestCategory.label,
+          accuracyPercent: fullStats.weakestCategory.accuracyPercent,
+          unresolvedWrongs: fullStats.weakestCategory.unresolvedWrongs,
+        }
+      : null,
+    recommendedPracticeHref: fullStats.recommendedPracticeHref,
+    recommendedPracticeLabel: fullStats.recommendedPracticeLabel,
     continue: latest
       ? {
           paperId: latest.paperId,

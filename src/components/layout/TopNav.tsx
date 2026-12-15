@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpenCheck,
   BookmarkCheck,
+  Crosshair,
   Library,
   LogIn,
   LogOut,
@@ -126,6 +127,13 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
       shortLabel: "卷库",
       icon: Library,
       active: pathname === "/",
+    },
+    {
+      href: "/drill",
+      label: "专项突破",
+      shortLabel: "专项",
+      icon: Crosshair,
+      active: pathname.startsWith("/drill"),
     },
     {
       href: resumeHref,

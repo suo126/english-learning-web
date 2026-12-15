@@ -274,20 +274,20 @@ export async function computeStudyStats(
     }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 
-  let recommendedPracticeHref = `/practice/${defaultPaperId}?part=reading`;
-  let recommendedPracticeLabel = "去最新真题刷一篇阅读";
+  let recommendedPracticeHref = `/drill?topic=careful_reading`;
+  let recommendedPracticeLabel = "去专项刷一篇阅读";
   if (weakestCategory) {
     if (weakestCategory.key === "listening") {
-      recommendedPracticeHref = `/practice/${defaultPaperId}?part=listening`;
+      recommendedPracticeHref = `/drill?topic=listening_a`;
       recommendedPracticeLabel = "去专项强化听力理解";
     } else if (weakestCategory.key === "banked_cloze") {
-      recommendedPracticeHref = `/practice/${defaultPaperId}?part=reading&unit=r-sec-a`;
+      recommendedPracticeHref = `/drill?topic=banked_cloze`;
       recommendedPracticeLabel = "去专项攻克选词填空";
     } else if (weakestCategory.key === "long_reading") {
-      recommendedPracticeHref = `/practice/${defaultPaperId}?part=reading&unit=r-sec-b`;
+      recommendedPracticeHref = `/drill?topic=long_reading`;
       recommendedPracticeLabel = "去专项攻克长篇阅读";
     } else {
-      recommendedPracticeHref = `/practice/${defaultPaperId}?part=reading&unit=r-sec-c-1`;
+      recommendedPracticeHref = `/drill?topic=careful_reading`;
       recommendedPracticeLabel = "去专项攻克仔细阅读";
     }
   }

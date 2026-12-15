@@ -89,6 +89,8 @@ const POLARITY_BADGE: Record<
   },
 };
 
+const readingAnalysisClientCache = new Map<string, ReadingUnitAnalysis | null>();
+
 export function TokenReader({
   paperId,
   contentHash,
@@ -187,10 +189,56 @@ export function TokenReader({
     ? "highlight"
     : interactionTool;
 
-  // Load the built-in deep analysis for this unit (sample paper only; no network)
+  // Load built-in analysis immediately, or fetch pre-generated R2 reading v2 analysis on demand
   useEffect(() => {
-    setAnalysis(getBuiltinReadingAnalysis(paperId, unit.id));
-  }, [paperId, unit.id]);
+    const builtin = getBuiltinReadingAnalysis(paperId, unit.id);
+    if (builtin) {
+      setAnalysis(builtin);
+      return;
+    }
+
+    const cacheKey = `${paperId}::${unit.id}`;
+    if (readingAnalysisClientCache.has(cacheKey)) {
+      setAnalysis(readingAnalysisClientCache.get(cacheKey) ?? null);
+      return;
+    }
+
+    if (isStrictBlindExam) {
+      setAnalysis(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    let alive = true;
+    setAnalysis(null);
+
+    fetch(
+      `/api/papers/${encodeURIComponent(paperId)}/reading-analysis?unitId=${encodeURIComponent(unit.id)}`,
+      { signal: controller.signal }
+    )
+      .then((res) =>
+        res.ok
+          ? (res.json() as Promise<{
+              available?: boolean;
+              analysis?: ReadingUnitAnalysis | null;
+            }>)
+          : null
+      )
+      .then((data) => {
+        if (!alive) return;
+        const loaded = data?.available && data.analysis ? data.analysis : null;
+        readingAnalysisClientCache.set(cacheKey, loaded);
+        setAnalysis(loaded);
+      })
+      .catch(() => {
+        // Gracefully ignore abort / network errors; static AnswerReviewPanel remains available
+      });
+
+    return () => {
+      alive = false;
+      controller.abort();
+    };
+  }, [paperId, unit.id, isStrictBlindExam]);
 
   // Reset local highlights, checked questions, hints, Zh toggles & pinned state when switching units
   useEffect(() => {

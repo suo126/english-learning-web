@@ -1,0 +1,603 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Crosshair,
+  Headphones,
+  PenTool,
+  Play,
+  Sparkles,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import type { PaperManifestEntry, PaperUnitSubType } from "@/lib/papers/types";
+import type { StudyMode } from "@/lib/practice/modes";
+import {
+  buildDrillItemHref,
+  DRILL_TOPICS,
+  getDrillTopicMeta,
+  isValidDrillTopicId,
+  writeDrillQueue,
+  type DrillQueueItem,
+  type DrillTopicId,
+} from "@/lib/practice/drill-queue";
+import type { StudyStatsSummary } from "@/lib/scoring/stats";
+
+interface DrillClientProps {
+  papers: PaperManifestEntry[];
+}
+
+interface PaperProgressMapEntry {
+  attemptCount: number;
+  unresolvedWrong: number;
+  hasAudio: boolean;
+}
+
+interface IndexedDrillUnit extends DrillQueueItem {
+  subType: PaperUnitSubType;
+  hasAudio: boolean;
+  isSample: boolean;
+}
+
+const GROUP_META: Array<{
+  key: "reading" | "listening" | "subjective";
+  title: string;
+  icon: typeof BookOpen;
+}> = [
+  { key: "reading", title: "阅读理解专项", icon: BookOpen },
+  { key: "listening", title: "听力理解专项", icon: Headphones },
+  { key: "subjective", title: "写作与翻译专项", icon: PenTool },
+];
+
+const BATCH_SIZES = [3, 5, 10, 0] as const;
+
+function inferUnitSubType(
+  part: "listening" | "reading" | "writing" | "translation",
+  unitId: string,
+  subType?: PaperUnitSubType
+): PaperUnitSubType {
+  if (subType) return subType;
+  if (part === "writing") return "writing";
+  if (part === "translation") return "translation";
+  if (part === "listening") {
+    if (unitId.includes("sec-a")) return "section_a";
+    if (unitId.includes("sec-b")) return "section_b";
+    return "section_c";
+  }
+  if (unitId.includes("sec-a") || unitId.includes("banked")) {
+    return "banked_cloze";
+  }
+  if (unitId.includes("sec-b") || unitId.includes("long")) {
+    return "long_reading";
+  }
+  return "careful_reading";
+}
+
+export function DrillClient({ papers }: DrillClientProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const topicParam = searchParams.get("topic");
+
+  const [selectedTopic, setSelectedTopic] = useState<DrillTopicId>(() =>
+    isValidDrillTopicId(topicParam) ? topicParam : "careful_reading"
+  );
+  const [selectedYear, setSelectedYear] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<
+    "unpracticed_first" | "all" | "with_wrongs"
+  >("unpracticed_first");
+  const [onlyWithAudio, setOnlyWithAudio] = useState(true);
+  const [practiceMode, setPracticeMode] = useState<StudyMode>("study");
+  const [batchSize, setBatchSize] = useState<number>(5);
+
+  const [progressByPaper, setProgressByPaper] = useState<
+    Record<string, PaperProgressMapEntry>
+  >({});
+  const [stats, setStats] = useState<StudyStatsSummary | null>(null);
+
+  useEffect(() => {
+    if (isValidDrillTopicId(topicParam)) {
+      setSelectedTopic(topicParam);
+    }
+  }, [topicParam]);
+
+  const loadPersonalData = useCallback(() => {
+    let alive = true;
+    Promise.all([
+      fetch("/api/papers", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+      fetch("/api/stats", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    ]).then(([papersRes, statsRes]) => {
+      if (!alive) return;
+      if (papersRes?.papers && Array.isArray(papersRes.papers)) {
+        const nextMap: Record<string, PaperProgressMapEntry> = {};
+        for (const p of papersRes.papers as Array<{
+          id: string;
+          hasAudio?: boolean;
+          stats?: { attemptCount?: number; unresolvedWrong?: number };
+        }>) {
+          nextMap[p.id] = {
+            attemptCount: p.stats?.attemptCount ?? 0,
+            unresolvedWrong: p.stats?.unresolvedWrong ?? 0,
+            hasAudio: Boolean(p.hasAudio),
+          };
+        }
+        setProgressByPaper(nextMap);
+      }
+      if (statsRes?.stats) {
+        setStats(statsRes.stats as StudyStatsSummary);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const cancel = loadPersonalData();
+    const onAuth = () => loadPersonalData();
+    window.addEventListener("cet4-auth-changed", onAuth);
+    return () => {
+      cancel();
+      window.removeEventListener("cet4-auth-changed", onAuth);
+    };
+  }, [loadPersonalData]);
+
+  // Flatten all published units across all papers (excluding sample-cet4 by default unless only paper)
+  const allUnits = useMemo<IndexedDrillUnit[]>(() => {
+    const list: IndexedDrillUnit[] = [];
+    for (const paper of papers) {
+      const units = paper.unitsSummary ?? [];
+      const dynamicHasAudio = progressByPaper[paper.id]?.hasAudio;
+      const paperHasAudio =
+        dynamicHasAudio !== undefined ? dynamicHasAudio : paper.hasAudio;
+      const isSample = paper.id === "sample-cet4";
+
+      for (const u of units) {
+        const subType = inferUnitSubType(u.part, u.unitId, u.subType);
+        list.push({
+          paperId: paper.id,
+          paperTitle: paper.title,
+          year: paper.year,
+          month: paper.month,
+          part: u.part,
+          unitId: u.unitId,
+          label: u.label,
+          questionCount: u.questionCount,
+          subType,
+          hasAudio: u.part === "listening" ? paperHasAudio : true,
+          isSample,
+        });
+      }
+    }
+    return list;
+  }, [papers, progressByPaper]);
+
+  const countsByTopic = useMemo(() => {
+    const map: Record<DrillTopicId, { total: number; playable: number }> = {
+      banked_cloze: { total: 0, playable: 0 },
+      long_reading: { total: 0, playable: 0 },
+      careful_reading: { total: 0, playable: 0 },
+      listening_a: { total: 0, playable: 0 },
+      listening_b: { total: 0, playable: 0 },
+      listening_c: { total: 0, playable: 0 },
+      writing: { total: 0, playable: 0 },
+      translation: { total: 0, playable: 0 },
+    };
+
+    for (const topic of DRILL_TOPICS) {
+      const matched = allUnits.filter(
+        (u) => !u.isSample && u.subType === topic.subType
+      );
+      map[topic.id] = {
+        total: matched.length,
+        playable: matched.filter((u) => u.hasAudio).length,
+      };
+    }
+    return map;
+  }, [allUnits]);
+
+  const activeTopicMeta = useMemo(
+    () => getDrillTopicMeta(selectedTopic),
+    [selectedTopic]
+  );
+
+  const availableYears = useMemo(() => {
+    const years = Array.from(
+      new Set(
+        allUnits
+          .filter((u) => !u.isSample && u.subType === activeTopicMeta.subType)
+          .map((u) => u.year)
+      )
+    ).sort((a, b) => b - a);
+    return years;
+  }, [allUnits, activeTopicMeta.subType]);
+
+  const filteredUnits = useMemo(() => {
+    let list = allUnits.filter(
+      (u) => !u.isSample && u.subType === activeTopicMeta.subType
+    );
+
+    if (activeTopicMeta.part === "listening" && onlyWithAudio) {
+      list = list.filter((u) => u.hasAudio);
+    }
+
+    if (selectedYear !== "all") {
+      list = list.filter((u) => String(u.year) === selectedYear);
+    }
+
+    if (statusFilter === "with_wrongs") {
+      list = list.filter(
+        (u) => (progressByPaper[u.paperId]?.unresolvedWrong ?? 0) > 0
+      );
+    }
+
+    if (statusFilter === "unpracticed_first") {
+      list = [...list].sort((a, b) => {
+        const aPracticed = (progressByPaper[a.paperId]?.attemptCount ?? 0) > 0 ? 1 : 0;
+        const bPracticed = (progressByPaper[b.paperId]?.attemptCount ?? 0) > 0 ? 1 : 0;
+        if (aPracticed !== bPracticed) return aPracticed - bPracticed;
+        if (b.year !== a.year) return b.year - a.year;
+        return b.month - a.month;
+      });
+    }
+
+    return list;
+  }, [
+    allUnits,
+    activeTopicMeta.subType,
+    activeTopicMeta.part,
+    onlyWithAudio,
+    selectedYear,
+    statusFilter,
+    progressByPaper,
+  ]);
+
+  const plannedQueue = useMemo(() => {
+    if (batchSize <= 0) return filteredUnits;
+    return filteredUnits.slice(0, batchSize);
+  }, [filteredUnits, batchSize]);
+
+  const launchDrillQueue = (items: DrillQueueItem[], startIndex = 0) => {
+    if (items.length === 0) return;
+    const clampedIdx = Math.max(0, Math.min(startIndex, items.length - 1));
+    writeDrillQueue({
+      topicId: activeTopicMeta.id,
+      topicLabel: activeTopicMeta.label,
+      mode: practiceMode,
+      items,
+      currentIndex: clampedIdx,
+      createdAt: new Date().toISOString(),
+    });
+    router.push(buildDrillItemHref(items[clampedIdx], practiceMode));
+  };
+
+  const categoryStatsMap = useMemo(() => {
+    const map = new Map<
+      string,
+      { accuracyPercent: number | null; unresolvedWrongs: number }
+    >();
+    for (const c of stats?.categories ?? []) {
+      map.set(c.key, {
+        accuracyPercent: c.accuracyPercent,
+        unresolvedWrongs: c.unresolvedWrongs,
+      });
+    }
+    return map;
+  }, [stats]);
+
+  const weakestKey = stats?.weakestCategory?.key ?? null;
+
+  return (
+    <div className="space-y-6">
+      {/* Topic Selector Grid grouped by Reading / Listening / Subjective */}
+      <div className="space-y-5">
+        {GROUP_META.map((group) => {
+          const GroupIcon = group.icon;
+          const groupTopics = DRILL_TOPICS.filter((t) => t.group === group.key);
+          return (
+            <section key={group.key}>
+              <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wide text-[var(--ink-muted)]">
+                <GroupIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <span>{group.title}</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {groupTopics.map((topic) => {
+                  const isSelected = selectedTopic === topic.id;
+                  const countInfo = countsByTopic[topic.id];
+                  const catStat = topic.statsCategoryKey
+                    ? categoryStatsMap.get(topic.statsCategoryKey)
+                    : undefined;
+                  const isWeakest =
+                    weakestKey !== null && topic.statsCategoryKey === weakestKey;
+
+                  return (
+                    <button
+                      key={topic.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedTopic(topic.id);
+                        setSelectedYear("all");
+                      }}
+                      className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                        isSelected
+                          ? "border-[var(--accent)] bg-[var(--accent-soft)]/50 shadow-xs ring-1 ring-[var(--accent)]/25"
+                          : "border-[var(--paper-border)] bg-[var(--paper-surface)] hover:border-[var(--accent)]/40"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="text-sm font-bold text-[var(--ink)]">
+                            {topic.label}
+                          </div>
+                          {isWeakest ? (
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-[var(--wrong)] ring-1 ring-rose-200">
+                              <Sparkles className="h-2.5 w-2.5" />
+                              优先突破
+                            </span>
+                          ) : (
+                            <span className="shrink-0 rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                              {topic.part === "listening"
+                                ? `${countInfo.playable} 篇有音频`
+                                : `${countInfo.total} 篇真题`}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                          {topic.subtitle}
+                        </p>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-[var(--paper-border)]/70 pt-2.5 text-[11px]">
+                        <span className="text-[var(--ink-muted)]">
+                          {topic.scoreHint}
+                        </span>
+                        {catStat && catStat.accuracyPercent !== null ? (
+                          <span
+                            className={`font-semibold ${
+                              catStat.accuracyPercent >= 75
+                                ? "text-[var(--correct)]"
+                                : catStat.accuracyPercent >= 55
+                                  ? "text-amber-700"
+                                  : "text-[var(--wrong)]"
+                            }`}
+                          >
+                            正确率 {catStat.accuracyPercent}%
+                          </span>
+                        ) : (
+                          <span className="text-[var(--ink-muted)]">
+                            {isSelected ? "已选中" : "点击抽题"}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Selected Topic Drill Builder & Unit List */}
+      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs sm:p-6">
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--paper-border)] pb-4 md:flex-row md:items-center">
+          <div>
+            <div className="flex items-center gap-2">
+              <Crosshair className="h-4 w-4 text-[var(--accent)]" />
+              <h2 className="text-lg font-bold text-[var(--ink)]">
+                {activeTopicMeta.label} · 专项抽题台
+              </h2>
+              <span className="rounded-full bg-[var(--paper-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+                共匹配 {filteredUnits.length} 篇
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              连刷时顶部会自动出现「上一篇 / 下一篇」专项进度栏，可跨套卷连续作答并自动同步错题与生词。
+            </p>
+          </div>
+
+          <button
+            type="button"
+            disabled={plannedQueue.length === 0}
+            onClick={() => launchDrillQueue(plannedQueue, 0)}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
+          >
+            <Play className="h-3.5 w-3.5 fill-current" />
+            <span>
+              {plannedQueue.length > 0
+                ? `一键连刷 ${plannedQueue.length} 篇`
+                : "暂无可刷篇目"}
+            </span>
+          </button>
+        </div>
+
+        {/* Filter Controls */}
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs">
+          {/* Batch Size */}
+          <div className="flex items-center gap-1.5">
+            <span className="font-medium text-[var(--ink-muted)]">连刷篇数：</span>
+            {BATCH_SIZES.map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                onClick={() => setBatchSize(sz)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  batchSize === sz
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {sz === 0 ? "全部" : `${sz} 篇`}
+              </button>
+            ))}
+          </div>
+
+          {/* Mode */}
+          <div className="flex items-center gap-1.5">
+            <span className="font-medium text-[var(--ink-muted)]">模式：</span>
+            {(
+              [
+                { id: "study", label: "精学模式" },
+                { id: "exam", label: "考试模式" },
+                { id: "analysis", label: "解析模式" },
+              ] as const
+            ).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setPracticeMode(m.id)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  practiceMode === m.id
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Status Filter */}
+          <div className="flex items-center gap-1.5">
+            <span className="font-medium text-[var(--ink-muted)]">排序/筛选：</span>
+            {(
+              [
+                { id: "unpracticed_first", label: "未做优先" },
+                { id: "all", label: "按年份" },
+                { id: "with_wrongs", label: "仅含错题卷" },
+              ] as const
+            ).map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setStatusFilter(s.id)}
+                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                  statusFilter === s.id
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Year Filter */}
+          <div className="flex items-center gap-1.5">
+            <span className="font-medium text-[var(--ink-muted)]">年份：</span>
+            <select
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(e.target.value)}
+              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              aria-label="按年份筛选专项题"
+            >
+              <option value="all">全部年份</option>
+              {availableYears.map((y) => (
+                <option key={y} value={String(y)}>
+                  {y} 年
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Listening Audio Filter */}
+          {activeTopicMeta.part === "listening" && (
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--ink)]">
+              <input
+                type="checkbox"
+                checked={onlyWithAudio}
+                onChange={(e) => setOnlyWithAudio(e.target.checked)}
+                className="h-3.5 w-3.5 accent-[var(--accent)]"
+              />
+              <span>仅看有原声音频</span>
+            </label>
+          )}
+        </div>
+
+        {/* Unit List */}
+        {filteredUnits.length === 0 ? (
+          <div className="mt-5 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
+            当前筛选条件下暂无匹配的专项真题，试试放宽年份或切换为「按年份」。
+          </div>
+        ) : (
+          <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredUnits.slice(0, 30).map((unit, idx) => {
+              const prog = progressByPaper[unit.paperId];
+              const practiced = (prog?.attemptCount ?? 0) > 0;
+              const wrongCount = prog?.unresolvedWrong ?? 0;
+
+              return (
+                <button
+                  key={`${unit.paperId}::${unit.unitId}`}
+                  type="button"
+                  onClick={() => launchDrillQueue(filteredUnits, idx)}
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-left transition hover:border-[var(--accent)]/50 hover:bg-white"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                      <span className="font-semibold text-[var(--ink)]">
+                        {unit.paperTitle}
+                      </span>
+                      {practiced ? (
+                        <span className="inline-flex shrink-0 items-center gap-0.5 text-[var(--correct)]">
+                          <CheckCircle2 className="h-3 w-3" />
+                          已刷
+                        </span>
+                      ) : (
+                        <span className="shrink-0 rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[10px]">
+                          未做
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 line-clamp-1 text-xs font-medium text-[var(--ink-muted)] group-hover:text-[var(--ink)]">
+                      {unit.label}
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-[var(--ink-muted)]">
+                      <span>{unit.questionCount} 题</span>
+                      {unit.part === "listening" &&
+                        (unit.hasAudio ? (
+                          <span className="inline-flex items-center gap-0.5 text-teal-700">
+                            <Volume2 className="h-3 w-3" />
+                            音频
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-0.5 text-amber-700">
+                            <VolumeX className="h-3 w-3" />
+                            无音频
+                          </span>
+                        ))}
+                      {wrongCount > 0 && (
+                        <span className="text-[var(--wrong)]">
+                          卷内待改错 {wrongCount}
+                        </span>
+                      )}
+                    </div>
+                    <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--accent)] opacity-80 transition group-hover:opacity-100">
+                      <span>开刷</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {filteredUnits.length > 30 && (
+          <p className="mt-3 text-center text-[11px] text-[var(--ink-muted)]">
+            列表展示前 30 篇，点击上方「一键连刷」或筛选年份可覆盖全部 {filteredUnits.length} 篇。
+          </p>
+        )}
+      </section>
+    </div>
+  );
+}
