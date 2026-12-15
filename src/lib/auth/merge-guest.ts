@@ -193,6 +193,48 @@ export async function mergeGuestIntoAccount(
       args: [accountId, guestId, guestId],
     },
     {
+      sql: `INSERT INTO subjective_grades (
+        user_id, paper_id, kind, text_hash, source, model,
+        score15, score106, report_json, created_at, updated_at
+      )
+      SELECT
+        ?, paper_id, kind, text_hash, source, model,
+        score15, score106, report_json, created_at, ?
+      FROM subjective_grades
+      WHERE user_id = ?
+        AND (SELECT merged_into FROM users WHERE id = ?) IS NULL
+        AND true
+      ON CONFLICT(user_id, paper_id, kind, text_hash) DO UPDATE SET
+        source = CASE
+          WHEN subjective_grades.source = 'ai' THEN subjective_grades.source
+          ELSE excluded.source
+        END,
+        model = CASE
+          WHEN subjective_grades.source = 'ai' THEN subjective_grades.model
+          ELSE excluded.model
+        END,
+        score15 = CASE
+          WHEN subjective_grades.source = 'ai' THEN subjective_grades.score15
+          ELSE excluded.score15
+        END,
+        score106 = CASE
+          WHEN subjective_grades.source = 'ai' THEN subjective_grades.score106
+          ELSE excluded.score106
+        END,
+        report_json = CASE
+          WHEN subjective_grades.source = 'ai' THEN subjective_grades.report_json
+          ELSE excluded.report_json
+        END,
+        updated_at = excluded.updated_at`,
+      args: [accountId, now, guestId, guestId],
+    },
+    {
+      sql: `DELETE FROM subjective_grades
+      WHERE user_id = ?
+        AND (SELECT merged_into FROM users WHERE id = ?) IS NULL`,
+      args: [guestId, guestId],
+    },
+    {
       sql: `UPDATE users
       SET target_exam_date = COALESCE(
         target_exam_date,

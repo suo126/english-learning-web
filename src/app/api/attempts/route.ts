@@ -4,10 +4,15 @@ import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
-import { attempts, wrongQuestions } from "@/lib/db/schema";
+import { attempts, subjectiveGrades, wrongQuestions } from "@/lib/db/schema";
 import { loadPaperById } from "@/lib/papers/loader";
 import type { Paper } from "@/lib/schema/paper";
 import { gradeObjectiveSubmission } from "@/lib/scoring/cet4";
+import {
+  analyzeTranslationOffline,
+  analyzeWritingOffline,
+} from "@/lib/scoring/subjective";
+import { computeSubjectiveTextHash } from "@/lib/scoring/subjective-hash";
 
 export const dynamic = "force-dynamic";
 
@@ -260,6 +265,76 @@ export async function POST(req: Request) {
   let attemptId: string = crypto.randomUUID();
   const db = await ensureDbReady();
 
+  // Enrich full-paper report with actual subjective (writing / translation) scores
+  // from cached AI grades when available, falling back to offline CET-4 rule scoring.
+  if (scope === "full") {
+    const resolveSubjectiveScore = async (
+      kind: "writing" | "translation",
+      rawText: string | undefined
+    ): Promise<{ score106: number; source: "ai" | "offline" } | null> => {
+      const trimmed = rawText?.trim() ?? "";
+      if (trimmed.length < 15) return null;
+      const section =
+        kind === "writing" ? paper.parts.writing : paper.parts.translation;
+      if (!section) return null;
+
+      const textHash = computeSubjectiveTextHash(paperId, kind, trimmed);
+      const cached = await db
+        .select({
+          score106: subjectiveGrades.score106,
+          source: subjectiveGrades.source,
+        })
+        .from(subjectiveGrades)
+        .where(
+          and(
+            eq(subjectiveGrades.userId, identity.userId),
+            eq(subjectiveGrades.paperId, paperId),
+            eq(subjectiveGrades.kind, kind),
+            eq(subjectiveGrades.textHash, textHash)
+          )
+        )
+        .limit(1);
+
+      if (cached[0]) {
+        return {
+          score106: Number(cached[0].score106.toFixed(1)),
+          source: cached[0].source === "ai" ? "ai" : "offline",
+        };
+      }
+
+      const offline =
+        kind === "writing"
+          ? analyzeWritingOffline(paper.parts.writing!, trimmed)
+          : analyzeTranslationOffline(paper.parts.translation!, trimmed);
+      return { score106: offline.score106, source: "offline" };
+    };
+
+    const [writingGrade, translationGrade] = await Promise.all([
+      resolveSubjectiveScore("writing", subjective?.writingText),
+      resolveSubjectiveScore("translation", subjective?.translationText),
+    ]);
+
+    if (writingGrade) {
+      report.writingScore106 = writingGrade.score106;
+      report.writingScoreSource = writingGrade.source;
+    }
+    if (translationGrade) {
+      report.translationScore106 = translationGrade.score106;
+      report.translationScoreSource = translationGrade.source;
+    }
+    if (
+      (writingGrade || translationGrade) &&
+      (report.listeningScore248 !== null || report.readingScore248 !== null)
+    ) {
+      report.combinedTotal710 = Math.round(
+        (report.listeningScore248 ?? 0) +
+          (report.readingScore248 ?? 0) +
+          (writingGrade?.score106 ?? 0) +
+          (translationGrade?.score106 ?? 0)
+      );
+    }
+  }
+
   const answersPayload = {
     objective: scopedObjectiveAnswers,
     subjective: subjective ?? {},
@@ -297,11 +372,21 @@ export async function POST(req: Request) {
       skippedParts: report.skippedParts,
     });
 
+  const hasCompleteFourPartsScore =
+    report.realMaxScore === 710 &&
+    report.listeningScore248 !== null &&
+    report.readingScore248 !== null &&
+    report.writingScore106 != null &&
+    report.translationScore106 != null &&
+    report.combinedTotal710 != null;
+
   const estimatedScore =
     report.isFullPaperAttempt && report.objectiveTotal > 0
-      ? report.realMaxScore === 710
-        ? report.projectedTotal710
-        : report.projectedRealMaxScore
+      ? hasCompleteFourPartsScore
+        ? report.combinedTotal710!
+        : report.realMaxScore === 710
+          ? report.projectedTotal710
+          : report.projectedRealMaxScore
       : null;
 
   if (isDuplicate) {

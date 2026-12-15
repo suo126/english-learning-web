@@ -138,8 +138,44 @@ export const dictCache = sqliteTable("dict_cache", {
   fetchedAt: text("fetched_at").notNull(),
 });
 
+export const subjectiveGrades = sqliteTable(
+  "subjective_grades",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .default("legacy")
+      .references(() => users.id, { onDelete: "cascade" }),
+    paperId: text("paper_id").notNull(),
+    kind: text("kind").notNull(), // "writing" | "translation"
+    textHash: text("text_hash").notNull(),
+    source: text("source").notNull(), // "ai" | "offline"
+    model: text("model").notNull().default(""),
+    score15: real("score15").notNull(),
+    score106: real("score106").notNull(),
+    reportJson: text("report_json").notNull(),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (table) => [
+    uniqueIndex("subjective_user_paper_kind_hash_idx").on(
+      table.userId,
+      table.paperId,
+      table.kind,
+      table.textHash
+    ),
+    index("subjective_user_paper_kind_time_idx").on(
+      table.userId,
+      table.paperId,
+      table.kind,
+      table.updatedAt
+    ),
+  ]
+);
+
 export type UserRow = typeof users.$inferSelect;
 export type AttemptRow = typeof attempts.$inferSelect;
 export type WrongQuestionRow = typeof wrongQuestions.$inferSelect;
 export type VocabEntryRow = typeof vocabEntries.$inferSelect;
 export type DictCacheRow = typeof dictCache.$inferSelect;
+export type SubjectiveGradeRow = typeof subjectiveGrades.$inferSelect;

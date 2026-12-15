@@ -130,6 +130,22 @@ const INIT_STATEMENTS = [
     source TEXT NOT NULL,
     fetched_at TEXT NOT NULL
   );`,
+  `CREATE TABLE IF NOT EXISTS subjective_grades (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL DEFAULT 'legacy' REFERENCES users(id) ON DELETE CASCADE,
+    paper_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    text_hash TEXT NOT NULL,
+    source TEXT NOT NULL,
+    model TEXT NOT NULL DEFAULT '',
+    score15 REAL NOT NULL,
+    score106 REAL NOT NULL,
+    report_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS subjective_user_paper_kind_hash_idx ON subjective_grades(user_id, paper_id, kind, text_hash);`,
+  `CREATE INDEX IF NOT EXISTS subjective_user_paper_kind_time_idx ON subjective_grades(user_id, paper_id, kind, updated_at);`,
 ];
 
 async function getTableColumns(

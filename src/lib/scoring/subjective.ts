@@ -18,6 +18,13 @@ export interface SubjectiveTextMetrics {
   matchedConnectors: string[];
 }
 
+export interface SubjectiveSentenceCorrection {
+  original: string;
+  revised: string;
+  issueType: string;
+  reason: string;
+}
+
 export interface SubjectiveGradeReport {
   source: "ai" | "offline";
   model?: string;
@@ -29,6 +36,7 @@ export interface SubjectiveGradeReport {
   dimensions: SubjectiveDimensionScore[];
   strengths: string[];
   improvements: string[];
+  sentenceFeedback?: SubjectiveSentenceCorrection[];
   polishedVersion?: string;
   metrics: SubjectiveTextMetrics;
   llmNote?: string;

@@ -4,26 +4,31 @@ import { useState } from "react";
 import { Languages, PenTool } from "lucide-react";
 import type { StudyMode } from "@/lib/practice/modes";
 import type { WritingSection } from "@/lib/schema/paper";
+import type { SubjectiveGradeReport } from "@/lib/scoring/subjective";
 import { countEnglishWords } from "@/lib/scoring/word-count";
 import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface WritingViewProps {
+  paperId: string;
   section: WritingSection;
   studyMode: StudyMode;
   unitSubmitted: boolean;
   value: string;
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
+  onGraded?: (kind: "writing" | "translation", report: SubjectiveGradeReport) => void;
 }
 
 export function WritingView({
+  paperId,
   section,
   studyMode,
   unitSubmitted,
   value,
   onChange,
   onWordClick,
+  onGraded,
 }: WritingViewProps) {
   const [showZh, setShowZh] = useState(false);
 
@@ -249,10 +254,12 @@ export function WritingView({
             </div>
           ) : (
             <SubjectiveGradePanel
+              paperId={paperId}
               section={section}
               kind="writing"
               text={value}
               onWordClick={onWordClick}
+              onGraded={onGraded}
             />
           ))}
 

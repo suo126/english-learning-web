@@ -54,6 +54,7 @@ import type {
   ReadingWrongRecord,
   UnitAttemptRecord,
 } from "@/lib/practice/types";
+import type { SubjectiveGradeReport } from "@/lib/scoring/subjective";
 import { ListeningPlayer } from "./ListeningPlayer";
 import { DrillBanner } from "./DrillBanner";
 import {
@@ -2683,6 +2684,46 @@ export function PracticeWorkspace({
     translationText,
   ]);
 
+  const handleSubjectiveGraded = useCallback(
+    (kind: "writing" | "translation", graded: SubjectiveGradeReport) => {
+      setScoreReport((prev) => {
+        if (!prev) return prev;
+        const nextWriting =
+          kind === "writing" ? graded.score106 : (prev.writingScore106 ?? null);
+        const nextWritingSource =
+          kind === "writing" ? graded.source : (prev.writingScoreSource ?? null);
+        const nextTranslation =
+          kind === "translation"
+            ? graded.score106
+            : (prev.translationScore106 ?? null);
+        const nextTranslationSource =
+          kind === "translation"
+            ? graded.source
+            : (prev.translationScoreSource ?? null);
+        const hasObjective =
+          prev.listeningScore248 !== null || prev.readingScore248 !== null;
+        const combinedTotal710 =
+          hasObjective && (nextWriting !== null || nextTranslation !== null)
+            ? Math.round(
+                (prev.listeningScore248 ?? 0) +
+                  (prev.readingScore248 ?? 0) +
+                  (nextWriting ?? 0) +
+                  (nextTranslation ?? 0)
+              )
+            : prev.combinedTotal710 ?? null;
+        return {
+          ...prev,
+          writingScore106: nextWriting,
+          writingScoreSource: nextWritingSource,
+          translationScore106: nextTranslation,
+          translationScoreSource: nextTranslationSource,
+          combinedTotal710,
+        };
+      });
+    },
+    []
+  );
+
   const handleConfirmExamSkipDialog = () => {
     const dialog = examSkipDialog;
     if (!dialog) return;
@@ -3206,7 +3247,16 @@ export function PracticeWorkspace({
                       本次为单篇精练判分，仅将已作答的错题同步至错题本（未作答题目不污染错题本），本篇已显示标准答案与解析。整卷估分按未作答题目计 0 分折算。
                     </>
                   ) : scoreReport.hasOnlySubjective ? (
-                    <>本次仅提交了主观题，主观题不参与客观自动判分。</>
+                    <>
+                      本次仅提交了主观题
+                      {scoreReport.writingScore106 != null
+                        ? ` · 写作预估 ${scoreReport.writingScore106}/106.5`
+                        : ""}
+                      {scoreReport.translationScore106 != null
+                        ? ` · 翻译预估 ${scoreReport.translationScore106}/106.5`
+                        : ""}
+                      ，可在对应模块点击「AI 逐句精批」获取详细纠错与润色。
+                    </>
                   ) : scoreReport.isFullPaperAttempt &&
                     scoreReport.estimatedObjective497 !== null ? (
                     <>
@@ -3221,9 +3271,26 @@ export function PracticeWorkspace({
                         : scoreReport.listeningScore248 !== null
                           ? "）"
                           : ""}
-                      {scoreReport.realMaxScore === 710
-                        ? `，折合四级 710 分制估分约 ${scoreReport.projectedTotal710} 分`
-                        : `，折合本卷真实满分 ${scoreReport.realMaxScore} 分制估分约 ${scoreReport.projectedRealMaxScore} 分`}
+                      {scoreReport.combinedTotal710 != null ? (
+                        <>
+                          ；主观题
+                          {scoreReport.writingScore106 != null
+                            ? `写作 ${scoreReport.writingScore106}/106.5${scoreReport.writingScoreSource === "ai" ? "(AI)" : ""}`
+                            : ""}
+                          {scoreReport.writingScore106 != null &&
+                          scoreReport.translationScore106 != null
+                            ? " · "
+                            : ""}
+                          {scoreReport.translationScore106 != null
+                            ? `翻译 ${scoreReport.translationScore106}/106.5${scoreReport.translationScoreSource === "ai" ? "(AI)" : ""}`
+                            : ""}
+                          ，<strong>四项合算 710 总分约 {scoreReport.combinedTotal710} 分</strong>
+                        </>
+                      ) : scoreReport.realMaxScore === 710 ? (
+                        `，折合四级 710 分制估分约 ${scoreReport.projectedTotal710} 分`
+                      ) : (
+                        `，折合本卷真实满分 ${scoreReport.realMaxScore} 分制估分约 ${scoreReport.projectedRealMaxScore} 分`
+                      )}
                       · 已作答的错题已自动同步至错题本。
                     </>
                   ) : (
@@ -3464,23 +3531,27 @@ export function PracticeWorkspace({
 
       {activePart === "writing" && paper.parts.writing && (
         <WritingView
+          paperId={paper.id}
           section={paper.parts.writing}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
           value={writingText}
           onChange={setWritingText}
           onWordClick={handleWordClick}
+          onGraded={handleSubjectiveGraded}
         />
       )}
 
       {activePart === "translation" && paper.parts.translation && (
         <TranslationView
+          paperId={paper.id}
           section={paper.parts.translation}
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
           value={translationText}
           onChange={setTranslationText}
           onWordClick={handleWordClick}
+          onGraded={handleSubjectiveGraded}
         />
       )}
 

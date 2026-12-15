@@ -3,25 +3,30 @@
 import { Languages } from "lucide-react";
 import type { StudyMode } from "@/lib/practice/modes";
 import type { TranslationSection } from "@/lib/schema/paper";
+import type { SubjectiveGradeReport } from "@/lib/scoring/subjective";
 import { SubjectiveGradePanel } from "./SubjectiveGradePanel";
 import { TokenizedText } from "./TokenizedText";
 
 interface TranslationViewProps {
+  paperId: string;
   section: TranslationSection;
   studyMode: StudyMode;
   unitSubmitted: boolean;
   value: string;
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
+  onGraded?: (kind: "writing" | "translation", report: SubjectiveGradeReport) => void;
 }
 
 export function TranslationView({
+  paperId,
   section,
   studyMode,
   unitSubmitted,
   value,
   onChange,
   onWordClick,
+  onGraded,
 }: TranslationViewProps) {
   const sentenceBreakdown = section.sentenceBreakdown ?? [];
 
@@ -186,10 +191,12 @@ export function TranslationView({
             </div>
           ) : (
             <SubjectiveGradePanel
+              paperId={paperId}
               section={section}
               kind="translation"
               text={value}
               onWordClick={onWordClick}
+              onGraded={onGraded}
             />
           ))}
 

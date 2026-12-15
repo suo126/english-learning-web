@@ -53,6 +53,14 @@ export interface ScoreReport {
   missingParts: PaperSectionPart[];
   /** True when nothing objective was answered but subjective text was submitted. */
   hasOnlySubjective: boolean;
+  /** Writing score out of 106.5 when graded via AI or offline rubric. */
+  writingScore106?: number | null;
+  writingScoreSource?: "ai" | "offline" | null;
+  /** Translation score out of 106.5 when graded via AI or offline rubric. */
+  translationScore106?: number | null;
+  translationScoreSource?: "ai" | "offline" | null;
+  /** Combined 710 total summing objective + graded subjective sections. */
+  combinedTotal710?: number | null;
   items: QuestionGradeItem[];
 }
 
