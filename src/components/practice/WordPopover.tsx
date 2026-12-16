@@ -38,6 +38,7 @@ export function WordPopover({
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [customMeaning, setCustomMeaning] = useState("");
   const [retryTick, setRetryTick] = useState(0);
 
@@ -47,6 +48,7 @@ export function WordPopover({
     setLoading(true);
     setError(null);
     setSaved(false);
+    setSaveError(null);
     setData(null);
     setCustomMeaning("");
 
@@ -92,6 +94,11 @@ export function WordPopover({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (target && popoverRef.current?.contains(target)) return;
+      onClose();
+    };
     const onScroll = (e: Event) => {
       const target = e.target as Node | null;
       if (target && popoverRef.current?.contains(target)) return;
@@ -101,9 +108,11 @@ export function WordPopover({
       }
     };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown, true);
     window.addEventListener("scroll", onScroll, true);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown, true);
       window.removeEventListener("scroll", onScroll, true);
     };
   }, [selected, onClose]);
@@ -155,6 +164,7 @@ export function WordPopover({
       "";
     if (!meaningText || !savedWord) return;
     setSaving(true);
+    setSaveError(null);
     try {
       const res = await fetch("/api/review/vocab", {
         method: "POST",
@@ -175,7 +185,11 @@ export function WordPopover({
             detail: { word: savedWord.toLowerCase(), status: "learning" },
           })
         );
+      } else {
+        setSaveError("加入生词本失败，请稍后重试。");
       }
+    } catch {
+      setSaveError("网络异常，未能保存到生词本，请重试。");
     } finally {
       setSaving(false);
     }
@@ -363,6 +377,11 @@ export function WordPopover({
         <p className="mb-2.5 line-clamp-2 text-[11px] italic text-[var(--ink-muted)]">
           “{selected.contextSentence}”
         </p>
+        {saveError && (
+          <p className="mb-2 text-[11px] font-medium text-[var(--wrong)]" role="alert">
+            {saveError}
+          </p>
+        )}
         <button
           type="button"
           disabled={!canSaveVocab}

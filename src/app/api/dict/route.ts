@@ -1,11 +1,35 @@
 import { NextResponse } from "next/server";
 import { lookupWord } from "@/lib/dict/service";
+import { createRateLimiter, extractClientIp } from "@/lib/http/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 const MAX_QUERY_LENGTH = 64;
+const checkDictRateLimit = createRateLimiter({
+  maxRequests: 60,
+  windowMs: 60_000,
+});
 
 export async function GET(req: Request) {
+  const limit = checkDictRateLimit(extractClientIp(req));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        error: {
+          code: "RATE_LIMITED",
+          message: "查词请求过于频繁，请稍后再试。",
+        },
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(limit.retryAfterSec),
+          "Cache-Control": "no-store",
+        },
+      }
+    );
+  }
+
   const url = new URL(req.url);
   const raw = url.searchParams.get("word") ?? "";
   if (!raw.trim()) {

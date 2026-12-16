@@ -4,6 +4,7 @@ import { z } from "zod";
 import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { wrongQuestions } from "@/lib/db/schema";
+import { verifySameOrigin } from "@/lib/http/origin";
 import {
   parseErrorTags,
   serializeErrorTags,
@@ -14,11 +15,11 @@ export const dynamic = "force-dynamic";
 const PatchWrongSchema = z
   .object({
     id: z.number().int().positive().optional(),
-    paperId: z.string().min(1).optional(),
-    questionId: z.string().min(1).optional(),
-    note: z.string().optional(),
+    paperId: z.string().min(1).max(100).optional(),
+    questionId: z.string().min(1).max(100).optional(),
+    note: z.string().max(4000).optional(),
     status: z.enum(["unresolved", "resolved"]).optional(),
-    errorTags: z.array(z.string()).optional(),
+    errorTags: z.array(z.string().max(64)).max(20).optional(),
     reviewOutcome: z.enum(["correct", "wrong"]).optional(),
   })
   .refine(
@@ -61,6 +62,8 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  const originErr = verifySameOrigin(req);
+  if (originErr) return originErr;
   const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = PatchWrongSchema.safeParse(body);
@@ -152,6 +155,8 @@ export async function PATCH(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const originErr = verifySameOrigin(req);
+  if (originErr) return originErr;
   const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const cleanup = url.searchParams.get("cleanup");

@@ -36,6 +36,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
   const [resumeHref, setResumeHref] = useState(
     `/practice/${defaultPaperId}`
   );
+  const [loginHref, setLoginHref] = useState("/login");
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authLoaded, setAuthLoaded] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -48,6 +49,17 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
       setResumeHref(buildResumeHref(position.paperId, position));
     } else {
       setResumeHref(`/practice/${defaultPaperId}`);
+    }
+    if (pathname && pathname !== "/login") {
+      const search = typeof window !== "undefined" ? window.location.search : "";
+      const target = `${pathname}${search}`;
+      setLoginHref(
+        target && target !== "/"
+          ? `/login?returnTo=${encodeURIComponent(target)}`
+          : "/login"
+      );
+    } else {
+      setLoginHref("/login");
     }
   }, [pathname, defaultPaperId]);
 
@@ -152,7 +164,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
     {
       href: "/review",
       label: "错题与生词本",
-      shortLabel: "错题",
+      shortLabel: "复盘",
       icon: BookmarkCheck,
       active: pathname.startsWith("/review"),
     },
@@ -189,6 +201,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={item.active ? "page" : undefined}
                   className={`flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-xs font-medium transition-colors sm:min-h-0 sm:gap-1.5 sm:px-3 sm:text-sm ${
                     item.active
                       ? "bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20"
@@ -209,14 +222,10 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
           >
             <AppearancePopover />
             {!authLoaded ? (
-              <Link
-                href="/login"
-                className="flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)]/50 hover:text-[var(--ink)] sm:min-h-0 sm:px-2.5"
-              >
-                <LogIn className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden sm:inline">登录 / 注册</span>
-                <span className="sm:hidden">登录</span>
-              </Link>
+              <div
+                aria-hidden="true"
+                className="h-9 w-14 animate-pulse rounded-lg bg-[var(--paper-subtle)] sm:h-7 sm:w-20"
+              />
             ) : authUser ? (
               <>
                 <button
@@ -280,7 +289,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
               </>
             ) : (
               <Link
-                href="/login"
+                href={loginHref}
                 className={`flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-2.5 ${
                   pathname === "/login"
                     ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"

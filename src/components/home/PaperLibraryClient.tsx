@@ -602,27 +602,17 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     setRestored(true);
   }, [papers]);
 
-  // After the restored state has rendered, restore scroll or center the target card.
+  // After the restored state has rendered, restore saved scroll position without hijacking
+  // fresh top-of-page visits (users can use the "最近练习" banner to jump directly).
   useLayoutEffect(() => {
     if (!restored || !restorePendingRef.current) return;
     restorePendingRef.current = false;
-    const targetId = lastPosition?.paperId ?? null;
+    if (restoredScrollYRef.current <= 0) return;
     let raf1 = 0;
     let raf2 = 0;
     raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
-        if (restoredScrollYRef.current > 0) {
-          window.scrollTo({ top: restoredScrollYRef.current });
-        }
-        const target = targetId
-          ? document.getElementById(`paper-${targetId}`)
-          : null;
-        if (target) {
-          const rect = target.getBoundingClientRect();
-          if (rect.top < 0 || rect.bottom > window.innerHeight) {
-            target.scrollIntoView({ block: "center" });
-          }
-        }
+        window.scrollTo({ top: restoredScrollYRef.current });
         scrollYRef.current = window.scrollY;
       });
     });
@@ -630,7 +620,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
     };
-  }, [restored, lastPosition, papers]);
+  }, [restored]);
 
   useEffect(() => {
     const onScroll = () => {

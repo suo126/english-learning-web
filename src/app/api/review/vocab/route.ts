@@ -5,25 +5,26 @@ import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { dictCache, vocabEntries } from "@/lib/db/schema";
 import { normalizeWord, wordCandidates } from "@/lib/dict/service";
+import { verifySameOrigin } from "@/lib/http/origin";
 import { computeNextSm2 } from "@/lib/vocab/sm2";
 
 export const dynamic = "force-dynamic";
 
 const CreateVocabSchema = z.object({
-  word: z.string().min(1),
-  phonetic: z.string().default(""),
-  meaning: z.string().min(1),
-  contextSentence: z.string().default(""),
-  paperId: z.string().optional(),
-  unitId: z.string().optional(),
-  sentenceId: z.string().optional(),
-  note: z.string().default(""),
+  word: z.string().trim().min(1).max(64),
+  phonetic: z.string().max(128).default(""),
+  meaning: z.string().trim().min(1).max(500),
+  contextSentence: z.string().max(2000).default(""),
+  paperId: z.string().max(100).optional(),
+  unitId: z.string().max(100).optional(),
+  sentenceId: z.string().max(100).optional(),
+  note: z.string().max(2000).default(""),
 });
 
 const PatchVocabSchema = z.object({
   id: z.number().int().positive(),
-  note: z.string().optional(),
-  meaning: z.string().optional(),
+  note: z.string().max(2000).optional(),
+  meaning: z.string().trim().min(1).max(500).optional(),
   mastered: z.boolean().optional(),
   rating: z.enum(["again", "hard", "good", "easy"]).optional(),
 });
@@ -40,6 +41,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const originErr = verifySameOrigin(req);
+  if (originErr) return originErr;
   const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = CreateVocabSchema.safeParse(body);
@@ -109,7 +112,10 @@ export async function POST(req: Request) {
         paperId: parsed.data.paperId ?? undefined,
         unitId: parsed.data.unitId ?? undefined,
         sentenceId: parsed.data.sentenceId ?? undefined,
+        ...(parsed.data.note.trim().length > 0 ? { note: parsed.data.note } : {}),
         mastered: 0,
+        intervalDays: 0,
+        nextReviewAt: now,
         updatedAt: now,
       },
     });
@@ -132,6 +138,8 @@ export async function POST(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  const originErr = verifySameOrigin(req);
+  if (originErr) return originErr;
   const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = PatchVocabSchema.safeParse(body);
@@ -177,6 +185,10 @@ export async function PATCH(req: Request) {
   }
   if (parsed.data.mastered !== undefined) {
     updates.mastered = parsed.data.mastered ? 1 : 0;
+    if (!parsed.data.mastered && parsed.data.rating === undefined) {
+      updates.intervalDays = 0;
+      updates.nextReviewAt = now.toISOString();
+    }
   }
 
   await db
@@ -204,6 +216,8 @@ export async function PATCH(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const originErr = verifySameOrigin(req);
+  if (originErr) return originErr;
   const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const id = Number(url.searchParams.get("id"));

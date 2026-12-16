@@ -32,17 +32,32 @@ export async function GET(
 
   if (range) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-    if (!match) {
+    if (!match || (!match[1] && !match[2])) {
       return new NextResponse(null, {
         status: 416,
         headers: { "Content-Range": `bytes */${fileSize}` },
       });
     }
 
-    const start = match[1] ? Number.parseInt(match[1], 10) : 0;
-    const end = match[2]
-      ? Math.min(Number.parseInt(match[2], 10), fileSize - 1)
-      : fileSize - 1;
+    let start: number;
+    let end: number;
+    if (!match[1] && match[2]) {
+      // RFC 7233 suffix-byte-range-spec: bytes=-<suffix-length>
+      const suffixLength = Number.parseInt(match[2], 10);
+      if (!Number.isFinite(suffixLength) || suffixLength <= 0 || fileSize === 0) {
+        return new NextResponse(null, {
+          status: 416,
+          headers: { "Content-Range": `bytes */${fileSize}` },
+        });
+      }
+      start = Math.max(0, fileSize - suffixLength);
+      end = fileSize - 1;
+    } else {
+      start = Number.parseInt(match[1], 10);
+      end = match[2]
+        ? Math.min(Number.parseInt(match[2], 10), fileSize - 1)
+        : fileSize - 1;
+    }
 
     if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= fileSize) {
       return new NextResponse(null, {

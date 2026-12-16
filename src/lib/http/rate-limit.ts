@@ -23,10 +23,17 @@ function normalizeIp(value: string): string {
 }
 
 /**
- * Extracts the client IP, preferring `x-real-ip` and otherwise the last hop of
- * `x-forwarded-for` (the one appended by the nearest trusted proxy).
+ * Extracts the client IP, prioritizing platform-enforced headers:
+ * 1. `cf-connecting-ip` (Cloudflare Workers / Cloudflare edge; tamper-proof)
+ * 2. `x-real-ip` (reverse proxy)
+ * 3. last hop of `x-forwarded-for` (nearest trusted proxy)
  */
 export function extractClientIp(req: Request): string {
+  const cfIp = req.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) {
+    const normalized = normalizeIp(cfIp);
+    if (normalized) return normalized;
+  }
   const realIp = req.headers.get("x-real-ip")?.trim();
   if (realIp) {
     const normalized = normalizeIp(realIp);

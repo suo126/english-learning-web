@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
-import { ensureDbReady } from "@/lib/db";
+import { ensureDbReady, getClient } from "@/lib/db";
 import { attempts, subjectiveGrades, wrongQuestions } from "@/lib/db/schema";
-import { loadPaperById } from "@/lib/papers/loader";
+import { verifySameOrigin } from "@/lib/http/origin";
+import { getCachedPaperContentHash, loadPaperById } from "@/lib/papers/loader";
 import type { Paper } from "@/lib/schema/paper";
 import { gradeObjectiveSubmission } from "@/lib/scoring/cet4";
 import {
@@ -17,22 +18,22 @@ import { computeSubjectiveTextHash } from "@/lib/scoring/subjective-hash";
 export const dynamic = "force-dynamic";
 
 const SubmitAttemptSchema = z.object({
-  paperId: z.string().min(1),
-  scope: z.string().default("full"),
+  paperId: z.string().min(1).max(100),
+  scope: z.string().max(100).default("full"),
   mode: z.enum(["practice", "exam"]).default("practice"),
-  answers: z.record(z.string(), z.string()).default({}),
-  eliminated: z.record(z.string(), z.array(z.string())).default({}),
+  answers: z.record(z.string().max(64), z.string().max(64)).default({}),
+  eliminated: z.record(z.string().max(64), z.array(z.string().max(16)).max(16)).default({}),
   subjective: z
     .object({
-      writingText: z.string().optional(),
-      translationText: z.string().optional(),
+      writingText: z.string().max(20_000).optional(),
+      translationText: z.string().max(20_000).optional(),
     })
     .optional(),
   skippedParts: z
     .array(z.enum(["listening", "writing", "translation"]))
     .optional()
     .default([]),
-  durationSec: z.number().int().nonnegative().default(0),
+  durationSec: z.number().int().nonnegative().max(86_400).default(0),
 });
 
 /** Duplicate identical submissions inside this window collapse into one attempt. */
@@ -150,6 +151,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const originErr = verifySameOrigin(req);
+  if (originErr) return originErr;
   const identity = await resolveIdentity(req);
   const body = await req.json().catch(() => null);
   const parsed = SubmitAttemptSchema.safeParse(body);
@@ -190,6 +193,8 @@ export async function POST(req: Request) {
     scope === "full" ||
     (scope === "listening" && (paper.parts.listening?.units.length ?? 0) > 0) ||
     (scope === "reading" && (paper.parts.reading?.units.length ?? 0) > 0) ||
+    (scope === "writing" && Boolean(paper.parts.writing)) ||
+    (scope === "translation" && Boolean(paper.parts.translation)) ||
     validUnitIds.has(scope);
   if (!isValidScope) {
     return applySessionCookies(
@@ -243,10 +248,19 @@ export async function POST(req: Request) {
     );
   }
 
+  const allowsSubjectiveOnly =
+    scope === "full" || scope === "writing" || scope === "translation";
   const hasSubjectiveText = Boolean(
-    subjective?.writingText?.trim() || subjective?.translationText?.trim()
+    (scope === "writing"
+      ? subjective?.writingText?.trim()
+      : scope === "translation"
+        ? subjective?.translationText?.trim()
+        : subjective?.writingText?.trim() || subjective?.translationText?.trim())
   );
-  if (Object.keys(scopedObjectiveAnswers).length === 0 && !hasSubjectiveText) {
+  if (
+    Object.keys(scopedObjectiveAnswers).length === 0 &&
+    (!allowsSubjectiveOnly || !hasSubjectiveText)
+  ) {
     return applySessionCookies(
       NextResponse.json(
         {
@@ -380,8 +394,9 @@ export async function POST(req: Request) {
     report.translationScore106 != null &&
     report.combinedTotal710 != null;
 
+  const hasAnsweredObjective = Object.keys(scopedObjectiveAnswers).length > 0;
   const estimatedScore =
-    report.isFullPaperAttempt && report.objectiveTotal > 0
+    report.isFullPaperAttempt && report.objectiveTotal > 0 && hasAnsweredObjective
       ? hasCompleteFourPartsScore
         ? report.combinedTotal710!
         : report.realMaxScore === 710
@@ -389,12 +404,15 @@ export async function POST(req: Request) {
           : report.projectedRealMaxScore
       : null;
 
+  const paperHash = getCachedPaperContentHash(paperId, paper);
+
   if (isDuplicate) {
     attemptId = recent[0].id;
     await db
       .update(attempts)
       .set({
         mode,
+        paperHash,
         answersJson,
         eliminatedJson: JSON.stringify(eliminated),
         objectiveCorrect: report.objectiveCorrect,
@@ -410,98 +428,113 @@ export async function POST(req: Request) {
         )
       );
   } else {
-    await db.insert(attempts).values({
-      id: attemptId,
-      userId: identity.userId,
-      paperId,
-      scope,
-      mode,
-      answersJson,
-      eliminatedJson: JSON.stringify(eliminated),
-      objectiveCorrect: report.objectiveCorrect,
-      objectiveTotal: report.objectiveTotal,
-      estimatedScore,
-      durationSec,
-      submittedAt: now,
-    });
-  }
-
-  // Sync wrong questions scoped strictly to current user. A deduplicated
-  // re-submit must not inflate wrongCount again.
-  if (!isDuplicate) {
-    for (const item of report.items) {
-      if (item.userAnswer === "未答") {
-        continue;
-      }
-
-      const existing = await db
-        .select()
-        .from(wrongQuestions)
-        .where(
-          and(
-            eq(wrongQuestions.userId, identity.userId),
-            eq(wrongQuestions.paperId, paperId),
-            eq(wrongQuestions.questionId, item.questionId)
-          )
-        )
-        .limit(1);
-
-      if (!item.isCorrect) {
-        if (existing.length > 0) {
-          await db
-            .update(wrongQuestions)
-            .set({
-              userAnswer: item.userAnswer,
-              wrongCount: existing[0].wrongCount + 1,
-              correctStreak: 0,
-              status: "unresolved",
-              lastAnsweredAt: now,
-              updatedAt: now,
+    // Load existing wrong questions for this user + paper once, then apply
+    // attempt insert + all wrong_questions upserts in a single atomic batch.
+    const answeredItems = report.items.filter((item) => item.userAnswer !== "未答");
+    const existingRows =
+      answeredItems.length > 0
+        ? await db
+            .select({
+              id: wrongQuestions.id,
+              questionId: wrongQuestions.questionId,
+              wrongCount: wrongQuestions.wrongCount,
+              correctStreak: wrongQuestions.correctStreak,
+              status: wrongQuestions.status,
             })
+            .from(wrongQuestions)
             .where(
               and(
-                eq(wrongQuestions.id, existing[0].id),
-                eq(wrongQuestions.userId, identity.userId)
+                eq(wrongQuestions.userId, identity.userId),
+                eq(wrongQuestions.paperId, paperId)
               )
-            );
+            )
+        : [];
+    const existingByQId = new Map(existingRows.map((row) => [row.questionId, row]));
+
+    const batchStmts: Array<{ sql: string; args: (string | number | null)[] }> = [
+      {
+        sql: `INSERT INTO attempts (id, user_id, paper_id, paper_hash, scope, mode, answers_json, eliminated_json, objective_correct, objective_total, estimated_score, duration_sec, submitted_at)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          attemptId,
+          identity.userId,
+          paperId,
+          paperHash,
+          scope,
+          mode,
+          answersJson,
+          JSON.stringify(eliminated),
+          report.objectiveCorrect,
+          report.objectiveTotal,
+          estimatedScore,
+          durationSec,
+          now,
+        ],
+      },
+    ];
+
+    for (const item of answeredItems) {
+      const existing = existingByQId.get(item.questionId);
+      if (!item.isCorrect) {
+        if (existing) {
+          batchStmts.push({
+            sql: `UPDATE wrong_questions
+                  SET user_answer = ?, wrong_count = ?, correct_streak = 0, status = 'unresolved', last_answered_at = ?, updated_at = ?
+                  WHERE id = ? AND user_id = ?`,
+            args: [
+              item.userAnswer,
+              existing.wrongCount + 1,
+              now,
+              now,
+              existing.id,
+              identity.userId,
+            ],
+          });
         } else {
-          await db.insert(wrongQuestions).values({
-            userId: identity.userId,
-            paperId,
-            paperTitle: paper.title,
-            unitId: item.unitId,
-            unitTitle: item.unitTitle,
-            partType: item.partType,
-            questionId: item.questionId,
-            questionNumber: item.questionNumber,
-            promptSnapshot: item.promptSnapshot,
-            userAnswer: item.userAnswer,
-            correctAnswer: item.correctAnswer,
-            wrongCount: 1,
-            correctStreak: 0,
-            status: "unresolved",
-            lastAnsweredAt: now,
-            note: "",
-            updatedAt: now,
+          batchStmts.push({
+            sql: `INSERT INTO wrong_questions (user_id, paper_id, paper_title, unit_id, unit_title, part_type, question_id, question_number, prompt_snapshot, user_answer, correct_answer, wrong_count, correct_streak, status, last_answered_at, note, updated_at)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, 'unresolved', ?, '', ?)
+                  ON CONFLICT(user_id, paper_id, question_id) DO UPDATE SET
+                    user_answer = excluded.user_answer,
+                    wrong_count = wrong_questions.wrong_count + 1,
+                    correct_streak = 0,
+                    status = 'unresolved',
+                    last_answered_at = excluded.last_answered_at,
+                    updated_at = excluded.updated_at`,
+            args: [
+              identity.userId,
+              paperId,
+              paper.title,
+              item.unitId,
+              item.unitTitle,
+              item.partType,
+              item.questionId,
+              item.questionNumber,
+              item.promptSnapshot,
+              item.userAnswer,
+              item.correctAnswer,
+              now,
+              now,
+            ],
           });
         }
-      } else if (existing.length > 0 && existing[0].status !== "resolved") {
-        await db
-          .update(wrongQuestions)
-          .set({
-            status: "resolved",
-            correctStreak: existing[0].correctStreak + 1,
-            lastAnsweredAt: now,
-            updatedAt: now,
-          })
-          .where(
-            and(
-              eq(wrongQuestions.id, existing[0].id),
-              eq(wrongQuestions.userId, identity.userId)
-            )
-          );
+      } else if (existing && existing.status !== "resolved") {
+        batchStmts.push({
+          sql: `UPDATE wrong_questions
+                SET status = 'resolved', correct_streak = ?, last_answered_at = ?, updated_at = ?
+                WHERE id = ? AND user_id = ?`,
+          args: [
+            existing.correctStreak + 1,
+            now,
+            now,
+            existing.id,
+            identity.userId,
+          ],
+        });
       }
     }
+
+    await getClient().batch(batchStmts, "write");
   }
 
   return applySessionCookies(

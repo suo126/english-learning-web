@@ -767,6 +767,61 @@ export function TokenReader({
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
+      {/* Mobile < lg Sticky Pinned Sentence Card (outside left pane so it stays sticky over questions) */}
+      {pinnedSentenceInfo && (
+        <div className="sticky top-14 z-30 rounded-xl border border-amber-300 bg-amber-50/95 p-3 shadow-md backdrop-blur lg:hidden">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
+              <Pin className="h-3.5 w-3.5" />
+              <span>已钉住定位句 · {pinnedSentenceInfo.paraLabel}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPinnedExpanded((v) => !v)}
+                className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-900"
+              >
+                {pinnedExpanded ? (
+                  <>
+                    <ChevronUp className="h-3 w-3" />
+                    收起
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="h-3 w-3" />
+                    展开
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPinnedSentenceId(null);
+                  setPinnedExpanded(false);
+                }}
+                className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-900 hover:bg-amber-100"
+                title="取消钉住"
+              >
+                <X className="h-3 w-3" />
+                取消钉住
+              </button>
+            </div>
+          </div>
+          <p
+            className={`font-reading text-xs leading-relaxed text-amber-950 ${
+              pinnedExpanded ? "" : "line-clamp-3"
+            }`}
+          >
+            {pinnedSentenceInfo.sentence.en.replace(/\{\{(\d+)\}\}/g, "___")}
+          </p>
+          {allowShowZh && getSentenceZh(pinnedSentenceInfo.sentence) && (
+            <p className="mt-1 border-t border-amber-200/80 pt-1 text-[11px] leading-relaxed text-amber-900/85">
+              {getSentenceZh(pinnedSentenceInfo.sentence)}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Left Pane: Passage */}
       <section
         onMouseUp={handlePassageMouseUp}
@@ -930,61 +985,6 @@ export function TokenReader({
             <span className="text-[var(--ink-muted)]/70 underline decoration-dotted underline-offset-2">
               修饰淡化
             </span>
-          </div>
-        )}
-
-        {/* Mobile < lg Sticky Pinned Sentence Card */}
-        {pinnedSentenceInfo && (
-          <div className="sticky top-14 z-30 mb-3 rounded-xl border border-amber-300 bg-amber-50/95 p-3 shadow-md backdrop-blur lg:hidden">
-            <div className="mb-1.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
-                <Pin className="h-3.5 w-3.5" />
-                <span>已钉住定位句 · {pinnedSentenceInfo.paraLabel}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setPinnedExpanded((v) => !v)}
-                  className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-900"
-                >
-                  {pinnedExpanded ? (
-                    <>
-                      <ChevronUp className="h-3 w-3" />
-                      收起
-                    </>
-                  ) : (
-                    <>
-                      <ChevronDown className="h-3 w-3" />
-                      展开
-                    </>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPinnedSentenceId(null);
-                    setPinnedExpanded(false);
-                  }}
-                  className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-900 hover:bg-amber-100"
-                  title="取消钉住"
-                >
-                  <X className="h-3 w-3" />
-                  取消钉住
-                </button>
-              </div>
-            </div>
-            <p
-              className={`font-reading text-xs leading-relaxed text-amber-950 ${
-                pinnedExpanded ? "" : "line-clamp-3"
-              }`}
-            >
-              {pinnedSentenceInfo.sentence.en.replace(/\{\{(\d+)\}\}/g, "___")}
-            </p>
-            {allowShowZh && getSentenceZh(pinnedSentenceInfo.sentence) && (
-              <p className="mt-1 border-t border-amber-200/80 pt-1 text-[11px] leading-relaxed text-amber-900/85">
-                {getSentenceZh(pinnedSentenceInfo.sentence)}
-              </p>
-            )}
           </div>
         )}
 
@@ -2274,8 +2274,9 @@ export function TokenReader({
                       </div>
                     )}
 
-                    {/* Post-check Wrong Question Error Tagging Row */}
+                    {/* Post-check Wrong Question Error Tagging Row (hidden when AnswerReviewPanel is open to avoid duplicate tag rows) */}
                     {isQuestionChecked &&
+                      !openReviewQuestionIds.has(q.id) &&
                       Boolean(selected) &&
                       selected !== q.answer &&
                       onToggleWrongErrorTag &&
