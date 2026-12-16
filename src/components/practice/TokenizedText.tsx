@@ -449,7 +449,7 @@ export function TokenizedText({
                   ? (e) => {
                       e.stopPropagation();
                       const selText = window.getSelection()?.toString().trim() ?? "";
-                      if (selText.includes(" ")) return;
+                      if (selText.length > 0) return;
                       onWordClick(
                         part.text,
                         cleanContextSentence,

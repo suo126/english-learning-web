@@ -87,7 +87,7 @@ export function isVocabDue(
   item: { mastered: number; nextReviewAt?: string | null },
   now: Date = new Date()
 ): boolean {
-  if (item.mastered === 1 && !item.nextReviewAt) return false;
+  if (item.mastered === 1) return false;
   if (!item.nextReviewAt) return true;
   const dueTime = Date.parse(item.nextReviewAt);
   if (Number.isNaN(dueTime)) return true;

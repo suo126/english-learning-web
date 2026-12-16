@@ -550,37 +550,42 @@ export function AnswerReviewPanel({
           <span className="inline-flex items-center gap-1.5">
             <NotebookPen className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>
-              错因标签与笔记{errorTags.length > 0 ? `（已选 ${errorTags.length}）` : ""}
+              {partType === "reading" ? "错因标签与笔记" : "本题复盘笔记"}
+              {partType === "reading" && errorTags.length > 0
+                ? `（已选 ${errorTags.length}）`
+                : ""}
             </span>
           </span>
           <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)] transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-2.5 border-t border-[var(--paper-border)] px-3 py-2.5">
-          <div>
-            <div className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)]">
-              <Tag className="h-3 w-3" />
-              <span>点选错因（自动写入本题笔记）</span>
+          {partType === "reading" && (
+            <div>
+              <div className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)]">
+                <Tag className="h-3 w-3" />
+                <span>点选错因（自动同步错题本与本地笔记）</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {READING_ERROR_TAGS.map((tag) => {
+                  const active = errorTags.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => handleToggleTag(tag)}
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                        active
+                          ? "border-rose-500 bg-rose-600 text-white shadow-xs"
+                          : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-rose-400 hover:text-rose-700"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {READING_ERROR_TAGS.map((tag) => {
-                const active = errorTags.includes(tag);
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => handleToggleTag(tag)}
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
-                      active
-                        ? "border-rose-500 bg-rose-600 text-white shadow-xs"
-                        : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-rose-400 hover:text-rose-700"
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          )}
           <textarea
             value={noteText}
             onChange={(e) => handleNoteChange(e.target.value)}

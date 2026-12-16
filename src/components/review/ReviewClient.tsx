@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowUpDown,
@@ -50,6 +50,7 @@ export function ReviewClient({
   initialVocab,
   initialStats,
 }: ReviewClientProps) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const filterParam = searchParams.get("filter");
@@ -76,6 +77,31 @@ export function ReviewClient({
     initialWrongs.some((w) => w.status === "unresolved");
 
   const [tab, setTab] = useState<"wrong" | "vocab" | "stats">(initialTab);
+  const [confirmDeleteWrongId, setConfirmDeleteWrongId] = useState<number | null>(
+    null
+  );
+
+  useEffect(() => {
+    const nextTab: "wrong" | "vocab" | "stats" =
+      tabParam === "vocab" ? "vocab" : tabParam === "stats" ? "stats" : "wrong";
+    setTab(nextTab);
+  }, [tabParam]);
+
+  const handleTabChange = useCallback(
+    (nextTab: "wrong" | "vocab" | "stats") => {
+      setTab(nextTab);
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextTab === "wrong") {
+        params.delete("tab");
+      } else {
+        params.set("tab", nextTab);
+      }
+      params.delete("autostart");
+      const query = params.toString();
+      router.replace(query ? `/review?${query}` : "/review", { scroll: false });
+    },
+    [router, searchParams]
+  );
   const [wrongSrsOpen, setWrongSrsOpen] = useState(initialWrongSrsOpen);
   const [wrongs, setWrongs] = useState<WrongQuestionRow[]>(initialWrongs);
   const [vocabs, setVocabs] = useState<VocabEntryRow[]>(initialVocab);
@@ -174,36 +200,49 @@ export function ReviewClient({
 
   const handleSaveWrongNote = async (id: number) => {
     const note = wrongNotes[id] ?? "";
-    const res = await fetch("/api/review/wrong", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, note }),
-    });
-    if (res.ok) {
-      const json = (await res.json()) as { item: WrongQuestionRow | null };
-      if (json.item) {
-        setWrongs((prev) => prev.map((w) => (w.id === id ? json.item! : w)));
-        setSavedNoticeId(id);
-        setTimeout(() => setSavedNoticeId(null), 1600);
+    try {
+      const res = await fetch("/api/review/wrong", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, note }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { item: WrongQuestionRow | null };
+        if (json.item) {
+          setWrongs((prev) => prev.map((w) => (w.id === id ? json.item! : w)));
+          setSavedNoticeId(id);
+          setTimeout(() => setSavedNoticeId(null), 1600);
+        }
+      } else {
+        showToast({ kind: "error", message: "保存笔记失败，请稍后重试" });
       }
+    } catch {
+      showToast({ kind: "error", message: "网络异常，笔记未能保存" });
     }
   };
 
   const handleToggleWrongStatus = async (item: WrongQuestionRow) => {
     const nextStatus =
       item.status === "resolved" ? "unresolved" : "resolved";
-    const res = await fetch("/api/review/wrong", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: item.id, status: nextStatus }),
-    });
-    if (res.ok) {
-      const json = (await res.json()) as { item: WrongQuestionRow | null };
-      if (json.item) {
-        setWrongs((prev) =>
-          prev.map((w) => (w.id === item.id ? json.item! : w))
-        );
+    try {
+      const res = await fetch("/api/review/wrong", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id, status: nextStatus }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { item: WrongQuestionRow | null };
+        if (json.item) {
+          setWrongs((prev) =>
+            prev.map((w) => (w.id === item.id ? json.item! : w))
+          );
+          router.refresh();
+        }
+      } else {
+        showToast({ kind: "error", message: "更新错题状态失败，请稍后重试" });
       }
+    } catch {
+      showToast({ kind: "error", message: "网络异常，未能更新错题状态" });
     }
   };
 
@@ -235,6 +274,7 @@ export function ReviewClient({
           setWrongs((prev) =>
             prev.map((w) => (w.id === item.id ? json.item! : w))
           );
+          router.refresh();
         }
       } else {
         // Revert on failure
@@ -243,16 +283,32 @@ export function ReviewClient({
             w.id === item.id ? { ...w, errorTags: item.errorTags } : w
           )
         );
+        showToast({ kind: "error", message: "更新错因标签失败，请稍后重试" });
       }
+    } catch {
+      setWrongs((prev) =>
+        prev.map((w) =>
+          w.id === item.id ? { ...w, errorTags: item.errorTags } : w
+        )
+      );
+      showToast({ kind: "error", message: "网络异常，错因标签未保存" });
     } finally {
       setTaggingWrongId(null);
     }
   };
 
   const handleDeleteWrong = async (id: number) => {
-    const res = await fetch(`/api/review/wrong?id=${id}`, { method: "DELETE" });
-    if (res.ok) {
-      setWrongs((prev) => prev.filter((w) => w.id !== id));
+    try {
+      const res = await fetch(`/api/review/wrong?id=${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setWrongs((prev) => prev.filter((w) => w.id !== id));
+        setConfirmDeleteWrongId(null);
+        router.refresh();
+      } else {
+        showToast({ kind: "error", message: "删除错题失败，请稍后重试" });
+      }
+    } catch {
+      showToast({ kind: "error", message: "网络异常，删除错题失败" });
     }
   };
 
@@ -563,42 +619,52 @@ export function ReviewClient({
 
       {/* Main Switch Tabs */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1 text-xs">
+        <div
+          role="tablist"
+          aria-label="复盘模块切换"
+          className="grid w-full grid-cols-3 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1 text-xs sm:inline-flex sm:w-auto"
+        >
           <button
             type="button"
-            onClick={() => setTab("wrong")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-semibold transition ${
+            role="tab"
+            aria-selected={tab === "wrong"}
+            onClick={() => handleTabChange("wrong")}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:gap-1.5 sm:px-4 ${
               tab === "wrong"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
-            <AlertCircle className="h-3.5 w-3.5" />
-            <span>错题复盘 ({wrongs.length})</span>
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">错题 ({wrongs.length})</span>
           </button>
           <button
             type="button"
-            onClick={() => setTab("vocab")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition sm:px-4 ${
+            role="tab"
+            aria-selected={tab === "vocab"}
+            onClick={() => handleTabChange("vocab")}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:gap-1.5 sm:px-4 ${
               tab === "vocab"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
-            <BookMarked className="h-3.5 w-3.5" />
-            <span>生词本 ({vocabs.length})</span>
+            <BookMarked className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">生词本 ({vocabs.length})</span>
           </button>
           <button
             type="button"
-            onClick={() => setTab("stats")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition sm:px-4 ${
+            role="tab"
+            aria-selected={tab === "stats"}
+            onClick={() => handleTabChange("stats")}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:gap-1.5 sm:px-4 ${
               tab === "stats"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
-            <BarChart3 className="h-3.5 w-3.5" />
-            <span>学习诊断</span>
+            <BarChart3 className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">学习诊断</span>
           </button>
         </div>
 
@@ -961,49 +1027,71 @@ export function ReviewClient({
                           {item.status === "resolved" ? "标为待攻克" : "标为已改对"}
                         </span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteWrong(item.id)}
-                        className="rounded-lg p-1.5 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
-                        title="删除此条错题"
-                        aria-label="删除此条错题"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      {confirmDeleteWrongId === item.id ? (
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteWrong(item.id)}
+                            className="rounded-lg bg-[var(--wrong)] px-2 py-1 text-[11px] font-semibold text-white hover:brightness-95"
+                          >
+                            确认删除
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteWrongId(null)}
+                            className="rounded-lg border border-[var(--paper-border)] px-2 py-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                          >
+                            取消
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteWrongId(item.id)}
+                          className="rounded-lg p-1.5 text-[var(--ink-muted)] hover:bg-[var(--wrong-soft)] hover:text-[var(--wrong)]"
+                          title="删除此条错题"
+                          aria-label="删除此条错题"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
 
-                  {/* Quick reading error-tag tagging */}
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--paper-border)] pt-3">
-                    <span className="mr-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">
-                      <Tag className="h-3 w-3" />
-                      <span>错因标注</span>
-                    </span>
-                    {READING_ERROR_TAGS.map((tag) => {
-                      const active = itemTags.includes(tag);
-                      return (
-                        <button
-                          key={tag}
-                          type="button"
-                          disabled={taggingWrongId === item.id}
-                          onClick={() => handleToggleWrongErrorTag(item, tag)}
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition disabled:opacity-60 ${
-                            active
-                              ? "border-rose-300 bg-amber-100 text-rose-700"
-                              : "border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-rose-300 hover:text-rose-600"
-                          }`}
-                        >
-                          {active && <Check className="h-3 w-3" />}
-                          <span>{tag}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {/* Quick reading error-tag tagging (reading questions only) */}
+                  {item.partType === "reading" && (
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--paper-border)] pt-3">
+                      <span className="mr-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                        <Tag className="h-3 w-3" />
+                        <span>错因标注</span>
+                      </span>
+                      {READING_ERROR_TAGS.map((tag) => {
+                        const active = itemTags.includes(tag);
+                        return (
+                          <button
+                            key={tag}
+                            type="button"
+                            disabled={taggingWrongId === item.id}
+                            onClick={() => handleToggleWrongErrorTag(item, tag)}
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition disabled:opacity-60 ${
+                              active
+                                ? "border-rose-300 bg-amber-100 text-rose-700"
+                                : "border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-rose-300 hover:text-rose-600"
+                            }`}
+                          >
+                            {active && <Check className="h-3 w-3" />}
+                            <span>{tag}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {/* Personal Note Editor */}
                   <div className="mt-3 flex flex-col gap-2 border-t border-[var(--paper-border)] pt-3 sm:flex-row">
                     <input
                       type="text"
+                      aria-label={`第 ${item.questionNumber} 题错因笔记`}
                       value={wrongNotes[item.id] ?? ""}
                       onChange={(e) =>
                         setWrongNotes((prev) => ({
@@ -1011,7 +1099,13 @@ export function ReviewClient({
                           [item.id]: e.target.value,
                         }))
                       }
-                      placeholder="记录错因笔记（如：生词障碍 / 同义替换没听出 / 偷换概念）..."
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          void handleSaveWrongNote(item.id);
+                        }
+                      }}
+                      placeholder="记录错因笔记（按回车保存，如：生词障碍 / 同义替换没听出 / 偷换概念）..."
                       className="flex-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
                     />
                     <button

@@ -418,7 +418,13 @@ export function HomeOverview({
                 aria-label="加载待攻克错题数"
               />
             ) : (
-              <div className="text-xl font-bold text-[var(--wrong)]">
+              <div
+                className={`text-xl font-bold ${
+                  (unresolvedWrongs ?? 0) > 0
+                    ? "text-[var(--wrong)]"
+                    : "text-[var(--correct)]"
+                }`}
+              >
                 {unresolvedWrongs ?? "—"}
               </div>
             )}

@@ -177,8 +177,10 @@ const COMMON_CAPITALIZED_WORDS = new Set([
  * apostrophe matters: `student’s` and `student's` must normalize to the same
  * key, otherwise the dictionary lookup misses every possessive in the papers.
  */
+const VALID_NORMALIZED_WORD_RE = /^[a-z](?:[a-z' -]{0,46}[a-z])?$/;
+
 export function normalizeWord(raw: string): string {
-  return raw
+  const cleaned = raw
     .slice(0, 128)
     .replace(/[’‘`´]/g, "'")
     .replace(/[‐‑‒–—−]/g, "-")
@@ -187,6 +189,10 @@ export function normalizeWord(raw: string): string {
     .toLowerCase()
     .replace(/^[^a-z]+/, "")
     .replace(/[^a-z]+$/, "");
+  if (!cleaned || cleaned.length > 48 || !VALID_NORMALIZED_WORD_RE.test(cleaned)) {
+    return "";
+  }
+  return cleaned;
 }
 
 const PHRASE_RE = /^[a-z][a-z'-]*(?: [a-z][a-z'-]*){1,3}$/;
@@ -411,9 +417,18 @@ async function fetchMyMemoryGloss(word: string): Promise<GlossOutcome> {
     );
     if (!res.ok) return { text: "", unavailable: true };
     const json = (await res.json()) as {
+      responseStatus?: number | string;
+      quotaFinished?: boolean;
       responseData?: { translatedText?: string };
     };
     const text = json.responseData?.translatedText?.trim() ?? "";
+    if (
+      json.quotaFinished === true ||
+      (json.responseStatus !== undefined && Number(json.responseStatus) !== 200) ||
+      /MYMEMORY WARNING/i.test(text)
+    ) {
+      return { text: "", unavailable: true };
+    }
     if (!isAcceptableMyMemoryGloss(word, text)) {
       // A definitive "no usable gloss" rather than a service failure: the
       // popover should honestly say the word is not covered, not that the

@@ -559,6 +559,25 @@ export function ListeningPlayer({
     }
   }, [isExamLocked]);
 
+  // Switching from study mode into exam mode must pause any lingering study playback
+  // so audio never continues running in the background at study speed before exam starts.
+  useEffect(() => {
+    if (isExamMode && !examSessionActive) {
+      setSpeed(1.0);
+      setLoopSentenceId(null);
+      setReplayRange(null);
+      setAbLoopActive(false);
+      const audio = audioRef.current;
+      if (audio) {
+        if (!audio.paused) {
+          audio.pause();
+          setIsPlaying(false);
+        }
+        audio.playbackRate = 1.0;
+      }
+    }
+  }, [isExamMode, examSessionActive]);
+
   // Sync default blind mask when studyMode / submission changes
   useEffect(() => {
     if (isReadingOnly || isAnalysisMode || unitSubmitted) {
