@@ -82,6 +82,17 @@ export function writeLastPracticePosition(
   }
 }
 
+export function clearLastPracticePosition(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(LAST_PAPER_STORAGE_KEY);
+    window.localStorage.removeItem(LAST_POSITION_STORAGE_KEY);
+    window.localStorage.removeItem("cet4-library-state");
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function buildResumeHref(
   paperId: string,
   position: LastPracticePosition | null

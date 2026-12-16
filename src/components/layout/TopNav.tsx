@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import {
   buildResumeHref,
+  clearLastPracticePosition,
   readLastPracticePosition,
 } from "@/lib/practice/last-position";
 import { AppearancePopover } from "./AppearancePopover";
@@ -109,13 +110,18 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
     if (loggingOut) return;
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      if (!res.ok) {
+        return;
+      }
+      clearLastPracticePosition();
+      setResumeHref(`/practice/${defaultPaperId}`);
       setAuthUser(null);
       setMobileMenuOpen(false);
       window.dispatchEvent(new Event("cet4-auth-changed"));
       router.refresh();
     } catch {
-      // ignore logout error
+      // keep current auth state intact when logout request fails
     } finally {
       setLoggingOut(false);
     }

@@ -185,24 +185,10 @@ export async function resolveIdentity(req?: Request): Promise<ResolvedIdentity> 
   if (verifiedGuestId && rawGuest) {
     await ensureGuestUserRow(verifiedGuestId, rawGuest);
     const resolved = await findUserFollowingMerge(verifiedGuestId);
-    if (resolved) {
-      if (resolved.wasMerged) {
-        return {
-          userId: resolved.user.id,
-          kind: resolved.user.kind,
-          email: resolved.user.email,
-          displayName: resolved.user.displayName,
-          guestCookieToSet:
-            resolved.user.kind === "guest"
-              ? createSignedGuestCookieValue(resolved.user.id)
-              : null,
-          sessionCookieToSet:
-            resolved.user.kind === "account"
-              ? createSessionCookieValue(resolved.user.id)
-              : null,
-        };
-      }
-
+    // Security: a guest cookie that has already been merged into an account
+    // must NEVER auto-authenticate or mint a fresh account session cookie.
+    // Treat it as consumed and fall through to mint a fresh guest session.
+    if (resolved && !resolved.wasMerged && resolved.user.kind === "guest") {
       return {
         userId: resolved.user.id,
         kind: resolved.user.kind,
@@ -253,7 +239,8 @@ export async function peekIdentity(req?: Request): Promise<ResolvedIdentity | nu
   const verifiedGuestId = verifySignedGuestCookieValue(rawGuest);
   if (verifiedGuestId) {
     const resolved = await findUserFollowingMerge(verifiedGuestId);
-    if (resolved) {
+    // Do not authenticate as an account via a stale/merged guest cookie.
+    if (resolved && !resolved.wasMerged && resolved.user.kind === "guest") {
       return {
         userId: resolved.user.id,
         kind: resolved.user.kind,

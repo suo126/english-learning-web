@@ -45,6 +45,7 @@ export default async function ReviewPage() {
       }
     >
       <ReviewClient
+        key={identity?.userId ?? "anon"}
         initialWrongs={wrongs}
         initialVocab={vocabs}
         initialStats={stats}

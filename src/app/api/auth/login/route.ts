@@ -9,8 +9,9 @@ import {
 } from "@/lib/auth/password";
 import {
   applySessionCookies,
+  clearGuestCookie,
   createSessionCookieValue,
-  resolveIdentity,
+  peekIdentity,
 } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { users } from "@/lib/db/schema";
@@ -78,8 +79,8 @@ export async function POST(req: Request) {
       return apiErrorResponse(401, "INVALID_CREDENTIALS", "邮箱或密码错误");
     }
 
-    const identity = await resolveIdentity(req);
-    if (identity.kind === "guest" && identity.userId !== account.id) {
+    const identity = await peekIdentity(req);
+    if (identity && identity.kind === "guest" && identity.userId !== account.id) {
       await mergeGuestIntoAccount(identity.userId, account.id);
     }
 
@@ -98,6 +99,7 @@ export async function POST(req: Request) {
       }
     );
 
+    clearGuestCookie(res);
     return applySessionCookies(res, {
       guestCookieToSet: null,
       sessionCookieToSet: createSessionCookieValue(account.id),

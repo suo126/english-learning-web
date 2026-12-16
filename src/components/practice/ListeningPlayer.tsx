@@ -779,14 +779,15 @@ export function ListeningPlayer({
     setSpeed(1.0);
     setCurrentSec(startSec);
     currentSecRef.current = startSec;
-    onExamSessionStart?.();
     audio
       .play()
       .then(() => {
+        onExamSessionStart?.();
         setIsPlaying(true);
         setAudioError(null);
       })
       .catch(() => {
+        setIsPlaying(false);
         setAudioError(
           "浏览器未能播放该音频，请再次点击「开始考试播放」或检查音频文件是否完整。"
         );
