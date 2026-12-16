@@ -1897,10 +1897,17 @@ export function TokenReader({
                                       <TokenizedText
                                         text={opt.text}
                                         sentenceId={`opt-${q.id}-${opt.key}`}
-                                        allowWordLookup={allowWordLookup}
-                                        interactionTool={effectiveTool}
+                                        allowWordLookup={
+                                          !canInteractQuestion && allowWordLookup
+                                        }
+                                        interactionTool={
+                                          canInteractQuestion
+                                            ? "lookup"
+                                            : effectiveTool
+                                        }
                                         highlightedTokens={highlightedTokens}
                                         onToggleTokenHighlight={
+                                          !canInteractQuestion &&
                                           onToggleReadingHighlight
                                             ? (tokKey) =>
                                                 onToggleReadingHighlight(

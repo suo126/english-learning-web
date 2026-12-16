@@ -43,7 +43,7 @@ export async function GET(req: Request) {
       },
       {
         status: 200,
-        headers: { "Cache-Control": "private, max-age=60" },
+        headers: { "Cache-Control": "no-store" },
       }
     ),
     identity

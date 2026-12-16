@@ -1,9 +1,7 @@
 import crypto from "node:crypto";
 
-const SCRYPT_N = 16384;
-const SCRYPT_R = 8;
-const SCRYPT_P = 1;
-const SCRYPT_KEYLEN = 32;
+const PBKDF2_ITERATIONS = 100_000;
+const PBKDF2_KEYLEN = 32;
 const SALT_BYTES = 16;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,6 +18,32 @@ function scryptAsync(
       else resolve(derivedKey);
     });
   });
+}
+
+async function pbkdf2Sha256Async(
+  password: string,
+  salt: Uint8Array,
+  iterations: number,
+  keylen: number
+): Promise<Buffer> {
+  const keyMaterial = await globalThis.crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const derivedBits = await globalThis.crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      hash: "SHA-256",
+      salt: salt as BufferSource,
+      iterations,
+    },
+    keyMaterial,
+    keylen * 8
+  );
+  return Buffer.from(derivedBits);
 }
 
 /**
@@ -50,21 +74,26 @@ export function isValidPassword(password: string): boolean {
 }
 
 /**
- * Hashes a plaintext password using scrypt with a 16-byte random salt.
- * Format: scrypt$16384$8$1$<saltB64>$<hashB64>
+ * Hashes a plaintext password using native Web Crypto PBKDF2-SHA256
+ * (100,000 iterations, 16-byte random salt) — stays well within Cloudflare
+ * Workers' 10ms CPU budget while remaining strong.
+ * Format: pbkdf2$100000$<saltB64>$<hashB64>
  */
 export async function hashPassword(password: string): Promise<string> {
-  const salt = crypto.randomBytes(SALT_BYTES);
-  const derived = await scryptAsync(password, salt, SCRYPT_KEYLEN, {
-    N: SCRYPT_N,
-    r: SCRYPT_R,
-    p: SCRYPT_P,
-  });
-  return `scrypt$${SCRYPT_N}$${SCRYPT_R}$${SCRYPT_P}$${salt.toString("base64")}$${derived.toString("base64")}`;
+  const salt = new Uint8Array(SALT_BYTES);
+  globalThis.crypto.getRandomValues(salt);
+  const derived = await pbkdf2Sha256Async(
+    password,
+    salt,
+    PBKDF2_ITERATIONS,
+    PBKDF2_KEYLEN
+  );
+  return `pbkdf2$${PBKDF2_ITERATIONS}$${Buffer.from(salt).toString("base64")}$${derived.toString("base64")}`;
 }
 
 /**
- * Verifies a plaintext password against a stored scrypt hash using timing-safe comparison.
+ * Verifies a plaintext password against a stored PBKDF2 or legacy scrypt hash
+ * using timing-safe comparison.
  */
 export async function verifyPassword(
   password: string,
@@ -75,6 +104,29 @@ export async function verifyPassword(
   }
 
   const parts = stored.split("$");
+
+  if (parts.length === 4 && parts[0] === "pbkdf2") {
+    const iterations = Number(parts[1]);
+    if (!Number.isInteger(iterations) || iterations < 10_000 || iterations > 600_000) {
+      return false;
+    }
+    try {
+      const salt = Buffer.from(parts[2], "base64");
+      const expected = Buffer.from(parts[3], "base64");
+      if (salt.length === 0 || expected.length === 0) return false;
+      const derived = await pbkdf2Sha256Async(
+        password,
+        new Uint8Array(salt),
+        iterations,
+        expected.length
+      );
+      if (derived.length !== expected.length) return false;
+      return crypto.timingSafeEqual(derived, expected);
+    } catch {
+      return false;
+    }
+  }
+
   if (parts.length !== 6 || parts[0] !== "scrypt") {
     return false;
   }

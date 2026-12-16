@@ -1,16 +1,18 @@
-import Link from "next/link";
 import { Sparkles, Terminal } from "lucide-react";
 import { HomeOverview } from "@/components/home/HomeOverview";
 import { PaperLibraryClient } from "@/components/home/PaperLibraryClient";
 import { listVisibleManifestEntries } from "@/lib/papers/manifest";
 
 // Fully static: the paper list comes from the build-time manifest, and every
-// personal number is fetched on the client from /api/stats.
+// personal number is fetched on the client from /api/me/overview.
 export const dynamic = "force-static";
 export const revalidate = false;
 
 export default function HomePage() {
   const papers = listVisibleManifestEntries();
+  const paperTitles: Record<string, string> = Object.fromEntries(
+    papers.map((p) => [p.id, p.title])
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -29,38 +31,40 @@ export default function HomePage() {
           </p>
         </div>
 
-        <HomeOverview paperCount={papers.length} />
+        <HomeOverview paperCount={papers.length} paperTitles={paperTitles} />
       </section>
 
       {/* Interactive Filterable Paper Library */}
       <PaperLibraryClient papers={papers} />
 
-      {/* Collapsible Developer Note for Adding Papers */}
-      <details className="mt-8 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/60 p-4 text-xs text-[var(--ink-muted)]">
-        <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-[var(--ink)]">
-          <Terminal className="h-4 w-4 text-[var(--accent)]" />
-          <span>扩展卷库说明（导入自定义真题包）</span>
-        </summary>
-        <p className="mt-2.5 pl-6 leading-relaxed">
-          在{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
-            content/papers/&lt;paperId&gt;/
-          </code>{" "}
-          下放入符合 Schema 的{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
-            paper.json
-          </code>{" "}
-          与音频文件（如{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
-            audio.mp3
-          </code>
-          ），执行{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
-            pnpm validate:papers
-          </code>{" "}
-          通过校验、重新构建生成 manifest 后刷新页面即可出现。
-        </p>
-      </details>
+      {/* Collapsible Developer Note for Adding Papers (dev only) */}
+      {process.env.NODE_ENV === "development" && (
+        <details className="mt-8 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-subtle)]/60 p-4 text-xs text-[var(--ink-muted)]">
+          <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-[var(--ink)]">
+            <Terminal className="h-4 w-4 text-[var(--accent)]" />
+            <span>扩展卷库说明（导入自定义真题包）</span>
+          </summary>
+          <p className="mt-2.5 pl-6 leading-relaxed">
+            在{" "}
+            <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
+              content/papers/&lt;paperId&gt;/
+            </code>{" "}
+            下放入符合 Schema 的{" "}
+            <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
+              paper.json
+            </code>{" "}
+            与音频文件（如{" "}
+            <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
+              audio.mp3
+            </code>
+            ），执行{" "}
+            <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
+              pnpm validate:papers
+            </code>{" "}
+            通过校验、重新构建生成 manifest 后刷新页面即可出现。
+          </p>
+        </details>
+      )}
     </div>
   );
 }

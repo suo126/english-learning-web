@@ -113,7 +113,13 @@ function weakestCategoryToDrillTopic(
   }
 }
 
-export function HomeOverview({ paperCount }: { paperCount: number }) {
+export function HomeOverview({
+  paperCount,
+  paperTitles = {},
+}: {
+  paperCount: number;
+  paperTitles?: Record<string, string>;
+}) {
   const [overview, setOverview] = useState<HomeOverviewPayload | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -157,13 +163,14 @@ export function HomeOverview({ paperCount }: { paperCount: number }) {
   }, []);
 
   useEffect(() => {
-    const cancel = loadOverview();
+    let cancelCurrent = loadOverview();
     const onAuthChanged = () => {
-      loadOverview();
+      cancelCurrent();
+      cancelCurrent = loadOverview();
     };
     window.addEventListener("cet4-auth-changed", onAuthChanged);
     return () => {
-      cancel();
+      cancelCurrent();
       window.removeEventListener("cet4-auth-changed", onAuthChanged);
     };
   }, [loadOverview]);
@@ -501,10 +508,12 @@ export function HomeOverview({ paperCount }: { paperCount: number }) {
         {continueItem && (
           <Link
             href={`/practice/${encodeURIComponent(continueItem.paperId)}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
+            className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
           >
-            <span>继续上次：{continueItem.paperId}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <span className="truncate">
+              继续上次：{paperTitles[continueItem.paperId] ?? continueItem.paperId}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </Link>
         )}
       </div>

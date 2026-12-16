@@ -35,9 +35,20 @@ async function main() {
     assert.equal(isValidPassword("Pass1234!"), true);
 
     const hashed = await hashPassword("Pass1234!");
-    assert.ok(hashed.startsWith("scrypt$16384$8$1$"));
+    assert.ok(hashed.startsWith("pbkdf2$100000$"));
     assert.equal(await verifyPassword("Pass1234!", hashed), true);
     assert.equal(await verifyPassword("WrongPass!", hashed), false);
+
+    // Backward-compatibility check for legacy scrypt hashes
+    const legacySalt = crypto.randomBytes(16);
+    const legacyDerived = crypto.scryptSync("Legacy123!", legacySalt, 32, {
+      N: 16384,
+      r: 8,
+      p: 1,
+    });
+    const legacyHash = `scrypt$16384$8$1$${legacySalt.toString("base64")}$${legacyDerived.toString("base64")}`;
+    assert.equal(await verifyPassword("Legacy123!", legacyHash), true);
+    assert.equal(await verifyPassword("WrongPass!", legacyHash), false);
 
     // 2. Seed guest & account data
     const db = await ensureDbReady();

@@ -11,8 +11,9 @@ import {
 } from "@/lib/auth/password";
 import {
   applySessionCookies,
+  clearGuestCookie,
   createSessionCookieValue,
-  resolveIdentity,
+  peekIdentity,
 } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { users } from "@/lib/db/schema";
@@ -78,7 +79,7 @@ export async function POST(req: Request) {
       return apiErrorResponse(409, "CONFLICT", "该邮箱已被注册");
     }
 
-    const identity = await resolveIdentity(req);
+    const identity = await peekIdentity(req);
     const passwordHash = await hashPassword(password);
     const accountId = crypto.randomUUID();
     const now = new Date().toISOString();
@@ -105,7 +106,7 @@ export async function POST(req: Request) {
       throw err;
     }
 
-    if (identity.kind === "guest") {
+    if (identity && identity.kind === "guest") {
       await mergeGuestIntoAccount(identity.userId, accountId);
     }
 
@@ -124,6 +125,7 @@ export async function POST(req: Request) {
       }
     );
 
+    clearGuestCookie(res);
     return applySessionCookies(res, {
       guestCookieToSet: null,
       sessionCookieToSet: createSessionCookieValue(accountId),

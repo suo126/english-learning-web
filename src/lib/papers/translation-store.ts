@@ -1,4 +1,4 @@
-import { readContentText } from "@/lib/content/store";
+import { getContentCacheVersion, readContentText } from "@/lib/content/store";
 import {
   parseTranslationText,
   resolveParsedTranslation,
@@ -6,6 +6,20 @@ import {
 } from "./translations";
 
 const SAFE_ID_RE = /^[a-z0-9-]+$/;
+
+let translationCacheVersion = -1;
+const parsedTranslationCache = new Map<
+  string,
+  ReturnType<typeof parseTranslationText>
+>();
+
+function syncTranslationCache(): void {
+  const version = getContentCacheVersion();
+  if (translationCacheVersion !== version) {
+    parsedTranslationCache.clear();
+    translationCacheVersion = version;
+  }
+}
 
 /**
  * Runtime (Workers-compatible) reader for content/translations/<paperId>.json.
@@ -24,17 +38,25 @@ export async function readTranslationForPaperFromStore(
     return { status: "invalid" };
   }
 
-  let raw: string | null;
-  try {
-    raw = await readContentText(`translations/${paperId}.json`);
-  } catch (err) {
-    console.warn(`[translations] Failed to read translations/${paperId}.json:`, err);
-    return { status: "invalid" };
+  syncTranslationCache();
+  let parsed = parsedTranslationCache.get(paperId);
+  if (!parsed) {
+    let raw: string | null;
+    try {
+      raw = await readContentText(`translations/${paperId}.json`);
+    } catch (err) {
+      console.warn(`[translations] Failed to read translations/${paperId}.json:`, err);
+      return { status: "invalid" };
+    }
+
+    if (raw === null) return { status: "missing" };
+
+    parsed = parseTranslationText(raw);
+    if (parsed.ok) {
+      parsedTranslationCache.set(paperId, parsed);
+    }
   }
 
-  if (raw === null) return { status: "missing" };
-
-  const parsed = parseTranslationText(raw);
   return resolveParsedTranslation(
     parsed,
     paperId,

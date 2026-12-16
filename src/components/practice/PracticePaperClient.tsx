@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import type { Paper } from "@/lib/schema/paper";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
 import type { ClientPaper, PaperCompleteness } from "@/lib/papers/types";
@@ -62,12 +62,24 @@ export function PracticePaperClient({
 }: PracticePaperClientProps) {
   const [paperPayload, setPaperPayload] = useState<PaperPayload | null>(null);
   const [mePayload, setMePayload] = useState<MePaperPayload | null>(null);
+  const [meLoadError, setMeLoadError] = useState(false);
+  const [retryingMe, setRetryingMe] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+
+  const fetchMePaper = useCallback(async (id: string) => {
+    const encodedId = encodeURIComponent(id);
+    const res = await fetch(`/api/me/paper?paperId=${encodedId}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as MePaperPayload;
+  }, []);
 
   useEffect(() => {
     let alive = true;
     setError(null);
+    setMeLoadError(false);
     const encodedId = encodeURIComponent(paperId);
 
     Promise.all([
@@ -77,16 +89,20 @@ export function PracticePaperClient({
           return (await res.json()) as PaperPayload;
         }
       ),
-      fetch(`/api/me/paper?paperId=${encodedId}`, { cache: "no-store" })
-        .then(async (res) =>
-          res.ok ? ((await res.json()) as MePaperPayload) : null
-        )
-        .catch(() => null),
+      fetchMePaper(paperId)
+        .then((data) => ({ ok: true as const, data }))
+        .catch(() => ({ ok: false as const, data: null })),
     ])
-      .then(([paperData, meData]) => {
+      .then(([paperData, meResult]) => {
         if (!alive) return;
         setPaperPayload(paperData);
-        setMePayload(meData);
+        if (meResult.ok) {
+          setMePayload(meResult.data);
+          setMeLoadError(false);
+        } else {
+          setMePayload(null);
+          setMeLoadError(true);
+        }
       })
       .catch(() => {
         if (alive) setError("试卷加载失败，请检查网络后重试。");
@@ -95,7 +111,43 @@ export function PracticePaperClient({
     return () => {
       alive = false;
     };
-  }, [paperId, reloadToken]);
+  }, [paperId, reloadToken, fetchMePaper]);
+
+  useEffect(() => {
+    let alive = true;
+    const onAuthChanged = () => {
+      fetchMePaper(paperId)
+        .then((data) => {
+          if (!alive) return;
+          setMePayload(data);
+          setMeLoadError(false);
+        })
+        .catch(() => {
+          if (!alive) return;
+          setMePayload(null);
+          setMeLoadError(true);
+        });
+    };
+    window.addEventListener("cet4-auth-changed", onAuthChanged);
+    return () => {
+      alive = false;
+      window.removeEventListener("cet4-auth-changed", onAuthChanged);
+    };
+  }, [paperId, fetchMePaper]);
+
+  const handleRetryMe = async () => {
+    if (retryingMe) return;
+    setRetryingMe(true);
+    try {
+      const data = await fetchMePaper(paperId);
+      setMePayload(data);
+      setMeLoadError(false);
+    } catch {
+      setMeLoadError(true);
+    } finally {
+      setRetryingMe(false);
+    }
+  };
 
   if (paperPayload) {
     const rawAttempts = mePayload?.attempts ?? [];
@@ -121,17 +173,46 @@ export function PracticePaperClient({
       .map((w) => ({ questionId: w.questionId, unitId: w.unitId }));
 
     return (
-      <PracticeWorkspace
-        paper={paperPayload.paper}
-        audio={paperPayload.audio}
-        completeness={initialPaper.completeness as PaperCompleteness}
-        latestAttempt={latestAttempt}
-        paperAttempts={attemptRows}
-        initialUnresolvedWrongs={unresolvedWrongs}
-        initialPaperWrongs={paperWrongs}
-        contentHash={initialPaper.contentHash}
-        userId={mePayload?.userId}
-      />
+      <>
+        {meLoadError && (
+          <div
+            role="status"
+            className="border-b border-amber-300/70 bg-amber-50/95 px-4 py-2 text-xs text-amber-950"
+          >
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                <span>
+                  个人作答记录暂时加载失败，当前进度会自动暂存到本机浏览器，不影响继续刷题。
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={handleRetryMe}
+                disabled={retryingMe}
+                className="inline-flex items-center gap-1 rounded-md border border-amber-400/70 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 transition hover:bg-amber-100 disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`h-3 w-3 ${retryingMe ? "animate-spin" : ""}`}
+                />
+                <span>{retryingMe ? "重试中…" : "重试加载记录"}</span>
+              </button>
+            </div>
+          </div>
+        )}
+        <PracticeWorkspace
+          key={`${paperPayload.paper.id}:${mePayload?.userId ?? "pending"}`}
+          paper={paperPayload.paper}
+          audio={paperPayload.audio}
+          completeness={initialPaper.completeness as PaperCompleteness}
+          latestAttempt={latestAttempt}
+          paperAttempts={attemptRows}
+          initialUnresolvedWrongs={unresolvedWrongs}
+          initialPaperWrongs={paperWrongs}
+          contentHash={initialPaper.contentHash}
+          userId={mePayload?.userId}
+        />
+      </>
     );
   }
 

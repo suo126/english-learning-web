@@ -56,7 +56,12 @@ export function parseCookieFromHeader(
     if (eqIdx <= 0) continue;
     const key = part.slice(0, eqIdx).trim();
     if (key === name) {
-      return decodeURIComponent(part.slice(eqIdx + 1).trim());
+      const rawVal = part.slice(eqIdx + 1).trim();
+      try {
+        return decodeURIComponent(rawVal);
+      } catch {
+        return null;
+      }
     }
   }
   return null;

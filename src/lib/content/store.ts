@@ -29,6 +29,11 @@ interface R2BucketLike {
 }
 
 const cache = new Map<string, string | null>();
+let cacheVersion = 0;
+
+export function getContentCacheVersion(): number {
+  return cacheVersion;
+}
 
 /**
  * Reads the Cloudflare context that @opennextjs/cloudflare installs on the global
@@ -90,4 +95,5 @@ export async function readContentText(key: string): Promise<string | null> {
 /** Test/utility hook: forget everything cached in this isolate. */
 export function clearContentCache(): void {
   cache.clear();
+  cacheVersion += 1;
 }

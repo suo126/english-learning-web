@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { desc, eq } from "drizzle-orm";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { peekIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
 import { listPaperSummaries } from "@/lib/papers/loader";
@@ -8,21 +8,27 @@ import { listPaperSummaries } from "@/lib/papers/loader";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
+  // Read-only identity peek: avoid minting a competing guest cookie in parallel
+  // with /api/me/overview on the homepage.
+  const identity = await peekIdentity(req);
   const summaries = listPaperSummaries();
-  const db = await ensureDbReady();
 
-  const [allAttempts, allWrong] = await Promise.all([
-    db
-      .select()
-      .from(attempts)
-      .where(eq(attempts.userId, identity.userId))
-      .orderBy(desc(attempts.submittedAt)),
-    db
-      .select()
-      .from(wrongQuestions)
-      .where(eq(wrongQuestions.userId, identity.userId)),
-  ]);
+  const [allAttempts, allWrong] = identity
+    ? await (async () => {
+        const db = await ensureDbReady();
+        return Promise.all([
+          db
+            .select()
+            .from(attempts)
+            .where(eq(attempts.userId, identity.userId))
+            .orderBy(desc(attempts.submittedAt)),
+          db
+            .select()
+            .from(wrongQuestions)
+            .where(eq(wrongQuestions.userId, identity.userId)),
+        ]);
+      })()
+    : [[], []];
 
   const enriched = summaries.map((paper) => {
     const paperAttempts = allAttempts.filter((a) => a.paperId === paper.id);
@@ -55,5 +61,8 @@ export async function GET(req: Request) {
     };
   });
 
-  return applySessionCookies(NextResponse.json({ papers: enriched }), identity);
+  return NextResponse.json(
+    { papers: enriched },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }

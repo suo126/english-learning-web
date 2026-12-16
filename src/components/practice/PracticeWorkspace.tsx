@@ -579,14 +579,19 @@ export function PracticeWorkspace({
   const lastListeningSaveAtRef = useRef(0);
   const modeMenuRef = useRef<HTMLDivElement | null>(null);
   // Content-versioned & user-scoped draft key: isolates drafts per user and paper version.
+  // When /api/me/paper temporarily fails and userId is unavailable, degrade to a
+  // paper-scoped pending key instead of dropping drafts, then migrate once userId arrives.
   const legacyStorageKey = contentHash
     ? `cet4-draft:${paper.id}:${contentHash}`
     : `cet4-draft:${paper.id}`;
+  const pendingStorageKey = contentHash
+    ? `cet4-draft:pending:${paper.id}:${contentHash}`
+    : `cet4-draft:pending:${paper.id}`;
   const storageKey = userId
     ? contentHash
       ? `cet4-draft:${userId}:${paper.id}:${contentHash}`
       : `cet4-draft:${userId}:${paper.id}`
-    : null;
+    : pendingStorageKey;
   const submissionStorageKey = userId
     ? contentHash
       ? `cet4-submission:${userId}:${paper.id}:${contentHash}`
@@ -961,7 +966,19 @@ export function PracticeWorkspace({
     if (storageKey) {
       try {
         let savedRaw = localStorage.getItem(storageKey);
-        if (!savedRaw) {
+        if (userId && storageKey !== pendingStorageKey) {
+          const pendingRaw = localStorage.getItem(pendingStorageKey);
+          if (pendingRaw) {
+            savedRaw = pendingRaw;
+            try {
+              localStorage.setItem(storageKey, pendingRaw);
+              localStorage.removeItem(pendingStorageKey);
+            } catch {
+              // ignore storage errors
+            }
+          }
+        }
+        if (!savedRaw && userId) {
           const legacyRaw = localStorage.getItem(legacyStorageKey);
           if (legacyRaw) {
             savedRaw = legacyRaw;
@@ -1237,7 +1254,9 @@ export function PracticeWorkspace({
     hydratedRef.current = true;
   }, [
     paper,
+    userId,
     storageKey,
+    pendingStorageKey,
     submissionStorageKey,
     legacyStorageKey,
     latestAttempt,
@@ -3193,7 +3212,7 @@ export function PracticeWorkspace({
                 role="listbox"
                 aria-label="选择学习模式"
                 onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1.5 shadow-xl ring-1 ring-black/5"
+                className="absolute left-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1.5 shadow-xl ring-1 ring-black/5 lg:left-auto lg:right-0"
               >
                 <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)]">
                   模式已记忆 · 新卷默认沿用最近一次选择

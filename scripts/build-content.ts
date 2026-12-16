@@ -34,9 +34,29 @@ import {
 const ROOT = process.cwd();
 const PAPERS_DIR = path.join(ROOT, "content", "papers");
 const REVIEWS_DIR = path.join(ROOT, "content", "reviews");
+const WRANGLER_CONFIG_PATH = path.join(ROOT, "wrangler.jsonc");
 const GENERATED_DIR = path.join(ROOT, "src", "generated");
 const SESSIONS_DIR = path.join(GENERATED_DIR, "sessions");
 const MANIFEST_OUT_PATH = path.join(GENERATED_DIR, "papers-manifest.json");
+
+/**
+ * Ensures build-time audio resolution sees the configured R2 AUDIO_BASE_URL from
+ * wrangler.jsonc when the build shell didn't explicitly export AUDIO_BASE_URL.
+ */
+function hydrateBuildAudioBaseUrl(): void {
+  if (process.env.AUDIO_BASE_URL?.trim()) return;
+  if (process.env.AUDIO_ENABLED?.trim().toLowerCase() === "false") return;
+  try {
+    if (!fs.existsSync(WRANGLER_CONFIG_PATH)) return;
+    const raw = fs.readFileSync(WRANGLER_CONFIG_PATH, "utf8");
+    const match = raw.match(/"AUDIO_BASE_URL"\s*:\s*"([^"]+)"/);
+    if (match?.[1]?.trim()) {
+      process.env.AUDIO_BASE_URL = match[1].trim();
+    }
+  } catch {
+    // Ignore optional wrangler.jsonc read errors
+  }
+}
 
 const SAFE_ID_RE = /^[a-z0-9-]+$/;
 
@@ -334,6 +354,7 @@ function buildUnitsSummary(paper: Paper): PaperUnitSummary[] {
 }
 
 function main() {
+  hydrateBuildAudioBaseUrl();
   if (!fs.existsSync(PAPERS_DIR)) {
     throw new Error(`[build-content] Papers directory not found: ${PAPERS_DIR}`);
   }

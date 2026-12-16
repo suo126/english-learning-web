@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
-import { getUserPaperProgress } from "@/lib/me/queries";
 import { resolvePaperAudio } from "@/lib/papers/audio";
-import { loadPaperById } from "@/lib/papers/loader";
-import { computePaperContentHash } from "@/lib/papers/hash";
+import { getCachedPaperContentHash, loadPaperById } from "@/lib/papers/loader";
+import { getManifestEntryById } from "@/lib/papers/manifest";
 import { readTranslationForPaperFromStore } from "@/lib/papers/translation-store";
 import { mergeTranslationIntoPaper } from "@/lib/papers/translation-merge";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  req: Request,
+  _req: Request,
   context: { params: Promise<{ paperId: string }> }
 ) {
   const { paperId } = await context.params;
+  const manifestEntry = getManifestEntryById(paperId);
+  if (manifestEntry && (!manifestEntry.published || manifestEntry.hidden)) {
+    return NextResponse.json({ error: "Paper not found" }, { status: 404 });
+  }
   const loaded = await loadPaperById(paperId);
   if (!loaded) {
     return NextResponse.json({ error: "Paper not found" }, { status: 404 });
@@ -31,7 +33,7 @@ export async function GET(
   try {
     const translation = await readTranslationForPaperFromStore(
       paperId,
-      computePaperContentHash(loaded)
+      getCachedPaperContentHash(paperId, loaded)
     );
     translationStatus = translation.status;
     if (translation.status === "ok") {
@@ -42,25 +44,18 @@ export async function GET(
     translationStatus = "invalid";
   }
 
-  const identity = await resolveIdentity(req);
-  const { recentAttempts, unresolvedWrongs, paperWrongs } =
-    await getUserPaperProgress(identity.userId, paperId);
-
   const resolvedAudio = resolvePaperAudio(paperId);
 
-  return applySessionCookies(
-    NextResponse.json({
-      paper,
-      translations: { status: translationStatus },
-      audio: {
-        status: resolvedAudio.status,
-        audioUrl: resolvedAudio.audioUrl,
-        durationSec: resolvedAudio.durationSec,
-      },
-      recentAttempts,
-      unresolvedWrongs,
-      paperWrongs,
-    }),
-    identity
-  );
+  // Stateless public paper payload: personal progress & guest cookie minting are
+  // handled exclusively by /api/me/paper to avoid duplicate DB queries and
+  // competing Set-Cookie races on first visit.
+  return NextResponse.json({
+    paper,
+    translations: { status: translationStatus },
+    audio: {
+      status: resolvedAudio.status,
+      audioUrl: resolvedAudio.audioUrl,
+      durationSec: resolvedAudio.durationSec,
+    },
+  });
 }

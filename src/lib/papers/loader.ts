@@ -5,8 +5,9 @@ import {
   type ObjectiveQuestion,
   type Paper,
 } from "@/lib/schema/paper";
-import { readContentText } from "@/lib/content/store";
+import { getContentCacheVersion, readContentText } from "@/lib/content/store";
 import { resolvePaperAudio } from "./audio";
+import { computePaperContentHash } from "./hash";
 import { readPapersManifest } from "./manifest";
 import type { PaperAudioStatus } from "./types";
 
@@ -56,6 +57,23 @@ export interface FlattenedObjectiveQuestion {
 }
 
 const SAFE_ID_RE = /^[a-z0-9-]+$/;
+const ALLOWED_AUDIO_EXTENSIONS = new Set([".mp3", ".wav", ".ogg", ".m4a"]);
+
+interface CachedPaperEntry {
+  paper: Paper;
+  contentHash: string;
+}
+
+let parsedCacheVersion = -1;
+const parsedPaperCache = new Map<string, CachedPaperEntry>();
+
+function syncParsedPaperCache(): void {
+  const version = getContentCacheVersion();
+  if (parsedCacheVersion !== version) {
+    parsedPaperCache.clear();
+    parsedCacheVersion = version;
+  }
+}
 
 export function isValidPaperId(id: string): boolean {
   return SAFE_ID_RE.test(id);
@@ -63,17 +81,40 @@ export function isValidPaperId(id: string): boolean {
 
 export async function loadPaperById(paperId: string): Promise<Paper | null> {
   if (!isValidPaperId(paperId)) return null;
+  syncParsedPaperCache();
+  const cached = parsedPaperCache.get(paperId);
+  if (cached) return cached.paper;
+
   const raw = await readContentText(`papers/${paperId}/paper.json`);
   if (raw === null) return null;
 
-  const parsed = PaperSchema.safeParse(
-    JSON.parse(raw.replace(/^\uFEFF/, ""))
-  );
+  let json: unknown;
+  try {
+    json = JSON.parse(raw.replace(/^\uFEFF/, ""));
+  } catch (err) {
+    console.error(`[paper-loader] Failed to parse paper.json for "${paperId}":`, err);
+    return null;
+  }
+
+  const parsed = PaperSchema.safeParse(json);
   if (!parsed.success) {
     console.error(`[paper-loader] Invalid paper.json for "${paperId}":`, parsed.error.issues);
     return null;
   }
+  parsedPaperCache.set(paperId, {
+    paper: parsed.data,
+    contentHash: computePaperContentHash(parsed.data),
+  });
   return parsed.data;
+}
+
+export function getCachedPaperContentHash(paperId: string, paper: Paper): string {
+  syncParsedPaperCache();
+  const cached = parsedPaperCache.get(paperId);
+  if (cached) return cached.contentHash;
+  const hash = computePaperContentHash(paper);
+  parsedPaperCache.set(paperId, { paper, contentHash: hash });
+  return hash;
 }
 
 export function listPaperSummaries(): PaperSummary[] {
@@ -158,11 +199,22 @@ export async function resolvePaperAudioPath(
 
   const paperDir = path.resolve(PAPERS_DIR, paperId);
   const fullPath = path.resolve(paperDir, targetFile);
-  if (!fullPath.startsWith(paperDir) || !fs.existsSync(fullPath)) {
+  if (!fullPath.startsWith(paperDir + path.sep)) {
     return null;
   }
 
   const ext = path.extname(fullPath).toLowerCase();
+  if (!ALLOWED_AUDIO_EXTENSIONS.has(ext)) {
+    return null;
+  }
+
+  try {
+    const stat = fs.statSync(fullPath);
+    if (!stat.isFile()) return null;
+  } catch {
+    return null;
+  }
+
   const contentType =
     ext === ".mp3"
       ? "audio/mpeg"
@@ -170,9 +222,7 @@ export async function resolvePaperAudioPath(
         ? "audio/wav"
         : ext === ".ogg"
           ? "audio/ogg"
-          : ext === ".m4a"
-            ? "audio/mp4"
-            : "application/octet-stream";
+          : "audio/mp4";
 
   return { filePath: fullPath, contentType };
 }
