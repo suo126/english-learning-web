@@ -1,0 +1,850 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowRight,
+  BookmarkPlus,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  Eye,
+  Headphones,
+  Loader2,
+  Mic,
+  RefreshCw,
+  Search,
+  Sparkles,
+  Timer,
+} from "lucide-react";
+import type { LabPaperOption, LabWarmupItem } from "@/lib/lab/content";
+import {
+  evaluateClozeAttempt,
+  type ClozeEvaluationResult,
+} from "@/lib/lab/compoundos";
+import { LabAudioClipPlayer } from "./LabAudioClipPlayer";
+
+type WarmupStep = 1 | 2 | 3 | 4;
+
+interface WarmupPodProps {
+  items: LabWarmupItem[];
+  audioPapers: LabPaperOption[];
+  selectedPaperId: string | null;
+  loading: boolean;
+  savedCardKeys: Set<string>;
+  onSelectPaper: (paperId: string | null) => void;
+  onRefreshBatch: () => void;
+  onSaveCard: (payload: {
+    expression: string;
+    meaning: string;
+    phonetic?: string;
+    sentenceEn: string;
+    sentenceZh: string;
+    sourceKind: "listening";
+    paperId: string;
+    paperTitle: string;
+    unitId: string;
+    sentenceId: string;
+    startMs: number;
+    endMs: number;
+    note: string;
+  }) => Promise<boolean>;
+  onOpenDeck: () => void;
+  onSendToBridge: (item: {
+    expression: string;
+    meaning: string;
+    sentenceEn: string;
+    paperId: string;
+    note?: string;
+  }) => void;
+}
+
+const STEPS: Array<{ step: WarmupStep; label: string; icon: typeof Headphones }> = [
+  { step: 1, label: "1. 盲听", icon: Headphones },
+  { step: 2, label: "2. 挖空回忆", icon: Sparkles },
+  { step: 3, label: "3. 跟读节奏", icon: Mic },
+  { step: 4, label: "4. 存语境卡", icon: BookmarkPlus },
+];
+
+function buildDynamicCloze(sentenceEn: string, word: string) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = new RegExp(`\\b${escaped}\\b`, "i").exec(sentenceEn);
+  if (!match || match.index === undefined) {
+    return {
+      before: sentenceEn,
+      answer: word,
+      after: "",
+      hint: `${word.slice(0, 1)}${"_".repeat(Math.max(1, word.length - 1))} (${word.length})`,
+    };
+  }
+  const answer = match[0];
+  return {
+    before: sentenceEn.slice(0, match.index),
+    answer,
+    after: sentenceEn.slice(match.index + answer.length),
+    hint:
+      answer.length <= 3
+        ? `${answer[0]}__ (${answer.length})`
+        : `${answer[0]}${"_".repeat(Math.max(1, answer.length - 2))}${answer[answer.length - 1]} (${answer.length} 字母)`,
+  };
+}
+
+export function WarmupPod({
+  items,
+  audioPapers,
+  selectedPaperId,
+  loading,
+  savedCardKeys,
+  onSelectPaper,
+  onRefreshBatch,
+  onSaveCard,
+  onOpenDeck,
+  onSendToBridge,
+}: WarmupPodProps) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [step, setStep] = useState<WarmupStep>(1);
+  const [completedIds, setCompletedIds] = useState<Record<string, boolean>>({});
+
+  // Cloze state
+  const [selectedWord, setSelectedWord] = useState("");
+  const [clozeInput, setClozeInput] = useState("");
+  const [showClozeHint, setShowClozeHint] = useState(false);
+  const [clozeResult, setClozeResult] = useState<ClozeEvaluationResult | null>(
+    null
+  );
+  const [oralRevealed, setOralRevealed] = useState(false);
+
+  // Shadowing state
+  const [showChunkMarks, setShowChunkMarks] = useState(true);
+  const [shadowTimerRunning, setShadowTimerRunning] = useState(false);
+  const [shadowElapsedSec, setShadowElapsedSec] = useState(0);
+  const [replayTrigger, setReplayTrigger] = useState(0);
+  const shadowStartRef = useRef<number>(0);
+
+  // Card draft state + on-demand dict lookup
+  const [cardMeaning, setCardMeaning] = useState("");
+  const [cardPhonetic, setCardPhonetic] = useState("");
+  const [cardNote, setCardNote] = useState("");
+  const [dictLoading, setDictLoading] = useState(false);
+  const [dictHint, setDictHint] = useState<string | null>(null);
+  const [savingCard, setSavingCard] = useState(false);
+
+  const currentItem = items[activeIdx] ?? items[0] ?? null;
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [items]);
+
+  // Reset per-sentence step & draft state when active sentence changes
+  useEffect(() => {
+    if (!currentItem) return;
+    setStep(1);
+    setSelectedWord(currentItem.targetWord);
+    setClozeInput("");
+    setShowClozeHint(false);
+    setClozeResult(null);
+    setOralRevealed(false);
+    setShadowTimerRunning(false);
+    setShadowElapsedSec(0);
+    setCardMeaning(currentItem.targetMeaning);
+    setCardPhonetic("");
+    setCardNote("");
+    setDictHint(null);
+  }, [currentItem]);
+
+  // Shadowing rhythm stopwatch
+  useEffect(() => {
+    if (!shadowTimerRunning) return;
+    shadowStartRef.current = performance.now() - shadowElapsedSec * 1000;
+    const id = window.setInterval(() => {
+      const next = (performance.now() - shadowStartRef.current) / 1000;
+      setShadowElapsedSec(Math.round(next * 10) / 10);
+    }, 100);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shadowTimerRunning]);
+
+  const activeWord = selectedWord || currentItem?.targetWord || "";
+  const activeCloze = useMemo(() => {
+    if (!currentItem) return null;
+    if (activeWord === currentItem.targetWord) return currentItem.cloze;
+    return buildDynamicCloze(currentItem.en, activeWord);
+  }, [currentItem, activeWord]);
+
+  const currentCardKey = currentItem
+    ? `${activeWord.trim().toLowerCase()}::${currentItem.paperId}::${currentItem.sentenceId}`
+    : "";
+  const isAlreadySaved = Boolean(currentCardKey && savedCardKeys.has(currentCardKey));
+
+  const handleLookupWord = async (wordToLookup: string) => {
+    const clean = wordToLookup.trim();
+    if (!clean || dictLoading) return;
+    setDictLoading(true);
+    setDictHint(null);
+    try {
+      const res = await fetch(`/api/dict?word=${encodeURIComponent(clean)}`, {
+        cache: "no-store",
+      });
+      const data = (await res.json().catch(() => null)) as {
+        phonetic?: string;
+        zhSummary?: string;
+        meanings?: Array<{
+          partOfSpeech?: string;
+          definitions?: Array<{ en?: string }>;
+        }>;
+      } | null;
+      if (res.ok && data) {
+        if (data.phonetic) setCardPhonetic(data.phonetic);
+        if (data.zhSummary) {
+          setCardMeaning(data.zhSummary);
+          setDictHint(`已补全词典释义${data.phonetic ? ` ${data.phonetic}` : ""}`);
+        } else if (data.meanings?.[0]?.definitions?.[0]?.en) {
+          const def = data.meanings[0].definitions[0].en;
+          setCardMeaning(def);
+          setDictHint("已填入英文释义");
+        } else {
+          setDictHint("未查到在线释义，可直接手填语境含义");
+        }
+      } else {
+        setDictHint("词典暂时不可用，可直接手填你在本句中理解的含义");
+      }
+    } catch {
+      setDictHint("网络查词失败，可直接手填语境含义");
+    } finally {
+      setDictLoading(false);
+    }
+  };
+
+  const handleClozeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeCloze) return;
+    setClozeResult(evaluateClozeAttempt(clozeInput, activeCloze.answer));
+  };
+
+  const handleSaveCurrent = async () => {
+    if (!currentItem || savingCard) return;
+    const expr = activeWord.trim() || currentItem.targetWord;
+    setSavingCard(true);
+    try {
+      const ok = await onSaveCard({
+        expression: expr,
+        meaning: cardMeaning.trim() || currentItem.targetMeaning,
+        phonetic: cardPhonetic.trim(),
+        sentenceEn: currentItem.en,
+        sentenceZh: currentItem.zh,
+        sourceKind: "listening",
+        paperId: currentItem.paperId,
+        paperTitle: currentItem.paperTitle,
+        unitId: currentItem.unitId,
+        sentenceId: currentItem.sentenceId,
+        startMs: currentItem.startMs,
+        endMs: currentItem.endMs,
+        note: cardNote.trim(),
+      });
+      if (ok) {
+        setCompletedIds((prev) => ({ ...prev, [currentItem.id]: true }));
+      }
+    } finally {
+      setSavingCard(false);
+    }
+  };
+
+  const completedCount = items.filter((item) => completedIds[item.id]).length;
+
+  return (
+    <section
+      aria-label="今日 2 分钟热身精学"
+      className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6"
+    >
+      {/* Top Row: Atomic Habits 2-min header & controls */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+            <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>《原子习惯》今日 2 分钟热身</span>
+          </div>
+          <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
+            3 句原声真题闭环：盲听 → 挖空提取 → 跟读 → 挖句卡
+          </h2>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="lab-warmup-paper-select" className="sr-only">
+            筛选原声套卷
+          </label>
+          <select
+            id="lab-warmup-paper-select"
+            value={selectedPaperId ?? ""}
+            onChange={(e) => onSelectPaper(e.target.value || null)}
+            className="min-h-[44px] max-w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-2 text-base text-[var(--ink)] sm:max-w-[210px] sm:text-xs"
+          >
+            <option value="">智能推荐（25 套原声库）</option>
+            {audioPapers.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.title}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={onRefreshBatch}
+            disabled={loading}
+            className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50 disabled:opacity-60"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 shrink-0 ${loading ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
+            <span>换 3 句</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 3-Sentence Pill Selector */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[var(--paper-border)] py-3">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="今日热身句子">
+          {items.map((item, idx) => {
+            const active = idx === activeIdx;
+            const done = Boolean(completedIds[item.id]);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveIdx(idx)}
+                className={`lab-tappable inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold tabular-nums ${
+                  active
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {done ? (
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--correct)]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-current text-[10px]">
+                    {idx + 1}
+                  </span>
+                )}
+                <span>第 {idx + 1} 句</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+          已完成 {completedCount} / {items.length}
+        </span>
+      </div>
+
+      {loading && items.length === 0 ? (
+        <div className="flex min-h-[220px] items-center justify-center gap-2 text-sm text-[var(--ink-muted)]">
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          <span>正在抽取原声真题句子…</span>
+        </div>
+      ) : !currentItem || !activeCloze ? (
+        <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-6 text-center text-sm text-[var(--ink-muted)]">
+          当前套卷暂无带时间戳的原声句子，请点击「换 3 句」或切换其他套卷。
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {/* Source metadata + Audio Player (always accessible across steps 1–4) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+            <span className="font-medium text-[var(--ink)]">
+              {currentItem.paperTitle} · {currentItem.sectionLabel}
+            </span>
+            <span translate="no" className="font-mono text-[11px]">
+              {currentItem.paperId} / {currentItem.sentenceId}
+            </span>
+          </div>
+
+          <LabAudioClipPlayer
+            audioUrl={currentItem.audioUrl}
+            startMs={currentItem.startMs}
+            endMs={currentItem.endMs}
+            fallbackText={currentItem.en}
+            keyboardEnabled
+            replayTrigger={replayTrigger}
+          />
+
+          {/* 4-Step Loop Bar */}
+          <div
+            className="grid grid-cols-2 gap-1.5 sm:grid-cols-4"
+            role="tablist"
+            aria-label="精学闭环步骤"
+          >
+            {STEPS.map((item) => {
+              const Icon = item.icon;
+              const active = step === item.step;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setStep(item.step)}
+                  className={`lab-tappable flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold ${
+                    active
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Step 1: Blind Listen */}
+          {step === 1 && (
+            <div className="space-y-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-subtle)]/65 p-5">
+              <div className="space-y-1.5">
+                <p className="text-sm font-semibold text-[var(--ink)]">
+                  盲听阶段：先不看文字，连听 1–2 遍捕捉语音流与核心动词
+                </p>
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                  大脑在无字幕状态下被迫解码声音信号，能打破「看着单词觉得都认识、一听就懵」的流畅性错觉。手机端请确认侧边静音键未开启。
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white hover:opacity-90"
+                >
+                  <span>听完进入挖空回忆</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep(3)}
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                >
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>直接看原句跟读</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Active Cloze Recall */}
+          {step === 2 && (
+            <div className="space-y-4 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 sm:p-5">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[var(--accent)]">
+                    主动提取：根据刚才听到的声音补全挖空表达
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowClozeHint((v) => !v)}
+                    className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  >
+                    {showClozeHint ? "隐藏提示" : "需要提示"}
+                  </button>
+                </div>
+
+                <p className="font-reading rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 text-base leading-relaxed text-[var(--ink)] sm:text-lg">
+                  {activeCloze.before}
+                  <span className="mx-1 inline-block rounded-md border-b-2 border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-sm font-bold text-[var(--accent)]">
+                    {clozeResult || oralRevealed ? activeCloze.answer : "______"}
+                  </span>
+                  {activeCloze.after}
+                </p>
+
+                {showClozeHint && (
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    拼写线索：
+                    <code translate="no" className="font-mono font-semibold text-[var(--ink)]">
+                      {activeCloze.hint}
+                    </code>
+                    {currentItem.targetMeaning && activeWord === currentItem.targetWord
+                      ? ` · 参考义项：${currentItem.targetMeaning}`
+                      : ""}
+                  </p>
+                )}
+              </div>
+
+              <form onSubmit={handleClozeSubmit} className="flex flex-col gap-2.5 sm:flex-row">
+                <label htmlFor="lab-cloze-input" className="sr-only">
+                  输入挖空处的英文表达
+                </label>
+                <input
+                  id="lab-cloze-input"
+                  name="cloze"
+                  type="text"
+                  value={clozeInput}
+                  onChange={(e) => setClozeInput(e.target.value)}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="done"
+                  placeholder="输入听到的目标词，回车核对…"
+                  className="min-h-[44px] flex-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 py-2 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 sm:text-sm"
+                />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="submit"
+                    className="lab-tappable inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white hover:opacity-95"
+                  >
+                    核对拼写
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOralRevealed(true)}
+                    className="lab-tappable inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50"
+                  >
+                    先口头回忆再揭示
+                  </button>
+                </div>
+              </form>
+
+              {clozeResult && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
+                    clozeResult.status === "exact"
+                      ? "border-[var(--correct)]/35 bg-[var(--correct-soft)] text-[var(--correct)]"
+                      : clozeResult.status === "close"
+                        ? "border-amber-300 bg-amber-50 text-amber-900"
+                        : "border-[var(--wrong)]/35 bg-[var(--wrong-soft)] text-[var(--wrong)]"
+                  }`}
+                >
+                  {clozeResult.feedback}
+                </div>
+              )}
+
+              {(clozeResult || oralRevealed) && (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setStep(3)}
+                    className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white"
+                  >
+                    <span>进入跟读与连读精练</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Step 3: Shadowing */}
+          {step === 3 && (
+            <div className="space-y-4 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[var(--accent)]">
+                  跟读 Shadowing · 贴着原声节奏开口
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowChunkMarks((v) => !v)}
+                  className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink-muted)]"
+                >
+                  {showChunkMarks ? "隐藏意群 / 停顿" : "显示意群 / 停顿"}
+                </button>
+              </div>
+
+              <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4">
+                <p className="font-reading text-base leading-relaxed text-[var(--ink)] sm:text-lg">
+                  {showChunkMarks
+                    ? currentItem.shadowing.chunkedText
+                    : currentItem.en}
+                </p>
+                {currentItem.zh && (
+                  <p className="mt-2.5 border-t border-[var(--paper-border)]/70 pt-2.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                    {currentItem.zh}
+                  </p>
+                )}
+              </div>
+
+              {/* Prosody & Liaison Tips + Rhythm Stopwatch */}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3.5 text-xs">
+                  <p className="font-semibold text-[var(--ink)]">连读与停顿提示</p>
+                  <p className="leading-relaxed text-[var(--ink-muted)]">
+                    {currentItem.shadowing.tip}
+                  </p>
+                  {currentItem.shadowing.liaisons.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {currentItem.shadowing.liaisons.map((pair) => (
+                        <span
+                          key={pair}
+                          translate="no"
+                          className="rounded-md border border-[var(--paper-border)] bg-[var(--paper-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink)]"
+                        >
+                          {pair}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-col justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3.5 text-xs">
+                  <div>
+                    <p className="font-semibold text-[var(--ink)]">节奏跟读计时器</p>
+                    <p className="mt-1 text-[var(--ink-muted)] tabular-nums">
+                      原声参考时长：{currentItem.shadowing.paceSec.toFixed(1)} 秒 ·
+                      你的跟读：
+                      <strong className="ml-1 font-mono text-sm text-[var(--accent)]">
+                        {shadowElapsedSec.toFixed(1)}s
+                      </strong>
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (shadowTimerRunning) {
+                          setShadowTimerRunning(false);
+                        } else {
+                          setShadowElapsedSec(0);
+                          setShadowTimerRunning(true);
+                        }
+                      }}
+                      className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 text-xs font-semibold text-[var(--ink)]"
+                    >
+                      <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{shadowTimerRunning ? "停止计时" : "开始跟读计时"}</span>
+                    </button>
+                    {shadowElapsedSec > 0 && !shadowTimerRunning && (
+                      <button
+                        type="button"
+                        onClick={() => setShadowElapsedSec(0)}
+                        className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl px-2.5 text-xs text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      >
+                        归零
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Pickable keywords in this sentence */}
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
+                  点选本句中你想沉淀为核心表达的词（切换收藏目标）：
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {currentItem.candidateWords.map((cand) => {
+                    const selected =
+                      cand.word.toLowerCase() === activeWord.toLowerCase();
+                    return (
+                      <button
+                        key={cand.word}
+                        type="button"
+                        onClick={() => {
+                          setSelectedWord(cand.word);
+                          setCardMeaning(cand.meaning);
+                          setCardPhonetic("");
+                          setDictHint(null);
+                        }}
+                        className={`lab-tappable inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
+                          selected
+                            ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                            : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)] hover:border-[var(--accent)]/40"
+                        }`}
+                      >
+                        <span translate="no">{cand.word}</span>
+                        {cand.meaning && (
+                          <span className="max-w-[140px] truncate font-normal text-[var(--ink-muted)]">
+                            {cand.meaning}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setReplayTrigger((n) => n + 1)}
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50"
+                >
+                  <Headphones className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>一键重播原声对比</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep(4)}
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>收藏为语境卡</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: One-click Save as Context Card */}
+          {step === 4 && (
+            <div className="space-y-4 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[var(--accent)]">
+                  沉淀语境卡 · 自动携带原句、套卷 ID 与音频时间戳
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleLookupWord(activeWord)}
+                  disabled={dictLoading || !activeWord}
+                  className="lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink)] disabled:opacity-50"
+                >
+                  {dictLoading ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>查词典补释义</span>
+                </button>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <label
+                    htmlFor="lab-card-expression"
+                    className="block text-xs font-semibold text-[var(--ink)]"
+                  >
+                    目标词 / 短语
+                  </label>
+                  <input
+                    id="lab-card-expression"
+                    type="text"
+                    value={activeWord}
+                    onChange={(e) => setSelectedWord(e.target.value)}
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base font-semibold text-[var(--ink)] sm:text-sm"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label
+                    htmlFor="lab-card-meaning"
+                    className="block text-xs font-semibold text-[var(--ink)]"
+                  >
+                    语境释义{cardPhonetic ? ` (${cardPhonetic})` : ""}
+                  </label>
+                  <input
+                    id="lab-card-meaning"
+                    type="text"
+                    value={cardMeaning}
+                    onChange={(e) => setCardMeaning(e.target.value)}
+                    autoComplete="off"
+                    placeholder="填你在本句语境里理解的中文含义…"
+                    className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-sm"
+                  />
+                </div>
+              </div>
+
+              {dictHint && (
+                <p role="status" aria-live="polite" className="text-xs text-[var(--ink-muted)]">
+                  {dictHint}
+                </p>
+              )}
+
+              <div className="space-y-1">
+                <label
+                  htmlFor="lab-card-note"
+                  className="block text-xs font-semibold text-[var(--ink)]"
+                >
+                  个人语感 / 造句触发点（可选）
+                </label>
+                <input
+                  id="lab-card-note"
+                  type="text"
+                  value={cardNote}
+                  onChange={(e) => setCardNote(e.target.value)}
+                  autoComplete="off"
+                  placeholder="例如：易错搭配、发音连读提醒或生活替换场景…"
+                  className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-sm"
+                />
+              </div>
+
+              <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 text-xs text-[var(--ink-muted)]">
+                <p className="font-reading text-sm text-[var(--ink)]">
+                  {currentItem.en}
+                </p>
+                <p className="mt-1.5 tabular-nums">
+                  来源：<code translate="no">{currentItem.paperId}</code> · 音频{" "}
+                  {(currentItem.startMs / 1000).toFixed(1)}s–
+                  {(currentItem.endMs / 1000).toFixed(1)}s
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => void handleSaveCurrent()}
+                  disabled={savingCard || !activeWord.trim()}
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white shadow-xs hover:opacity-95 disabled:opacity-60"
+                >
+                  {savingCard ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      <span>收藏中…</span>
+                    </>
+                  ) : isAlreadySaved ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>已收藏（点击更新）</span>
+                    </>
+                  ) : (
+                    <>
+                      <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>一键收藏为语境卡</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSendToBridge({
+                      expression: activeWord.trim() || currentItem.targetWord,
+                      meaning: cardMeaning.trim() || currentItem.targetMeaning,
+                      sentenceEn: currentItem.en,
+                      paperId: currentItem.paperId,
+                      note: cardNote.trim(),
+                    })
+                  }
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>送去 AI 拷问</span>
+                </button>
+
+                {activeIdx < items.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveIdx((i) => Math.min(items.length - 1, i + 1))}
+                    className="lab-tappable ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)]"
+                  >
+                    <span>下一句 ({activeIdx + 2}/{items.length})</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onOpenDeck}
+                    className="lab-tappable ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)]"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>去挖句本复习</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
