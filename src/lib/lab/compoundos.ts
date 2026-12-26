@@ -3,6 +3,7 @@ export interface LabExportCardInput {
   deck: string;
   expression: string;
   meaning: string;
+  phonetic?: string;
   sentenceEn: string;
   sentenceZh?: string;
   paperId: string;
@@ -24,6 +25,7 @@ export interface LabExportCardInput {
 export interface CompoundOsVocabCard {
   deck: string;
   word: string;
+  phonetic?: string;
   meaning: string;
   example: string;
   translation?: string;
@@ -99,6 +101,7 @@ export function buildCompoundOsImportPayload(
     const card: CompoundOsVocabCard = {
       deck: item.deck?.trim() || defaultDeck,
       word: item.expression.trim(),
+      ...(item.phonetic?.trim() ? { phonetic: item.phonetic.trim() } : {}),
       meaning: item.meaning.trim() || "（待补释义）",
       example: item.sentenceEn.trim(),
     };
@@ -155,13 +158,51 @@ export function buildCompoundOsImportPayload(
 export function buildCompoundOsCompactCards(
   items: LabExportCardInput[],
   deck = "CET-4 Lab"
-): Array<{ deck: string; word: string; meaning: string; example: string }> {
+): Array<{
+  deck: string;
+  word: string;
+  phonetic?: string;
+  meaning: string;
+  example: string;
+}> {
   return items.map((item) => ({
     deck: item.deck?.trim() || deck,
     word: item.expression.trim(),
+    ...(item.phonetic?.trim() ? { phonetic: item.phonetic.trim() } : {}),
     meaning: item.meaning.trim() || "（待补释义）",
     example: item.sentenceEn.trim(),
   }));
+}
+
+function escapeMdTableCell(raw: string): string {
+  return raw.replace(/\r?\n+/g, " ").replace(/\|/g, "\\|").trim();
+}
+
+/**
+ * Formats mined context cards as a clean 3-column Markdown table directly
+ * compatible with CompoundOS VocabImportModal (`parseLabVocabJsonOrMarkdown`),
+ * avoiding empty-phonetic column-shift issues.
+ */
+export function buildCompoundOsMarkdownTable(
+  items: LabExportCardInput[]
+): string {
+  const rows: string[] = [
+    "| word | meaning | example |",
+    "| --- | --- | --- |",
+  ];
+
+  for (const item of items) {
+    const word = escapeMdTableCell(item.expression);
+    const meaningParts = [
+      item.phonetic?.trim() ? item.phonetic.trim() : "",
+      item.meaning?.trim() || "（待补释义）",
+    ].filter(Boolean);
+    const meaning = escapeMdTableCell(meaningParts.join(" "));
+    const example = escapeMdTableCell(item.sentenceEn);
+    rows.push(`| ${word} | ${meaning} | ${example} |`);
+  }
+
+  return rows.join("\n") + "\n";
 }
 
 /**
@@ -205,7 +246,7 @@ export function buildLabMarkdownExport(
 
 /**
  * Builds the strict "Anti-Fluency-Illusion" AI sentence-making interrogation prompt
- * with CompoundOS `/api/checkout` JSON checkout protocol.
+ * aligned 1:1 with the CompoundOS `/api/checkout` JSON parser contract.
  */
 export function buildAntiFluencyPrompt(
   items: PromptTargetItem[],
@@ -220,64 +261,96 @@ export function buildAntiFluencyPrompt(
       ? selected
           .map((item, idx) => {
             const parts = [
-              `${idx + 1}. **${item.expression}**${item.meaning ? `（参考线索：${item.meaning}）` : ""}`,
+              `${idx + 1}. **${item.expression}**${item.meaning ? `（参考义项：${item.meaning}）` : "（释义待我自述）"}`,
               `   - 真题原句：${item.sentenceEn}`,
             ];
             if (item.paperId) {
               parts.push(`   - 来源套卷：${item.paperId}`);
             }
             if (item.note?.trim()) {
-              parts.push(`   - 个人主干/备注：${item.note.trim()}`);
+              parts.push(`   - 我的主干/笔记：${item.note.trim()}`);
             }
             return parts.join("\n");
           })
           .join("\n")
       : "（请先在 /lab 选择 3–5 个今日练过的表达）";
 
+  const targetWords = selected.map((i) => i.expression.trim()).filter(Boolean);
+  const wordsSnippet =
+    targetWords.length === 0
+      ? "<10~36字精炼主题>"
+      : targetWords.slice(0, 3).join(" / ").length <= 24
+        ? targetWords.slice(0, 3).join(" / ")
+        : `${targetWords[0]} 等 ${selected.length} 词`;
+  const paperTags = Array.from(
+    new Set(selected.map((i) => i.paperId?.trim()).filter(Boolean) as string[])
+  ).slice(0, 2);
+  const suggestedTags = ["CET-4", "语境挖句", ...paperTags].slice(0, 5);
+  const estimatedMinutes = Math.max(10, selected.length * 4 || 15);
+
+  const checkoutContract = {
+    pillar: "english",
+    title: `CET-4 语境拷问：${wordsSnippet}`,
+    loot_summary: "<=70字一句话战利品摘要：概括本轮真正打通的表达盲区与纠偏结论",
+    takeaways: [
+      "<硬核收获1：具体中式英语/介词/搭配纠错对比>",
+      "<硬核收获2：母语者高阶地道替换与语域边界>",
+      "<硬核收获3：下次易混点与可复用表达骨架>",
+    ],
+    action_scenario:
+      "<具体可执行的迁移场景：在什么真实沟通/写作/技术讨论情境下复用哪2个表达，如何验证用对>",
+    review_question:
+      "<一道开放式/情景式主动回忆考题（禁是非题、禁剧透答案），用于1/3/7/14/30天后复测最卡壳表达>",
+    tags: suggestedTags,
+    duration_minutes: estimatedMinutes,
+    source_type: "english",
+    source_name: `CET-4 Studio Lab (${deck})`,
+    chapter: `${date} · 语境拷问 ${selected.length} 词`,
+    full_notes: [
+      "## 逐词造句纠错与地道替换",
+      "- **<表达1>**",
+      "  - 真题原句：<原句>",
+      "  - 我的原句：<原造句>",
+      "  - 硬伤诊断与修正：<纠偏后自然句>",
+      "  - 地道替换：<替换1 (casual/work)> / <替换2>",
+      "## 暴露出的薄弱点",
+      "- <总结介词/搭配/语域短板>",
+    ].join("\n"),
+  };
+
   return [
     "# 角色与铁律：反「流畅性错觉」英语输出拷问官",
     "",
-    "你现在是我的严格英语输出教练（配合我的个人复利台 CompoundOS 工作）。请严格遵守以下规则：",
-    "1. **严禁全文翻译**：绝对不要直接把真题原句翻译成中文，也不要替我把所有词一次性讲完。",
-    "2. **严禁被动喂饭**：每次只拷问 **1 个**目标表达。先逼我用中文说出它在这句真题语境里的准确含义与搭配边界，并要求我结合自己的真实生活/工作场景造 1 个全新英文句子。",
-    "3. **严厉纠错 + 地道替换**：我交出造句后，先挑出中式英语、搭配错误、时态/介词硬伤（不要客套夸奖），然后给出 2 个更自然地道的母语者替代表达，最后追问 1 个变体情境才进入下一个词。",
-    "4. **全轮结束结账**：等全部目标表达拷问完毕（或我回复「结账 / checkout」），立刻输出下方标准 CompoundOS `/api/checkout` JSON，放在单个 ```json 代码块中，方便我一键回写复利台。",
+    "你现在是我的严苛英语输出私教（配合个人复利台 CompoundOS 工作）。目标不是让我「看懂」，而是逼我把真题里的被动词块转化为真实可用的主动表达。",
     "",
-    `## 今日待拷问清单（${date} · Deck: ${deck}）`,
+    "## 四条硬铁律（缺一不可）",
+    "1. **严禁全文翻译 & 严禁剧透**：只要我还没完成主动输出，绝对禁止把真题原句整句翻译成中文，也不要提前替我讲解词义或一次性展开全部词汇。",
+    "2. **先中文拆句，再场景造句（每次仅拷问 1 词）**：每次只抛出 **1 个**目标表达 + 对应真题原句，要求我同时交出两项内容：",
+    "   - **① 中文语境拆解**：用自己的中文说清这个表达在这句真题里的准确含义、情感/语域色彩和核心搭配边界；",
+    "   - **② 真实场景造句**：结合我自己的真实工作、学习或日常生活，用这个表达造 **1 个全新英文句子**（在我提交前绝不给答案，也不进入下一词）。",
+    "3. **严厉纠偏 + 地道替换 + 变体追问**：我交句后禁止客套夸奖，必须按固定顺序反馈：",
+    "   - **硬伤诊断**：直指中式英语、介词/冠词/时态错误、搭配生硬或语域违和处；",
+    "   - **自然修正版**：保留我原意改顺；",
+    "   - **2 个母语地道替换**：给出更自然的原生表达并标注语域（如 `casual` / `work` / `formal`）；",
+    "   - **变体追问**：换一个微场景让我用其中一个替换表达再临场说 1 句，过关后再推进下一个词。",
+    "4. **全轮结束一键结账**：当全部目标表达拷问完成（或我直接回复「结账」/「checkout」）时，立即停止教学对话，**严格仅输出单个 ```json 代码块**（前后禁止任何寒暄、解释或标题），确保可直接 `JSON.parse()` 并无缝导入 CompoundOS `/api/checkout`。",
+    "",
+    `## 今日待拷问清单（${date} · Deck: ${deck} · 共 ${selected.length} 词）`,
+    "> 仅作教练评分基准：下方括号内的「参考义项」与「我的主干/笔记」严禁在发问时提前展示或剧透。",
     listBlock,
     "",
-    "## CompoundOS `/api/checkout` 标准结账协议（全部考完后输出）",
+    "## CompoundOS `/api/checkout` 标准结账协议（契约字段与枚举必须严格匹配）",
     "```json",
-    JSON.stringify(
-      {
-        endpoint: "/api/checkout",
-        schema: "compoundos.checkout.v1",
-        source: "cet4-studio-lab",
-        date,
-        deck,
-        focus: "active-sentence-production",
-        items: [
-          {
-            deck,
-            word: "<目标表达>",
-            meaning: "<语境核心释义>",
-            example: "<真题原句或纠错后最佳例句>",
-            userSentence: "<学习者原造句>",
-            correctedSentence: "<纠错后的地道版本>",
-            nativeUpgrades: ["<地道替换1>", "<地道替换2>"],
-            masteryScore: 4,
-            weakPoint: "<暴露出的薄弱点：搭配/介词/语域>",
-          },
-        ],
-        summary: "<30字以内复盘结论与下次重点>",
-        completedCount: selected.length,
-      },
-      null,
-      2
-    ),
+    JSON.stringify(checkoutContract, null, 2),
     "```",
     "",
-    "现在请直接从第 1 个表达开始向我发问，不要废话，也不要提前剧透答案。",
+    "结账字段硬性门禁：",
+    "- `pillar` 必须固定为 `\"english\"`，`source_type` 必须固定为 `\"english\"`；`title` 为必填项（10~36字），严禁省略或留空。",
+    "- `takeaways`（3~5 条）与 `full_notes`（标准 Markdown，换行转义为 `\\n`）必须全部基于本轮我真实暴露的盲区与造句纠偏提炼，禁止编造。",
+    "- `review_question` 必须是开放式/情景式考题（禁止「是不是」「对不对」类是非题），绝不泄露答案。",
+    "- 禁止尾随逗号、注释或代码块外多余文字。",
+    "",
+    "现在请确认已收到清单，直接抛出 **第 1 个表达** 的中文语境拆解 + 造句任务，不要废话，也不要提前翻译原句。",
   ].join("\n");
 }
 

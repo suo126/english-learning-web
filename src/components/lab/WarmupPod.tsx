@@ -374,9 +374,21 @@ export function WarmupPod({
           })}
         </div>
 
-        <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-          已完成 {completedCount} / {items.length}
-        </span>
+        <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+          {loading && items.length > 0 && (
+            <span
+              role="status"
+              aria-live="polite"
+              className="inline-flex items-center gap-1 text-[var(--accent)]"
+            >
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              <span>切换中…</span>
+            </span>
+          )}
+          <span>
+            已完成 {completedCount} / {items.length}
+          </span>
+        </div>
       </div>
 
       {loading && items.length === 0 ? (
@@ -389,10 +401,13 @@ export function WarmupPod({
           当前套卷暂无带时间戳的原声句子，请点击「换 3 句」或切换其他套卷。
         </div>
       ) : (
-        <div className="space-y-4">
+        <div
+          aria-busy={loading}
+          className={`space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
+        >
           {/* Source metadata + Audio Player */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-            <span className="font-medium text-[var(--ink)]">
+            <span className="min-w-0 break-words font-medium text-[var(--ink)]">
               {currentItem.paperTitle} · {currentItem.sectionLabel}
             </span>
             <span translate="no" className="font-mono text-[11px]">

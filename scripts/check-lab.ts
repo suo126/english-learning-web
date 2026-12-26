@@ -316,6 +316,7 @@ async function main() {
       {
         deck: "CET-4 Lab",
         expression: "reunited",
+        phonetic: "/ˌriːjuːˈnaɪtɪd/",
         meaning: "v. 重聚；团圆",
         sentenceEn:
           "Following a rescue by UK charity Cats Protection, the four-year-old cat was later reunited with its owner.",
@@ -344,6 +345,7 @@ async function main() {
     assert.equal(exported.cards.length, 1);
     assert.equal(exported.cards[0].deck, "CET-4 Lab");
     assert.equal(exported.cards[0].word, "reunited");
+    assert.equal(exported.cards[0].phonetic, "/ˌriːjuːˈnaɪtɪd/");
     assert.equal(exported.cards[0].meaning, "v. 重聚；团圆");
     assert.ok(exported.cards[0].example.includes("reunited with its owner"));
     assert.deepEqual(exported.cards[0].audioTimestampMs, {
@@ -356,17 +358,67 @@ async function main() {
       "deck",
       "example",
       "meaning",
+      "phonetic",
       "word",
     ]);
+
+    const mdTable = compoundos.buildCompoundOsMarkdownTable([
+      ...sampleCards,
+      {
+        deck: "CET-4 Lab",
+        expression: "trade-off",
+        meaning: "n. 权衡 | 取舍",
+        sentenceEn: "There is always a trade-off between speed and accuracy.",
+        paperId: "cet4-2025-12-1",
+      },
+    ]);
+    assert.ok(mdTable.startsWith("| word | meaning | example |\n| --- | --- | --- |\n"));
+    assert.ok(mdTable.includes("| reunited | /ˌriːjuːˈnaɪtɪd/ v. 重聚；团圆 | Following a rescue"));
+    assert.ok(mdTable.includes("n. 权衡 \\| 取舍"), "Pipe inside cell should be escaped");
 
     const prompt = compoundos.buildAntiFluencyPrompt(sampleCards, {
       date: "2026-12-26",
       deck: "CET-4 Lab",
     });
-    assert.ok(prompt.includes("严禁全文翻译"));
-    assert.ok(prompt.includes("/api/checkout"));
-    assert.ok(prompt.includes("reunited"));
-    assert.ok(prompt.includes("Cats Protection"));
+    for (const phrase of [
+      "严禁全文翻译",
+      "严禁在发问时提前展示或剧透",
+      "中文语境拆解",
+      "真实场景造句",
+      "硬伤诊断",
+      "地道替换",
+      "变体追问",
+      "/api/checkout",
+      "reunited",
+      "v. 重聚；团圆",
+      "Cats Protection",
+    ]) {
+      assert.ok(
+        prompt.includes(phrase),
+        `Prompt missing expected clause: ${phrase}`
+      );
+    }
+
+    // Verify embedded CompoundOS /api/checkout JSON parses cleanly & matches parser.ts contract
+    const jsonBlockMatch = prompt.match(/```json\n([\s\S]*?)\n```/);
+    assert.ok(jsonBlockMatch && jsonBlockMatch[1], "Prompt must include a ```json block");
+    const parsedContract = JSON.parse(jsonBlockMatch[1]) as Record<string, unknown>;
+    assert.equal(parsedContract.pillar, "english");
+    assert.equal(parsedContract.source_type, "english");
+    assert.equal(typeof parsedContract.title, "string");
+    assert.ok((parsedContract.title as string).length >= 10);
+    assert.equal(typeof parsedContract.loot_summary, "string");
+    assert.ok(
+      Array.isArray(parsedContract.takeaways) && parsedContract.takeaways.length >= 3
+    );
+    assert.equal(typeof parsedContract.action_scenario, "string");
+    assert.equal(typeof parsedContract.review_question, "string");
+    assert.ok(Array.isArray(parsedContract.tags) && parsedContract.tags.length >= 2);
+    assert.equal(typeof parsedContract.duration_minutes, "number");
+    assert.equal(typeof parsedContract.source_name, "string");
+    assert.equal(typeof parsedContract.chapter, "string");
+    assert.equal(typeof parsedContract.full_notes, "string");
+    assert.ok((parsedContract.full_notes as string).includes("\n"));
 
     const md = compoundos.buildLabMarkdownExport(sampleCards);
     assert.ok(md.includes("## 1. reunited"));

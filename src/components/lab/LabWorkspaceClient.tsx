@@ -550,7 +550,10 @@ export function LabWorkspaceClient({
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-3.5 pt-5 pb-16 sm:px-6 sm:py-8">
+    <div
+      data-lab-root="true"
+      className="mx-auto w-full max-w-5xl px-3.5 pt-5 pb-16 sm:px-6 sm:py-8"
+    >
       {/* Studio Header */}
       <header className="mb-5 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="min-w-0 space-y-1">
@@ -730,6 +733,7 @@ export function LabWorkspaceClient({
           }}
           onSaveCard={handleSaveCard}
           onSendToBridge={handleSendToBridge}
+          onOpenDeck={() => switchTab("deck")}
         />
       )}
 

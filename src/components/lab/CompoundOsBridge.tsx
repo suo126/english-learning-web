@@ -16,6 +16,7 @@ import {
   buildAntiFluencyPrompt,
   buildCompoundOsCompactCards,
   buildCompoundOsImportPayload,
+  buildCompoundOsMarkdownTable,
   buildLabMarkdownExport,
   DEFAULT_COMPOUNDOS_URL,
   normalizeCompoundOsUrl,
@@ -92,7 +93,7 @@ export function CompoundOsBridge({
 }: CompoundOsBridgeProps) {
   const [exportScope, setExportScope] = useState<"today" | "due" | "all">("all");
   const [exportFormat, setExportFormat] = useState<
-    "compoundos_json" | "compact_json" | "markdown"
+    "compoundos_json" | "compact_json" | "markdown_table" | "markdown"
   >("compoundos_json");
   const [deckName, setDeckName] = useState("CET-4 Lab");
   const [urlInput, setUrlInput] = useState(compoundOsUrl);
@@ -132,6 +133,9 @@ export function CompoundOsBridge({
 
   const exportOutput = useMemo(() => {
     const effectiveDeck = deckName.trim() || "CET-4 Lab";
+    if (exportFormat === "markdown_table") {
+      return buildCompoundOsMarkdownTable(scopedExportCards);
+    }
     if (exportFormat === "markdown") {
       return buildLabMarkdownExport(scopedExportCards, `${effectiveDeck} 语境卡导出`);
     }
@@ -202,7 +206,7 @@ export function CompoundOsBridge({
 
   const handleDownloadExport = () => {
     const dateSlug = new Date().toISOString().slice(0, 10);
-    if (exportFormat === "markdown") {
+    if (exportFormat === "markdown" || exportFormat === "markdown_table") {
       downloadTextFile(
         `compoundos-cet4-lab-${dateSlug}.md`,
         exportOutput,
@@ -303,15 +307,17 @@ export function CompoundOsBridge({
                     type="button"
                     onClick={() => onToggleKey(item.key)}
                     aria-pressed={isSelected}
-                    className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
+                    className={`lab-tappable inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
                       isSelected
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                         : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]/40"
                     }`}
                   >
                     {isSelected && <Check className="h-3 w-3 shrink-0" aria-hidden="true" />}
-                    <span translate="no">{item.expression}</span>
-                    <span className="text-[10px] font-normal text-[var(--ink-muted)]">
+                    <span translate="no" className="truncate">
+                      {item.expression}
+                    </span>
+                    <span className="shrink-0 text-[10px] font-normal text-[var(--ink-muted)]">
                       {item.sourceTag}
                     </span>
                   </button>
@@ -425,13 +431,15 @@ export function CompoundOsBridge({
                   e.target.value as
                     | "compoundos_json"
                     | "compact_json"
+                    | "markdown_table"
                     | "markdown"
                 )
               }
               className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-xs"
             >
               <option value="compoundos_json">CompoundOS vocab/import JSON（完整包）</option>
-              <option value="compact_json">精简卡片数组 JSON（仅核心 4 字段）</option>
+              <option value="compact_json">精简卡片数组 JSON（核心字段）</option>
+              <option value="markdown_table">CompoundOS 词表 Markdown 表格</option>
               <option value="markdown">Markdown 复盘稿 (.md)</option>
             </select>
           </div>
@@ -483,7 +491,11 @@ export function CompoundOsBridge({
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
-              下载 {exportFormat === "markdown" ? "Markdown" : "JSON"} 文件
+              下载{" "}
+              {exportFormat === "markdown" || exportFormat === "markdown_table"
+                ? "Markdown"
+                : "JSON"}{" "}
+              文件
             </span>
           </button>
         </div>

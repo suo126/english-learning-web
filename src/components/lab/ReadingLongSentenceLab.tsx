@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   BookmarkPlus,
+  BookMarked,
   Check,
   Eye,
   Loader2,
@@ -42,6 +43,30 @@ interface ReadingLongSentenceLabProps {
     paperId: string;
     note?: string;
   }) => void;
+  onOpenDeck: () => void;
+}
+
+const CLAUSE_HIGHLIGHT_RE =
+  /(\b(?:which|who|whom|whose|although|though|even though|whereas|while|because|since|as long as|given that|when|whenever|before|after|until|once|if|unless|whether|that)\b|—|–|;|:)/gi;
+
+function renderSentenceWithClauseHighlights(sentence: string) {
+  const parts = sentence.split(CLAUSE_HIGHLIGHT_RE);
+  if (parts.length <= 1) return sentence;
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    CLAUSE_HIGHLIGHT_RE.lastIndex = 0;
+    if (CLAUSE_HIGHLIGHT_RE.test(part)) {
+      return (
+        <mark
+          key={idx}
+          className="rounded bg-[var(--accent-soft)] px-1 py-0.5 font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]/35"
+        >
+          {part}
+        </mark>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
 }
 
 export function ReadingLongSentenceLab({
@@ -54,6 +79,7 @@ export function ReadingLongSentenceLab({
   onRefreshBatch,
   onSaveCard,
   onSendToBridge,
+  onOpenDeck,
 }: ReadingLongSentenceLabProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [userBackbone, setUserBackbone] = useState("");
@@ -144,7 +170,11 @@ export function ReadingLongSentenceLab({
       </div>
 
       {/* Sentence selector pills */}
-      <div className="flex flex-wrap items-center gap-1.5 border-y border-[var(--paper-border)] py-3">
+      <div
+        role="group"
+        aria-label="本批阅读长难句切换"
+        className="flex flex-wrap items-center gap-1.5 border-y border-[var(--paper-border)] py-3"
+      >
         {items.map((item, idx) => {
           const active = idx === activeIdx;
           return (
@@ -166,6 +196,16 @@ export function ReadingLongSentenceLab({
             </button>
           );
         })}
+        {loading && items.length > 0 && (
+          <span
+            role="status"
+            aria-live="polite"
+            className="ml-auto inline-flex items-center gap-1.5 text-xs text-[var(--accent)]"
+          >
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            <span>正在切换套卷长难句…</span>
+          </span>
+        )}
       </div>
 
       {loading && items.length === 0 ? (
@@ -178,9 +218,12 @@ export function ReadingLongSentenceLab({
           当前套卷暂无符合长度的长难句，请切换套卷或随机换一批。
         </div>
       ) : (
-        <div className="space-y-4">
+        <div
+          aria-busy={loading}
+          className={`space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-            <span className="font-medium text-[var(--ink)]">
+            <span className="min-w-0 break-words font-medium text-[var(--ink)]">
               {current.paperTitle} · {current.sectionLabel}
             </span>
             <span translate="no" className="font-mono text-[11px] tabular-nums">
@@ -188,17 +231,22 @@ export function ReadingLongSentenceLab({
             </span>
           </div>
 
-          <blockquote className="font-reading rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-base leading-relaxed text-[var(--ink)] sm:p-5 sm:text-lg">
-            {current.en}
+          <blockquote className="font-reading break-words rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-base leading-relaxed text-[var(--ink)] sm:p-5 sm:text-lg">
+            {revealed
+              ? renderSentenceWithClauseHighlights(current.en)
+              : current.en}
           </blockquote>
 
           {/* Step 1: User's own backbone breakdown */}
           <div className="space-y-2">
             <label
               htmlFor="lab-reading-backbone"
-              className="block text-xs font-semibold text-[var(--ink)]"
+              className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ink)]"
             >
-              第 1 步：先用你自己的话拆出主干（谁 + 做了什么 + 修饰/转折逻辑）
+              <span className="inline-flex shrink-0 whitespace-nowrap rounded-md bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)]">
+                STEP 1
+              </span>
+              <span>先用你自己的话拆出主干（谁 + 做了什么 + 修饰/转折逻辑）</span>
             </label>
             <textarea
               id="lab-reading-backbone"
@@ -213,12 +261,13 @@ export function ReadingLongSentenceLab({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setRevealed(true)}
+              onClick={() => setRevealed((v) => !v)}
+              aria-expanded={revealed}
               className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white shadow-xs hover:opacity-95"
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
-                {revealed ? "已展开参考译文与精析" : "对照参考译文与结构精析"}
+                {revealed ? "收起参考译文与结构精析" : "对照参考译文与结构精析"}
               </span>
             </button>
           </div>
@@ -226,54 +275,89 @@ export function ReadingLongSentenceLab({
           {/* Step 2: Reference Translation + Clause Hints + Save/Bridge Expressions */}
           {revealed && (
             <div className="space-y-4 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="space-y-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3.5">
-                  <p className="text-xs font-semibold text-[var(--ink-muted)]">
-                    你拆出的主干
-                  </p>
-                  <p className="text-sm leading-relaxed text-[var(--ink)]">
-                    {userBackbone.trim() || "（未填写，下次建议先写 1 句再对照效果翻倍）"}
-                  </p>
+              {/* Step 2A: User backbone vs Reference translation */}
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink)]">
+                  <span className="inline-flex shrink-0 whitespace-nowrap rounded-md bg-[var(--correct-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--correct)]">
+                    STEP 2
+                  </span>
+                  <span>主干自拆 vs 参考译文对照</span>
                 </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3.5">
+                    <p className="text-[11px] font-semibold text-[var(--ink-muted)]">
+                      你拆出的主干
+                    </p>
+                    <p className="break-words text-sm leading-relaxed text-[var(--ink)]">
+                      {userBackbone.trim() || "（未填写，下次建议先写 1 句再对照效果翻倍）"}
+                    </p>
+                  </div>
 
-                <div className="space-y-1.5 rounded-xl border border-[var(--correct)]/30 bg-[var(--correct-soft)]/60 p-3.5">
-                  <p className="text-xs font-semibold text-[var(--correct)]">
-                    参考译文
-                  </p>
-                  <p className="text-sm leading-relaxed text-[var(--ink)]">
-                    {current.zh || "本卷暂未内置该句中文译文，可结合下方结构信号精读。"}
-                  </p>
+                  <div className="space-y-1.5 rounded-xl border border-[var(--correct)]/35 bg-[var(--correct-soft)]/60 p-3.5">
+                    <p className="text-[11px] font-semibold text-[var(--correct)]">
+                      参考译文
+                    </p>
+                    <p className="break-words text-sm leading-relaxed text-[var(--ink)]">
+                      {current.zh || "本卷暂未内置该句中文译文，可结合下方结构信号精读。"}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Structural clause hints */}
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-[var(--ink)]">
-                  句式结构信号
-                </p>
-                <div className="flex flex-wrap gap-2">
+              {/* Step 2B: Structural clause hints */}
+              <div className="space-y-2 border-t border-[var(--paper-border)]/70 pt-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ink)]">
+                  <span className="inline-flex shrink-0 whitespace-nowrap rounded-md bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)]">
+                    STEP 3
+                  </span>
+                  <span>句式结构信号（上方原句已同步高亮引导词）</span>
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2">
                   {current.clauseHints.map((hint) => (
-                    <span
+                    <div
                       key={hint.marker}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-xs"
+                      className="flex items-start gap-2 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-2 text-xs"
                     >
                       <code
                         translate="no"
-                        className="font-mono font-semibold text-[var(--accent)]"
+                        className="shrink-0 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono font-semibold text-[var(--accent)]"
                       >
                         {hint.marker}
                       </code>
-                      <span className="text-[var(--ink-muted)]">{hint.role}</span>
-                    </span>
+                      <span className="min-w-0 leading-snug text-[var(--ink-muted)]">
+                        {hint.role}
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>
 
-              {/* High-value expressions -> Save as Card or Send to AI */}
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-[var(--ink)]">
-                  本句核心词块（一键收藏进挖句本，或直接送去 AI 造句拷问）
-                </p>
+              {/* Step 2C: High-value expressions -> Save as Card or Send to AI */}
+              <div className="space-y-2.5 border-t border-[var(--paper-border)]/70 pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-start gap-2 text-xs font-semibold text-[var(--ink)]">
+                    <span className="mt-0.5 inline-flex shrink-0 whitespace-nowrap rounded-md bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)]">
+                      STEP 4
+                    </span>
+                    <span className="min-w-0 leading-snug">
+                      本句核心词块（收藏进挖句本，同步进入 AI 拷问候选池）
+                    </span>
+                  </div>
+                  {current.keyExpressions.some((expr) =>
+                    savedCardKeys.has(
+                      `${expr.word.toLowerCase()}::${current.paperId}::${current.sentenceId}`
+                    )
+                  ) && (
+                    <button
+                      type="button"
+                      onClick={onOpenDeck}
+                      className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--correct)]/35 bg-[var(--correct-soft)] px-3 text-xs font-semibold text-[var(--correct)]"
+                    >
+                      <BookMarked className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>去挖句本查看</span>
+                    </button>
+                  )}
+                </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {current.keyExpressions.map((expr) => {
                     const key = `${expr.word.toLowerCase()}::${current.paperId}::${current.sentenceId}`;
@@ -282,22 +366,22 @@ export function ReadingLongSentenceLab({
                     return (
                       <div
                         key={expr.word}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-2.5"
                       >
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <span
                             translate="no"
-                            className="text-sm font-bold text-[var(--ink)]"
+                            className="break-words text-sm font-bold text-[var(--ink)]"
                           >
                             {expr.word}
                           </span>
                           {expr.meaning && (
-                            <p className="truncate text-[11px] text-[var(--ink-muted)]">
+                            <p className="mt-0.5 break-words text-[11px] leading-snug text-[var(--ink-muted)]">
                               {expr.meaning}
                             </p>
                           )}
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
                             disabled={isSaving}
