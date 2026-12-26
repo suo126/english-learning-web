@@ -18,6 +18,18 @@ interface LabGateProps {
   onUnlocked: (expiresAt: string | null) => void;
 }
 
+function stripInviteQueryFromUrl() {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("invite")) return;
+  url.searchParams.delete("invite");
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${url.pathname}${url.search}${url.hash}`
+  );
+}
+
 export function LabGate({ enabled, onUnlocked }: LabGateProps) {
   const [code, setCode] = useState("");
   const [showCode, setShowCode] = useState(false);
@@ -55,29 +67,24 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
       } | null;
 
       if (res.ok && data?.authenticated) {
-        if (typeof window !== "undefined") {
-          const url = new URL(window.location.href);
-          if (url.searchParams.has("invite")) {
-            url.searchParams.delete("invite");
-            window.history.replaceState(
-              window.history.state,
-              "",
-              `${url.pathname}${url.search}${url.hash}`
-            );
-          }
-        }
+        stripInviteQueryFromUrl();
         onUnlocked(data.expiresAt ?? null);
         return;
       }
 
-      setErrorMsg(
-        data?.error?.message ||
-          (res.status === 503
-            ? "实验区尚未启用（待配置环境变量 COMPOUND_LAB_CODE）"
-            : res.status === 429
-              ? "尝试过于频繁，请稍后再试"
-              : "认证码不正确，请核对后重试")
-      );
+      if (fromInvite && res.status === 401) {
+        setErrorMsg("邀请链接中的认证码无效或已过期，请核对后手动输入");
+      } else {
+        setErrorMsg(
+          data?.error?.message ||
+            (res.status === 503
+              ? "实验区尚未启用（待配置环境变量 COMPOUND_LAB_CODE）"
+              : res.status === 429
+                ? "尝试过于频繁，请稍后再试"
+                : "认证码不正确，请核对后重试")
+        );
+      }
+
       if (!fromInvite) {
         inputRef.current?.focus();
       }
@@ -90,13 +97,22 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
   };
 
   useEffect(() => {
-    if (!enabled || inviteAttemptedRef.current) return;
+    if (inviteAttemptedRef.current) return;
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const inviteCode = params.get("invite");
-    if (!inviteCode || !inviteCode.trim()) return;
+    if (inviteCode === null) return;
 
+    // Always strip ?invite= immediately so neither valid nor invalid codes linger in URL/history
+    stripInviteQueryFromUrl();
     inviteAttemptedRef.current = true;
+
+    if (!enabled) return;
+    if (!inviteCode.trim()) {
+      setErrorMsg("邀请链接缺少有效认证码，请手动输入");
+      return;
+    }
+
     void submitCode(inviteCode, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
@@ -208,7 +224,7 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
                   type="button"
                   onClick={() => setShowCode((v) => !v)}
                   aria-label={showCode ? "隐藏认证码" : "显示认证码"}
-                  className="lab-tappable absolute right-1 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  className="lab-tappable absolute right-0.5 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 >
                   {showCode ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />

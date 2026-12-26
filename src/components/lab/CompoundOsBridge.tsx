@@ -31,7 +31,9 @@ interface CompoundOsBridgeProps {
   cards: EnrichedLabCard[];
   poolItems: BridgePoolItem[];
   selectedKeys: Set<string>;
+  isCustomizedSelection: boolean;
   onToggleKey: (key: string) => void;
+  onResetAutoSelection: () => void;
   compoundOsUrl: string;
   onSaveCompoundOsUrl: (url: string) => void;
   onNotify: (message: string, fallbackUrl?: { label: string; href: string }) => void;
@@ -81,7 +83,9 @@ export function CompoundOsBridge({
   cards,
   poolItems,
   selectedKeys,
+  isCustomizedSelection,
   onToggleKey,
+  onResetAutoSelection,
   compoundOsUrl,
   onSaveCompoundOsUrl,
   onNotify,
@@ -99,11 +103,10 @@ export function CompoundOsBridge({
     setUrlInput(compoundOsUrl);
   }, [compoundOsUrl]);
 
-  const selectedPromptItems = useMemo(() => {
-    const picked = poolItems.filter((item) => selectedKeys.has(item.key));
-    if (picked.length > 0) return picked.slice(0, 5);
-    return poolItems.slice(0, 3);
-  }, [poolItems, selectedKeys]);
+  const selectedPromptItems = useMemo(
+    () => poolItems.filter((item) => selectedKeys.has(item.key)).slice(0, 5),
+    [poolItems, selectedKeys]
+  );
 
   const interrogationPrompt = useMemo(
     () =>
@@ -264,14 +267,27 @@ export function CompoundOsBridge({
 
         {/* Selectable chips */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
             <span>
               选择本次拷问词块（已选{" "}
               <strong className="text-[var(--ink)] tabular-nums">
                 {selectedPromptItems.length}
               </strong>{" "}
-              / 5）
+              / 5
+              {!isCustomizedSelection && selectedPromptItems.length > 0
+                ? " · 已优先选语境卡并自动补足至 3 词"
+                : ""}
+              ）
             </span>
+            {isCustomizedSelection && (
+              <button
+                type="button"
+                onClick={onResetAutoSelection}
+                className="lab-tappable inline-flex min-h-[44px] items-center rounded-lg px-2 text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                恢复智能补足
+              </button>
+            )}
           </div>
           {poolItems.length === 0 ? (
             <p className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 text-xs text-[var(--ink-muted)]">
@@ -280,16 +296,14 @@ export function CompoundOsBridge({
           ) : (
             <div className="flex flex-wrap gap-2">
               {poolItems.slice(0, 15).map((item) => {
-                const isSelected = selectedPromptItems.some(
-                  (p) => p.key === item.key
-                );
+                const isSelected = selectedKeys.has(item.key);
                 return (
                   <button
                     key={item.key}
                     type="button"
                     onClick={() => onToggleKey(item.key)}
                     aria-pressed={isSelected}
-                    className={`lab-tappable inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
+                    className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
                       isSelected
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                         : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]/40"

@@ -380,6 +380,10 @@ async function main() {
     assert.equal(compoundos.normalizeCompoundOsUrl("data:text/html,hi"), null);
 
     assert.equal(
+      compoundos.evaluateClozeAttempt("   ", "reunited").status,
+      "empty"
+    );
+    assert.equal(
       compoundos.evaluateClozeAttempt("  Reunited! ", "reunited").status,
       "exact"
     );
@@ -390,6 +394,41 @@ async function main() {
     assert.equal(
       compoundos.evaluateClozeAttempt("banana", "reunited").status,
       "miss"
+    );
+
+    // Bridge smart auto-fill vs. manual customization
+    const pool = ["card:1", "warmup:1", "warmup:2", "warmup:3"];
+    assert.deepEqual(
+      compoundos.resolveBridgeSelectedKeys({
+        poolKeys: pool,
+        manualKeys: new Set(["card:1"]),
+        customized: false,
+      }),
+      ["card:1", "warmup:1", "warmup:2"]
+    );
+    assert.deepEqual(
+      compoundos.resolveBridgeSelectedKeys({
+        poolKeys: pool,
+        manualKeys: new Set(["card:1"]),
+        customized: true,
+      }),
+      ["card:1"]
+    );
+    assert.deepEqual(
+      compoundos.resolveBridgeSelectedKeys({
+        poolKeys: ["card:1", "card:2", "card:3", "card:4", "warmup:1"],
+        manualKeys: new Set(["card:1", "card:2", "card:3", "card:4"]),
+        customized: false,
+      }),
+      ["card:1", "card:2", "card:3", "card:4"]
+    );
+    assert.deepEqual(
+      compoundos.resolveBridgeSelectedKeys({
+        poolKeys: ["warmup:1", "warmup:2", "warmup:3"],
+        manualKeys: new Set(),
+        customized: false,
+      }),
+      ["warmup:1", "warmup:2", "warmup:3"]
     );
 
     // =========================================================================

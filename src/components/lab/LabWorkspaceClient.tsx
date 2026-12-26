@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookMarked,
   ExternalLink,
@@ -9,6 +9,7 @@ import {
   Lock,
   Share2,
   Split,
+  X,
 } from "lucide-react";
 import type { EnrichedLabCard } from "@/app/api/lab/cards/route";
 import type {
@@ -16,7 +17,10 @@ import type {
   LabReadingLongSentence,
   LabWarmupItem,
 } from "@/lib/lab/content";
-import { normalizeCompoundOsUrl } from "@/lib/lab/compoundos";
+import {
+  normalizeCompoundOsUrl,
+  resolveBridgeSelectedKeys,
+} from "@/lib/lab/compoundos";
 import type { FsrsRating } from "@/lib/lab/fsrs";
 import {
   CompoundOsBridge,
@@ -81,27 +85,52 @@ export function LabWorkspaceClient({
   const [cardsLoading, setCardsLoading] = useState(false);
 
   // Bridge selection + ad-hoc items pushed from warmup / reading
-  const [customBridgeItems, setCustomBridgeItems] = useState<BridgePoolItem[]>([]);
-  const [bridgeSelectedKeys, setBridgeSelectedKeys] = useState<Set<string>>(
+  const [customBridgeItems, setCustomBridgeItems] = useState<BridgePoolItem[]>(
+    []
+  );
+  const [bridgeManualKeys, setBridgeManualKeys] = useState<Set<string>>(
     () => new Set()
   );
+  const [bridgeCustomized, setBridgeCustomized] = useState(false);
 
   // CompoundOS URL stored only in localStorage
   const [compoundOsUrl, setCompoundOsUrl] = useState("");
 
-  // Accessible toast
+  // Accessible toast with auto-dismiss & tab-switch clear
   const [toast, setToast] = useState<ToastState | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const dismissToast = useCallback(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setToast(null);
+  }, []);
 
   const showToast = useCallback(
     (message: string, fallbackUrl?: { label: string; href: string }) => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
       const id = Date.now();
       setToast({ id, message, fallbackUrl });
-      window.setTimeout(() => {
+      const durationMs = fallbackUrl ? 5000 : 2600;
+      toastTimerRef.current = window.setTimeout(() => {
+        toastTimerRef.current = null;
         setToast((prev) => (prev?.id === id ? null : prev));
-      }, 4500);
+      }, durationMs);
     },
     []
   );
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   // Sync tab from URL & read saved CompoundOS URL from localStorage
   useEffect(() => {
@@ -122,18 +151,22 @@ export function LabWorkspaceClient({
     }
   }, []);
 
-  const switchTab = useCallback((tab: LabTab) => {
-    setActiveTab(tab);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("tab", tab);
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${url.pathname}${url.search}${url.hash}`
-      );
-    }
-  }, []);
+  const switchTab = useCallback(
+    (tab: LabTab) => {
+      dismissToast();
+      setActiveTab(tab);
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", tab);
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${url.pathname}${url.search}${url.hash}`
+        );
+      }
+    },
+    [dismissToast]
+  );
 
   const saveCompoundOsUrl = useCallback((raw: string) => {
     const normalized = raw ? normalizeCompoundOsUrl(raw) ?? "" : "";
@@ -242,6 +275,7 @@ export function LabWorkspaceClient({
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
+    dismissToast();
     try {
       await fetch("/api/lab/logout", { method: "POST" });
       setAuthenticated(false);
@@ -249,7 +283,8 @@ export function LabWorkspaceClient({
       setReadingItems([]);
       setCards([]);
       setCustomBridgeItems([]);
-      setBridgeSelectedKeys(new Set());
+      setBridgeManualKeys(new Set());
+      setBridgeCustomized(false);
     } finally {
       setLoggingOut(false);
     }
@@ -290,7 +325,7 @@ export function LabWorkspaceClient({
       }
       const saved = data.item;
       setCards((prev) => [saved, ...prev.filter((c) => c.id !== saved.id)]);
-      setBridgeSelectedKeys((prev) => {
+      setBridgeManualKeys((prev) => {
         const next = new Set(prev);
         if (next.size < 5) next.add(`card:${saved.id}`);
         return next;
@@ -368,7 +403,7 @@ export function LabWorkspaceClient({
       }
       if (res.ok) {
         setCards((prev) => prev.filter((c) => c.id !== cardId));
-        setBridgeSelectedKeys((prev) => {
+        setBridgeManualKeys((prev) => {
           const next = new Set(prev);
           next.delete(`card:${cardId}`);
           return next;
@@ -430,24 +465,44 @@ export function LabWorkspaceClient({
     return out;
   }, [customBridgeItems, cards, warmupItems]);
 
+  const effectiveBridgeSelectedKeys = useMemo(() => {
+    const resolved = resolveBridgeSelectedKeys({
+      poolKeys: bridgePool.map((item) => item.key),
+      manualKeys: bridgeManualKeys,
+      customized: bridgeCustomized,
+      minDefault: 3,
+      maxLimit: 5,
+    });
+    return new Set(resolved);
+  }, [bridgePool, bridgeManualKeys, bridgeCustomized]);
+
   const handleToggleBridgeKey = useCallback(
     (key: string) => {
-      setBridgeSelectedKeys((prev) => {
-        const next = new Set(prev);
-        if (next.has(key)) {
-          next.delete(key);
-        } else {
-          if (next.size >= 5) {
-            showToast("每次 AI 造句拷问建议控制在 3–5 个词，先取消一个再选");
-            return prev;
-          }
-          next.add(key);
+      // Seed from effective auto-filled selection on first manual edit so toggling behaves naturally
+      const base = bridgeCustomized
+        ? new Set(bridgeManualKeys)
+        : new Set(effectiveBridgeSelectedKeys);
+
+      if (base.has(key)) {
+        base.delete(key);
+      } else {
+        if (base.size >= 5) {
+          showToast("每次 AI 造句拷问建议控制在 3–5 个词，先取消一个再选");
+          return;
         }
-        return next;
-      });
+        base.add(key);
+      }
+      setBridgeCustomized(true);
+      setBridgeManualKeys(base);
     },
-    [showToast]
+    [bridgeCustomized, bridgeManualKeys, effectiveBridgeSelectedKeys, showToast]
   );
+
+  const handleResetBridgeAuto = useCallback(() => {
+    setBridgeCustomized(false);
+    setBridgeManualKeys(new Set(cards.slice(0, 5).map((c) => `card:${c.id}`)));
+    showToast("已恢复优先语境卡 + 自动补足至 3 词");
+  }, [cards, showToast]);
 
   const handleSendToBridge = useCallback(
     (item: {
@@ -462,7 +517,7 @@ export function LabWorkspaceClient({
         { ...item, key, sourceTag: "待拷问" },
         ...prev.filter((p) => p.key !== key),
       ]);
-      setBridgeSelectedKeys((prev) => {
+      setBridgeManualKeys((prev) => {
         const next = new Set(prev);
         if (next.size >= 5 && !next.has(key)) {
           const first = next.values().next().value;
@@ -495,7 +550,7 @@ export function LabWorkspaceClient({
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-3.5 py-5 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-5xl px-3.5 pt-5 pb-16 sm:px-6 sm:py-8">
       {/* Studio Header */}
       <header className="mb-5 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="min-w-0 space-y-1">
@@ -634,7 +689,7 @@ export function LabWorkspaceClient({
         <SentenceMiningDeck
           cards={cards}
           loading={cardsLoading}
-          bridgeSelectedKeys={bridgeSelectedKeys}
+          bridgeSelectedKeys={effectiveBridgeSelectedKeys}
           onRateCard={handleRateCard}
           onUpdateCard={handleUpdateCard}
           onDeleteCard={handleDeleteCard}
@@ -646,8 +701,10 @@ export function LabWorkspaceClient({
         <CompoundOsBridge
           cards={cards}
           poolItems={bridgePool}
-          selectedKeys={bridgeSelectedKeys}
+          selectedKeys={effectiveBridgeSelectedKeys}
+          isCustomizedSelection={bridgeCustomized}
           onToggleKey={handleToggleBridgeKey}
+          onResetAutoSelection={handleResetBridgeAuto}
           compoundOsUrl={compoundOsUrl}
           onSaveCompoundOsUrl={saveCompoundOsUrl}
           onNotify={showToast}
@@ -676,15 +733,18 @@ export function LabWorkspaceClient({
         />
       )}
 
-      {/* Polite aria-live Toast Banner */}
+      {/* Polite aria-live Toast Banner: top-safe on mobile (never blocks bottom FSRS buttons), bottom-right on desktop */}
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed right-4 bottom-4 left-4 z-50 flex justify-center sm:left-auto"
+        className="pointer-events-none fixed inset-x-3 top-[calc(62px+env(safe-area-inset-top,0px))] z-50 flex justify-center sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-[calc(1rem+env(safe-area-inset-bottom,0px))]"
       >
         {toast && (
-          <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-[var(--paper-border)] bg-[var(--ink)] px-4 py-3 text-xs font-medium text-white shadow-lg">
-            <span>{toast.message}</span>
+          <div
+            data-lab-toast="true"
+            className="pointer-events-auto flex max-w-md items-center gap-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--ink)] px-3.5 py-2.5 text-xs font-medium text-white shadow-lg"
+          >
+            <span className="min-w-0 leading-snug">{toast.message}</span>
             {toast.fallbackUrl && (
               <a
                 href={toast.fallbackUrl.href}
@@ -695,6 +755,14 @@ export function LabWorkspaceClient({
                 {toast.fallbackUrl.label}
               </a>
             )}
+            <button
+              type="button"
+              onClick={dismissToast}
+              aria-label="关闭提示"
+              className="lab-tappable -my-2 -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/75 hover:bg-white/15 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
         )}
       </div>

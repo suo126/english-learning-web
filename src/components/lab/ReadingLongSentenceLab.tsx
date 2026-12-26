@@ -153,7 +153,7 @@ export function ReadingLongSentenceLab({
               type="button"
               onClick={() => setActiveIdx(idx)}
               aria-pressed={active}
-              className={`lab-tappable inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tabular-nums ${
+              className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tabular-nums ${
                 active
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -304,7 +304,7 @@ export function ReadingLongSentenceLab({
                             onClick={() =>
                               void handleSaveExpression(expr.word, expr.meaning)
                             }
-                            className={`lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold ${
+                            className={`lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 text-xs font-semibold ${
                               isSaved
                                 ? "border-[var(--correct)]/40 bg-[var(--correct-soft)] text-[var(--correct)]"
                                 : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]/50"
@@ -333,7 +333,7 @@ export function ReadingLongSentenceLab({
                                   : undefined,
                               })
                             }
-                            className="lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]/50"
+                            className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]/50"
                           >
                             <Sparkles className="h-3 w-3" aria-hidden="true" />
                             <span>拷问</span>

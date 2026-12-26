@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertCircle,
   ArrowRight,
   BookmarkPlus,
   BookOpen,
@@ -12,16 +13,21 @@ import {
   Loader2,
   Mic,
   RefreshCw,
+  RotateCcw,
   Search,
   Sparkles,
   Timer,
+  XCircle,
 } from "lucide-react";
 import type { LabPaperOption, LabWarmupItem } from "@/lib/lab/content";
 import {
   evaluateClozeAttempt,
   type ClozeEvaluationResult,
 } from "@/lib/lab/compoundos";
-import { LabAudioClipPlayer } from "./LabAudioClipPlayer";
+import {
+  LabAudioClipPlayer,
+  type LabAudioClipHandle,
+} from "./LabAudioClipPlayer";
 
 type WarmupStep = 1 | 2 | 3 | 4;
 
@@ -100,6 +106,11 @@ export function WarmupPod({
   onOpenDeck,
   onSendToBridge,
 }: WarmupPodProps) {
+  const audioPlayerRef = useRef<LabAudioClipHandle | null>(null);
+  const clozeInputRef = useRef<HTMLInputElement | null>(null);
+  const step4EnteredAtRef = useRef<number>(0);
+  const savingLockRef = useRef<boolean>(false);
+
   const [activeIdx, setActiveIdx] = useState(0);
   const [step, setStep] = useState<WarmupStep>(1);
   const [completedIds, setCompletedIds] = useState<Record<string, boolean>>({});
@@ -117,7 +128,6 @@ export function WarmupPod({
   const [showChunkMarks, setShowChunkMarks] = useState(true);
   const [shadowTimerRunning, setShadowTimerRunning] = useState(false);
   const [shadowElapsedSec, setShadowElapsedSec] = useState(0);
-  const [replayTrigger, setReplayTrigger] = useState(0);
   const shadowStartRef = useRef<number>(0);
 
   // Card draft state + on-demand dict lookup
@@ -129,6 +139,13 @@ export function WarmupPod({
   const [savingCard, setSavingCard] = useState(false);
 
   const currentItem = items[activeIdx] ?? items[0] ?? null;
+
+  const goToStep = (nextStep: WarmupStep) => {
+    if (nextStep === 4) {
+      step4EnteredAtRef.current = performance.now();
+    }
+    setStep(nextStep);
+  };
 
   useEffect(() => {
     setActiveIdx(0);
@@ -149,6 +166,7 @@ export function WarmupPod({
     setCardPhonetic("");
     setCardNote("");
     setDictHint(null);
+    savingLockRef.current = false;
   }, [currentItem]);
 
   // Shadowing rhythm stopwatch
@@ -173,7 +191,13 @@ export function WarmupPod({
   const currentCardKey = currentItem
     ? `${activeWord.trim().toLowerCase()}::${currentItem.paperId}::${currentItem.sentenceId}`
     : "";
-  const isAlreadySaved = Boolean(currentCardKey && savedCardKeys.has(currentCardKey));
+  const isAlreadySaved = Boolean(
+    currentCardKey && savedCardKeys.has(currentCardKey)
+  );
+
+  const isAnswerRevealed = Boolean(
+    oralRevealed || (clozeResult && clozeResult.status !== "empty")
+  );
 
   const handleLookupWord = async (wordToLookup: string) => {
     const clean = wordToLookup.trim();
@@ -217,12 +241,22 @@ export function WarmupPod({
   const handleClozeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeCloze) return;
-    setClozeResult(evaluateClozeAttempt(clozeInput, activeCloze.answer));
+    const res = evaluateClozeAttempt(clozeInput, activeCloze.answer);
+    setClozeResult(res);
+    if (res.status === "empty") {
+      clozeInputRef.current?.focus();
+    }
   };
 
   const handleSaveCurrent = async () => {
-    if (!currentItem || savingCard) return;
+    if (!currentItem || savingLockRef.current || savingCard) return;
+    // Guard against ghost clicks / rapid double-taps immediately after switching from Step 3 to Step 4
+    if (performance.now() - step4EnteredAtRef.current < 350) return;
+
     const expr = activeWord.trim() || currentItem.targetWord;
+    if (!expr) return;
+
+    savingLockRef.current = true;
     setSavingCard(true);
     try {
       const ok = await onSaveCard({
@@ -244,6 +278,7 @@ export function WarmupPod({
         setCompletedIds((prev) => ({ ...prev, [currentItem.id]: true }));
       }
     } finally {
+      savingLockRef.current = false;
       setSavingCard(false);
     }
   };
@@ -302,7 +337,11 @@ export function WarmupPod({
 
       {/* 3-Sentence Pill Selector */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[var(--paper-border)] py-3">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="今日热身句子">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="今日热身句子"
+        >
           {items.map((item, idx) => {
             const active = idx === activeIdx;
             const done = Boolean(completedIds[item.id]);
@@ -351,7 +390,7 @@ export function WarmupPod({
         </div>
       ) : (
         <div className="space-y-4">
-          {/* Source metadata + Audio Player (always accessible across steps 1–4) */}
+          {/* Source metadata + Audio Player */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
             <span className="font-medium text-[var(--ink)]">
               {currentItem.paperTitle} · {currentItem.sectionLabel}
@@ -362,12 +401,12 @@ export function WarmupPod({
           </div>
 
           <LabAudioClipPlayer
+            ref={audioPlayerRef}
             audioUrl={currentItem.audioUrl}
             startMs={currentItem.startMs}
             endMs={currentItem.endMs}
             fallbackText={currentItem.en}
             keyboardEnabled
-            replayTrigger={replayTrigger}
           />
 
           {/* 4-Step Loop Bar */}
@@ -385,7 +424,7 @@ export function WarmupPod({
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setStep(item.step)}
+                  onClick={() => goToStep(item.step)}
                   className={`lab-tappable flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold ${
                     active
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -413,7 +452,7 @@ export function WarmupPod({
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setStep(2)}
+                  onClick={() => goToStep(2)}
                   className="lab-tappable inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white hover:opacity-90"
                 >
                   <span>听完进入挖空回忆</span>
@@ -421,7 +460,7 @@ export function WarmupPod({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setStep(3)}
+                  onClick={() => goToStep(3)}
                   className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -442,7 +481,8 @@ export function WarmupPod({
                   <button
                     type="button"
                     onClick={() => setShowClozeHint((v) => !v)}
-                    className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    aria-pressed={showClozeHint}
+                    className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   >
                     {showClozeHint ? "隐藏提示" : "需要提示"}
                   </button>
@@ -450,8 +490,14 @@ export function WarmupPod({
 
                 <p className="font-reading rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 text-base leading-relaxed text-[var(--ink)] sm:text-lg">
                   {activeCloze.before}
-                  <span className="mx-1 inline-block rounded-md border-b-2 border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-sm font-bold text-[var(--accent)]">
-                    {clozeResult || oralRevealed ? activeCloze.answer : "______"}
+                  <span
+                    className={`mx-1 inline-block rounded-md border-b-2 px-2.5 py-0.5 font-mono text-sm font-bold ${
+                      clozeResult?.status === "exact"
+                        ? "border-[var(--correct)] bg-[var(--correct-soft)] text-[var(--correct)]"
+                        : "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    }`}
+                  >
+                    {isAnswerRevealed ? activeCloze.answer : "______"}
                   </span>
                   {activeCloze.after}
                 </p>
@@ -459,26 +505,37 @@ export function WarmupPod({
                 {showClozeHint && (
                   <p className="text-xs text-[var(--ink-muted)]">
                     拼写线索：
-                    <code translate="no" className="font-mono font-semibold text-[var(--ink)]">
+                    <code
+                      translate="no"
+                      className="font-mono font-semibold text-[var(--ink)]"
+                    >
                       {activeCloze.hint}
                     </code>
-                    {currentItem.targetMeaning && activeWord === currentItem.targetWord
+                    {currentItem.targetMeaning &&
+                    activeWord === currentItem.targetWord
                       ? ` · 参考义项：${currentItem.targetMeaning}`
                       : ""}
                   </p>
                 )}
               </div>
 
-              <form onSubmit={handleClozeSubmit} className="flex flex-col gap-2.5 sm:flex-row">
+              <form
+                onSubmit={handleClozeSubmit}
+                className="flex flex-col gap-2.5 sm:flex-row"
+              >
                 <label htmlFor="lab-cloze-input" className="sr-only">
                   输入挖空处的英文表达
                 </label>
                 <input
+                  ref={clozeInputRef}
                   id="lab-cloze-input"
                   name="cloze"
                   type="text"
                   value={clozeInput}
-                  onChange={(e) => setClozeInput(e.target.value)}
+                  onChange={(e) => {
+                    setClozeInput(e.target.value);
+                    if (clozeResult?.status === "empty") setClozeResult(null);
+                  }}
                   autoComplete="off"
                   autoCapitalize="none"
                   autoCorrect="off"
@@ -496,7 +553,10 @@ export function WarmupPod({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setOralRevealed(true)}
+                    onClick={() => {
+                      setOralRevealed(true);
+                      if (clozeResult?.status === "empty") setClozeResult(null);
+                    }}
                     className="lab-tappable inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50"
                   >
                     先口头回忆再揭示
@@ -508,28 +568,93 @@ export function WarmupPod({
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
+                  data-cloze-status={clozeResult.status}
+                  className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs font-medium ${
                     clozeResult.status === "exact"
-                      ? "border-[var(--correct)]/35 bg-[var(--correct-soft)] text-[var(--correct)]"
-                      : clozeResult.status === "close"
+                      ? "border-[var(--correct)]/40 bg-[var(--correct-soft)] text-[var(--correct)]"
+                      : clozeResult.status === "close" ||
+                          clozeResult.status === "empty"
                         ? "border-amber-300 bg-amber-50 text-amber-900"
                         : "border-[var(--wrong)]/35 bg-[var(--wrong-soft)] text-[var(--wrong)]"
                   }`}
                 >
-                  {clozeResult.feedback}
+                  {clozeResult.status === "exact" ? (
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : clozeResult.status === "miss" ? (
+                    <XCircle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="font-semibold">
+                      {clozeResult.status === "exact"
+                        ? "✓ 答对了 · 提取准确"
+                        : clozeResult.status === "close"
+                          ? "≈ 拼写接近（容错通过）"
+                          : clozeResult.status === "empty"
+                            ? "还没有输入内容"
+                            : `✗ 暂未命中 · 参考答案：${activeCloze.answer}`}
+                    </p>
+                    <p className="opacity-90">{clozeResult.feedback}</p>
+                  </div>
                 </div>
               )}
 
-              {(clozeResult || oralRevealed) && (
+              {oralRevealed && !clozeResult && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  data-cloze-status="revealed"
+                  className="flex items-center gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink)]"
+                >
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-[var(--correct)]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    已揭示原词：<strong translate="no">{activeCloze.answer}</strong>
+                    {currentItem.targetMeaning &&
+                    activeWord === currentItem.targetWord
+                      ? `（${currentItem.targetMeaning}）`
+                      : ""}
+                  </span>
+                </div>
+              )}
+
+              {isAnswerRevealed && (
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={() => setStep(3)}
+                    onClick={() => goToStep(3)}
                     className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white"
                   >
-                    <span>进入跟读与连读精练</span>
+                    <span>进入跟读节奏</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
+                  {clozeResult && clozeResult.status !== "exact" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClozeInput("");
+                        setClozeResult(null);
+                        setOralRevealed(false);
+                        clozeInputRef.current?.focus();
+                      }}
+                      className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-medium text-[var(--ink)]"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>清空再拼一次</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -545,7 +670,8 @@ export function WarmupPod({
                 <button
                   type="button"
                   onClick={() => setShowChunkMarks((v) => !v)}
-                  className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink-muted)]"
+                  aria-pressed={showChunkMarks}
+                  className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink-muted)]"
                 >
                   {showChunkMarks ? "隐藏意群 / 停顿" : "显示意群 / 停顿"}
                 </button>
@@ -639,13 +765,14 @@ export function WarmupPod({
                       <button
                         key={cand.word}
                         type="button"
+                        aria-pressed={selected}
                         onClick={() => {
                           setSelectedWord(cand.word);
                           setCardMeaning(cand.meaning);
                           setCardPhonetic("");
                           setDictHint(null);
                         }}
-                        className={`lab-tappable inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
+                        className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
                           selected
                             ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                             : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)] hover:border-[var(--accent)]/40"
@@ -665,46 +792,60 @@ export function WarmupPod({
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
+                  key="step3-replay-compare"
                   type="button"
-                  onClick={() => setReplayTrigger((n) => n + 1)}
+                  onClick={() => audioPlayerRef.current?.replay()}
                   className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50"
                 >
-                  <Headphones className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <Headphones
+                    className="h-3.5 w-3.5 text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
                   <span>一键重播原声对比</span>
                 </button>
                 <button
+                  key="step3-to-step4"
                   type="button"
-                  onClick={() => setStep(4)}
-                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white"
+                  onClick={() => goToStep(4)}
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white"
                 >
-                  <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>收藏为语境卡</span>
+                  <span>下一步：编辑并收藏语境卡</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* Step 4: One-click Save as Context Card */}
+          {/* Step 4: One-click Save as Context Card (Draft first; explicit click required) */}
           {step === 4 && (
             <div className="space-y-4 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-[var(--accent)]">
-                  沉淀语境卡 · 自动携带原句、套卷 ID 与音频时间戳
+                  沉淀语境卡草稿 · 核对后点击下方按钮写入挖句本
                 </span>
                 <button
                   type="button"
                   onClick={() => void handleLookupWord(activeWord)}
                   disabled={dictLoading || !activeWord}
-                  className="lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink)] disabled:opacity-50"
+                  className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink)] disabled:opacity-50"
                 >
                   {dictLoading ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                    <Loader2
+                      className="h-3.5 w-3.5 animate-spin"
+                      aria-hidden="true"
+                    />
                   ) : (
                     <Search className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                   <span>查词典补释义</span>
                 </button>
               </div>
+
+              {isAlreadySaved && (
+                <p className="rounded-lg border border-[var(--correct)]/30 bg-[var(--correct-soft)]/70 px-3 py-2 text-xs text-[var(--correct)]">
+                  该词句已保存在你的挖句本中；修改释义或笔记后点击下方按钮即可覆盖更新。
+                </p>
+              )}
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
@@ -745,7 +886,11 @@ export function WarmupPod({
               </div>
 
               {dictHint && (
-                <p role="status" aria-live="polite" className="text-xs text-[var(--ink-muted)]">
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-xs text-[var(--ink-muted)]"
+                >
                   {dictHint}
                 </p>
               )}
@@ -781,6 +926,7 @@ export function WarmupPod({
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
+                  key="step4-save-card"
                   type="button"
                   onClick={() => void handleSaveCurrent()}
                   disabled={savingCard || !activeWord.trim()}
@@ -788,7 +934,10 @@ export function WarmupPod({
                 >
                   {savingCard ? (
                     <>
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      <Loader2
+                        className="h-3.5 w-3.5 animate-spin"
+                        aria-hidden="true"
+                      />
                       <span>收藏中…</span>
                     </>
                   ) : isAlreadySaved ? (
@@ -817,17 +966,24 @@ export function WarmupPod({
                   }
                   className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <Sparkles
+                    className="h-3.5 w-3.5 text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
                   <span>送去 AI 拷问</span>
                 </button>
 
                 {activeIdx < items.length - 1 ? (
                   <button
                     type="button"
-                    onClick={() => setActiveIdx((i) => Math.min(items.length - 1, i + 1))}
+                    onClick={() =>
+                      setActiveIdx((i) => Math.min(items.length - 1, i + 1))
+                    }
                     className="lab-tappable ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-semibold text-[var(--ink)]"
                   >
-                    <span>下一句 ({activeIdx + 2}/{items.length})</span>
+                    <span>
+                      下一句 ({activeIdx + 2}/{items.length})
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ) : (

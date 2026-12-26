@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 import {
   AlertCircle,
   Pause,
@@ -12,6 +19,11 @@ import {
 
 const LAB_SPEEDS = [0.75, 1.0, 1.25] as const;
 
+export interface LabAudioClipHandle {
+  /** Synchronously trigger replay inside a user click gesture (iOS Safari safe) */
+  replay: () => void;
+}
+
 interface LabAudioClipPlayerProps {
   audioUrl: string | null;
   startMs: number;
@@ -20,8 +32,6 @@ interface LabAudioClipPlayerProps {
   /** Enable Space (play/pause) and R (replay) shortcuts when no text input is focused */
   keyboardEnabled?: boolean;
   compact?: boolean;
-  /** Increment to trigger an immediate replay from startMs */
-  replayTrigger?: number;
   onPlayCountChange?: (plays: number) => void;
 }
 
@@ -32,6 +42,10 @@ function formatClock(ms: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+function formatSpeed(s: number): string {
+  return `${s.toFixed(s === 1 ? 1 : 2).replace(/\.00$/, ".0")}×`;
+}
+
 function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   const tag = target.tagName;
@@ -40,18 +54,23 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return false;
 }
 
-export function LabAudioClipPlayer({
-  audioUrl,
-  startMs,
-  endMs,
-  fallbackText,
-  keyboardEnabled = false,
-  compact = false,
-  replayTrigger = 0,
-  onPlayCountChange,
-}: LabAudioClipPlayerProps) {
+export const LabAudioClipPlayer = forwardRef<
+  LabAudioClipHandle,
+  LabAudioClipPlayerProps
+>(function LabAudioClipPlayer(
+  {
+    audioUrl,
+    startMs,
+    endMs,
+    fallbackText,
+    keyboardEnabled = false,
+    compact = false,
+    onPlayCountChange,
+  },
+  ref
+) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const pendingPlayFromStartRef = useRef(false);
+  const pendingSeekSecRef = useRef<number | null>(null);
   const loopRef = useRef(false);
   const speedRef = useRef<number>(1.0);
   const startSec = Math.max(0, startMs / 1000);
@@ -64,6 +83,7 @@ export function LabAudioClipPlayer({
   const [loop, setLoop] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [playCount, setPlayCount] = useState(0);
+  const [loopCount, setLoopCount] = useState(0);
   const [audioError, setAudioError] = useState<string | null>(null);
   const [ttsSpeaking, setTtsSpeaking] = useState(false);
 
@@ -79,8 +99,9 @@ export function LabAudioClipPlayer({
     setIsPlaying(false);
     setIsLoading(false);
     setElapsedSec(0);
+    setLoopCount(0);
     setAudioError(null);
-    pendingPlayFromStartRef.current = false;
+    pendingSeekSecRef.current = null;
   }, [audioUrl, startMs, endMs]);
 
   useEffect(() => {
@@ -104,19 +125,31 @@ export function LabAudioClipPlayer({
         const min = audio.seekable.start(0);
         const max = audio.seekable.end(audio.seekable.length - 1);
         if (Number.isFinite(min) && Number.isFinite(max) && max > min) {
-          audio.currentTime = Math.max(min, Math.min(max, targetSec));
-          return true;
+          const clamped = Math.max(min, Math.min(max, targetSec));
+          audio.currentTime = clamped;
+          return Math.abs(audio.currentTime - clamped) < 1.5;
         }
       }
       if (audio.readyState >= 1) {
         audio.currentTime = targetSec;
-        return true;
+        return Math.abs(audio.currentTime - targetSec) < 1.5;
       }
     } catch {
-      // iOS Safari throws before metadata loads; caller sets pendingPlayFromStartRef
+      // iOS Safari may throw before range/metadata is ready
     }
     return false;
   }, []);
+
+  const applyPendingSeekIfReady = useCallback(
+    (audio: HTMLAudioElement) => {
+      const target = pendingSeekSecRef.current;
+      if (target === null) return;
+      if (safeSeek(audio, target)) {
+        pendingSeekSecRef.current = null;
+      }
+    },
+    [safeSeek]
+  );
 
   const incrementPlayCount = useCallback(() => {
     setPlayCount((prev) => {
@@ -134,7 +167,7 @@ export function LabAudioClipPlayer({
       audio.playbackRate = speedRef.current;
 
       if (audio.readyState === 0) {
-        pendingPlayFromStartRef.current = true;
+        pendingSeekSecRef.current = startSec;
         setIsLoading(true);
         audio.load();
       } else {
@@ -144,20 +177,19 @@ export function LabAudioClipPlayer({
           audio.currentTime >= endSec - 0.08;
         if (outOfRange) {
           const sought = safeSeek(audio, startSec);
-          if (!sought) {
-            pendingPlayFromStartRef.current = true;
-          }
+          pendingSeekSecRef.current = sought ? null : startSec;
           setElapsedSec(0);
         }
       }
 
-      // Invoke play() directly inside the user gesture handler for mobile Safari compatibility
+      // Invoke audio.play() synchronously in the user gesture stack (required on iOS Safari)
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
           .then(() => {
             setIsPlaying(true);
             setIsLoading(false);
+            applyPendingSeekIfReady(audio);
             if (forceFromStart) incrementPlayCount();
           })
           .catch(() => {
@@ -169,7 +201,7 @@ export function LabAudioClipPlayer({
           });
       }
     },
-    [audioUrl, startSec, endSec, safeSeek, incrementPlayCount]
+    [audioUrl, startSec, endSec, safeSeek, applyPendingSeekIfReady, incrementPlayCount]
   );
 
   const togglePlay = useCallback(() => {
@@ -187,13 +219,13 @@ export function LabAudioClipPlayer({
     startClip(true);
   }, [startClip]);
 
-  const lastReplayTriggerRef = useRef(replayTrigger);
-  useEffect(() => {
-    if (replayTrigger > 0 && replayTrigger !== lastReplayTriggerRef.current) {
-      lastReplayTriggerRef.current = replayTrigger;
-      startClip(true);
-    }
-  }, [replayTrigger, startClip]);
+  useImperativeHandle(
+    ref,
+    () => ({
+      replay: replayClip,
+    }),
+    [replayClip]
+  );
 
   const speakFallback = useCallback(() => {
     if (
@@ -214,18 +246,26 @@ export function LabAudioClipPlayer({
     incrementPlayCount();
   }, [fallbackText, incrementPlayCount]);
 
-  // High-resolution window guard so A-B loop stops tightly at endSec
+  // High-resolution window guard so A-B loop wraps cleanly at endSec
   useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setInterval(() => {
       const audio = audioRef.current;
       if (!audio || audio.paused) return;
+      if (pendingSeekSecRef.current !== null) {
+        applyPendingSeekIfReady(audio);
+        return;
+      }
       const t = audio.currentTime;
       setElapsedSec(Math.max(0, Math.min(clipDuration, t - startSec)));
-      if (t >= endSec) {
+      if (t >= endSec - 0.04) {
         if (loopRef.current) {
           safeSeek(audio, startSec);
           setElapsedSec(0);
+          setLoopCount((c) => c + 1);
+          if (audio.paused) {
+            void audio.play().catch(() => {});
+          }
         } else {
           audio.pause();
           safeSeek(audio, startSec);
@@ -233,9 +273,9 @@ export function LabAudioClipPlayer({
           setElapsedSec(0);
         }
       }
-    }, 60);
+    }, 50);
     return () => window.clearInterval(timer);
-  }, [isPlaying, startSec, endSec, clipDuration, safeSeek]);
+  }, [isPlaying, startSec, endSec, clipDuration, safeSeek, applyPendingSeekIfReady]);
 
   // Keyboard shortcuts: Space (play/pause) & R (replay), never hijacking inputs
   useEffect(() => {
@@ -275,12 +315,15 @@ export function LabAudioClipPlayer({
           onLoadedMetadata={(e) => {
             const audio = e.currentTarget;
             audio.playbackRate = speedRef.current;
-            if (pendingPlayFromStartRef.current) {
-              pendingPlayFromStartRef.current = false;
-              safeSeek(audio, startSec);
-            }
+            applyPendingSeekIfReady(audio);
           }}
-          onPlaying={() => {
+          onCanPlay={(e) => {
+            applyPendingSeekIfReady(e.currentTarget);
+          }}
+          onPlaying={(e) => {
+            const audio = e.currentTarget;
+            audio.playbackRate = speedRef.current;
+            applyPendingSeekIfReady(audio);
             setIsPlaying(true);
             setIsLoading(false);
             setAudioError(null);
@@ -288,7 +331,15 @@ export function LabAudioClipPlayer({
           onPause={() => {
             setIsPlaying(false);
           }}
-          onEnded={() => {
+          onEnded={(e) => {
+            const audio = e.currentTarget;
+            if (loopRef.current) {
+              safeSeek(audio, startSec);
+              setElapsedSec(0);
+              setLoopCount((c) => c + 1);
+              void audio.play().catch(() => setIsPlaying(false));
+              return;
+            }
             setIsPlaying(false);
             setElapsedSec(0);
           }}
@@ -336,6 +387,7 @@ export function LabAudioClipPlayer({
               type="button"
               onClick={() => setLoop((v) => !v)}
               aria-pressed={loop}
+              aria-label={loop ? "关闭单句 A-B 循环" : "开启单句 A-B 循环"}
               className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-medium ${
                 loop
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
@@ -343,7 +395,7 @@ export function LabAudioClipPlayer({
               }`}
             >
               <Repeat1 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>A-B 循环</span>
+              <span>{loop ? "A-B 循环中" : "A-B 循环"}</span>
             </button>
           </>
         ) : (
@@ -361,19 +413,21 @@ export function LabAudioClipPlayer({
         >
           {LAB_SPEEDS.map((s) => {
             const active = speed === s;
+            const label = formatSpeed(s);
             return (
               <button
                 key={s}
                 type="button"
                 onClick={() => setSpeed(s)}
                 aria-pressed={active}
-                className={`lab-tappable min-h-[36px] min-w-[44px] rounded-lg px-2 text-xs font-semibold tabular-nums ${
+                aria-label={`播放倍速 ${label}`}
+                className={`lab-tappable min-h-[44px] min-w-[44px] rounded-lg px-2 text-xs font-semibold tabular-nums ${
                   active
                     ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
-                {s.toFixed(s === 1 ? 1 : 2).replace(/\.00$/, ".0")}×
+                {label}
               </button>
             );
           })}
@@ -394,7 +448,8 @@ export function LabAudioClipPlayer({
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)] tabular-nums">
           <span>
             原声片段 {formatClock(startMs)}–{formatClock(endMs)}（
-            {clipDuration.toFixed(1)}s）
+            {clipDuration.toFixed(1)}s）· {formatSpeed(speed)}
+            {loop ? ` · 循环已开${loopCount > 0 ? ` (${loopCount})` : ""}` : ""}
             {playCount > 0 ? ` · 已听 ${playCount} 遍` : ""}
           </span>
           <span className="hidden sm:inline">
@@ -417,7 +472,7 @@ export function LabAudioClipPlayer({
             <button
               type="button"
               onClick={speakFallback}
-              className="lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 text-xs font-semibold text-amber-900"
+              className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900"
             >
               <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{ttsSpeaking ? "朗读中…" : "浏览器朗读兜底"}</span>
@@ -427,4 +482,4 @@ export function LabAudioClipPlayer({
       )}
     </div>
   );
-}
+});

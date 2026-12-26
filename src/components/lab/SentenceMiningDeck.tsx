@@ -320,16 +320,23 @@ export function SentenceMiningDeck({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-muted)] tabular-nums">
-                      <span translate="no">{card.paperId}</span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
+                      <span
+                        translate="no"
+                        className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 font-mono whitespace-nowrap"
+                      >
+                        {card.paperId}
+                      </span>
                       {hasAudioClip && (
-                        <span>
-                          · 音频 {formatMsRange(card.startMs!, card.endMs!)}
+                        <span className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 whitespace-nowrap">
+                          音频 {formatMsRange(card.startMs!, card.endMs!)}
                         </span>
                       )}
-                      <span>
-                        · S={card.stability.toFixed(1)}d / D=
-                        {card.difficulty.toFixed(1)} · 已练 {card.reps} 次
+                      <span className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 whitespace-nowrap">
+                        S {card.stability.toFixed(1)}d / D {card.difficulty.toFixed(1)}
+                      </span>
+                      <span className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 whitespace-nowrap">
+                        已练 {card.reps} 次
                       </span>
                     </div>
                   </div>
@@ -339,16 +346,16 @@ export function SentenceMiningDeck({
                       type="button"
                       onClick={() => onToggleBridgePick(card)}
                       aria-pressed={isPicked}
-                      className={`lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
+                      className={`lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 text-xs font-medium ${
                         isPicked
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                           : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                       }`}
                     >
                       {isPicked ? (
-                        <Check className="h-3 w-3" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       ) : (
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       )}
                       <span>{isPicked ? "已入拷问" : "AI 拷问"}</span>
                     </button>
@@ -362,7 +369,7 @@ export function SentenceMiningDeck({
                           )
                         }
                         aria-expanded={openAudioCardId === card.id}
-                        className="lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50"
+                        className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50"
                       >
                         <Headphones className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                         <span>
@@ -373,7 +380,7 @@ export function SentenceMiningDeck({
 
                     <Link
                       href={`/practice/${encodeURIComponent(card.paperId)}`}
-                      className="lab-tappable inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                     >
                       <span>原卷</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -391,27 +398,27 @@ export function SentenceMiningDeck({
                         }
                       }}
                       aria-label="编辑释义与笔记"
-                      className="lab-tappable inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      className="lab-tappable inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                     >
                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
 
                     {confirmDeleteId === card.id ? (
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => {
                             setConfirmDeleteId(null);
                             void onDeleteCard(card.id);
                           }}
-                          className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg bg-[var(--wrong)] px-2.5 text-xs font-semibold text-white"
+                          className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl bg-[var(--wrong)] px-3 text-xs font-semibold text-white"
                         >
                           确认删除
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 text-xs text-[var(--ink-muted)]"
+                          className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs text-[var(--ink-muted)]"
                         >
                           取消
                         </button>
@@ -421,7 +428,7 @@ export function SentenceMiningDeck({
                         type="button"
                         onClick={() => setConfirmDeleteId(card.id)}
                         aria-label="删除语境卡"
-                        className="lab-tappable inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-[var(--wrong)]/40 hover:text-[var(--wrong)]"
+                        className="lab-tappable inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-[var(--wrong)]/40 hover:text-[var(--wrong)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -475,14 +482,14 @@ export function SentenceMiningDeck({
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-white"
+                        className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white"
                       >
                         保存修改
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="lab-tappable inline-flex min-h-[36px] items-center rounded-lg border border-[var(--paper-border)] px-3 text-xs text-[var(--ink-muted)]"
+                        className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl border border-[var(--paper-border)] px-3.5 text-xs text-[var(--ink-muted)]"
                       >
                         取消
                       </button>
@@ -494,7 +501,7 @@ export function SentenceMiningDeck({
                     onClick={() =>
                       setRevealedIds((prev) => ({ ...prev, [card.id]: true }))
                     }
-                    className="lab-tappable inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>先在脑中回想本句含义，再点此揭示释义</span>

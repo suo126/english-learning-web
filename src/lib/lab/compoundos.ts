@@ -286,10 +286,59 @@ export function buildAntiFluencyPrompt(
 // ---------------------------------------------------------------------------
 
 export interface ClozeEvaluationResult {
-  status: "exact" | "close" | "miss";
+  status: "empty" | "exact" | "close" | "miss";
   feedback: string;
   normalizedInput: string;
   normalizedExpected: string;
+}
+
+/**
+ * Resolves the active set of CompoundOS AI-interrogation keys:
+ * - Before manual customization: preserves explicit picks (e.g. saved/pushed cards)
+ *   and auto-fills in pool priority order (custom -> saved cards -> warm-up) up to
+ *   `minDefault` (default 3), capped at `maxLimit` (default 5).
+ * - After manual customization: strictly reflects the user's chosen `manualKeys`.
+ */
+export function resolveBridgeSelectedKeys(options: {
+  poolKeys: string[];
+  manualKeys: ReadonlySet<string>;
+  customized: boolean;
+  minDefault?: number;
+  maxLimit?: number;
+}): string[] {
+  const {
+    poolKeys,
+    manualKeys,
+    customized,
+    minDefault = 3,
+    maxLimit = 5,
+  } = options;
+  const poolSet = new Set(poolKeys);
+  const picked: string[] = [];
+  const seen = new Set<string>();
+
+  for (const key of poolKeys) {
+    if (manualKeys.has(key) && poolSet.has(key) && !seen.has(key)) {
+      picked.push(key);
+      seen.add(key);
+      if (picked.length >= maxLimit) return picked;
+    }
+  }
+
+  if (customized) {
+    return picked;
+  }
+
+  const target = Math.min(minDefault, poolKeys.length, maxLimit);
+  for (const key of poolKeys) {
+    if (picked.length >= target) break;
+    if (!seen.has(key)) {
+      picked.push(key);
+      seen.add(key);
+    }
+  }
+
+  return picked;
 }
 
 function normalizeClozeText(raw: string): string {
@@ -331,8 +380,8 @@ export function evaluateClozeAttempt(
 
   if (!normalizedInput) {
     return {
-      status: "miss",
-      feedback: "先凭刚才听到的声音试着拼出关键表达，再核对答案。",
+      status: "empty",
+      feedback: "先凭刚才听到的声音试着拼出关键表达，再点核对；或直接点击「先口头回忆再揭示」。",
       normalizedInput,
       normalizedExpected,
     };
@@ -341,7 +390,7 @@ export function evaluateClozeAttempt(
   if (normalizedInput === normalizedExpected) {
     return {
       status: "exact",
-      feedback: "提取准确！直接进入跟读并锁定声音印象。",
+      feedback: "拼写准确！声音与词形已成功对齐，点下方进入跟读节奏。",
       normalizedInput,
       normalizedExpected,
     };
