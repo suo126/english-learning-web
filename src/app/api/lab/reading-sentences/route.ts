@@ -10,12 +10,14 @@ export async function GET(req: Request) {
 
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId");
+  const dateKey = url.searchParams.get("date") ?? undefined;
   const seedRaw = url.searchParams.get("seed");
   const seed = seedRaw ? Number.parseInt(seedRaw, 10) : 0;
 
   try {
     const data = await getLabReadingLongSentences({
       paperId,
+      dateKey,
       seed: Number.isFinite(seed) ? seed : 0,
       count: 5,
     });

@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "实验精学舱 · CET-4 Studio",
   description: "私人语境精学与 CompoundOS 复利联调实验区",
+  referrer: "no-referrer",
   robots: {
     index: false,
     follow: false,

@@ -1,3 +1,5 @@
+import { getLocalTodayKey } from "@/lib/lab/date";
+
 export interface LabExportCardInput {
   id?: number;
   deck: string;
@@ -17,8 +19,10 @@ export interface LabExportCardInput {
   state?: string;
   stability?: number;
   difficulty?: number;
+  scheduledDays?: number;
   reps?: number;
   lapses?: number;
+  lastReviewAt?: string | null;
   nextReviewAt?: string | null;
 }
 
@@ -36,8 +40,10 @@ export interface CompoundOsVocabCard {
     state: string;
     stability: number;
     difficulty: number;
+    scheduledDays?: number;
     reps: number;
     lapses: number;
+    lastReviewAt?: string | null;
     nextReviewAt: string | null;
   };
   note?: string;
@@ -94,12 +100,13 @@ export function buildCompoundOsImportPayload(
   items: LabExportCardInput[],
   options: { deck?: string; exportedAt?: string } = {}
 ): CompoundOsVocabImportPayload {
-  const defaultDeck = options.deck?.trim() || "CET-4 Lab";
+  const overrideDeck = options.deck?.trim() || "";
+  const defaultDeck = overrideDeck || "CET-4 Lab";
   const exportedAt = options.exportedAt ?? new Date().toISOString();
 
   const cards: CompoundOsVocabCard[] = items.map((item) => {
     const card: CompoundOsVocabCard = {
-      deck: item.deck?.trim() || defaultDeck,
+      deck: overrideDeck || item.deck?.trim() || "CET-4 Lab",
       word: item.expression.trim(),
       ...(item.phonetic?.trim() ? { phonetic: item.phonetic.trim() } : {}),
       meaning: item.meaning.trim() || "（待补释义）",
@@ -130,8 +137,14 @@ export function buildCompoundOsImportPayload(
         state: item.state || "new",
         stability: item.stability,
         difficulty: item.difficulty,
+        ...(typeof item.scheduledDays === "number"
+          ? { scheduledDays: item.scheduledDays }
+          : {}),
         reps: item.reps ?? 0,
         lapses: item.lapses ?? 0,
+        ...(item.lastReviewAt !== undefined
+          ? { lastReviewAt: item.lastReviewAt }
+          : {}),
         nextReviewAt: item.nextReviewAt ?? null,
       };
     }
@@ -154,10 +167,11 @@ export function buildCompoundOsImportPayload(
 /**
  * Compact array format for endpoints expecting a bare JSON array of
  * `{ deck, word, meaning, example }` objects.
+ * When `deck` is explicitly supplied, it overrides each card's stored deck.
  */
 export function buildCompoundOsCompactCards(
   items: LabExportCardInput[],
-  deck = "CET-4 Lab"
+  deck?: string
 ): Array<{
   deck: string;
   word: string;
@@ -165,8 +179,9 @@ export function buildCompoundOsCompactCards(
   meaning: string;
   example: string;
 }> {
+  const overrideDeck = deck?.trim() || "";
   return items.map((item) => ({
-    deck: item.deck?.trim() || deck,
+    deck: overrideDeck || item.deck?.trim() || "CET-4 Lab",
     word: item.expression.trim(),
     ...(item.phonetic?.trim() ? { phonetic: item.phonetic.trim() } : {}),
     meaning: item.meaning.trim() || "（待补释义）",
@@ -210,9 +225,10 @@ export function buildCompoundOsMarkdownTable(
  */
 export function buildLabMarkdownExport(
   items: LabExportCardInput[],
-  title = "CET-4 语境挖句本导出"
+  title = "CET-4 语境挖句本导出",
+  date?: string
 ): string {
-  const dateLabel = new Date().toISOString().slice(0, 10);
+  const dateLabel = date?.trim() || getLocalTodayKey();
   const lines: string[] = [
     `# ${title} (${dateLabel})`,
     "",
@@ -252,7 +268,7 @@ export function buildAntiFluencyPrompt(
   items: PromptTargetItem[],
   options: { date?: string; deck?: string } = {}
 ): string {
-  const date = options.date ?? new Date().toISOString().slice(0, 10);
+  const date = options.date?.trim() || getLocalTodayKey();
   const deck = options.deck?.trim() || "CET-4 Lab";
   const selected = items.slice(0, 5);
 

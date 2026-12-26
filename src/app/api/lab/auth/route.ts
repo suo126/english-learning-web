@@ -28,7 +28,7 @@ export async function POST(req: Request) {
       {
         error: {
           code: "LAB_DISABLED",
-          message: "实验区尚未启用（待配置环境变量 COMPOUND_LAB_CODE）",
+          message: "实验区尚未启用，请联系站长完成服务端配置",
         },
       },
       {

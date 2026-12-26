@@ -205,7 +205,7 @@ export async function requireLabSession(req: Request): Promise<LabGuardResult> {
             code: "LAB_UNAUTHENTICATED",
             message: isLabEnabled()
               ? "请先通过实验区认证码解锁"
-              : "实验区尚未启用（待配置环境变量 COMPOUND_LAB_CODE）",
+              : "实验区尚未启用，请联系站长完成服务端配置",
           },
         },
         {
@@ -232,12 +232,12 @@ interface AuthFailureBucket {
 const FAILURE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const MAX_FREE_FAILURES = 5;
 const BACKOFF_STEPS_SEC = [30, 60, 180, 300];
-const MAX_TRACKED_IPS = 1000;
+export const LAB_MAX_TRACKED_IPS = 1000;
 
 const authFailureBuckets = new Map<string, AuthFailureBucket>();
 
 function pruneStaleBuckets(nowMs: number): void {
-  if (authFailureBuckets.size < MAX_TRACKED_IPS) return;
+  if (authFailureBuckets.size < LAB_MAX_TRACKED_IPS) return;
   for (const [key, bucket] of authFailureBuckets.entries()) {
     if (
       nowMs - bucket.windowStartMs > FAILURE_WINDOW_MS &&
@@ -245,6 +245,13 @@ function pruneStaleBuckets(nowMs: number): void {
     ) {
       authFailureBuckets.delete(key);
     }
+  }
+  // Enforce a hard upper bound via FIFO eviction (Map preserves insertion order)
+  // so an active spoofed-IP burst cannot cause unbounded memory growth.
+  while (authFailureBuckets.size >= LAB_MAX_TRACKED_IPS) {
+    const oldestKey = authFailureBuckets.keys().next().value;
+    if (oldestKey === undefined) break;
+    authFailureBuckets.delete(oldestKey);
   }
 }
 
@@ -284,8 +291,10 @@ export function recordLabAuthFailure(
   ip: string,
   nowMs: number = Date.now()
 ): { failures: number; remainingAttempts: number; retryAfterSec: number } {
-  pruneStaleBuckets(nowMs);
   const existing = authFailureBuckets.get(ip);
+  if (!existing) {
+    pruneStaleBuckets(nowMs);
+  }
 
   const bucket: AuthFailureBucket =
     !existing || nowMs - existing.windowStartMs > FAILURE_WINDOW_MS
@@ -304,6 +313,8 @@ export function recordLabAuthFailure(
     bucket.blockedUntilMs = nowMs + retryAfterSec * 1000;
   }
 
+  // Refresh insertion order on update so actively offending IPs are not evicted first
+  authFailureBuckets.delete(ip);
   authFailureBuckets.set(ip, bucket);
   return {
     failures: bucket.failures,
@@ -318,4 +329,8 @@ export function clearLabAuthFailures(ip: string): void {
 
 export function resetLabAuthLimiterForTests(): void {
   authFailureBuckets.clear();
+}
+
+export function getLabAuthLimiterSizeForTests(): number {
+  return authFailureBuckets.size;
 }

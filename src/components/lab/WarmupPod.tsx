@@ -110,6 +110,8 @@ export function WarmupPod({
   const clozeInputRef = useRef<HTMLInputElement | null>(null);
   const step4EnteredAtRef = useRef<number>(0);
   const savingLockRef = useRef<boolean>(false);
+  const dictAbortRef = useRef<AbortController | null>(null);
+  const dictSeqRef = useRef<number>(0);
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [step, setStep] = useState<WarmupStep>(1);
@@ -141,11 +143,22 @@ export function WarmupPod({
   const currentItem = items[activeIdx] ?? items[0] ?? null;
 
   const goToStep = (nextStep: WarmupStep) => {
+    if (nextStep !== 3) {
+      setShadowTimerRunning(false);
+    }
     if (nextStep === 4) {
       step4EnteredAtRef.current = performance.now();
     }
     setStep(nextStep);
   };
+
+  useEffect(() => {
+    return () => {
+      dictSeqRef.current += 1;
+      dictAbortRef.current?.abort();
+      dictAbortRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     setActiveIdx(0);
@@ -154,6 +167,10 @@ export function WarmupPod({
   // Reset per-sentence step & draft state when active sentence changes
   useEffect(() => {
     if (!currentItem) return;
+    dictSeqRef.current += 1;
+    dictAbortRef.current?.abort();
+    dictAbortRef.current = null;
+    setDictLoading(false);
     setStep(1);
     setSelectedWord(currentItem.targetWord);
     setClozeInput("");
@@ -169,9 +186,9 @@ export function WarmupPod({
     savingLockRef.current = false;
   }, [currentItem]);
 
-  // Shadowing rhythm stopwatch
+  // Shadowing rhythm stopwatch (auto-pauses when leaving Step 3)
   useEffect(() => {
-    if (!shadowTimerRunning) return;
+    if (!shadowTimerRunning || step !== 3) return;
     shadowStartRef.current = performance.now() - shadowElapsedSec * 1000;
     const id = window.setInterval(() => {
       const next = (performance.now() - shadowStartRef.current) / 1000;
@@ -179,20 +196,22 @@ export function WarmupPod({
     }, 100);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shadowTimerRunning]);
+  }, [shadowTimerRunning, step]);
 
-  const activeWord = selectedWord || currentItem?.targetWord || "";
+  // Cloze calculations fall back to targetWord when user clears Step 4 input,
+  // while Step 4's input itself binds directly to `selectedWord` so it can be cleared freely.
+  const clozeWord = selectedWord.trim() || currentItem?.targetWord || "";
   const activeCloze = useMemo(() => {
     if (!currentItem) return null;
-    if (activeWord === currentItem.targetWord) return currentItem.cloze;
-    return buildDynamicCloze(currentItem.en, activeWord);
-  }, [currentItem, activeWord]);
+    if (clozeWord === currentItem.targetWord) return currentItem.cloze;
+    return buildDynamicCloze(currentItem.en, clozeWord);
+  }, [currentItem, clozeWord]);
 
   const currentCardKey = currentItem
-    ? `${activeWord.trim().toLowerCase()}::${currentItem.paperId}::${currentItem.sentenceId}`
+    ? `${selectedWord.trim().toLowerCase()}::${currentItem.paperId}::${currentItem.sentenceId}`
     : "";
   const isAlreadySaved = Boolean(
-    currentCardKey && savedCardKeys.has(currentCardKey)
+    selectedWord.trim() && currentCardKey && savedCardKeys.has(currentCardKey)
   );
 
   const isAnswerRevealed = Boolean(
@@ -201,13 +220,20 @@ export function WarmupPod({
 
   const handleLookupWord = async (wordToLookup: string) => {
     const clean = wordToLookup.trim();
-    if (!clean || dictLoading) return;
+    if (!clean) return;
+    dictAbortRef.current?.abort();
+    const controller = new AbortController();
+    dictAbortRef.current = controller;
+    const reqId = ++dictSeqRef.current;
+
     setDictLoading(true);
     setDictHint(null);
     try {
       const res = await fetch(`/api/dict?word=${encodeURIComponent(clean)}`, {
         cache: "no-store",
+        signal: controller.signal,
       });
+      if (reqId !== dictSeqRef.current || controller.signal.aborted) return;
       const data = (await res.json().catch(() => null)) as {
         phonetic?: string;
         zhSummary?: string;
@@ -216,6 +242,7 @@ export function WarmupPod({
           definitions?: Array<{ en?: string }>;
         }>;
       } | null;
+      if (reqId !== dictSeqRef.current || controller.signal.aborted) return;
       if (res.ok && data) {
         if (data.phonetic) setCardPhonetic(data.phonetic);
         if (data.zhSummary) {
@@ -231,10 +258,20 @@ export function WarmupPod({
       } else {
         setDictHint("词典暂时不可用，可直接手填你在本句中理解的含义");
       }
-    } catch {
-      setDictHint("网络查词失败，可直接手填语境含义");
+    } catch (err) {
+      if (
+        controller.signal.aborted ||
+        (err instanceof DOMException && err.name === "AbortError")
+      ) {
+        return;
+      }
+      if (reqId === dictSeqRef.current) {
+        setDictHint("网络查词失败，可直接手填语境含义");
+      }
     } finally {
-      setDictLoading(false);
+      if (reqId === dictSeqRef.current && !controller.signal.aborted) {
+        setDictLoading(false);
+      }
     }
   };
 
@@ -253,7 +290,7 @@ export function WarmupPod({
     // Guard against ghost clicks / rapid double-taps immediately after switching from Step 3 to Step 4
     if (performance.now() - step4EnteredAtRef.current < 350) return;
 
-    const expr = activeWord.trim() || currentItem.targetWord;
+    const expr = selectedWord.trim();
     if (!expr) return;
 
     savingLockRef.current = true;
@@ -261,7 +298,7 @@ export function WarmupPod({
     try {
       const ok = await onSaveCard({
         expression: expr,
-        meaning: cardMeaning.trim() || currentItem.targetMeaning,
+        meaning: cardMeaning.trim(),
         phonetic: cardPhonetic.trim(),
         sentenceEn: currentItem.en,
         sentenceZh: currentItem.zh,
@@ -527,7 +564,7 @@ export function WarmupPod({
                       {activeCloze.hint}
                     </code>
                     {currentItem.targetMeaning &&
-                    activeWord === currentItem.targetWord
+                    clozeWord === currentItem.targetWord
                       ? ` · 参考义项：${currentItem.targetMeaning}`
                       : ""}
                   </p>
@@ -638,7 +675,7 @@ export function WarmupPod({
                   <span>
                     已揭示原词：<strong translate="no">{activeCloze.answer}</strong>
                     {currentItem.targetMeaning &&
-                    activeWord === currentItem.targetWord
+                    clozeWord === currentItem.targetWord
                       ? `（${currentItem.targetMeaning}）`
                       : ""}
                   </span>
@@ -775,17 +812,26 @@ export function WarmupPod({
                 <div className="flex flex-wrap gap-2">
                   {currentItem.candidateWords.map((cand) => {
                     const selected =
-                      cand.word.toLowerCase() === activeWord.toLowerCase();
+                      cand.word.toLowerCase() === selectedWord.trim().toLowerCase();
                     return (
                       <button
                         key={cand.word}
                         type="button"
                         aria-pressed={selected}
                         onClick={() => {
+                          dictSeqRef.current += 1;
+                          dictAbortRef.current?.abort();
+                          dictAbortRef.current = null;
+                          setDictLoading(false);
                           setSelectedWord(cand.word);
                           setCardMeaning(cand.meaning);
                           setCardPhonetic("");
                           setDictHint(null);
+                          // Reset Step 2 cloze state for the newly chosen candidate word
+                          setClozeInput("");
+                          setClozeResult(null);
+                          setOralRevealed(false);
+                          setShowClozeHint(false);
                         }}
                         className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
                           selected
@@ -840,8 +886,8 @@ export function WarmupPod({
                 </span>
                 <button
                   type="button"
-                  onClick={() => void handleLookupWord(activeWord)}
-                  disabled={dictLoading || !activeWord}
+                  onClick={() => void handleLookupWord(selectedWord)}
+                  disabled={dictLoading || !selectedWord.trim()}
                   className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink)] disabled:opacity-50"
                 >
                   {dictLoading ? (
@@ -873,10 +919,11 @@ export function WarmupPod({
                   <input
                     id="lab-card-expression"
                     type="text"
-                    value={activeWord}
+                    value={selectedWord}
                     onChange={(e) => setSelectedWord(e.target.value)}
                     autoComplete="off"
                     spellCheck={false}
+                    placeholder="输入要沉淀的核心词或短语…"
                     className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base font-semibold text-[var(--ink)] sm:text-sm"
                   />
                 </div>
@@ -944,7 +991,7 @@ export function WarmupPod({
                   key="step4-save-card"
                   type="button"
                   onClick={() => void handleSaveCurrent()}
-                  disabled={savingCard || !activeWord.trim()}
+                  disabled={savingCard || !selectedWord.trim()}
                   className="lab-tappable inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white shadow-xs hover:opacity-95 disabled:opacity-60"
                 >
                   {savingCard ? (
@@ -972,7 +1019,7 @@ export function WarmupPod({
                   type="button"
                   onClick={() =>
                     onSendToBridge({
-                      expression: activeWord.trim() || currentItem.targetWord,
+                      expression: selectedWord.trim() || currentItem.targetWord,
                       meaning: cardMeaning.trim() || currentItem.targetMeaning,
                       sentenceEn: currentItem.en,
                       paperId: currentItem.paperId,

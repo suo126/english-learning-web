@@ -21,7 +21,12 @@ import {
   normalizeCompoundOsUrl,
   resolveBridgeSelectedKeys,
 } from "@/lib/lab/compoundos";
+import { getLocalTodayKey } from "@/lib/lab/date";
 import type { FsrsRating } from "@/lib/lab/fsrs";
+import {
+  consumeAndStripWindowInvite,
+  extractAndStripInviteFromUrl,
+} from "@/lib/lab/invite-url";
 import {
   CompoundOsBridge,
   type BridgePoolItem,
@@ -96,6 +101,32 @@ export function LabWorkspaceClient({
   // CompoundOS URL stored only in localStorage
   const [compoundOsUrl, setCompoundOsUrl] = useState("");
 
+  // Invite extracted and immediately scrubbed from URL (works whether authenticated or not)
+  const [pendingInvite, setPendingInvite] = useState<{
+    code: string | null;
+    found: boolean;
+  } | null>(null);
+
+  // Abort & sequence refs for race-safe data fetching
+  const warmupAbortRef = useRef<AbortController | null>(null);
+  const warmupSeqRef = useRef(0);
+  const readingAbortRef = useRef<AbortController | null>(null);
+  const readingSeqRef = useRef(0);
+  const cardsAbortRef = useRef<AbortController | null>(null);
+  const cardsSeqRef = useRef(0);
+
+  const abortAllInFlight = useCallback(() => {
+    warmupSeqRef.current += 1;
+    readingSeqRef.current += 1;
+    cardsSeqRef.current += 1;
+    warmupAbortRef.current?.abort();
+    warmupAbortRef.current = null;
+    readingAbortRef.current?.abort();
+    readingAbortRef.current = null;
+    cardsAbortRef.current?.abort();
+    cardsAbortRef.current = null;
+  }, []);
+
   // Accessible toast with auto-dismiss & tab-switch clear
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -126,15 +157,21 @@ export function LabWorkspaceClient({
 
   useEffect(() => {
     return () => {
+      abortAllInFlight();
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
     };
-  }, []);
+  }, [abortAllInFlight]);
 
-  // Sync tab from URL & read saved CompoundOS URL from localStorage
+  // Top-level mount effect: ALWAYS strip #invite= / ?invite= immediately (even when already authenticated),
+  // sync tab from URL, and read saved CompoundOS URL from localStorage.
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const invite = consumeAndStripWindowInvite();
+    if (invite.found && !initialAuthenticated) {
+      setPendingInvite({ code: invite.code, found: true });
+    }
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get("tab");
     if (isLabTab(tabParam)) {
@@ -149,6 +186,7 @@ export function LabWorkspaceClient({
     } catch {
       // ignore localStorage access errors
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const switchTab = useCallback(
@@ -157,11 +195,14 @@ export function LabWorkspaceClient({
       setActiveTab(tab);
       if (typeof window !== "undefined") {
         const url = new URL(window.location.href);
-        url.searchParams.set("tab", tab);
+        const scrubbed = extractAndStripInviteFromUrl(url.search, url.hash);
+        const nextParams = new URLSearchParams(scrubbed.cleanedSearch);
+        nextParams.set("tab", tab);
+        const nextSearch = `?${nextParams.toString()}`;
         window.history.replaceState(
           window.history.state,
           "",
-          `${url.pathname}${url.search}${url.hash}`
+          `${url.pathname}${nextSearch}${scrubbed.cleanedHash}`
         );
       }
     },
@@ -183,83 +224,158 @@ export function LabWorkspaceClient({
   }, []);
 
   const handleUnauthorized = useCallback(() => {
+    abortAllInFlight();
     setAuthenticated(false);
     showToast("实验区会话已失效，请重新输入认证码解锁");
-  }, [showToast]);
+  }, [abortAllInFlight, showToast]);
 
   const fetchWarmup = useCallback(
     async (opts: { paperId?: string | null; seed?: number }) => {
+      warmupAbortRef.current?.abort();
+      const controller = new AbortController();
+      warmupAbortRef.current = controller;
+      const reqId = ++warmupSeqRef.current;
+
       setWarmupLoading(true);
       try {
         const qs = new URLSearchParams();
+        qs.set("date", getLocalTodayKey());
         if (opts.seed) qs.set("seed", String(opts.seed));
         if (opts.paperId) qs.set("paperId", opts.paperId);
         const res = await fetch(`/api/lab/session?${qs.toString()}`, {
           cache: "no-store",
+          signal: controller.signal,
         });
+        if (reqId !== warmupSeqRef.current || controller.signal.aborted) return;
         if (res.status === 401) {
           handleUnauthorized();
           return;
         }
-        if (!res.ok) return;
+        if (!res.ok) {
+          showToast("加载今日热身语料失败，请稍后重试");
+          return;
+        }
         const data = (await res.json()) as {
           items: LabWarmupItem[];
           audioPapers: LabPaperOption[];
         };
+        if (reqId !== warmupSeqRef.current || controller.signal.aborted) return;
         setWarmupItems(data.items ?? []);
         setAudioPapers(data.audioPapers ?? []);
+      } catch (err) {
+        if (
+          controller.signal.aborted ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) {
+          return;
+        }
+        if (reqId === warmupSeqRef.current) {
+          showToast("网络异常，未能加载今日热身语料");
+        }
       } finally {
-        setWarmupLoading(false);
+        if (reqId === warmupSeqRef.current && !controller.signal.aborted) {
+          setWarmupLoading(false);
+        }
       }
     },
-    [handleUnauthorized]
+    [handleUnauthorized, showToast]
   );
 
   const fetchReading = useCallback(
     async (opts: { paperId?: string; seed?: number }) => {
+      readingAbortRef.current?.abort();
+      const controller = new AbortController();
+      readingAbortRef.current = controller;
+      const reqId = ++readingSeqRef.current;
+
       setReadingLoading(true);
       try {
         const qs = new URLSearchParams();
+        qs.set("date", getLocalTodayKey());
         if (opts.seed) qs.set("seed", String(opts.seed));
         if (opts.paperId) qs.set("paperId", opts.paperId);
         const res = await fetch(`/api/lab/reading-sentences?${qs.toString()}`, {
           cache: "no-store",
+          signal: controller.signal,
         });
+        if (reqId !== readingSeqRef.current || controller.signal.aborted) return;
         if (res.status === 401) {
           handleUnauthorized();
           return;
         }
-        if (!res.ok) return;
+        if (!res.ok) {
+          showToast("加载阅读长难句失败，请稍后重试");
+          return;
+        }
         const data = (await res.json()) as {
           selectedPaperId: string;
           items: LabReadingLongSentence[];
           readingPapers: LabPaperOption[];
         };
+        if (reqId !== readingSeqRef.current || controller.signal.aborted) return;
         setReadingItems(data.items ?? []);
         setReadingPapers(data.readingPapers ?? []);
         if (data.selectedPaperId) setReadingPaperId(data.selectedPaperId);
+      } catch (err) {
+        if (
+          controller.signal.aborted ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) {
+          return;
+        }
+        if (reqId === readingSeqRef.current) {
+          showToast("网络异常，未能加载阅读长难句");
+        }
       } finally {
-        setReadingLoading(false);
+        if (reqId === readingSeqRef.current && !controller.signal.aborted) {
+          setReadingLoading(false);
+        }
       }
     },
-    [handleUnauthorized]
+    [handleUnauthorized, showToast]
   );
 
   const fetchCards = useCallback(async () => {
+    cardsAbortRef.current?.abort();
+    const controller = new AbortController();
+    cardsAbortRef.current = controller;
+    const reqId = ++cardsSeqRef.current;
+
     setCardsLoading(true);
     try {
-      const res = await fetch("/api/lab/cards", { cache: "no-store" });
+      const qs = new URLSearchParams({ date: getLocalTodayKey() });
+      const res = await fetch(`/api/lab/cards?${qs.toString()}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (reqId !== cardsSeqRef.current || controller.signal.aborted) return;
       if (res.status === 401) {
         handleUnauthorized();
         return;
       }
-      if (!res.ok) return;
+      if (!res.ok) {
+        showToast("加载语境挖句本失败，请稍后重试");
+        return;
+      }
       const data = (await res.json()) as { items: EnrichedLabCard[] };
+      if (reqId !== cardsSeqRef.current || controller.signal.aborted) return;
       setCards(data.items ?? []);
+    } catch (err) {
+      if (
+        controller.signal.aborted ||
+        (err instanceof DOMException && err.name === "AbortError")
+      ) {
+        return;
+      }
+      if (reqId === cardsSeqRef.current) {
+        showToast("网络异常，未能加载语境挖句本");
+      }
     } finally {
-      setCardsLoading(false);
+      if (reqId === cardsSeqRef.current && !controller.signal.aborted) {
+        setCardsLoading(false);
+      }
     }
-  }, [handleUnauthorized]);
+  }, [handleUnauthorized, showToast]);
 
   // Load authenticated data once unlocked
   useEffect(() => {
@@ -275,17 +391,24 @@ export function LabWorkspaceClient({
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
+    abortAllInFlight();
     dismissToast();
     try {
       await fetch("/api/lab/logout", { method: "POST" });
+    } catch {
+      // Lock client view even if network fails
+    } finally {
       setAuthenticated(false);
+      setPendingInvite(null);
+      setWarmupLoading(false);
+      setReadingLoading(false);
+      setCardsLoading(false);
       setWarmupItems([]);
       setReadingItems([]);
       setCards([]);
       setCustomBridgeItems([]);
       setBridgeManualKeys(new Set());
       setBridgeCustomized(false);
-    } finally {
       setLoggingOut(false);
     }
   };
@@ -306,51 +429,76 @@ export function LabWorkspaceClient({
       endMs?: number | null;
       note: string;
     }): Promise<boolean> => {
-      const res = await fetch("/api/lab/cards", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (res.status === 401) {
-        handleUnauthorized();
+      try {
+        const res = await fetch("/api/lab/cards", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (res.status === 401) {
+          handleUnauthorized();
+          return false;
+        }
+        const data = (await res.json().catch(() => null)) as {
+          item?: EnrichedLabCard | null;
+          error?: { message?: string };
+        } | null;
+        if (!res.ok || !data?.item) {
+          showToast(data?.error?.message || "收藏语境卡失败，请稍后重试");
+          return false;
+        }
+        const saved = data.item;
+        setCards((prev) => [saved, ...prev.filter((c) => c.id !== saved.id)]);
+        // Replace any ad-hoc custom: item for the same expression with the real card:<id>
+        setCustomBridgeItems((prev) =>
+          prev.filter(
+            (p) =>
+              p.expression.trim().toLowerCase().replace(/\s+/g, " ") !==
+              saved.expressionKey
+          )
+        );
+        setBridgeManualKeys((prev) => {
+          const next = new Set(
+            Array.from(prev).filter(
+              (k) => !k.startsWith(`custom:${saved.expressionKey}:`)
+            )
+          );
+          if (next.size < 5) next.add(`card:${saved.id}`);
+          return next;
+        });
+        showToast(`已收藏「${saved.expression}」到真题语境挖句本`);
+        return true;
+      } catch {
+        showToast("网络异常，收藏语境卡失败，请稍后重试");
         return false;
       }
-      const data = (await res.json().catch(() => null)) as {
-        item?: EnrichedLabCard | null;
-        error?: { message?: string };
-      } | null;
-      if (!res.ok || !data?.item) {
-        showToast(data?.error?.message || "收藏语境卡失败，请稍后重试");
-        return false;
-      }
-      const saved = data.item;
-      setCards((prev) => [saved, ...prev.filter((c) => c.id !== saved.id)]);
-      setBridgeManualKeys((prev) => {
-        const next = new Set(prev);
-        if (next.size < 5) next.add(`card:${saved.id}`);
-        return next;
-      });
-      showToast(`已收藏「${saved.expression}」到真题语境挖句本`);
-      return true;
     },
     [handleUnauthorized, showToast]
   );
 
   const handleRateCard = useCallback(
-    async (cardId: number, rating: FsrsRating) => {
-      const res = await fetch("/api/lab/cards", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: cardId, rating }),
-      });
-      if (res.status === 401) {
-        handleUnauthorized();
-        return;
-      }
-      const data = (await res.json().catch(() => null)) as {
-        item?: EnrichedLabCard | null;
-      } | null;
-      if (res.ok && data?.item) {
+    async (
+      cardId: number,
+      rating: FsrsRating
+    ): Promise<EnrichedLabCard | null> => {
+      try {
+        const res = await fetch("/api/lab/cards", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: cardId, rating }),
+        });
+        if (res.status === 401) {
+          handleUnauthorized();
+          return null;
+        }
+        const data = (await res.json().catch(() => null)) as {
+          item?: EnrichedLabCard | null;
+          error?: { message?: string };
+        } | null;
+        if (!res.ok || !data?.item) {
+          showToast(data?.error?.message || "评分保存失败，请稍后重试");
+          return null;
+        }
         const updated = data.item;
         setCards((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
         const ratingName =
@@ -364,44 +512,67 @@ export function LabWorkspaceClient({
         showToast(
           `已评分：${ratingName} · 稳定度 ${updated.stability.toFixed(1)} 天`
         );
+        return updated;
+      } catch {
+        showToast("网络异常，评分未能保存，请稍后重试");
+        return null;
       }
     },
     [handleUnauthorized, showToast]
   );
 
   const handleUpdateCard = useCallback(
-    async (cardId: number, patch: { meaning?: string; note?: string }) => {
-      const res = await fetch("/api/lab/cards", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: cardId, ...patch }),
-      });
-      if (res.status === 401) {
-        handleUnauthorized();
-        return;
-      }
-      const data = (await res.json().catch(() => null)) as {
-        item?: EnrichedLabCard | null;
-      } | null;
-      if (res.ok && data?.item) {
+    async (
+      cardId: number,
+      patch: { meaning?: string; note?: string }
+    ): Promise<boolean> => {
+      try {
+        const res = await fetch("/api/lab/cards", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: cardId, ...patch }),
+        });
+        if (res.status === 401) {
+          handleUnauthorized();
+          return false;
+        }
+        const data = (await res.json().catch(() => null)) as {
+          item?: EnrichedLabCard | null;
+          error?: { message?: string };
+        } | null;
+        if (!res.ok || !data?.item) {
+          showToast(data?.error?.message || "更新语境卡失败，请稍后重试");
+          return false;
+        }
         const updated = data.item;
         setCards((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
         showToast("已更新语境卡内容");
+        return true;
+      } catch {
+        showToast("网络异常，更新语境卡失败");
+        return false;
       }
     },
     [handleUnauthorized, showToast]
   );
 
   const handleDeleteCard = useCallback(
-    async (cardId: number) => {
-      const res = await fetch(`/api/lab/cards?id=${cardId}`, {
-        method: "DELETE",
-      });
-      if (res.status === 401) {
-        handleUnauthorized();
-        return;
-      }
-      if (res.ok) {
+    async (cardId: number): Promise<boolean> => {
+      try {
+        const res = await fetch(`/api/lab/cards?id=${cardId}`, {
+          method: "DELETE",
+        });
+        if (res.status === 401) {
+          handleUnauthorized();
+          return false;
+        }
+        if (!res.ok) {
+          const data = (await res.json().catch(() => null)) as {
+            error?: { message?: string };
+          } | null;
+          showToast(data?.error?.message || "删除语境卡失败，请稍后重试");
+          return false;
+        }
         setCards((prev) => prev.filter((c) => c.id !== cardId));
         setBridgeManualKeys((prev) => {
           const next = new Set(prev);
@@ -409,6 +580,10 @@ export function LabWorkspaceClient({
           return next;
         });
         showToast("已删除该语境卡");
+        return true;
+      } catch {
+        showToast("网络异常，删除语境卡失败");
+        return false;
       }
     },
     [handleUnauthorized, showToast]
@@ -512,24 +687,53 @@ export function LabWorkspaceClient({
       paperId: string;
       note?: string;
     }) => {
-      const key = `custom:${item.expression.toLowerCase()}:${item.paperId}`;
-      setCustomBridgeItems((prev) => [
-        { ...item, key, sourceTag: "待拷问" },
-        ...prev.filter((p) => p.key !== key),
-      ]);
-      setBridgeManualKeys((prev) => {
-        const next = new Set(prev);
-        if (next.size >= 5 && !next.has(key)) {
-          const first = next.values().next().value;
-          if (first) next.delete(first);
-        }
-        next.add(key);
-        return next;
-      });
+      const exprKey = item.expression.trim().toLowerCase().replace(/\s+/g, " ");
+      // If a saved card already exists for this expression, select card:<id> directly
+      // so we never shadow card:<id> with a duplicate custom: key in bridgePool.
+      const existingCard =
+        cards.find(
+          (c) => c.expressionKey === exprKey && c.paperId === item.paperId
+        ) ?? cards.find((c) => c.expressionKey === exprKey);
+
+      const targetKey = existingCard
+        ? `card:${existingCard.id}`
+        : `custom:${exprKey}:${item.paperId}`;
+
+      if (existingCard) {
+        setCustomBridgeItems((prev) =>
+          prev.filter(
+            (p) =>
+              p.expression.trim().toLowerCase().replace(/\s+/g, " ") !== exprKey
+          )
+        );
+      } else {
+        setCustomBridgeItems((prev) => [
+          { ...item, key: targetKey, sourceTag: "待拷问" },
+          ...prev.filter((p) => p.key !== targetKey),
+        ]);
+      }
+
+      const base = bridgeCustomized
+        ? new Set(bridgeManualKeys)
+        : new Set(effectiveBridgeSelectedKeys);
+      if (base.size >= 5 && !base.has(targetKey)) {
+        const first = base.values().next().value;
+        if (first) base.delete(first);
+      }
+      base.add(targetKey);
+      setBridgeManualKeys(base);
+
       switchTab("bridge");
       showToast(`已将「${item.expression}」加入 AI 造句拷问队列`);
     },
-    [switchTab, showToast]
+    [
+      cards,
+      bridgeCustomized,
+      bridgeManualKeys,
+      effectiveBridgeSelectedKeys,
+      switchTab,
+      showToast,
+    ]
   );
 
   const dueCount = useMemo(
@@ -541,9 +745,11 @@ export function LabWorkspaceClient({
     return (
       <LabGate
         enabled={enabled}
+        initialInvite={pendingInvite}
         onUnlocked={() => {
           setEnabled(true);
           setAuthenticated(true);
+          setPendingInvite(null);
         }}
       />
     );
@@ -754,7 +960,7 @@ export function LabWorkspaceClient({
                 href={toast.fallbackUrl.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 font-semibold text-white underline"
+                className="lab-tappable inline-flex min-h-[44px] shrink-0 items-center rounded-lg bg-white/15 px-3 font-semibold text-white underline"
               >
                 {toast.fallbackUrl.label}
               </a>

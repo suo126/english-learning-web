@@ -1,5 +1,6 @@
 import { findOfflineGloss } from "@/lib/dict/offline-glossary";
 import { normalizeWord, wordCandidates } from "@/lib/dict/service";
+import { resolveLabDateKey } from "@/lib/lab/date";
 import {
   resolvePaperAudio,
   type PaperAudioRuntimeStatus,
@@ -374,10 +375,7 @@ export async function getLabWarmupSession(options: {
   items: LabWarmupItem[];
   audioPapers: LabPaperOption[];
 }> {
-  const dateKey =
-    options.dateKey && /^\d{4}-\d{2}-\d{2}$/.test(options.dateKey)
-      ? options.dateKey
-      : new Date().toISOString().slice(0, 10);
+  const dateKey = resolveLabDateKey(options.dateKey);
   const seed = Number.isFinite(options.seed) ? Math.max(0, Math.floor(options.seed!)) : 0;
   const targetCount = Math.min(5, Math.max(1, options.count ?? 3));
 
@@ -559,21 +557,25 @@ function detectClauseHints(sentenceEn: string): LabReadingClauseHint[] {
  */
 export async function getLabReadingLongSentences(options: {
   paperId?: string | null;
+  dateKey?: string | null;
   seed?: number;
   count?: number;
 }): Promise<{
+  dateKey: string;
   seed: number;
   selectedPaperId: string;
   selectedPaperTitle: string;
   items: LabReadingLongSentence[];
   readingPapers: LabPaperOption[];
 }> {
+  const dateKey = resolveLabDateKey(options.dateKey);
   const seed = Number.isFinite(options.seed) ? Math.max(0, Math.floor(options.seed!)) : 0;
   const targetCount = Math.min(8, Math.max(1, options.count ?? 5));
   const { readingPapers } = listLabPaperOptions();
 
   if (readingPapers.length === 0) {
     return {
+      dateKey,
       seed,
       selectedPaperId: "",
       selectedPaperTitle: "",
@@ -589,13 +591,14 @@ export async function getLabReadingLongSentences(options: {
   } else {
     const nonSample = readingPapers.filter((p) => p.id !== "sample-cet4");
     const pool = nonSample.length > 0 ? nonSample : readingPapers;
-    const idx = hashString(`reading:${seed}:${new Date().toISOString().slice(0, 10)}`) % pool.length;
+    const idx = hashString(`reading:${seed}:${dateKey}`) % pool.length;
     selectedPaper = pool[idx];
   }
 
   const paper = await loadPaperWithTranslations(selectedPaper.id);
   if (!paper?.parts.reading) {
     return {
+      dateKey,
       seed,
       selectedPaperId: selectedPaper.id,
       selectedPaperTitle: selectedPaper.title,
@@ -650,6 +653,7 @@ export async function getLabReadingLongSentences(options: {
   const items = pool.slice(0, targetCount).map((entry) => entry.item);
 
   return {
+    dateKey,
     seed,
     selectedPaperId: paper.id,
     selectedPaperTitle: paper.title,

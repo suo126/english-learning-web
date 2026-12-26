@@ -17,7 +17,8 @@ import {
   X,
 } from "lucide-react";
 import type { EnrichedLabCard } from "@/app/api/lab/cards/route";
-import type { FsrsRating } from "@/lib/lab/fsrs";
+import { getLocalTodayKey, isIsoOnDateKey } from "@/lib/lab/date";
+import { formatFsrsInterval, type FsrsRating } from "@/lib/lab/fsrs";
 import { LabAudioClipPlayer } from "./LabAudioClipPlayer";
 
 type DeckFilter = "today" | "due" | "all";
@@ -26,12 +27,15 @@ interface SentenceMiningDeckProps {
   cards: EnrichedLabCard[];
   loading: boolean;
   bridgeSelectedKeys: Set<string>;
-  onRateCard: (cardId: number, rating: FsrsRating) => Promise<void>;
+  onRateCard: (
+    cardId: number,
+    rating: FsrsRating
+  ) => Promise<EnrichedLabCard | null>;
   onUpdateCard: (
     cardId: number,
     patch: { meaning?: string; note?: string }
-  ) => Promise<void>;
-  onDeleteCard: (cardId: number) => Promise<void>;
+  ) => Promise<boolean>;
+  onDeleteCard: (cardId: number) => Promise<boolean>;
   onToggleBridgePick: (card: EnrichedLabCard) => void;
 }
 
@@ -128,7 +132,7 @@ export function SentenceMiningDeck({
   const [editMeaning, setEditMeaning] = useState("");
   const [editNote, setEditNote] = useState("");
 
-  const todayPrefix = new Date().toISOString().slice(0, 10);
+  const todayKey = getLocalTodayKey();
   const normalizedQuery = query.trim().toLowerCase();
 
   const matchesSearch = (card: EnrichedLabCard, q: string) => {
@@ -147,8 +151,8 @@ export function SentenceMiningDeck({
 
     for (const c of cards) {
       const isToday =
-        c.createdAt.slice(0, 10) === todayPrefix ||
-        c.updatedAt.slice(0, 10) === todayPrefix;
+        isIsoOnDateKey(c.createdAt, todayKey) ||
+        isIsoOnDateKey(c.updatedAt, todayKey);
       const hit = matchesSearch(c, normalizedQuery);
       if (isToday) today += 1;
       if (c.isDue) due += 1;
@@ -166,7 +170,7 @@ export function SentenceMiningDeck({
       searchDue,
       searchAll,
     };
-  }, [cards, todayPrefix, normalizedQuery]);
+  }, [cards, todayKey, normalizedQuery]);
 
   const filteredCards = useMemo(() => {
     return cards.filter((card) => {
@@ -176,14 +180,14 @@ export function SentenceMiningDeck({
       }
       if (
         filter === "today" &&
-        card.createdAt.slice(0, 10) !== todayPrefix &&
-        card.updatedAt.slice(0, 10) !== todayPrefix
+        !isIsoOnDateKey(card.createdAt, todayKey) &&
+        !isIsoOnDateKey(card.updatedAt, todayKey)
       ) {
         return false;
       }
       return matchesSearch(card, normalizedQuery);
     });
-  }, [cards, filter, normalizedQuery, todayPrefix, sessionRated]);
+  }, [cards, filter, normalizedQuery, todayKey, sessionRated]);
 
   const anchoredDueCount = useMemo(() => {
     if (filter !== "due") return 0;
@@ -203,10 +207,11 @@ export function SentenceMiningDeck({
 
   const handleRate = async (card: EnrichedLabCard, rating: FsrsRating) => {
     if (ratingBusyId !== null) return;
-    const nextLabel = card.intervalPreviews[rating]?.label ?? "";
     setRatingBusyId(card.id);
     try {
-      await onRateCard(card.id, rating);
+      const updated = await onRateCard(card.id, rating);
+      if (!updated) return;
+      const nextLabel = formatFsrsInterval(updated.scheduledDays);
       setSessionRated((prev) => ({
         ...prev,
         [card.id]: { rating, nextLabel },
@@ -619,16 +624,17 @@ export function SentenceMiningDeck({
                   <form
                     onSubmit={async (e) => {
                       e.preventDefault();
-                      await onUpdateCard(card.id, {
+                      const ok = await onUpdateCard(card.id, {
                         meaning: editMeaning.trim(),
                         note: editNote.trim(),
                       });
-                      setEditingId(null);
+                      if (ok) setEditingId(null);
                     }}
                     className="space-y-2 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3"
                   >
                     <input
                       type="text"
+                      aria-label="编辑语境释义"
                       value={editMeaning}
                       onChange={(e) => setEditMeaning(e.target.value)}
                       placeholder="语境释义…"
@@ -636,6 +642,7 @@ export function SentenceMiningDeck({
                     />
                     <input
                       type="text"
+                      aria-label="编辑个人笔记或造句草稿"
                       value={editNote}
                       onChange={(e) => setEditNote(e.target.value)}
                       placeholder="个人笔记 / 造句草稿…"

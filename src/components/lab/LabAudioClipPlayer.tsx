@@ -54,6 +54,15 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return false;
 }
 
+function isInteractiveControl(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return Boolean(
+    target.closest(
+      "button, a, summary, [role='button'], [role='tab'], [role='menuitem']"
+    )
+  );
+}
+
 export const LabAudioClipPlayer = forwardRef<
   LabAudioClipHandle,
   LabAudioClipPlayerProps
@@ -71,11 +80,31 @@ export const LabAudioClipPlayer = forwardRef<
 ) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const pendingSeekSecRef = useRef<number | null>(null);
+  const pendingLoopWrapRef = useRef<boolean>(false);
   const loopRef = useRef(false);
   const speedRef = useRef<number>(1.0);
-  const startSec = Math.max(0, startMs / 1000);
-  const endSec = Math.max(startSec + 0.5, endMs / 1000);
-  const clipDuration = Math.max(0.5, endSec - startSec);
+  const playCountRef = useRef<number>(0);
+  const clipGenRef = useRef<number>(0);
+
+  const safeStartMs = Number.isFinite(startMs) && startMs >= 0 ? startMs : 0;
+  const safeEndMs =
+    Number.isFinite(endMs) && endMs > safeStartMs ? endMs : safeStartMs + 500;
+  const startSec = safeStartMs / 1000;
+  const rawEndSec = Math.max(startSec + 0.5, safeEndMs / 1000);
+
+  const [audioDurationSec, setAudioDurationSec] = useState<number | null>(null);
+  const effectiveEndSec =
+    audioDurationSec !== null &&
+    Number.isFinite(audioDurationSec) &&
+    audioDurationSec > 0
+      ? Math.max(startSec, Math.min(rawEndSec, audioDurationSec))
+      : rawEndSec;
+  const isStartPastDuration =
+    audioDurationSec !== null &&
+    Number.isFinite(audioDurationSec) &&
+    audioDurationSec > 0 &&
+    startSec >= audioDurationSec - 0.1;
+  const clipDuration = Math.max(0.5, effectiveEndSec - startSec);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -90,19 +119,32 @@ export const LabAudioClipPlayer = forwardRef<
   loopRef.current = loop;
   speedRef.current = speed;
 
+  // Reset known duration when the underlying audio asset changes
+  useEffect(() => {
+    setAudioDurationSec(null);
+  }, [audioUrl]);
+
   // Reset clip state when source or timestamp window changes
   useEffect(() => {
+    clipGenRef.current += 1;
     const audio = audioRef.current;
     if (audio && !audio.paused) {
       audio.pause();
     }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    playCountRef.current = 0;
+    setTtsSpeaking(false);
     setIsPlaying(false);
     setIsLoading(false);
     setElapsedSec(0);
+    setPlayCount(0);
     setLoopCount(0);
     setAudioError(null);
     pendingSeekSecRef.current = null;
-  }, [audioUrl, startMs, endMs]);
+    pendingLoopWrapRef.current = false;
+  }, [audioUrl, safeStartMs, safeEndMs]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -146,39 +188,60 @@ export const LabAudioClipPlayer = forwardRef<
       if (target === null) return;
       if (safeSeek(audio, target)) {
         pendingSeekSecRef.current = null;
+        if (pendingLoopWrapRef.current) {
+          pendingLoopWrapRef.current = false;
+          setLoopCount((c) => c + 1);
+        }
       }
     },
     [safeSeek]
   );
 
   const incrementPlayCount = useCallback(() => {
-    setPlayCount((prev) => {
-      const next = prev + 1;
-      onPlayCountChange?.(next);
-      return next;
-    });
+    const next = playCountRef.current + 1;
+    playCountRef.current = next;
+    setPlayCount(next);
+    onPlayCountChange?.(next);
   }, [onPlayCountChange]);
 
   const startClip = useCallback(
     (forceFromStart: boolean) => {
       const audio = audioRef.current;
       if (!audio || !audioUrl) return;
+      if (isStartPastDuration) {
+        setLoop(false);
+        setIsPlaying(false);
+        setAudioError(
+          "该句起始时间戳超出音频时长，已停止播放（可点击下方浏览器朗读兜底）。"
+        );
+        return;
+      }
+
       setAudioError(null);
       audio.playbackRate = speedRef.current;
+      const gen = clipGenRef.current;
+      let startingFromClipStart = forceFromStart;
 
       if (audio.readyState === 0) {
         pendingSeekSecRef.current = startSec;
+        pendingLoopWrapRef.current = false;
+        startingFromClipStart = true;
         setIsLoading(true);
         audio.load();
       } else {
         const outOfRange =
           forceFromStart ||
+          audio.ended ||
           audio.currentTime < startSec - 0.1 ||
-          audio.currentTime >= endSec - 0.08;
+          audio.currentTime >= effectiveEndSec - 0.08;
         if (outOfRange) {
           const sought = safeSeek(audio, startSec);
           pendingSeekSecRef.current = sought ? null : startSec;
+          pendingLoopWrapRef.current = false;
+          startingFromClipStart = true;
           setElapsedSec(0);
+        } else if (Math.abs(audio.currentTime - startSec) < 0.25) {
+          startingFromClipStart = true;
         }
       }
 
@@ -187,12 +250,20 @@ export const LabAudioClipPlayer = forwardRef<
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
           .then(() => {
+            if (gen !== clipGenRef.current) return;
             setIsPlaying(true);
             setIsLoading(false);
             applyPendingSeekIfReady(audio);
-            if (forceFromStart) incrementPlayCount();
+            if (startingFromClipStart) incrementPlayCount();
           })
-          .catch(() => {
+          .catch((err: unknown) => {
+            if (gen !== clipGenRef.current) return;
+            if (
+              err instanceof DOMException &&
+              err.name === "AbortError"
+            ) {
+              return;
+            }
             setIsPlaying(false);
             setIsLoading(false);
             setAudioError(
@@ -201,7 +272,15 @@ export const LabAudioClipPlayer = forwardRef<
           });
       }
     },
-    [audioUrl, startSec, endSec, safeSeek, applyPendingSeekIfReady, incrementPlayCount]
+    [
+      audioUrl,
+      isStartPastDuration,
+      startSec,
+      effectiveEndSec,
+      safeSeek,
+      applyPendingSeekIfReady,
+      incrementPlayCount,
+    ]
   );
 
   const togglePlay = useCallback(() => {
@@ -246,7 +325,7 @@ export const LabAudioClipPlayer = forwardRef<
     incrementPlayCount();
   }, [fallbackText, incrementPlayCount]);
 
-  // High-resolution window guard so A-B loop wraps cleanly at endSec
+  // High-resolution window guard so A-B loop wraps cleanly at effectiveEndSec
   useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setInterval(() => {
@@ -258,11 +337,25 @@ export const LabAudioClipPlayer = forwardRef<
       }
       const t = audio.currentTime;
       setElapsedSec(Math.max(0, Math.min(clipDuration, t - startSec)));
-      if (t >= endSec - 0.04) {
+      if (t >= effectiveEndSec - 0.04) {
         if (loopRef.current) {
-          safeSeek(audio, startSec);
+          if (isStartPastDuration) {
+            audio.pause();
+            setLoop(false);
+            setIsPlaying(false);
+            setAudioError(
+              "该句起始时间戳超出音频时长，已停止循环（可点击下方浏览器朗读兜底）。"
+            );
+            return;
+          }
+          const sought = safeSeek(audio, startSec);
           setElapsedSec(0);
-          setLoopCount((c) => c + 1);
+          if (sought) {
+            setLoopCount((c) => c + 1);
+          } else {
+            pendingSeekSecRef.current = startSec;
+            pendingLoopWrapRef.current = true;
+          }
           if (audio.paused) {
             void audio.play().catch(() => {});
           }
@@ -275,15 +368,24 @@ export const LabAudioClipPlayer = forwardRef<
       }
     }, 50);
     return () => window.clearInterval(timer);
-  }, [isPlaying, startSec, endSec, clipDuration, safeSeek, applyPendingSeekIfReady]);
+  }, [
+    isPlaying,
+    startSec,
+    effectiveEndSec,
+    clipDuration,
+    isStartPastDuration,
+    safeSeek,
+    applyPendingSeekIfReady,
+  ]);
 
-  // Keyboard shortcuts: Space (play/pause) & R (replay), never hijacking inputs
+  // Keyboard shortcuts: Space (play/pause) & R (replay), never hijacking inputs or focused controls
   useEffect(() => {
     if (!keyboardEnabled) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (isEditableTarget(e.target)) return;
       if (e.code === "Space") {
+        if (isInteractiveControl(e.target)) return;
         e.preventDefault();
         togglePlay();
       } else if (e.key === "r" || e.key === "R") {
@@ -314,8 +416,17 @@ export const LabAudioClipPlayer = forwardRef<
           playsInline
           onLoadedMetadata={(e) => {
             const audio = e.currentTarget;
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+              setAudioDurationSec(audio.duration);
+            }
             audio.playbackRate = speedRef.current;
             applyPendingSeekIfReady(audio);
+          }}
+          onDurationChange={(e) => {
+            const audio = e.currentTarget;
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+              setAudioDurationSec(audio.duration);
+            }
           }}
           onCanPlay={(e) => {
             applyPendingSeekIfReady(e.currentTarget);
@@ -334,10 +445,37 @@ export const LabAudioClipPlayer = forwardRef<
           onEnded={(e) => {
             const audio = e.currentTarget;
             if (loopRef.current) {
-              safeSeek(audio, startSec);
+              const dur =
+                Number.isFinite(audio.duration) && audio.duration > 0
+                  ? audio.duration
+                  : audioDurationSec;
+              if (dur !== null && startSec >= dur - 0.1) {
+                setLoop(false);
+                setIsPlaying(false);
+                setElapsedSec(0);
+                setAudioError(
+                  "该句起始时间戳超出音频时长，已停止循环（可点击下方浏览器朗读兜底）。"
+                );
+                return;
+              }
+              const sought = safeSeek(audio, startSec);
               setElapsedSec(0);
-              setLoopCount((c) => c + 1);
-              void audio.play().catch(() => setIsPlaying(false));
+              if (sought) {
+                setLoopCount((c) => c + 1);
+              } else {
+                pendingSeekSecRef.current = startSec;
+                pendingLoopWrapRef.current = true;
+              }
+              const gen = clipGenRef.current;
+              void audio.play().catch((err: unknown) => {
+                if (
+                  gen !== clipGenRef.current ||
+                  (err instanceof DOMException && err.name === "AbortError")
+                ) {
+                  return;
+                }
+                setIsPlaying(false);
+              });
               return;
             }
             setIsPlaying(false);
@@ -447,7 +585,8 @@ export const LabAudioClipPlayer = forwardRef<
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)] tabular-nums">
           <span>
-            原声片段 {formatClock(startMs)}–{formatClock(endMs)}（
+            原声片段 {formatClock(safeStartMs)}–
+            {formatClock(Math.round(effectiveEndSec * 1000))}（
             {clipDuration.toFixed(1)}s）· {formatSpeed(speed)}
             {loop ? ` · 循环已开${loopCount > 0 ? ` (${loopCount})` : ""}` : ""}
             {playCount > 0 ? ` · 已听 ${playCount} 遍` : ""}

@@ -138,6 +138,12 @@ html[data-theme="dark"] .bg-\[var\(--ink\)\] {
   border: 1px solid #484f5c;
 }
 
+/* High-contrast (>= 4.5:1) dark-mode label text on /lab accent primary buttons */
+html[data-theme="dark"] [data-lab-root="true"] .bg-\[var\(--accent\)\].text-white,
+html[data-theme="dark"] [data-lab-gate="true"] .bg-\[var\(--accent\)\].text-white {
+  color: #15171a !important;
+}
+
 /* Reading typography scales */
 html[data-reading-size="sm"] {
   --reading-scale: 0.94;

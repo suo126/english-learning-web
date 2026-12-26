@@ -54,6 +54,9 @@ async function main() {
 
   try {
     const labAuth = await import("../src/lib/lab/auth");
+    const labDate = await import("../src/lib/lab/date");
+    const inviteUrl = await import("../src/lib/lab/invite-url");
+    const rateLimit = await import("../src/lib/http/rate-limit");
     const fsrs = await import("../src/lib/lab/fsrs");
     const compoundos = await import("../src/lib/lab/compoundos");
     const labContent = await import("../src/lib/lab/content");
@@ -101,13 +104,63 @@ async function main() {
       })
     );
     assert.equal(disabledAuthRes.status, 503);
+    const disabledAuthJson = (await disabledAuthRes.json()) as {
+      error?: { message?: string };
+    };
+    assert.ok(
+      !disabledAuthJson.error?.message?.includes("COMPOUND_LAB_CODE"),
+      "Disabled 503 message should not expose internal env var name"
+    );
 
     for (const handler of [sessionRoute.GET, cardsRoute.GET, readingRoute.GET]) {
       const res = await handler(
         makeSameOriginRequest("http://localhost:3000/api/lab/cards")
       );
       assert.equal(res.status, 401);
+      const body = (await res.json()) as { error?: { message?: string } };
+      assert.ok(
+        !body.error?.message?.includes("COMPOUND_LAB_CODE"),
+        "Disabled 401 message should not expose internal env var name"
+      );
     }
+
+    // =========================================================================
+    // 1b. Invite URL extraction & stripping (#invite= preferred over ?invite=)
+    // =========================================================================
+    const hashOnly = inviteUrl.extractAndStripInviteFromUrl(
+      "?tab=deck",
+      "#invite=secret-hash"
+    );
+    assert.equal(hashOnly.found, true);
+    assert.equal(hashOnly.source, "hash");
+    assert.equal(hashOnly.code, "secret-hash");
+    assert.equal(hashOnly.cleanedSearch, "?tab=deck");
+    assert.equal(hashOnly.cleanedHash, "");
+
+    const bothPresent = inviteUrl.extractAndStripInviteFromUrl(
+      "?tab=bridge&invite=query-code",
+      "#foo=1&invite=hash-code&bar=2"
+    );
+    assert.equal(bothPresent.found, true);
+    assert.equal(bothPresent.source, "hash");
+    assert.equal(bothPresent.code, "hash-code");
+    assert.equal(bothPresent.cleanedSearch, "?tab=bridge");
+    assert.equal(bothPresent.cleanedHash, "#foo=1&bar=2");
+
+    const queryLegacy = inviteUrl.extractAndStripInviteFromUrl(
+      "?invite=legacy-code",
+      ""
+    );
+    assert.equal(queryLegacy.found, true);
+    assert.equal(queryLegacy.source, "query");
+    assert.equal(queryLegacy.code, "legacy-code");
+    assert.equal(queryLegacy.cleanedSearch, "");
+    assert.equal(queryLegacy.cleanedHash, "");
+
+    const noInvite = inviteUrl.extractAndStripInviteFromUrl("?tab=deck", "#sec");
+    assert.equal(noInvite.found, false);
+    assert.equal(noInvite.cleanedSearch, "?tab=deck");
+    assert.equal(noInvite.cleanedHash, "#sec");
 
     // =========================================================================
     // 2. Enabled auth gate: constant-time code check, domain-separated HMAC,
@@ -264,6 +317,83 @@ async function main() {
     assert.ok(/max-age=0/i.test(logoutRes.headers.get("set-cookie") ?? ""));
 
     // =========================================================================
+    // 2b. Rate-limiter bounded FIFO eviction & client IP extraction priority
+    // =========================================================================
+    labAuth.resetLabAuthLimiterForTests();
+    const burstNow = 1_800_000_000_000;
+    const totalBurstIps = labAuth.LAB_MAX_TRACKED_IPS + 50;
+    for (let i = 0; i < totalBurstIps; i += 1) {
+      labAuth.recordLabAuthFailure(`203.0.113.${i}`, burstNow);
+    }
+    assert.ok(
+      labAuth.getLabAuthLimiterSizeForTests() <= labAuth.LAB_MAX_TRACKED_IPS,
+      `Expected bounded bucket map <= ${labAuth.LAB_MAX_TRACKED_IPS}, got ${labAuth.getLabAuthLimiterSizeForTests()}`
+    );
+    // Oldest IP (ip 0) should have been evicted FIFO (full 5 attempts remaining)
+    const evictedCheck = labAuth.checkLabAuthAttemptAllowed("203.0.113.0", burstNow);
+    assert.equal(evictedCheck.allowed, true);
+    assert.equal(evictedCheck.remainingAttempts, 5);
+    // Newest IP should still have 1 recorded failure (4 attempts remaining)
+    const newestCheck = labAuth.checkLabAuthAttemptAllowed(
+      `203.0.113.${totalBurstIps - 1}`,
+      burstNow
+    );
+    assert.equal(newestCheck.allowed, true);
+    assert.equal(newestCheck.remainingAttempts, 4);
+    labAuth.resetLabAuthLimiterForTests();
+
+    // cf-connecting-ip strictly wins over x-real-ip and x-forwarded-for
+    const ipPriorityReq = new Request("http://localhost:3000/api/lab/auth", {
+      headers: {
+        "cf-connecting-ip": "198.51.100.77",
+        "x-real-ip": "192.0.2.1",
+        "x-forwarded-for": "192.0.2.2, 192.0.2.3",
+      },
+    });
+    assert.equal(rateLimit.extractClientIp(ipPriorityReq), "198.51.100.77");
+    const ipFallbackReq = new Request("http://localhost:3000/api/lab/auth", {
+      headers: {
+        "x-real-ip": "192.0.2.1",
+        "x-forwarded-for": "192.0.2.2, 192.0.2.3",
+      },
+    });
+    assert.equal(rateLimit.extractClientIp(ipFallbackReq), "192.0.2.1");
+
+    // =========================================================================
+    // 2c. Timezone & Date Key Helpers (Asia/Shanghai default + ?date= override)
+    // =========================================================================
+    // 2026-12-25T16:30:00Z is 2026-12-26 00:30 in Asia/Shanghai (UTC+8)
+    const midnightCst = new Date("2026-12-25T16:30:00.000Z");
+    assert.equal(
+      labDate.formatDateKeyInTimeZone(midnightCst, "UTC"),
+      "2026-12-25"
+    );
+    assert.equal(
+      labDate.formatDateKeyInTimeZone(midnightCst, labDate.DEFAULT_LAB_TIMEZONE),
+      "2026-12-26"
+    );
+    assert.equal(
+      labDate.isIsoOnDateKey(
+        "2026-12-25T16:30:00.000Z",
+        "2026-12-26",
+        labDate.DEFAULT_LAB_TIMEZONE
+      ),
+      true
+    );
+    assert.equal(
+      labDate.resolveLabDateKey("2026-12-20", midnightCst),
+      "2026-12-20"
+    );
+    assert.equal(
+      labDate.resolveLabDateKey("2026-02-31", midnightCst),
+      "2026-12-26"
+    );
+    assert.equal(
+      labDate.resolveLabDateKey("invalid", midnightCst),
+      "2026-12-26"
+    );
+
+    // =========================================================================
     // 3. FSRS-4.5-inspired Spaced Repetition Engine assertions
     // =========================================================================
     assert.equal(fsrs.computeRetrievability(10, 10), 0.9);
@@ -309,6 +439,32 @@ async function main() {
     assert.ok(afterLapse.difficulty > afterGood2.difficulty);
     assert.equal(fsrs.isLabCardDue(afterLapse, t2), true);
 
+    // P2(c): Non-finite reps/lapses guard & MAX_INTERVAL_DAYS clamp (never > 3650)
+    const nanGuarded = fsrs.computeNextFsrs(
+      { reps: Number.NaN, lapses: Number.POSITIVE_INFINITY, stability: 10 },
+      "good",
+      t0
+    );
+    assert.equal(Number.isFinite(nanGuarded.reps), true);
+    assert.equal(Number.isFinite(nanGuarded.lapses), true);
+    assert.equal(nanGuarded.reps, 1);
+    assert.equal(nanGuarded.lapses, 0);
+
+    const maxPreview = fsrs.previewFsrsIntervals(
+      {
+        state: "review",
+        reps: 20,
+        lapses: 0,
+        stability: 3650,
+        difficulty: 1.5,
+        lastReviewAt: "2016-12-26T00:00:00.000Z",
+      },
+      t0
+    );
+    assert.ok(maxPreview.hard.scheduledDays <= 3650);
+    assert.ok(maxPreview.good.scheduledDays <= 3650);
+    assert.ok(maxPreview.easy.scheduledDays <= 3650);
+
     // =========================================================================
     // 4. CompoundOS Export JSON, Prompt Builder, Cloze Eval & URL Guard
     // =========================================================================
@@ -327,23 +483,26 @@ async function main() {
         endMs: 100150,
         stability: 3.0,
         difficulty: 5.0,
+        scheduledDays: 3,
         reps: 1,
         lapses: 0,
         state: "review",
+        lastReviewAt: "2026-12-26T00:00:00.000Z",
         nextReviewAt: "2026-12-29T00:00:00.000Z",
         note: "be reunited with sb",
       },
     ];
 
     const exported = compoundos.buildCompoundOsImportPayload(sampleCards, {
-      deck: "CET-4 Lab",
+      deck: "CET-4 高频精选",
       exportedAt: "2026-12-26T12:00:00.000Z",
     });
     assert.equal(exported.schema, "compoundos.vocab.import.v1");
     assert.equal(exported.source, "cet4-studio-lab");
-    assert.equal(exported.deck, "CET-4 Lab");
+    assert.equal(exported.deck, "CET-4 高频精选");
     assert.equal(exported.cards.length, 1);
-    assert.equal(exported.cards[0].deck, "CET-4 Lab");
+    // P1 #6: explicit options.deck overrides item.deck
+    assert.equal(exported.cards[0].deck, "CET-4 高频精选");
     assert.equal(exported.cards[0].word, "reunited");
     assert.equal(exported.cards[0].phonetic, "/ˌriːjuːˈnaɪtɪd/");
     assert.equal(exported.cards[0].meaning, "v. 重聚；团圆");
@@ -352,8 +511,19 @@ async function main() {
       startMs: 88650,
       endMs: 100150,
     });
+    // P2(c): fsrs export includes lastReviewAt & scheduledDays
+    assert.equal(exported.cards[0].fsrs?.scheduledDays, 3);
+    assert.equal(exported.cards[0].fsrs?.lastReviewAt, "2026-12-26T00:00:00.000Z");
 
-    const compact = compoundos.buildCompoundOsCompactCards(sampleCards);
+    // When options.deck is omitted, item.deck is preserved
+    const exportedDefault = compoundos.buildCompoundOsImportPayload(sampleCards);
+    assert.equal(exportedDefault.cards[0].deck, "CET-4 Lab");
+
+    const compact = compoundos.buildCompoundOsCompactCards(
+      sampleCards,
+      "CET-4 高频精选"
+    );
+    assert.equal(compact[0].deck, "CET-4 高频精选");
     assert.deepEqual(Object.keys(compact[0]).sort(), [
       "deck",
       "example",
@@ -361,6 +531,8 @@ async function main() {
       "phonetic",
       "word",
     ]);
+    const compactFallback = compoundos.buildCompoundOsCompactCards(sampleCards);
+    assert.equal(compactFallback[0].deck, "CET-4 Lab");
 
     const mdTable = compoundos.buildCompoundOsMarkdownTable([
       ...sampleCards,
@@ -506,13 +678,44 @@ async function main() {
 
     const reading = await labContent.getLabReadingLongSentences({
       paperId: "cet4-2025-12-1",
+      dateKey: "2026-12-26",
       seed: 0,
       count: 5,
     });
+    assert.equal(reading.dateKey, "2026-12-26");
     assert.ok(reading.items.length >= 3);
     assert.ok(reading.items.some((s) => s.zh.trim().length > 0));
 
-    // Create -> List -> FSRS Rate -> Delete via /api/lab/cards
+    // P2(b): Invalid paperId & out-of-range endMs rejected with 400
+    const badPaperRes = await cardsRoute.POST(
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+        method: "POST",
+        cookie: cookieHeader,
+        body: {
+          expression: "testword",
+          sentenceEn: "A test sentence.",
+          paperId: "../etc/passwd",
+        },
+      })
+    );
+    assert.equal(badPaperRes.status, 400);
+
+    const badMsRes = await cardsRoute.POST(
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+        method: "POST",
+        cookie: cookieHeader,
+        body: {
+          expression: "testword",
+          sentenceEn: "A test sentence.",
+          paperId: "cet4-2025-12-1",
+          startMs: 0,
+          endMs: 99_999_999,
+        },
+      })
+    );
+    assert.equal(badMsRes.status, 400);
+
+    // Create -> Explicit empty-string upsert clear -> Patch validation & 409 conflict -> Rate -> Date list -> Delete
     const createRes = await cardsRoute.POST(
       makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
         method: "POST",
@@ -535,10 +738,77 @@ async function main() {
     );
     assert.equal(createRes.status, 201);
     const created = (await createRes.json()) as {
-      item: { id: number; expression: string; reps: number };
+      item: { id: number; expression: string; reps: number; note: string; meaning: string };
     };
     assert.ok(created.item.id > 0);
     assert.equal(created.item.reps, 0);
+    assert.equal(created.item.note, "test note");
+
+    // P2(b): Upsert with explicit note: "" clears note, while omitted meaning preserves meaning
+    const clearNoteRes = await cardsRoute.POST(
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+        method: "POST",
+        cookie: cookieHeader,
+        body: {
+          expression: warmup.items[0].targetWord,
+          sentenceEn: warmup.items[0].en,
+          paperId: warmup.items[0].paperId,
+          sentenceId: warmup.items[0].sentenceId,
+          note: "",
+        },
+      })
+    );
+    assert.equal(clearNoteRes.status, 201);
+    const clearedNote = (await clearNoteRes.json()) as {
+      item: { id: number; note: string; meaning: string };
+    };
+    assert.equal(clearedNote.item.id, created.item.id);
+    assert.equal(clearedNote.item.note, "");
+    assert.equal(clearedNote.item.meaning, created.item.meaning);
+
+    // P2(b): Empty PATCH (only id) rejected with 400
+    const emptyPatchRes = await cardsRoute.PATCH(
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+        method: "PATCH",
+        cookie: cookieHeader,
+        body: { id: created.item.id },
+      })
+    );
+    assert.equal(emptyPatchRes.status, 400);
+
+    // P2(b): PATCH renaming expression to collide with existing card in same sentence returns 409
+    const secondCardRes = await cardsRoute.POST(
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+        method: "POST",
+        cookie: cookieHeader,
+        body: {
+          expression: "altword",
+          meaning: "备选词",
+          sentenceEn: warmup.items[0].en,
+          paperId: warmup.items[0].paperId,
+          sentenceId: warmup.items[0].sentenceId,
+        },
+      })
+    );
+    assert.equal(secondCardRes.status, 201);
+    const secondCard = (await secondCardRes.json()) as { item: { id: number } };
+
+    const conflictPatchRes = await cardsRoute.PATCH(
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+        method: "PATCH",
+        cookie: cookieHeader,
+        body: { id: secondCard.item.id, expression: warmup.items[0].targetWord },
+      })
+    );
+    assert.equal(conflictPatchRes.status, 409);
+
+    // Clean up secondCard
+    await cardsRoute.DELETE(
+      makeSameOriginRequest(
+        `http://localhost:3000/api/lab/cards?id=${secondCard.item.id}`,
+        { method: "DELETE", cookie: cookieHeader }
+      )
+    );
 
     const rateRes = await cardsRoute.PATCH(
       makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
@@ -556,16 +826,18 @@ async function main() {
     assert.ok(rated.item.scheduledDays >= 2);
 
     const listRes = await cardsRoute.GET(
-      makeSameOriginRequest("http://localhost:3000/api/lab/cards", {
+      makeSameOriginRequest("http://localhost:3000/api/lab/cards?date=2099-01-01", {
         cookie: cookieHeader,
       })
     );
     assert.equal(listRes.status, 200);
     const listed = (await listRes.json()) as {
       items: Array<{ id: number }>;
-      summary: { total: number };
+      summary: { total: number; todayCount: number; dateKey: string };
     };
     assert.equal(listed.summary.total, 1);
+    assert.equal(listed.summary.dateKey, "2099-01-01");
+    assert.equal(listed.summary.todayCount, 0);
     assert.equal(listed.items[0].id, created.item.id);
 
     const delRes = await cardsRoute.DELETE(

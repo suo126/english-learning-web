@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   Copy,
@@ -22,6 +22,7 @@ import {
   normalizeCompoundOsUrl,
   type PromptTargetItem,
 } from "@/lib/lab/compoundos";
+import { getLocalTodayKey, isIsoOnDateKey } from "@/lib/lab/date";
 
 export interface BridgePoolItem extends PromptTargetItem {
   key: string;
@@ -99,37 +100,55 @@ export function CompoundOsBridge({
   const [urlInput, setUrlInput] = useState(compoundOsUrl);
   const [urlError, setUrlError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setUrlInput(compoundOsUrl);
   }, [compoundOsUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
+
+  const todayKey = getLocalTodayKey();
 
   const selectedPromptItems = useMemo(
     () => poolItems.filter((item) => selectedKeys.has(item.key)).slice(0, 5),
     [poolItems, selectedKeys]
   );
 
+  // Pin all currently selected candidates at the front so 16th+ selected cards are never hidden
+  const visiblePoolItems = useMemo(() => {
+    const selected = poolItems.filter((item) => selectedKeys.has(item.key));
+    const unselected = poolItems.filter((item) => !selectedKeys.has(item.key));
+    const maxVisible = Math.max(15, selected.length);
+    return [...selected, ...unselected].slice(0, maxVisible);
+  }, [poolItems, selectedKeys]);
+
   const interrogationPrompt = useMemo(
     () =>
       buildAntiFluencyPrompt(selectedPromptItems, {
+        date: todayKey,
         deck: deckName.trim() || "CET-4 Lab",
       }),
-    [selectedPromptItems, deckName]
+    [selectedPromptItems, todayKey, deckName]
   );
-
-  const todayPrefix = new Date().toISOString().slice(0, 10);
 
   const scopedExportCards = useMemo(() => {
     if (exportScope === "due") return cards.filter((c) => c.isDue);
     if (exportScope === "today") {
       return cards.filter(
         (c) =>
-          c.createdAt.slice(0, 10) === todayPrefix ||
-          c.updatedAt.slice(0, 10) === todayPrefix
+          isIsoOnDateKey(c.createdAt, todayKey) ||
+          isIsoOnDateKey(c.updatedAt, todayKey)
       );
     }
     return cards;
-  }, [cards, exportScope, todayPrefix]);
+  }, [cards, exportScope, todayKey]);
 
   const exportOutput = useMemo(() => {
     const effectiveDeck = deckName.trim() || "CET-4 Lab";
@@ -137,7 +156,11 @@ export function CompoundOsBridge({
       return buildCompoundOsMarkdownTable(scopedExportCards);
     }
     if (exportFormat === "markdown") {
-      return buildLabMarkdownExport(scopedExportCards, `${effectiveDeck} 语境卡导出`);
+      return buildLabMarkdownExport(
+        scopedExportCards,
+        `${effectiveDeck} 语境卡导出`,
+        todayKey
+      );
     }
     if (exportFormat === "compact_json") {
       return JSON.stringify(
@@ -151,11 +174,15 @@ export function CompoundOsBridge({
       null,
       2
     );
-  }, [scopedExportCards, exportFormat, deckName]);
+  }, [scopedExportCards, exportFormat, deckName, todayKey]);
 
   const markCopied = (key: string) => {
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
     setCopiedKey(key);
-    window.setTimeout(() => {
+    copiedTimerRef.current = window.setTimeout(() => {
+      copiedTimerRef.current = null;
       setCopiedKey((prev) => (prev === key ? null : prev));
     }, 2200);
   };
@@ -205,7 +232,7 @@ export function CompoundOsBridge({
   };
 
   const handleDownloadExport = () => {
-    const dateSlug = new Date().toISOString().slice(0, 10);
+    const dateSlug = getLocalTodayKey();
     if (exportFormat === "markdown" || exportFormat === "markdown_table") {
       downloadTextFile(
         `compoundos-cet4-lab-${dateSlug}.md`,
@@ -299,7 +326,7 @@ export function CompoundOsBridge({
             </p>
           ) : (
             <div className="flex flex-wrap gap-2">
-              {poolItems.slice(0, 15).map((item) => {
+              {visiblePoolItems.map((item) => {
                 const isSelected = selectedKeys.has(item.key);
                 return (
                   <button

@@ -13,24 +13,15 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
+import { consumeAndStripWindowInvite } from "@/lib/lab/invite-url";
+
 interface LabGateProps {
   enabled: boolean;
+  initialInvite?: { code: string | null; found: boolean } | null;
   onUnlocked: (expiresAt: string | null) => void;
 }
 
-function stripInviteQueryFromUrl() {
-  if (typeof window === "undefined") return;
-  const url = new URL(window.location.href);
-  if (!url.searchParams.has("invite")) return;
-  url.searchParams.delete("invite");
-  window.history.replaceState(
-    window.history.state,
-    "",
-    `${url.pathname}${url.search}${url.hash}`
-  );
-}
-
-export function LabGate({ enabled, onUnlocked }: LabGateProps) {
+export function LabGate({ enabled, initialInvite, onUnlocked }: LabGateProps) {
   const [code, setCode] = useState("");
   const [showCode, setShowCode] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -67,7 +58,7 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
       } | null;
 
       if (res.ok && data?.authenticated) {
-        stripInviteQueryFromUrl();
+        consumeAndStripWindowInvite();
         onUnlocked(data.expiresAt ?? null);
         return;
       }
@@ -78,7 +69,7 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
         setErrorMsg(
           data?.error?.message ||
             (res.status === 503
-              ? "实验区尚未启用（待配置环境变量 COMPOUND_LAB_CODE）"
+              ? "实验区尚未启用，请联系站长完成服务端配置"
               : res.status === 429
                 ? "尝试过于频繁，请稍后再试"
                 : "认证码不正确，请核对后重试")
@@ -99,26 +90,31 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
   useEffect(() => {
     if (inviteAttemptedRef.current) return;
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const inviteCode = params.get("invite");
-    if (inviteCode === null) return;
 
-    // Always strip ?invite= immediately so neither valid nor invalid codes linger in URL/history
-    stripInviteQueryFromUrl();
+    // Prefer invite already extracted & scrubbed by LabWorkspaceClient; fallback to window URL
+    const parsed =
+      initialInvite && initialInvite.found
+        ? initialInvite
+        : consumeAndStripWindowInvite();
+    if (!parsed.found) return;
+
     inviteAttemptedRef.current = true;
 
     if (!enabled) return;
-    if (!inviteCode.trim()) {
+    if (!parsed.code || !parsed.code.trim()) {
       setErrorMsg("邀请链接缺少有效认证码，请手动输入");
       return;
     }
 
-    void submitCode(inviteCode, true);
+    void submitCode(parsed.code, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled]);
+  }, [enabled, initialInvite]);
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-56px)] w-full max-w-md flex-col justify-center px-4 py-10">
+    <div
+      data-lab-gate="true"
+      className="mx-auto flex min-h-[calc(100dvh-56px)] w-full max-w-md flex-col justify-center px-4 py-10"
+    >
       <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-6 shadow-xs sm:p-8">
         <div className="mb-5 flex items-center gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -147,17 +143,10 @@ export function LabGate({ enabled, onUnlocked }: LabGateProps) {
               />
               <div className="min-w-0 space-y-1.5">
                 <p className="font-semibold">
-                  实验区尚未启用（待配置环境变量{" "}
-                  <code
-                    translate="no"
-                    className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-xs"
-                  >
-                    COMPOUND_LAB_CODE
-                  </code>
-                  ）
+                  实验区尚未启用，请联系站长完成服务端配置
                 </p>
                 <p className="text-xs leading-relaxed opacity-85">
-                  为保证安全，未配置认证码前门禁默认关闭且拒绝所有数据读取。请在部署环境 Secrets 中设置该变量后刷新本页。
+                  为保证安全，未完成服务端门禁配置前实验区默认关闭且拒绝所有数据读取。配置生效后刷新本页即可解锁。
                 </p>
               </div>
             </div>

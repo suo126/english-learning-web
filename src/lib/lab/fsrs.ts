@@ -187,8 +187,14 @@ function rawScheduleFor(
   retrievability: number;
 } {
   const prevState = normalizeState(current.state);
-  const prevReps = Math.max(0, current.reps ?? 0);
-  const prevLapses = Math.max(0, current.lapses ?? 0);
+  const prevReps =
+    typeof current.reps === "number" && Number.isFinite(current.reps)
+      ? Math.max(0, Math.floor(current.reps))
+      : 0;
+  const prevLapses =
+    typeof current.lapses === "number" && Number.isFinite(current.lapses)
+      ? Math.max(0, Math.floor(current.lapses))
+      : 0;
   const prevStability =
     typeof current.stability === "number" &&
     Number.isFinite(current.stability) &&
@@ -281,9 +287,17 @@ export function computeNextFsrs(
   const easyRaw = rawScheduleFor(current, "easy", now);
   const selected = rawScheduleFor(current, rating, now);
 
-  const hardDays = Math.max(1, hardRaw.scheduledDays);
-  const goodDays = Math.max(hardDays + 1, goodRaw.scheduledDays);
-  const easyDays = Math.max(goodDays + 1, easyRaw.scheduledDays);
+  const hardDays = clamp(hardRaw.scheduledDays, 1, MAX_INTERVAL_DAYS);
+  const goodDays = clamp(
+    Math.max(hardDays + 1, goodRaw.scheduledDays),
+    1,
+    MAX_INTERVAL_DAYS
+  );
+  const easyDays = clamp(
+    Math.max(goodDays + 1, easyRaw.scheduledDays),
+    1,
+    MAX_INTERVAL_DAYS
+  );
 
   let scheduledDays = selected.scheduledDays;
   if (rating === "again") {
