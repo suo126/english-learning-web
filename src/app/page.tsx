@@ -1,4 +1,5 @@
-import { Sparkles, Terminal } from "lucide-react";
+import Link from "next/link";
+import { FlaskConical, Sparkles, Terminal } from "lucide-react";
 import { HomeOverview } from "@/components/home/HomeOverview";
 import { PaperLibraryClient } from "@/components/home/PaperLibraryClient";
 import { listVisibleManifestEntries } from "@/lib/papers/manifest";
@@ -65,6 +66,20 @@ export default function HomePage() {
           </p>
         </details>
       )}
+
+      {/* Subtle footer with discreet /lab entry */}
+      <footer className="no-print mt-12 flex items-center justify-between gap-4 border-t border-[var(--paper-border)]/70 pt-4 text-[11px] text-[var(--ink-muted)]/60">
+        <span>CET-4 Studio · 四级真题刷题与精读工作台</span>
+        <Link
+          href="/lab"
+          aria-label="进入私人实验精学区"
+          title="Lab"
+          className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-[11px] text-[var(--ink-muted)]/45 hover:text-[var(--ink-muted)] focus-visible:text-[var(--ink)]"
+        >
+          <FlaskConical className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>Lab</span>
+        </Link>
+      </footer>
     </div>
   );
 }

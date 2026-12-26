@@ -2,6 +2,7 @@ export interface RateLimitConfig {
   maxRequests: number;
   windowMs: number;
   cleanupIntervalMs?: number;
+  maxTrackedIps?: number;
 }
 
 export type RateLimitResult =
@@ -24,9 +25,14 @@ function normalizeIp(value: string): string {
 
 /**
  * Extracts the client IP, prioritizing platform-enforced headers:
- * 1. `cf-connecting-ip` (Cloudflare Workers / Cloudflare edge; tamper-proof)
- * 2. `x-real-ip` (reverse proxy)
- * 3. last hop of `x-forwarded-for` (nearest trusted proxy)
+ * 1. `cf-connecting-ip` (Cloudflare Workers / Cloudflare edge; overwritten at edge)
+ * 2. `x-real-ip` (fallback only when `cf-connecting-ip` is absent)
+ * 3. last hop of `x-forwarded-for` (fallback only when both headers above are absent)
+ *
+ * Security note: in production on Cloudflare Workers, edge routing strips/overwrites
+ * `cf-connecting-ip`. Outside Cloudflare, upstream proxies must strip client-supplied
+ * forwarding headers, and sensitive endpoints (such as `/api/lab/auth`) should also be
+ * protected by Cloudflare WAF rate-limiting rules because Workers isolates are stateless.
  */
 export function extractClientIp(req: Request): string {
   const cfIp = req.headers.get("cf-connecting-ip")?.trim();
@@ -59,12 +65,13 @@ export function createRateLimiter(config: RateLimitConfig) {
     maxRequests,
     windowMs,
     cleanupIntervalMs = windowMs,
+    maxTrackedIps = 2000,
   } = config;
   const ipWindowMap = new Map<string, number[]>();
   let lastCleanupMs = 0;
 
-  function cleanupExpiredBuckets(nowMs: number): void {
-    if (nowMs - lastCleanupMs < cleanupIntervalMs) return;
+  function cleanupExpiredBuckets(nowMs: number, force = false): void {
+    if (!force && nowMs - lastCleanupMs < cleanupIntervalMs) return;
     lastCleanupMs = nowMs;
     const cutoff = nowMs - windowMs;
     for (const [ip, timestamps] of ipWindowMap.entries()) {
@@ -75,17 +82,23 @@ export function createRateLimiter(config: RateLimitConfig) {
         ipWindowMap.set(ip, recent);
       }
     }
+    while (ipWindowMap.size >= maxTrackedIps) {
+      const oldestKey = ipWindowMap.keys().next().value;
+      if (oldestKey === undefined) break;
+      ipWindowMap.delete(oldestKey);
+    }
   }
 
   return function checkRateLimit(ip: string): RateLimitResult {
     const nowMs = Date.now();
-    cleanupExpiredBuckets(nowMs);
+    cleanupExpiredBuckets(nowMs, ipWindowMap.size >= maxTrackedIps);
 
     const cutoff = nowMs - windowMs;
     const existing = ipWindowMap.get(ip) ?? [];
     const recent = existing.filter((ts) => ts > cutoff);
 
     if (recent.length >= maxRequests) {
+      ipWindowMap.delete(ip);
       ipWindowMap.set(ip, recent);
       const oldest = recent[0] ?? nowMs;
       const retryAfterSec = Math.max(
@@ -96,6 +109,7 @@ export function createRateLimiter(config: RateLimitConfig) {
     }
 
     recent.push(nowMs);
+    ipWindowMap.delete(ip);
     ipWindowMap.set(ip, recent);
     return { allowed: true };
   };

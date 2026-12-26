@@ -155,6 +155,38 @@ const INIT_STATEMENTS = [
     updated_at TEXT NOT NULL
   );`,
   `CREATE UNIQUE INDEX IF NOT EXISTS user_paper_state_user_paper_idx ON user_paper_state(user_id, paper_id);`,
+  `CREATE TABLE IF NOT EXISTS lab_context_cards (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_key TEXT NOT NULL DEFAULT 'lab_owner',
+    expression TEXT NOT NULL,
+    expression_key TEXT NOT NULL,
+    meaning TEXT NOT NULL DEFAULT '',
+    phonetic TEXT NOT NULL DEFAULT '',
+    sentence_en TEXT NOT NULL,
+    sentence_zh TEXT NOT NULL DEFAULT '',
+    source_kind TEXT NOT NULL DEFAULT 'listening',
+    paper_id TEXT NOT NULL,
+    paper_title TEXT NOT NULL DEFAULT '',
+    unit_id TEXT NOT NULL DEFAULT '',
+    sentence_id TEXT NOT NULL DEFAULT '',
+    start_ms INTEGER,
+    end_ms INTEGER,
+    deck TEXT NOT NULL DEFAULT 'CET-4 Lab',
+    note TEXT NOT NULL DEFAULT '',
+    stability REAL NOT NULL DEFAULT 0,
+    difficulty REAL NOT NULL DEFAULT 5.0,
+    elapsed_days REAL NOT NULL DEFAULT 0,
+    scheduled_days INTEGER NOT NULL DEFAULT 0,
+    reps INTEGER NOT NULL DEFAULT 0,
+    lapses INTEGER NOT NULL DEFAULT 0,
+    state TEXT NOT NULL DEFAULT 'new',
+    last_review_at TEXT,
+    next_review_at TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS lab_cards_owner_expr_sent_idx ON lab_context_cards(owner_key, expression_key, paper_id, sentence_id);`,
+  `CREATE INDEX IF NOT EXISTS lab_cards_owner_due_idx ON lab_context_cards(owner_key, next_review_at);`,
 ];
 
 async function getTableColumns(
