@@ -600,7 +600,7 @@ export function ReviewClient({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
             title="以 A4 清爽排版打印或另存为 PDF"
           >
             <Printer className="h-4 w-4" />
@@ -609,7 +609,7 @@ export function ReviewClient({
           <a
             href="/api/export/markdown"
             download
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--ink)] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--accent)]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--ink)] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--accent)] sm:min-h-0"
           >
             <Download className="h-4 w-4" />
             <span>一键导出 Markdown (.md)</span>
@@ -629,7 +629,7 @@ export function ReviewClient({
             role="tab"
             aria-selected={tab === "wrong"}
             onClick={() => handleTabChange("wrong")}
-            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:gap-1.5 sm:px-4 ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:min-h-0 sm:gap-1.5 sm:px-4 ${
               tab === "wrong"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -643,7 +643,7 @@ export function ReviewClient({
             role="tab"
             aria-selected={tab === "vocab"}
             onClick={() => handleTabChange("vocab")}
-            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:gap-1.5 sm:px-4 ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:min-h-0 sm:gap-1.5 sm:px-4 ${
               tab === "vocab"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -657,7 +657,7 @@ export function ReviewClient({
             role="tab"
             aria-selected={tab === "stats"}
             onClick={() => handleTabChange("stats")}
-            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:gap-1.5 sm:px-4 ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition sm:min-h-0 sm:gap-1.5 sm:px-4 ${
               tab === "stats"
                 ? "bg-[var(--accent)] text-white"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -687,7 +687,7 @@ export function ReviewClient({
                   setWrongFilter(f.id);
                   setWrongVisibleLimit(20);
                 }}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                   wrongFilter === f.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
@@ -700,7 +700,7 @@ export function ReviewClient({
               <button
                 type="button"
                 onClick={() => setWrongSrsOpen(true)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1 font-semibold text-white shadow-xs transition hover:brightness-95"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1 font-semibold text-white shadow-xs transition hover:brightness-95 sm:min-h-0"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>
@@ -736,7 +736,7 @@ export function ReviewClient({
                   type="button"
                   disabled={cleaningUnanswered}
                   onClick={() => setConfirmCleanupOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-medium text-amber-900 transition hover:bg-amber-100 disabled:opacity-50"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 font-medium text-amber-900 transition hover:bg-amber-100 disabled:opacity-50 sm:min-h-0 sm:px-2.5"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>清理历史「未答」({legacyUnansweredCount})</span>
@@ -752,7 +752,7 @@ export function ReviewClient({
                 setMaskMeanings((v) => !v);
                 setRevealedVocabIds({});
               }}
-              className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1 font-medium transition ${
+              className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 ${
                 maskMeanings
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
@@ -787,7 +787,7 @@ export function ReviewClient({
                   setVocabFilter(f.id);
                   setVocabVisibleLimit(20);
                 }}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                   vocabFilter === f.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)]"
@@ -796,7 +796,7 @@ export function ReviewClient({
                 {f.label}
               </button>
             ))}
-            <label className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-[var(--ink-muted)]">
+            <label className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-1 text-[var(--ink-muted)] sm:min-h-0 sm:px-2.5">
               <ArrowUpDown className="h-3.5 w-3.5" />
               <span className="sr-only">排序方式</span>
               <select
@@ -808,7 +808,7 @@ export function ReviewClient({
                   }
                 }}
                 aria-label="生词排序方式"
-                className="bg-transparent text-xs font-medium text-[var(--ink)] focus:outline-none"
+                className="bg-transparent text-base font-medium text-[var(--ink)] focus:outline-none sm:text-xs"
               >
                 <option value="recent">最近收藏</option>
                 <option value="due">待复习优先</option>
@@ -848,7 +848,7 @@ export function ReviewClient({
                     setWrongVisibleLimit(20);
                   }}
                   aria-label="按试卷筛选错题"
-                  className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:max-w-xs"
+                  className="min-h-[44px] rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:min-h-0 sm:max-w-xs sm:text-xs"
                 >
                   <option value="all">全部试卷（{paperOptions.length} 套）</option>
                   {paperOptions.map((p) => (
@@ -867,14 +867,14 @@ export function ReviewClient({
                     setWrongSearch(e.target.value);
                     setWrongVisibleLimit(20);
                   }}
-                  placeholder="搜索题干、笔记、题号或试卷名..."
-                  className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-1.5 pl-8 pr-8 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+                  placeholder="搜索题干、笔记、题号或试卷名…"
+                  className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-1.5 pl-8 pr-10 text-base text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:min-h-0 sm:pr-8 sm:text-xs"
                 />
                 {wrongSearch && (
                   <button
                     type="button"
                     onClick={() => setWrongSearch("")}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    className="absolute right-0.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] sm:right-2 sm:h-6 sm:w-6"
                     aria-label="清空错题搜索"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -900,7 +900,7 @@ export function ReviewClient({
                   setWrongErrorTagFilter("all");
                   setWrongVisibleLimit(20);
                 }}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center rounded-full border px-3 py-1 text-[11px] font-medium transition sm:min-h-0 sm:px-2.5 sm:py-0.5 ${
                   wrongErrorTagFilter === "all"
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)]"
@@ -919,7 +919,7 @@ export function ReviewClient({
                       setWrongErrorTagFilter(active ? "all" : tag);
                       setWrongVisibleLimit(20);
                     }}
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                    className={`inline-flex min-h-[40px] items-center rounded-full border px-3 py-1 text-[11px] font-medium transition sm:min-h-0 sm:px-2.5 sm:py-0.5 ${
                       active
                         ? "border-rose-300 bg-amber-100 text-rose-700"
                         : count > 0
@@ -1105,7 +1105,7 @@ export function ReviewClient({
                           void handleSaveWrongNote(item.id);
                         }
                       }}
-                      placeholder="记录错因笔记（按回车保存，如：生词障碍 / 同义替换没听出 / 偷换概念）..."
+                      placeholder="记录错因笔记（按回车保存，如：生词障碍 / 同义替换没听出 / 偷换概念）…"
                       className="flex-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
                     />
                     <button
@@ -1177,7 +1177,7 @@ export function ReviewClient({
                 <button
                   type="button"
                   onClick={() => setStudyMode("flashcard")}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 sm:min-h-0"
                 >
                   <Layers className="h-3.5 w-3.5" />
                   <span>
@@ -1188,7 +1188,7 @@ export function ReviewClient({
                 <button
                   type="button"
                   onClick={() => setStudyMode("dictation")}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 sm:min-h-0"
                 >
                   <Keyboard className="h-3.5 w-3.5" />
                   <span>听写拼写自测</span>
@@ -1205,14 +1205,14 @@ export function ReviewClient({
                     setVocabSearch(e.target.value);
                     setVocabVisibleLimit(20);
                   }}
-                  placeholder="搜索生词、释义或例句..."
-                  className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] py-2 pl-8 pr-8 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                  placeholder="搜索生词、释义或例句…"
+                  className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] py-2 pl-8 pr-10 text-base text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none sm:min-h-0 sm:pr-8 sm:text-xs"
                 />
                 {vocabSearch && (
                   <button
                     type="button"
                     onClick={() => setVocabSearch("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    className="absolute right-0.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] sm:right-2.5 sm:h-6 sm:w-6"
                     aria-label="清空生词搜索"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -1223,7 +1223,7 @@ export function ReviewClient({
             <button
               type="button"
               onClick={() => setShowAddVocabForm((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:min-h-0 ${
                 showAddVocabForm
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"

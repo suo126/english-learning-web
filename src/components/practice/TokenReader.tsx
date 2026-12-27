@@ -848,7 +848,7 @@ export function TokenReader({
                 type="button"
                 disabled={isStrictBlindExam}
                 onClick={() => setInteractionTool("lookup")}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-md px-2.5 py-1 font-medium transition sm:min-h-0 sm:px-2 ${
                   isStrictBlindExam
                     ? "cursor-not-allowed text-[var(--ink-muted)]/55"
                     : effectiveTool === "lookup"
@@ -867,7 +867,7 @@ export function TokenReader({
               <button
                 type="button"
                 onClick={() => setInteractionTool("highlight")}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-md px-2.5 py-1 font-medium transition sm:min-h-0 sm:px-2 ${
                   effectiveTool === "highlight"
                     ? "bg-amber-400/90 text-amber-950 font-semibold"
                     : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -883,7 +883,7 @@ export function TokenReader({
               <button
                 type="button"
                 onClick={() => onClearReadingHighlights(unit.id)}
-                className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-100 sm:min-h-0 sm:px-2"
                 title="清除本篇所有荧光笔划痕"
               >
                 <Eraser className="h-3 w-3" />
@@ -895,7 +895,7 @@ export function TokenReader({
               <button
                 type="button"
                 onClick={() => setShowBackbone((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-xs font-medium transition sm:min-h-0 sm:px-2.5 ${
                   showBackbone
                     ? "border-emerald-500 bg-emerald-50 text-emerald-800"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -912,7 +912,7 @@ export function TokenReader({
                 <button
                   type="button"
                   onClick={() => setShowCoreVocab((v) => !v)}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                  className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-xs font-medium transition sm:min-h-0 sm:px-2.5 ${
                     showCoreVocab
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -926,7 +926,7 @@ export function TokenReader({
                   <button
                     type="button"
                     onClick={() => setShowVocabMarks((v) => !v)}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                    className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition sm:min-h-0 sm:px-2 ${
                       showVocabMarks
                         ? "border-amber-300 bg-amber-50 text-amber-900"
                         : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -943,7 +943,7 @@ export function TokenReader({
               <button
                 type="button"
                 onClick={() => setShowAllZh((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-xs font-medium transition sm:min-h-0 sm:px-2.5 ${
                   showAllZh
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -1588,7 +1588,7 @@ export function TokenReader({
                                   ? "取消标记（快捷键 F）"
                                   : "标记本题待回看（快捷键 F）"
                               }
-                              className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition ${
+                              className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition sm:h-6 sm:w-6 ${
                                 isFlagged
                                   ? "border-amber-400 bg-amber-100 text-amber-700"
                                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-700"
@@ -1612,7 +1612,7 @@ export function TokenReader({
                                   [q.id]: !prev[q.id],
                                 }));
                               }}
-                              className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium transition ${
+                              className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-md border px-2 py-0.5 text-[11px] font-medium transition sm:min-h-0 sm:min-w-0 sm:px-1.5 ${
                                 isStemZhOpen || (showAllZh && Boolean(stemZh))
                                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -1639,7 +1639,7 @@ export function TokenReader({
                                     onFocusQuestion(q.id);
                                     locateEvidence(evIds);
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                                  className="inline-flex min-h-[40px] items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 sm:min-h-0 sm:px-2"
                                   title="在左侧原文高亮定位句"
                                 >
                                   <Crosshair className="h-3 w-3" />
@@ -1655,7 +1655,7 @@ export function TokenReader({
                                     );
                                     setPinnedExpanded(false);
                                   }}
-                                  className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-medium lg:hidden ${
+                                  className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-medium lg:hidden ${
                                     pinnedSentenceId === evIds[0]
                                       ? "border-amber-400 bg-amber-300 text-amber-950"
                                       : "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100"
@@ -1691,7 +1691,7 @@ export function TokenReader({
                               return next;
                             });
                           }}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                          className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-[11px] font-medium transition sm:min-h-0 sm:px-2 ${
                             isHintOpen
                               ? "border-amber-300 bg-amber-50 text-amber-900"
                               : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-900"
@@ -2170,7 +2170,7 @@ export function TokenReader({
                               setQuickPickQuestionId(null);
                             }
                           }}
-                          className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                          className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-0 sm:px-3 ${
                             selected
                               ? "bg-[var(--accent)] text-white shadow-xs hover:brightness-95"
                               : "border border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -2264,7 +2264,7 @@ export function TokenReader({
                                 });
                                 onFocusQuestion(q.id);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 sm:min-h-0 sm:px-3"
                             >
                               <BookOpenCheck className="h-3.5 w-3.5" />
                               <span>查看解析</span>

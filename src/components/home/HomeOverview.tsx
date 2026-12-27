@@ -261,7 +261,7 @@ export function HomeOverview({
               <button
                 type="button"
                 onClick={handleOpenEditDate}
-                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] transition hover:bg-white/80 hover:text-[var(--ink)]"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:bg-white/80 hover:text-[var(--ink)] sm:min-h-0 sm:px-1.5 sm:py-0.5"
                 title="自定义目标考试日期"
               >
                 <Pencil className="h-3 w-3" />
@@ -274,7 +274,7 @@ export function HomeOverview({
                   setEditingDate(false);
                   setDateError(null);
                 }}
-                className="rounded-md p-0.5 text-[var(--ink-muted)] hover:bg-white/80 hover:text-[var(--ink)]"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-md p-1 text-[var(--ink-muted)] hover:bg-white/80 hover:text-[var(--ink)] sm:min-h-0 sm:min-w-0 sm:p-0.5"
                 aria-label="取消编辑日期"
               >
                 <X className="h-3.5 w-3.5" />
@@ -314,14 +314,14 @@ export function HomeOverview({
                   type="date"
                   value={draftDate}
                   onChange={(e) => setDraftDate(e.target.value)}
-                  className="min-w-0 flex-1 rounded-lg border border-[var(--paper-border)] bg-white px-2 py-1 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1 text-base text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none sm:min-h-0 sm:px-2 sm:text-xs"
                   aria-label="选择目标考试日期"
                 />
                 <button
                   type="button"
                   disabled={savingDate || !draftDate}
                   onClick={() => handleSaveExamDate(draftDate)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1 text-xs font-semibold text-white transition hover:brightness-95 disabled:opacity-50"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-white transition hover:brightness-95 disabled:opacity-50 sm:min-h-0 sm:px-2.5"
                 >
                   <Check className="h-3 w-3" />
                   <span>{savingDate ? "保存中" : "保存"}</span>
@@ -331,7 +331,7 @@ export function HomeOverview({
                     type="button"
                     disabled={savingDate}
                     onClick={() => handleSaveExamDate(null)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2 py-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] sm:min-h-0 sm:px-2"
                     title="恢复默认下场官方考期"
                   >
                     <RotateCcw className="h-3 w-3" />
@@ -456,7 +456,7 @@ export function HomeOverview({
 
           <Link
             href="/review?tab=vocab&autostart=flashcard"
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium transition ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
               dueVocab > 0
                 ? "border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)] hover:border-[var(--accent)]"
                 : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -482,7 +482,7 @@ export function HomeOverview({
                 ? "/review?tab=wrong&filter=unresolved&autostart=wrong-srs"
                 : "/review?tab=wrong&filter=unresolved"
             }
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium transition ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
               dueWrong > 0
                 ? "border-[var(--wrong)]/30 bg-[var(--wrong-soft)] text-[var(--wrong)] hover:border-[var(--wrong)]"
                 : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -504,7 +504,7 @@ export function HomeOverview({
 
           <Link
             href={weakestDrillHref}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-white px-2.5 py-1 font-medium text-[var(--ink)] transition hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-white px-3 py-1 font-medium text-[var(--ink)] transition hover:border-[var(--accent)]/50 hover:text-[var(--accent)] sm:min-h-0 sm:px-2.5"
           >
             <span>{weakestDrillLabel}</span>
             <ArrowRight className="h-3 w-3" />
@@ -514,7 +514,7 @@ export function HomeOverview({
         {continueItem && (
           <Link
             href={`/practice/${encodeURIComponent(continueItem.paperId)}`}
-            className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
+            className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent)] sm:min-h-0 sm:px-3"
           >
             <span className="truncate">
               继续上次：{paperTitles[continueItem.paperId] ?? continueItem.paperId}

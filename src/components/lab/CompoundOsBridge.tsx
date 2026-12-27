@@ -330,7 +330,7 @@ export function CompoundOsBridge({
           <div className="min-w-0">
             <p className="font-semibold text-[var(--ink)]">回写 CompoundOS 复利台</p>
             <p className="mt-0.5 text-[11px] leading-snug text-[var(--ink-muted)]">
-              粘贴结账 JSON 或导出词库表入库
+              粘贴结账 JSON，或在「英语 → CET-4 Lab」导入词卡
             </p>
           </div>
         </li>
@@ -491,20 +491,22 @@ export function CompoundOsBridge({
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <h2 className="text-balance text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
-              导出 CompoundOS 词库
+              导出 CompoundOS 词库 JSON
             </h2>
             <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
               JSON / Markdown
             </span>
           </div>
           <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)]">
-            直接匹配 CompoundOS{" "}
+            在 CompoundOS <strong className="font-semibold text-[var(--ink)]">英语 → CET-4 Lab →「导入实验区 JSON / MD 词卡」</strong>里粘贴即可（按{" "}
             <code translate="no" className="rounded bg-[var(--paper-subtle)] px-1 py-0.5 font-mono text-[11px] text-[var(--ink)]">
-              vocab/import
+              cards[].word / meaning / example / phonetic
             </code>{" "}
-            契约（<code translate="no">deck</code>、<code translate="no">word</code>、
-            <code translate="no">meaning</code>、<code translate="no">example</code>
-            ），完整包附音频时间戳与 FSRS 状态。
+            读取并落库至{" "}
+            <code translate="no" className="rounded bg-[var(--paper-subtle)] px-1 py-0.5 font-mono text-[11px] text-[var(--ink)]">
+              /api/vocab/cards
+            </code>
+            ，完整包附音频时间戳与 FSRS 状态）。
           </p>
         </div>
 
@@ -551,7 +553,7 @@ export function CompoundOsBridge({
               }
               className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-xs"
             >
-              <option value="compoundos_json">CompoundOS vocab/import JSON（完整包）</option>
+              <option value="compoundos_json">CompoundOS 实验区词卡 JSON（完整包）</option>
               <option value="compact_json">精简卡片数组 JSON（核心字段）</option>
               <option value="markdown_table">CompoundOS 词表 Markdown 表格</option>
               <option value="markdown">Markdown 复盘稿 (.md)</option>
@@ -563,7 +565,7 @@ export function CompoundOsBridge({
               htmlFor="lab-export-deck"
               className="block text-xs font-semibold text-[var(--ink)]"
             >
-              目标 Deck 名称
+              导出 Deck 备注
             </label>
             <input
               id="lab-export-deck"
@@ -571,8 +573,15 @@ export function CompoundOsBridge({
               value={deckName}
               onChange={(e) => setDeckName(e.target.value)}
               autoComplete="off"
+              aria-describedby="lab-export-deck-hint"
               className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-xs"
             />
+            <p
+              id="lab-export-deck-hint"
+              className="text-[11px] leading-snug text-[var(--ink-muted)]"
+            >
+              仅作备注；CompoundOS 导入时按所选词库（如 <code translate="no" className="font-mono">cet4</code>）落库。
+            </p>
           </div>
         </div>
 

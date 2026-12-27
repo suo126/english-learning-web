@@ -167,6 +167,67 @@ async function main() {
     assert.equal(noInvite.cleanedSearch, "?tab=deck");
     assert.equal(noInvite.cleanedHash, "#sec");
 
+    // 1c. consumeAndStripWindowInvite(): initial direct load with #invite= AND same-document hashchange
+    const prevWindowDescriptor = Object.getOwnPropertyDescriptor(
+      globalThis,
+      "window"
+    );
+    const replacedUrls: string[] = [];
+    const mockLocation = {
+      pathname: "/lab",
+      search: "?tab=bridge",
+      hash: "#invite=first-load-token",
+    };
+    const mockWindow = {
+      location: mockLocation,
+      history: {
+        state: { idx: 0 },
+        replaceState(_state: unknown, _title: string, nextUrl?: string | URL | null) {
+          const urlStr = String(nextUrl ?? "");
+          replacedUrls.push(urlStr);
+          const parsedUrl = new URL(urlStr, "http://localhost:3000");
+          mockLocation.pathname = parsedUrl.pathname;
+          mockLocation.search = parsedUrl.search;
+          mockLocation.hash = parsedUrl.hash;
+        },
+      },
+    };
+    Object.defineProperty(globalThis, "window", {
+      value: mockWindow,
+      configurable: true,
+      writable: true,
+    });
+    try {
+      // Path A: fresh tab directly loading /lab?tab=bridge#invite=first-load-token
+      const initialConsumed = inviteUrl.consumeAndStripWindowInvite();
+      assert.equal(initialConsumed.found, true);
+      assert.equal(initialConsumed.source, "hash");
+      assert.equal(initialConsumed.code, "first-load-token");
+      assert.equal(replacedUrls[0], "/lab?tab=bridge");
+      assert.equal(mockLocation.hash, "");
+      assert.ok(!mockLocation.search.includes("invite"));
+
+      // Re-running after strip is a no-op
+      const afterStrip = inviteUrl.consumeAndStripWindowInvite();
+      assert.equal(afterStrip.found, false);
+      assert.equal(replacedUrls.length, 1);
+
+      // Path B: same-document hashchange arriving on already-open /lab
+      mockLocation.hash = "#invite=hashchange-token";
+      const hashChangeConsumed = inviteUrl.consumeAndStripWindowInvite();
+      assert.equal(hashChangeConsumed.found, true);
+      assert.equal(hashChangeConsumed.source, "hash");
+      assert.equal(hashChangeConsumed.code, "hashchange-token");
+      assert.equal(replacedUrls[1], "/lab?tab=bridge");
+      assert.equal(mockLocation.hash, "");
+    } finally {
+      if (prevWindowDescriptor) {
+        Object.defineProperty(globalThis, "window", prevWindowDescriptor);
+      } else {
+        delete (globalThis as { window?: unknown }).window;
+      }
+    }
+
     // =========================================================================
     // 2. Enabled auth gate: constant-time code check, domain-separated HMAC,
     //    tampering rejection, rotation invalidation, rate limiting, logout

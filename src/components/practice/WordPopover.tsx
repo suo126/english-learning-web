@@ -287,7 +287,7 @@ export function WordPopover({
         {loading && (
           <div className="flex items-center gap-2 py-4 text-[var(--ink-muted)]">
             <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-            <span>正在查词（首次查询将自动缓存在本地）...</span>
+            <span>正在查词（首次查询将自动缓存在本地）…</span>
           </div>
         )}
 
@@ -315,7 +315,7 @@ export function WordPopover({
               type="text"
               value={customMeaning}
               onChange={(e) => setCustomMeaning(e.target.value)}
-              placeholder="输入中文释义..."
+              placeholder="输入中文释义…"
               className="min-h-[40px] w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
@@ -330,7 +330,7 @@ export function WordPopover({
               type="text"
               value={customMeaning}
               onChange={(e) => setCustomMeaning(e.target.value)}
-              placeholder="输入中文释义..."
+              placeholder="输入中文释义…"
               className="min-h-[40px] w-full rounded-lg border border-[var(--paper-border)] px-2.5 py-1.5 text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
@@ -400,7 +400,7 @@ export function WordPopover({
           ) : saving ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>保存中...</span>
+              <span>保存中…</span>
             </>
           ) : loading ? (
             <>

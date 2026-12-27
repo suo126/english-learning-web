@@ -284,6 +284,10 @@ button,
 
 /* Intentional reduced-motion behavior: remove movement/loops while keeping subtle state clarity */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   html,
   body {
     transition: none;
@@ -303,6 +307,8 @@ button,
 
   .animate-spin,
   .animate-pulse,
+  .animate-bounce,
+  .animate-ping,
   .lab-eq-bar {
     animation: none !important;
   }

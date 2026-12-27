@@ -335,7 +335,7 @@ export function DrillClient({ papers }: DrillClientProps) {
                 setSelectedExamType(lvl.id);
                 setSelectedYear("all");
               }}
-              className={`rounded-lg border px-3 py-1 font-semibold transition ${
+              className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3 py-1 font-semibold transition sm:min-h-0 ${
                 selectedExamType === lvl.id
                   ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -458,7 +458,7 @@ export function DrillClient({ papers }: DrillClientProps) {
             type="button"
             disabled={plannedQueue.length === 0}
             onClick={() => launchDrillQueue(plannedQueue, 0)}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:min-h-0"
           >
             <Play className="h-3.5 w-3.5 fill-current" />
             <span>
@@ -472,14 +472,14 @@ export function DrillClient({ papers }: DrillClientProps) {
         {/* Filter Controls */}
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs">
           {/* Batch Size */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-medium text-[var(--ink-muted)]">连刷篇数：</span>
             {BATCH_SIZES.map((sz) => (
               <button
                 key={sz}
                 type="button"
                 onClick={() => setBatchSize(sz)}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                   batchSize === sz
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -491,7 +491,7 @@ export function DrillClient({ papers }: DrillClientProps) {
           </div>
 
           {/* Mode */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-medium text-[var(--ink-muted)]">模式：</span>
             {(
               [
@@ -504,7 +504,7 @@ export function DrillClient({ papers }: DrillClientProps) {
                 key={m.id}
                 type="button"
                 onClick={() => setPracticeMode(m.id)}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
                   practiceMode === m.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -516,7 +516,7 @@ export function DrillClient({ papers }: DrillClientProps) {
           </div>
 
           {/* Status Filter */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-medium text-[var(--ink-muted)]">排序/筛选：</span>
             {(
               [
@@ -529,7 +529,7 @@ export function DrillClient({ papers }: DrillClientProps) {
                 key={s.id}
                 type="button"
                 onClick={() => setStatusFilter(s.id)}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
                   statusFilter === s.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -546,7 +546,7 @@ export function DrillClient({ papers }: DrillClientProps) {
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
-              className="rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[40px] rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none sm:min-h-0 sm:px-2.5 sm:text-xs"
               aria-label="按年份筛选专项题"
             >
               <option value="all">全部年份</option>
@@ -560,12 +560,12 @@ export function DrillClient({ papers }: DrillClientProps) {
 
           {/* Listening Audio Filter */}
           {activeTopicMeta.part === "listening" && (
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--ink)]">
+            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 font-medium text-[var(--ink)] sm:min-h-0 sm:gap-1.5">
               <input
                 type="checkbox"
                 checked={onlyWithAudio}
                 onChange={(e) => setOnlyWithAudio(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[var(--accent)]"
+                className="h-4 w-4 accent-[var(--accent)] sm:h-3.5 sm:w-3.5"
               />
               <span>仅看有原声音频</span>
             </label>

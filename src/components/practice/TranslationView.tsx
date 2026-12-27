@@ -167,7 +167,7 @@ export function TranslationView({
               value={value}
               onChange={(e) => onChange(e.target.value)}
               rows={10}
-              placeholder="Translate the Chinese paragraph above into English..."
+              placeholder="Translate the Chinese paragraph above into English…"
               className="font-reading w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-relaxed text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
             />
           </div>

@@ -3005,7 +3005,7 @@ export function PracticeWorkspace({
         <div>
           <Link
             href="/"
-            className="mb-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--accent)]"
+            className="mb-1.5 -ml-1.5 inline-flex min-h-[40px] items-center gap-1 rounded-lg px-1.5 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--accent)] sm:ml-0 sm:min-h-0 sm:px-0"
           >
             <ArrowLeft className="h-3 w-3" />
             <span>返回卷库</span>
@@ -3048,7 +3048,7 @@ export function PracticeWorkspace({
               <button
                 type="button"
                 onClick={() => setTimerPaused((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-[11px] font-semibold transition sm:min-h-0 sm:px-2 ${
                   timerPaused
                     ? "border-amber-300 bg-amber-50 text-amber-800"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3077,7 +3077,7 @@ export function PracticeWorkspace({
                 }}
                 aria-haspopup="dialog"
                 aria-expanded={timerSettingsOpen}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-[11px] font-semibold transition sm:min-h-0 sm:px-2 ${
                   timerSettingsOpen
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3146,7 +3146,7 @@ export function PracticeWorkspace({
               <button
                 type="button"
                 onClick={() => handleModeChange("study")}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-1 text-[11px] font-semibold text-[var(--ink-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 sm:min-h-0 sm:px-2"
                 title="退出全真模考，作答与计时会保留"
               >
                 退出考试
@@ -3172,7 +3172,7 @@ export function PracticeWorkspace({
               }}
               aria-haspopup="listbox"
               aria-expanded={modeMenuOpen}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold shadow-xs transition ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold shadow-xs transition sm:min-h-0 ${
                 studyMode === "wrong"
                   ? "border-rose-300 bg-rose-50 text-rose-700"
                   : studyMode === "exam"
@@ -3291,8 +3291,9 @@ export function PracticeWorkspace({
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--accent)]/50 hover:text-[var(--ink)]"
+            className="no-print inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--accent)]/50 hover:text-[var(--ink)] sm:min-h-0 sm:min-w-0"
             title="以 A4 清爽排版打印本篇或另存为 PDF"
+            aria-label="打印或存为 PDF"
           >
             <Printer className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">打印/PDF</span>
@@ -3301,7 +3302,7 @@ export function PracticeWorkspace({
           <button
             type="button"
             onClick={handleReset}
-            className="no-print inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            className="no-print inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] sm:min-h-0"
             title="清空本次草稿重做"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -3316,7 +3317,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("reading")}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "reading"
                   ? "bg-[var(--ink)] text-white"
                   : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3330,7 +3331,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("listening")}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "listening"
                   ? "bg-[var(--ink)] text-white"
                   : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3344,7 +3345,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("writing")}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "writing"
                   ? "bg-[var(--ink)] text-white"
                   : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3358,7 +3359,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("translation")}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "translation"
                   ? "bg-[var(--ink)] text-white"
                   : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3382,7 +3383,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={handleReadListeningTranscript}
-              className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
             >
               查看听力原文
             </button>
@@ -3395,7 +3396,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={handleReadListeningTranscript}
-              className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
             >
               查看听力原文
             </button>
@@ -3635,7 +3636,7 @@ export function PracticeWorkspace({
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("reading", u.id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition sm:min-h-0 ${
                   active
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3670,7 +3671,7 @@ export function PracticeWorkspace({
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("listening", u.id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition sm:min-h-0 ${
                   isCurrentlyPlayingUnit
                     ? active
                       ? "border-amber-500 bg-amber-100 text-amber-950 font-semibold ring-2 ring-amber-400/50"
