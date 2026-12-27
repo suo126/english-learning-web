@@ -211,7 +211,7 @@ export function WritingView({
               value={value}
               onChange={(e) => onChange(e.target.value)}
               rows={13}
-              placeholder="Write your CET-4 essay here..."
+              placeholder="Write your CET-4 essay here…"
               className="font-reading w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-[15px] leading-relaxed text-[var(--ink)] focus:border-[var(--accent)] focus:bg-white focus:outline-none"
             />
             <p className="mt-1.5 text-right text-[10px] text-[var(--ink-muted)]">

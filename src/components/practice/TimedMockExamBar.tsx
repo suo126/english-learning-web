@@ -218,7 +218,7 @@ export function TimedMockExamBar({
             <button
               type="button"
               onClick={() => onAdvanceStage(stageIndex + 1)}
-              className="inline-flex items-center gap-1 rounded-lg bg-[var(--ink)] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[var(--ink)] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[var(--accent)] sm:min-h-0"
             >
               <span>进入下一阶段</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -227,7 +227,7 @@ export function TimedMockExamBar({
             <button
               type="button"
               onClick={onFinishAllStages}
-              className="inline-flex items-center gap-1 rounded-lg bg-[var(--correct)] px-3 py-1 text-xs font-semibold text-white transition hover:brightness-95"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[var(--correct)] px-3 py-1 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0"
             >
               <Flag className="h-3.5 w-3.5" />
               <span>完成模考交卷</span>
@@ -237,7 +237,7 @@ export function TimedMockExamBar({
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex items-center justify-center rounded-lg border border-[var(--paper-border)] bg-white p-1 text-[var(--ink-muted)] hover:text-[var(--wrong)]"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[var(--paper-border)] bg-white p-1 text-[var(--ink-muted)] hover:text-[var(--wrong)] sm:min-h-0 sm:min-w-0"
             title="退出分阶段限制（保留当前作答）"
             aria-label="退出分阶段模考"
           >

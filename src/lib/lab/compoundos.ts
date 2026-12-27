@@ -93,8 +93,9 @@ export function normalizeCompoundOsUrl(raw: string): string | null {
 }
 
 /**
- * Builds the CompoundOS vocab/import JSON payload matching CompoundOS fields
- * (`deck`, `word`, `meaning`, `example` + rich optional CET-4 context & FSRS metadata).
+ * Builds the CompoundOS lab-card import JSON payload read by CompoundOS
+ * (`英语 → CET-4 Lab → 导入实验区 JSON / MD 词卡`, persisted via `/api/vocab/cards`).
+ * Schema `compoundos.vocab.import.v1` and field names are locked to the cross-repo parser.
  */
 export function buildCompoundOsImportPayload(
   items: LabExportCardInput[],

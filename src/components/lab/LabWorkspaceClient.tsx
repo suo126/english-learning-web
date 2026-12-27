@@ -101,11 +101,15 @@ export function LabWorkspaceClient({
   // CompoundOS URL stored only in localStorage
   const [compoundOsUrl, setCompoundOsUrl] = useState("");
 
-  // Invite extracted and immediately scrubbed from URL (works whether authenticated or not)
+  // Invite extracted and immediately scrubbed from URL (works on mount AND same-document hashchange)
   const [pendingInvite, setPendingInvite] = useState<{
     code: string | null;
     found: boolean;
+    seq: number;
   } | null>(null);
+  const inviteSeqRef = useRef(0);
+  const authenticatedRef = useRef(authenticated);
+  authenticatedRef.current = authenticated;
 
   // Abort & sequence refs for race-safe data fetching
   const warmupAbortRef = useRef<AbortController | null>(null);
@@ -164,14 +168,25 @@ export function LabWorkspaceClient({
     };
   }, [abortAllInFlight]);
 
-  // Top-level mount effect: ALWAYS strip #invite= / ?invite= immediately (even when already authenticated),
+  // Top-level mount + hashchange effect: ALWAYS strip #invite= / ?invite= immediately
+  // (even when already authenticated or navigated via same-document hash change),
   // sync tab from URL, and read saved CompoundOS URL from localStorage.
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const invite = consumeAndStripWindowInvite();
-    if (invite.found && !initialAuthenticated) {
-      setPendingInvite({ code: invite.code, found: true });
-    }
+    const processWindowInvite = () => {
+      const invite = consumeAndStripWindowInvite();
+      if (invite.found && !authenticatedRef.current) {
+        inviteSeqRef.current += 1;
+        setPendingInvite({
+          code: invite.code,
+          found: true,
+          seq: inviteSeqRef.current,
+        });
+      }
+    };
+
+    processWindowInvite();
+
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get("tab");
     if (isLabTab(tabParam)) {
@@ -186,7 +201,11 @@ export function LabWorkspaceClient({
     } catch {
       // ignore localStorage access errors
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    window.addEventListener("hashchange", processWindowInvite);
+    return () => {
+      window.removeEventListener("hashchange", processWindowInvite);
+    };
   }, []);
 
   const switchTab = useCallback(
@@ -758,56 +777,61 @@ export function LabWorkspaceClient({
   return (
     <div
       data-lab-root="true"
-      className="mx-auto w-full max-w-5xl px-3.5 pt-5 pb-16 sm:px-6 sm:py-8"
+      className="mx-auto w-full max-w-5xl px-3.5 pt-4 pb-16 sm:px-6 sm:py-8"
     >
-      {/* Studio Header */}
-      <header className="mb-5 flex flex-col gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-              <FlaskConical className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>实验测试区 · 个人定制</span>
-            </span>
-            <span className="text-[11px] text-[var(--ink-muted)] tabular-nums">
-              已存 {cards.length} 张语境卡 · 到期 {dueCount}
-            </span>
+      {/* Studio Header: unified warm-paper editorial masthead */}
+      <header className="mb-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:mb-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]">
+                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <h1 className="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
+                主动式语境精学舱
+              </h1>
+              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] tabular-nums">
+                <span>{cards.length} 张卡</span>
+                <span aria-hidden="true">·</span>
+                <span className={dueCount > 0 ? "font-semibold text-[var(--accent)]" : ""}>
+                  {dueCount} 待复习
+                </span>
+              </span>
+            </div>
+            <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)] sm:text-[13px]">
+              真题原声盲听提取、跟读沉淀与长难句主干拆解，一键衔接到 CompoundOS 复利台输出。
+            </p>
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
-            主动式语境精学舱
-          </h1>
-          <p className="text-xs text-[var(--ink-muted)]">
-            告别孤立背词：从真题原声和阅读长句里盲听提取、跟读沉淀，再无缝送往 CompoundOS 复利台输出。
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {compoundOsUrl && (
-            <a
-              href={compoundOsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3.5 text-xs font-semibold text-[var(--accent)]"
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {compoundOsUrl && (
+              <a
+                href={compoundOsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
+              >
+                <span>返回 CompoundOS</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={loggingOut}
+              className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink-muted)] hover:border-[var(--wrong)]/40 hover:text-[var(--wrong)] disabled:opacity-60"
             >
-              <span>返回 CompoundOS</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
-          )}
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            disabled={loggingOut}
-            className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink-muted)] hover:border-[var(--wrong)]/40 hover:text-[var(--wrong)] disabled:opacity-60"
-          >
-            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{loggingOut ? "锁定中…" : "退出锁定"}</span>
-          </button>
+              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{loggingOut ? "锁定中…" : "退出锁定"}</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Primary Lab Mode Navigation */}
       <nav
         aria-label="实验精学舱模块切换"
-        className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+        className="mb-4 grid grid-cols-2 gap-2 sm:mb-5 sm:grid-cols-4"
       >
         {(
           [
@@ -849,19 +873,25 @@ export function LabWorkspaceClient({
               type="button"
               aria-current={active ? "page" : undefined}
               onClick={() => switchTab(tab.id)}
-              className={`lab-tappable flex min-h-[48px] items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold sm:gap-2 sm:px-3 ${
+              className={`lab-tappable flex min-h-[48px] items-center justify-between gap-1.5 rounded-xl border px-3 py-2 text-left text-xs font-semibold sm:gap-2 sm:px-3.5 ${
                 active
-                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] shadow-xs"
-                  : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20 shadow-xs"
+                  : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-[var(--accent)]/35 hover:text-[var(--ink)]"
               }`}
             >
               <span className="flex min-w-0 items-center gap-1.5">
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="truncate sm:hidden">{tab.shortLabel}</span>
                 <span className="hidden truncate sm:inline">{tab.label}</span>
               </span>
               {tab.badge && (
-                <span className="shrink-0 rounded-full bg-[var(--paper-bg)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-muted)] tabular-nums">
+                <span
+                  className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium tabular-nums ${
+                    active
+                      ? "bg-[var(--paper-surface)]/80 text-[var(--accent)]"
+                      : "bg-[var(--paper-bg)] text-[var(--ink-muted)]"
+                  }`}
+                >
                   {tab.badge}
                 </span>
               )}
@@ -890,6 +920,7 @@ export function LabWorkspaceClient({
           }}
           onSaveCard={handleSaveCard}
           onOpenDeck={() => switchTab("deck")}
+          onOpenBridge={() => switchTab("bridge")}
           onSendToBridge={handleSendToBridge}
         />
       )}

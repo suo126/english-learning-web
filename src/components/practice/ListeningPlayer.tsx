@@ -1096,7 +1096,7 @@ export function ListeningPlayer({
         utter.lang = "en-US";
         utter.rate = 0.96;
         utter.onstart = () =>
-          setStemSpeakingNotice(`正在朗读第 ${question.number} 题题干（en-US）...`);
+          setStemSpeakingNotice(`正在朗读第 ${question.number} 题题干（en-US）…`);
         utter.onend = () => setStemSpeakingNotice(null);
         utter.onerror = () => setStemSpeakingNotice(null);
         window.speechSynthesis.speak(utter);
@@ -2441,7 +2441,7 @@ export function ListeningPlayer({
                                   ? "取消标记（快捷键 F）"
                                   : "标记本题待回看（快捷键 F）"
                               }
-                              className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition ${
+                              className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition sm:h-6 sm:w-6 ${
                                 isFlagged
                                   ? "border-amber-400 bg-amber-100 text-amber-700"
                                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-amber-300 hover:text-amber-700"
@@ -2603,7 +2603,7 @@ export function ListeningPlayer({
                               });
                               onFocusQuestion(q.id);
                             }}
-                            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                            className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-0 sm:px-3 ${
                               selected
                                 ? "bg-[var(--accent)] text-white shadow-xs hover:brightness-95"
                                 : "border border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -2686,7 +2686,7 @@ export function ListeningPlayer({
                                   });
                                   onFocusQuestion(q.id);
                                 }}
-                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
+                                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 sm:min-h-0 sm:px-3"
                               >
                                 <BookOpenCheck className="h-3.5 w-3.5" />
                                 <span>查看解析</span>

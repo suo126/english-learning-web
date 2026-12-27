@@ -79,18 +79,18 @@ export function AppearancePopover() {
         aria-expanded={open}
         aria-label="阅读外观与主题设置"
         title="主题与阅读字号设置"
-        className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition sm:h-8 sm:w-auto sm:gap-1 sm:px-2 ${
+        className={`lab-tappable inline-flex h-11 w-11 items-center justify-center rounded-lg border sm:h-8 sm:w-auto sm:gap-1 sm:px-2.5 ${
           open
             ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
             : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:border-[var(--accent)]/50 hover:text-[var(--ink)]"
         }`}
       >
         {prefs.theme === "dark" ? (
-          <Moon className="h-3.5 w-3.5 shrink-0" />
+          <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         ) : prefs.theme === "sage" ? (
-          <Leaf className="h-3.5 w-3.5 shrink-0" />
+          <Leaf className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         ) : (
-          <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+          <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         )}
         <span className="hidden text-xs font-medium lg:inline">外观</span>
       </button>
@@ -99,7 +99,7 @@ export function AppearancePopover() {
         <div
           role="dialog"
           aria-label="阅读偏好设置"
-          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xl"
+          className="origin-top-right absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xl"
         >
           <div className="space-y-3.5 text-xs">
             {/* Theme */}
@@ -115,8 +115,9 @@ export function AppearancePopover() {
                     <button
                       key={t.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => updatePrefs({ theme: t.id })}
-                      className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2 font-medium transition ${
+                      className={`lab-tappable flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 font-medium ${
                         active
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30"
                           : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -126,6 +127,7 @@ export function AppearancePopover() {
                         className={`flex h-5 w-5 items-center justify-center rounded-full border ${t.swatch}`}
                       >
                         <Icon
+                          aria-hidden="true"
                           className={`h-3 w-3 ${
                             t.id === "dark" ? "text-amber-300" : "text-slate-700"
                           }`}
@@ -148,8 +150,9 @@ export function AppearancePopover() {
                   <button
                     key={s.id}
                     type="button"
+                    aria-pressed={prefs.fontSize === s.id}
                     onClick={() => updatePrefs({ fontSize: s.id })}
-                    className={`rounded-lg border py-1.5 text-[11px] font-medium transition ${
+                    className={`lab-tappable min-h-[40px] rounded-lg border py-1.5 text-[11px] font-medium ${
                       prefs.fontSize === s.id
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                         : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -171,8 +174,9 @@ export function AppearancePopover() {
                   <button
                     key={l.id}
                     type="button"
+                    aria-pressed={prefs.lineHeight === l.id}
                     onClick={() => updatePrefs({ lineHeight: l.id })}
-                    className={`rounded-lg border py-1.5 text-[11px] font-medium transition ${
+                    className={`lab-tappable min-h-[40px] rounded-lg border py-1.5 text-[11px] font-medium ${
                       prefs.lineHeight === l.id
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                         : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"

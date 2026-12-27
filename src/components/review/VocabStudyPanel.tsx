@@ -407,7 +407,7 @@ export function VocabStudyPanel({
                     disabled={Boolean(dictationChecked)}
                     value={typed}
                     onChange={(e) => setTyped(e.target.value)}
-                    placeholder="输入对应的英文单词后按回车..."
+                    placeholder="输入对应的英文单词后按回车…"
                     className="font-reading flex-1 rounded-xl border border-[var(--paper-border)] bg-white px-4 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-75"
                   />
                   {!dictationChecked && (

@@ -892,7 +892,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           </div>
           <Link
             href={lastPositionHref ?? `/practice/${lastPaper.id}`}
-            className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-95"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0"
           >
             <span>继续上次刷题</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -919,14 +919,14 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索年份、考期或关键词..."
-                className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-1.5 pl-8 pr-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent)] focus:bg-white focus:outline-none"
+                placeholder="搜索年份、考期或关键词…"
+                className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-1.5 pl-8 pr-10 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent)] focus:bg-white focus:outline-none sm:min-h-0 sm:pr-8 sm:text-xs"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  className="absolute right-0.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] sm:right-2 sm:h-6 sm:w-6"
                   aria-label="清空搜索"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -974,7 +974,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                   setSelectedExamType(lvl.id);
                   setSelectedYear("all");
                 }}
-                className={`rounded-lg border px-2.5 py-1 font-semibold transition ${
+                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-semibold transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                   selectedExamType === lvl.id
                     ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -994,7 +994,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           <button
             type="button"
             onClick={() => setSelectedYear("all")}
-            className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+            className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
               selectedYear === "all"
                 ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                 : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -1007,7 +1007,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               key={y}
               type="button"
               onClick={() => setSelectedYear(String(y))}
-              className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+              className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                 selectedYear === String(y)
                   ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -1049,7 +1049,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               key={item.id}
               type="button"
               onClick={() => setSelectedType(item.id)}
-              className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+              className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                 selectedType === item.id
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -1077,7 +1077,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedAudio(item.id)}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                   selectedAudio === item.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -1104,7 +1104,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedStatus(item.id)}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition ${
+                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
                   selectedStatus === item.id
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -1270,7 +1270,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.readingUnits > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=reading`}
-                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>阅读 ({paper.counts.readingQuestions}题)</span>
@@ -1279,7 +1279,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.listeningUnits > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=listening`}
-                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <Headphones className="h-3.5 w-3.5" />
                           <span>
@@ -1290,7 +1290,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.writing > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=writing`}
-                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <PenTool className="h-3.5 w-3.5" />
                           <span>写作</span>
@@ -1299,7 +1299,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.translation > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=translation`}
-                          className="flex items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <Languages className="h-3.5 w-3.5" />
                           <span>翻译</span>
@@ -1319,7 +1319,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                             }))
                           }
                           aria-expanded={unitDrawerOpen}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)]/70 px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)]/70 px-3 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0 sm:px-2.5"
                         >
                           <ListTree className="h-3.5 w-3.5" />
                           <span>单篇专练（{unitsSummary.length} 篇）</span>
@@ -1342,7 +1342,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                                     <Link
                                       key={unit.unitId}
                                       href={`/practice/${paper.id}?part=${unit.part}&unit=${encodeURIComponent(unit.unitId)}`}
-                                      className="inline-flex max-w-full items-center gap-1 rounded-md border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1 text-[11px] text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                                      className="inline-flex min-h-[40px] max-w-full items-center gap-1 rounded-md border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-[11px] text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0 sm:px-2"
                                     >
                                       <span className="truncate max-w-[220px]">
                                         {unit.label}
@@ -1404,7 +1404,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
                     <Link
                       href={resumeHref}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-95"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0"
                     >
                       <span>
                         {progressState === "completed"
@@ -1426,7 +1426,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               <button
                 type="button"
                 onClick={() => setShowAll(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
               >
                 <ChevronDown className="h-4 w-4" />
                 <span>展开剩余 {hiddenCount} 套真题</span>

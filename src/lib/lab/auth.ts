@@ -6,6 +6,11 @@ import { getAuthSecret } from "@/lib/auth/secret";
 
 export const LAB_COOKIE_NAME = "cet4_lab_session";
 export const LAB_SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 30; // 30 days
+export const LAB_NOINDEX_VALUE = "noindex, nofollow";
+export const LAB_API_HEADERS: Record<string, string> = {
+  "Cache-Control": "no-store",
+  "X-Robots-Tag": LAB_NOINDEX_VALUE,
+};
 const LAB_SESSION_TTL_MS = LAB_SESSION_MAX_AGE_SEC * 1000;
 const LAB_TOKEN_VERSION = "v1";
 const LAB_KEY_DOMAIN = "cet4-studio:compound-lab:session-key:v1";
@@ -210,7 +215,7 @@ export async function requireLabSession(req: Request): Promise<LabGuardResult> {
         },
         {
           status: 401,
-          headers: { "Cache-Control": "no-store" },
+          headers: LAB_API_HEADERS,
         }
       ),
     };

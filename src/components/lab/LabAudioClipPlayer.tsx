@@ -378,7 +378,7 @@ export const LabAudioClipPlayer = forwardRef<
     applyPendingSeekIfReady,
   ]);
 
-  // Keyboard shortcuts: Space (play/pause) & R (replay), never hijacking inputs or focused controls
+  // Keyboard shortcuts: Space (play/pause), R (replay), L (A-B loop), never hijacking inputs or focused controls
   useEffect(() => {
     if (!keyboardEnabled) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -391,11 +391,52 @@ export const LabAudioClipPlayer = forwardRef<
       } else if (e.key === "r" || e.key === "R") {
         e.preventDefault();
         replayClip();
+      } else if (e.key === "l" || e.key === "L") {
+        e.preventDefault();
+        setLoop((v) => !v);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [keyboardEnabled, togglePlay, replayClip]);
+
+  const seekWithinClip = useCallback(
+    (nextElapsedSec: number) => {
+      const clamped = Math.max(0, Math.min(clipDuration, nextElapsedSec));
+      setElapsedSec(clamped);
+      const audio = audioRef.current;
+      if (!audio || !audioUrl || isStartPastDuration) return;
+      const targetSec = Math.min(effectiveEndSec - 0.05, startSec + clamped);
+      const sought = safeSeek(audio, Math.max(startSec, targetSec));
+      if (!sought) {
+        pendingSeekSecRef.current = Math.max(startSec, targetSec);
+      }
+    },
+    [clipDuration, audioUrl, isStartPastDuration, effectiveEndSec, startSec, safeSeek]
+  );
+
+  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    seekWithinClip(ratio * clipDuration);
+  };
+
+  const handleTrackKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      seekWithinClip(elapsedSec - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      seekWithinClip(elapsedSec + 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      seekWithinClip(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      seekWithinClip(Math.max(0, clipDuration - 0.5));
+    }
+  };
 
   const progressPct = Math.min(
     100,
@@ -491,14 +532,14 @@ export const LabAudioClipPlayer = forwardRef<
         />
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         {audioUrl ? (
-          <>
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "暂停当前原声句" : "播放当前原声句"}
-              className="lab-tappable inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:opacity-95"
+              className="lab-tappable inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white shadow-xs hover:opacity-95 sm:flex-none sm:gap-2 sm:px-4 sm:text-sm"
             >
               {isPlaying ? (
                 <Pause className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -508,6 +549,22 @@ export const LabAudioClipPlayer = forwardRef<
               <span>
                 {isLoading ? "缓冲中…" : isPlaying ? "暂停" : "播放原声"}
               </span>
+              {isPlaying && (
+                <span
+                  aria-hidden="true"
+                  className="ml-0.5 inline-flex h-3 items-end gap-[2px]"
+                >
+                  <span className="lab-eq-bar h-3 w-[2px] rounded-full bg-current" />
+                  <span
+                    className="lab-eq-bar h-3 w-[2px] rounded-full bg-current"
+                    style={{ animationDelay: "180ms" }}
+                  />
+                  <span
+                    className="lab-eq-bar h-3 w-[2px] rounded-full bg-current"
+                    style={{ animationDelay: "360ms" }}
+                  />
+                </span>
+              )}
             </button>
 
             <button
@@ -515,7 +572,7 @@ export const LabAudioClipPlayer = forwardRef<
               onClick={replayClip}
               aria-label="从句首重播"
               title="重播本句 (R)"
-              className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50"
+              className="lab-tappable inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50 sm:px-3"
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>重播</span>
@@ -526,7 +583,8 @@ export const LabAudioClipPlayer = forwardRef<
               onClick={() => setLoop((v) => !v)}
               aria-pressed={loop}
               aria-label={loop ? "关闭单句 A-B 循环" : "开启单句 A-B 循环"}
-              className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-medium ${
+              title="单句 A-B 循环 (L)"
+              className={`lab-tappable inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 text-xs font-medium sm:px-3 ${
                 loop
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -535,7 +593,7 @@ export const LabAudioClipPlayer = forwardRef<
               <Repeat1 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{loop ? "A-B 循环中" : "A-B 循环"}</span>
             </button>
-          </>
+          </div>
         ) : (
           <span className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-[var(--ink-muted)]">
             <Volume2 className="h-4 w-4" aria-hidden="true" />
@@ -544,56 +602,87 @@ export const LabAudioClipPlayer = forwardRef<
         )}
 
         {/* Speed Selector */}
-        <div
-          role="group"
-          aria-label="播放倍速"
-          className="ml-auto flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1"
-        >
-          {LAB_SPEEDS.map((s) => {
-            const active = speed === s;
-            const label = formatSpeed(s);
-            return (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setSpeed(s)}
-                aria-pressed={active}
-                aria-label={`播放倍速 ${label}`}
-                className={`lab-tappable min-h-[44px] min-w-[44px] rounded-lg px-2 text-xs font-semibold tabular-nums ${
-                  active
-                    ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
+        <div className="flex items-center justify-between gap-2 sm:ml-auto">
+          <span className="text-[11px] font-medium text-[var(--ink-muted)] tabular-nums sm:hidden">
+            {elapsedSec.toFixed(1)}s / {clipDuration.toFixed(1)}s
+          </span>
+          <div
+            role="group"
+            aria-label="播放倍速"
+            className="flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1"
+          >
+            {LAB_SPEEDS.map((s) => {
+              const active = speed === s;
+              const label = formatSpeed(s);
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSpeed(s)}
+                  aria-pressed={active}
+                  aria-label={`播放倍速 ${label}`}
+                  className={`lab-tappable min-h-[44px] min-w-[44px] rounded-lg px-2 text-xs font-semibold tabular-nums ${
+                    active
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Progress bar & window metadata */}
+      {/* Interactive A-B clip progress bar & window metadata */}
       <div className="mt-3 space-y-1.5">
         <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--paper-subtle)]"
-          aria-hidden="true"
+          role="slider"
+          tabIndex={audioUrl ? 0 : -1}
+          aria-label="单句音频进度"
+          aria-valuemin={0}
+          aria-valuemax={Number(clipDuration.toFixed(1))}
+          aria-valuenow={Number(elapsedSec.toFixed(1))}
+          aria-valuetext={`${elapsedSec.toFixed(1)} 秒 / ${clipDuration.toFixed(1)} 秒`}
+          onClick={audioUrl ? handleTrackClick : undefined}
+          onKeyDown={audioUrl ? handleTrackKeyDown : undefined}
+          className={`group flex h-5 w-full touch-pan-y items-center ${
+            audioUrl ? "cursor-pointer" : "cursor-default"
+          }`}
         >
-          <div
-            className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-100 ease-out"
-            style={{ width: `${progressPct}%` }}
-          />
+          <div className="relative h-2 w-full overflow-hidden rounded-full bg-[var(--paper-subtle)]">
+            <div
+              className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-100 ease-out"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)] tabular-nums">
           <span>
-            原声片段 {formatClock(safeStartMs)}–
+            原声 {formatClock(safeStartMs)}–
             {formatClock(Math.round(effectiveEndSec * 1000))}（
+            <span className="hidden sm:inline">{elapsedSec.toFixed(1)}s / </span>
             {clipDuration.toFixed(1)}s）· {formatSpeed(speed)}
             {loop ? ` · 循环已开${loopCount > 0 ? ` (${loopCount})` : ""}` : ""}
             {playCount > 0 ? ` · 已听 ${playCount} 遍` : ""}
           </span>
-          <span className="hidden sm:inline">
-            {keyboardEnabled ? "快捷键：Space 播放/暂停 · R 重播本句" : ""}
-          </span>
+          {keyboardEnabled && (
+            <span className="hidden items-center gap-1.5 sm:inline-flex">
+              <kbd className="rounded border border-[var(--paper-border)] bg-[var(--paper-surface)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink)]">
+                Space
+              </kbd>
+              <span>播放</span>
+              <kbd className="rounded border border-[var(--paper-border)] bg-[var(--paper-surface)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink)]">
+                R
+              </kbd>
+              <span>重播</span>
+              <kbd className="rounded border border-[var(--paper-border)] bg-[var(--paper-surface)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink)]">
+                L
+              </kbd>
+              <span>循环</span>
+            </span>
+          )}
         </div>
       </div>
 
@@ -601,7 +690,7 @@ export const LabAudioClipPlayer = forwardRef<
         <div
           role="status"
           aria-live="polite"
-          className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
+          className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
         >
           <span className="flex items-center gap-1.5">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -611,7 +700,7 @@ export const LabAudioClipPlayer = forwardRef<
             <button
               type="button"
               onClick={speakFallback}
-              className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900"
+              className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-amber-300 bg-[var(--paper-surface)] px-3 text-xs font-semibold text-amber-900"
             >
               <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{ttsSpeaking ? "朗读中…" : "浏览器朗读兜底"}</span>

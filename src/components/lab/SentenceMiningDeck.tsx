@@ -90,7 +90,7 @@ function renderHighlightedSentence(sentence: string, expression: string) {
     part.toLowerCase() === clean.toLowerCase() ? (
       <mark
         key={idx}
-        className="rounded bg-[var(--accent-soft)] px-1 py-0.5 font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]/35"
+        className="rounded-xs bg-[var(--accent-soft)] px-1 py-0.5 font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/60 decoration-2 underline-offset-4"
       >
         {part}
       </mark>
@@ -230,13 +230,13 @@ export function SentenceMiningDeck({
       aria-label="真题语境挖句本"
       className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
-            真题语境挖句本（FSRS 稳定度调度）
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1">
+          <h2 className="text-balance text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
+            真题语境挖句本
           </h2>
-          <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            按完整真题句子复习词块，支持一键回听原声片段与 4 级记忆评分（忘了 / 模糊 / 记住 / 太熟）。
+          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+            以完整真题句子为单位沉淀表达，支持原声片段回听与 FSRS 4 级记忆调度。
           </p>
         </div>
 
@@ -415,7 +415,7 @@ export function SentenceMiningDeck({
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {filteredCards.map((card) => {
             const hasAudioClip =
               card.sourceKind === "listening" &&
@@ -434,7 +434,7 @@ export function SentenceMiningDeck({
                 key={card.id}
                 data-deck-card-id={card.id}
                 data-session-rated={ratedInfo ? ratedInfo.rating : undefined}
-                className={`space-y-3 rounded-xl border p-4 transition-colors ${
+                className={`space-y-3.5 rounded-xl border p-4 transition-colors sm:p-5 ${
                   isAnchoredDone
                     ? "border-[var(--correct)]/35 bg-[var(--paper-bg)]/75"
                     : "border-[var(--paper-border)] bg-[var(--paper-bg)]"
@@ -451,18 +451,18 @@ export function SentenceMiningDeck({
                       </span>
                     </span>
                     <span className="tabular-nums opacity-85">
-                      S {card.stability.toFixed(1)}d
+                      稳定度 {card.stability.toFixed(1)} 天
                     </span>
                   </div>
                 )}
 
-                {/* Header: Expression + FSRS Metadata + Quick Actions */}
-                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
+                {/* 1. Clean Top Bar: Target Expression + State + Quiet Utility Controls */}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <h3
                         translate="no"
-                        className="break-words text-base font-bold text-[var(--ink)]"
+                        className="break-words text-base font-bold tracking-tight text-[var(--ink)] sm:text-lg"
                       >
                         {card.expression}
                       </h3>
@@ -486,73 +486,10 @@ export function SentenceMiningDeck({
                           : STATE_LABELS[card.state] ?? card.state}
                       </span>
                     </div>
-
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
-                      <span
-                        translate="no"
-                        className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 font-mono whitespace-nowrap"
-                      >
-                        {card.paperId}
-                      </span>
-                      {hasAudioClip && (
-                        <span className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 whitespace-nowrap">
-                          音频 {formatMsRange(card.startMs!, card.endMs!)}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 whitespace-nowrap">
-                        S {card.stability.toFixed(1)}d / D {card.difficulty.toFixed(1)}
-                      </span>
-                      <span className="inline-flex items-center rounded-md border border-[var(--paper-border)]/70 bg-[var(--paper-surface)] px-1.5 py-0.5 whitespace-nowrap">
-                        已练 {card.reps} 次
-                      </span>
-                    </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => onToggleBridgePick(card)}
-                      aria-pressed={isPicked}
-                      className={`lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 text-xs font-medium ${
-                        isPicked
-                          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                          : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                      }`}
-                    >
-                      {isPicked ? (
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      <span>{isPicked ? "已入拷问" : "AI 拷问"}</span>
-                    </button>
-
-                    {hasAudioClip && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenAudioCardId((prev) =>
-                            prev === card.id ? null : card.id
-                          )
-                        }
-                        aria-expanded={openAudioCardId === card.id}
-                        className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]/50"
-                      >
-                        <Headphones className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                        <span>
-                          {openAudioCardId === card.id ? "收起音频" : "回听原声"}
-                        </span>
-                      </button>
-                    )}
-
-                    <Link
-                      href={`/practice/${encodeURIComponent(card.paperId)}`}
-                      className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                    >
-                      <span>原卷</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-
+                  {/* Quiet Edit / Delete Controls */}
+                  <div className="flex shrink-0 items-center gap-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -571,7 +508,7 @@ export function SentenceMiningDeck({
                     </button>
 
                     {confirmDeleteId === card.id ? (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -585,7 +522,7 @@ export function SentenceMiningDeck({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs text-[var(--ink-muted)]"
+                          className="lab-tappable inline-flex min-h-[44px] items-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 text-xs text-[var(--ink-muted)]"
                         >
                           取消
                         </button>
@@ -603,23 +540,14 @@ export function SentenceMiningDeck({
                   </div>
                 </div>
 
-                {/* Sentence with highlighted target expression */}
-                <p className="font-reading break-words rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3.5 text-sm leading-relaxed text-[var(--ink)] sm:text-base">
-                  {renderHighlightedSentence(card.sentenceEn, card.expression)}
-                </p>
+                {/* 2. Hero Content: Full Context Sentence with Soft Highlight */}
+                <div className="rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3.5 py-3.5 sm:px-4">
+                  <p className="font-reading max-w-[68ch] break-words text-sm text-[var(--ink)] sm:text-base">
+                    {renderHighlightedSentence(card.sentenceEn, card.expression)}
+                  </p>
+                </div>
 
-                {/* Inline Audio Clip Replay */}
-                {hasAudioClip && openAudioCardId === card.id && (
-                  <LabAudioClipPlayer
-                    audioUrl={card.audioUrl}
-                    startMs={card.startMs!}
-                    endMs={card.endMs!}
-                    fallbackText={card.sentenceEn}
-                    compact
-                  />
-                )}
-
-                {/* Meaning & Note (or Masked recall trigger) */}
+                {/* 3. Meaning & Note (or Self-Test Mask Trigger) */}
                 {isEditing ? (
                   <form
                     onSubmit={async (e) => {
@@ -630,7 +558,7 @@ export function SentenceMiningDeck({
                       });
                       if (ok) setEditingId(null);
                     }}
-                    className="space-y-2 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3"
+                    className="space-y-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3"
                   >
                     <input
                       type="text"
@@ -683,7 +611,7 @@ export function SentenceMiningDeck({
                 ) : (
                   <div className="space-y-1.5 break-words text-xs text-[var(--ink-muted)]">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <p className="min-w-0 flex-1 text-[var(--ink)]">
+                      <p className="min-w-0 flex-1 leading-relaxed text-[var(--ink)]">
                         <span className="font-semibold text-[var(--ink-muted)]">
                           释义：
                         </span>
@@ -706,16 +634,101 @@ export function SentenceMiningDeck({
                       <p className="leading-relaxed">译文：{card.sentenceZh}</p>
                     )}
                     {card.note && (
-                      <p className="rounded-lg bg-[var(--paper-subtle)] px-2.5 py-1.5 text-[var(--ink)]">
+                      <p className="rounded-lg bg-[var(--paper-subtle)] px-3 py-2 text-[var(--ink)]">
                         笔记：{card.note}
                       </p>
                     )}
                   </div>
                 )}
 
-                {/* 4-Level FSRS Rating Bar with Next-Interval Preview */}
+                {/* 4. Calm Single-line Meta + Primary Study Actions */}
+                <div className="flex flex-col gap-2.5 border-t border-[var(--paper-border)]/70 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div
+                    title={`FSRS 记忆参数：稳定度 ${card.stability.toFixed(1)} 天 · 难度 ${card.difficulty.toFixed(1)}`}
+                    className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[var(--ink-muted)] tabular-nums"
+                  >
+                    <code translate="no" className="font-mono text-[var(--ink)]/80">
+                      {card.paperId}
+                    </code>
+                    {hasAudioClip && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>音频 {formatMsRange(card.startMs!, card.endMs!)}</span>
+                      </>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      稳 {card.stability.toFixed(1)}d / 难 {card.difficulty.toFixed(1)}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>已练 {card.reps} 次</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {hasAudioClip && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenAudioCardId((prev) =>
+                            prev === card.id ? null : card.id
+                          )
+                        }
+                        aria-expanded={openAudioCardId === card.id}
+                        className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-medium ${
+                          openAudioCardId === card.id
+                            ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                            : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink)] hover:border-[var(--accent)]/50"
+                        }`}
+                      >
+                        <Headphones className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                        <span>
+                          {openAudioCardId === card.id ? "收起音频" : "回听原声"}
+                        </span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => onToggleBridgePick(card)}
+                      aria-pressed={isPicked}
+                      className={`lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 text-xs font-medium ${
+                        isPicked
+                          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                          : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      {isPicked ? (
+                        <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      )}
+                      <span>{isPicked ? "已入拷问" : "AI 拷问"}</span>
+                    </button>
+
+                    <Link
+                      href={`/practice/${encodeURIComponent(card.paperId)}`}
+                      className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    >
+                      <span>原卷</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Inline Audio Clip Replay */}
+                {hasAudioClip && openAudioCardId === card.id && (
+                  <LabAudioClipPlayer
+                    audioUrl={card.audioUrl}
+                    startMs={card.startMs!}
+                    endMs={card.endMs!}
+                    fallbackText={card.sentenceEn}
+                    compact
+                  />
+                )}
+
+                {/* 5. 4-Level FSRS Rating Bar with Next-Interval Preview */}
                 <div
-                  className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4"
+                  className="grid grid-cols-2 gap-2 sm:grid-cols-4"
                   role="group"
                   aria-label={`为 ${card.expression} 评分`}
                 >
@@ -730,7 +743,7 @@ export function SentenceMiningDeck({
                         className={`lab-tappable flex min-h-[44px] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-semibold disabled:opacity-60 ${btn.cls}`}
                       >
                         <span>{btn.label}</span>
-                        <span className="text-[10px] font-normal opacity-80 tabular-nums">
+                        <span className="text-[10px] font-normal opacity-85 tabular-nums">
                           {preview?.label ?? ""}
                         </span>
                       </button>

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
+  CheckCircle2,
   Copy,
   Download,
   ExternalLink,
@@ -100,7 +101,9 @@ export function CompoundOsBridge({
   const [urlInput, setUrlInput] = useState(compoundOsUrl);
   const [urlError, setUrlError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [downloadedFilename, setDownloadedFilename] = useState<string | null>(null);
   const copiedTimerRef = useRef<number | null>(null);
+  const downloadTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setUrlInput(compoundOsUrl);
@@ -110,6 +113,9 @@ export function CompoundOsBridge({
     return () => {
       if (copiedTimerRef.current !== null) {
         window.clearTimeout(copiedTimerRef.current);
+      }
+      if (downloadTimerRef.current !== null) {
+        window.clearTimeout(downloadTimerRef.current);
       }
     };
   }, []);
@@ -184,7 +190,18 @@ export function CompoundOsBridge({
     copiedTimerRef.current = window.setTimeout(() => {
       copiedTimerRef.current = null;
       setCopiedKey((prev) => (prev === key ? null : prev));
-    }, 2200);
+    }, 2400);
+  };
+
+  const markDownloaded = (filename: string) => {
+    if (downloadTimerRef.current !== null) {
+      window.clearTimeout(downloadTimerRef.current);
+    }
+    setDownloadedFilename(filename);
+    downloadTimerRef.current = window.setTimeout(() => {
+      downloadTimerRef.current = null;
+      setDownloadedFilename((prev) => (prev === filename ? null : prev));
+    }, 3000);
   };
 
   const handleCopyPrompt = async () => {
@@ -222,6 +239,10 @@ export function CompoundOsBridge({
   };
 
   const handleCopyExport = async () => {
+    if (scopedExportCards.length === 0) {
+      onNotify("当前导出范围暂无语境卡，请先收藏或切换导出范围");
+      return;
+    }
     const ok = await copyTextSafely(exportOutput);
     if (ok) {
       markCopied("export");
@@ -232,21 +253,22 @@ export function CompoundOsBridge({
   };
 
   const handleDownloadExport = () => {
-    const dateSlug = getLocalTodayKey();
-    if (exportFormat === "markdown" || exportFormat === "markdown_table") {
-      downloadTextFile(
-        `compoundos-cet4-lab-${dateSlug}.md`,
-        exportOutput,
-        "text/markdown;charset=utf-8"
-      );
-    } else {
-      downloadTextFile(
-        `compoundos-vocab-import-${dateSlug}.json`,
-        exportOutput,
-        "application/json;charset=utf-8"
-      );
+    if (scopedExportCards.length === 0) {
+      onNotify("当前导出范围暂无语境卡，请先收藏或切换导出范围");
+      return;
     }
-    onNotify("已开始下载导出文件");
+    const dateSlug = getLocalTodayKey();
+    const isMd = exportFormat === "markdown" || exportFormat === "markdown_table";
+    const filename = isMd
+      ? `compoundos-cet4-lab-${dateSlug}.md`
+      : `compoundos-vocab-import-${dateSlug}.json`;
+    downloadTextFile(
+      filename,
+      exportOutput,
+      isMd ? "text/markdown;charset=utf-8" : "application/json;charset=utf-8"
+    );
+    markDownloaded(filename);
+    onNotify(`已开始下载 ${filename}（共 ${scopedExportCards.length} 条）`);
   };
 
   const handleSaveUrl = (e: React.FormEvent) => {
@@ -269,30 +291,72 @@ export function CompoundOsBridge({
     onNotify("已保存 CompoundOS 复利台地址（仅保存在本机浏览器）");
   };
 
+  const isMarkdownExport =
+    exportFormat === "markdown" || exportFormat === "markdown_table";
+
   return (
     <div className="space-y-5">
+      {/* Compact 3-Step Loop Guide */}
+      <ol
+        aria-label="CompoundOS 复利联调步骤"
+        className="grid gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3.5 text-xs shadow-xs sm:grid-cols-3 sm:gap-3 sm:p-4"
+      >
+        <li className="flex items-start gap-2.5">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-bold text-[var(--accent)]">
+            1
+          </span>
+          <div className="min-w-0">
+            <p className="font-semibold text-[var(--ink)]">选 3–5 词复制提示词</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-[var(--ink-muted)]">
+              连同真题原句打包送往 AI 私教
+            </p>
+          </div>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-bold text-[var(--accent)]">
+            2
+          </span>
+          <div className="min-w-0">
+            <p className="font-semibold text-[var(--ink)]">逐词造句拷问并结账</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-[var(--ink-muted)]">
+              回复「结账」产出标准 JSON 块
+            </p>
+          </div>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-bold text-[var(--accent)]">
+            3
+          </span>
+          <div className="min-w-0">
+            <p className="font-semibold text-[var(--ink)]">回写 CompoundOS 复利台</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-[var(--ink-muted)]">
+              粘贴结账 JSON，或在「英语 → CET-4 Lab」导入词卡
+            </p>
+          </div>
+        </li>
+      </ol>
+
       {/* Card 1: Anti-Fluency-Illusion AI Interrogation Prompt */}
       <section
         aria-label="AI 造句拷问提示词生成器"
         className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6"
       >
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
-            <span>CompoundOS 联动 · 反流畅性错觉</span>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <h2 className="text-balance text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
+              AI 造句拷问提示词
+            </h2>
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+              <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>含</span>
+              <code translate="no" className="font-mono font-bold">
+                /api/checkout
+              </code>
+              <span>结账协议</span>
+            </span>
           </div>
-          <h2 className="text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
-            AI 造句拷问提示词（含{" "}
-            <code
-              translate="no"
-              className="rounded-md bg-[var(--paper-subtle)] px-1.5 py-0.5 font-mono text-sm font-semibold text-[var(--accent)]"
-            >
-              /api/checkout
-            </code>{" "}
-            结账协议）
-          </h2>
-          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-            勾选今天练过/挖到的 3–5 个词块，打包真题原句送去 AI 逐词严厉拷问：禁全文翻译、强制造句纠错、给地道替换，考完输出标准 JSON 回写复利台。
+          <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)]">
+            勾选今天练过或挖到的 3–5 个词块，打包真题原句送去 AI 逐词严厉拷问：禁全文翻译、强制造句纠错、给地道替换，考完输出对齐 CompoundOS 12 字段契约的标准 JSON。
           </p>
         </div>
 
@@ -306,7 +370,7 @@ export function CompoundOsBridge({
               </strong>{" "}
               / 5
               {!isCustomizedSelection && selectedPromptItems.length > 0
-                ? " · 已优先选语境卡并自动补足至 3 词"
+                ? " · 智能优先语境卡"
                 : ""}
               ）
             </span>
@@ -321,8 +385,8 @@ export function CompoundOsBridge({
             )}
           </div>
           {poolItems.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 text-xs text-[var(--ink-muted)]">
-              暂无候选词块，请先在「今日 2 分钟热身」或「真题语境挖句本」中练习或收藏语境卡。
+            <p className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-xs text-[var(--ink-muted)]">
+              暂无候选词块，请先在「今日 2 分钟热身」或「语境挖句本」中练习或收藏语境卡。
             </p>
           ) : (
             <div className="flex flex-wrap gap-2">
@@ -356,51 +420,66 @@ export function CompoundOsBridge({
 
         {/* Prompt preview */}
         <div className="space-y-1.5">
-          <label
-            htmlFor="lab-ai-prompt-preview"
-            className="block text-xs font-semibold text-[var(--ink)]"
-          >
-            提示词预览
-          </label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="lab-ai-prompt-preview"
+              className="text-xs font-semibold text-[var(--ink)]"
+            >
+              提示词预览
+            </label>
+            <span className="text-[11px] text-[var(--ink-muted)] tabular-nums">
+              已含 {selectedPromptItems.length} 词 · {interrogationPrompt.length} 字符
+            </span>
+          </div>
           <textarea
             id="lab-ai-prompt-preview"
             readOnly
-            rows={9}
+            rows={8}
             value={interrogationPrompt}
             className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 font-mono text-xs leading-relaxed text-[var(--ink)]"
           />
         </div>
 
-        {/* One-click Copy + Open AI Platforms */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* One-click Copy + Open AI Platforms (balanced 2-col grid on mobile, inline on desktop) */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={() => void handleCopyPrompt()}
-            className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white shadow-xs hover:opacity-95"
+            className="lab-tappable inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white shadow-xs hover:opacity-95 sm:w-auto"
           >
             {copiedKey === "prompt" ? (
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             )}
             <span>{copiedKey === "prompt" ? "已复制提示词" : "仅复制提示词"}</span>
           </button>
 
-          {AI_COACH_PLATFORMS.map((platform) => (
-            <button
-              key={platform.id}
-              type="button"
-              onClick={() => void handleCopyAndOpenAi(platform)}
-              className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50"
-            >
-              <span>
-                {copiedKey === `ai:${platform.id}`
-                  ? `已复制 · ${platform.label}`
-                  : `复制并打开 ${platform.label}`}
-              </span>
-              <ExternalLink className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
-            </button>
-          ))}
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            {AI_COACH_PLATFORMS.map((platform) => {
+              const copiedThis = copiedKey === `ai:${platform.id}`;
+              return (
+                <button
+                  key={platform.id}
+                  type="button"
+                  onClick={() => void handleCopyAndOpenAi(platform)}
+                  className={`lab-tappable inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold sm:px-3.5 ${
+                    copiedThis
+                      ? "border-[var(--correct)]/50 bg-[var(--correct-soft)] text-[var(--correct)]"
+                      : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]/50"
+                  }`}
+                >
+                  {copiedThis && <Check className="h-3 w-3 shrink-0" aria-hidden="true" />}
+                  <span className="truncate">
+                    {copiedThis ? `已复制 · ${platform.label}` : `打开 ${platform.label}`}
+                  </span>
+                  {!copiedThis && (
+                    <ExternalLink className="h-3 w-3 shrink-0 opacity-65" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -409,15 +488,25 @@ export function CompoundOsBridge({
         aria-label="CompoundOS 兼容导出"
         className="space-y-4 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6"
       >
-        <div className="space-y-1">
-          <h2 className="text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
-            导出 CompoundOS 兼容 JSON / Markdown
-          </h2>
-          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-            直接匹配 CompoundOS <code translate="no">vocab/import</code> 字段（
-            <code translate="no">deck</code>、<code translate="no">word</code>、
-            <code translate="no">meaning</code>、<code translate="no">example</code>
-            ），完整包附 <code translate="no">cards</code> 数组、音频时间戳与 FSRS 状态。
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <h2 className="text-balance text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
+              导出 CompoundOS 词库 JSON
+            </h2>
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
+              JSON / Markdown
+            </span>
+          </div>
+          <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)]">
+            在 CompoundOS <strong className="font-semibold text-[var(--ink)]">英语 → CET-4 Lab →「导入实验区 JSON / MD 词卡」</strong>里粘贴即可（按{" "}
+            <code translate="no" className="rounded bg-[var(--paper-subtle)] px-1 py-0.5 font-mono text-[11px] text-[var(--ink)]">
+              cards[].word / meaning / example / phonetic
+            </code>{" "}
+            读取并落库至{" "}
+            <code translate="no" className="rounded bg-[var(--paper-subtle)] px-1 py-0.5 font-mono text-[11px] text-[var(--ink)]">
+              /api/vocab/cards
+            </code>
+            ，完整包附音频时间戳与 FSRS 状态）。
           </p>
         </div>
 
@@ -464,7 +553,7 @@ export function CompoundOsBridge({
               }
               className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-xs"
             >
-              <option value="compoundos_json">CompoundOS vocab/import JSON（完整包）</option>
+              <option value="compoundos_json">CompoundOS 实验区词卡 JSON（完整包）</option>
               <option value="compact_json">精简卡片数组 JSON（核心字段）</option>
               <option value="markdown_table">CompoundOS 词表 Markdown 表格</option>
               <option value="markdown">Markdown 复盘稿 (.md)</option>
@@ -476,7 +565,7 @@ export function CompoundOsBridge({
               htmlFor="lab-export-deck"
               className="block text-xs font-semibold text-[var(--ink)]"
             >
-              目标 Deck 名称
+              导出 Deck 备注
             </label>
             <input
               id="lab-export-deck"
@@ -484,25 +573,39 @@ export function CompoundOsBridge({
               value={deckName}
               onChange={(e) => setDeckName(e.target.value)}
               autoComplete="off"
+              aria-describedby="lab-export-deck-hint"
               className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 text-base text-[var(--ink)] sm:text-xs"
             />
+            <p
+              id="lab-export-deck-hint"
+              className="text-[11px] leading-snug text-[var(--ink-muted)]"
+            >
+              仅作备注；CompoundOS 导入时按所选词库（如 <code translate="no" className="font-mono">cet4</code>）落库。
+            </p>
           </div>
         </div>
 
-        <pre className="max-h-64 overflow-auto rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
-          {exportOutput}
-        </pre>
+        {scopedExportCards.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-xs text-[var(--ink-muted)]">
+            当前筛选范围下暂无可导出的语境卡。请先在「2 分钟热身」或「阅读长难句快拆」中收藏卡片，或将范围切换为「全部语境卡」。
+          </div>
+        ) : (
+          <pre className="max-h-64 overflow-auto rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+            {exportOutput}
+          </pre>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => void handleCopyExport()}
-            className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white"
+            disabled={scopedExportCards.length === 0}
+            className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white disabled:opacity-45"
           >
             {copiedKey === "export" ? (
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             )}
             <span>
               {copiedKey === "export"
@@ -514,17 +617,34 @@ export function CompoundOsBridge({
           <button
             type="button"
             onClick={handleDownloadExport}
-            className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-4 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]/50"
+            disabled={scopedExportCards.length === 0}
+            className={`lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 text-xs font-semibold disabled:opacity-45 ${
+              downloadedFilename
+                ? "border-[var(--correct)]/45 bg-[var(--correct-soft)] text-[var(--correct)]"
+                : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]/50"
+            }`}
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            {downloadedFilename ? (
+              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            )}
             <span>
-              下载{" "}
-              {exportFormat === "markdown" || exportFormat === "markdown_table"
-                ? "Markdown"
-                : "JSON"}{" "}
-              文件
+              {downloadedFilename
+                ? `已触发下载 (${isMarkdownExport ? ".md" : ".json"})`
+                : `下载 ${isMarkdownExport ? "Markdown" : "JSON"} 文件`}
             </span>
           </button>
+
+          {downloadedFilename && (
+            <span
+              role="status"
+              aria-live="polite"
+              className="text-[11px] font-medium text-[var(--correct)]"
+            >
+              文件名：<code translate="no" className="font-mono">{downloadedFilename}</code>
+            </span>
+          )}
         </div>
       </section>
 
@@ -534,10 +654,24 @@ export function CompoundOsBridge({
         className="space-y-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6"
       >
         <div className="space-y-1">
-          <h2 className="text-base font-bold text-[var(--ink)]">
-            个人复利台 CompoundOS 快捷返回设置
-          </h2>
-          <p className="text-xs text-[var(--ink-muted)]">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-base font-bold text-[var(--ink)]">
+              CompoundOS 复利台快捷返回设置
+            </h2>
+            <span
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                compoundOsUrl
+                  ? "border-[var(--correct)]/35 bg-[var(--correct-soft)] text-[var(--correct)]"
+                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)]"
+              }`}
+            >
+              {compoundOsUrl && (
+                <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+              )}
+              <span>{compoundOsUrl ? "已绑定快捷返回" : "未绑定"}</span>
+            </span>
+          </div>
+          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
             仅保存在当前浏览器 <code translate="no">localStorage</code>，不上传服务器。设置后顶部栏会显示一键回访按钮。
           </p>
         </div>
@@ -617,7 +751,7 @@ export function CompoundOsBridge({
               href={compoundOsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 text-xs font-semibold text-[var(--accent)]"
+              className="lab-tappable inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
             >
               <span>立即前往 CompoundOS 复利台</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
