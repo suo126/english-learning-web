@@ -46,12 +46,22 @@ export function readReadingPreferences(): ReadingPreferences {
   }
 }
 
+export const THEME_CHROME_COLORS: Record<ReadingTheme, string> = {
+  paper: "#faf8f3",
+  sage: "#eef4ed",
+  dark: "#15171a",
+};
+
 export function applyReadingPreferences(prefs: ReadingPreferences): void {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
   root.dataset.theme = prefs.theme;
   root.dataset.readingSize = prefs.fontSize;
   root.dataset.readingLeading = prefs.lineHeight;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute("content", THEME_CHROME_COLORS[prefs.theme]);
+  }
 }
 
 export function saveReadingPreferences(prefs: ReadingPreferences): void {

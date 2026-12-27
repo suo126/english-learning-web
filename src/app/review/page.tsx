@@ -40,7 +40,7 @@ export default async function ReviewPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-6xl p-8 text-sm text-[var(--ink-muted)]">
-          正在加载错题与生词本...
+          正在加载错题与生词本…
         </div>
       }
     >

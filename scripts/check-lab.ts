@@ -86,6 +86,10 @@ async function main() {
       makeSameOriginRequest("http://localhost:3000/api/lab/status")
     );
     assert.equal(disabledStatusRes.status, 200);
+    assert.equal(
+      disabledStatusRes.headers.get("x-robots-tag"),
+      "noindex, nofollow"
+    );
     const disabledStatusBody = (await disabledStatusRes.json()) as {
       enabled: boolean;
       authenticated: boolean;
@@ -117,6 +121,7 @@ async function main() {
         makeSameOriginRequest("http://localhost:3000/api/lab/cards")
       );
       assert.equal(res.status, 401);
+      assert.equal(res.headers.get("x-robots-tag"), "noindex, nofollow");
       const body = (await res.json()) as { error?: { message?: string } };
       assert.ok(
         !body.error?.message?.includes("COMPOUND_LAB_CODE"),
@@ -283,6 +288,10 @@ async function main() {
       makeSameOriginRequest("http://localhost:3000/api/lab/status", {
         cookie: cookieHeader,
       })
+    );
+    assert.equal(
+      authedStatusRes.headers.get("x-robots-tag"),
+      "noindex, nofollow"
     );
     const authedStatus = (await authedStatusRes.json()) as {
       enabled: boolean;
@@ -831,6 +840,7 @@ async function main() {
       })
     );
     assert.equal(listRes.status, 200);
+    assert.equal(listRes.headers.get("x-robots-tag"), "noindex, nofollow");
     const listed = (await listRes.json()) as {
       items: Array<{ id: number }>;
       summary: { total: number; todayCount: number; dateKey: string };

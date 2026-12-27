@@ -8,6 +8,7 @@ import {
   clearLabAuthFailures,
   createLabSessionCookieValue,
   isLabEnabled,
+  LAB_API_HEADERS,
   LAB_SESSION_MAX_AGE_SEC,
   recordLabAuthFailure,
   verifyLabCode,
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
       },
       {
         status: 503,
-        headers: { "Cache-Control": "no-store" },
+        headers: LAB_API_HEADERS,
       }
     );
   }
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
       {
         status: 429,
         headers: {
-          "Cache-Control": "no-store",
+          ...LAB_API_HEADERS,
           "Retry-After": String(limit.retryAfterSec),
         },
       }
@@ -71,7 +72,7 @@ export async function POST(req: Request) {
       },
       {
         status: 400,
-        headers: { "Cache-Control": "no-store" },
+        headers: LAB_API_HEADERS,
       }
     );
   }
@@ -79,7 +80,7 @@ export async function POST(req: Request) {
   const ok = verifyLabCode(parsed.data.code);
   if (!ok) {
     const failure = recordLabAuthFailure(ip);
-    const headers: Record<string, string> = { "Cache-Control": "no-store" };
+    const headers: Record<string, string> = { ...LAB_API_HEADERS };
     if (failure.retryAfterSec > 0) {
       headers["Retry-After"] = String(failure.retryAfterSec);
     }
@@ -114,7 +115,7 @@ export async function POST(req: Request) {
     },
     {
       status: 200,
-      headers: { "Cache-Control": "no-store" },
+      headers: LAB_API_HEADERS,
     }
   );
   return applyLabSessionCookie(res, cookieValue);

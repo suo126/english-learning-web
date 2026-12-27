@@ -17,7 +17,7 @@ import { consumeAndStripWindowInvite } from "@/lib/lab/invite-url";
 
 interface LabGateProps {
   enabled: boolean;
-  initialInvite?: { code: string | null; found: boolean } | null;
+  initialInvite?: { code: string | null; found: boolean; seq: number } | null;
   onUnlocked: (expiresAt: string | null) => void;
 }
 
@@ -28,7 +28,8 @@ export function LabGate({ enabled, initialInvite, onUnlocked }: LabGateProps) {
   const [inviteChecking, setInviteChecking] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const inviteAttemptedRef = useRef(false);
+  const lastInviteSeqRef = useRef<number>(-1);
+  const windowInviteCheckedRef = useRef(false);
 
   const submitCode = async (candidateCode: string, fromInvite = false) => {
     const trimmed = candidateCode.trim();
@@ -88,24 +89,31 @@ export function LabGate({ enabled, initialInvite, onUnlocked }: LabGateProps) {
   };
 
   useEffect(() => {
-    if (inviteAttemptedRef.current) return;
     if (typeof window === "undefined") return;
 
-    // Prefer invite already extracted & scrubbed by LabWorkspaceClient; fallback to window URL
-    const parsed =
-      initialInvite && initialInvite.found
-        ? initialInvite
-        : consumeAndStripWindowInvite();
+    // 1. Handle invites forwarded from LabWorkspaceClient (both mount & same-document hashchange)
+    if (initialInvite && initialInvite.found) {
+      if (initialInvite.seq <= lastInviteSeqRef.current) return;
+      lastInviteSeqRef.current = initialInvite.seq;
+      if (!enabled) return;
+      if (!initialInvite.code || !initialInvite.code.trim()) {
+        setErrorMsg("邀请链接缺少有效认证码，请手动输入");
+        return;
+      }
+      void submitCode(initialInvite.code, true);
+      return;
+    }
+
+    // 2. Fallback: inspect window URL once if LabGate mounted directly
+    if (windowInviteCheckedRef.current) return;
+    windowInviteCheckedRef.current = true;
+    const parsed = consumeAndStripWindowInvite();
     if (!parsed.found) return;
-
-    inviteAttemptedRef.current = true;
-
     if (!enabled) return;
     if (!parsed.code || !parsed.code.trim()) {
       setErrorMsg("邀请链接缺少有效认证码，请手动输入");
       return;
     }
-
     void submitCode(parsed.code, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, initialInvite]);
@@ -116,17 +124,17 @@ export function LabGate({ enabled, initialInvite, onUnlocked }: LabGateProps) {
       className="mx-auto flex min-h-[calc(100dvh-56px)] w-full max-w-md flex-col justify-center px-4 py-10"
     >
       <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-6 shadow-xs sm:p-8">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+        <div className="mb-5 flex items-center gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]">
             <FlaskConical className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-              Private Study Lab
-            </p>
-            <h1 className="text-lg font-bold tracking-tight text-[var(--ink)]">
+            <h1 className="text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
               实验精学区门禁
             </h1>
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              私人语境精学与复利联调工作台
+            </p>
           </div>
         </div>
 

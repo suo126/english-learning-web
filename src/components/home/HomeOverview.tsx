@@ -288,7 +288,7 @@ export function HomeOverview({
                 {daysRemaining > 0 ? (
                   <>
                     <span className="text-xs text-[var(--ink-muted)]">距考场还有</span>
-                    <span className="text-2xl font-extrabold tracking-tight text-[var(--accent)]">
+                    <span className="text-2xl font-extrabold tracking-tight text-[var(--accent)] tabular-nums">
                       {daysRemaining}
                     </span>
                     <span className="text-xs font-semibold text-[var(--ink)]">天</span>
@@ -405,12 +405,12 @@ export function HomeOverview({
         {/* 3 Compact KPI Tiles */}
         <div className="grid grid-cols-3 gap-2.5 lg:col-span-4">
           <div className="flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center">
-            <div className="text-xl font-bold text-[var(--ink)]">{paperCount}</div>
+            <div className="text-xl font-bold text-[var(--ink)] tabular-nums">{paperCount}</div>
             <div className="text-[11px] text-[var(--ink-muted)]">收录套卷</div>
           </div>
           <Link
             href="/review"
-            className="flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center transition hover:border-[var(--accent)]/40"
+            className="lab-tappable flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center hover:border-[var(--accent)]/40"
           >
             {loading ? (
               <div
@@ -419,7 +419,7 @@ export function HomeOverview({
               />
             ) : (
               <div
-                className={`text-xl font-bold ${
+                className={`text-xl font-bold tabular-nums ${
                   (unresolvedWrongs ?? 0) > 0
                     ? "text-[var(--wrong)]"
                     : "text-[var(--correct)]"
@@ -432,7 +432,7 @@ export function HomeOverview({
           </Link>
           <Link
             href="/review?tab=vocab"
-            className="flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center transition hover:border-[var(--accent)]/40"
+            className="lab-tappable flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center hover:border-[var(--accent)]/40"
           >
             {loading ? (
               <div
@@ -440,7 +440,7 @@ export function HomeOverview({
                 aria-label="加载复习中生词数"
               />
             ) : (
-              <div className="text-xl font-bold text-[var(--accent)]">
+              <div className="text-xl font-bold text-[var(--accent)] tabular-nums">
                 {learningVocab ?? "—"}
               </div>
             )}

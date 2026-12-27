@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifySameOrigin } from "@/lib/http/origin";
-import { clearLabSessionCookie } from "@/lib/lab/auth";
+import { clearLabSessionCookie, LAB_API_HEADERS } from "@/lib/lab/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     { ok: true, authenticated: false },
     {
       status: 200,
-      headers: { "Cache-Control": "no-store" },
+      headers: LAB_API_HEADERS,
     }
   );
   return clearLabSessionCookie(res);

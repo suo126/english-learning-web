@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { isLabEnabled, verifyLabRequest } from "@/lib/lab/auth";
+import {
+  isLabEnabled,
+  LAB_API_HEADERS,
+  verifyLabRequest,
+} from "@/lib/lab/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +18,7 @@ export async function GET(req: Request) {
       },
       {
         status: 200,
-        headers: { "Cache-Control": "no-store" },
+        headers: LAB_API_HEADERS,
       }
     );
   }
@@ -28,7 +32,7 @@ export async function GET(req: Request) {
     },
     {
       status: 200,
-      headers: { "Cache-Control": "no-store" },
+      headers: LAB_API_HEADERS,
     }
   );
 }

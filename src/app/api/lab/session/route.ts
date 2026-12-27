@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireLabSession } from "@/lib/lab/auth";
+import { LAB_API_HEADERS, requireLabSession } from "@/lib/lab/auth";
 import { getLabWarmupSession } from "@/lib/lab/content";
 
 export const dynamic = "force-dynamic";
@@ -23,13 +23,13 @@ export async function GET(req: Request) {
     });
     return NextResponse.json(data, {
       status: 200,
-      headers: { "Cache-Control": "no-store" },
+      headers: LAB_API_HEADERS,
     });
   } catch (err) {
     console.error("[lab/session] failed:", err);
     return NextResponse.json(
       { error: { code: "INTERNAL", message: "加载今日热身语料失败，请稍后重试" } },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      { status: 500, headers: LAB_API_HEADERS }
     );
   }
 }

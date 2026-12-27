@@ -10,7 +10,7 @@ import {
 import { findOfflineGloss } from "@/lib/dict/offline-glossary";
 import { normalizeWord, wordCandidates } from "@/lib/dict/service";
 import { verifySameOrigin } from "@/lib/http/origin";
-import { requireLabSession } from "@/lib/lab/auth";
+import { LAB_API_HEADERS, requireLabSession } from "@/lib/lab/auth";
 import {
   computeNextFsrs,
   isLabCardDue,
@@ -139,14 +139,14 @@ export async function GET(req: Request) {
       },
       {
         status: 200,
-        headers: { "Cache-Control": "no-store" },
+        headers: LAB_API_HEADERS,
       }
     );
   } catch (err) {
     console.error("[lab/cards GET] failed:", err);
     return NextResponse.json(
       { error: { code: "INTERNAL", message: "读取语境挖句本失败" } },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      { status: 500, headers: LAB_API_HEADERS }
     );
   }
 }
@@ -169,7 +169,7 @@ export async function POST(req: Request) {
           details: parsed.error.issues,
         },
       },
-      { status: 400, headers: { "Cache-Control": "no-store" } }
+      { status: 400, headers: LAB_API_HEADERS }
     );
   }
 
@@ -178,7 +178,7 @@ export async function POST(req: Request) {
   if (!expressionKey) {
     return NextResponse.json(
       { error: { code: "INVALID_INPUT", message: "目标表达不能为空" } },
-      { status: 400, headers: { "Cache-Control": "no-store" } }
+      { status: 400, headers: LAB_API_HEADERS }
     );
   }
 
@@ -345,13 +345,13 @@ export async function POST(req: Request) {
     const saved = savedRows[0] ? enrichCard(savedRows[0], now) : null;
     return NextResponse.json(
       { item: saved },
-      { status: 201, headers: { "Cache-Control": "no-store" } }
+      { status: 201, headers: LAB_API_HEADERS }
     );
   } catch (err) {
     console.error("[lab/cards POST] failed:", err);
     return NextResponse.json(
       { error: { code: "INTERNAL", message: "收藏语境卡失败，请稍后重试" } },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      { status: 500, headers: LAB_API_HEADERS }
     );
   }
 }
@@ -368,7 +368,7 @@ export async function PATCH(req: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: { code: "INVALID_INPUT", message: "更新参数不合法" } },
-      { status: 400, headers: { "Cache-Control": "no-store" } }
+      { status: 400, headers: LAB_API_HEADERS }
     );
   }
 
@@ -388,7 +388,7 @@ export async function PATCH(req: Request) {
     if (existingRows.length === 0) {
       return NextResponse.json(
         { error: { code: "NOT_FOUND", message: "语境卡不存在" } },
-        { status: 404, headers: { "Cache-Control": "no-store" } }
+        { status: 404, headers: LAB_API_HEADERS }
       );
     }
 
@@ -424,7 +424,7 @@ export async function PATCH(req: Request) {
                 message: "该句子中已存在相同目标表达的语境卡",
               },
             },
-            { status: 409, headers: { "Cache-Control": "no-store" } }
+            { status: 409, headers: LAB_API_HEADERS }
           );
         }
       }
@@ -468,7 +468,7 @@ export async function PATCH(req: Request) {
 
     return NextResponse.json(
       { item: updatedRows[0] ? enrichCard(updatedRows[0], now) : null },
-      { status: 200, headers: { "Cache-Control": "no-store" } }
+      { status: 200, headers: LAB_API_HEADERS }
     );
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -480,13 +480,13 @@ export async function PATCH(req: Request) {
             message: "该句子中已存在相同目标表达的语境卡",
           },
         },
-        { status: 409, headers: { "Cache-Control": "no-store" } }
+        { status: 409, headers: LAB_API_HEADERS }
       );
     }
     console.error("[lab/cards PATCH] failed:", err);
     return NextResponse.json(
       { error: { code: "INTERNAL", message: "更新语境卡失败" } },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      { status: 500, headers: LAB_API_HEADERS }
     );
   }
 }
@@ -503,7 +503,7 @@ export async function DELETE(req: Request) {
   if (!Number.isInteger(id) || id <= 0) {
     return NextResponse.json(
       { error: { code: "INVALID_INPUT", message: "无效的卡片 ID" } },
-      { status: 400, headers: { "Cache-Control": "no-store" } }
+      { status: 400, headers: LAB_API_HEADERS }
     );
   }
 
@@ -520,13 +520,13 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json(
       { ok: true },
-      { status: 200, headers: { "Cache-Control": "no-store" } }
+      { status: 200, headers: LAB_API_HEADERS }
     );
   } catch (err) {
     console.error("[lab/cards DELETE] failed:", err);
     return NextResponse.json(
       { error: { code: "INTERNAL", message: "删除语境卡失败" } },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      { status: 500, headers: LAB_API_HEADERS }
     );
   }
 }
