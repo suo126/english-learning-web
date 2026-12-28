@@ -3632,7 +3632,7 @@ export function PracticeWorkspace({
 
       {/* Sub-unit selector pills for Reading / Listening */}
       {activePart === "reading" && paper.parts.reading && (
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {paper.parts.reading.units.map((u) => {
             const uAnswered = u.questions.filter((q) =>
               Boolean(answers[q.id])
@@ -3644,7 +3644,7 @@ export function PracticeWorkspace({
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("reading", u.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs tabular-nums transition sm:min-h-0 ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs tabular-nums transition sm:min-h-0 ${
                   active
                     ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
                     : "bg-[var(--paper-subtle)]/70 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -3665,7 +3665,7 @@ export function PracticeWorkspace({
       )}
 
       {activePart === "listening" && paper.parts.listening && (
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {paper.parts.listening.units.map((u) => {
             const uAnswered = u.questions.filter((q) =>
               Boolean(answers[q.id])
@@ -3679,7 +3679,7 @@ export function PracticeWorkspace({
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("listening", u.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs tabular-nums transition sm:min-h-0 ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs tabular-nums transition sm:min-h-0 ${
                   isCurrentlyPlayingUnit
                     ? active
                       ? "bg-amber-100 font-semibold text-amber-950 ring-1 ring-amber-400/60"

@@ -232,7 +232,7 @@ export function StudyShareCardButton({
       ) : (
         <>
           <Share2 className="h-3.5 w-3.5" />
-          <span>生成成绩战报图 (.png)</span>
+          <span>生成战报图</span>
         </>
       )}
     </button>

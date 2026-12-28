@@ -18,15 +18,15 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Hero & Today's Study Cockpit */}
-      <section className="mb-6 rounded-3xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6">
+      <section className="mb-6 rounded-3xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xs sm:p-6">
         <div className="max-w-3xl">
-          <p className="mb-2 text-xs font-medium text-[var(--accent)]">
+          <p className="mb-1.5 text-xs font-medium text-[var(--accent)] sm:mb-2">
             CET-4 · 2020–2025 历年真题
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
             四级真题 · 刷题与精读
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:mt-2">
             <span className="tabular-nums">{papers.length}</span> 套历年真题，可整卷模考或按题型专项练；做题记录、错题与生词自动保存在本机。
           </p>
         </div>

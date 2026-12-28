@@ -317,7 +317,7 @@ export function DrillClient({ papers }: DrillClientProps) {
       {/* Adaptive CET-4 / CET-6 Level Switcher (activates automatically when CET-6 papers exist) */}
       {availableExamTypes.length > 1 && (
         <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-3 text-xs shadow-xs">
-          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]/80">
+          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
             题库级别
           </span>
           {(
@@ -471,7 +471,7 @@ export function DrillClient({ papers }: DrillClientProps) {
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
           {/* Batch Size */}
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
               连刷篇数
             </span>
             {BATCH_SIZES.map((sz) => (
@@ -492,7 +492,7 @@ export function DrillClient({ papers }: DrillClientProps) {
 
           {/* Mode */}
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
               模式
             </span>
             {(
@@ -519,7 +519,7 @@ export function DrillClient({ papers }: DrillClientProps) {
 
           {/* Status Filter */}
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
               排序
             </span>
             {(
@@ -546,7 +546,7 @@ export function DrillClient({ papers }: DrillClientProps) {
 
           {/* Year Filter */}
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="text-[11px] font-medium text-[var(--ink-muted)]">
               年份
             </span>
             <select

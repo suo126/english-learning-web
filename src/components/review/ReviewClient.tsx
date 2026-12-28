@@ -889,7 +889,7 @@ export function ReviewClient({
           {/* Error-tag quick filter pills */}
           {wrongs.length > 0 && (
             <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-2 shadow-xs">
-              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)]/80">
+              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)]">
                 <Tag className="h-3 w-3" />
                 <span>错因筛选</span>
               </span>

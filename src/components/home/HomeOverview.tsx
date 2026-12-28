@@ -247,11 +247,11 @@ export function HomeOverview({
     : "按题型专项突破";
 
   return (
-    <div className="mt-4 space-y-4 border-t border-[var(--paper-border)] pt-4">
+    <div className="mt-3 space-y-3 border-t border-[var(--paper-border)] pt-3 sm:mt-4 sm:space-y-4 sm:pt-4">
       {/* Row 1: Countdown Hero Card + 28-Day Streak + Low-Contrast Stat Summary */}
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
         {/* Exam Countdown Card (Single Primary Hero Metric) */}
-        <div className="flex flex-col justify-between rounded-xl border border-[var(--accent)]/20 bg-[var(--accent-soft)] p-4 lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-xl border border-[var(--accent)]/20 bg-[var(--accent-soft)] p-3 sm:p-4 lg:col-span-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--accent)]">
               <CalendarClock className="h-3.5 w-3.5 shrink-0" />
@@ -283,7 +283,7 @@ export function HomeOverview({
           </div>
 
           {!editingDate ? (
-            <div className="mt-3 flex items-end justify-between gap-2">
+            <div className="mt-2 flex items-end justify-between gap-2 sm:mt-3">
               <div className="flex items-baseline gap-1.5">
                 {daysRemaining > 0 ? (
                   <>
@@ -348,7 +348,7 @@ export function HomeOverview({
         </div>
 
         {/* Streak + 28-Day Activity Heatmap */}
-        <div className="flex flex-col justify-between rounded-xl bg-[var(--paper-subtle)]/70 p-4 lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-xl bg-[var(--paper-subtle)]/70 p-3 sm:p-4 lg:col-span-4">
           <div className="flex items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-1.5 text-[var(--ink-muted)]">
               <Flame
@@ -375,7 +375,7 @@ export function HomeOverview({
             </span>
           </div>
 
-          <div className="mt-3">
+          <div className="mt-2 sm:mt-3">
             <div
               className="grid grid-cols-14 gap-1"
               aria-label="近 28 天学习活跃记录"
@@ -396,18 +396,18 @@ export function HomeOverview({
                 );
               })}
             </div>
-            <div className="mt-2 text-[11px] text-[var(--ink-muted)]">
+            <div className="mt-1.5 text-[11px] text-[var(--ink-muted)] sm:mt-2">
               近 28 天活跃
             </div>
           </div>
         </div>
 
         {/* Low-Contrast Stat Summary Row */}
-        <div className="flex flex-col justify-between rounded-xl bg-[var(--paper-subtle)]/70 p-4 lg:col-span-4">
-          <div className="text-xs font-medium text-[var(--ink-muted)]">
+        <div className="flex flex-col justify-between rounded-xl bg-[var(--paper-subtle)]/70 p-3 sm:p-4 lg:col-span-4">
+          <div className="hidden text-xs font-medium text-[var(--ink-muted)] sm:block">
             学习概览
           </div>
-          <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)]">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)] sm:mt-3">
             <span className="inline-flex items-baseline gap-1">
               <span>收录</span>
               <strong className="text-sm font-semibold text-[var(--ink)] tabular-nums">
@@ -458,7 +458,7 @@ export function HomeOverview({
       </div>
 
       {/* Row 2: Today's Review Queue & Quick Launch Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--paper-border)] pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--paper-border)] pt-3 sm:gap-3 sm:pt-4">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-medium text-[var(--ink-muted)]">今日待办</span>
 

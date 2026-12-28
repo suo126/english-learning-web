@@ -935,7 +935,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         {/* Adaptive Exam Level Switcher (auto-activates once CET-6 papers exist) */}
         {availableExamTypes.length > 1 && (
           <div className="flex flex-wrap items-center gap-1 text-xs">
-            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
               级别
             </span>
             {(
@@ -972,7 +972,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
         {/* Year Filter Pills */}
         <div className="flex flex-wrap items-center gap-1 text-xs">
-          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]/80">
+          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
             年份
           </span>
           <button
@@ -1004,7 +1004,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
         {/* Mutually Exclusive Type Filter Pills */}
         <div className="flex flex-wrap items-center gap-1 text-xs">
-          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]/80">
+          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
             卷型
           </span>
           {(
@@ -1047,7 +1047,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         {/* Audio & Progress Status Filters */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
               音频
             </span>
             {(
@@ -1073,7 +1073,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]/80">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
               状态
             </span>
             {(
@@ -1168,19 +1168,26 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                         </span>
                       </div>
                     )}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                        {availableExamTypes.length > 1 && !isSample && (
-                          <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[var(--ink)]">
-                            {paper.examType}
-                          </span>
-                        )}
-                        <span>
-                          {isSample
-                            ? "演示卷"
-                            : `${paper.year}年${paper.month}月 · 第 ${paper.setNumber} 套`}
-                        </span>
-                      </div>
+                    <div
+                      className={`flex flex-wrap items-center gap-2 ${
+                        isSample || availableExamTypes.length > 1
+                          ? "justify-between"
+                          : "justify-end"
+                      }`}
+                    >
+                      {(isSample || availableExamTypes.length > 1) && (
+                        <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)]">
+                          {isSample ? (
+                            <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                              演示卷
+                            </span>
+                          ) : (
+                            <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[var(--ink)]">
+                              {paper.examType}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${audioBadge.cls}`}
