@@ -203,8 +203,8 @@ export function TranslationView({
         {!showReference ? (
           <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">
             {studyMode === "wrong"
-              ? "错题重考模式下，提交后将展示完整参考译文、逐句拆解与智能批改。"
-              : "考试模式下，提交后将展示完整参考译文、逐句拆解与智能批改。"}
+              ? "错题重考模式下，提交后将展示完整参考译文、逐句拆解与 AI 批改。"
+              : "考试模式下，提交后将展示完整参考译文、逐句拆解与 AI 批改。"}
           </div>
         ) : (
           referenceContent

@@ -101,13 +101,13 @@ export function AppearancePopover() {
           aria-label="阅读偏好设置"
           className="origin-top-right absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xl"
         >
-          <div className="space-y-3.5 text-xs">
+          <div className="space-y-4 text-xs">
             {/* Theme */}
             <div>
-              <div className="mb-1.5 font-semibold text-[var(--ink)]">
+              <div className="mb-2 font-semibold text-[var(--ink)]">
                 阅读主题
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-2">
                 {THEMES.map((t) => {
                   const Icon = t.icon;
                   const active = prefs.theme === t.id;
@@ -117,9 +117,9 @@ export function AppearancePopover() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => updatePrefs({ theme: t.id })}
-                      className={`lab-tappable flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 font-medium ${
+                      className={`lab-tappable flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-lg border px-2 py-2 font-medium ${
                         active
-                          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30"
+                          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                           : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                       }`}
                     >
@@ -142,10 +142,10 @@ export function AppearancePopover() {
 
             {/* Font Size */}
             <div>
-              <div className="mb-1.5 font-semibold text-[var(--ink)]">
+              <div className="mb-2 font-semibold text-[var(--ink)]">
                 英文阅读字号
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-2">
                 {FONT_SIZES.map((s) => (
                   <button
                     key={s.id}
@@ -166,10 +166,10 @@ export function AppearancePopover() {
 
             {/* Line Height */}
             <div>
-              <div className="mb-1.5 font-semibold text-[var(--ink)]">
+              <div className="mb-2 font-semibold text-[var(--ink)]">
                 英文行距
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-2">
                 {LINE_HEIGHTS.map((l) => (
                   <button
                     key={l.id}

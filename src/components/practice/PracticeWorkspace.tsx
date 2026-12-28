@@ -3023,130 +3023,138 @@ export function PracticeWorkspace({
           </div>
 
           {/* P0-B: exam countdown vs practice count-up (optional countdown) */}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="mt-2 flex flex-wrap items-center gap-2">
             {studyMode === "exam" && !reviewMode ? (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${examCountdownTone}`}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums ${examCountdownTone}`}
                 title="全真模考倒计时，归零时会弹出发卷确认"
               >
                 <Clock className="h-3.5 w-3.5" />
                 剩余 {formatTimer(examRemainingSec)}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--ink)]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--ink)] tabular-nums">
                 <Clock className="h-3.5 w-3.5" />
                 {!reviewMode && timerSettings.practiceCountdown
                   ? `剩余 ${formatTimer(Math.max(0, suggestedTotalSec - elapsedSec))}`
                   : `已用 ${formatTimer(elapsedSec)}`}
               </span>
             )}
-            <span className="text-[11px] text-[var(--ink-muted)]">
+            <span className="hidden text-[11px] text-[var(--ink-muted)] tabular-nums sm:inline">
               建议 {suggestedTotalMinutes} 分钟 · 本模块{PART_LABELS[activePart]}{" "}
               {PART_SUGGESTED_MINUTES[activePart]} 分钟
             </span>
-            {studyMode !== "exam" && !reviewMode && (
-              <button
-                type="button"
-                onClick={() => setTimerPaused((v) => !v)}
-                className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-[11px] font-semibold transition sm:min-h-0 sm:px-2 ${
-                  timerPaused
-                    ? "border-amber-300 bg-amber-50 text-amber-800"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-                title="暂停后答题时间不再累计；阅读 / 分析模式本身不计时"
-              >
-                {timerPaused ? (
-                  <>
-                    <Play className="h-3 w-3" />
-                    继续计时
-                  </>
-                ) : (
-                  <>
-                    <Pause className="h-3 w-3" />
-                    暂停计时
-                  </>
-                )}
-              </button>
-            )}
-            <div ref={timerSettingsRef} className="relative">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setTimerSettingsOpen((v) => !v);
-                }}
-                aria-haspopup="dialog"
-                aria-expanded={timerSettingsOpen}
-                className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-1 text-[11px] font-semibold transition sm:min-h-0 sm:px-2 ${
-                  timerSettingsOpen
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-                title="计时与交卷设置"
-              >
-                <Settings2 className="h-3 w-3" />
-                计时设置
-              </button>
-              {timerSettingsOpen && (
-                <div
-                  role="dialog"
-                  aria-label="计时与交卷设置"
-                  onClick={(e) => e.stopPropagation()}
-                  className="absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xl ring-1 ring-black/5"
-                >
-                  <p className="text-[11px] font-semibold text-[var(--ink)]">
-                    计时与交卷
-                  </p>
-                  <label className="mt-2 flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-2">
-                    <input
-                      type="checkbox"
-                      checked={timerSettings.examAutoSubmit}
-                      onChange={(e) =>
-                        setTimerSettings((prev) => ({
-                          ...prev,
-                          examAutoSubmit: e.target.checked,
-                        }))
-                      }
-                      className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
-                    />
-                    <span>
-                      <span className="block text-xs font-semibold text-[var(--ink)]">
-                        倒计时结束自动交卷
-                      </span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                        仅在全真模考生效；关闭后时间到会弹出发卷确认，由你决定何时交卷。
-                      </span>
-                    </span>
-                  </label>
-                  <label className="mt-1.5 flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-2">
-                    <input
-                      type="checkbox"
-                      checked={timerSettings.practiceCountdown}
-                      onChange={(e) =>
-                        setTimerSettings((prev) => ({
-                          ...prev,
-                          practiceCountdown: e.target.checked,
-                        }))
-                      }
-                      className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
-                    />
-                    <span>
-                      <span className="block text-xs font-semibold text-[var(--ink)]">
-                        练习模式显示倒计时
-                      </span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                        打开后练习模式按建议用时倒计时显示；默认正向累计已用时间。
-                      </span>
-                    </span>
-                  </label>
-                </div>
+            <div className="inline-flex items-center rounded-lg bg-[var(--paper-subtle)]/80 p-0.5">
+              {studyMode !== "exam" && !reviewMode && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setTimerPaused((v) => !v)}
+                    className={`inline-flex min-h-[44px] items-center gap-1 rounded-md px-3 py-1 text-[11px] font-medium transition sm:min-h-0 sm:px-2 ${
+                      timerPaused
+                        ? "bg-amber-50 font-semibold text-amber-800"
+                        : "text-[var(--ink-muted)] hover:bg-[var(--paper-surface)] hover:text-[var(--ink)]"
+                    }`}
+                    title="暂停后答题时间不再累计；阅读 / 分析模式本身不计时"
+                  >
+                    {timerPaused ? (
+                      <>
+                        <Play className="h-3 w-3" />
+                        继续计时
+                      </>
+                    ) : (
+                      <>
+                        <Pause className="h-3 w-3" />
+                        暂停计时
+                      </>
+                    )}
+                  </button>
+                  <span
+                    aria-hidden="true"
+                    className="mx-0.5 h-3.5 w-px bg-[var(--paper-border)]"
+                  />
+                </>
               )}
+              <div ref={timerSettingsRef} className="relative">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setTimerSettingsOpen((v) => !v);
+                  }}
+                  aria-haspopup="dialog"
+                  aria-expanded={timerSettingsOpen}
+                  className={`inline-flex min-h-[44px] items-center gap-1 rounded-md px-3 py-1 text-[11px] font-medium transition sm:min-h-0 sm:px-2 ${
+                    timerSettingsOpen
+                      ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                      : "text-[var(--ink-muted)] hover:bg-[var(--paper-surface)] hover:text-[var(--ink)]"
+                  }`}
+                  title="计时与交卷设置"
+                >
+                  <Settings2 className="h-3 w-3" />
+                  计时设置
+                </button>
+                {timerSettingsOpen && (
+                  <div
+                    role="dialog"
+                    aria-label="计时与交卷设置"
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xl ring-1 ring-black/5"
+                  >
+                    <p className="text-[11px] font-semibold text-[var(--ink)]">
+                      计时与交卷
+                    </p>
+                    <label className="mt-2 flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-2">
+                      <input
+                        type="checkbox"
+                        checked={timerSettings.examAutoSubmit}
+                        onChange={(e) =>
+                          setTimerSettings((prev) => ({
+                            ...prev,
+                            examAutoSubmit: e.target.checked,
+                          }))
+                        }
+                        className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
+                      />
+                      <span>
+                        <span className="block text-xs font-semibold text-[var(--ink)]">
+                          倒计时结束自动交卷
+                        </span>
+                        <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                          仅在全真模考生效；关闭后时间到会弹出发卷确认，由你决定何时交卷。
+                        </span>
+                      </span>
+                    </label>
+                    <label className="mt-1.5 flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 py-2">
+                      <input
+                        type="checkbox"
+                        checked={timerSettings.practiceCountdown}
+                        onChange={(e) =>
+                          setTimerSettings((prev) => ({
+                            ...prev,
+                            practiceCountdown: e.target.checked,
+                          }))
+                        }
+                        className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
+                      />
+                      <span>
+                        <span className="block text-xs font-semibold text-[var(--ink)]">
+                          练习模式显示倒计时
+                        </span>
+                        <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                          打开后练习模式按建议用时倒计时显示；默认正向累计已用时间。
+                        </span>
+                      </span>
+                    </label>
+                  </div>
+                )}
+              </div>
             </div>
             {studyMode === "exam" && !reviewMode && (
               <button
                 type="button"
                 onClick={() => handleModeChange("study")}
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 sm:min-h-0 sm:px-2"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 sm:min-h-0 sm:px-2"
                 title="退出全真模考，作答与计时会保留"
               >
                 退出考试
@@ -3194,7 +3202,7 @@ export function PracticeWorkspace({
               </span>
               {currentUnitWrongIds.length > 0 && studyMode !== "wrong" && (
                 <span
-                  className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700"
+                  className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700 tabular-nums"
                   title={`本篇待攻克 ${currentUnitWrongIds.length} 题`}
                 >
                   错{currentUnitWrongIds.length}
@@ -3232,7 +3240,7 @@ export function PracticeWorkspace({
                         aria-selected={isSelected}
                         disabled={isDisabled}
                         onClick={() => handleModeChange(item.id)}
-                        className={`flex w-full items-start justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left transition ${
+                        className={`flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left transition ${
                           isDisabled
                             ? "cursor-not-allowed opacity-50"
                             : isSelected
@@ -3312,15 +3320,15 @@ export function PracticeWorkspace({
       </div>
 
         {/* P0-B module switch strip: sticky under TopNav (top-14) so 写作 / 听力 / 阅读 / 翻译 stay reachable */}
-        <div className="sticky top-14 z-20 -mx-4 mb-4 flex items-center gap-1.5 overflow-x-auto border-b border-[var(--paper-border)] bg-[var(--paper-bg)]/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="sticky top-14 z-20 -mx-4 mb-4 flex items-center gap-2 overflow-x-auto border-b border-[var(--paper-border)] bg-[var(--paper-bg)]/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
           {paper.parts.reading && (
             <button
               type="button"
               onClick={() => switchPart("reading")}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition sm:min-h-0 ${
                 activePart === "reading"
-                  ? "bg-[var(--ink)] text-white"
-                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
@@ -3331,10 +3339,10 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("listening")}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition sm:min-h-0 ${
                 activePart === "listening"
-                  ? "bg-[var(--ink)] text-white"
-                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               <Headphones className="h-3.5 w-3.5" />
@@ -3347,8 +3355,8 @@ export function PracticeWorkspace({
               onClick={() => switchPart("writing")}
               className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "writing"
-                  ? "bg-[var(--ink)] text-white"
-                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               <PenTool className="h-3.5 w-3.5" />
@@ -3361,8 +3369,8 @@ export function PracticeWorkspace({
               onClick={() => switchPart("translation")}
               className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "translation"
-                  ? "bg-[var(--ink)] text-white"
-                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               <Languages className="h-3.5 w-3.5" />
@@ -3636,17 +3644,17 @@ export function PracticeWorkspace({
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("reading", u.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition sm:min-h-0 ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs tabular-nums transition sm:min-h-0 ${
                   active
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "bg-[var(--paper-subtle)]/70 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 <span>
                   {u.sectionLabel} ({uAnswered}/{u.questions.length})
                 </span>
                 {uWrongCount > 0 && (
-                  <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                  <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700 tabular-nums">
                     错{uWrongCount}
                   </span>
                 )}
@@ -3671,14 +3679,14 @@ export function PracticeWorkspace({
                 key={u.id}
                 type="button"
                 onClick={() => switchUnitOrPart("listening", u.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition sm:min-h-0 ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs tabular-nums transition sm:min-h-0 ${
                   isCurrentlyPlayingUnit
                     ? active
-                      ? "border-amber-500 bg-amber-100 text-amber-950 font-semibold ring-2 ring-amber-400/50"
-                      : "border-amber-400 bg-amber-50 text-amber-900 font-semibold"
+                      ? "bg-amber-100 font-semibold text-amber-950 ring-1 ring-amber-400/60"
+                      : "bg-amber-50 font-semibold text-amber-900"
                     : active
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                      : "border-[var(--paper-border)] bg-[var(--paper-surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                      : "bg-[var(--paper-subtle)]/70 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 {isCurrentlyPlayingUnit && (
@@ -3691,7 +3699,7 @@ export function PracticeWorkspace({
                   {u.sectionLabel} ({uAnswered}/{u.questions.length})
                 </span>
                 {uWrongCount > 0 && (
-                  <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                  <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700 tabular-nums">
                     错{uWrongCount}
                   </span>
                 )}

@@ -38,10 +38,10 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
             <Award className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>最高 710 估分</span>
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+          <div className="mt-2 text-2xl font-extrabold text-[var(--ink)] tabular-nums">
             {stats.bestEstimatedScore !== null ? stats.bestEstimatedScore : "--"}
           </div>
-          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+          <div className="mt-1 text-[11px] text-[var(--ink-muted)] tabular-nums">
             {stats.bestEstimatedScore !== null
               ? stats.bestEstimatedScore >= 425
                 ? "已过 425 及格线"
@@ -55,13 +55,13 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
             <BarChart3 className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>已刷套卷 / 次数</span>
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+          <div className="mt-2 text-2xl font-extrabold text-[var(--ink)] tabular-nums">
             {stats.practicedPapersCount}
             <span className="ml-1 text-xs font-medium text-[var(--ink-muted)]">
               套 · {stats.totalAttempts} 次
             </span>
           </div>
-          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+          <div className="mt-1 text-[11px] text-[var(--ink-muted)] tabular-nums">
             待攻克错题 {stats.totalUnresolvedWrongs} 道
           </div>
         </div>
@@ -71,13 +71,13 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
             <Clock className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>累计刷题时长</span>
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+          <div className="mt-2 text-2xl font-extrabold text-[var(--ink)] tabular-nums">
             {stats.totalDurationMinutes}
             <span className="ml-1 text-xs font-medium text-[var(--ink-muted)]">
               分钟
             </span>
           </div>
-          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+          <div className="mt-1 text-[11px] text-[var(--ink-muted)]">
             持续积累，稳步提分
           </div>
         </div>
@@ -87,13 +87,13 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
             <Target className="h-3.5 w-3.5 text-[var(--correct)]" />
             <span>生词掌握进度</span>
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+          <div className="mt-2 text-2xl font-extrabold text-[var(--ink)] tabular-nums">
             {stats.masteredVocab}
             <span className="ml-1 text-xs font-medium text-[var(--ink-muted)]">
               / {stats.totalVocab}
             </span>
           </div>
-          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+          <div className="mt-1 text-[11px] text-[var(--ink-muted)] tabular-nums">
             {stats.totalVocab > 0
               ? `掌握率 ${Math.round((stats.masteredVocab / stats.totalVocab) * 100)}%`
               : "阅读点词即可一键收藏"}
@@ -102,12 +102,12 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
       </div>
 
       {/* Weakest Section Diagnosis Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)]/70 p-4 sm:px-5">
-        <div className="space-y-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent-soft)]/70 p-4 sm:px-5">
+        <div className="space-y-1">
           <div className="text-xs font-bold text-[var(--accent)]">
-            薄弱题型智能诊断
+            薄弱题型
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink)]">
+          <p className="text-xs leading-relaxed text-[var(--ink)] tabular-nums">
             {stats.weakestCategory ? (
               <>
                 当前最需要优先提分的模块是{" "}
@@ -121,7 +121,7 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
                 。建议采用“单篇精练 + 复盘定位句”集中突破。
               </>
             ) : (
-              "暂无足够做题数据。建议先完成 1 篇阅读或 1 套听力真题，系统将自动定位你的薄弱题型。"
+              "做完一套卷，这里会标出你的薄弱题型。"
             )}
           </p>
         </div>
@@ -139,11 +139,11 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
 
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Per-Section Accuracy Breakdown */}
-        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-6">
+        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-5 lg:col-span-6">
           <h3 className="text-sm font-bold text-[var(--ink)]">
             四大客观题型正确率分布
           </h3>
-          <div className="mt-4 space-y-3.5">
+          <div className="mt-4 space-y-4">
             {stats.categories.map((cat) => {
               const pct = cat.accuracyPercent ?? 0;
               const barColor =
@@ -161,7 +161,7 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
                     <span className="font-semibold text-[var(--ink)]">
                       {cat.label}
                     </span>
-                    <span className="text-[var(--ink-muted)]">
+                    <span className="text-[var(--ink-muted)] tabular-nums">
                       {cat.accuracyPercent !== null ? (
                         <>
                           <strong className="text-[var(--ink)]">
@@ -194,7 +194,7 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
         </section>
 
         {/* 710 Score Trend Chart (Pure Responsive SVG) */}
-        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs lg:col-span-6">
+        <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-5 lg:col-span-6">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
               <TrendingUp className="h-4 w-4 text-[var(--accent)]" />
@@ -312,13 +312,13 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
       </div>
 
       {/* Reading Error Tag Distribution */}
-      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs">
+      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
             <Tag className="h-4 w-4 text-[var(--accent)]" />
             <span>阅读高频错因分布</span>
           </h3>
-          <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+          <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)] tabular-nums">
             已标注 {stats.totalTaggedReadingWrongs} 道阅读错题
           </span>
         </div>
@@ -337,14 +337,14 @@ export function StatsDashboard({ stats }: StatsDashboardProps) {
                 <div key={t.tag}>
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="w-5 shrink-0 text-[11px] font-bold text-amber-600">
+                      <span className="w-5 shrink-0 text-[11px] font-bold text-amber-600 tabular-nums">
                         #{idx + 1}
                       </span>
                       <span className="truncate font-semibold text-[var(--ink)]">
                         {t.tag}
                       </span>
                     </span>
-                    <span className="shrink-0 text-[11px] text-[var(--ink-muted)]">
+                    <span className="shrink-0 text-[11px] text-[var(--ink-muted)] tabular-nums">
                       <strong className="text-[var(--ink)]">{t.count}</strong> 次
                       <span className="ml-1.5 text-rose-500">{t.percent}%</span>
                     </span>
