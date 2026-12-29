@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ObservabilityBoot } from "@/components/ObservabilityBoot";
 import { TopNav } from "@/components/layout/TopNav";
 import { getDefaultPaperId } from "@/lib/papers/manifest";
 import "./globals.css";
@@ -30,6 +31,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen w-full flex-col">
+        <ObservabilityBoot />
         <TopNav defaultPaperId={defaultPaperId} />
         <main className="w-full min-w-0 flex-1">{children}</main>
       </body>

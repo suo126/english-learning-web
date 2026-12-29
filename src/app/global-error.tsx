@@ -1,11 +1,23 @@
 "use client";
 
+import { useEffect } from "react";
+import {
+  captureClientException,
+  initObservability,
+} from "@/lib/observability-client";
+
 export default function GlobalError({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    console.error("[global-error]", error);
+    initObservability();
+    captureClientException(error, { tags: { boundary: "global" } });
+  }, [error]);
   return (
     <html lang="zh-CN">
       <body className="flex min-h-screen items-center justify-center bg-[#faf8f4] px-4 text-[#1f2937]">

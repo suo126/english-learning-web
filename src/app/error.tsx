@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowLeft, RefreshCw } from "lucide-react";
+import { captureClientException } from "@/lib/observability-client";
 
 export default function AppError({
   error,
@@ -13,6 +14,7 @@ export default function AppError({
 }) {
   useEffect(() => {
     console.error("[app-error]", error);
+    captureClientException(error, { tags: { boundary: "root" } });
   }, [error]);
 
   return (
