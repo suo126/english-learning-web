@@ -1415,7 +1415,7 @@ export function ListeningPlayer({
 
       {/* Audio Control Bar (sticky so controls stay reachable while scrolling) */}
       <section
-        className={`sticky z-20 max-w-full overflow-x-hidden rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-3.5 shadow-sm backdrop-blur sm:p-4 ${stickyTopClassName}`}
+        className={`sticky z-20 max-w-full overflow-x-hidden rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)]/95 p-4 shadow-sm backdrop-blur ${stickyTopClassName}`}
       >
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -2240,10 +2240,10 @@ export function ListeningPlayer({
                 <button
                   type="button"
                   onClick={() => setRightPaneView("questions")}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold tabular-nums transition ${
                     rightPaneView === "questions"
-                      ? "bg-[var(--ink)] text-white"
-                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                   }`}
                 >
                   <ClipboardList className="h-3.5 w-3.5" />
@@ -2258,8 +2258,8 @@ export function ListeningPlayer({
                   onClick={() => setRightPaneView("analysis")}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-semibold transition ${
                     rightPaneView === "analysis"
-                      ? "bg-[var(--accent)] text-white"
-                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                   }`}
                 >
                   <BookOpenCheck className="h-3.5 w-3.5" />

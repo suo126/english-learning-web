@@ -852,7 +852,7 @@ export function TokenReader({
                   isStrictBlindExam
                     ? "cursor-not-allowed text-[var(--ink-muted)]/55"
                     : effectiveTool === "lookup"
-                      ? "bg-[var(--ink)] text-white"
+                      ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
                       : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
                 title={
@@ -1361,7 +1361,7 @@ export function TokenReader({
                           ? "点击段落字母选答案 · 点击英文单词查词 · 点「译」看单句译文"
                           : "点击左侧 A/B/C/D 或空白处选答案 · 点击英文单词查词 · 点「译」看单句译文"}
                   {allowShowZh && !hasAnyZh && !hasAnyQuestionZh && (
-                    <span className="text-[var(--ink-muted)]/80">
+                    <span className="text-[var(--ink-muted)]">
                       {" "}
                       · 本卷暂未提供内置译文
                     </span>

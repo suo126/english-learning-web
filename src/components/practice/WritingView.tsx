@@ -87,7 +87,7 @@ export function WritingView({
           {modelEssay.map((para, pIdx) => (
             <div
               key={para.id}
-              className="space-y-1.5 rounded-xl bg-[var(--paper-bg)] p-3.5"
+              className="space-y-1.5 rounded-xl bg-[var(--paper-bg)] p-4"
             >
               <div className="text-[11px] font-semibold text-[var(--ink-muted)]">
                 第 {pIdx + 1} 段
@@ -176,7 +176,7 @@ export function WritingView({
           </div>
           {showDraftEditor && (
             <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              className={`rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${
                 words === 0
                   ? "bg-[var(--paper-subtle)] text-[var(--ink-muted)]"
                   : inRange
@@ -266,8 +266,8 @@ export function WritingView({
         {!showReference ? (
           <div className="rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-5 text-center text-xs text-[var(--ink-muted)]">
             {studyMode === "wrong"
-              ? "错题重考模式下，提交后可查看审题立意要点、参考范文与智能批改。"
-              : "考试模式下，完成写作并提交后可查看审题立意要点、参考范文与智能批改。"}
+              ? "错题重考模式下，提交后可查看审题立意要点、参考范文与 AI 批改。"
+              : "考试模式下，完成写作并提交后可查看审题立意要点、参考范文与 AI 批改。"}
           </div>
         ) : (
           referenceContent

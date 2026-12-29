@@ -25,7 +25,6 @@ import {
   X,
 } from "lucide-react";
 import type {
-  MissingPaperPart,
   PaperAudioStatus,
   PaperCompleteness,
   PaperManifestEntry,
@@ -90,50 +89,38 @@ interface PaperLibraryClientProps {
   papers: PaperManifestEntry[];
 }
 
-const DIFFICULTY_LABEL: Record<string, { text: string; cls: string }> = {
-  easy: {
-    text: "偏易",
-    cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  },
-  medium: {
-    text: "适中",
-    cls: "bg-amber-50 text-amber-800 border-amber-200",
-  },
-  hard: { text: "偏难", cls: "bg-rose-50 text-rose-700 border-rose-200" },
-};
-
 const COMPLETENESS_BADGE: Record<
   PaperCompleteness,
   { text: string; cls: string; hint: string }
 > = {
   full: {
     text: "完整卷",
-    cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    cls: "bg-[var(--correct-soft)] text-[var(--correct)]",
     hint: "听力、阅读、写作、翻译齐全",
   },
   no_audio: {
     text: "缺音频",
-    cls: "bg-amber-50 text-amber-800 border-amber-200",
+    cls: "bg-amber-50 text-amber-800",
     hint: "本卷暂无音频，可做阅读/写作/翻译",
   },
   partial_audio: {
     text: "部分缺音频",
-    cls: "bg-amber-50 text-amber-800 border-amber-200",
+    cls: "bg-amber-50 text-amber-800",
     hint: "部分听力暂无音频",
   },
   reading_only: {
     text: "仅阅读 30 题",
-    cls: "bg-sky-50 text-sky-800 border-sky-200",
+    cls: "bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
     hint: "本卷无听力，只能测阅读（约 40 分钟）",
   },
   no_writing: {
     text: "缺写译卷",
-    cls: "bg-violet-50 text-violet-700 border-violet-200",
+    cls: "bg-amber-50 text-amber-800",
     hint: "包含听力与阅读，缺写作/翻译",
   },
   skeleton: {
     text: "内容待补",
-    cls: "bg-rose-50 text-rose-700 border-rose-200",
+    cls: "bg-[var(--wrong-soft)] text-[var(--wrong)]",
     hint: "本卷内容尚不完整",
   },
 };
@@ -144,36 +131,29 @@ const AUDIO_STATUS_BADGE: Record<
 > = {
   complete: {
     text: "全卷可听",
-    cls: "border-teal-200 bg-teal-50 text-teal-800",
+    cls: "bg-[var(--correct-soft)] text-[var(--correct)]",
     hasSound: true,
   },
   partial: {
     text: "部分篇缺",
-    cls: "border-amber-200 bg-amber-50 text-amber-800",
+    cls: "bg-amber-50 text-amber-800",
     hasSound: true,
   },
   reading_only: {
     text: "无听力",
-    cls: "border-slate-200 bg-slate-50 text-slate-600",
+    cls: "bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
     hasSound: false,
   },
   missing: {
     text: "无听力",
-    cls: "border-amber-200 bg-amber-50 text-amber-800",
+    cls: "bg-amber-50 text-amber-800",
     hasSound: false,
   },
   disabled: {
     text: "音频关闭",
-    cls: "border-slate-200 bg-slate-50 text-slate-600",
+    cls: "bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
     hasSound: false,
   },
-};
-
-const MISSING_PART_LABEL: Record<MissingPaperPart, string> = {
-  listening: "无听力",
-  audio: "无音频",
-  writing: "缺写作",
-  translation: "缺翻译",
 };
 
 const INITIAL_VISIBLE_COUNT = 12;
@@ -878,12 +858,16 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     setSelectedStatus("all");
   };
 
+  const showQuickResumeBanner = Boolean(
+    !statusLoading && !overviewContinuePaperId && lastPosition && lastPaper
+  );
+
   return (
     <section className="space-y-4">
-      {/* Quick Resume Banner */}
-      {lastPaper && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)]/70 px-4 py-3 sm:px-5">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+      {/* Quick Resume Banner (only shown when HomeOverview has no server continue item) */}
+      {showQuickResumeBanner && lastPaper && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent-soft)]/70 px-4 py-3 sm:px-5">
+          <div className="flex items-center gap-3 text-xs sm:text-sm">
             <History className="h-4 w-4 shrink-0 text-[var(--accent)]" />
             <span className="text-[var(--ink-muted)]">最近练习：</span>
             <strong className="font-semibold text-[var(--ink)]">
@@ -892,7 +876,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           </div>
           <Link
             href={lastPositionHref ?? `/practice/${lastPaper.id}`}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0"
           >
             <span>继续上次刷题</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -901,18 +885,18 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       )}
 
       {/* Filter & Search Toolbar */}
-      <div className="space-y-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
+      <div className="space-y-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+        <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-baseline gap-2">
             <h2 className="text-base font-semibold text-[var(--ink)]">
               历年真题卷库
             </h2>
-            <span className="rounded-full bg-[var(--paper-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
-              显示 {filteredPapers.length} / {papers.length} 套
+            <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+              共 {filteredPapers.length} 套
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 sm:w-64 sm:flex-none">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
               <input
@@ -933,7 +917,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 </button>
               )}
             </div>
-            <span className="hidden text-xs text-[var(--ink-muted)] md:inline-flex md:items-center">
+            <span className="hidden text-xs text-[var(--ink-muted)] tabular-nums md:inline-flex md:items-center">
               {statusLoading ? (
                 <span
                   className="inline-block h-4 w-24 animate-pulse rounded bg-[var(--paper-subtle)]"
@@ -950,9 +934,9 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
         {/* Adaptive Exam Level Switcher (auto-activates once CET-6 papers exist) */}
         {availableExamTypes.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
-              级别：
+          <div className="flex flex-wrap items-center gap-1 text-xs">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+              级别
             </span>
             {(
               [
@@ -974,10 +958,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                   setSelectedExamType(lvl.id);
                   setSelectedYear("all");
                 }}
-                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-semibold transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
                   selectedExamType === lvl.id
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
                 {lvl.label}
@@ -987,17 +971,17 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         )}
 
         {/* Year Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
-            年份：
+        <div className="flex flex-wrap items-center gap-1 text-xs">
+          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+            年份
           </span>
           <button
             type="button"
             onClick={() => setSelectedYear("all")}
-            className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
               selectedYear === "all"
-                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
             }`}
           >
             全部
@@ -1007,10 +991,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               key={y}
               type="button"
               onClick={() => setSelectedYear(String(y))}
-              className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
                 selectedYear === String(y)
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                  : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               {y}
@@ -1019,9 +1003,9 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         </div>
 
         {/* Mutually Exclusive Type Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
-            卷型：
+        <div className="flex flex-wrap items-center gap-1 text-xs">
+          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+            卷型
           </span>
           {(
             [
@@ -1049,10 +1033,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               key={item.id}
               type="button"
               onClick={() => setSelectedType(item.id)}
-              className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
                 selectedType === item.id
-                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                  : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               {item.label}
@@ -1061,10 +1045,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         </div>
 
         {/* Audio & Progress Status Filters */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
-              音频：
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+              音频
             </span>
             {(
               [
@@ -1077,10 +1061,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedAudio(item.id)}
-                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
                   selectedAudio === item.id
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
                 {item.label}
@@ -1088,9 +1072,9 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
-              状态：
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+              状态
             </span>
             {(
               [
@@ -1104,10 +1088,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedStatus(item.id)}
-                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
                   selectedStatus === item.id
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
                 {item.label}
@@ -1133,13 +1117,11 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         </div>
       ) : (
         <>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             {visiblePapers.map((paper) => {
               const prog = progressByPaper[paper.id];
               const draft = draftByPaper[paper.id];
               const progressState = getPaperProgressState(prog, draft);
-              const diff =
-                DIFFICULTY_LABEL[paper.difficulty] ?? DIFFICULTY_LABEL.medium;
               const badge =
                 COMPLETENESS_BADGE[paper.completeness] ??
                 COMPLETENESS_BADGE.skeleton;
@@ -1168,15 +1150,15 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                 <article
                   key={paper.id}
                   id={`paper-${paper.id}`}
-                  className={`flex flex-col justify-between rounded-2xl border bg-[var(--paper-surface)] p-5 shadow-xs transition hover:border-[var(--accent)]/40 hover:shadow-sm ${
+                  className={`flex flex-col justify-between rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition hover:border-[var(--accent)]/40 hover:shadow-sm sm:p-5 ${
                     isLastPositionPaper
-                      ? "border-amber-400 ring-2 ring-amber-300/60"
+                      ? "border-amber-400/80 ring-1 ring-amber-300/60"
                       : "border-[var(--paper-border)]"
                   }`}
                 >
                   <div>
                     {isLastPositionPaper && (
-                      <div className="mb-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                      <div className="mb-2 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 tabular-nums">
                         <History className="h-3 w-3" />
                         <span>
                           上次练到这里
@@ -1186,19 +1168,29 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                         </span>
                       </div>
                     )}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-md bg-[var(--ink)] px-2 py-0.5 text-xs font-semibold uppercase text-white">
-                          {isSample ? "演示卷" : paper.examType}
-                        </span>
-                        <span className="text-xs font-medium text-[var(--ink-muted)]">
-                          {paper.year} 年 {paper.month} 月 · 第{" "}
-                          {paper.setNumber} 套
-                        </span>
-                      </div>
+                    <div
+                      className={`flex flex-wrap items-center gap-2 ${
+                        isSample || availableExamTypes.length > 1
+                          ? "justify-between"
+                          : "justify-end"
+                      }`}
+                    >
+                      {(isSample || availableExamTypes.length > 1) && (
+                        <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)]">
+                          {isSample ? (
+                            <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                              演示卷
+                            </span>
+                          ) : (
+                            <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[var(--ink)]">
+                              {paper.examType}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${audioBadge.cls}`}
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${audioBadge.cls}`}
                           title={
                             effectiveAudioStatus === "partial"
                               ? `部分听力篇目缺失音频`
@@ -1213,26 +1205,23 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                           <span>{audioBadge.text}</span>
                         </span>
                         <span
-                          className={`rounded-full border px-2 py-0.5 text-xs font-medium ${badge.cls}`}
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${badge.cls}`}
                           title={badge.hint}
                         >
                           {badge.text}
                         </span>
-                        <span
-                          className={`rounded-full border px-2 py-0.5 text-xs font-medium ${diff.cls}`}
-                        >
-                          难度 {diff.text}
-                        </span>
                       </div>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-lg font-bold text-[var(--ink)]">
+                    <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-base font-bold text-[var(--ink)] sm:text-lg">
                         {paper.title}
                       </h3>
-                      <span className="rounded-md border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
-                        {scoreMeta.badgeText}
-                      </span>
+                      {paper.completeness !== "full" && (
+                        <span className="text-[11px] font-medium text-[var(--ink-muted)] tabular-nums">
+                          {scoreMeta.badgeText}
+                        </span>
+                      )}
                     </div>
 
                     {paper.description && (
@@ -1241,36 +1230,12 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       </p>
                     )}
 
-                    {/* Missing-part note */}
-                    {paper.missingParts.length > 0 && (
-                      <p className="mt-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                        缺失：
-                        {paper.missingParts
-                          .map((part) => MISSING_PART_LABEL[part])
-                          .join(" · ")}
-                      </p>
-                    )}
-
-                    {/* Tags */}
-                    {paper.tags.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {paper.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md bg-[var(--paper-subtle)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
                     {/* Quick Section Shortcuts */}
                     <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                       {paper.counts.readingUnits > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=reading`}
-                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[var(--paper-subtle)] px-2 py-2 text-xs font-medium text-[var(--ink)] tabular-nums transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>阅读 ({paper.counts.readingQuestions}题)</span>
@@ -1279,7 +1244,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.listeningUnits > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=listening`}
-                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[var(--paper-subtle)] px-2 py-2 text-xs font-medium text-[var(--ink)] tabular-nums transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <Headphones className="h-3.5 w-3.5" />
                           <span>
@@ -1290,7 +1255,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.writing > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=writing`}
-                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[var(--paper-subtle)] px-2 py-2 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <PenTool className="h-3.5 w-3.5" />
                           <span>写作</span>
@@ -1299,7 +1264,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {paper.counts.translation > 0 && (
                         <Link
                           href={`/practice/${paper.id}?part=translation`}
-                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2 py-2 font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
+                          className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[var(--paper-subtle)] px-2 py-2 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <Languages className="h-3.5 w-3.5" />
                           <span>翻译</span>
@@ -1309,7 +1274,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
 
                     {/* Single-Unit Direct Practice Drawer */}
                     {unitsSummary.length > 0 && (
-                      <div className="mt-2.5">
+                      <div className="mt-3">
                         <button
                           type="button"
                           onClick={() =>
@@ -1319,7 +1284,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                             }))
                           }
                           aria-expanded={unitDrawerOpen}
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)]/70 px-3 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0 sm:px-2.5"
+                          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg py-1 text-[11px] font-medium text-[var(--ink-muted)] tabular-nums transition hover:text-[var(--accent)] sm:min-h-0"
                         >
                           <ListTree className="h-3.5 w-3.5" />
                           <span>单篇专练（{unitsSummary.length} 篇）</span>
@@ -1331,10 +1296,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                         </button>
 
                         {unitDrawerOpen && (
-                          <div className="mt-2 space-y-2 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3 text-xs">
+                          <div className="mt-2 space-y-2 rounded-lg bg-[var(--paper-subtle)]/60 p-2 text-xs">
                             {unitGroups.map((group) => (
                               <div key={group.key}>
-                                <div className="mb-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                                <div className="mb-1 text-[11px] font-medium text-[var(--ink-muted)]">
                                   {group.title}
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
@@ -1342,14 +1307,14 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                                     <Link
                                       key={unit.unitId}
                                       href={`/practice/${paper.id}?part=${unit.part}&unit=${encodeURIComponent(unit.unitId)}`}
-                                      className="inline-flex min-h-[40px] max-w-full items-center gap-1 rounded-md border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-[11px] text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0 sm:px-2"
+                                      className="inline-flex min-h-[44px] max-w-full items-center gap-1 rounded-md bg-[var(--paper-surface)] px-2 py-1 text-[11px] text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0"
                                     >
                                       <span className="truncate max-w-[220px]">
                                         {unit.label}
                                       </span>
                                       {(unit.part === "listening" ||
                                         unit.part === "reading") && (
-                                        <span className="shrink-0 text-[10px] text-[var(--ink-muted)]">
+                                        <span className="shrink-0 text-[10px] text-[var(--ink-muted)] tabular-nums">
                                           {unit.questionCount}题
                                         </span>
                                       )}
@@ -1365,8 +1330,8 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                   </div>
 
                   {/* Footer Progress & Primary Action */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--paper-border)] pt-4">
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)]">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--paper-border)] pt-3">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)] tabular-nums">
                       {statusLoading ? (
                         <span
                           className="inline-block h-4 w-36 animate-pulse rounded bg-[var(--paper-subtle)]"
@@ -1426,7 +1391,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               <button
                 type="button"
                 onClick={() => setShowAll(true)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] tabular-nums shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
               >
                 <ChevronDown className="h-4 w-4" />
                 <span>展开剩余 {hiddenCount} 套真题</span>

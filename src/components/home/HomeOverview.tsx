@@ -247,21 +247,21 @@ export function HomeOverview({
     : "按题型专项突破";
 
   return (
-    <div className="mt-5 space-y-4 border-t border-[var(--paper-border)] pt-5">
-      {/* Row 1: Countdown + Today's Action Strip + 3 KPI Tiles */}
-      <div className="grid gap-3 lg:grid-cols-12">
-        {/* Exam Countdown Card */}
-        <div className="flex flex-col justify-between rounded-xl border border-[var(--accent)]/25 bg-[var(--accent-soft)]/60 p-3.5 lg:col-span-4">
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
-              <CalendarClock className="h-4 w-4 shrink-0" />
+    <div className="mt-3 space-y-3 border-t border-[var(--paper-border)] pt-3 sm:mt-4 sm:space-y-4 sm:pt-4">
+      {/* Row 1: Countdown Hero Card + 28-Day Streak + Low-Contrast Stat Summary */}
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
+        {/* Exam Countdown Card (Single Primary Hero Metric) */}
+        <div className="flex flex-col justify-between rounded-xl border border-[var(--accent)]/20 bg-[var(--accent-soft)] p-3 sm:p-4 lg:col-span-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--accent)]">
+              <CalendarClock className="h-3.5 w-3.5 shrink-0" />
               <span>四级考试倒计时</span>
             </div>
             {!editingDate ? (
               <button
                 type="button"
                 onClick={handleOpenEditDate}
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:bg-white/80 hover:text-[var(--ink)] sm:min-h-0 sm:px-1.5 sm:py-0.5"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink)] sm:min-h-0 sm:px-1.5 sm:py-0.5"
                 title="自定义目标考试日期"
               >
                 <Pencil className="h-3 w-3" />
@@ -274,7 +274,7 @@ export function HomeOverview({
                   setEditingDate(false);
                   setDateError(null);
                 }}
-                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-md p-1 text-[var(--ink-muted)] hover:bg-white/80 hover:text-[var(--ink)] sm:min-h-0 sm:min-w-0 sm:p-0.5"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] sm:min-h-0 sm:min-w-0 sm:p-0.5"
                 aria-label="取消编辑日期"
               >
                 <X className="h-3.5 w-3.5" />
@@ -283,32 +283,33 @@ export function HomeOverview({
           </div>
 
           {!editingDate ? (
-            <div className="mt-2 flex items-baseline justify-between gap-2">
+            <div className="mt-2 flex items-end justify-between gap-2 sm:mt-3">
               <div className="flex items-baseline gap-1.5">
                 {daysRemaining > 0 ? (
                   <>
-                    <span className="text-xs text-[var(--ink-muted)]">距考场还有</span>
-                    <span className="text-2xl font-extrabold tracking-tight text-[var(--accent)] tabular-nums">
+                    <span className="text-4xl font-extrabold leading-none tracking-tight text-[var(--accent)] tabular-nums">
                       {daysRemaining}
                     </span>
-                    <span className="text-xs font-semibold text-[var(--ink)]">天</span>
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
+                      天后开考
+                    </span>
                   </>
                 ) : daysRemaining === 0 ? (
-                  <span className="text-base font-extrabold text-[var(--accent)]">
+                  <span className="text-base font-bold text-[var(--accent)]">
                     今天就是考场日，稳住发挥！
                   </span>
                 ) : (
-                  <span className="text-sm font-bold text-[var(--ink)]">
+                  <span className="text-sm font-semibold text-[var(--ink)]">
                     目标考期已过，点击右上角更新
                   </span>
                 )}
               </div>
-              <span className="shrink-0 rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+              <span className="shrink-0 text-xs text-[var(--ink-muted)] tabular-nums">
                 {formatFriendlyDate(effectiveExamDate)}
               </span>
             </div>
           ) : (
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-3 space-y-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <input
                   type="date"
@@ -347,34 +348,34 @@ export function HomeOverview({
         </div>
 
         {/* Streak + 28-Day Activity Heatmap */}
-        <div className="flex flex-col justify-between rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 lg:col-span-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
+        <div className="flex flex-col justify-between rounded-xl bg-[var(--paper-subtle)]/70 p-3 sm:p-4 lg:col-span-4">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-1.5 text-[var(--ink-muted)]">
               <Flame
-                className={`h-4 w-4 shrink-0 ${
+                className={`h-3.5 w-3.5 shrink-0 ${
                   streakDays > 0 ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
                 }`}
               />
               <span>
                 连续学习{" "}
-                <strong className="text-sm font-extrabold text-[var(--ink)]">
+                <strong className="font-semibold text-[var(--ink)] tabular-nums">
                   {loading ? "—" : streakDays}
                 </strong>{" "}
                 天
               </span>
             </div>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+              className={`text-[11px] font-medium ${
                 todayActive
-                  ? "bg-[var(--correct-soft)] text-[var(--correct)]"
-                  : "bg-[var(--paper-subtle)] text-[var(--ink-muted)]"
+                  ? "text-[var(--correct)]"
+                  : "text-[var(--ink-muted)]"
               }`}
             >
               {todayActive ? "今日已打卡" : "今日待开始"}
             </span>
           </div>
 
-          <div className="mt-2.5">
+          <div className="mt-2 sm:mt-3">
             <div
               className="grid grid-cols-14 gap-1"
               aria-label="近 28 天学习活跃记录"
@@ -389,77 +390,84 @@ export function HomeOverview({
                     className={`h-2.5 w-full rounded-[3px] transition ${
                       active
                         ? "bg-[var(--accent)]"
-                        : "bg-[var(--paper-subtle)]"
+                        : "bg-[var(--paper-border)]/80"
                     } ${isToday ? "ring-1 ring-[var(--ink)]/40 ring-offset-1" : ""}`}
                   />
                 );
               })}
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[10px] text-[var(--ink-muted)]">
-              <span>近 28 天活跃轨迹</span>
-              <span>做题 / 复盘 / 背词自动记录</span>
+            <div className="mt-1.5 text-[11px] text-[var(--ink-muted)] sm:mt-2">
+              近 28 天活跃
             </div>
           </div>
         </div>
 
-        {/* 3 Compact KPI Tiles */}
-        <div className="grid grid-cols-3 gap-2.5 lg:col-span-4">
-          <div className="flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center">
-            <div className="text-xl font-bold text-[var(--ink)] tabular-nums">{paperCount}</div>
-            <div className="text-[11px] text-[var(--ink-muted)]">收录套卷</div>
+        {/* Low-Contrast Stat Summary Row */}
+        <div className="flex flex-col justify-between rounded-xl bg-[var(--paper-subtle)]/70 p-3 sm:p-4 lg:col-span-4">
+          <div className="hidden text-xs font-medium text-[var(--ink-muted)] sm:block">
+            学习概览
           </div>
-          <Link
-            href="/review"
-            className="lab-tappable flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center hover:border-[var(--accent)]/40"
-          >
-            {loading ? (
-              <div
-                className="mx-auto my-1 h-5 w-8 animate-pulse rounded-md bg-[var(--paper-subtle)]"
-                aria-label="加载待攻克错题数"
-              />
-            ) : (
-              <div
-                className={`text-xl font-bold tabular-nums ${
-                  (unresolvedWrongs ?? 0) > 0
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)] sm:mt-3">
+            <span className="inline-flex items-baseline gap-1">
+              <span>收录</span>
+              <strong className="text-sm font-semibold text-[var(--ink)] tabular-nums">
+                {paperCount}
+              </strong>
+              <span>套</span>
+            </span>
+            <span aria-hidden="true" className="text-[var(--ink-muted)]/50">
+              ·
+            </span>
+            <Link
+              href="/review"
+              className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink)] sm:min-h-0"
+            >
+              <span>待攻克错题</span>
+              <strong
+                aria-label={loading ? "加载待攻克错题数" : undefined}
+                className={`text-sm font-semibold tabular-nums ${
+                  !loading && (unresolvedWrongs ?? 0) > 0
                     ? "text-[var(--wrong)]"
-                    : "text-[var(--correct)]"
+                    : "text-[var(--ink)]"
                 }`}
               >
-                {unresolvedWrongs ?? "—"}
-              </div>
-            )}
-            <div className="text-[11px] text-[var(--ink-muted)]">待攻克错题</div>
-          </Link>
-          <Link
-            href="/review?tab=vocab"
-            className="lab-tappable flex flex-col justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-2.5 text-center hover:border-[var(--accent)]/40"
-          >
-            {loading ? (
-              <div
-                className="mx-auto my-1 h-5 w-8 animate-pulse rounded-md bg-[var(--paper-subtle)]"
-                aria-label="加载复习中生词数"
-              />
-            ) : (
-              <div className="text-xl font-bold text-[var(--accent)] tabular-nums">
-                {learningVocab ?? "—"}
-              </div>
-            )}
-            <div className="text-[11px] text-[var(--ink-muted)]">复习中生词</div>
-          </Link>
+                {loading ? "—" : (unresolvedWrongs ?? "—")}
+              </strong>
+            </Link>
+            <span aria-hidden="true" className="text-[var(--ink-muted)]/50">
+              ·
+            </span>
+            <Link
+              href="/review?tab=vocab"
+              className="lab-tappable inline-flex min-h-[44px] items-center gap-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink)] sm:min-h-0"
+            >
+              <span>复习中生词</span>
+              <strong
+                aria-label={loading ? "加载复习中生词数" : undefined}
+                className={`text-sm font-semibold tabular-nums ${
+                  !loading && (learningVocab ?? 0) > 0
+                    ? "text-[var(--accent)]"
+                    : "text-[var(--ink)]"
+                }`}
+              >
+                {loading ? "—" : (learningVocab ?? "—")}
+              </strong>
+            </Link>
+          </div>
         </div>
       </div>
 
       {/* Row 2: Today's Review Queue & Quick Launch Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)]/80 px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--paper-border)] pt-3 sm:gap-3 sm:pt-4">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-[var(--ink-muted)]">今日待办</span>
+          <span className="font-medium text-[var(--ink-muted)]">今日待办</span>
 
           <Link
             href="/review?tab=vocab&autostart=flashcard"
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums transition sm:min-h-0 sm:py-1 ${
               dueVocab > 0
-                ? "border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)] hover:border-[var(--accent)]"
-                : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                ? "bg-[var(--accent-soft)] text-[var(--accent)] hover:brightness-95"
+                : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
             {dueVocab > 0 ? (
@@ -482,10 +490,10 @@ export function HomeOverview({
                 ? "/review?tab=wrong&filter=unresolved&autostart=wrong-srs"
                 : "/review?tab=wrong&filter=unresolved"
             }
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums transition sm:min-h-0 sm:py-1 ${
               dueWrong > 0
-                ? "border-[var(--wrong)]/30 bg-[var(--wrong-soft)] text-[var(--wrong)] hover:border-[var(--wrong)]"
-                : "border-[var(--paper-border)] bg-white text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                ? "bg-[var(--wrong-soft)] text-[var(--wrong)] hover:brightness-95"
+                : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
             {dueWrong > 0 ? (
@@ -504,7 +512,7 @@ export function HomeOverview({
 
           <Link
             href={weakestDrillHref}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--paper-border)] bg-white px-3 py-1 font-medium text-[var(--ink)] transition hover:border-[var(--accent)]/50 hover:text-[var(--accent)] sm:min-h-0 sm:px-2.5"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--paper-subtle)] px-3 py-1.5 font-medium text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0 sm:py-1"
           >
             <span>{weakestDrillLabel}</span>
             <ArrowRight className="h-3 w-3" />
@@ -514,7 +522,7 @@ export function HomeOverview({
         {continueItem && (
           <Link
             href={`/practice/${encodeURIComponent(continueItem.paperId)}`}
-            className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent)] sm:min-h-0 sm:px-3"
+            className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0 sm:px-3"
           >
             <span className="truncate">
               继续上次：{paperTitles[continueItem.paperId] ?? continueItem.paperId}

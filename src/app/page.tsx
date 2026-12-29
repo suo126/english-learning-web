@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FlaskConical, Sparkles, Terminal } from "lucide-react";
+import { FlaskConical, Terminal } from "lucide-react";
 import { HomeOverview } from "@/components/home/HomeOverview";
 import { PaperLibraryClient } from "@/components/home/PaperLibraryClient";
 import { listVisibleManifestEntries } from "@/lib/papers/manifest";
@@ -18,17 +18,16 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Hero & Today's Study Cockpit */}
-      <section className="mb-6 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-6 shadow-xs sm:p-8">
+      <section className="mb-6 rounded-3xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-3 shadow-xs sm:p-6">
         <div className="max-w-3xl">
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>2020–2025 历年四级真题 · 精读与模考</span>
-          </div>
+          <p className="mb-1.5 text-xs font-medium text-[var(--accent)] sm:mb-2">
+            CET-4 · 2020–2025 历年真题
+          </p>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-            英语四级刷题与精读卷库
+            四级真题 · 刷题与精读
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-            支持整卷模考、跨套卷按题型专项连刷、原声听力 A-B 复读、点词即查与 SM-2 间隔重复生词本。做题记录、错题笔记与生词沉淀均保存在游客档案中，登录后自动合并，支持随时导出 Markdown 复盘。
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:mt-2">
+            <span className="tabular-nums">{papers.length}</span> 套历年真题，可整卷模考或按题型专项练；做题记录、错题与生词自动保存在本机。
           </p>
         </div>
 
@@ -45,7 +44,7 @@ export default function HomePage() {
             <Terminal className="h-4 w-4 text-[var(--accent)]" />
             <span>扩展卷库说明（导入自定义真题包）</span>
           </summary>
-          <p className="mt-2.5 pl-6 leading-relaxed">
+          <p className="mt-3 pl-6 leading-relaxed">
             在{" "}
             <code className="rounded bg-white px-1.5 py-0.5 text-[var(--ink)]">
               content/papers/&lt;paperId&gt;/

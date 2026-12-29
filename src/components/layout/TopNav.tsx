@@ -210,7 +210,7 @@ export function TopNav({ defaultPaperId }: TopNavProps) {
                   aria-current={item.active ? "page" : undefined}
                   className={`lab-tappable flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium sm:min-h-0 sm:min-w-0 sm:justify-start sm:gap-1.5 sm:px-3 sm:text-sm ${
                     item.active
-                      ? "bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                   }`}
                 >

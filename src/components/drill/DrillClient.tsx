@@ -10,7 +10,6 @@ import {
   Headphones,
   PenTool,
   Play,
-  Sparkles,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -317,9 +316,9 @@ export function DrillClient({ papers }: DrillClientProps) {
     <div className="space-y-6">
       {/* Adaptive CET-4 / CET-6 Level Switcher (activates automatically when CET-6 papers exist) */}
       {availableExamTypes.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-3 text-xs shadow-xs">
-          <span className="font-semibold text-[var(--ink-muted)]">
-            题库级别：
+        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-3 text-xs shadow-xs">
+          <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+            题库级别
           </span>
           {(
             [
@@ -335,10 +334,10 @@ export function DrillClient({ papers }: DrillClientProps) {
                 setSelectedExamType(lvl.id);
                 setSelectedYear("all");
               }}
-              className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3 py-1 font-semibold transition sm:min-h-0 ${
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-3 py-1 transition sm:min-h-0 ${
                 selectedExamType === lvl.id
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                  : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                  : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
               }`}
             >
               {lvl.label}
@@ -348,14 +347,14 @@ export function DrillClient({ papers }: DrillClientProps) {
       )}
 
       {/* Topic Selector Grid grouped by Reading / Listening / Subjective */}
-      <div className="space-y-5">
+      <div className="space-y-6">
         {GROUP_META.map((group) => {
           const GroupIcon = group.icon;
           const groupTopics = DRILL_TOPICS.filter((t) => t.group === group.key);
           return (
             <section key={group.key}>
-              <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wide text-[var(--ink-muted)]">
-                <GroupIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)]">
+                <GroupIcon className="h-3.5 w-3.5" />
                 <span>{group.title}</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -378,7 +377,7 @@ export function DrillClient({ papers }: DrillClientProps) {
                       }}
                       className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
                         isSelected
-                          ? "border-[var(--accent)] bg-[var(--accent-soft)]/50 shadow-xs ring-1 ring-[var(--accent)]/25"
+                          ? "border-[var(--accent)] bg-[var(--accent-soft)]/60 shadow-xs"
                           : "border-[var(--paper-border)] bg-[var(--paper-surface)] hover:border-[var(--accent)]/40"
                       }`}
                     >
@@ -388,12 +387,11 @@ export function DrillClient({ papers }: DrillClientProps) {
                             {topic.label}
                           </div>
                           {isWeakest ? (
-                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-[var(--wrong)] ring-1 ring-rose-200">
-                              <Sparkles className="h-2.5 w-2.5" />
+                            <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
                               优先突破
                             </span>
                           ) : (
-                            <span className="shrink-0 rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                            <span className="shrink-0 rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] tabular-nums">
                               {topic.part === "listening"
                                 ? `${countInfo.playable} 篇有音频`
                                 : `${countInfo.total} 篇真题`}
@@ -405,13 +403,13 @@ export function DrillClient({ papers }: DrillClientProps) {
                         </p>
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between border-t border-[var(--paper-border)]/70 pt-2.5 text-[11px]">
-                        <span className="text-[var(--ink-muted)]">
+                      <div className="mt-3 flex items-center justify-between border-t border-[var(--paper-border)]/70 pt-3 text-[11px]">
+                        <span className="text-[var(--ink-muted)] tabular-nums">
                           {topic.scoreHint}
                         </span>
                         {catStat && catStat.accuracyPercent !== null ? (
                           <span
-                            className={`font-semibold ${
+                            className={`font-semibold tabular-nums ${
                               catStat.accuracyPercent >= 75
                                 ? "text-[var(--correct)]"
                                 : catStat.accuracyPercent >= 55
@@ -437,16 +435,16 @@ export function DrillClient({ papers }: DrillClientProps) {
       </div>
 
       {/* Selected Topic Drill Builder & Unit List */}
-      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-5 shadow-xs sm:p-6">
+      <section className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs sm:p-6">
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--paper-border)] pb-4 md:flex-row md:items-center">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Crosshair className="h-4 w-4 text-[var(--accent)]" />
               <h2 className="text-lg font-bold text-[var(--ink)]">
                 {activeTopicMeta.label} · 专项抽题台
               </h2>
-              <span className="rounded-full bg-[var(--paper-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
-                共匹配 {filteredUnits.length} 篇
+              <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                共 {filteredUnits.length} 篇
               </span>
             </div>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
@@ -458,31 +456,33 @@ export function DrillClient({ papers }: DrillClientProps) {
             type="button"
             disabled={plannedQueue.length === 0}
             onClick={() => launchDrillQueue(plannedQueue, 0)}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:min-h-0"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white tabular-nums shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:min-h-0"
           >
             <Play className="h-3.5 w-3.5 fill-current" />
             <span>
               {plannedQueue.length > 0
-                ? `一键连刷 ${plannedQueue.length} 篇`
+                ? `连刷 ${plannedQueue.length} 篇`
                 : "暂无可刷篇目"}
             </span>
           </button>
         </div>
 
         {/* Filter Controls */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs">
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
           {/* Batch Size */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-medium text-[var(--ink-muted)]">连刷篇数：</span>
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              连刷篇数
+            </span>
             {BATCH_SIZES.map((sz) => (
               <button
                 key={sz}
                 type="button"
                 onClick={() => setBatchSize(sz)}
-                className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:min-w-0 sm:px-2.5 ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 tabular-nums transition sm:min-h-0 sm:min-w-0 ${
                   batchSize === sz
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
                 {sz === 0 ? "全部" : `${sz} 篇`}
@@ -491,8 +491,10 @@ export function DrillClient({ papers }: DrillClientProps) {
           </div>
 
           {/* Mode */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-medium text-[var(--ink-muted)]">模式：</span>
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              模式
+            </span>
             {(
               [
                 { id: "study", label: "精学模式" },
@@ -504,10 +506,10 @@ export function DrillClient({ papers }: DrillClientProps) {
                 key={m.id}
                 type="button"
                 onClick={() => setPracticeMode(m.id)}
-                className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-3 py-1 transition sm:min-h-0 ${
                   practiceMode === m.id
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
                 {m.label}
@@ -516,8 +518,10 @@ export function DrillClient({ papers }: DrillClientProps) {
           </div>
 
           {/* Status Filter */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-medium text-[var(--ink-muted)]">排序/筛选：</span>
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              排序
+            </span>
             {(
               [
                 { id: "unpracticed_first", label: "未做优先" },
@@ -529,10 +533,10 @@ export function DrillClient({ papers }: DrillClientProps) {
                 key={s.id}
                 type="button"
                 onClick={() => setStatusFilter(s.id)}
-                className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3 py-1 font-medium transition sm:min-h-0 sm:px-2.5 ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-3 py-1 transition sm:min-h-0 ${
                   statusFilter === s.id
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                    : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
                 {s.label}
@@ -542,11 +546,13 @@ export function DrillClient({ papers }: DrillClientProps) {
 
           {/* Year Filter */}
           <div className="flex items-center gap-1.5">
-            <span className="font-medium text-[var(--ink-muted)]">年份：</span>
+            <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+              年份
+            </span>
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
-              className="min-h-[40px] rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none sm:min-h-0 sm:px-2.5 sm:text-xs"
+              className="min-h-[44px] rounded-lg border border-[var(--paper-border)] bg-[var(--paper-bg)] px-3 py-1 text-base font-medium text-[var(--ink)] tabular-nums focus:border-[var(--accent)] focus:outline-none sm:min-h-0 sm:px-2.5 sm:text-xs"
               aria-label="按年份筛选专项题"
             >
               <option value="all">全部年份</option>
@@ -560,7 +566,7 @@ export function DrillClient({ papers }: DrillClientProps) {
 
           {/* Listening Audio Filter */}
           {activeTopicMeta.part === "listening" && (
-            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 font-medium text-[var(--ink)] sm:min-h-0 sm:gap-1.5">
+            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 font-medium text-[var(--ink)] sm:min-h-0 sm:gap-1.5">
               <input
                 type="checkbox"
                 checked={onlyWithAudio}
@@ -574,11 +580,11 @@ export function DrillClient({ papers }: DrillClientProps) {
 
         {/* Unit List */}
         {filteredUnits.length === 0 ? (
-          <div className="mt-5 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
+          <div className="mt-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
             当前筛选条件下暂无匹配的专项真题，试试放宽年份或切换为「按年份」。
           </div>
         ) : (
-          <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filteredUnits.slice(0, 30).map((unit, idx) => {
               const prog = progressByPaper[unit.paperId];
               const practiced = (prog?.attemptCount ?? 0) > 0;
@@ -589,7 +595,7 @@ export function DrillClient({ papers }: DrillClientProps) {
                   key={`${unit.paperId}::${unit.unitId}`}
                   type="button"
                   onClick={() => launchDrillQueue(filteredUnits, idx)}
-                  className="group flex flex-col justify-between rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-3.5 text-left transition hover:border-[var(--accent)]/50 hover:bg-white"
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-4 text-left transition hover:border-[var(--accent)]/50 hover:bg-white"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
@@ -612,8 +618,8 @@ export function DrillClient({ papers }: DrillClientProps) {
                     </div>
                   </div>
 
-                  <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
-                    <div className="flex items-center gap-2 text-[var(--ink-muted)]">
+                  <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-[var(--ink-muted)] tabular-nums">
                       <span>{unit.questionCount} 题</span>
                       {unit.part === "listening" &&
                         (unit.hasAudio ? (
@@ -644,8 +650,8 @@ export function DrillClient({ papers }: DrillClientProps) {
           </div>
         )}
         {filteredUnits.length > 30 && (
-          <p className="mt-3 text-center text-[11px] text-[var(--ink-muted)]">
-            列表展示前 30 篇，点击上方「一键连刷」或筛选年份可覆盖全部 {filteredUnits.length} 篇。
+          <p className="mt-3 text-center text-[11px] text-[var(--ink-muted)] tabular-nums">
+            列表展示前 30 篇，点击上方「连刷」或筛选年份可覆盖全部 {filteredUnits.length} 篇。
           </p>
         )}
       </section>
