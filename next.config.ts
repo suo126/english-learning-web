@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   output: "standalone",
   serverExternalPackages: ["@libsql/client"],
   async headers() {
+    // Prevent Next.js 15 / OpenNext static prerendered HTML from being served with
+    // `s-maxage=31536000` (1 year), while keeping `/_next/static/*` immutable and
+    // leaving dynamic/personalized pages (`/review`, `/lab`) with `private, no-store`.
+    const staticHtmlHeaders = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=0, must-revalidate",
+      },
+    ];
     const labNoIndexHeaders = [
       {
         key: "X-Robots-Tag",
@@ -12,6 +21,22 @@ const nextConfig: NextConfig = {
       },
     ];
     return [
+      {
+        source: "/",
+        headers: staticHtmlHeaders,
+      },
+      {
+        source: "/practice/:path*",
+        headers: staticHtmlHeaders,
+      },
+      {
+        source: "/drill",
+        headers: staticHtmlHeaders,
+      },
+      {
+        source: "/login",
+        headers: staticHtmlHeaders,
+      },
       {
         source: "/lab",
         headers: labNoIndexHeaders,
