@@ -28,6 +28,11 @@ import {
 } from "lucide-react";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
 import type { AnswerCheckAudioRange } from "@/lib/papers/types";
+import {
+  AUDIO_STALL_TIMEOUT_MESSAGE,
+  buildRetryAudioSrc,
+  describeAudioFailure,
+} from "@/lib/practice/audio-feedback";
 import type { StudyMode } from "@/lib/practice/modes";
 import type { UnitAttemptRecord } from "@/lib/practice/types";
 import type {
@@ -320,6 +325,12 @@ export function ListeningPlayer({
   const prevAudioSrcRef = useRef<string>(audioSrc);
   const currentSecRef = useRef<number>(resolveRestoredTime(savedTimeSec));
   const pendingSeekSecRef = useRef<number | null>(null);
+  const autoPlayAfterRetryRef = useRef(false);
+  const [retryNonce, setRetryNonce] = useState(0);
+  const playbackSrc = useMemo(
+    () => buildRetryAudioSrc(audioSrc, retryNonce),
+    [audioSrc, retryNonce]
+  );
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackState, setPlaybackState] = useState<AudioPlaybackState>("idle");
   const [stallTimedOut, setStallTimedOut] = useState(false);
@@ -338,6 +349,11 @@ export function ListeningPlayer({
   const [audioError, setAudioError] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1.0);
 
+  const reportPlayFailure = useCallback((errorCode?: number | null) => {
+    setIsPlaying(false);
+    setAudioError(describeAudioFailure(errorCode ?? null));
+  }, []);
+
   const dispatchAudioEvent = useCallback(
     (event: AudioPlaybackEvent, context?: { isPaused?: boolean }) => {
       setPlaybackState((prev) => reduceAudioPlaybackState(prev, event, context));
@@ -353,7 +369,7 @@ export function ListeningPlayer({
   }, []);
 
   useEffect(() => {
-    if (playbackState === "buffering") {
+    if (playbackState === "buffering" || playbackState === "loading") {
       if (stallTimerRef.current === null) {
         stallTimerRef.current = window.setTimeout(() => {
           stallTimerRef.current = null;
@@ -366,7 +382,8 @@ export function ListeningPlayer({
         playbackState === "playing" ||
         playbackState === "ready" ||
         playbackState === "idle" ||
-        playbackState === "ended"
+        playbackState === "ended" ||
+        playbackState === "error"
       ) {
         setStallTimedOut(false);
       }
@@ -438,6 +455,7 @@ export function ListeningPlayer({
 
   useEffect(() => {
     return () => {
+      audioRef.current?.pause();
       onTimePersistRef.current?.(unitIdRef.current, currentSecRef.current);
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -449,6 +467,8 @@ export function ListeningPlayer({
   useEffect(() => {
     if (prevAudioSrcRef.current !== audioSrc) {
       prevAudioSrcRef.current = audioSrc;
+      setRetryNonce(0);
+      autoPlayAfterRetryRef.current = false;
       setTotalDurationSec(
         typeof manifestDurationSec === "number" && manifestDurationSec > 0
           ? manifestDurationSec
@@ -501,7 +521,7 @@ export function ListeningPlayer({
               setAudioError(null);
             })
             .catch(() => {
-              setIsPlaying(false);
+              reportPlayFailure(audio.error?.code ?? null);
             });
         } else {
           audio.pause();
@@ -808,7 +828,7 @@ export function ListeningPlayer({
       .catch(() => {
         setIsPlaying(false);
         setAudioError(
-          "浏览器未能播放该音频，请再次点击「开始考试播放」或检查音频文件是否完整。"
+          "浏览器未能开始考试播放，请再点一次「开始考试播放」，或检查网络后重试。你的作答不会丢。"
         );
       });
   };
@@ -849,8 +869,9 @@ export function ListeningPlayer({
           setAudioError(null);
         })
         .catch(() => {
+          setIsPlaying(false);
           setAudioError(
-            "浏览器未能播放该音频，请再次点击播放或检查音频文件是否完整。"
+            "浏览器未能播放音频，请再点一次播放，或检查网络后重试。你的作答不会丢。"
           );
         });
     }
@@ -932,28 +953,23 @@ export function ListeningPlayer({
         setIsPlaying(true);
         setAudioError(null);
       })
-      .catch(() => {});
+      .catch(() => {
+        reportPlayFailure(audio.error?.code ?? null);
+      });
   };
 
   const handleRetryAudio = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    if (!hasAudio) return;
+    pendingSeekSecRef.current =
+      currentSecRef.current > sliceStartSec
+        ? currentSecRef.current
+        : sliceStartSec;
+    autoPlayAfterRetryRef.current = true;
     setStallTimedOut(false);
     setAudioError(null);
+    setIsPlaying(false);
     dispatchAudioEvent("loadstart");
-    if (currentSecRef.current > sliceStartSec) {
-      pendingSeekSecRef.current = currentSecRef.current;
-    }
-    audio.load();
-    audio
-      .play()
-      .then(() => {
-        setIsPlaying(true);
-        setAudioError(null);
-      })
-      .catch(() => {
-        setIsPlaying(false);
-      });
+    setRetryNonce((n) => n + 1);
   };
 
   const handleReadTranscriptAction = () => {
@@ -1021,9 +1037,11 @@ export function ListeningPlayer({
           setIsPlaying(true);
           setAudioError(null);
         })
-        .catch(() => {});
+        .catch(() => {
+          reportPlayFailure(audio.error?.code ?? null);
+        });
     },
-    [allSentences, speed, isExamLocked, safeSeekAudio]
+    [allSentences, speed, isExamLocked, safeSeekAudio, reportPlayFailure]
   );
 
   /**
@@ -1065,14 +1083,22 @@ export function ListeningPlayer({
             setIsPlaying(true);
             setAudioError(null);
           })
-          .catch(() => {});
+          .catch(() => {
+            reportPlayFailure(audio.error?.code ?? null);
+          });
         return;
       }
       if (evidenceSentenceIds.length > 0) {
         handleReplaySentences(evidenceSentenceIds, "answer", false);
       }
     },
-    [handleReplaySentences, isExamLocked, safeSeekAudio, speed]
+    [
+      handleReplaySentences,
+      isExamLocked,
+      safeSeekAudio,
+      speed,
+      reportPlayFailure,
+    ]
   );
 
   /**
@@ -1125,12 +1151,18 @@ export function ListeningPlayer({
     setPointB(currentSec);
     setAbLoopActive(true);
     if (audioRef.current) {
-      safeSeekAudio(audioRef.current, a);
+      const audio = audioRef.current;
+      safeSeekAudio(audio, a);
       if (!isPlaying) {
-        audioRef.current
+        audio
           .play()
-          .then(() => setIsPlaying(true))
-          .catch(() => {});
+          .then(() => {
+            setIsPlaying(true);
+            setAudioError(null);
+          })
+          .catch(() => {
+            reportPlayFailure(audio.error?.code ?? null);
+          });
       }
     }
   };
@@ -1338,9 +1370,9 @@ export function ListeningPlayer({
       {/* Hidden native audio element — mounted only when audioUrl is playable */}
       {hasAudio && (
         <audio
-          key={audioSrc}
+          key={playbackSrc}
           ref={audioRef}
-          src={audioSrc}
+          src={playbackSrc}
           preload="metadata"
           onLoadStart={() => {
             setStallTimedOut(false);
@@ -1355,6 +1387,8 @@ export function ListeningPlayer({
             el.playbackRate = isExamLocked ? 1.0 : speed;
             const queuedSeek = pendingSeekSecRef.current;
             pendingSeekSecRef.current = null;
+            const shouldAutoPlayRetry = autoPlayAfterRetryRef.current;
+            autoPlayAfterRetryRef.current = false;
             if (queuedSeek !== null) {
               if (safeSeekAudio(el, queuedSeek)) {
                 setCurrentSec(queuedSeek);
@@ -1366,7 +1400,7 @@ export function ListeningPlayer({
               currentSecRef.current = 0;
               el.play()
                 .then(() => setIsPlaying(true))
-                .catch(() => setIsPlaying(false));
+                .catch(() => reportPlayFailure(el.error?.code ?? null));
             } else if (!isExamMode) {
               const restoreTarget = resolveRestoredTime(currentSecRef.current);
               if (restoreTarget > 0 && safeSeekAudio(el, restoreTarget)) {
@@ -1375,6 +1409,18 @@ export function ListeningPlayer({
             }
             setAudioError(null);
             dispatchAudioEvent("loadedmetadata");
+            if (shouldAutoPlayRetry) {
+              el.playbackRate = isExamLocked ? 1.0 : speed;
+              el.play()
+                .then(() => {
+                  setIsPlaying(true);
+                  setAudioError(null);
+                  dispatchAudioEvent("playing");
+                })
+                .catch(() => {
+                  reportPlayFailure(el.error?.code ?? null);
+                });
+            }
           }}
           onDurationChange={(e) => {
             const d = e.currentTarget.duration;
@@ -1405,9 +1451,12 @@ export function ListeningPlayer({
             dispatchAudioEvent("ended");
             handleAudioEnded();
           }}
-          onError={() => {
+          onError={(e) => {
             setIsPlaying(false);
-            setAudioError(`音频加载失败：${audioFile || "audio"}`);
+            autoPlayAfterRetryRef.current = false;
+            setAudioError(
+              describeAudioFailure(e.currentTarget.error?.code ?? null)
+            );
             dispatchAudioEvent("error");
           }}
         />
@@ -1643,19 +1692,18 @@ export function ListeningPlayer({
           </div>
         )}
 
-        {hasAudio && playbackState === "buffering" && !stallTimedOut && !audioError && (
-          <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
-            音频缓冲中…
-          </div>
-        )}
+        {hasAudio &&
+          (playbackState === "buffering" || playbackState === "loading") &&
+          !stallTimedOut &&
+          !audioError && (
+            <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              {playbackState === "loading" ? "音频加载中…" : "音频缓冲中…"}
+            </div>
+          )}
 
         {hasAudio && (stallTimedOut || playbackState === "error" || Boolean(audioError)) && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-[var(--wrong-soft)] px-3.5 py-2.5 text-xs text-[var(--wrong)]">
-            <span>
-              {audioError
-                ? audioError
-                : "音频缓冲超时（已等待 15 秒），请重试或先查看听力原文练习。"}
-            </span>
+            <span>{audioError ? audioError : AUDIO_STALL_TIMEOUT_MESSAGE}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"

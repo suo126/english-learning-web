@@ -233,7 +233,10 @@ export function HomeOverview({
       );
       setEditingDate(false);
     } catch (err) {
-      setDateError(err instanceof Error ? err.message : "保存失败，请重试");
+      const rawMsg = err instanceof Error ? err.message : "";
+      setDateError(
+        /[\u4e00-\u9fff]/.test(rawMsg) ? rawMsg : "保存失败，请检查网络后重试"
+      );
     } finally {
       setSavingDate(false);
     }
@@ -245,6 +248,16 @@ export function HomeOverview({
   const weakestDrillLabel = overview?.weakestCategory
     ? `专项突破：${overview.weakestCategory.label}`
     : "按题型专项突破";
+  const isFirstVisit =
+    !loading &&
+    stats !== null &&
+    stats.totalAttempts === 0 &&
+    stats.totalVocab === 0 &&
+    continueItem === null;
+  const firstVisitCtaHref =
+    overview?.recommendedPracticeHref || "/drill?topic=careful_reading";
+  const firstVisitCtaLabel =
+    overview?.recommendedPracticeLabel ?? "去练第一套真题";
 
   return (
     <div className="mt-3 space-y-3 border-t border-[var(--paper-border)] pt-3 sm:mt-4 sm:space-y-4 sm:pt-4">
@@ -459,76 +472,102 @@ export function HomeOverview({
 
       {/* Row 2: Today's Review Queue & Quick Launch Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--paper-border)] pt-3 sm:gap-3 sm:pt-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-medium text-[var(--ink-muted)]">今日待办</span>
+        {isFirstVisit ? (
+          <>
+            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+              还没开始？做完第一套真题后，错题与生词会自动记录，无需先注册。
+            </p>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <Link
+                href={firstVisitCtaHref}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0 sm:px-3"
+              >
+                <span>{firstVisitCtaLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+              <Link
+                href={weakestDrillHref}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--paper-subtle)] px-3 py-1.5 font-medium text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0 sm:py-1"
+              >
+                <span>{weakestDrillLabel}</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-medium text-[var(--ink-muted)]">今日待办</span>
 
-          <Link
-            href="/review?tab=vocab&autostart=flashcard"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums transition sm:min-h-0 sm:py-1 ${
-              dueVocab > 0
-                ? "bg-[var(--accent-soft)] text-[var(--accent)] hover:brightness-95"
-                : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            {dueVocab > 0 ? (
-              <BookMarked className="h-3.5 w-3.5" />
-            ) : (
-              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--correct)]" />
+              <Link
+                href="/review?tab=vocab&autostart=flashcard"
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums transition sm:min-h-0 sm:py-1 ${
+                  dueVocab > 0
+                    ? "bg-[var(--accent-soft)] text-[var(--accent)] hover:brightness-95"
+                    : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {dueVocab > 0 ? (
+                  <BookMarked className="h-3.5 w-3.5" />
+                ) : (
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--correct)]" />
+                )}
+                <span>
+                  {loading
+                    ? "到期生词 …"
+                    : dueVocab > 0
+                      ? `复习 ${dueVocab} 个到期生词`
+                      : "今日生词已清零"}
+                </span>
+              </Link>
+
+              <Link
+                href={
+                  dueWrong > 0
+                    ? "/review?tab=wrong&filter=unresolved&autostart=wrong-srs"
+                    : "/review?tab=wrong&filter=unresolved"
+                }
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums transition sm:min-h-0 sm:py-1 ${
+                  dueWrong > 0
+                    ? "bg-[var(--wrong-soft)] text-[var(--wrong)] hover:brightness-95"
+                    : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {dueWrong > 0 ? (
+                  <Target className="h-3.5 w-3.5" />
+                ) : (
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--correct)]" />
+                )}
+                <span>
+                  {loading
+                    ? "到期错题 …"
+                    : dueWrong > 0
+                      ? `攻克 ${dueWrong} 道到期错题`
+                      : "暂无到期错题"}
+                </span>
+              </Link>
+
+              <Link
+                href={weakestDrillHref}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--paper-subtle)] px-3 py-1.5 font-medium text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0 sm:py-1"
+              >
+                <span>{weakestDrillLabel}</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+
+            {continueItem && (
+              <Link
+                href={`/practice/${encodeURIComponent(continueItem.paperId)}`}
+                className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0 sm:px-3"
+              >
+                <span className="truncate">
+                  继续上次：{paperTitles[continueItem.paperId] ?? continueItem.paperId}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </Link>
             )}
-            <span>
-              {loading
-                ? "到期生词 …"
-                : dueVocab > 0
-                  ? `复习 ${dueVocab} 个到期生词`
-                  : "今日生词已清零"}
-            </span>
-          </Link>
-
-          <Link
-            href={
-              dueWrong > 0
-                ? "/review?tab=wrong&filter=unresolved&autostart=wrong-srs"
-                : "/review?tab=wrong&filter=unresolved"
-            }
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums transition sm:min-h-0 sm:py-1 ${
-              dueWrong > 0
-                ? "bg-[var(--wrong-soft)] text-[var(--wrong)] hover:brightness-95"
-                : "bg-[var(--paper-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            {dueWrong > 0 ? (
-              <Target className="h-3.5 w-3.5" />
-            ) : (
-              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--correct)]" />
-            )}
-            <span>
-              {loading
-                ? "到期错题 …"
-                : dueWrong > 0
-                  ? `攻克 ${dueWrong} 道到期错题`
-                  : "暂无到期错题"}
-            </span>
-          </Link>
-
-          <Link
-            href={weakestDrillHref}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--paper-subtle)] px-3 py-1.5 font-medium text-[var(--ink)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] sm:min-h-0 sm:py-1"
-          >
-            <span>{weakestDrillLabel}</span>
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
-
-        {continueItem && (
-          <Link
-            href={`/practice/${encodeURIComponent(continueItem.paperId)}`}
-            className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0 sm:px-3"
-          >
-            <span className="truncate">
-              继续上次：{paperTitles[continueItem.paperId] ?? continueItem.paperId}
-            </span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-          </Link>
+          </>
         )}
       </div>
     </div>
