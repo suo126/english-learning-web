@@ -14,7 +14,7 @@
 | B3 | [#55](https://github.com/suo126/english-learning-web/pull/55) | 练习页冷启动提速 + 作答草稿防丢加固 + 移动端触控/对比度/截断精修 | `feat/b3-practice-resilience-and-audit` | 17:18:41（09:18:41Z） | `836bd05ab706c14558694d8e03125b1e441fb3b2` | 17 files · +838 / −146 | 8313.22 KiB / gzip 1621.68 KiB | `b0e723a6-6b62-4a98-9d4f-b0b52074c484` | 17 ms | 53/53 |
 | B4 | [#56](https://github.com/suo126/english-learning-web/pull/56) | 练习页秒开（非阻塞渲染）+ 只读 GET 零建空游客行 + 迟到合并 | `feat/b4-instant-practice-lazy-guest` | 17:52:11（09:52:11Z） | `69ffc03b3a37f2f22b6aeaa85c380f391aa5f0cd` | 16 files · +2174 / −265 | 8343.46 KiB / gzip 1633.80 KiB | `7c5f1f22-5edb-43ae-a3e5-519d71a441f5` | 21 ms | 61/61 |
 | B5 | [#57](https://github.com/suo126/english-learning-web/pull/57) | 听力弱网容错 + 匿名空态引导 + `?mode=wrong`/重新开考防幽灵 + robots/manifest 小体检 | `feat/b5-listening-and-empty-state-polish` | 18:20:45（10:20:45Z） | `1f163ce60bb6cae0b339bf55a273bcc3b699f835` | 18 files · +1142 / −167 | 8386.31 KiB / gzip 1640.98 KiB | `cd169193-ce7f-4b24-8615-4058a950be62` | 15 ms | 73/73 |
-| B6 | [#58](https://github.com/suo126/english-learning-web/pull/58)（本 PR） | `?mode=wrong` 复盘快照双态冲突修复 + `/review` 空态导出/打印提示 + `/login` 表单体检 + 版本台账 | `feat/b6-wrong-mode-polish-and-docs` | 待合并（合并后回填） | 待合并（合并后回填） | 待主控验收后回填 | 待主控验收后回填 | — | — | 待主控验收后回填 |
+| B6 | [#58](https://github.com/suo126/english-learning-web/pull/58)（本 PR） | `?mode=wrong` 复盘快照双态冲突修复 + `/review` 空态导出/打印提示 + `/login` 表单体检 + 版本台账 | `feat/b6-wrong-mode-polish-and-docs` | 待合并（合并后回填） | 代码提交 `8f277422dea1e9fd5cd7de93bd4e388df7bd9e89`（head / merge SHA 以 PR 为准） | 7 files · +703 / −41 | 待 CI 部署后回填（本地 dry-run gzip 1629.76 KiB） | — | — | 86/86 |
 
 ## 二、练习页首屏提速曲线（公网只读验收，375×812 移动端视口）
 
@@ -37,7 +37,7 @@
 | B3 | 8313.22 | 1621.68 | +1.48 KiB | 无新增依赖 |
 | B4 | 8343.46 | 1633.80 | +12.12 KiB | 非阻塞渲染与迟到合并 |
 | B5 | 8386.31 | 1640.98 | +7.18 KiB | 听力/空态/robots/manifest |
-| B6 | 待主控验收后回填 | 待主控验收后回填 | 待回填 | 本轮零新增依赖 |
+| B6 | 待 CI 部署日志回填 | 1629.76（本地 dry-run，CI 待回填） | +6.12 KiB（对比 B5 本地 1623.64） | 本轮零新增依赖 |
 
 ## 四、各波核心改动（一句话版）
 
