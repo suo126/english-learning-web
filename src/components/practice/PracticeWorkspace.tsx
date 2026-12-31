@@ -62,6 +62,7 @@ import {
 import {
   EMPTY_WRONG_MODE_TOAST,
   resolveDeferredWrongMode,
+  shouldSuppressReviewSnapshot,
 } from "@/lib/practice/wrong-mode-gate";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import {
@@ -621,6 +622,7 @@ export function PracticeWorkspace({
     submissionSnapshot
   );
   submissionSnapshotRef.current = submissionSnapshot;
+  const suppressedReviewSnapshotRef = useRef<SubmissionSnapshot | null>(null);
   const paperAttemptsRef = useRef<UnitAttemptRecord[]>(paperAttempts);
   paperAttemptsRef.current = paperAttempts;
   const unresolvedWrongsRef = useRef<UnresolvedWrongItem[]>(unresolvedWrongs);
@@ -949,6 +951,32 @@ export function PracticeWorkspace({
     showToast,
   ]);
 
+  const applySnapshot = useCallback(
+    (snap: SubmissionSnapshot) => {
+      setSubmissionSnapshot(snap);
+      submissionSnapshotRef.current = snap;
+      setScoreReport(snap.report);
+      setLastSubmitMeta(
+        snap.meta.scope === "full"
+          ? { scope: "full" }
+          : { scope: "unit", unitLabel: snap.meta.unitLabel }
+      );
+      setSkippedParts(
+        Array.isArray(snap.skippedParts) ? snap.skippedParts : []
+      );
+      setSubmittedUnits((prev) => {
+        const next = { ...prev };
+        if (snap.meta.scope === "full") {
+          for (const id of allUnitIds) next[id] = true;
+        } else if (snap.meta.unitId) {
+          next[snap.meta.unitId] = true;
+        }
+        return next;
+      });
+    },
+    [allUnitIds]
+  );
+
   // B5: Defer `?mode=wrong` availability judgement until `/api/me/paper` has
   // settled and merged into `unresolvedIdsByUnit`.
   useEffect(() => {
@@ -981,6 +1009,14 @@ export function PracticeWorkspace({
       }
     }
     setStudyMode("study");
+    if (
+      suppressedReviewSnapshotRef.current &&
+      !submissionSnapshotRef.current
+    ) {
+      const suppressed = suppressedReviewSnapshotRef.current;
+      suppressedReviewSnapshotRef.current = null;
+      applySnapshot(suppressed);
+    }
     if (decision.toast) {
       showToast(decision.toast);
     }
@@ -990,6 +1026,7 @@ export function PracticeWorkspace({
     activeUnitId,
     unresolvedIdsByUnit,
     hasPlayableListeningAudio,
+    applySnapshot,
     showToast,
   ]);
 
@@ -1066,32 +1103,6 @@ export function PracticeWorkspace({
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [examSessionActive]);
 
-  const applySnapshot = useCallback(
-    (snap: SubmissionSnapshot) => {
-      setSubmissionSnapshot(snap);
-      submissionSnapshotRef.current = snap;
-      setScoreReport(snap.report);
-      setLastSubmitMeta(
-        snap.meta.scope === "full"
-          ? { scope: "full" }
-          : { scope: "unit", unitLabel: snap.meta.unitLabel }
-      );
-      setSkippedParts(
-        Array.isArray(snap.skippedParts) ? snap.skippedParts : []
-      );
-      setSubmittedUnits((prev) => {
-        const next = { ...prev };
-        if (snap.meta.scope === "full") {
-          for (const id of allUnitIds) next[id] = true;
-        } else if (snap.meta.unitId) {
-          next[snap.meta.unitId] = true;
-        }
-        return next;
-      });
-    },
-    [allUnitIds]
-  );
-
   // Initial mount-only hydration: reads local draft immediately (pending key
   // while /api/me/paper is in flight, or user-scoped key if already resolved).
   // Late-arriving /api/me/paper payloads merge safely in the effect below.
@@ -1099,6 +1110,21 @@ export function PracticeWorkspace({
     hydratedRef.current = false;
     hasUserEditedSinceMountRef.current = false;
     setRestoredDraft({ writing: false, translation: false });
+    const initialUrlMode = pendingUrlModeRef.current ?? initialSelection.urlMode;
+    const initialUnitWrongCount = initialSelection.unitId
+      ? (unresolvedIdsByUnit.get(initialSelection.unitId)?.length ?? 0)
+      : 0;
+    const suppressInitialReviewSnapshot =
+      shouldSuppressReviewSnapshot({
+        studyMode,
+        urlMode: initialUrlMode,
+        meSettled: meRevision > 0,
+        userChangedMode: userChangedModeRef.current,
+        unresolvedWrongCount: initialUnitWrongCount,
+      }) ||
+      (initialUrlMode === "wrong" &&
+        meRevision <= 0 &&
+        !userChangedModeRef.current);
     const resetAt = readResetMarker();
     const effectiveLatestAttempt =
       latestAttempt && !isAttemptBeforeReset(resetAt, latestAttempt.submittedAt)
@@ -1230,7 +1256,13 @@ export function PracticeWorkspace({
             setDraftVersion((v) => v + 1);
           }
           if (snapshot) {
-            applySnapshot(snapshot);
+            if (suppressInitialReviewSnapshot) {
+              if (snapshot.meta.scope === "full") {
+                suppressedReviewSnapshotRef.current = snapshot;
+              }
+            } else {
+              applySnapshot(snapshot);
+            }
             lastAppliedMeRevisionRef.current = meRevision;
             setAppliedMeRevision(meRevision);
             skipNextSaveRef.current = true;
@@ -1275,7 +1307,7 @@ export function PracticeWorkspace({
                   },
                 }
               );
-              applySnapshot({
+              const reconstructedSnapshot: SubmissionSnapshot = {
                 report: reconstructedReport,
                 meta: { scope: "full" },
                 answers: finalAnswers,
@@ -1286,7 +1318,12 @@ export function PracticeWorkspace({
                 elapsedSec: resolvedElapsed,
                 skippedParts: reconstructedReport.skippedParts,
                 submittedAt: effectiveLatestAttempt.submittedAt,
-              });
+              };
+              if (suppressInitialReviewSnapshot) {
+                suppressedReviewSnapshotRef.current = reconstructedSnapshot;
+              } else {
+                applySnapshot(reconstructedSnapshot);
+              }
             } catch {
               // ignore malformed attempt JSON
             }
@@ -1331,7 +1368,13 @@ export function PracticeWorkspace({
       if (typeof snapshot.elapsedSec === "number" && snapshot.elapsedSec >= 0) {
         setElapsedSec(snapshot.elapsedSec);
       }
-      applySnapshot(snapshot);
+      if (suppressInitialReviewSnapshot) {
+        if (snapshot.meta.scope === "full") {
+          suppressedReviewSnapshotRef.current = snapshot;
+        }
+      } else {
+        applySnapshot(snapshot);
+      }
       lastAppliedMeRevisionRef.current = meRevision;
       setAppliedMeRevision(meRevision);
       skipNextSaveRef.current = true;
@@ -1397,7 +1440,7 @@ export function PracticeWorkspace({
           writingText: attemptWriting,
           translationText: attemptTranslation,
         };
-        applySnapshot({
+        const reconstructedSnapshot: SubmissionSnapshot = {
           report: reconstructedReport,
           meta: { scope: "full" },
           answers: attemptObjective,
@@ -1408,7 +1451,12 @@ export function PracticeWorkspace({
           elapsedSec: 0,
           skippedParts: reconstructedReport.skippedParts,
           submittedAt: effectiveLatestAttempt.submittedAt,
-        });
+        };
+        if (suppressInitialReviewSnapshot) {
+          suppressedReviewSnapshotRef.current = reconstructedSnapshot;
+        } else {
+          applySnapshot(reconstructedSnapshot);
+        }
       }
     }
     lastAppliedMeRevisionRef.current = meRevision;
@@ -1651,14 +1699,37 @@ export function PracticeWorkspace({
       }));
     }
 
+    const mergedUnitWrongCount = activeUnitId
+      ? merged.unresolvedWrongs.filter((w) => w.unitId === activeUnitId).length
+      : 0;
+    const suppressLateSnapshot = shouldSuppressReviewSnapshot({
+      studyMode,
+      urlMode: pendingUrlModeRef.current,
+      meSettled: true,
+      userChangedMode: userChangedModeRef.current,
+      unresolvedWrongCount: mergedUnitWrongCount,
+    });
+
     if (
       localSnapshot &&
       !hasUserEditedSinceMountRef.current &&
       !submissionSnapshotRef.current
     ) {
-      applySnapshot(localSnapshot);
+      if (suppressLateSnapshot) {
+        if (localSnapshot.meta.scope === "full") {
+          suppressedReviewSnapshotRef.current = localSnapshot;
+        }
+      } else {
+        applySnapshot(localSnapshot);
+      }
     } else if (merged.shouldApplySnapshot && merged.snapshot) {
-      applySnapshot(merged.snapshot);
+      if (suppressLateSnapshot) {
+        if (merged.snapshot.meta.scope === "full") {
+          suppressedReviewSnapshotRef.current = merged.snapshot;
+        }
+      } else {
+        applySnapshot(merged.snapshot);
+      }
     }
 
     skipNextSaveRef.current = true;
@@ -1676,6 +1747,8 @@ export function PracticeWorkspace({
     initialPaperAttempts,
     initialPaperWrongs,
     initialUnresolvedWrongs,
+    studyMode,
+    activeUnitId,
     applySnapshot,
   ]);
 
@@ -2155,6 +2228,21 @@ export function PracticeWorkspace({
     setFocusedQuestionId(null);
     setModeMenuOpen(false);
     const decision = readModeDecisionFromStorage(nextUnitId);
+    const nextMode: StudyMode =
+      decision.examNeedsSkipConfirm && studyMode !== "exam"
+        ? "study"
+        : decision.mode;
+    if (
+      studyMode === "wrong" &&
+      nextMode !== "wrong" &&
+      suppressedReviewSnapshotRef.current
+    ) {
+      const suppressed = suppressedReviewSnapshotRef.current;
+      suppressedReviewSnapshotRef.current = null;
+      if (!submissionSnapshotRef.current) {
+        applySnapshot(suppressed);
+      }
+    }
     if (decision.examNeedsSkipConfirm && studyMode !== "exam") {
       setStudyMode("study");
       if (!examSkipDismissedRef.current) {
@@ -2224,6 +2312,17 @@ export function PracticeWorkspace({
       } else if (nextMode !== "exam") {
         setSkippedParts([]);
       }
+      if (
+        studyMode === "wrong" &&
+        nextMode !== "wrong" &&
+        suppressedReviewSnapshotRef.current
+      ) {
+        const suppressed = suppressedReviewSnapshotRef.current;
+        suppressedReviewSnapshotRef.current = null;
+        if (!submissionSnapshotRef.current) {
+          applySnapshot(suppressed);
+        }
+      }
       setStudyMode(nextMode);
       setSelectedWord(null);
       if (nextMode === "exam") {
@@ -2256,6 +2355,7 @@ export function PracticeWorkspace({
       studyMode,
       cleanupSubmittedWrongSession,
       activeUnitId,
+      applySnapshot,
       paper.id,
       syncUrlLocation,
       activePart,
@@ -2326,6 +2426,13 @@ export function PracticeWorkspace({
     if (studyMode === "exam" || studyMode === "wrong") {
       setStudyMode("study");
       setSkippedParts([]);
+      if (studyMode === "wrong" && suppressedReviewSnapshotRef.current) {
+        const suppressed = suppressedReviewSnapshotRef.current;
+        suppressedReviewSnapshotRef.current = null;
+        if (!submissionSnapshotRef.current) {
+          applySnapshot(suppressed);
+        }
+      }
       try {
         localStorage.setItem(
           getUnitModeStorageKey(paper.id, firstListeningUnitId),
@@ -2343,6 +2450,7 @@ export function PracticeWorkspace({
     examSessionActive,
     resetExamContinuousSession,
     studyMode,
+    applySnapshot,
     syncUrlLocation,
   ]);
 
@@ -2361,6 +2469,21 @@ export function PracticeWorkspace({
       cleanupSubmittedWrongSession(activeUnitId);
       saveDraftNow();
       const decision = readModeDecisionFromStorage(q.unitId);
+      const nextMode: StudyMode =
+        decision.examNeedsSkipConfirm && studyMode !== "exam"
+          ? "study"
+          : decision.mode;
+      if (
+        studyMode === "wrong" &&
+        nextMode !== "wrong" &&
+        suppressedReviewSnapshotRef.current
+      ) {
+        const suppressed = suppressedReviewSnapshotRef.current;
+        suppressedReviewSnapshotRef.current = null;
+        if (!submissionSnapshotRef.current) {
+          applySnapshot(suppressed);
+        }
+      }
       if (decision.examNeedsSkipConfirm && studyMode !== "exam") {
         setStudyMode("study");
         if (!examSkipDismissedRef.current) {
@@ -2811,6 +2934,7 @@ export function PracticeWorkspace({
         skippedParts: sheet.scope === "full" ? report.skippedParts : [],
         submittedAt: json.submittedAt ?? new Date().toISOString(),
       };
+      suppressedReviewSnapshotRef.current = null;
       setSubmissionSnapshot(snapshot);
       if (submissionStorageKey) {
         try {
@@ -2961,6 +3085,7 @@ export function PracticeWorkspace({
           q.answer.trim().toUpperCase()
       ).length;
 
+      suppressedReviewSnapshotRef.current = null;
       setWrongSessionIds((prev) => ({
         ...prev,
         [activeUnitId]: snapshotIds,
@@ -3023,6 +3148,7 @@ export function PracticeWorkspace({
   };
 
   const performReset = () => {
+    suppressedReviewSnapshotRef.current = null;
     hasUserEditedSinceMountRef.current = true;
     setAnswers({});
     setEliminated({});

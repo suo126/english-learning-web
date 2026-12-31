@@ -21,6 +21,39 @@ export interface DeferredWrongModeDecision {
 export const EMPTY_WRONG_MODE_TOAST =
   "这篇还没有待攻克的错题；交卷后做错的题会自动记录，已切到精学模式。";
 
+export interface ReviewSnapshotGateInput {
+  studyMode: StudyMode;
+  urlMode: StudyMode | null;
+  meSettled: boolean;
+  userChangedMode: boolean;
+  unresolvedWrongCount: number;
+}
+
+/**
+ * Decides whether a full-paper review snapshot should be suppressed so a
+ * `?mode=wrong` retest session does not collide with the submitted review UI.
+ */
+export function shouldSuppressReviewSnapshot(
+  input: ReviewSnapshotGateInput
+): boolean {
+  if (input.studyMode === "wrong") {
+    return true;
+  }
+  if (input.userChangedMode) {
+    return false;
+  }
+  if (input.urlMode !== "wrong") {
+    return false;
+  }
+  const decision = resolveDeferredWrongMode({
+    urlMode: input.urlMode,
+    meSettled: input.meSettled,
+    userChangedMode: input.userChangedMode,
+    unresolvedWrongCount: input.unresolvedWrongCount,
+  });
+  return decision.action === "apply_wrong";
+}
+
 /**
  * Decides how a direct `?mode=wrong` navigation should settle once `/api/me/paper`
  * finishes loading. While `meSettled` is false, we wait without showing a false

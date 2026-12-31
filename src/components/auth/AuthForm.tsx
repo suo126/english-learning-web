@@ -16,6 +16,21 @@ function resolveSafeReturnTo(raw: string | null): string {
   return "/";
 }
 
+function resolveAuthErrorMessage(
+  rawMessage: string | undefined,
+  mode: AuthMode
+): string {
+  const fallback =
+    mode === "register"
+      ? "注册失败，请检查输入后重试"
+      : "登录失败，请检查邮箱和密码";
+  const trimmed = rawMessage?.trim();
+  if (trimmed && /[\u4e00-\u9fff]/.test(trimmed)) {
+    return trimmed;
+  }
+  return fallback;
+}
+
 export function AuthForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -96,10 +111,7 @@ export function AuthForm() {
       } | null;
 
       if (!res.ok) {
-        setError(
-          data?.error?.message ||
-            (mode === "register" ? "注册失败，请检查输入后重试" : "登录失败，请检查邮箱和密码")
-        );
+        setError(resolveAuthErrorMessage(data?.error?.message, mode));
         return;
       }
 
@@ -161,7 +173,17 @@ export function AuthForm() {
         </button>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        onKeyDown={(e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault();
+            e.currentTarget.requestSubmit();
+          }
+        }}
+        noValidate
+        className="space-y-4"
+      >
         <div>
           <label
             htmlFor="auth-email"
@@ -174,6 +196,9 @@ export function AuthForm() {
             <input
               id="auth-email"
               type="email"
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
               autoComplete="email"
               required
               value={email}
@@ -240,6 +265,7 @@ export function AuthForm() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? "隐藏密码" : "显示密码"}
+              aria-pressed={showPassword}
               className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
             >
               {showPassword ? (
