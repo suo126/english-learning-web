@@ -1,6 +1,14 @@
 import { and, desc, eq } from "drizzle-orm";
 import { ensureDbReady } from "@/lib/db";
-import { attempts, users, vocabEntries, wrongQuestions } from "@/lib/db/schema";
+import {
+  attempts,
+  users,
+  vocabEntries,
+  wrongQuestions,
+  type AttemptRow,
+  type VocabEntryRow,
+  type WrongQuestionRow,
+} from "@/lib/db/schema";
 import { listPaperSummaries } from "@/lib/papers/loader";
 import { computeStudyStats } from "@/lib/scoring/stats";
 import { isVocabDue } from "@/lib/vocab/sm2";
@@ -113,35 +121,29 @@ export async function getUserPaperProgress(userId: string, paperId: string) {
   };
 }
 
+export interface OverviewProfileRow {
+  targetExamDate: string | null;
+  displayName: string | null;
+}
+
 /**
- * Aggregates personal overview stats, due review counts, continue-practicing
- * pointer, and the 20 most recent attempts for a user.
+ * Pure (DB-free) overview payload builder shared by authenticated and anonymous
+ * overview paths so both shapes stay strictly identical.
  */
-export async function getUserOverviewData(userId: string) {
-  const db = await ensureDbReady();
-  const [userRows, userAttempts, userWrongs, userVocab] = await Promise.all([
-    db
-      .select({
-        targetExamDate: users.targetExamDate,
-        displayName: users.displayName,
-      })
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1),
-    db
-      .select()
-      .from(attempts)
-      .where(eq(attempts.userId, userId))
-      .orderBy(desc(attempts.submittedAt)),
-    db
-      .select()
-      .from(wrongQuestions)
-      .where(eq(wrongQuestions.userId, userId)),
-    db
-      .select()
-      .from(vocabEntries)
-      .where(eq(vocabEntries.userId, userId)),
-  ]);
+export async function buildOverviewPayload(params: {
+  profileRow: OverviewProfileRow | null;
+  userAttempts: AttemptRow[];
+  userWrongs: WrongQuestionRow[];
+  userVocab: VocabEntryRow[];
+  now?: Date;
+}) {
+  const {
+    profileRow,
+    userAttempts,
+    userWrongs,
+    userVocab,
+    now = new Date(),
+  } = params;
 
   const papers = listPaperSummaries();
   const defaultPaperId = papers[0]?.id ?? "sample-cet4";
@@ -152,7 +154,6 @@ export async function getUserOverviewData(userId: string) {
     defaultPaperId
   );
 
-  const now = new Date();
   const dueWrong = userWrongs.filter(
     (w) => w.status === "unresolved" && isDueTimestamp(w.nextReviewAt, now)
   ).length;
@@ -166,8 +167,6 @@ export async function getUserOverviewData(userId: string) {
     ...userWrongs.map((w) => w.lastAnsweredAt ?? w.updatedAt),
   ];
   const activity = computeActivitySummary(activityTimestamps, now);
-  const profileRow = userRows[0] ?? null;
-
   const latest = userAttempts[0] ?? null;
 
   return {
@@ -214,4 +213,54 @@ export async function getUserOverviewData(userId: string) {
       estimatedScore: a.estimatedScore,
     })),
   };
+}
+
+/**
+ * Returns the empty overview shape for an anonymous visitor without touching DB.
+ */
+export async function getAnonymousOverviewData() {
+  return buildOverviewPayload({
+    profileRow: null,
+    userAttempts: [],
+    userWrongs: [],
+    userVocab: [],
+  });
+}
+
+/**
+ * Aggregates personal overview stats, due review counts, continue-practicing
+ * pointer, and the 20 most recent attempts for a user.
+ */
+export async function getUserOverviewData(userId: string) {
+  const db = await ensureDbReady();
+  const [userRows, userAttempts, userWrongs, userVocab] = await Promise.all([
+    db
+      .select({
+        targetExamDate: users.targetExamDate,
+        displayName: users.displayName,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1),
+    db
+      .select()
+      .from(attempts)
+      .where(eq(attempts.userId, userId))
+      .orderBy(desc(attempts.submittedAt)),
+    db
+      .select()
+      .from(wrongQuestions)
+      .where(eq(wrongQuestions.userId, userId)),
+    db
+      .select()
+      .from(vocabEntries)
+      .where(eq(vocabEntries.userId, userId)),
+  ]);
+
+  return buildOverviewPayload({
+    profileRow: userRows[0] ?? null,
+    userAttempts,
+    userWrongs,
+    userVocab,
+  });
 }

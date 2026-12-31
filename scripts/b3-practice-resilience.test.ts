@@ -241,12 +241,16 @@ describe("C. Cold start DB batching & /api/me/paper manifest lookup", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("/api/me/paper uses getManifestEntryById instead of loadPaperById and preserves no-store + auth", () => {
+  it("/api/me/paper uses getManifestEntryById instead of loadPaperById and preserves private no-store + lazy peekIdentity", () => {
     const routeSrc = readSrc("src/app/api/me/paper/route.ts");
     assert.equal(routeSrc.includes("loadPaperById"), false);
     assert.ok(routeSrc.includes("getManifestEntryById"));
-    assert.ok(routeSrc.includes("no-store"));
-    assert.ok(routeSrc.includes("resolveIdentity"));
+    assert.ok(
+      routeSrc.includes("PRIVATE_NO_STORE_CACHE_CONTROL") ||
+        routeSrc.includes("private, no-store")
+    );
+    assert.ok(routeSrc.includes("peekIdentity"));
+    assert.equal(routeSrc.includes("resolveIdentity"), false);
     assert.ok(routeSrc.includes("getUserPaperProgress"));
   });
 
@@ -298,28 +302,38 @@ describe("C. Cold start DB batching & /api/me/paper manifest lookup", () => {
         new Request("https://cet4.local/api/me/paper?paperId=sample-cet4")
       );
       assert.equal(okRes.status, 200);
-      assert.equal(okRes.headers.get("cache-control"), "no-store");
-      const setCookie = okRes.headers.get("set-cookie") ?? "";
-      assert.ok(setCookie.includes("cet4_guest="));
+      assert.equal(okRes.headers.get("cache-control"), "private, no-store");
+      assert.equal(okRes.headers.get("set-cookie"), null);
       const okBody = (await okRes.json()) as {
-        userId: string;
+        userId: string | null;
         attempts: unknown[];
         wrongQuestionIds: unknown[];
+        paperWrongs: unknown[];
+        draft: null;
       };
-      assert.ok(typeof okBody.userId === "string" && okBody.userId.length > 0);
+      assert.equal(okBody.userId, null);
       assert.deepEqual(okBody.attempts, []);
+      assert.deepEqual(okBody.wrongQuestionIds, []);
+      assert.deepEqual(okBody.paperWrongs, []);
+      assert.equal(okBody.draft, null);
 
       // Returning guest cookie resolves same userId without minting a new cookie
-      const guestCookiePair = setCookie.split(";")[0];
+      const { resolveIdentity } = await import("../src/lib/auth/session");
+      const mintedGuest = await resolveIdentity(
+        new Request("https://cet4.local/api/attempts")
+      );
+      assert.ok(mintedGuest.guestCookieToSet);
+      const guestCookiePair = `cet4_guest=${encodeURIComponent(mintedGuest.guestCookieToSet)}`;
       const returningRes = await getMePaper(
         new Request("https://cet4.local/api/me/paper?paperId=sample-cet4", {
           headers: { cookie: guestCookiePair },
         })
       );
       assert.equal(returningRes.status, 200);
+      assert.equal(returningRes.headers.get("cache-control"), "private, no-store");
       assert.equal(returningRes.headers.get("set-cookie"), null);
       const returningBody = (await returningRes.json()) as { userId: string };
-      assert.equal(returningBody.userId, okBody.userId);
+      assert.equal(returningBody.userId, mintedGuest.userId);
 
       // Missing paper -> 404
       const notFoundRes = await getMePaper(

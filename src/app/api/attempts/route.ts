@@ -2,10 +2,11 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { applySessionCookies, peekIdentity, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady, getClient } from "@/lib/db";
 import { attempts, subjectiveGrades, wrongQuestions } from "@/lib/db/schema";
 import { verifySameOrigin } from "@/lib/http/origin";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 import { getCachedPaperContentHash, loadPaperById } from "@/lib/papers/loader";
 import type { Paper } from "@/lib/schema/paper";
 import { gradeObjectiveSubmission } from "@/lib/scoring/cet4";
@@ -123,7 +124,13 @@ function isSameAnswerPayload(
 }
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
+  const identity = await peekIdentity(req);
+  if (!identity) {
+    return NextResponse.json(
+      { attempts: [] },
+      { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+    );
+  }
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId");
   const db = await ensureDbReady();
@@ -147,7 +154,10 @@ export async function GET(req: Request) {
         .orderBy(desc(attempts.submittedAt))
         .limit(30);
 
-  return applySessionCookies(NextResponse.json({ attempts: rows }), identity);
+  return NextResponse.json(
+    { attempts: rows },
+    { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+  );
 }
 
 export async function POST(req: Request) {

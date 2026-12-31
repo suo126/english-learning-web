@@ -1,15 +1,27 @@
 import { NextResponse } from "next/server";
 import { desc, eq } from "drizzle-orm";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { peekIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, vocabEntries, wrongQuestions } from "@/lib/db/schema";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 import { listPaperSummaries } from "@/lib/papers/loader";
 import { computeStudyStats } from "@/lib/scoring/stats";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
+  const identity = await peekIdentity(req);
+  const papers = listPaperSummaries();
+  const defaultPaperId = papers[0]?.id ?? "sample-cet4";
+
+  if (!identity) {
+    const stats = await computeStudyStats([], [], [], defaultPaperId);
+    return NextResponse.json(
+      { stats },
+      { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+    );
+  }
+
   const db = await ensureDbReady();
   const [userAttempts, userWrongs, userVocab] = await Promise.all([
     db
@@ -27,8 +39,6 @@ export async function GET(req: Request) {
       .where(eq(vocabEntries.userId, identity.userId)),
   ]);
 
-  const papers = listPaperSummaries();
-  const defaultPaperId = papers[0]?.id ?? "sample-cet4";
   const stats = await computeStudyStats(
     userAttempts,
     userWrongs,
@@ -36,5 +46,8 @@ export async function GET(req: Request) {
     defaultPaperId
   );
 
-  return applySessionCookies(NextResponse.json({ stats }), identity);
+  return NextResponse.json(
+    { stats },
+    { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+  );
 }

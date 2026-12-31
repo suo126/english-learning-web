@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { applySessionCookies, peekIdentity, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { wrongQuestions } from "@/lib/db/schema";
 import { verifySameOrigin } from "@/lib/http/origin";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 import {
   parseErrorTags,
   serializeErrorTags,
@@ -33,7 +34,13 @@ const PatchWrongSchema = z
   );
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
+  const identity = await peekIdentity(req);
+  if (!identity) {
+    return NextResponse.json(
+      { items: [] },
+      { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+    );
+  }
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId")?.trim();
   const unitId = url.searchParams.get("unitId")?.trim();
@@ -58,7 +65,10 @@ export async function GET(req: Request) {
     ? rows.filter((row) => parseErrorTags(row.errorTags).includes(errorTag))
     : rows;
 
-  return applySessionCookies(NextResponse.json({ items }), identity);
+  return NextResponse.json(
+    { items },
+    { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+  );
 }
 
 export async function PATCH(req: Request) {

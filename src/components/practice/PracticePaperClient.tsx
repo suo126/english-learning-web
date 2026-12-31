@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import type { Paper } from "@/lib/schema/paper";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
@@ -40,7 +40,7 @@ interface PaperPayload {
 }
 
 interface MePaperPayload {
-  userId?: string;
+  userId?: string | null;
   attempts: AttemptRow[];
   wrongQuestionIds: string[];
   paperWrongs: WrongRow[];
@@ -56,8 +56,9 @@ interface PracticePaperClientProps {
 
 /**
  * The page shell is static: only the sanitized paper (no answers) is inlined at
- * build time. Paper content and personal progress are fetched in parallel after
- * paint, so the RSC payload never carries an answer key or user-specific state.
+ * build time. Paper content and personal progress are fetched independently in
+ * parallel: the workspace mounts immediately as soon as the edge-cached paper
+ * arrives, while personal progress merges safely in the background.
  */
 export function PracticePaperClient({
   paperId,
@@ -67,10 +68,15 @@ export function PracticePaperClient({
 }: PracticePaperClientProps) {
   const [paperPayload, setPaperPayload] = useState<PaperPayload | null>(null);
   const [mePayload, setMePayload] = useState<MePaperPayload | null>(null);
+  const [meRevision, setMeRevision] = useState(0);
+  const [authEpoch, setAuthEpoch] = useState(0);
   const [meLoadError, setMeLoadError] = useState(false);
   const [retryingMe, setRetryingMe] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+
+  const meSettledRef = useRef(false);
+  const lastSettledUserIdRef = useRef<string | null>(null);
 
   const fetchMePaper = useCallback(async (id: string) => {
     const encodedId = encodeURIComponent(id);
@@ -81,37 +87,35 @@ export function PracticePaperClient({
     return (await res.json()) as MePaperPayload;
   }, []);
 
+  // Reset per-paper refs when navigating between different papers
+  useEffect(() => {
+    meSettledRef.current = false;
+    lastSettledUserIdRef.current = null;
+    setPaperPayload(null);
+    setMePayload(null);
+    setMeRevision(0);
+    setAuthEpoch(0);
+    setMeLoadError(false);
+  }, [paperId]);
+
+  // 1. Fetch edge-cached paper content independently — unblocks workspace immediately
   useEffect(() => {
     let alive = true;
     setError(null);
-    setMeLoadError(false);
     const encodedId = encodeURIComponent(paperId);
     const effectiveVersion = version || initialPaper.version;
     const paperUrl = effectiveVersion
       ? `/api/papers/${encodedId}?v=${encodeURIComponent(effectiveVersion)}`
       : `/api/papers/${encodedId}`;
 
-    Promise.all([
-      fetch(paperUrl, { cache: "default" }).then(
-        async (res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return (await res.json()) as PaperPayload;
-        }
-      ),
-      fetchMePaper(paperId)
-        .then((data) => ({ ok: true as const, data }))
-        .catch(() => ({ ok: false as const, data: null })),
-    ])
-      .then(([paperData, meResult]) => {
+    fetch(paperUrl, { cache: "default" })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return (await res.json()) as PaperPayload;
+      })
+      .then((paperData) => {
         if (!alive) return;
         setPaperPayload(paperData);
-        if (meResult.ok) {
-          setMePayload(meResult.data);
-          setMeLoadError(false);
-        } else {
-          setMePayload(null);
-          setMeLoadError(true);
-        }
       })
       .catch(() => {
         if (alive) setError("试卷加载失败，请检查网络后重试。");
@@ -120,16 +124,53 @@ export function PracticePaperClient({
     return () => {
       alive = false;
     };
-  }, [paperId, version, initialPaper.version, reloadToken, fetchMePaper]);
+  }, [paperId, version, initialPaper.version, reloadToken]);
 
+  // 2. Fetch personal progress independently in the background — never blocks paper render
+  useEffect(() => {
+    let alive = true;
+    setMeLoadError(false);
+
+    fetchMePaper(paperId)
+      .then((data) => {
+        if (!alive) return;
+        const normalizedUserId = data.userId ?? null;
+        meSettledRef.current = true;
+        lastSettledUserIdRef.current = normalizedUserId;
+        setMePayload(data);
+        setMeLoadError(false);
+        setMeRevision((v) => v + 1);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setMePayload(null);
+        setMeLoadError(true);
+      });
+
+    return () => {
+      alive = false;
+    };
+  }, [paperId, reloadToken, fetchMePaper]);
+
+  // 3. Auth change (login / register / logout): remount workspace only if identity
+  // genuinely changed after initial me load had already settled.
   useEffect(() => {
     let alive = true;
     const onAuthChanged = () => {
       fetchMePaper(paperId)
         .then((data) => {
           if (!alive) return;
+          const nextUserId = data.userId ?? null;
+          const shouldRemount =
+            meSettledRef.current && nextUserId !== lastSettledUserIdRef.current;
+          meSettledRef.current = true;
+          lastSettledUserIdRef.current = nextUserId;
           setMePayload(data);
           setMeLoadError(false);
+          setMeRevision((v) => v + 1);
+          if (shouldRemount) {
+            setAuthEpoch((epoch) => epoch + 1);
+          }
         })
         .catch(() => {
           if (!alive) return;
@@ -144,13 +185,34 @@ export function PracticePaperClient({
     };
   }, [paperId, fetchMePaper]);
 
+  // 4. Lazy guest creation callback: after an anonymous write mints a guest cookie,
+  // re-fetch /api/me/paper in the background without remounting the workspace.
+  const handleIdentityMaybeChanged = useCallback(() => {
+    fetchMePaper(paperId)
+      .then((data) => {
+        const nextUserId = data.userId ?? null;
+        meSettledRef.current = true;
+        lastSettledUserIdRef.current = nextUserId;
+        setMePayload(data);
+        setMeLoadError(false);
+        setMeRevision((v) => v + 1);
+      })
+      .catch(() => {
+        // non-blocking background refresh; keep current workspace state intact
+      });
+  }, [paperId, fetchMePaper]);
+
   const handleRetryMe = async () => {
     if (retryingMe) return;
     setRetryingMe(true);
     try {
       const data = await fetchMePaper(paperId);
+      const nextUserId = data.userId ?? null;
+      meSettledRef.current = true;
+      lastSettledUserIdRef.current = nextUserId;
       setMePayload(data);
       setMeLoadError(false);
+      setMeRevision((v) => v + 1);
     } catch {
       setMeLoadError(true);
     } finally {
@@ -226,7 +288,7 @@ export function PracticePaperClient({
           </aside>
         )}
         <PracticeWorkspace
-          key={`${paperPayload.paper.id}:${mePayload?.userId ?? "pending"}`}
+          key={`${paperPayload.paper.id}:${authEpoch}`}
           paper={paperPayload.paper}
           audio={paperPayload.audio}
           completeness={initialPaper.completeness as PaperCompleteness}
@@ -235,7 +297,9 @@ export function PracticePaperClient({
           initialUnresolvedWrongs={unresolvedWrongs}
           initialPaperWrongs={paperWrongs}
           contentHash={initialPaper.contentHash}
-          userId={mePayload?.userId}
+          userId={mePayload?.userId ?? undefined}
+          meRevision={meRevision}
+          onIdentityMaybeChanged={handleIdentityMaybeChanged}
         />
       </>
     );

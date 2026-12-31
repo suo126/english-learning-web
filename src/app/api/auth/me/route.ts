@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { peekIdentity } from "@/lib/auth/session";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,6 @@ export async function GET(req: Request) {
 
   return NextResponse.json(
     { user },
-    { status: 200, headers: { "Cache-Control": "no-store" } }
+    { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
   );
 }

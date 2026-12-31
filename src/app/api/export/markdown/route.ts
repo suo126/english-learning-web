@@ -1,9 +1,16 @@
 import { NextResponse } from "next/server";
 import { desc, eq, inArray } from "drizzle-orm";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { peekIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
-import { dictCache, vocabEntries, wrongQuestions } from "@/lib/db/schema";
+import {
+  dictCache,
+  vocabEntries,
+  wrongQuestions,
+  type VocabEntryRow,
+  type WrongQuestionRow,
+} from "@/lib/db/schema";
 import { normalizeWord, wordCandidates } from "@/lib/dict/service";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -11,23 +18,13 @@ function escapePipe(text: string): string {
   return text.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
-export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
-  const db = await ensureDbReady();
-  const [wrongs, vocabs] = await Promise.all([
-    db
-      .select()
-      .from(wrongQuestions)
-      .where(eq(wrongQuestions.userId, identity.userId))
-      .orderBy(desc(wrongQuestions.updatedAt)),
-    db
-      .select()
-      .from(vocabEntries)
-      .where(eq(vocabEntries.userId, identity.userId))
-      .orderBy(desc(vocabEntries.updatedAt)),
-  ]);
-
-  const dateStr = new Date().toISOString().slice(0, 10);
+function buildMarkdownExport(params: {
+  wrongs: WrongQuestionRow[];
+  vocabs: VocabEntryRow[];
+  cachedPhonetics: Map<string, string>;
+  dateStr: string;
+}): string {
+  const { wrongs, vocabs, cachedPhonetics, dateStr } = params;
   const lines: string[] = [];
 
   lines.push(`# CET-4 Studio 复盘导出 (${dateStr})`);
@@ -44,7 +41,7 @@ export async function GET(req: Request) {
     lines.push("_暂无错题记录。_");
     lines.push("");
   } else {
-    const grouped = new Map<string, typeof wrongs>();
+    const grouped = new Map<string, WrongQuestionRow[]>();
     for (const item of wrongs) {
       const key = `${item.paperTitle} (${item.paperId})`;
       const list = grouped.get(key) ?? [];
@@ -77,33 +74,6 @@ export async function GET(req: Request) {
     lines.push("_暂无生词记录。_");
     lines.push("");
   } else {
-    const missingPhoneticKeys = new Set<string>();
-    for (const v of vocabs) {
-      if (v.phonetic.trim()) continue;
-      const norm = normalizeWord(v.word);
-      if (!norm) continue;
-      for (const candidate of wordCandidates(norm)) {
-        missingPhoneticKeys.add(candidate);
-      }
-    }
-
-    const cachedPhonetics = new Map<string, string>();
-    if (missingPhoneticKeys.size > 0) {
-      const keys = Array.from(missingPhoneticKeys);
-      const chunkSize = 200;
-      for (let i = 0; i < keys.length; i += chunkSize) {
-        const rows = await db
-          .select({ word: dictCache.word, phonetic: dictCache.phonetic })
-          .from(dictCache)
-          .where(inArray(dictCache.word, keys.slice(i, i + chunkSize)));
-        for (const row of rows) {
-          if (row.phonetic.trim()) {
-            cachedPhonetics.set(row.word, row.phonetic.trim());
-          }
-        }
-      }
-    }
-
     const resolvedVocabs = vocabs.map((v) => {
       let resolvedPhonetic = v.phonetic.trim();
       if (!resolvedPhonetic) {
@@ -145,16 +115,72 @@ export async function GET(req: Request) {
     lines.push("");
   }
 
-  const markdown = lines.join("\n");
+  return lines.join("\n");
+}
 
-  return applySessionCookies(
-    new NextResponse(markdown, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/markdown; charset=utf-8",
-        "Content-Disposition": `attachment; filename="cet4-review-${dateStr}.md"`,
-      },
-    }),
-    identity
-  );
+export async function GET(req: Request) {
+  const identity = await peekIdentity(req);
+  const dateStr = new Date().toISOString().slice(0, 10);
+
+  let wrongs: WrongQuestionRow[] = [];
+  let vocabs: VocabEntryRow[] = [];
+  const cachedPhonetics = new Map<string, string>();
+
+  if (identity) {
+    const db = await ensureDbReady();
+    [wrongs, vocabs] = await Promise.all([
+      db
+        .select()
+        .from(wrongQuestions)
+        .where(eq(wrongQuestions.userId, identity.userId))
+        .orderBy(desc(wrongQuestions.updatedAt)),
+      db
+        .select()
+        .from(vocabEntries)
+        .where(eq(vocabEntries.userId, identity.userId))
+        .orderBy(desc(vocabEntries.updatedAt)),
+    ]);
+
+    const missingPhoneticKeys = new Set<string>();
+    for (const v of vocabs) {
+      if (v.phonetic.trim()) continue;
+      const norm = normalizeWord(v.word);
+      if (!norm) continue;
+      for (const candidate of wordCandidates(norm)) {
+        missingPhoneticKeys.add(candidate);
+      }
+    }
+
+    if (missingPhoneticKeys.size > 0) {
+      const keys = Array.from(missingPhoneticKeys);
+      const chunkSize = 200;
+      for (let i = 0; i < keys.length; i += chunkSize) {
+        const rows = await db
+          .select({ word: dictCache.word, phonetic: dictCache.phonetic })
+          .from(dictCache)
+          .where(inArray(dictCache.word, keys.slice(i, i + chunkSize)));
+        for (const row of rows) {
+          if (row.phonetic.trim()) {
+            cachedPhonetics.set(row.word, row.phonetic.trim());
+          }
+        }
+      }
+    }
+  }
+
+  const markdown = buildMarkdownExport({
+    wrongs,
+    vocabs,
+    cachedPhonetics,
+    dateStr,
+  });
+
+  return new NextResponse(markdown, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Content-Disposition": `attachment; filename="cet4-review-${dateStr}.md"`,
+      "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL,
+    },
+  });
 }

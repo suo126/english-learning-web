@@ -47,6 +47,12 @@ import {
   parseDraftPayload,
   shouldFlushOnVisibility,
 } from "@/lib/practice/draft-persist";
+import {
+  hasMeaningfulDraftContent,
+  mergeDraftSources,
+  mergeLateServerProgress,
+  type DraftSource,
+} from "@/lib/practice/late-hydrate";
 import { writeLastPracticePosition } from "@/lib/practice/last-position";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import {
@@ -116,6 +122,8 @@ interface PracticeWorkspaceProps {
   initialPaperWrongs?: InitialPaperWrongItem[];
   contentHash?: string;
   userId?: string;
+  meRevision?: number;
+  onIdentityMaybeChanged?: () => void;
 }
 
 interface ExamSkipDialogState {
@@ -245,6 +253,8 @@ export function PracticeWorkspace({
   initialPaperWrongs = [],
   contentHash,
   userId,
+  meRevision = 0,
+  onIdentityMaybeChanged,
 }: PracticeWorkspaceProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -588,6 +598,20 @@ export function PracticeWorkspace({
   const skipNextSaveRef = useRef(false);
   const submitLockRef = useRef(false);
   const wrongSubmitLockRef = useRef(false);
+  const hasUserEditedSinceMountRef = useRef(false);
+  const lastAppliedMeRevisionRef = useRef(0);
+  const userIdRef = useRef<string | undefined>(userId);
+  userIdRef.current = userId;
+  const submissionSnapshotRef = useRef<SubmissionSnapshot | null>(
+    submissionSnapshot
+  );
+  submissionSnapshotRef.current = submissionSnapshot;
+  const paperAttemptsRef = useRef<UnitAttemptRecord[]>(paperAttempts);
+  paperAttemptsRef.current = paperAttempts;
+  const unresolvedWrongsRef = useRef<UnresolvedWrongItem[]>(unresolvedWrongs);
+  unresolvedWrongsRef.current = unresolvedWrongs;
+  const onIdentityMaybeChangedRef = useRef(onIdentityMaybeChanged);
+  onIdentityMaybeChangedRef.current = onIdentityMaybeChanged;
   const [restoredDraft, setRestoredDraft] = useState<{
     writing: boolean;
     translation: boolean;
@@ -657,15 +681,19 @@ export function PracticeWorkspace({
 
   const saveDraftNow = useCallback(() => {
     if (!hydratedRef.current || !storageKey) return;
+    const draftPayload = {
+      ...latestDraftRef.current,
+      listeningTimes: listeningTimeMapRef.current,
+    };
+    // While anonymous/loading (no userId yet), avoid writing an empty timer-only
+    // pending draft that could race with a real user-scoped draft.
+    if (!userIdRef.current && !hasMeaningfulDraftContent(draftPayload)) {
+      return;
+    }
     try {
       localStorage.setItem(
         storageKey,
-        JSON.stringify(
-          buildDraftPayload({
-            ...latestDraftRef.current,
-            listeningTimes: listeningTimeMapRef.current,
-          })
-        )
+        JSON.stringify(buildDraftPayload(draftPayload))
       );
     } catch {
       // ignore quota error
@@ -942,27 +970,10 @@ export function PracticeWorkspace({
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [examSessionActive]);
 
-  // Hydrate answers & listeningTimes from localStorage draft OR latest saved
-  // SQLite attempt, then restore the latest judged submission (Issue #39) so a
-  // fully submitted paper reopens in review mode with the last report.
-  useEffect(() => {
-    hydratedRef.current = false;
-    setRestoredDraft({ writing: false, translation: false });
-    let snapshot: SubmissionSnapshot | null = null;
-    if (submissionStorageKey) {
-      try {
-        const rawSnapshot = localStorage.getItem(submissionStorageKey);
-        if (rawSnapshot) {
-          const parsed = JSON.parse(rawSnapshot) as SubmissionSnapshot;
-          if (parsed && parsed.report && parsed.answers) snapshot = parsed;
-        }
-      } catch {
-        // ignore malformed snapshot
-      }
-    }
-
-    const applySnapshot = (snap: SubmissionSnapshot) => {
+  const applySnapshot = useCallback(
+    (snap: SubmissionSnapshot) => {
       setSubmissionSnapshot(snap);
+      submissionSnapshotRef.current = snap;
       setScoreReport(snap.report);
       setLastSubmitMeta(
         snap.meta.scope === "full"
@@ -981,27 +992,53 @@ export function PracticeWorkspace({
         }
         return next;
       });
-    };
+    },
+    [allUnitIds]
+  );
+
+  // Initial mount-only hydration: reads local draft immediately (pending key
+  // while /api/me/paper is in flight, or user-scoped key if already resolved).
+  // Late-arriving /api/me/paper payloads merge safely in the effect below.
+  useEffect(() => {
+    hydratedRef.current = false;
+    hasUserEditedSinceMountRef.current = false;
+    setRestoredDraft({ writing: false, translation: false });
+    let snapshot: SubmissionSnapshot | null = null;
+    if (submissionStorageKey) {
+      try {
+        const rawSnapshot = localStorage.getItem(submissionStorageKey);
+        if (rawSnapshot) {
+          const parsed = JSON.parse(rawSnapshot) as SubmissionSnapshot;
+          if (parsed && parsed.report && parsed.answers) snapshot = parsed;
+        }
+      } catch {
+        // ignore malformed snapshot
+      }
+    }
 
     if (storageKey) {
       try {
-        let savedRaw = localStorage.getItem(storageKey);
+        let userParsed = parseDraftPayload(localStorage.getItem(storageKey));
         if (userId && storageKey !== pendingStorageKey) {
-          const pendingRaw = localStorage.getItem(pendingStorageKey);
-          if (pendingRaw) {
-            savedRaw = pendingRaw;
+          const pendingParsed = parseDraftPayload(
+            localStorage.getItem(pendingStorageKey)
+          );
+          if (pendingParsed) {
+            const merged = mergeDraftSources(pendingParsed, userParsed);
+            userParsed = { ...merged, savedAt: pendingParsed.savedAt ?? userParsed?.savedAt ?? null };
             try {
-              localStorage.setItem(storageKey, pendingRaw);
+              localStorage.setItem(storageKey, JSON.stringify(buildDraftPayload(merged)));
               localStorage.removeItem(pendingStorageKey);
             } catch {
               // ignore storage errors
             }
           }
         }
-        if (!savedRaw && userId) {
+        if (!userParsed && userId) {
           const legacyRaw = localStorage.getItem(legacyStorageKey);
-          if (legacyRaw) {
-            savedRaw = legacyRaw;
+          const legacyParsed = parseDraftPayload(legacyRaw);
+          if (legacyParsed && legacyRaw) {
+            userParsed = legacyParsed;
             try {
               localStorage.setItem(storageKey, legacyRaw);
               localStorage.removeItem(legacyStorageKey);
@@ -1010,9 +1047,8 @@ export function PracticeWorkspace({
             }
           }
         }
-        if (savedRaw) {
-          const parsed = parseDraftPayload(savedRaw);
-          if (parsed) {
+        if (userParsed) {
+          const parsed = userParsed;
           const draftAnswers = parsed.answers;
           const draftFlags = parsed.flaggedQuestionIds;
           const hasDraftAnswers = Object.values(draftAnswers).some(
@@ -1087,12 +1123,11 @@ export function PracticeWorkspace({
           }
           if (snapshot) {
             applySnapshot(snapshot);
+            lastAppliedMeRevisionRef.current = meRevision;
             skipNextSaveRef.current = true;
             hydratedRef.current = true;
             return;
           }
-          // If no local submission snapshot exists yet, still check whether the
-          // server has a latest full-paper attempt so reload recovers review mode.
           if (latestAttempt && latestAttempt.scope === "full") {
             try {
               const parsedAttempt = JSON.parse(latestAttempt.answersJson) as {
@@ -1145,10 +1180,10 @@ export function PracticeWorkspace({
               // ignore malformed attempt JSON
             }
           }
+          lastAppliedMeRevisionRef.current = meRevision;
           skipNextSaveRef.current = true;
           hydratedRef.current = true;
           return;
-          }
         }
       } catch {
         // ignore malformed local draft
@@ -1185,6 +1220,7 @@ export function PracticeWorkspace({
         setElapsedSec(snapshot.elapsedSec);
       }
       applySnapshot(snapshot);
+      lastAppliedMeRevisionRef.current = meRevision;
       skipNextSaveRef.current = true;
       hydratedRef.current = true;
       return;
@@ -1260,17 +1296,257 @@ export function PracticeWorkspace({
         });
       }
     }
+    lastAppliedMeRevisionRef.current = meRevision;
     skipNextSaveRef.current = true;
     hydratedRef.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paper, allUnitIds, applySnapshot]);
+
+  // Late-arrival merge effect: runs when /api/me/paper finishes AFTER mount
+  // (or when a guest cookie is minted after an anonymous write). Strictly
+  // merges without remounting or clobbering user edits made since mount.
+  useEffect(() => {
+    if (
+      !hydratedRef.current ||
+      meRevision <= 0 ||
+      meRevision <= lastAppliedMeRevisionRef.current
+    ) {
+      return;
+    }
+    lastAppliedMeRevisionRef.current = meRevision;
+
+    // Anonymous /api/me/paper empty response: keep current memory & pending key untouched
+    if (!userId) {
+      return;
+    }
+
+    let localSnapshot: SubmissionSnapshot | null = null;
+    if (submissionStorageKey) {
+      if (submissionSnapshotRef.current) {
+        // Persist in-memory submission snapshot now that userId has arrived
+        try {
+          localStorage.setItem(
+            submissionStorageKey,
+            JSON.stringify(submissionSnapshotRef.current)
+          );
+        } catch {
+          // ignore quota errors
+        }
+      } else {
+        try {
+          const rawSnapshot = localStorage.getItem(submissionStorageKey);
+          if (rawSnapshot) {
+            const parsed = JSON.parse(rawSnapshot) as SubmissionSnapshot;
+            if (parsed && parsed.report && parsed.answers) {
+              localSnapshot = parsed;
+            }
+          }
+        } catch {
+          // ignore malformed snapshot
+        }
+      }
+    }
+
+    const inMemoryDraft: DraftSource = {
+      ...latestDraftRef.current,
+      listeningTimes: { ...listeningTimeMapRef.current },
+    };
+
+    let pendingDraft = null as ReturnType<typeof parseDraftPayload>;
+    let userScopedDraft = null as ReturnType<typeof parseDraftPayload>;
+    let migratedLegacy = false;
+    try {
+      if (storageKey !== pendingStorageKey) {
+        pendingDraft = parseDraftPayload(localStorage.getItem(pendingStorageKey));
+      }
+      userScopedDraft = parseDraftPayload(localStorage.getItem(storageKey));
+      if (!userScopedDraft) {
+        const legacyParsed = parseDraftPayload(
+          localStorage.getItem(legacyStorageKey)
+        );
+        if (legacyParsed) {
+          userScopedDraft = legacyParsed;
+          migratedLegacy = true;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const primaryDraft = mergeDraftSources(inMemoryDraft, pendingDraft);
+    let mergedDraft = mergeDraftSources(primaryDraft, userScopedDraft);
+
+    if (localSnapshot && !hasUserEditedSinceMountRef.current) {
+      mergedDraft = mergeDraftSources(mergedDraft, {
+        answers: localSnapshot.answers ?? {},
+        eliminated: localSnapshot.eliminated ?? {},
+        flaggedQuestionIds: Array.isArray(localSnapshot.flaggedQuestionIds)
+          ? localSnapshot.flaggedQuestionIds
+          : [],
+        readingHighlights: {},
+        writingText:
+          typeof localSnapshot.writingText === "string"
+            ? localSnapshot.writingText
+            : "",
+        translationText:
+          typeof localSnapshot.translationText === "string"
+            ? localSnapshot.translationText
+            : "",
+        elapsedSec:
+          typeof localSnapshot.elapsedSec === "number" &&
+          localSnapshot.elapsedSec >= 0
+            ? localSnapshot.elapsedSec
+            : 0,
+        listeningTimes: {},
+      });
+    }
+
+    const normalizedServerWrongs: ReadingWrongRecord[] = initialPaperWrongs.map(
+      (w) => ({
+        id: w.id,
+        questionId: w.questionId,
+        unitId: w.unitId,
+        status: w.status,
+        errorTags: Array.isArray(w.errorTags)
+          ? w.errorTags
+          : parseErrorTags(w.errorTags),
+      })
+    );
+
+    const prevWriting = latestDraftRef.current.writingText;
+    const prevTranslation = latestDraftRef.current.translationText;
+
+    const merged = mergeLateServerProgress(
+      {
+        answers: latestDraftRef.current.answers,
+        eliminated: latestDraftRef.current.eliminated,
+        flaggedQuestionIds: mergedDraft.flaggedQuestionIds,
+        writingText: latestDraftRef.current.writingText,
+        translationText: latestDraftRef.current.translationText,
+        elapsedSec: mergedDraft.elapsedSec,
+        paperAttempts: paperAttemptsRef.current,
+        paperWrongs: paperWrongsRef.current,
+        unresolvedWrongs: unresolvedWrongsRef.current,
+        hasSubmissionSnapshot:
+          submissionSnapshotRef.current !== null || localSnapshot !== null,
+        hasUserEditedSinceMount: hasUserEditedSinceMountRef.current,
+      },
+      {
+        attempts: initialPaperAttempts,
+        latestAttempt,
+        paperWrongs: normalizedServerWrongs,
+        wrongQuestionIds: initialUnresolvedWrongs.map((w) => w.questionId),
+      },
+      {
+        paper,
+        localDraft: mergedDraft,
+      }
+    );
+
+    const finalDraftToPersist: DraftSource = {
+      ...mergedDraft,
+      answers: merged.answers,
+      eliminated: merged.eliminated,
+      writingText: merged.writingText,
+      translationText: merged.translationText,
+    };
+
+    try {
+      if (
+        hasMeaningfulDraftContent(finalDraftToPersist) ||
+        userScopedDraft !== null ||
+        pendingDraft !== null
+      ) {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify(buildDraftPayload(finalDraftToPersist))
+        );
+      }
+      if (storageKey !== pendingStorageKey) {
+        localStorage.removeItem(pendingStorageKey);
+      }
+      if (migratedLegacy) {
+        localStorage.removeItem(legacyStorageKey);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    setPaperAttempts(merged.paperAttempts);
+    setPaperWrongs(merged.paperWrongs);
+    setUnresolvedWrongs(merged.unresolvedWrongs);
+    setAnswers(merged.answers);
+    setEliminated(merged.eliminated);
+    setFlaggedQuestionIds(mergedDraft.flaggedQuestionIds);
+    if (Object.keys(mergedDraft.readingHighlights).length > 0) {
+      setReadingHighlights(mergedDraft.readingHighlights);
+    }
+    setWritingText(merged.writingText);
+    setTranslationText(merged.translationText);
+    setElapsedSec(mergedDraft.elapsedSec);
+
+    latestDraftRef.current = {
+      answers: merged.answers,
+      eliminated: merged.eliminated,
+      flaggedQuestionIds: mergedDraft.flaggedQuestionIds,
+      readingHighlights:
+        Object.keys(mergedDraft.readingHighlights).length > 0
+          ? mergedDraft.readingHighlights
+          : latestDraftRef.current.readingHighlights,
+      writingText: merged.writingText,
+      translationText: merged.translationText,
+      elapsedSec: mergedDraft.elapsedSec,
+    };
+
+    const prevListeningJson = JSON.stringify(listeningTimeMapRef.current);
+    const nextListeningJson = JSON.stringify(mergedDraft.listeningTimes);
+    if (
+      Object.keys(mergedDraft.listeningTimes).length > 0 &&
+      prevListeningJson !== nextListeningJson
+    ) {
+      listeningTimeMapRef.current = { ...mergedDraft.listeningTimes };
+      setDraftVersion((v) => v + 1);
+    }
+
+    const restoredFromDraft = hasRestoredSubjectiveDraft(userScopedDraft);
+    const writingNewlyRestored =
+      prevWriting.trim().length === 0 &&
+      (restoredFromDraft.writing || merged.writingText.trim().length > 0);
+    const translationNewlyRestored =
+      prevTranslation.trim().length === 0 &&
+      (restoredFromDraft.translation ||
+        merged.translationText.trim().length > 0);
+    if (writingNewlyRestored || translationNewlyRestored) {
+      setRestoredDraft((prev) => ({
+        writing: prev.writing || writingNewlyRestored,
+        translation: prev.translation || translationNewlyRestored,
+      }));
+    }
+
+    if (
+      localSnapshot &&
+      !hasUserEditedSinceMountRef.current &&
+      !submissionSnapshotRef.current
+    ) {
+      applySnapshot(localSnapshot);
+    } else if (merged.shouldApplySnapshot && merged.snapshot) {
+      applySnapshot(merged.snapshot);
+    }
+
+    skipNextSaveRef.current = true;
   }, [
-    paper,
+    meRevision,
     userId,
     storageKey,
     pendingStorageKey,
     submissionStorageKey,
     legacyStorageKey,
+    paper,
     latestAttempt,
-    allUnitIds,
+    initialPaperAttempts,
+    initialPaperWrongs,
+    initialUnresolvedWrongs,
+    applySnapshot,
   ]);
 
   // Persist draft locally only AFTER hydration completes
@@ -1450,6 +1726,7 @@ export function PracticeWorkspace({
         }
       }
 
+      hasUserEditedSinceMountRef.current = true;
       setFocusedQuestionId(questionId);
       if (key) {
         setEliminated((prev) => {
@@ -1493,6 +1770,7 @@ export function PracticeWorkspace({
 
   const handleToggleEliminate = useCallback(
     (questionId: string, key: string) => {
+      hasUserEditedSinceMountRef.current = true;
       setEliminated((prev) => {
         const current = prev[questionId] ?? [];
         const exists = current.includes(key);
@@ -1506,11 +1784,22 @@ export function PracticeWorkspace({
   );
 
   const handleToggleFlag = useCallback((questionId: string) => {
+    hasUserEditedSinceMountRef.current = true;
     setFlaggedQuestionIds((prev) =>
       prev.includes(questionId)
         ? prev.filter((id) => id !== questionId)
         : [...prev, questionId]
     );
+  }, []);
+
+  const handleWritingTextChange = useCallback((nextText: string) => {
+    hasUserEditedSinceMountRef.current = true;
+    setWritingText(nextText);
+  }, []);
+
+  const handleTranslationTextChange = useCallback((nextText: string) => {
+    hasUserEditedSinceMountRef.current = true;
+    setTranslationText(nextText);
   }, []);
 
   // Keyboard shortcut: F toggles the flag on the currently focused question.
@@ -1544,6 +1833,7 @@ export function PracticeWorkspace({
 
   const handleToggleReadingHighlight = useCallback(
     (unitId: string, key: string) => {
+      hasUserEditedSinceMountRef.current = true;
       setReadingHighlights((prev) => {
         const current = prev[unitId] ?? [];
         const exists = current.includes(key);
@@ -1562,6 +1852,7 @@ export function PracticeWorkspace({
   );
 
   const handleClearReadingHighlights = useCallback((unitId: string) => {
+    hasUserEditedSinceMountRef.current = true;
     setReadingHighlights((prev) => {
       if (!(unitId in prev)) return prev;
       const next = { ...prev };
@@ -1636,6 +1927,9 @@ export function PracticeWorkspace({
             }
             return [...prev, updatedRec];
           });
+        }
+        if (!userIdRef.current) {
+          onIdentityMaybeChangedRef.current?.();
         }
       } catch {
         setPaperWrongs((prev) => {
@@ -2394,6 +2688,9 @@ export function PracticeWorkspace({
       setSubmitSheet(null);
       setSheetOpen(false);
       await refreshPaperTracking().catch(() => {});
+      if (!userIdRef.current) {
+        onIdentityMaybeChangedRef.current?.();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast(
         json.deduplicated
@@ -2538,6 +2835,9 @@ export function PracticeWorkspace({
       });
 
       await refreshPaperTracking().catch(() => {});
+      if (!userIdRef.current) {
+        onIdentityMaybeChangedRef.current?.();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast("错题重考已判分，结果已同步到错题本。");
     } catch {
@@ -2580,6 +2880,7 @@ export function PracticeWorkspace({
   };
 
   const performReset = () => {
+    hasUserEditedSinceMountRef.current = true;
     setAnswers({});
     setEliminated({});
     setFlaggedQuestionIds([]);
@@ -2796,6 +3097,9 @@ export function PracticeWorkspace({
       } else {
         loadVocab();
       }
+      if (!userIdRef.current) {
+        onIdentityMaybeChangedRef.current?.();
+      }
     };
     window.addEventListener("cet4-vocab-changed", onVocabChanged);
     return () => {
@@ -2858,7 +3162,13 @@ export function PracticeWorkspace({
           paperId: paper.id,
           highlights: readingHighlights,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (res.ok && !userIdRef.current) {
+            onIdentityMaybeChangedRef.current?.();
+          }
+        })
+        .catch(() => {});
     }, 800);
     return () => {
       if (cloudHighlightsTimerRef.current !== null) {
@@ -3835,7 +4145,7 @@ export function PracticeWorkspace({
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
           value={writingText}
-          onChange={setWritingText}
+          onChange={handleWritingTextChange}
           onWordClick={handleWordClick}
           onGraded={handleSubjectiveGraded}
           restoredFromDraft={restoredDraft.writing}
@@ -3849,7 +4159,7 @@ export function PracticeWorkspace({
           studyMode={studyMode}
           unitSubmitted={activeUnitSubmitted}
           value={translationText}
-          onChange={setTranslationText}
+          onChange={handleTranslationTextChange}
           onWordClick={handleWordClick}
           onGraded={handleSubjectiveGraded}
           restoredFromDraft={restoredDraft.translation}
