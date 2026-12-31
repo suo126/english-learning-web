@@ -37,7 +37,13 @@ export async function matchEdgeCache(
 }
 
 /**
- * Stores a cloned 200 response in Cloudflare Workers `caches.default`.
+ * Stores a cache-only copy of a 200 response in Cloudflare Workers `caches.default`.
+ *
+ * Next.js 15 App Router appends `Vary: rsc, next-router-state-tree, next-router-prefetch,
+ * next-router-segment-prefetch` to route responses, whereas Cloudflare's Cache API only
+ * stores responses with no `Vary` header or `Vary: Accept-Encoding` (silently skipping
+ * other `Vary` values). Our public JSON paper payload does not vary by RSC headers, so we
+ * strip `vary` on the cache-bound copy while leaving the original caller response untouched.
  * Never throws or caches non-200 responses.
  */
 export async function putEdgeCache(
@@ -49,7 +55,15 @@ export async function putEdgeCache(
   if (!edgeCache) return;
   try {
     const key = new Request(cacheUrl, { method: "GET" });
-    await edgeCache.put(key, response.clone());
+    const cloned = response.clone();
+    const headers = new Headers(cloned.headers);
+    headers.delete("vary");
+    const stored = new Response(cloned.body, {
+      status: cloned.status,
+      statusText: cloned.statusText,
+      headers,
+    });
+    await edgeCache.put(key, stored);
   } catch {
     // Cache write errors must never impact serving the response.
   }

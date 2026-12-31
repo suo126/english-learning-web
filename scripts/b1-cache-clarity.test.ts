@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { putEdgeCache } from "../src/lib/http/edge-cache";
 import {
   buildPaperCacheHeaders,
   buildVersionedPaperCacheUrl,
@@ -199,6 +200,7 @@ describe("API route handlers integration", () => {
     let matchCalls = 0;
     let putCalls = 0;
     const putKeys: string[] = [];
+    const putResponses: Response[] = [];
 
     const originalCaches = (globalThis as Record<string, unknown>).caches;
     try {
@@ -214,6 +216,7 @@ describe("API route handlers integration", () => {
             putCalls += 1;
             const key = typeof req === "string" ? req : req.url;
             putKeys.push(key);
+            putResponses.push(res.clone());
             store.set(key, res.clone());
           },
         },
@@ -233,6 +236,12 @@ describe("API route handlers integration", () => {
       assert.ok(
         putKeys[0].includes(`?v=${entry.version}`),
         `Expected cache key to include ?v=${entry.version}, got ${putKeys[0]}`
+      );
+      const cachedVary = putResponses[0].headers.get("vary");
+      assert.equal(
+        cachedVary,
+        null,
+        `Expected cached response Vary to be stripped, got ${cachedVary}`
       );
 
       // Second call: cache hit -> returns cached response without putting again
@@ -258,6 +267,66 @@ describe("API route handlers integration", () => {
       assert.equal(
         noCacheRes.headers.get("cache-control"),
         IMMUTABLE_CACHE_CONTROL
+      );
+    } finally {
+      if (originalCaches === undefined) {
+        delete (globalThis as Record<string, unknown>).caches;
+      } else {
+        (globalThis as Record<string, unknown>).caches = originalCaches;
+      }
+    }
+  });
+
+  it("putEdgeCache strips Next.js RSC Vary from the cached copy without mutating the caller response", async () => {
+    const rscVary =
+      "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
+    let storedResponse: Response | null = null;
+    const originalCaches = (globalThis as Record<string, unknown>).caches;
+    try {
+      (globalThis as Record<string, unknown>).caches = {
+        default: {
+          async match() {
+            return undefined;
+          },
+          async put(_req: Request | string, res: Response) {
+            storedResponse = res;
+          },
+        },
+      };
+
+      const callerRes = new Response(JSON.stringify({ ok: true, id: "sample-cet4" }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": IMMUTABLE_CACHE_CONTROL,
+          ETag: '"a1b2c3d4e5f6"',
+          Vary: rscVary,
+        },
+      });
+
+      await putEdgeCache(
+        "https://cet4.local/api/papers/sample-cet4?v=a1b2c3d4e5f6",
+        callerRes
+      );
+
+      // Caller response keeps its original Vary and readable body untouched
+      assert.equal(callerRes.headers.get("vary"), rscVary);
+      assert.equal(
+        await callerRes.text(),
+        JSON.stringify({ ok: true, id: "sample-cet4" })
+      );
+
+      // Cached copy strips Vary while preserving Cache-Control, ETag, Content-Type, and body
+      assert.ok(storedResponse, "Expected fake cache put to receive a response");
+      const cached = storedResponse as Response;
+      assert.equal(cached.status, 200);
+      assert.equal(cached.headers.get("vary"), null);
+      assert.equal(cached.headers.get("cache-control"), IMMUTABLE_CACHE_CONTROL);
+      assert.equal(cached.headers.get("etag"), '"a1b2c3d4e5f6"');
+      assert.equal(cached.headers.get("content-type"), "application/json");
+      assert.equal(
+        await cached.text(),
+        JSON.stringify({ ok: true, id: "sample-cet4" })
       );
     } finally {
       if (originalCaches === undefined) {
