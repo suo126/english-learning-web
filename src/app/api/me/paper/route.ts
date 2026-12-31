@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
 import { apiErrorResponse } from "@/lib/http/origin";
 import { getUserPaperProgress } from "@/lib/me/queries";
-import { loadPaperById } from "@/lib/papers/loader";
+import { getManifestEntryById } from "@/lib/papers/manifest";
 
 export const dynamic = "force-dynamic";
 
@@ -14,8 +14,8 @@ export async function GET(req: Request) {
     return apiErrorResponse(400, "INVALID_INPUT", "paperId is required");
   }
 
-  const paper = await loadPaperById(paperId);
-  if (!paper) {
+  const manifestEntry = getManifestEntryById(paperId);
+  if (!manifestEntry || !manifestEntry.published || manifestEntry.hidden) {
     return apiErrorResponse(404, "NOT_FOUND", "Paper not found");
   }
 
