@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { applySessionCookies, peekIdentity, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { subjectiveGrades } from "@/lib/db/schema";
 import { apiErrorResponse, verifySameOrigin } from "@/lib/http/origin";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 import { createRateLimiter, extractClientIp } from "@/lib/http/rate-limit";
 import { loadPaperById } from "@/lib/papers/loader";
 import type { TranslationSection, WritingSection } from "@/lib/schema/paper";
@@ -290,7 +291,6 @@ async function persistGrade(
 }
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId")?.trim() ?? "";
   const kind = url.searchParams.get("kind")?.trim() ?? "";
@@ -301,9 +301,17 @@ export async function GET(req: Request) {
     !SAFE_PAPER_ID_RE.test(paperId) ||
     (kind !== "writing" && kind !== "translation")
   ) {
-    return applySessionCookies(
-      NextResponse.json({ serverAiConfigured, latest: null }),
-      identity
+    return NextResponse.json(
+      { serverAiConfigured, latest: null },
+      { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
+    );
+  }
+
+  const identity = await peekIdentity(req);
+  if (!identity) {
+    return NextResponse.json(
+      { serverAiConfigured, latest: null },
+      { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
     );
   }
 
@@ -330,22 +338,19 @@ export async function GET(req: Request) {
     }
   }
 
-  return applySessionCookies(
-    NextResponse.json(
-      {
-        serverAiConfigured,
-        latest: latestReport
-          ? {
-              ...latestReport,
-              cached: true,
-              textHash: rows[0].textHash,
-              updatedAt: rows[0].updatedAt,
-            }
-          : null,
-      },
-      { headers: { "Cache-Control": "no-store" } }
-    ),
-    identity
+  return NextResponse.json(
+    {
+      serverAiConfigured,
+      latest: latestReport
+        ? {
+            ...latestReport,
+            cached: true,
+            textHash: rows[0].textHash,
+            updatedAt: rows[0].updatedAt,
+          }
+        : null,
+    },
+    { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
   );
 }
 

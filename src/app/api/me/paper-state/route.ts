@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
-import { applySessionCookies, resolveIdentity } from "@/lib/auth/session";
+import { applySessionCookies, peekIdentity, resolveIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { userPaperState, wrongQuestions } from "@/lib/db/schema";
 import { apiErrorResponse, verifySameOrigin } from "@/lib/http/origin";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 import { serializeErrorTags } from "@/lib/knowledge/reading-error-tags";
 
 export const dynamic = "force-dynamic";
@@ -41,14 +42,22 @@ function safeParseJson<T>(raw: string | undefined | null, fallback: T): T {
 }
 
 export async function GET(req: Request) {
-  const identity = await resolveIdentity(req);
   const url = new URL(req.url);
   const paperId = url.searchParams.get("paperId")?.trim() ?? "";
 
   if (!SAFE_PAPER_ID_RE.test(paperId)) {
-    return applySessionCookies(
-      apiErrorResponse(400, "INVALID_INPUT", "Invalid paperId"),
-      identity
+    return apiErrorResponse(400, "INVALID_INPUT", "Invalid paperId");
+  }
+
+  const identity = await peekIdentity(req);
+  if (!identity) {
+    return NextResponse.json(
+      {
+        highlights: {},
+        notes: {},
+        updatedAt: null,
+      },
+      { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
     );
   }
 
@@ -65,22 +74,19 @@ export async function GET(req: Request) {
     .limit(1);
 
   const row = rows[0];
-  return applySessionCookies(
-    NextResponse.json(
-      {
-        highlights: safeParseJson<Record<string, string[]>>(
-          row?.highlightsJson,
-          {}
-        ),
-        notes: safeParseJson<Record<string, StoredQuestionNote>>(
-          row?.notesJson,
-          {}
-        ),
-        updatedAt: row?.updatedAt ?? null,
-      },
-      { headers: { "Cache-Control": "no-store" } }
-    ),
-    identity
+  return NextResponse.json(
+    {
+      highlights: safeParseJson<Record<string, string[]>>(
+        row?.highlightsJson,
+        {}
+      ),
+      notes: safeParseJson<Record<string, StoredQuestionNote>>(
+        row?.notesJson,
+        {}
+      ),
+      updatedAt: row?.updatedAt ?? null,
+    },
+    { status: 200, headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
   );
 }
 
