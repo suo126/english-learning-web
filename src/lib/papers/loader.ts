@@ -37,6 +37,7 @@ export interface PaperSummary {
   hasAudio: boolean;
   audioStatus: PaperAudioStatus;
   missingAudioUnits: number;
+  version: string;
 }
 
 export interface FlattenedObjectiveQuestion {
@@ -170,6 +171,7 @@ export function listPaperSummaries(): PaperSummary[] {
           !hasListening || audioStatus === "complete" || audioStatus === "disabled"
             ? 0
             : p.missingAudioUnits ?? p.counts.listeningUnits,
+        version: p.version,
       } satisfies PaperSummary;
     });
 }
