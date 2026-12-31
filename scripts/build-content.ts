@@ -3,6 +3,7 @@ import path from "node:path";
 import { resolvePaperAudio } from "../src/lib/papers/audio";
 import { computePaperContentHash } from "../src/lib/papers/hash";
 import { parseReviewFile } from "../src/lib/papers/reviews";
+import { computePaperVersion } from "../src/lib/papers/version";
 import type {
   ClientListeningPart,
   ClientListeningUnit,
@@ -34,6 +35,7 @@ import {
 const ROOT = process.cwd();
 const PAPERS_DIR = path.join(ROOT, "content", "papers");
 const REVIEWS_DIR = path.join(ROOT, "content", "reviews");
+const TRANSLATIONS_DIR = path.join(ROOT, "content", "translations");
 const WRANGLER_CONFIG_PATH = path.join(ROOT, "wrangler.jsonc");
 const GENERATED_DIR = path.join(ROOT, "src", "generated");
 const SESSIONS_DIR = path.join(GENERATED_DIR, "sessions");
@@ -387,6 +389,11 @@ function main() {
     const published = raw.published !== false;
     const hidden = !published;
     const contentHash = computePaperContentHash(paper);
+    const translationPath = path.join(TRANSLATIONS_DIR, `${paper.id}.json`);
+    const translationRaw = fs.existsSync(translationPath)
+      ? fs.readFileSync(translationPath, "utf8")
+      : "";
+    const version = computePaperVersion({ contentHash, translationRaw });
 
     const reviewPath = path.join(REVIEWS_DIR, `${paper.id}.json`);
     let hasReviews = false;
@@ -457,6 +464,7 @@ function main() {
       missingAudioUnits,
       unitsSummary,
       contentHash,
+      version,
       hasReviews,
       published,
       hidden,
@@ -477,6 +485,7 @@ function main() {
         tags: paper.tags,
         ...(paper.description ? { description: paper.description } : {}),
         contentHash,
+        version,
         completeness,
         missingParts,
         parts: {

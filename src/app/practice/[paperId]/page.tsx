@@ -39,9 +39,17 @@ export default async function PracticePaperPage({
   if (!basePaper) {
     notFound();
   }
+  const manifestEntry = getManifestEntryById(paperId);
   const clientPaper = withTranslation(paperId, basePaper) ?? basePaper;
+  const paperVersion =
+    manifestEntry?.version ?? basePaper.version ?? basePaper.contentHash;
 
   return (
-    <PracticePaperClient paperId={paperId} initialPaper={clientPaper} />
+    <PracticePaperClient
+      paperId={paperId}
+      initialPaper={clientPaper}
+      version={paperVersion}
+      missingAudioUnits={manifestEntry?.missingAudioUnits}
+    />
   );
 }

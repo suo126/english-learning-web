@@ -21,12 +21,16 @@ import {
   ListTree,
   PenTool,
   Search,
-  VolumeX,
   X,
 } from "lucide-react";
+import {
+  getCompletenessToggleState,
+  getPaperCompletenessBadge,
+  SAMPLE_PAPER_ID,
+  sortPapersForLibrary,
+} from "@/lib/papers/library-clarity";
 import type {
   PaperAudioStatus,
-  PaperCompleteness,
   PaperManifestEntry,
   PaperUnitSummary,
 } from "@/lib/papers/types";
@@ -60,6 +64,8 @@ interface LocalDraftMeta {
 interface PaperStatsResponse {
   papers: Array<{
     id: string;
+    v?: string;
+    version?: string;
     hasAudio?: boolean;
     audioStatus?: PaperAudioStatus;
     missingAudioUnits?: number;
@@ -88,73 +94,6 @@ interface OverviewContinueResponse {
 interface PaperLibraryClientProps {
   papers: PaperManifestEntry[];
 }
-
-const COMPLETENESS_BADGE: Record<
-  PaperCompleteness,
-  { text: string; cls: string; hint: string }
-> = {
-  full: {
-    text: "完整卷",
-    cls: "bg-[var(--correct-soft)] text-[var(--correct)]",
-    hint: "听力、阅读、写作、翻译齐全",
-  },
-  no_audio: {
-    text: "缺音频",
-    cls: "bg-amber-50 text-amber-800",
-    hint: "本卷暂无音频，可做阅读/写作/翻译",
-  },
-  partial_audio: {
-    text: "部分缺音频",
-    cls: "bg-amber-50 text-amber-800",
-    hint: "部分听力暂无音频",
-  },
-  reading_only: {
-    text: "仅阅读 30 题",
-    cls: "bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
-    hint: "本卷无听力，只能测阅读（约 40 分钟）",
-  },
-  no_writing: {
-    text: "缺写译卷",
-    cls: "bg-amber-50 text-amber-800",
-    hint: "包含听力与阅读，缺写作/翻译",
-  },
-  skeleton: {
-    text: "内容待补",
-    cls: "bg-[var(--wrong-soft)] text-[var(--wrong)]",
-    hint: "本卷内容尚不完整",
-  },
-};
-
-const AUDIO_STATUS_BADGE: Record<
-  PaperAudioStatus,
-  { text: string; cls: string; hasSound: boolean }
-> = {
-  complete: {
-    text: "全卷可听",
-    cls: "bg-[var(--correct-soft)] text-[var(--correct)]",
-    hasSound: true,
-  },
-  partial: {
-    text: "部分篇缺",
-    cls: "bg-amber-50 text-amber-800",
-    hasSound: true,
-  },
-  reading_only: {
-    text: "无听力",
-    cls: "bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
-    hasSound: false,
-  },
-  missing: {
-    text: "无听力",
-    cls: "bg-amber-50 text-amber-800",
-    hasSound: false,
-  },
-  disabled: {
-    text: "音频关闭",
-    cls: "bg-[var(--paper-subtle)] text-[var(--ink-muted)]",
-    hasSound: false,
-  },
-};
 
 const INITIAL_VISIBLE_COUNT = 12;
 const LIBRARY_STATE_KEY = "cet4-library-state";
@@ -455,6 +394,7 @@ function groupUnitsByPart(units: PaperUnitSummary[]): Array<{
 }
 
 export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
+  const sortedPapers = useMemo(() => sortPapersForLibrary(papers), [papers]);
   const [query, setQuery] = useState("");
   const [selectedExamType, setSelectedExamType] =
     useState<ExamTypeFilter>("all");
@@ -572,15 +512,15 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     const position = readLastPracticePosition();
     setLastPosition(position);
     if (position) {
-      const index = papers.findIndex((p) => p.id === position.paperId);
+      const index = sortedPapers.findIndex((p) => p.id === position.paperId);
       if (index >= INITIAL_VISIBLE_COUNT) setShowAll(true);
     }
-    setDraftByPaper(scanLocalDrafts(papers));
+    setDraftByPaper(scanLocalDrafts(sortedPapers));
 
     restoredRef.current = true;
     restorePendingRef.current = true;
     setRestored(true);
-  }, [papers]);
+  }, [sortedPapers]);
 
   // After the restored state has rendered, restore saved scroll position without hijacking
   // fresh top-of-page visits (users can use the "最近练习" banner to jump directly).
@@ -727,9 +667,9 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const examScopedPapers = useMemo(
     () =>
       selectedExamType === "all"
-        ? papers
-        : papers.filter((p) => p.examType === selectedExamType),
-    [papers, selectedExamType]
+        ? sortedPapers
+        : sortedPapers.filter((p) => p.examType === selectedExamType),
+    [sortedPapers, selectedExamType]
   );
 
   const availableYears = useMemo(() => {
@@ -811,7 +751,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
   const filteredPapers = useMemo(
     () =>
       filterPapers(
-        papers,
+        sortedPapers,
         progressByPaper,
         draftByPaper,
         audioByPaper,
@@ -823,7 +763,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
         selectedStatus
       ),
     [
-      papers,
+      sortedPapers,
       progressByPaper,
       draftByPaper,
       audioByPaper,
@@ -858,6 +798,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     setSelectedStatus("all");
   };
 
+  const toggleState = getCompletenessToggleState(selectedType);
   const showQuickResumeBanner = Boolean(
     !statusLoading && !overviewContinuePaperId && lastPosition && lastPaper
   );
@@ -885,15 +826,49 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
       )}
 
       {/* Filter & Search Toolbar */}
-      <div className="space-y-2 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
+      <div className="space-y-2.5 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 shadow-xs">
         <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-baseline gap-2">
-            <h2 className="text-base font-semibold text-[var(--ink)]">
-              历年真题卷库
-            </h2>
-            <span className="text-xs text-[var(--ink-muted)] tabular-nums">
-              共 {filteredPapers.length} 套
-            </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-baseline gap-2">
+              <h2 className="text-base font-semibold text-[var(--ink)]">
+                历年真题卷库
+              </h2>
+              <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                共 {filteredPapers.length} 套
+              </span>
+            </div>
+
+            {/* Minimalist Completeness Scope Segmented Toggle */}
+            <div
+              role="group"
+              aria-label="试卷完整度切换"
+              className="inline-flex max-w-full items-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] p-0.5 text-xs"
+            >
+              <button
+                type="button"
+                aria-pressed={toggleState.fullActive}
+                onClick={() => setSelectedType("full")}
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-1.5 whitespace-nowrap tabular-nums transition sm:min-h-0 sm:py-1 ${
+                  toggleState.fullActive
+                    ? "bg-[var(--paper-surface)] font-semibold text-[var(--ink)] shadow-2xs"
+                    : "font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                完整卷 ({counts.full})
+              </button>
+              <button
+                type="button"
+                aria-pressed={toggleState.allActive}
+                onClick={() => setSelectedType("all")}
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-1.5 whitespace-nowrap tabular-nums transition sm:min-h-0 sm:py-1 ${
+                  toggleState.allActive
+                    ? "bg-[var(--paper-surface)] font-semibold text-[var(--ink)] shadow-2xs"
+                    : "font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                全部试卷 ({examScopedPapers.length})
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -1002,47 +977,61 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
           ))}
         </div>
 
-        {/* Mutually Exclusive Type Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1 text-xs">
-          <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
-            卷型
-          </span>
-          {(
-            [
-              { id: "all", label: `全部 (${examScopedPapers.length})` },
-              { id: "full", label: `完整卷 (${counts.full})` },
-              {
-                id: "missing_subjective",
-                label: `缺写译卷 (${counts.missingSubjective})`,
-              },
-              {
-                id: "reading_only",
-                label: `仅阅读 30 题 (${counts.readingOnly})`,
-              },
-              ...(counts.otherIncomplete > 0
-                ? [
-                    {
-                      id: "other_incomplete" as const,
-                      label: `其他待补 (${counts.otherIncomplete})`,
-                    },
-                  ]
-                : []),
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedType(item.id)}
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
-                selectedType === item.id
-                  ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
-                  : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {/* Incomplete Sub-Type Filter Pills (no duplicate 完整卷 toggle) */}
+        {(counts.missingSubjective > 0 ||
+          counts.readingOnly > 0 ||
+          counts.otherIncomplete > 0) && (
+          <div className="flex flex-wrap items-center gap-1 text-xs">
+            <span className="mr-1 shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+              卷型
+            </span>
+            {(
+              [
+                ...(counts.missingSubjective > 0
+                  ? [
+                      {
+                        id: "missing_subjective" as const,
+                        label: `缺写译 (${counts.missingSubjective})`,
+                      },
+                    ]
+                  : []),
+                ...(counts.readingOnly > 0
+                  ? [
+                      {
+                        id: "reading_only" as const,
+                        label: `仅阅读 (${counts.readingOnly})`,
+                      },
+                    ]
+                  : []),
+                ...(counts.otherIncomplete > 0
+                  ? [
+                      {
+                        id: "other_incomplete" as const,
+                        label: `其他待补 (${counts.otherIncomplete})`,
+                      },
+                    ]
+                  : []),
+              ] as const
+            ).map((item) => {
+              const active = selectedType === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedType(active ? "all" : item.id)}
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1 text-xs tabular-nums transition sm:min-h-0 sm:min-w-0 ${
+                    active
+                      ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                      : "font-medium text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Audio & Progress Status Filters */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
@@ -1122,18 +1111,16 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               const prog = progressByPaper[paper.id];
               const draft = draftByPaper[paper.id];
               const progressState = getPaperProgressState(prog, draft);
-              const badge =
-                COMPLETENESS_BADGE[paper.completeness] ??
-                COMPLETENESS_BADGE.skeleton;
               const effectiveAudioStatus = getEffectiveAudioStatus(
                 paper,
                 audioByPaper
               );
-              const audioBadge =
-                AUDIO_STATUS_BADGE[effectiveAudioStatus] ??
-                AUDIO_STATUS_BADGE.missing;
+              const badge = getPaperCompletenessBadge(
+                paper,
+                effectiveAudioStatus
+              );
               const scoreMeta = computeRealMaxScore(paper);
-              const isSample = paper.id === "sample-cet4";
+              const isSample = paper.id === SAMPLE_PAPER_ID;
               const isLastPositionPaper =
                 lastPosition?.paperId === paper.id;
               const resumeHref = buildResumeHref(
@@ -1178,8 +1165,8 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                       {(isSample || availableExamTypes.length > 1) && (
                         <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)]">
                           {isSample ? (
-                            <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                              演示卷
+                            <span className="rounded border border-[var(--paper-border)] bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                              示例全卷
                             </span>
                           ) : (
                             <span className="rounded bg-[var(--paper-subtle)] px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[var(--ink)]">
@@ -1188,29 +1175,12 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
                           )}
                         </div>
                       )}
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${audioBadge.cls}`}
-                          title={
-                            effectiveAudioStatus === "partial"
-                              ? `部分听力篇目缺失音频`
-                              : audioBadge.text
-                          }
-                        >
-                          {audioBadge.hasSound ? (
-                            <Headphones className="h-3 w-3" />
-                          ) : (
-                            <VolumeX className="h-3 w-3" />
-                          )}
-                          <span>{audioBadge.text}</span>
-                        </span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${badge.cls}`}
-                          title={badge.hint}
-                        >
-                          {badge.text}
-                        </span>
-                      </div>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${badge.cls}`}
+                        title={badge.title}
+                      >
+                        {badge.label}
+                      </span>
                     </div>
 
                     <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">

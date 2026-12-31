@@ -3,6 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { peekIdentity } from "@/lib/auth/session";
 import { ensureDbReady } from "@/lib/db";
 import { attempts, wrongQuestions } from "@/lib/db/schema";
+import { PRIVATE_NO_STORE_CACHE_CONTROL } from "@/lib/http/paper-cache";
 import { listPaperSummaries } from "@/lib/papers/loader";
 
 export const dynamic = "force-dynamic";
@@ -43,6 +44,7 @@ export async function GET(req: Request) {
 
     return {
       ...paper,
+      v: paper.version,
       stats: {
         attemptCount: paperAttempts.length,
         bestScore,
@@ -63,6 +65,6 @@ export async function GET(req: Request) {
 
   return NextResponse.json(
     { papers: enriched },
-    { headers: { "Cache-Control": "no-store" } }
+    { headers: { "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL } }
   );
 }

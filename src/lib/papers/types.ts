@@ -81,6 +81,7 @@ export interface PaperManifestEntry {
   missingAudioUnits?: number;
   unitsSummary?: PaperUnitSummary[];
   contentHash: string;
+  version: string;
   hasReviews: boolean;
   published: boolean;
   hidden: boolean;
@@ -155,6 +156,7 @@ export interface ClientPaper {
   tags: string[];
   description?: string;
   contentHash: string;
+  version?: string;
   completeness: PaperCompleteness;
   missingParts: MissingPaperPart[];
   parts: {
