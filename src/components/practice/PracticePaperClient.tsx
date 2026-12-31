@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import type { Paper } from "@/lib/schema/paper";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
+import { getPracticeNotice } from "@/lib/papers/library-clarity";
 import type { ClientPaper, PaperCompleteness } from "@/lib/papers/types";
 import { PracticeWorkspace } from "./PracticeWorkspace";
 
@@ -49,6 +50,8 @@ interface MePaperPayload {
 interface PracticePaperClientProps {
   paperId: string;
   initialPaper: ClientPaper;
+  version?: string;
+  missingAudioUnits?: number;
 }
 
 /**
@@ -59,6 +62,8 @@ interface PracticePaperClientProps {
 export function PracticePaperClient({
   paperId,
   initialPaper,
+  version,
+  missingAudioUnits,
 }: PracticePaperClientProps) {
   const [paperPayload, setPaperPayload] = useState<PaperPayload | null>(null);
   const [mePayload, setMePayload] = useState<MePaperPayload | null>(null);
@@ -81,9 +86,13 @@ export function PracticePaperClient({
     setError(null);
     setMeLoadError(false);
     const encodedId = encodeURIComponent(paperId);
+    const effectiveVersion = version || initialPaper.version;
+    const paperUrl = effectiveVersion
+      ? `/api/papers/${encodedId}?v=${encodeURIComponent(effectiveVersion)}`
+      : `/api/papers/${encodedId}`;
 
     Promise.all([
-      fetch(`/api/papers/${encodedId}`, { cache: "no-store" }).then(
+      fetch(paperUrl, { cache: "default" }).then(
         async (res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return (await res.json()) as PaperPayload;
@@ -111,7 +120,7 @@ export function PracticePaperClient({
     return () => {
       alive = false;
     };
-  }, [paperId, reloadToken, fetchMePaper]);
+  }, [paperId, version, initialPaper.version, reloadToken, fetchMePaper]);
 
   useEffect(() => {
     let alive = true;
@@ -172,6 +181,12 @@ export function PracticePaperClient({
       .filter((w) => w.status === "unresolved")
       .map((w) => ({ questionId: w.questionId, unitId: w.unitId }));
 
+    const practiceNotice = getPracticeNotice({
+      completeness: initialPaper.completeness,
+      missingParts: initialPaper.missingParts,
+      missingAudioUnits,
+    });
+
     return (
       <>
         {meLoadError && (
@@ -199,6 +214,16 @@ export function PracticePaperClient({
               </button>
             </div>
           </div>
+        )}
+        {practiceNotice && (
+          <aside
+            role="status"
+            className="border-b border-[var(--paper-border)] bg-[var(--paper-subtle)]/80 px-4 py-2 text-xs text-[var(--ink-muted)]"
+          >
+            <div className="mx-auto max-w-7xl leading-relaxed">
+              {practiceNotice}
+            </div>
+          </aside>
         )}
         <PracticeWorkspace
           key={`${paperPayload.paper.id}:${mePayload?.userId ?? "pending"}`}
