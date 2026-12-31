@@ -196,3 +196,20 @@ export function getPracticeNotice(entry: PaperClarityInput): string | null {
       return "本套内容尚待补充，已收录部分可正常练习。";
   }
 }
+
+export type AudioAvailabilityBanner = "disabled" | "missing" | null;
+
+/**
+ * Determines whether the practice workspace should show an audio-availability
+ * banner (with a listening-transcript shortcut). Only shown when the paper
+ * actually has listening units and audio is unavailable ("disabled" or "missing").
+ */
+export function getAudioAvailabilityBanner(input: {
+  hasListeningUnits: boolean;
+  resolvedAudioStatus: "ok" | "missing" | "disabled";
+}): AudioAvailabilityBanner {
+  if (!input.hasListeningUnits || input.resolvedAudioStatus === "ok") {
+    return null;
+  }
+  return input.resolvedAudioStatus;
+}

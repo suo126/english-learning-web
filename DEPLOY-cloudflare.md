@@ -21,9 +21,17 @@ Worker 包体约 5.9 MB / gzip 约 1.17 MB，在免费版 3 MB 限制内。题�
 wrangler secret put TURSO_DATABASE_URL
 wrangler secret put TURSO_AUTH_TOKEN
 wrangler secret put AUTH_SECRET          # openssl rand -base64 32
+# 可选：服务端错误监控（不设则完全禁用、零网络请求）
+wrangler secret put SENTRY_DSN
 ```
 
 `wrangler.jsonc` 里已写入 `AUDIO_ENABLED=true`、`AUDIO_BASE_URL=https://audio.suobai.dpdns.org` 与 `CONTENT` 桶绑定。
+
+### 服务端错误监控（可选）
+
+- Worker 入口为根目录 `worker.mjs`，使用 `@sentry/cloudflare` 的 `withSentry` 包住 `.open-next/worker.js`，仅上报未处理异常与 HTTP 5xx（`tracesSampleRate: 0`，无 Replay、无 Tracing）。
+- `SENTRY_DSN` 为可选 Worker Secret（`wrangler secret put SENTRY_DSN`）。**未设置时完全禁用、零网络请求**；服务端只读取 `SENTRY_DSN`，不读取 `NEXT_PUBLIC_SENTRY_DSN`，也无内置默认 DSN。
+- 如需启用：在 Cloudflare 控制台或通过 `wrangler secret put SENTRY_DSN` 配置同名 Secret 即可，无需改动代码。
 
 ## 每次发版
 
