@@ -10,7 +10,7 @@
     "pretypecheck": "tsx scripts/build-content.ts && tsx scripts/check-listening-timeline.ts",
     "typecheck": "tsc --noEmit",
     "pretest": "tsx scripts/build-content.ts",
-    "test": "tsx --test scripts/b1-cache-clarity.test.ts scripts/b2-observability.test.ts",
+    "test": "tsx --test scripts/b1-cache-clarity.test.ts scripts/b2-observability.test.ts scripts/b3-practice-resilience.test.ts",
     "lint": "next lint",
     "build:cf": "opennextjs-cloudflare build",
     "preview:cf": "opennextjs-cloudflare preview",

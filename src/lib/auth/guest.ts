@@ -72,19 +72,40 @@ export interface GuestSessionContext {
   cookieValueToSet: string | null;
 }
 
-export async function ensureGuestUserRow(
+export interface EnsuredGuestUserRow {
+  id: string;
+  kind: "guest" | "account";
+  email: string | null;
+  displayName: string | null;
+  mergedInto: string | null;
+}
+
+export async function ensureGuestUserRowDetails(
   userId: string,
   cookieValue: string
-): Promise<string> {
+): Promise<EnsuredGuestUserRow> {
   const db = await ensureDbReady();
   const existing = await db
-    .select({ id: users.id, mergedInto: users.mergedInto })
+    .select({
+      id: users.id,
+      kind: users.kind,
+      email: users.email,
+      displayName: users.displayName,
+      mergedInto: users.mergedInto,
+    })
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
 
   if (existing.length > 0) {
-    return existing[0].mergedInto || existing[0].id;
+    const row = existing[0];
+    return {
+      id: row.id,
+      kind: row.kind === "account" ? "account" : "guest",
+      email: row.email ?? null,
+      displayName: row.displayName ?? null,
+      mergedInto: row.mergedInto ?? null,
+    };
   }
 
   const now = new Date().toISOString();
@@ -99,7 +120,21 @@ export async function ensureGuestUserRow(
     })
     .onConflictDoNothing();
 
-  return userId;
+  return {
+    id: userId,
+    kind: "guest",
+    email: null,
+    displayName: null,
+    mergedInto: null,
+  };
+}
+
+export async function ensureGuestUserRow(
+  userId: string,
+  cookieValue: string
+): Promise<string> {
+  const row = await ensureGuestUserRowDetails(userId, cookieValue);
+  return row.mergedInto || row.id;
 }
 
 /**

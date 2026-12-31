@@ -10,6 +10,7 @@ import {
   GUEST_UUID_RE,
   createSignedGuestCookieValue,
   ensureGuestUserRow,
+  ensureGuestUserRowDetails,
   parseCookieFromHeader,
   verifySignedGuestCookieValue,
 } from "./guest";
@@ -183,17 +184,20 @@ export async function resolveIdentity(req?: Request): Promise<ResolvedIdentity> 
   const verifiedGuestId = verifySignedGuestCookieValue(rawGuest);
 
   if (verifiedGuestId && rawGuest) {
-    await ensureGuestUserRow(verifiedGuestId, rawGuest);
-    const resolved = await findUserFollowingMerge(verifiedGuestId);
+    const guestRow = await ensureGuestUserRowDetails(verifiedGuestId, rawGuest);
+    // Fast path: unmerged guest row needs no second lookup.
     // Security: a guest cookie that has already been merged into an account
     // must NEVER auto-authenticate or mint a fresh account session cookie.
     // Treat it as consumed and fall through to mint a fresh guest session.
-    if (resolved && !resolved.wasMerged && resolved.user.kind === "guest") {
+    if (
+      (!guestRow.mergedInto || guestRow.mergedInto === guestRow.id) &&
+      guestRow.kind === "guest"
+    ) {
       return {
-        userId: resolved.user.id,
-        kind: resolved.user.kind,
-        email: resolved.user.email,
-        displayName: resolved.user.displayName,
+        userId: guestRow.id,
+        kind: "guest",
+        email: guestRow.email,
+        displayName: guestRow.displayName,
         guestCookieToSet: null,
         sessionCookieToSet: null,
       };

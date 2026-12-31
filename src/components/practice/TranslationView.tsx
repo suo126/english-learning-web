@@ -16,6 +16,7 @@ interface TranslationViewProps {
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onGraded?: (kind: "writing" | "translation", report: SubjectiveGradeReport) => void;
+  restoredFromDraft?: boolean;
 }
 
 export function TranslationView({
@@ -27,6 +28,7 @@ export function TranslationView({
   onChange,
   onWordClick,
   onGraded,
+  restoredFromDraft = false,
 }: TranslationViewProps) {
   const sentenceBreakdown = section.sentenceBreakdown ?? [];
 
@@ -157,10 +159,18 @@ export function TranslationView({
           <div>
             <label
               htmlFor="translation-editor"
-              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+              className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
             >
               <Languages className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>你的英文译文</span>
+              {restoredFromDraft && value.trim().length > 0 && (
+                <span
+                  aria-live="polite"
+                  className="ml-auto text-[11px] font-normal text-[var(--ink-muted)]"
+                >
+                  已恢复草稿
+                </span>
+              )}
             </label>
             <textarea
               id="translation-editor"

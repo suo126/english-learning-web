@@ -163,7 +163,7 @@ export function SubmitConfirmSheet({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--paper-border)] text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--paper-border)] text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 sm:h-9 sm:w-9"
             aria-label="稍后交卷"
           >
             <X className="h-4 w-4" />
@@ -327,7 +327,7 @@ export function SubmitConfirmSheet({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="h-10 flex-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] text-sm font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
+            className="min-h-11 flex-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] text-sm font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
           >
             稍后交卷
           </button>
@@ -335,7 +335,7 @@ export function SubmitConfirmSheet({
             type="button"
             onClick={onConfirm}
             disabled={submitting || blockedEmpty}
-            className="flex h-10 flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] text-sm font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex min-h-11 flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] text-sm font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
             title={
               blockedEmpty
                 ? "请至少作答 1 题后再交卷"

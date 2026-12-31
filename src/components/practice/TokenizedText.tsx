@@ -394,7 +394,7 @@ export function TokenizedText({
                   {chosenWord.key}. {chosenWord.text}
                 </span>
               ) : (
-                <span className="whitespace-nowrap opacity-70">____</span>
+                <span className="whitespace-nowrap opacity-90">____</span>
               )}
               {info.isReview && !isCorrect && correctWord && (
                 <span className="ml-1 whitespace-nowrap rounded bg-white/80 px-1 text-[11px] text-[var(--correct)]">

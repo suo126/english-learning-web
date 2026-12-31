@@ -138,7 +138,7 @@ export function AuthForm() {
           role="tab"
           aria-selected={mode === "login"}
           onClick={() => handleTabChange("login")}
-          className={`rounded-lg py-2 text-sm font-medium transition-colors ${
+          className={`inline-flex min-h-[44px] items-center justify-center rounded-lg py-2 text-sm font-medium transition-colors ${
             mode === "login"
               ? "bg-[var(--paper-surface)] text-[var(--ink)] shadow-xs"
               : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -151,7 +151,7 @@ export function AuthForm() {
           role="tab"
           aria-selected={mode === "register"}
           onClick={() => handleTabChange("register")}
-          className={`rounded-lg py-2 text-sm font-medium transition-colors ${
+          className={`inline-flex min-h-[44px] items-center justify-center rounded-lg py-2 text-sm font-medium transition-colors ${
             mode === "register"
               ? "bg-[var(--paper-surface)] text-[var(--ink)] shadow-xs"
               : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -182,7 +182,7 @@ export function AuthForm() {
                 if (error) setError(null);
               }}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
         </div>
@@ -208,7 +208,7 @@ export function AuthForm() {
                   if (error) setError(null);
                 }}
                 placeholder="例如：四级冲刺生"
-                className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
           </div>
@@ -234,13 +234,13 @@ export function AuthForm() {
                 if (error) setError(null);
               }}
               placeholder={mode === "register" ? "至少 8 个字符" : "输入密码"}
-              className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-10 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-12 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? "隐藏密码" : "显示密码"}
-              className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+              className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -272,7 +272,7 @@ export function AuthForm() {
                   if (error) setError(null);
                 }}
                 placeholder="再次输入密码"
-                className="w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
           </div>
@@ -290,7 +290,7 @@ export function AuthForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>{mode === "login" ? "登录" : "注册账号"}</span>
@@ -303,7 +303,7 @@ export function AuthForm() {
       <div className="mt-3 text-center">
         <Link
           href={safeReturnTo}
-          className="text-xs font-medium text-[var(--ink-muted)] underline decoration-dotted underline-offset-4 hover:text-[var(--accent)]"
+          className="inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-[var(--ink-muted)] underline decoration-dotted underline-offset-4 hover:text-[var(--accent)]"
         >
           暂不登录，返回继续刷题
         </Link>

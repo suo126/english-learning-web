@@ -613,7 +613,10 @@ export function DrillClient({ papers }: DrillClientProps) {
                         </span>
                       )}
                     </div>
-                    <div className="mt-1 line-clamp-1 text-xs font-medium text-[var(--ink-muted)] group-hover:text-[var(--ink)]">
+                    <div
+                      title={unit.label}
+                      className="mt-1 line-clamp-2 text-xs font-medium text-[var(--ink-muted)] group-hover:text-[var(--ink)]"
+                    >
                       {unit.label}
                     </div>
                   </div>

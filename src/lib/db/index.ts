@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { createClient, type Client } from "@libsql/client";
+import { createClient, type Client, type InStatement } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
@@ -47,7 +47,7 @@ export function getDb(): LibSQLDatabase<typeof schema> {
   return globalForDb.__cet4Db;
 }
 
-const INIT_STATEMENTS = [
+const INIT_STATEMENTS: InStatement[] = [
   `CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
     kind TEXT NOT NULL DEFAULT 'guest',
@@ -211,16 +211,33 @@ async function getTableIndexes(
   return map;
 }
 
+const POST_INIT_STATEMENTS: InStatement[] = [
+  "CREATE INDEX IF NOT EXISTS attempts_user_time_idx ON attempts(user_id, submitted_at);",
+  "CREATE INDEX IF NOT EXISTS attempts_user_paper_idx ON attempts(user_id, paper_id);",
+  "DROP INDEX IF EXISTS wrong_paper_question_idx;",
+  "CREATE UNIQUE INDEX IF NOT EXISTS wrong_user_paper_question_idx ON wrong_questions(user_id, paper_id, question_id);",
+  "CREATE INDEX IF NOT EXISTS wrong_user_due_idx ON wrong_questions(user_id, status, next_review_at);",
+  "CREATE UNIQUE INDEX IF NOT EXISTS vocab_user_word_idx ON vocab_entries(user_id, word);",
+  "CREATE INDEX IF NOT EXISTS vocab_user_due_idx ON vocab_entries(user_id, mastered, next_review_at);",
+  "DROP TABLE IF EXISTS ai_cache;",
+];
+
 export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
   const client = getClient();
   if (!globalForDb.__cet4ReadyPromise) {
     globalForDb.__cet4ReadyPromise = (async () => {
-      for (const sql of INIT_STATEMENTS) {
-        await client.execute(sql);
-      }
+      await client.batch(INIT_STATEMENTS, "write");
+
+      // Probe existing columns/indexes in parallel (4 independent PRAGMAs -> 1 RTT)
+      const [attemptCols, wrongCols, vocabCols, vocabIndexes] =
+        await Promise.all([
+          getTableColumns(client, "attempts"),
+          getTableColumns(client, "wrong_questions"),
+          getTableColumns(client, "vocab_entries"),
+          getTableIndexes(client, "vocab_entries"),
+        ]);
 
       // 1) Migrate attempts table if upgrading from legacy single-user DB
-      const attemptCols = await getTableColumns(client, "attempts");
       if (!attemptCols.has("user_id")) {
         await client.execute(
           "ALTER TABLE attempts ADD COLUMN user_id TEXT NOT NULL DEFAULT 'legacy';"
@@ -231,15 +248,8 @@ export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
           "ALTER TABLE attempts ADD COLUMN paper_hash TEXT NOT NULL DEFAULT '';"
         );
       }
-      await client.execute(
-        "CREATE INDEX IF NOT EXISTS attempts_user_time_idx ON attempts(user_id, submitted_at);"
-      );
-      await client.execute(
-        "CREATE INDEX IF NOT EXISTS attempts_user_paper_idx ON attempts(user_id, paper_id);"
-      );
 
-      // 2) Migrate wrong_questions table and replace legacy global unique index
-      const wrongCols = await getTableColumns(client, "wrong_questions");
+      // 2) Migrate wrong_questions table if upgrading from legacy DB
       if (!wrongCols.has("user_id")) {
         await client.execute(
           "ALTER TABLE wrong_questions ADD COLUMN user_id TEXT NOT NULL DEFAULT 'legacy';"
@@ -265,20 +275,13 @@ export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
           "ALTER TABLE wrong_questions ADD COLUMN error_tags TEXT NOT NULL DEFAULT '[]';"
         );
       }
-      await client.execute("DROP INDEX IF EXISTS wrong_paper_question_idx;");
-      await client.execute(
-        "CREATE UNIQUE INDEX IF NOT EXISTS wrong_user_paper_question_idx ON wrong_questions(user_id, paper_id, question_id);"
-      );
-      await client.execute(
-        "CREATE INDEX IF NOT EXISTS wrong_user_due_idx ON wrong_questions(user_id, status, next_review_at);"
-      );
 
       // 3) Migrate vocab_entries: if user_id is missing or old autoindex on (word) exists, rebuild table
-      const vocabCols = await getTableColumns(client, "vocab_entries");
-      const vocabIndexes = await getTableIndexes(client, "vocab_entries");
       const hasLegacyWordUnique = Array.from(vocabIndexes.entries()).some(
         ([idxName, isUnique]) =>
-          isUnique && idxName.startsWith("sqlite_autoindex_vocab_entries") && !vocabCols.has("user_id")
+          isUnique &&
+          idxName.startsWith("sqlite_autoindex_vocab_entries") &&
+          !vocabCols.has("user_id")
       );
 
       if (!vocabCols.has("user_id") || hasLegacyWordUnique) {
@@ -345,15 +348,8 @@ export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
         );
       }
 
-      await client.execute(
-        "CREATE UNIQUE INDEX IF NOT EXISTS vocab_user_word_idx ON vocab_entries(user_id, word);"
-      );
-      await client.execute(
-        "CREATE INDEX IF NOT EXISTS vocab_user_due_idx ON vocab_entries(user_id, mastered, next_review_at);"
-      );
-
-      // 4) Remove obsolete runtime AI cache table
-      await client.execute("DROP TABLE IF EXISTS ai_cache;");
+      // 4) Ensure indexes and remove obsolete runtime AI cache table in a single batch
+      await client.batch(POST_INIT_STATEMENTS, "write");
     })().catch((err) => {
       globalForDb.__cet4ReadyPromise = undefined;
       throw err;

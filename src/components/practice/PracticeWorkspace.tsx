@@ -41,6 +41,12 @@ import {
   STUDY_MODE_LIST,
   type StudyMode,
 } from "@/lib/practice/modes";
+import {
+  buildDraftPayload,
+  hasRestoredSubjectiveDraft,
+  parseDraftPayload,
+  shouldFlushOnVisibility,
+} from "@/lib/practice/draft-persist";
 import { writeLastPracticePosition } from "@/lib/practice/last-position";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import {
@@ -580,6 +586,12 @@ export function PracticeWorkspace({
 
   const hydratedRef = useRef(false);
   const skipNextSaveRef = useRef(false);
+  const submitLockRef = useRef(false);
+  const wrongSubmitLockRef = useRef(false);
+  const [restoredDraft, setRestoredDraft] = useState<{
+    writing: boolean;
+    translation: boolean;
+  }>({ writing: false, translation: false });
   const listeningTimeMapRef = useRef<Record<string, number>>({});
   const lastListeningSaveAtRef = useRef(0);
   const modeMenuRef = useRef<HTMLDivElement | null>(null);
@@ -648,10 +660,12 @@ export function PracticeWorkspace({
     try {
       localStorage.setItem(
         storageKey,
-        JSON.stringify({
-          ...latestDraftRef.current,
-          listeningTimes: listeningTimeMapRef.current,
-        })
+        JSON.stringify(
+          buildDraftPayload({
+            ...latestDraftRef.current,
+            listeningTimes: listeningTimeMapRef.current,
+          })
+        )
       );
     } catch {
       // ignore quota error
@@ -933,6 +947,7 @@ export function PracticeWorkspace({
   // fully submitted paper reopens in review mode with the last report.
   useEffect(() => {
     hydratedRef.current = false;
+    setRestoredDraft({ writing: false, translation: false });
     let snapshot: SubmissionSnapshot | null = null;
     if (submissionStorageKey) {
       try {
@@ -996,22 +1011,10 @@ export function PracticeWorkspace({
           }
         }
         if (savedRaw) {
-          const parsed = JSON.parse(savedRaw) as {
-            answers?: Record<string, string>;
-            eliminated?: Record<string, string[]>;
-            flaggedQuestionIds?: string[];
-            readingHighlights?: Record<string, string[]>;
-            writingText?: string;
-            translationText?: string;
-            elapsedSec?: number;
-            listeningTimes?: Record<string, number>;
-          };
-          const draftAnswers = parsed.answers ?? {};
-          const draftFlags = Array.isArray(parsed.flaggedQuestionIds)
-            ? parsed.flaggedQuestionIds.filter(
-                (id): id is string => typeof id === "string"
-              )
-            : [];
+          const parsed = parseDraftPayload(savedRaw);
+          if (parsed) {
+          const draftAnswers = parsed.answers;
+          const draftFlags = parsed.flaggedQuestionIds;
           const hasDraftAnswers = Object.values(draftAnswers).some(
             (v) => typeof v === "string" && v.trim().length > 0
           );
@@ -1027,7 +1030,7 @@ export function PracticeWorkspace({
           const resolvedEliminated =
             !hasDraftAnswers && hasSnapAnswers && snapshot
               ? snapshot.eliminated ?? {}
-              : parsed.eliminated ?? {};
+              : parsed.eliminated;
           const resolvedFlags =
             draftFlags.length > 0
               ? draftFlags
@@ -1035,26 +1038,30 @@ export function PracticeWorkspace({
                 ? snapshot.flaggedQuestionIds
                 : [];
           const resolvedWriting =
-            typeof parsed.writingText === "string" &&
             parsed.writingText.length > 0
               ? parsed.writingText
               : snapshot?.writingText ?? "";
           const resolvedTranslation =
-            typeof parsed.translationText === "string" &&
             parsed.translationText.length > 0
               ? parsed.translationText
               : snapshot?.translationText ?? "";
           const resolvedElapsed =
-            typeof parsed.elapsedSec === "number" && parsed.elapsedSec > 0
+            parsed.elapsedSec > 0
               ? parsed.elapsedSec
               : snapshot &&
                   typeof snapshot.elapsedSec === "number" &&
                   snapshot.elapsedSec >= 0
                 ? snapshot.elapsedSec
-                : typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0
-                  ? parsed.elapsedSec
-                  : 0;
+                : parsed.elapsedSec;
 
+          const restoredSubjective = hasRestoredSubjectiveDraft(parsed);
+          setRestoredDraft({
+            writing:
+              restoredSubjective.writing || resolvedWriting.trim().length > 0,
+            translation:
+              restoredSubjective.translation ||
+              resolvedTranslation.trim().length > 0,
+          });
           setAnswers(resolvedAnswers);
           setEliminated(resolvedEliminated);
           setFlaggedQuestionIds(resolvedFlags);
@@ -1067,17 +1074,14 @@ export function PracticeWorkspace({
             translationText: resolvedTranslation,
             elapsedSec: resolvedElapsed,
           };
-          if (
-            parsed.readingHighlights &&
-            typeof parsed.readingHighlights === "object"
-          ) {
+          if (Object.keys(parsed.readingHighlights).length > 0) {
             setReadingHighlights(parsed.readingHighlights);
             latestDraftRef.current.readingHighlights = parsed.readingHighlights;
           }
           if (resolvedWriting) setWritingText(resolvedWriting);
           if (resolvedTranslation) setTranslationText(resolvedTranslation);
           if (resolvedElapsed >= 0) setElapsedSec(resolvedElapsed);
-          if (parsed.listeningTimes && typeof parsed.listeningTimes === "object") {
+          if (Object.keys(parsed.listeningTimes).length > 0) {
             listeningTimeMapRef.current = { ...parsed.listeningTimes };
             setDraftVersion((v) => v + 1);
           }
@@ -1144,6 +1148,7 @@ export function PracticeWorkspace({
           skipNextSaveRef.current = true;
           hydratedRef.current = true;
           return;
+          }
         }
       } catch {
         // ignore malformed local draft
@@ -1286,13 +1291,30 @@ export function PracticeWorkspace({
     elapsedSec,
   ]);
 
-  // Flush draft (including latest listeningTimes) on pagehide
+  // Flush draft (including latest listeningTimes) on pagehide, visibilitychange (iOS Safari), and beforeunload
   useEffect(() => {
     const onPageHide = () => {
       saveDraftNow();
     };
+    const onVisibilityChange = () => {
+      if (
+        document.visibilityState === "hidden" ||
+        shouldFlushOnVisibility(document.visibilityState)
+      ) {
+        saveDraftNow();
+      }
+    };
+    const onBeforeUnload = () => {
+      saveDraftNow();
+    };
     window.addEventListener("pagehide", onPageHide);
-    return () => window.removeEventListener("pagehide", onPageHide);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
   }, [saveDraftNow]);
 
   // The workspace clock. Study / wrong modes count up (pausable); exam mode
@@ -2262,7 +2284,7 @@ export function PracticeWorkspace({
     scope: SubmitScope,
     options?: OpenSubmitSheetOptions
   ) => {
-    if (submittingScope !== null) return;
+    if (submitLockRef.current || submittingScope !== null) return;
     const sheet = buildSubmitSheet(scope, options);
     if (!sheet) {
       showToast("当前没有可提交的篇目，请刷新页面后重试。");
@@ -2282,7 +2304,11 @@ export function PracticeWorkspace({
   };
 
   const executeSubmit = async (sheet: SubmitSheetState) => {
-    if (sheet.blockedEmpty || submittingScope !== null) return;
+    if (sheet.blockedEmpty || submitLockRef.current || submittingScope !== null) {
+      return;
+    }
+    submitLockRef.current = true;
+    saveDraftNow();
     setSubmitSheet((prev) => (prev ? { ...prev, errorMessage: null } : prev));
     setSubmittingScope(sheet.scope);
     try {
@@ -2386,6 +2412,7 @@ export function PracticeWorkspace({
       );
       showToast(message);
     } finally {
+      submitLockRef.current = false;
       setSubmittingScope(null);
     }
   };
@@ -2450,6 +2477,7 @@ export function PracticeWorkspace({
   }, []);
 
   const performWrongSubmit = async () => {
+    if (wrongSubmitLockRef.current || submittingScope !== null) return;
     if (!activeObjectiveUnit || wrongQuestionsForUnit.length === 0) return;
 
     const scopedWrongAnswers: Record<string, string> = {};
@@ -2460,6 +2488,8 @@ export function PracticeWorkspace({
     if (Object.keys(scopedWrongAnswers).length === 0) return;
 
     const snapshotIds = wrongQuestionsForUnit.map((q) => q.id);
+    wrongSubmitLockRef.current = true;
+    saveDraftNow();
     setSubmittingScope("wrong");
     try {
       const res = await fetch("/api/attempts", {
@@ -2513,6 +2543,7 @@ export function PracticeWorkspace({
     } catch {
       showToast("网络异常，错题重考提交未完成，请稍后重试。");
     } finally {
+      wrongSubmitLockRef.current = false;
       setSubmittingScope(null);
     }
   };
@@ -2555,6 +2586,7 @@ export function PracticeWorkspace({
     setReadingHighlights({});
     setWritingText("");
     setTranslationText("");
+    setRestoredDraft({ writing: false, translation: false });
     setWrongModeAnswers({});
     setSubmittedUnits({});
     setWrongSubmittedUnits({});
@@ -3010,7 +3042,7 @@ export function PracticeWorkspace({
         <div>
           <Link
             href="/"
-            className="mb-1.5 -ml-1.5 inline-flex min-h-[40px] items-center gap-1 rounded-lg px-1.5 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--accent)] sm:ml-0 sm:min-h-0 sm:px-0"
+            className="mb-1.5 -ml-1.5 inline-flex min-h-[44px] items-center gap-1 rounded-lg px-1.5 text-[11px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--accent)] sm:ml-0 sm:min-h-0 sm:px-0"
           >
             <ArrowLeft className="h-3 w-3" />
             <span>返回卷库</span>
@@ -3330,7 +3362,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("reading")}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition sm:min-h-0 ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition sm:min-h-0 ${
                 activePart === "reading"
                   ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
@@ -3344,7 +3376,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("listening")}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition sm:min-h-0 ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition sm:min-h-0 ${
                 activePart === "listening"
                   ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
@@ -3358,7 +3390,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("writing")}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "writing"
                   ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
@@ -3372,7 +3404,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => switchPart("translation")}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 activePart === "translation"
                   ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                   : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
@@ -3391,7 +3423,7 @@ export function PracticeWorkspace({
           <button
             type="button"
             onClick={handleReadListeningTranscript}
-            className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
           >
             查看听力原文
           </button>
@@ -3402,7 +3434,7 @@ export function PracticeWorkspace({
           <button
             type="button"
             onClick={handleReadListeningTranscript}
-            className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
           >
             查看听力原文
           </button>
@@ -3444,7 +3476,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => setExamIntroDismissed(true)}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white transition hover:brightness-95"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-white transition hover:brightness-95"
             >
               <Play className="h-3.5 w-3.5" />
               自由顺序开考
@@ -3453,7 +3485,7 @@ export function PracticeWorkspace({
               <button
                 type="button"
                 onClick={handleStartOfficialStagedMock}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--accent)]"
                 title="严格按四级考场顺序分阶段倒计时：写作 30m → 听力 25m → 阅读+翻译 70m"
               >
                 <Clock className="h-3.5 w-3.5" />
@@ -3463,7 +3495,7 @@ export function PracticeWorkspace({
             <button
               type="button"
               onClick={() => handleModeChange("study")}
-              className="inline-flex h-10 items-center rounded-xl border border-amber-300 bg-white px-3.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+              className="inline-flex min-h-11 items-center rounded-xl border border-amber-300 bg-white px-3.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
             >
               退出考试
             </button>
@@ -3806,6 +3838,7 @@ export function PracticeWorkspace({
           onChange={setWritingText}
           onWordClick={handleWordClick}
           onGraded={handleSubjectiveGraded}
+          restoredFromDraft={restoredDraft.writing}
         />
       )}
 
@@ -3819,6 +3852,7 @@ export function PracticeWorkspace({
           onChange={setTranslationText}
           onWordClick={handleWordClick}
           onGraded={handleSubjectiveGraded}
+          restoredFromDraft={restoredDraft.translation}
         />
       )}
 
@@ -3984,7 +4018,7 @@ export function PracticeWorkspace({
           {studyMode === "wrong" ? (
             <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 overflow-x-hidden px-3 py-2 sm:gap-3 sm:px-6">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
+                <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">
                     本篇错题重考进度{" "}
@@ -4009,7 +4043,7 @@ export function PracticeWorkspace({
                       <button
                         type="button"
                         onClick={handleRetryRemainingWrongs}
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>
@@ -4022,7 +4056,7 @@ export function PracticeWorkspace({
                     <button
                       type="button"
                       onClick={() => handleModeChange("study")}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span>返回精学模式</span>
@@ -4038,7 +4072,7 @@ export function PracticeWorkspace({
                         ? "本篇暂无错题可重考"
                         : "提交本篇错题重考"
                     }
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50"
                   >
                     {submittingScope === "wrong" ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -4061,7 +4095,7 @@ export function PracticeWorkspace({
                     setSheetOpen((v) => !v);
                   }}
                   title="打开试卷目录，按模块查看已答 / 未答 / 标旗"
-                  className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left transition sm:px-3 ${
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left transition sm:px-3 ${
                     sheetOpen
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "border-[var(--paper-border)] bg-[var(--paper-bg)] text-[var(--ink)] hover:border-[var(--accent)]"
@@ -4103,7 +4137,7 @@ export function PracticeWorkspace({
                       ? "还没有标旗题目：点题目旁的旗标即可标记，稍后回来集中查看"
                       : `已标旗 ${flaggedCount} 题，打开目录只看标旗`
                   }
-                  className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-50 sm:px-2.5"
+                  className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-50 sm:px-2.5"
                 >
                   <Flag className="h-3.5 w-3.5 shrink-0" />
                   <span className="whitespace-nowrap">
@@ -4156,7 +4190,7 @@ export function PracticeWorkspace({
               <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 {reviewMode ? (
                   <>
-                    <span className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800">
+                    <span className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span>
                         已交卷<span className="hidden sm:inline"> · 复盘</span>
@@ -4166,7 +4200,7 @@ export function PracticeWorkspace({
                       type="button"
                       onClick={handleReset}
                       title="清空本卷作答与计时，重新开始一次模考"
-                      className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-2.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>重新开考</span>
@@ -4181,7 +4215,7 @@ export function PracticeWorkspace({
                           type="button"
                           disabled={submitting}
                           onClick={() => openSubmitSheet("unit")}
-                          className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 disabled:opacity-50 sm:px-3"
+                          className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-2 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95 disabled:opacity-50 sm:px-3"
                           title={
                             submitting
                               ? "正在提交，请稍候…"
@@ -4207,7 +4241,7 @@ export function PracticeWorkspace({
                       type="button"
                       disabled={submitting}
                       onClick={() => openSubmitSheet("full")}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:px-4"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 disabled:opacity-50 sm:px-4"
                       title={
                         submitting
                           ? "正在提交，请稍候…"

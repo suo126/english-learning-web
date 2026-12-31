@@ -940,7 +940,10 @@ export function ReviewClient({
             wrongs.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
                 暂无错题记录。去{" "}
-                <Link href="/" className="text-[var(--accent)] underline">
+                <Link
+                  href="/"
+                  className="inline-flex min-h-[44px] items-center px-1 text-[var(--accent)] underline"
+                >
                   卷库刷题
                 </Link>{" "}
                 交卷后，做错的题目会自动归集到这里。

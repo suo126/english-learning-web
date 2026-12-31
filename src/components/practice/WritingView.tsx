@@ -18,6 +18,7 @@ interface WritingViewProps {
   onChange: (text: string) => void;
   onWordClick: (word: string, contextSentence: string, rect: DOMRect) => void;
   onGraded?: (kind: "writing" | "translation", report: SubjectiveGradeReport) => void;
+  restoredFromDraft?: boolean;
 }
 
 export function WritingView({
@@ -29,6 +30,7 @@ export function WritingView({
   onChange,
   onWordClick,
   onGraded,
+  restoredFromDraft = false,
 }: WritingViewProps) {
   const [showZh, setShowZh] = useState(false);
 
@@ -201,10 +203,18 @@ export function WritingView({
           <div>
             <label
               htmlFor="writing-editor"
-              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+              className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
             >
               <PenTool className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>你的作文草稿（自动保存，交卷时随作答记录归档）</span>
+              {restoredFromDraft && value.trim().length > 0 && (
+                <span
+                  aria-live="polite"
+                  className="ml-auto text-[11px] font-normal text-[var(--ink-muted)]"
+                >
+                  已恢复草稿
+                </span>
+              )}
             </label>
             <textarea
               id="writing-editor"
