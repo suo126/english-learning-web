@@ -11,6 +11,7 @@ import {
   SHORT_CACHE_CONTROL,
 } from "../src/lib/http/paper-cache";
 import {
+  getCompletenessToggleState,
   getPaperCompletenessBadge,
   getPracticeNotice,
   sortPapersForLibrary,
@@ -452,5 +453,28 @@ describe("library-clarity pure functions", () => {
       }),
       "本套听力有 3 篇暂无音频，其余部分可正常练习。"
     );
+  });
+
+  it("highlights segmented toggle only for full/all and clears both on sub-type filters", () => {
+    assert.deepEqual(getCompletenessToggleState("full"), {
+      fullActive: true,
+      allActive: false,
+    });
+    assert.deepEqual(getCompletenessToggleState("all"), {
+      fullActive: false,
+      allActive: true,
+    });
+    assert.deepEqual(getCompletenessToggleState("missing_subjective"), {
+      fullActive: false,
+      allActive: false,
+    });
+    assert.deepEqual(getCompletenessToggleState("reading_only"), {
+      fullActive: false,
+      allActive: false,
+    });
+    assert.deepEqual(getCompletenessToggleState("other_incomplete"), {
+      fullActive: false,
+      allActive: false,
+    });
   });
 });

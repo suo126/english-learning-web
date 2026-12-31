@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  getCompletenessToggleState,
   getPaperCompletenessBadge,
   SAMPLE_PAPER_ID,
   sortPapersForLibrary,
@@ -797,6 +798,7 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
     setSelectedStatus("all");
   };
 
+  const toggleState = getCompletenessToggleState(selectedType);
   const showQuickResumeBanner = Boolean(
     !statusLoading && !overviewContinuePaperId && lastPosition && lastPaper
   );
@@ -844,10 +846,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
             >
               <button
                 type="button"
-                aria-pressed={selectedType === "full"}
+                aria-pressed={toggleState.fullActive}
                 onClick={() => setSelectedType("full")}
                 className={`inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-1.5 whitespace-nowrap tabular-nums transition sm:min-h-0 sm:py-1 ${
-                  selectedType === "full"
+                  toggleState.fullActive
                     ? "bg-[var(--paper-surface)] font-semibold text-[var(--ink)] shadow-2xs"
                     : "font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
@@ -856,10 +858,10 @@ export function PaperLibraryClient({ papers }: PaperLibraryClientProps) {
               </button>
               <button
                 type="button"
-                aria-pressed={selectedType !== "full"}
+                aria-pressed={toggleState.allActive}
                 onClick={() => setSelectedType("all")}
                 className={`inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-1.5 whitespace-nowrap tabular-nums transition sm:min-h-0 sm:py-1 ${
-                  selectedType !== "full"
+                  toggleState.allActive
                     ? "bg-[var(--paper-surface)] font-semibold text-[var(--ink)] shadow-2xs"
                     : "font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}

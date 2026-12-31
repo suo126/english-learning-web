@@ -144,6 +144,26 @@ export function getPaperCompletenessBadge(
   }
 }
 
+export interface CompletenessToggleState {
+  fullActive: boolean;
+  allActive: boolean;
+}
+
+/**
+ * Determines active highlight state for the top "完整卷 / 全部试卷" segmented toggle.
+ * Only highlights "完整卷" for `"full"` and "全部试卷" for `"all"`; when an incomplete
+ * sub-type filter (e.g. `missing_subjective` / `reading_only`) is active, neither is
+ * highlighted so the sub-type pill expresses the active selection clearly.
+ */
+export function getCompletenessToggleState(
+  selectedType: string
+): CompletenessToggleState {
+  return {
+    fullActive: selectedType === "full",
+    allActive: selectedType === "all",
+  };
+}
+
 /**
  * Generates the gentle, non-blocking top notice shown on the practice page
  * for incomplete papers. Returns null for complete papers (`completeness === "full"`).
