@@ -27,6 +27,7 @@ import {
   Settings2,
 } from "lucide-react";
 import type { PaperAudioRuntimeStatus } from "@/lib/papers/audio";
+import { getAudioAvailabilityBanner } from "@/lib/papers/library-clarity";
 import type { PaperCompleteness } from "@/lib/papers/types";
 import { parseErrorTags } from "@/lib/knowledge/reading-error-tags";
 import {
@@ -251,6 +252,10 @@ export function PracticeWorkspace({
     hasListeningUnits &&
     resolvedAudioStatus === "ok" &&
     Boolean(audio?.audioUrl);
+  const audioBanner = getAudioAvailabilityBanner({
+    hasListeningUnits,
+    resolvedAudioStatus,
+  });
 
   // Build ordered objective question index + grouped sections for bottom answer sheet
   const { allObjectiveQuestions, answerSheetGroups, allUnitIds } = useMemo(() => {
@@ -777,15 +782,15 @@ export function PracticeWorkspace({
     return {
       kind: "enter_exam",
       title: isReadingOnlyPaper
-        ? "确认进入只测阅读模式"
+        ? "本卷无听力，确认跳过听力进入考试？"
         : "本卷暂无可用音频，确认跳过听力进入考试？",
       description: isReadingOnlyPaper
-        ? "本卷无听力，只能测阅读（约 40 分钟）。进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖阅读部分。"
+        ? "进入考试模式将记录为跳过听力，成绩报告中的估分仅覆盖客观题（阅读）部分，其余可作答模块照常练习。"
         : `${
             resolvedAudioStatus === "disabled"
               ? "音频服务当前已暂停"
               : "本卷暂无可用听力音频"
-          }，进入考试模式将自动跳过听力部分，成绩报告中的估分仅覆盖阅读部分。`,
+          }，进入考试模式将自动跳过听力部分，成绩报告中的估分仅覆盖客观题（阅读）部分，其余可作答模块照常练习。`,
       confirmLabel: "确认跳过听力并进入",
     };
   }, [isReadingOnlyPaper, resolvedAudioStatus]);
@@ -3379,36 +3384,28 @@ export function PracticeWorkspace({
           )}
         </div>
 
-      {/* Audio / Paper Availability Header Banner */}
-      {isReadingOnlyPaper ? (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-sky-200 bg-sky-50/80 px-4 py-3 text-xs text-sky-950">
-          <span>本卷无听力，只能测阅读（约 40 分钟）</span>
-        </div>
-      ) : resolvedAudioStatus === "disabled" ? (
+      {/* Audio Availability Header Banner (only when paper has listening units and audio is unavailable) */}
+      {audioBanner === "disabled" ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-950">
           <span>音频服务暂停，可看原文练习</span>
-          {hasListeningUnits && (
-            <button
-              type="button"
-              onClick={handleReadListeningTranscript}
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
-            >
-              查看听力原文
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleReadListeningTranscript}
+            className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
+          >
+            查看听力原文
+          </button>
         </div>
-      ) : resolvedAudioStatus === "missing" ? (
+      ) : audioBanner === "missing" ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-950">
-          <span>本卷暂无音频，可做阅读/写作/翻译</span>
-          {hasListeningUnits && (
-            <button
-              type="button"
-              onClick={handleReadListeningTranscript}
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
-            >
-              查看听力原文
-            </button>
-          )}
+          <span>可直接看听力原文练习</span>
+          <button
+            type="button"
+            onClick={handleReadListeningTranscript}
+            className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
+          >
+            查看听力原文
+          </button>
         </div>
       ) : null}
 
