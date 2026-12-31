@@ -253,7 +253,12 @@ export function AnswerReviewPanel({
       .catch((err: unknown) => {
         if (!alive || controller.signal.aborted) return;
         setLoading(false);
-        setErrorMsg(err instanceof Error ? err.message : "判分与解析加载失败，请重试。");
+        const rawMsg = err instanceof Error ? err.message : "";
+        setErrorMsg(
+          /[\u4e00-\u9fff]/.test(rawMsg)
+            ? rawMsg
+            : "判分与解析加载失败，请检查网络后重试。"
+        );
       });
 
     return () => {

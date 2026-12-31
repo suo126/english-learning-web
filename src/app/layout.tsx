@@ -4,9 +4,25 @@ import { TopNav } from "@/components/layout/TopNav";
 import { getDefaultPaperId } from "@/lib/papers/manifest";
 import "./globals.css";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  process.env.SITE_URL?.trim() ||
+  "https://cet4.suobai.dpdns.org";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: "CET-4 Studio",
   title: "CET-4 Studio · 个人英语四级刷题与精读工作台",
   description: "本地优先的四级刷题、精听、点词查词、错题复盘与 Markdown 导出工作台",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "CET-4 Studio",
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export const viewport: Viewport = {

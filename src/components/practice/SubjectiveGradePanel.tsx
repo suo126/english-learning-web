@@ -205,9 +205,10 @@ export function SubjectiveGradePanel({
       setReport(fallback);
       setGradedSnapshot(trimmed);
       onGraded?.(kind, fallback);
+      const rawMsg = err instanceof Error ? err.message : "";
       setGradeError(
-        err instanceof Error
-          ? `${err.message}，已先为你展示本地规则估分。`
+        /[\u4e00-\u9fff]/.test(rawMsg)
+          ? `${rawMsg}，已先为你展示本地规则估分。`
           : "网络异常，已先为你展示本地规则估分。"
       );
     } finally {

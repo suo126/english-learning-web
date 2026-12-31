@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { AlertTriangle, CheckCircle2, FileText, Flag, Loader2, X } from "lucide-react";
 import type { PaperSectionPart, SkippablePaperPart } from "@/lib/scoring/cet4";
 
@@ -381,6 +382,24 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const cancelRef = useRef<HTMLButtonElement | null>(null);
+  const onCancelRef = useRef(onCancel);
+  onCancelRef.current = onCancel;
+
+  useEffect(() => {
+    if (!open) return;
+    cancelRef.current?.focus();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        onCancelRef.current();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   if (!open) return null;
   return (
     <div
@@ -405,16 +424,17 @@ export function ConfirmDialog({
         )}
         <div className="mt-4 flex items-center gap-2">
           <button
+            ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className="h-10 flex-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] text-sm font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="min-h-[44px] flex-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] text-sm font-semibold text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             {cancelLabel}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`h-10 flex-1 rounded-xl text-sm font-semibold text-white transition hover:brightness-105 ${
+            className={`min-h-[44px] flex-1 rounded-xl text-sm font-semibold text-white transition hover:brightness-105 ${
               tone === "danger" ? "bg-rose-600" : "bg-[var(--accent)]"
             }`}
           >

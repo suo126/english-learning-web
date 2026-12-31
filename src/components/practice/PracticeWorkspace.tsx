@@ -54,6 +54,15 @@ import {
   type DraftSource,
 } from "@/lib/practice/late-hydrate";
 import { writeLastPracticePosition } from "@/lib/practice/last-position";
+import {
+  getResetMarkerKey,
+  isAttemptBeforeReset,
+  pickLatestResetMarker,
+} from "@/lib/practice/reset-marker";
+import {
+  EMPTY_WRONG_MODE_TOAST,
+  resolveDeferredWrongMode,
+} from "@/lib/practice/wrong-mode-gate";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import {
   estimateObjectiveAnswers,
@@ -468,6 +477,9 @@ export function PracticeWorkspace({
   const [studyMode, setStudyMode] = useState<StudyMode>(() => {
     if (initialSelection.urlMode) {
       if (initialSelection.urlMode === "wrong") {
+        if (meRevision <= 0) {
+          return "study";
+        }
         const hasWrongs = initialUnresolvedWrongs.some(
           (w) => w.unitId === initialSelection.unitId
         );
@@ -600,6 +612,9 @@ export function PracticeWorkspace({
   const wrongSubmitLockRef = useRef(false);
   const hasUserEditedSinceMountRef = useRef(false);
   const lastAppliedMeRevisionRef = useRef(0);
+  const [appliedMeRevision, setAppliedMeRevision] = useState(meRevision);
+  const pendingUrlModeRef = useRef<StudyMode | null>(null);
+  const userChangedModeRef = useRef(false);
   const userIdRef = useRef<string | undefined>(userId);
   userIdRef.current = userId;
   const submissionSnapshotRef = useRef<SubmissionSnapshot | null>(
@@ -638,6 +653,35 @@ export function PracticeWorkspace({
       ? `cet4-submission:${userId}:${paper.id}:${contentHash}`
       : `cet4-submission:${userId}:${paper.id}`
     : null;
+  const pendingResetMarkerKey = getResetMarkerKey(paper.id, null);
+  const resetMarkerKey = getResetMarkerKey(paper.id, userId ?? null);
+
+  const readResetMarker = useCallback((): string | null => {
+    try {
+      const userMarker = localStorage.getItem(resetMarkerKey);
+      const pendingMarker =
+        resetMarkerKey !== pendingResetMarkerKey
+          ? localStorage.getItem(pendingResetMarkerKey)
+          : null;
+      const latest = pickLatestResetMarker(userMarker, pendingMarker);
+      if (
+        userId &&
+        resetMarkerKey !== pendingResetMarkerKey &&
+        pendingMarker &&
+        latest === pendingMarker
+      ) {
+        try {
+          localStorage.setItem(resetMarkerKey, pendingMarker);
+          localStorage.removeItem(pendingResetMarkerKey);
+        } catch {
+          // ignore storage errors
+        }
+      }
+      return latest;
+    } catch {
+      return null;
+    }
+  }, [resetMarkerKey, pendingResetMarkerKey, userId]);
 
   // Honest full-paper ceiling + exam timing derived from the modules the paper
   // actually contains (writing 30 / listening 25 / reading 40 / translation 30).
@@ -869,6 +913,13 @@ export function PracticeWorkspace({
     setActiveUnitId(initialSelection.unitId);
     setFocusedQuestionId(initialSelection.focusQuestionId);
 
+    if (initialSelection.urlMode === "wrong" && meRevision <= 0) {
+      pendingUrlModeRef.current = "wrong";
+      setStudyMode("study");
+      return;
+    }
+
+    pendingUrlModeRef.current = null;
     const decision = readModeDecisionRef.current(
       initialSelection.unitId,
       initialSelection.urlMode
@@ -882,8 +933,8 @@ export function PracticeWorkspace({
       return;
     }
 
-    if (decision.wrongFallbackNotice) {
-      showToast("本篇暂无未解决错题，已切到精学");
+    if (decision.wrongFallbackNotice && meRevision > 0) {
+      showToast(EMPTY_WRONG_MODE_TOAST);
     }
 
     setStudyMode(decision.mode);
@@ -893,7 +944,52 @@ export function PracticeWorkspace({
   }, [
     searchParamsKey,
     initialSelection,
+    meRevision,
     buildExamSkipDialog,
+    showToast,
+  ]);
+
+  // B5: Defer `?mode=wrong` availability judgement until `/api/me/paper` has
+  // settled and merged into `unresolvedIdsByUnit`.
+  useEffect(() => {
+    const meSettled = meRevision > 0 && appliedMeRevision >= meRevision;
+    const currentCount = activeUnitId
+      ? (unresolvedIdsByUnit.get(activeUnitId)?.length ?? 0)
+      : 0;
+    const decision = resolveDeferredWrongMode({
+      urlMode: pendingUrlModeRef.current,
+      meSettled,
+      userChangedMode: userChangedModeRef.current,
+      unresolvedWrongCount: currentCount,
+    });
+    if (decision.action === "wait") {
+      return;
+    }
+    pendingUrlModeRef.current = null;
+    if (decision.action === "idle") {
+      return;
+    }
+    if (decision.action === "apply_wrong") {
+      const availability = applyModeAvailability("wrong", {
+        unresolvedWrongCount: currentCount,
+        examAudioAvailable: hasPlayableListeningAudio,
+      });
+      if (availability.mode === "wrong") {
+        setStudyMode("wrong");
+        setSheetOpen(false);
+        return;
+      }
+    }
+    setStudyMode("study");
+    if (decision.toast) {
+      showToast(decision.toast);
+    }
+  }, [
+    meRevision,
+    appliedMeRevision,
+    activeUnitId,
+    unresolvedIdsByUnit,
+    hasPlayableListeningAudio,
     showToast,
   ]);
 
@@ -1003,13 +1099,25 @@ export function PracticeWorkspace({
     hydratedRef.current = false;
     hasUserEditedSinceMountRef.current = false;
     setRestoredDraft({ writing: false, translation: false });
+    const resetAt = readResetMarker();
+    const effectiveLatestAttempt =
+      latestAttempt && !isAttemptBeforeReset(resetAt, latestAttempt.submittedAt)
+        ? latestAttempt
+        : null;
     let snapshot: SubmissionSnapshot | null = null;
     if (submissionStorageKey) {
       try {
         const rawSnapshot = localStorage.getItem(submissionStorageKey);
         if (rawSnapshot) {
           const parsed = JSON.parse(rawSnapshot) as SubmissionSnapshot;
-          if (parsed && parsed.report && parsed.answers) snapshot = parsed;
+          if (
+            parsed &&
+            parsed.report &&
+            parsed.answers &&
+            !isAttemptBeforeReset(resetAt, parsed.submittedAt)
+          ) {
+            snapshot = parsed;
+          }
         }
       } catch {
         // ignore malformed snapshot
@@ -1124,13 +1232,16 @@ export function PracticeWorkspace({
           if (snapshot) {
             applySnapshot(snapshot);
             lastAppliedMeRevisionRef.current = meRevision;
+            setAppliedMeRevision(meRevision);
             skipNextSaveRef.current = true;
             hydratedRef.current = true;
             return;
           }
-          if (latestAttempt && latestAttempt.scope === "full") {
+          if (effectiveLatestAttempt && effectiveLatestAttempt.scope === "full") {
             try {
-              const parsedAttempt = JSON.parse(latestAttempt.answersJson) as {
+              const parsedAttempt = JSON.parse(
+                effectiveLatestAttempt.answersJson
+              ) as {
                 objective?: Record<string, string>;
                 subjective?: { writingText?: string; translationText?: string };
               };
@@ -1174,13 +1285,14 @@ export function PracticeWorkspace({
                 translationText: attemptTranslation,
                 elapsedSec: resolvedElapsed,
                 skippedParts: reconstructedReport.skippedParts,
-                submittedAt: latestAttempt.submittedAt,
+                submittedAt: effectiveLatestAttempt.submittedAt,
               });
             } catch {
               // ignore malformed attempt JSON
             }
           }
           lastAppliedMeRevisionRef.current = meRevision;
+          setAppliedMeRevision(meRevision);
           skipNextSaveRef.current = true;
           hydratedRef.current = true;
           return;
@@ -1221,18 +1333,19 @@ export function PracticeWorkspace({
       }
       applySnapshot(snapshot);
       lastAppliedMeRevisionRef.current = meRevision;
+      setAppliedMeRevision(meRevision);
       skipNextSaveRef.current = true;
       hydratedRef.current = true;
       return;
     }
 
-    if (latestAttempt) {
+    if (effectiveLatestAttempt) {
       let attemptObjective: Record<string, string> = {};
       let attemptWriting = "";
       let attemptTranslation = "";
       let attemptEliminated: Record<string, string[]> = {};
       try {
-        const parsed = JSON.parse(latestAttempt.answersJson) as {
+        const parsed = JSON.parse(effectiveLatestAttempt.answersJson) as {
           objective?: Record<string, string>;
           subjective?: { writingText?: string; translationText?: string };
         };
@@ -1252,7 +1365,9 @@ export function PracticeWorkspace({
         // ignore
       }
       try {
-        const parsedElim = JSON.parse(latestAttempt.eliminatedJson) as Record<
+        const parsedElim = JSON.parse(
+          effectiveLatestAttempt.eliminatedJson
+        ) as Record<
           string,
           string[]
         >;
@@ -1263,7 +1378,7 @@ export function PracticeWorkspace({
       } catch {
         // ignore
       }
-      if (latestAttempt.scope === "full") {
+      if (effectiveLatestAttempt.scope === "full") {
         const reconstructedReport = gradeObjectiveSubmission(
           paper,
           attemptObjective,
@@ -1292,11 +1407,12 @@ export function PracticeWorkspace({
           translationText: attemptTranslation,
           elapsedSec: 0,
           skippedParts: reconstructedReport.skippedParts,
-          submittedAt: latestAttempt.submittedAt,
+          submittedAt: effectiveLatestAttempt.submittedAt,
         });
       }
     }
     lastAppliedMeRevisionRef.current = meRevision;
+    setAppliedMeRevision(meRevision);
     skipNextSaveRef.current = true;
     hydratedRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1317,8 +1433,15 @@ export function PracticeWorkspace({
 
     // Anonymous /api/me/paper empty response: keep current memory & pending key untouched
     if (!userId) {
+      setAppliedMeRevision(meRevision);
       return;
     }
+
+    const resetAt = readResetMarker();
+    const effectiveLatestAttempt =
+      latestAttempt && !isAttemptBeforeReset(resetAt, latestAttempt.submittedAt)
+        ? latestAttempt
+        : null;
 
     let localSnapshot: SubmissionSnapshot | null = null;
     if (submissionStorageKey) {
@@ -1337,7 +1460,12 @@ export function PracticeWorkspace({
           const rawSnapshot = localStorage.getItem(submissionStorageKey);
           if (rawSnapshot) {
             const parsed = JSON.parse(rawSnapshot) as SubmissionSnapshot;
-            if (parsed && parsed.report && parsed.answers) {
+            if (
+              parsed &&
+              parsed.report &&
+              parsed.answers &&
+              !isAttemptBeforeReset(resetAt, parsed.submittedAt)
+            ) {
               localSnapshot = parsed;
             }
           }
@@ -1433,7 +1561,7 @@ export function PracticeWorkspace({
       },
       {
         attempts: initialPaperAttempts,
-        latestAttempt,
+        latestAttempt: effectiveLatestAttempt,
         paperWrongs: normalizedServerWrongs,
         wrongQuestionIds: initialUnresolvedWrongs.map((w) => w.questionId),
       },
@@ -1534,6 +1662,7 @@ export function PracticeWorkspace({
     }
 
     skipNextSaveRef.current = true;
+    setAppliedMeRevision(meRevision);
   }, [
     meRevision,
     userId,
@@ -1541,6 +1670,7 @@ export function PracticeWorkspace({
     pendingStorageKey,
     submissionStorageKey,
     legacyStorageKey,
+    readResetMarker,
     paper,
     latestAttempt,
     initialPaperAttempts,
@@ -1794,11 +1924,13 @@ export function PracticeWorkspace({
 
   const handleWritingTextChange = useCallback((nextText: string) => {
     hasUserEditedSinceMountRef.current = true;
+    latestDraftRef.current.writingText = nextText;
     setWritingText(nextText);
   }, []);
 
   const handleTranslationTextChange = useCallback((nextText: string) => {
     hasUserEditedSinceMountRef.current = true;
+    latestDraftRef.current.translationText = nextText;
     setTranslationText(nextText);
   }, []);
 
@@ -2015,6 +2147,7 @@ export function PracticeWorkspace({
     if (nextUnitId !== activeUnitId) {
       cleanupSubmittedWrongSession(activeUnitId);
     }
+    pendingUrlModeRef.current = null;
     saveDraftNow();
     setActivePart(nextPart);
     setActiveUnitId(nextUnitId);
@@ -2147,6 +2280,8 @@ export function PracticeWorkspace({
   };
 
   const handleModeChange = (nextMode: StudyMode) => {
+    userChangedModeRef.current = true;
+    pendingUrlModeRef.current = null;
     if (nextMode === "wrong" && currentUnitWrongIds.length === 0) {
       return;
     }
@@ -2684,6 +2819,14 @@ export function PracticeWorkspace({
           // ignore quota errors
         }
       }
+      try {
+        localStorage.removeItem(resetMarkerKey);
+        if (resetMarkerKey !== pendingResetMarkerKey) {
+          localStorage.removeItem(pendingResetMarkerKey);
+        }
+      } catch {
+        // ignore storage errors
+      }
 
       setSubmitSheet(null);
       setSheetOpen(false);
@@ -2898,6 +3041,7 @@ export function PracticeWorkspace({
     setSkippedParts([]);
     setExamSkipDialog(null);
     setSubmissionSnapshot(null);
+    submissionSnapshotRef.current = null;
     setExamAudioFinished(false);
     setExamIntroDismissed(false);
     setTimerPaused(false);
@@ -2908,11 +3052,22 @@ export function PracticeWorkspace({
     setStudyMode("study");
     setSheetOpen(false);
     setModeMenuOpen(false);
+    try {
+      localStorage.setItem(resetMarkerKey, new Date().toISOString());
+      if (resetMarkerKey !== pendingResetMarkerKey) {
+        localStorage.removeItem(pendingResetMarkerKey);
+      }
+    } catch {
+      // ignore storage errors
+    }
     if (storageKey) {
       try {
         // Write an empty draft (instead of deleting) so the hydration effect
         // stops resurrecting the old answers from history.
         localStorage.setItem(storageKey, JSON.stringify(emptyDraftPayload()));
+        if (storageKey !== pendingStorageKey) {
+          localStorage.removeItem(pendingStorageKey);
+        }
       } catch {
         // ignore storage errors
       }

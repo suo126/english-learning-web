@@ -591,7 +591,7 @@ export function ReviewClient({
             错题与生词本
           </h1>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            记录保存在本机，登录后自动合并
+            游客也能记录错题与生词，登录后自动合并到账号
           </p>
         </div>
 
@@ -939,14 +939,21 @@ export function ReviewClient({
           {filteredWrongs.length === 0 ? (
             wrongs.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
-                暂无错题记录。去{" "}
-                <Link
-                  href="/"
-                  className="inline-flex min-h-[44px] items-center px-1 text-[var(--accent)] underline"
-                >
-                  卷库刷题
-                </Link>{" "}
-                交卷后，做错的题目会自动归集到这里。
+                <p className="text-[var(--ink)]">
+                  <strong className="font-semibold">还没有错题记录</strong> —— 交卷后做错的题会自动收录到这里，
+                  <strong className="font-semibold">无需先注册</strong>。
+                </p>
+                <div className="mt-4 flex justify-center">
+                  <Link
+                    href="/"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                  >
+                    去练一套完整卷
+                  </Link>
+                </div>
+                <p className="mt-3 text-xs text-[var(--ink-muted)]">
+                  想先试试？在阅读/听力页点任意英文单词即可加入生词本。
+                </p>
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
@@ -1278,7 +1285,17 @@ export function ReviewClient({
           {filteredVocabs.length === 0 ? (
             vocabs.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">
-                暂无生词记录。在阅读或听力页面点击任意英文单词即可弹出释义并一键加入生词本。
+                <p>
+                  暂无生词记录。在阅读或听力页面点击任意英文单词即可弹出释义并一键加入生词本，无需先注册。
+                </p>
+                <div className="mt-2">
+                  <Link
+                    href="/drill?topic=careful_reading"
+                    className="inline-flex min-h-[44px] items-center px-1 text-[var(--accent)] underline"
+                  >
+                    去读一篇真题
+                  </Link>
+                </div>
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-surface)] p-12 text-center text-sm text-[var(--ink-muted)]">

@@ -198,7 +198,7 @@ export function PracticePaperClient({
         setMeRevision((v) => v + 1);
       })
       .catch(() => {
-        // non-blocking background refresh; keep current workspace state intact
+        // 后台非阻塞同步个人记录，失败时不打断当前作答界面
       });
   }, [paperId, fetchMePaper]);
 

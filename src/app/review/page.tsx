@@ -11,26 +11,27 @@ export const dynamic = "force-dynamic";
 
 export default async function ReviewPage() {
   const identity = await peekIdentity();
-  const db = await ensureDbReady();
-  const [allAttempts, wrongs, vocabs] = identity
-    ? await Promise.all([
-        db
-          .select()
-          .from(attempts)
-          .where(eq(attempts.userId, identity.userId))
-          .orderBy(desc(attempts.submittedAt)),
-        db
-          .select()
-          .from(wrongQuestions)
-          .where(eq(wrongQuestions.userId, identity.userId))
-          .orderBy(desc(wrongQuestions.updatedAt)),
-        db
-          .select()
-          .from(vocabEntries)
-          .where(eq(vocabEntries.userId, identity.userId))
-          .orderBy(desc(vocabEntries.updatedAt)),
-      ])
-    : [[], [], []];
+  const db = identity ? await ensureDbReady() : null;
+  const [allAttempts, wrongs, vocabs] =
+    identity && db
+      ? await Promise.all([
+          db
+            .select()
+            .from(attempts)
+            .where(eq(attempts.userId, identity.userId))
+            .orderBy(desc(attempts.submittedAt)),
+          db
+            .select()
+            .from(wrongQuestions)
+            .where(eq(wrongQuestions.userId, identity.userId))
+            .orderBy(desc(wrongQuestions.updatedAt)),
+          db
+            .select()
+            .from(vocabEntries)
+            .where(eq(vocabEntries.userId, identity.userId))
+            .orderBy(desc(vocabEntries.updatedAt)),
+        ])
+      : [[], [], []];
 
   const papers = listPaperSummaries();
   const defaultPaperId = papers[0]?.id ?? "sample-cet4";

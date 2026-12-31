@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
@@ -311,6 +312,21 @@ export function DrillClient({ papers }: DrillClientProps) {
   }, [stats]);
 
   const weakestKey = stats?.weakestCategory?.key ?? null;
+  const personalProgressLoaded =
+    stats !== null && Object.keys(progressByPaper).length > 0;
+  const hasAnyUnresolvedWrong = useMemo(
+    () =>
+      Object.values(progressByPaper).some(
+        (entry) => (entry.unresolvedWrong ?? 0) > 0
+      ),
+    [progressByPaper]
+  );
+  const isNoWrongsEmptyState =
+    statusFilter === "with_wrongs" &&
+    personalProgressLoaded &&
+    !hasAnyUnresolvedWrong;
+  const isLoadingWrongsFilter =
+    statusFilter === "with_wrongs" && !personalProgressLoaded;
 
   return (
     <div className="space-y-6">
@@ -580,9 +596,39 @@ export function DrillClient({ papers }: DrillClientProps) {
 
         {/* Unit List */}
         {filteredUnits.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
-            当前筛选条件下暂无匹配的专项真题，试试放宽年份或切换为「按年份」。
-          </div>
+          isLoadingWrongsFilter ? (
+            <div className="mt-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
+              正在加载错题记录…
+            </div>
+          ) : isNoWrongsEmptyState ? (
+            <div className="mt-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
+              <p className="text-[var(--ink)]">
+                你还没有错题。先完整做一套真题并交卷，做错的题会自动出现在这里。
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter("unpracticed_first");
+                    setSelectedYear("all");
+                  }}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-95 sm:min-h-0"
+                >
+                  查看全部真题篇目
+                </button>
+                <Link
+                  href="/"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
+                >
+                  去卷库做整卷
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-xl border border-dashed border-[var(--paper-border)] bg-[var(--paper-bg)] p-8 text-center text-xs text-[var(--ink-muted)]">
+              当前筛选条件下暂无匹配的专项真题，试试放宽年份或切换为「按年份」。
+            </div>
+          )
         ) : (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filteredUnits.slice(0, 30).map((unit, idx) => {
