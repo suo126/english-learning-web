@@ -360,17 +360,19 @@ describe("D. Light/Dark contrast & truncation guards", () => {
     );
   });
 
-  it("raises TokenizedText blank placeholder opacity from 70 to 90", () => {
+  it("renders TokenizedText blank placeholder at full opacity for >= 4.5 contrast", () => {
     const src = readSrc("src/components/practice/TokenizedText.tsx");
-    assert.equal(src.includes("opacity-70\">____"), false);
-    assert.ok(src.includes('opacity-90">____'));
+    assert.equal(src.includes('opacity-70">____'), false);
+    assert.equal(src.includes('opacity-90">____'), false);
+    assert.ok(src.includes('className="whitespace-nowrap">____'));
   });
 
-  it("uses line-clamp-2 with title tooltip in DrillClient instead of line-clamp-1", () => {
+  it("uses line-clamp-2 with title tooltip and full-contrast 开刷 CTA in DrillClient", () => {
     const src = readSrc("src/components/drill/DrillClient.tsx");
     assert.equal(src.includes("line-clamp-1"), false);
     assert.ok(src.includes("line-clamp-2"));
     assert.ok(src.includes("title={unit.label}"));
+    assert.equal(src.includes("text-[var(--accent)] opacity-80"), false);
   });
 });
 

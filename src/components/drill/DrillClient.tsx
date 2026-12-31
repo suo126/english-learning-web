@@ -642,7 +642,7 @@ export function DrillClient({ papers }: DrillClientProps) {
                         </span>
                       )}
                     </div>
-                    <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--accent)] opacity-80 transition group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--accent)]">
                       <span>开刷</span>
                       <ArrowRight className="h-3 w-3" />
                     </span>
