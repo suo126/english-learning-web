@@ -3819,8 +3819,12 @@ export function PracticeWorkspace({
         hideBottomBar
           ? "pb-12"
           : wrongReviewGateHintOpen && !wrongReviewGateResult.allow
-            ? "pb-44"
-            : "pb-28"
+            ? studyMode === "wrong"
+              ? "pb-64"
+              : "pb-44"
+            : studyMode === "wrong"
+              ? "pb-40"
+              : "pb-28"
       }`}
       onClick={() => {
         if (selectedWord) setSelectedWord(null);
@@ -4824,6 +4828,7 @@ export function PracticeWorkspace({
       {!hideBottomBar && (
         <div
           onClick={(e) => e.stopPropagation()}
+          data-testid="practice-bottom-bar"
           className="fixed inset-x-0 bottom-0 z-30 w-full max-w-full overflow-x-hidden border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/95 shadow-lg backdrop-blur"
         >
           {wrongReviewGateHintOpen &&
@@ -4862,11 +4867,18 @@ export function PracticeWorkspace({
               </div>
             )}
           {studyMode === "wrong" ? (
-            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 overflow-x-hidden px-3 py-2 sm:gap-3 sm:px-6">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
+            <div
+              data-testid="wrong-bottom-bar"
+              className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6"
+            >
+              {/* Mobile: status sits on its own compact row above the buttons; never truncated or overlapped */}
+              <div
+                data-testid="wrong-bottom-status"
+                className="flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 sm:w-auto"
+              >
+                <span className="inline-flex min-h-7 items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">
+                  <span className="whitespace-nowrap">
                     本篇错题重考进度{" "}
                     <strong className="font-mono">
                       {wrongAnsweredCount}/{wrongQuestionsForUnit.length}
@@ -4874,7 +4886,7 @@ export function PracticeWorkspace({
                   </span>
                 </span>
                 {wrongSubmittedUnits[activeUnitId] && (
-                  <span className="hidden text-xs text-[var(--ink-muted)] sm:inline">
+                  <span className="whitespace-nowrap text-xs text-[var(--ink-muted)]">
                     {currentUnitWrongIds.length === 0
                       ? "本篇错题已全部攻克！"
                       : `还剩 ${currentUnitWrongIds.length} 题未攻克`}
@@ -4882,17 +4894,20 @@ export function PracticeWorkspace({
                 )}
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div
+                data-testid="wrong-bottom-actions"
+                className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:shrink-0"
+              >
                 {wrongSubmittedUnits[activeUnitId] ? (
                   <>
                     {currentUnitWrongIds.length > 0 && (
                       <button
                         type="button"
                         onClick={handleRetryRemainingWrongs}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                        className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 sm:flex-none sm:px-3.5"
                       >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                        <span>
+                        <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                        <span className="whitespace-nowrap">
                           继续重考剩余{" "}
                           <span className="hidden sm:inline">错题</span>
                           {currentUnitWrongIds.length} 题
@@ -4902,10 +4917,10 @@ export function PracticeWorkspace({
                     <button
                       type="button"
                       onClick={() => handleModeChange("study")}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95"
+                      className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:brightness-95 sm:flex-none sm:px-3.5"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>返回精学模式</span>
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      <span className="whitespace-nowrap">返回精学模式</span>
                     </button>
                   </>
                 ) : (
@@ -4918,7 +4933,7 @@ export function PracticeWorkspace({
                         ? "本篇暂无错题可重考"
                         : "提交本篇错题重考"
                     }
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:opacity-50 sm:w-auto"
                   >
                     {submittingScope === "wrong" ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
