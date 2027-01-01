@@ -15,7 +15,7 @@
 | B4 | [#56](https://github.com/suo126/english-learning-web/pull/56) | 练习页秒开（非阻塞渲染）+ 只读 GET 零建空游客行 + 迟到合并 | `feat/b4-instant-practice-lazy-guest` | 17:52:11（09:52:11Z） | `69ffc03b3a37f2f22b6aeaa85c380f391aa5f0cd` | 16 files · +2174 / −265 | 8343.46 KiB / gzip 1633.80 KiB | `7c5f1f22-5edb-43ae-a3e5-519d71a441f5` | 21 ms | 61/61 |
 | B5 | [#57](https://github.com/suo126/english-learning-web/pull/57) | 听力弱网容错 + 匿名空态引导 + `?mode=wrong`/重新开考防幽灵 + robots/manifest 小体检 | `feat/b5-listening-and-empty-state-polish` | 18:20:45（10:20:45Z） | `1f163ce60bb6cae0b339bf55a273bcc3b699f835` | 18 files · +1142 / −167 | 8386.31 KiB / gzip 1640.98 KiB | `cd169193-ce7f-4b24-8615-4058a950be62` | 15 ms | 73/73 |
 | B6 | [#58](https://github.com/suo126/english-learning-web/pull/58)（本 PR） | `?mode=wrong` 复盘快照双态冲突修复 + `/review` 空态导出/打印提示 + `/login` 表单体检 + 版本台账 | `feat/b6-wrong-mode-polish-and-docs` | 待合并（合并后回填） | 代码提交 `8f277422dea1e9fd5cd7de93bd4e388df7bd9e89`（head / merge SHA 以 PR 为准） | 7 files · +703 / −41 | 待 CI 部署后回填（本地 dry-run gzip 1629.76 KiB） | — | — | 86/86 |
-| B7 | [#59](https://github.com/suo126/english-learning-web/pull/59) | 错题重考「必看解析」高亮卡 + 可选「一句话错因」（本地）+ 台账与单测 | `feat/b7-wrong-review-gate-and-reason` | 待合并（合并后回填） | 代码提交 `a964f32747b5ea595f35e21888265611f5a5b61d`（head / merge SHA 以 PR 为准） | 12 files · +1817 / −132 | 待 CI 部署后回填（本地 dry-run gzip 1640.31 KiB） | — | — | 100/100 |
+| B7 | [#59](https://github.com/suo126/english-learning-web/pull/59) | 错题重考「必看解析」高亮卡 + 可选「一句话错因」（本地）+ 台账与单测 | `feat/b7-wrong-review-gate-and-reason` | 待合并（合并后回填） | 代码提交 `a964f32747b5ea595f35e21888265611f5a5b61d`（head / merge SHA 以 PR 为准） | 12 files · +1820 / −132 | 待 CI 部署后回填（本地 dry-run gzip 1640.31 KiB） | — | — | 100/100 |
 
 ## 二、练习页首屏提速曲线（公网只读验收，375×812 移动端视口）
 
