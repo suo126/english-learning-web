@@ -1101,11 +1101,6 @@ export function ReviewClient({
                         <span className="text-[var(--ink-muted)]">
                           累计错 {item.wrongCount} 次
                         </span>
-                        {oneLineReason && (
-                          <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-950">
-                            一句话错因：{oneLineReason}
-                          </span>
-                        )}
                       </div>
                     </div>
 
@@ -1157,6 +1152,14 @@ export function ReviewClient({
                       )}
                     </div>
                   </div>
+
+                  {oneLineReason && (
+                    <div className="mt-3">
+                      <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-950">
+                        一句话错因：{oneLineReason}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Quick reading error-tag tagging (reading questions only) */}
                   {item.partType === "reading" && (
