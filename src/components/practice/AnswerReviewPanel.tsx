@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { READING_ERROR_TAGS } from "@/lib/knowledge/reading-error-tags";
 import type { AnswerCheckAudioRange, AnswerCheckResponse } from "@/lib/papers/types";
+import { WrongReasonPicker } from "./WrongReasonPicker";
 
 export interface AnswerReviewPanelProps {
   paperId: string;
@@ -31,6 +32,9 @@ export interface AnswerReviewPanelProps {
   onResultLoaded?: (questionId: string, result: AnswerCheckResponse) => void;
   onToggleWrongErrorTag?: (questionId: string, tag: string) => void;
   compact?: boolean;
+  wrongRetest?: boolean;
+  autoHighlightEvidence?: boolean;
+  onReviewAction?: (questionId: string) => void;
 }
 
 interface StoredQuestionNote {
@@ -106,6 +110,9 @@ export function AnswerReviewPanel({
   onResultLoaded,
   onToggleWrongErrorTag,
   compact = false,
+  wrongRetest = false,
+  autoHighlightEvidence = true,
+  onReviewAction,
 }: AnswerReviewPanelProps) {
   const normalizedUserAnswer = normalizeAnswerKey(userAnswer);
   const cacheKey = `${paperId}::${questionId}::${normalizedUserAnswer}`;
@@ -122,6 +129,8 @@ export function AnswerReviewPanel({
 
   const onHighlightEvidenceRef = useRef(onHighlightEvidence);
   onHighlightEvidenceRef.current = onHighlightEvidence;
+  const autoHighlightEvidenceRef = useRef(autoHighlightEvidence);
+  autoHighlightEvidenceRef.current = autoHighlightEvidence;
   const onResultLoadedRef = useRef(onResultLoaded);
   onResultLoadedRef.current = onResultLoaded;
   const cloudNoteTimerRef = useRef<number | null>(null);
@@ -210,7 +219,11 @@ export function AnswerReviewPanel({
       setLoading(false);
       setErrorMsg(null);
       onResultLoadedRef.current?.(questionId, cached);
-      if (partType === "reading" && cached.evidenceSentenceIds.length > 0) {
+      if (
+        autoHighlightEvidenceRef.current &&
+        partType === "reading" &&
+        cached.evidenceSentenceIds.length > 0
+      ) {
         onHighlightEvidenceRef.current?.(cached.evidenceSentenceIds);
       }
       return;
@@ -246,7 +259,11 @@ export function AnswerReviewPanel({
         setLoading(false);
         setErrorMsg(null);
         onResultLoadedRef.current?.(questionId, data);
-        if (partType === "reading" && data.evidenceSentenceIds.length > 0) {
+        if (
+          autoHighlightEvidenceRef.current &&
+          partType === "reading" &&
+          data.evidenceSentenceIds.length > 0
+        ) {
           onHighlightEvidenceRef.current?.(data.evidenceSentenceIds);
         }
       })
@@ -301,10 +318,21 @@ export function AnswerReviewPanel({
 
   return (
     <div
-      className={`rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-xs ${
-        compact ? "p-3.5" : "p-4 sm:p-5"
-      }`}
+      className={`rounded-2xl border shadow-xs ${
+        wrongRetest
+          ? "border-amber-300 bg-amber-50/50 ring-1 ring-amber-200/80"
+          : "border-[var(--paper-border)] bg-[var(--paper-surface)]"
+      } ${compact ? "p-3.5" : "p-4 sm:p-5"}`}
     >
+      {wrongRetest && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300/90 bg-amber-100/80 px-3 py-2 text-xs font-semibold text-amber-950">
+          <span className="inline-flex items-center gap-1.5">
+            <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" />
+            <span>这次仍答错 · 先看一眼解析</span>
+          </span>
+        </div>
+      )}
+
       {/* Top: Verdict + Correct/User Answer + Evidence Highlight / Listening Replay */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-border)] pb-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -364,7 +392,10 @@ export function AnswerReviewPanel({
           {canHighlightEvidence && result && (
             <button
               type="button"
-              onClick={() => onHighlightEvidence?.(result.evidenceSentenceIds)}
+              onClick={() => {
+                onReviewAction?.(questionId);
+                onHighlightEvidence?.(result.evidenceSentenceIds);
+              }}
               className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 transition hover:bg-amber-100"
             >
               <Crosshair className="h-3.5 w-3.5" />
@@ -374,9 +405,10 @@ export function AnswerReviewPanel({
           {canReplayListening && result && (
             <button
               type="button"
-              onClick={() =>
-                onReplayAudio?.(result.audioRange, result.evidenceSentenceIds)
-              }
+              onClick={() => {
+                onReviewAction?.(questionId);
+                onReplayAudio?.(result.audioRange, result.evidenceSentenceIds);
+              }}
               className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition hover:brightness-95"
             >
               <Volume2 className="h-3.5 w-3.5" />
@@ -542,6 +574,19 @@ export function AnswerReviewPanel({
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Optional One-Line Wrong Reason (wrong retest mode) */}
+      {wrongRetest && (
+        <div className="mt-3">
+          <WrongReasonPicker
+            userId={userId ?? null}
+            paperId={paperId}
+            questionId={questionId}
+            compact={compact}
+            onInteract={() => onReviewAction?.(questionId)}
+          />
         </div>
       )}
 

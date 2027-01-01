@@ -40,6 +40,10 @@ import type {
   ObjectiveQuestion,
   Sentence,
 } from "@/lib/schema/paper";
+import {
+  isWrongRetestState,
+  mergeAutoOpenRewrongIds,
+} from "@/lib/practice/wrong-review-gate";
 import { AnswerReviewPanel } from "./AnswerReviewPanel";
 import { ListeningDictationSentence } from "./ListeningDictationSentence";
 import { TokenizedText } from "./TokenizedText";
@@ -68,6 +72,16 @@ interface ListeningPlayerProps {
   examSessionActive?: boolean;
   examAudioFinished?: boolean;
   examManualBrowsing?: boolean;
+  rewrongQuestionIds?: string[];
+  wrongSubmitNonce?: number;
+  scrollToReviewRequest?: { questionId: string; nonce: number } | null;
+  onMarkRewrongViewed?: (questionId: string) => void;
+  onBeforeReviewNavigate?: (
+    fromQuestionId: string,
+    toQuestionId: string,
+    orderedQuestionIds: string[],
+    proceed: () => void
+  ) => void;
   onExamSessionStart?: () => void;
   onExamTrackTimeUpdate?: (
     timeSec: number,
@@ -178,6 +192,11 @@ export function ListeningPlayer({
   examSessionActive = false,
   examAudioFinished = false,
   examManualBrowsing = false,
+  rewrongQuestionIds = [],
+  wrongSubmitNonce = 0,
+  scrollToReviewRequest = null,
+  onMarkRewrongViewed,
+  onBeforeReviewNavigate,
   onExamSessionStart,
   onExamTrackTimeUpdate,
   onExamUnitEnded,
@@ -197,9 +216,21 @@ export function ListeningPlayer({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const transcriptSectionRef = useRef<HTMLElement | null>(null);
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const reviewPanelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const lastHandledScrollNonceRef = useRef<number | null>(null);
   const sentenceRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const onMarkRewrongViewedRef = useRef(onMarkRewrongViewed);
+  onMarkRewrongViewedRef.current = onMarkRewrongViewed;
 
-  const questionsToRender = visibleQuestions ?? unit.questions;
+  const questionsToRender = useMemo(
+    () => visibleQuestions ?? unit.questions,
+    [visibleQuestions, unit.questions]
+  );
+  const wrongRetestActive = isWrongRetestState(studyMode, unitSubmitted);
+  const rewrongIdSet = useMemo(
+    () => new Set(wrongRetestActive ? rewrongQuestionIds : []),
+    [wrongRetestActive, rewrongQuestionIds]
+  );
 
   const allSentences = useMemo<Sentence[]>(
     () => unit.transcript.flatMap((p) => p.sentences),
@@ -552,9 +583,33 @@ export function ListeningPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unit.id, isSharedContinuousTrack, sliceStartSec]);
 
-  // Auto-open AnswerReviewPanel for active question after unit submission
+  // Clear stale open/checked review panels when entering or retrying blind wrong mode
   useEffect(() => {
-    if (!unitSubmitted || questionsToRender.length === 0) return;
+    if (studyMode === "wrong" && !unitSubmitted) {
+      setCheckedQuestionIds(new Set());
+      setOpenReviewQuestionIds(new Set());
+    }
+  }, [studyMode, unitSubmitted]);
+
+  // Auto-open all re-wrong review panels on wrong-mode submit / re-submit (independent of focusedQuestionId)
+  useEffect(() => {
+    if (!wrongRetestActive || rewrongQuestionIds.length === 0) return;
+    setOpenReviewQuestionIds((prev) => {
+      const merged = mergeAutoOpenRewrongIds([...prev], rewrongQuestionIds);
+      if (merged.length === prev.size) return prev;
+      return new Set(merged);
+    });
+  }, [wrongRetestActive, rewrongQuestionIds, wrongSubmitNonce]);
+
+  // Auto-open AnswerReviewPanel for active question after unit submission (non-wrong-retest fallback)
+  useEffect(() => {
+    if (
+      !unitSubmitted ||
+      questionsToRender.length === 0 ||
+      (wrongRetestActive && rewrongQuestionIds.length > 0)
+    ) {
+      return;
+    }
     setOpenReviewQuestionIds((prev) => {
       if (prev.size > 0) return prev;
       const target =
@@ -562,7 +617,110 @@ export function ListeningPlayer({
         questionsToRender[0];
       return target ? new Set([target.id]) : prev;
     });
-  }, [unitSubmitted, focusedQuestionId, questionsToRender]);
+  }, [
+    unitSubmitted,
+    focusedQuestionId,
+    questionsToRender,
+    wrongRetestActive,
+    rewrongQuestionIds.length,
+  ]);
+
+  // Track viewed re-wrong review panels via IntersectionObserver (>= 600ms visible)
+  useEffect(() => {
+    if (!wrongRetestActive || rewrongQuestionIds.length === 0) return;
+    if (typeof IntersectionObserver === "undefined") {
+      for (const id of rewrongQuestionIds) {
+        if (openReviewQuestionIds.has(id) || rightPaneView === "analysis") {
+          onMarkRewrongViewedRef.current?.(id);
+        }
+      }
+      return;
+    }
+
+    const timers = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const qId = (entry.target as HTMLElement).dataset.rewrongQid;
+          if (!qId) continue;
+          const viewportH =
+            entry.rootBounds?.height ??
+            (typeof window !== "undefined" ? window.innerHeight : 800);
+          const visibleEnough =
+            entry.isIntersecting &&
+            (entry.intersectionRatio >= 0.35 ||
+              entry.intersectionRect.height >=
+                Math.min(entry.boundingClientRect.height, viewportH * 0.35));
+          if (visibleEnough) {
+            if (!timers.has(qId)) {
+              const timerId = window.setTimeout(() => {
+                timers.delete(qId);
+                onMarkRewrongViewedRef.current?.(qId);
+              }, 600);
+              timers.set(qId, timerId);
+            }
+          } else {
+            const existing = timers.get(qId);
+            if (existing !== undefined) {
+              window.clearTimeout(existing);
+              timers.delete(qId);
+            }
+          }
+        }
+      },
+      { threshold: [0, 0.15, 0.35] }
+    );
+
+    for (const id of rewrongQuestionIds) {
+      if (rightPaneView === "questions" && !openReviewQuestionIds.has(id)) {
+        continue;
+      }
+      const el = reviewPanelRefs.current[id];
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      observer.disconnect();
+      for (const timerId of timers.values()) {
+        window.clearTimeout(timerId);
+      }
+      timers.clear();
+    };
+  }, [
+    wrongRetestActive,
+    rewrongQuestionIds,
+    openReviewQuestionIds,
+    wrongSubmitNonce,
+    rightPaneView,
+    focusedQuestionId,
+  ]);
+
+  // Scroll to and open a specific review panel when requested by the soft gate hint bar
+  useEffect(() => {
+    if (
+      !scrollToReviewRequest ||
+      !wrongRetestActive ||
+      lastHandledScrollNonceRef.current === scrollToReviewRequest.nonce
+    ) {
+      return;
+    }
+    const { questionId, nonce } = scrollToReviewRequest;
+    if (!questionsToRender.some((q) => q.id === questionId)) return;
+    lastHandledScrollNonceRef.current = nonce;
+    setRightPaneView("questions");
+    setOpenReviewQuestionIds((prev) => {
+      if (prev.has(questionId)) return prev;
+      const next = new Set(prev);
+      next.add(questionId);
+      return next;
+    });
+    const raf = window.requestAnimationFrame(() => {
+      const target =
+        reviewPanelRefs.current[questionId] ?? questionRefs.current[questionId];
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [scrollToReviewRequest, wrongRetestActive, questionsToRender]);
 
   // Enforce 1.0x speed and clear any active loop when exam continuous session starts
   useEffect(() => {
@@ -2353,38 +2511,79 @@ export function ListeningPlayer({
                         );
                       })}
                     </div>
-                    <AnswerReviewPanel
-                      paperId={paperId}
-                      contentHash={contentHash}
-                      userId={userId}
-                      partType="listening"
-                      questionId={activeQ.id}
-                      questionNumber={activeQ.number}
-                      flagged={flaggedSet.has(activeQ.id)}
-                      userAnswer={answers[activeQ.id]}
-                      questionIndex={activeIdx}
-                      totalQuestions={questionsToRender.length}
-                      hasPrev={activeIdx > 0}
-                      hasNext={activeIdx < questionsToRender.length - 1}
-                      onPrev={
-                        activeIdx > 0
-                          ? () =>
-                              onFocusQuestion(
-                                questionsToRender[activeIdx - 1].id
-                              )
+                    <div
+                      ref={(el) => {
+                        reviewPanelRefs.current[activeQ.id] = el;
+                      }}
+                      data-rewrong-qid={
+                        wrongRetestActive && rewrongIdSet.has(activeQ.id)
+                          ? activeQ.id
                           : undefined
                       }
-                      onNext={
-                        activeIdx < questionsToRender.length - 1
-                          ? () =>
-                              onFocusQuestion(
-                                questionsToRender[activeIdx + 1].id
-                              )
-                          : undefined
-                      }
-                      onReplayAudio={handleReplayAudioRange}
-                      onToggleWrongErrorTag={onToggleWrongErrorTag}
-                    />
+                    >
+                      <AnswerReviewPanel
+                        paperId={paperId}
+                        contentHash={contentHash}
+                        userId={userId}
+                        partType="listening"
+                        questionId={activeQ.id}
+                        questionNumber={activeQ.number}
+                        flagged={flaggedSet.has(activeQ.id)}
+                        userAnswer={answers[activeQ.id]}
+                        questionIndex={activeIdx}
+                        totalQuestions={questionsToRender.length}
+                        hasPrev={activeIdx > 0}
+                        hasNext={activeIdx < questionsToRender.length - 1}
+                        onPrev={
+                          activeIdx > 0
+                            ? () => {
+                                const prevQ = questionsToRender[activeIdx - 1];
+                                const proceed = () => onFocusQuestion(prevQ.id);
+                                if (
+                                  wrongRetestActive &&
+                                  onBeforeReviewNavigate
+                                ) {
+                                  onBeforeReviewNavigate(
+                                    activeQ.id,
+                                    prevQ.id,
+                                    questionsToRender.map((item) => item.id),
+                                    proceed
+                                  );
+                                  return;
+                                }
+                                proceed();
+                              }
+                            : undefined
+                        }
+                        onNext={
+                          activeIdx < questionsToRender.length - 1
+                            ? () => {
+                                const nextQ = questionsToRender[activeIdx + 1];
+                                const proceed = () => onFocusQuestion(nextQ.id);
+                                if (
+                                  wrongRetestActive &&
+                                  onBeforeReviewNavigate
+                                ) {
+                                  onBeforeReviewNavigate(
+                                    activeQ.id,
+                                    nextQ.id,
+                                    questionsToRender.map((item) => item.id),
+                                    proceed
+                                  );
+                                  return;
+                                }
+                                proceed();
+                              }
+                            : undefined
+                        }
+                        onReplayAudio={handleReplayAudioRange}
+                        onToggleWrongErrorTag={onToggleWrongErrorTag}
+                        wrongRetest={
+                          wrongRetestActive && rewrongIdSet.has(activeQ.id)
+                        }
+                        onReviewAction={onMarkRewrongViewed}
+                      />
+                    </div>
                   </div>
                 );
               })()
@@ -2419,6 +2618,7 @@ export function ListeningPlayer({
                   const evIds = q.evidenceSentenceIds ?? [];
                   const isReviewOpen =
                     showPerQReview && openReviewQuestionIds.has(q.id);
+                  const isRewrong = wrongRetestActive && rewrongIdSet.has(q.id);
 
                   return (
                     <div
@@ -2427,10 +2627,14 @@ export function ListeningPlayer({
                         questionRefs.current[q.id] = el;
                       }}
                       onClick={() => onFocusQuestion(q.id)}
-                      className={`rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition ${
-                        isFocused
-                          ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/15"
-                          : "border-[var(--paper-border)]"
+                      className={`rounded-2xl border p-4 shadow-xs transition ${
+                        isRewrong
+                          ? isFocused
+                            ? "border-amber-400 bg-amber-50/35 ring-2 ring-amber-300/60"
+                            : "border-amber-300 bg-amber-50/25 ring-1 ring-amber-200/70"
+                          : isFocused
+                            ? "border-[var(--accent)] bg-[var(--paper-surface)] ring-2 ring-[var(--accent)]/15"
+                            : "border-[var(--paper-border)] bg-[var(--paper-surface)]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -2519,6 +2723,9 @@ export function ListeningPlayer({
                                     "answer",
                                     false
                                   );
+                                  if (isRewrong) {
+                                    onMarkRewrongViewed?.(q.id);
+                                  }
                                 }}
                                 className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
                               >
@@ -2665,6 +2872,10 @@ export function ListeningPlayer({
 
                       {showPerQReview && (
                         <div
+                          ref={(el) => {
+                            reviewPanelRefs.current[q.id] = el;
+                          }}
+                          data-rewrong-qid={isRewrong ? q.id : undefined}
                           onClick={(e) => e.stopPropagation()}
                           className="mt-3"
                         >
@@ -2686,17 +2897,34 @@ export function ListeningPlayer({
                                 qIdx > 0
                                   ? () => {
                                       const prevQ = questionsToRender[qIdx - 1];
-                                      setCheckedQuestionIds((prev) => {
-                                        const next = new Set(prev);
-                                        next.add(prevQ.id);
-                                        return next;
-                                      });
-                                      setOpenReviewQuestionIds((prev) => {
-                                        const next = new Set(prev);
-                                        next.add(prevQ.id);
-                                        return next;
-                                      });
-                                      onFocusQuestion(prevQ.id);
+                                      const proceed = () => {
+                                        setCheckedQuestionIds((prev) => {
+                                          const next = new Set(prev);
+                                          next.add(prevQ.id);
+                                          return next;
+                                        });
+                                        setOpenReviewQuestionIds((prev) => {
+                                          const next = new Set(prev);
+                                          next.add(prevQ.id);
+                                          return next;
+                                        });
+                                        onFocusQuestion(prevQ.id);
+                                      };
+                                      if (
+                                        wrongRetestActive &&
+                                        onBeforeReviewNavigate
+                                      ) {
+                                        onBeforeReviewNavigate(
+                                          q.id,
+                                          prevQ.id,
+                                          questionsToRender.map(
+                                            (item) => item.id
+                                          ),
+                                          proceed
+                                        );
+                                        return;
+                                      }
+                                      proceed();
                                     }
                                   : undefined
                               }
@@ -2704,22 +2932,41 @@ export function ListeningPlayer({
                                 qIdx < questionsToRender.length - 1
                                   ? () => {
                                       const nextQ = questionsToRender[qIdx + 1];
-                                      setCheckedQuestionIds((prev) => {
-                                        const next = new Set(prev);
-                                        next.add(nextQ.id);
-                                        return next;
-                                      });
-                                      setOpenReviewQuestionIds((prev) => {
-                                        const next = new Set(prev);
-                                        next.add(nextQ.id);
-                                        return next;
-                                      });
-                                      onFocusQuestion(nextQ.id);
+                                      const proceed = () => {
+                                        setCheckedQuestionIds((prev) => {
+                                          const next = new Set(prev);
+                                          next.add(nextQ.id);
+                                          return next;
+                                        });
+                                        setOpenReviewQuestionIds((prev) => {
+                                          const next = new Set(prev);
+                                          next.add(nextQ.id);
+                                          return next;
+                                        });
+                                        onFocusQuestion(nextQ.id);
+                                      };
+                                      if (
+                                        wrongRetestActive &&
+                                        onBeforeReviewNavigate
+                                      ) {
+                                        onBeforeReviewNavigate(
+                                          q.id,
+                                          nextQ.id,
+                                          questionsToRender.map(
+                                            (item) => item.id
+                                          ),
+                                          proceed
+                                        );
+                                        return;
+                                      }
+                                      proceed();
                                     }
                                   : undefined
                               }
                               onReplayAudio={handleReplayAudioRange}
                               onToggleWrongErrorTag={onToggleWrongErrorTag}
+                              wrongRetest={isRewrong}
+                              onReviewAction={onMarkRewrongViewed}
                               compact
                             />
                           ) : (

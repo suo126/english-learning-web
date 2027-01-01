@@ -15,6 +15,7 @@
 | B4 | [#56](https://github.com/suo126/english-learning-web/pull/56) | 练习页秒开（非阻塞渲染）+ 只读 GET 零建空游客行 + 迟到合并 | `feat/b4-instant-practice-lazy-guest` | 17:52:11（09:52:11Z） | `69ffc03b3a37f2f22b6aeaa85c380f391aa5f0cd` | 16 files · +2174 / −265 | 8343.46 KiB / gzip 1633.80 KiB | `7c5f1f22-5edb-43ae-a3e5-519d71a441f5` | 21 ms | 61/61 |
 | B5 | [#57](https://github.com/suo126/english-learning-web/pull/57) | 听力弱网容错 + 匿名空态引导 + `?mode=wrong`/重新开考防幽灵 + robots/manifest 小体检 | `feat/b5-listening-and-empty-state-polish` | 18:20:45（10:20:45Z） | `1f163ce60bb6cae0b339bf55a273bcc3b699f835` | 18 files · +1142 / −167 | 8386.31 KiB / gzip 1640.98 KiB | `cd169193-ce7f-4b24-8615-4058a950be62` | 15 ms | 73/73 |
 | B6 | [#58](https://github.com/suo126/english-learning-web/pull/58)（本 PR） | `?mode=wrong` 复盘快照双态冲突修复 + `/review` 空态导出/打印提示 + `/login` 表单体检 + 版本台账 | `feat/b6-wrong-mode-polish-and-docs` | 待合并（合并后回填） | 代码提交 `8f277422dea1e9fd5cd7de93bd4e388df7bd9e89`（head / merge SHA 以 PR 为准） | 7 files · +703 / −41 | 待 CI 部署后回填（本地 dry-run gzip 1629.76 KiB） | — | — | 86/86 |
+| B7 | [#59](https://github.com/suo126/english-learning-web/pull/59) | 错题重考「必看解析」高亮卡 + 可选「一句话错因」（本地）+ 台账与单测 | `feat/b7-wrong-review-gate-and-reason` | 待合并（合并后回填） | 代码提交 `a964f32747b5ea595f35e21888265611f5a5b61d`（head / merge SHA 以 PR 为准） | 12 files · +1820 / −132 | 待 CI 部署后回填（本地 dry-run gzip 1640.31 KiB） | — | — | 100/100 |
 
 ## 二、练习页首屏提速曲线（公网只读验收，375×812 移动端视口）
 
@@ -38,6 +39,7 @@
 | B4 | 8343.46 | 1633.80 | +12.12 KiB | 非阻塞渲染与迟到合并 |
 | B5 | 8386.31 | 1640.98 | +7.18 KiB | 听力/空态/robots/manifest |
 | B6 | 待 CI 部署日志回填 | 1629.76（本地 dry-run，CI 待回填） | +6.12 KiB（对比 B5 本地 1623.64） | 本轮零新增依赖 |
+| B7 | 待 CI 部署日志回填 | 1640.31（本地 dry-run，CI 待回填） | +10.55 KiB（对比 B6 本地 1629.76） | 本轮零新增依赖 |
 
 ## 四、各波核心改动（一句话版）
 
@@ -47,9 +49,10 @@
 - **B4**：练习页非阻塞秒开（试卷先渲染，`/api/me/paper` 后台迟到合并）；只读 GET 全部 `peekIdentity` 匿名空态零 DB 零 Set-Cookie；新增 `late-hydrate.ts`。
 - **B5**：听力弱网 15s 超时覆盖 `loading|buffering`、重试换 URL 并回原进度、`audio.play()` 空 catch 清零；匿名空态引导（`/review`、首页首访、`/drill`「仅含错题卷」）；`?mode=wrong` deferred 裁决与重置标记防幽灵；`robots.ts` 移除 `/lab`；新增 `manifest.webmanifest`。
 - **B6**：`?mode=wrong` 直达曾整卷交卷的试卷时不再与整卷复盘快照双态冲突（干净重做错题，切回精学/模考仍可看原复盘）；`/review` 空记录时导出/打印改为温和中文提示；`/login` 补 `inputMode/autoCapitalize/spellCheck`、`aria-pressed`、`Cmd/Ctrl+Enter` 提交与英文报错中文兜底；新增本台账。
+- **B7**：错题重考交卷后自动展开并暖色高亮仍答错题解析卡（阅读+听力），未看解析离场/重考/切题给轻量软提示条（支持「去看解析」「知道了，继续」）；新增本地可选「一句话错因」4 快捷标签与自定义输入（同步展示于 `/review` 并在客户端导出 Markdown 时自动注入）；补齐 B7 单测与版本台账。错题模式底栏在 375/390px 窄屏改为「状态条一行 + 按钮一行」两行布局（状态不再截断、按钮 ≥44px 且等宽分栏、无重叠），并为错题底栏与软提示条留足页面底部 padding（`pb-40` / `pb-64`）。
 
 ## 五、相关链接
 
 - 仓库：`https://github.com/suo126/english-learning-web`
 - 线上：`https://cet4.suobai.dpdns.org`（备用 `https://cet4-studio.suobai.workers.dev`）
-- PR：#53 / #54 / #55 / #56 / #57 / #58（见上表链接）
+- PR：#53 / #54 / #55 / #56 / #57 / #58 / #59（见上表链接）
