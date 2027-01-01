@@ -581,6 +581,7 @@ export function ReviewClient({
   const learningVocabCount = vocabs.filter((v) => v.mastered === 0).length;
   const dueVocabs = useMemo(() => vocabs.filter((v) => isVocabDue(v)), [vocabs]);
   const studyQueue = dueVocabs.length > 0 ? dueVocabs : vocabs;
+  const hasExportableContent = wrongs.length > 0 || vocabs.length > 0;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -598,7 +599,17 @@ export function ReviewClient({
         <div className="no-print flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => {
+              if (!hasExportableContent) {
+                showToast({
+                  kind: "info",
+                  message:
+                    "还没有可打印的复盘内容：先做一套真题并交卷，错题与生词会自动收录到这里。",
+                });
+                return;
+              }
+              window.print();
+            }}
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-bg)] px-4 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-0"
             title="以 A4 清爽排版打印或另存为 PDF"
           >
@@ -608,6 +619,16 @@ export function ReviewClient({
           <a
             href="/api/export/markdown"
             download
+            onClick={(e) => {
+              if (!hasExportableContent) {
+                e.preventDefault();
+                showToast({
+                  kind: "info",
+                  message:
+                    "还没有可导出的内容：先做一套真题并交卷，错题与生词会自动收录到这里。",
+                });
+              }
+            }}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--accent)] sm:min-h-0"
           >
             <Download className="h-4 w-4" />
