@@ -64,6 +64,11 @@ import {
   resolveDeferredWrongMode,
   shouldSuppressReviewSnapshot,
 } from "@/lib/practice/wrong-mode-gate";
+import {
+  collectRewrongQuestionIds,
+  isWrongRetestState,
+  resolveWrongReviewGate,
+} from "@/lib/practice/wrong-review-gate";
 import type { ObjectiveQuestion, Paper } from "@/lib/schema/paper";
 import {
   estimateObjectiveAnswers,
@@ -545,6 +550,29 @@ export function PracticeWorkspace({
   const [wrongSessionIds, setWrongSessionIds] = useState<
     Record<string, string[]>
   >({});
+  const [viewedWrongReviewIds, setViewedWrongReviewIds] = useState<string[]>(
+    []
+  );
+  const [wrongReviewGateDismissed, setWrongReviewGateDismissed] =
+    useState(false);
+  const [wrongReviewGateHintOpen, setWrongReviewGateHintOpen] = useState(false);
+  const [wrongSubmitNonce, setWrongSubmitNonce] = useState(0);
+  const [scrollToReviewRequest, setScrollToReviewRequest] = useState<{
+    questionId: string;
+    nonce: number;
+  } | null>(null);
+  const pendingWrongGateActionRef = useRef<(() => void) | null>(null);
+  const wrongReviewGateStateRef = useRef<{
+    active: boolean;
+    rewrongIds: string[];
+    viewedIds: string[];
+    dismissed: boolean;
+  }>({
+    active: false,
+    rewrongIds: [],
+    viewedIds: [],
+    dismissed: false,
+  });
 
   const [submittingScope, setSubmittingScope] = useState<
     "full" | "unit" | "wrong" | null
@@ -2174,9 +2202,102 @@ export function PracticeWorkspace({
     [saveDraftNow]
   );
 
+  const resetWrongReviewGate = useCallback(() => {
+    setViewedWrongReviewIds([]);
+    setWrongReviewGateDismissed(false);
+    setWrongReviewGateHintOpen(false);
+    setScrollToReviewRequest(null);
+    pendingWrongGateActionRef.current = null;
+  }, []);
+
+  const guardWrongReviewExit = useCallback((action: () => void): boolean => {
+    const state = wrongReviewGateStateRef.current;
+    if (!state.active) {
+      action();
+      return true;
+    }
+    const gate = resolveWrongReviewGate({
+      rewrongIds: state.rewrongIds,
+      viewedIds: state.viewedIds,
+      dismissed: state.dismissed,
+    });
+    if (gate.allow) {
+      action();
+      return true;
+    }
+    pendingWrongGateActionRef.current = action;
+    setWrongReviewGateHintOpen(true);
+    return false;
+  }, []);
+
+  const handleMarkWrongReviewViewed = useCallback((questionId: string) => {
+    const state = wrongReviewGateStateRef.current;
+    if (!state.active || !state.rewrongIds.includes(questionId)) return;
+    setViewedWrongReviewIds((prev) => {
+      if (prev.includes(questionId)) return prev;
+      const next = [...prev, questionId];
+      const gate = resolveWrongReviewGate({
+        rewrongIds: state.rewrongIds,
+        viewedIds: next,
+        dismissed: state.dismissed,
+      });
+      if (gate.allow) {
+        setWrongReviewGateHintOpen(false);
+        pendingWrongGateActionRef.current = null;
+      }
+      return next;
+    });
+  }, []);
+
+  const handleBeforeWrongReviewNavigate = useCallback(
+    (
+      fromQuestionId: string,
+      toQuestionId: string,
+      orderedQuestionIds: string[],
+      proceed: () => void
+    ) => {
+      const state = wrongReviewGateStateRef.current;
+      if (!state.active || state.dismissed) {
+        proceed();
+        return;
+      }
+      const gate = resolveWrongReviewGate({
+        rewrongIds: state.rewrongIds,
+        viewedIds: state.viewedIds,
+        dismissed: state.dismissed,
+      });
+      if (gate.allow) {
+        proceed();
+        return;
+      }
+      const unviewedSet = new Set(gate.unviewedIds);
+      const fromIdx = orderedQuestionIds.indexOf(fromQuestionId);
+      const toIdx = orderedQuestionIds.indexOf(toQuestionId);
+      let touchesUnviewed = unviewedSet.has(fromQuestionId);
+      if (!touchesUnviewed && fromIdx >= 0 && toIdx >= 0) {
+        const lo = Math.min(fromIdx, toIdx);
+        const hi = Math.max(fromIdx, toIdx);
+        for (let i = lo; i <= hi; i += 1) {
+          if (i !== toIdx && unviewedSet.has(orderedQuestionIds[i])) {
+            touchesUnviewed = true;
+            break;
+          }
+        }
+      }
+      if (!touchesUnviewed) {
+        proceed();
+        return;
+      }
+      pendingWrongGateActionRef.current = proceed;
+      setWrongReviewGateHintOpen(true);
+    },
+    []
+  );
+
   // Clean up a previously submitted wrong-mode session when leaving that unit/mode
   const cleanupSubmittedWrongSession = useCallback(
     (unitId: string) => {
+      resetWrongReviewGate();
       if (!unitId || !wrongSubmittedUnits[unitId]) return;
       const sessionIds = wrongSessionIds[unitId] ?? [];
       setWrongSubmittedUnits((prev) => {
@@ -2197,7 +2318,7 @@ export function PracticeWorkspace({
         });
       }
     },
-    [wrongSubmittedUnits, wrongSessionIds]
+    [resetWrongReviewGate, wrongSubmittedUnits, wrongSessionIds]
   );
 
   const performSwitchUnitOrPart = (
@@ -2271,6 +2392,10 @@ export function PracticeWorkspace({
           performSwitchUnitOrPart(nextPart, nextUnitId);
         },
       });
+      return;
+    }
+    if (nextUnitId !== activeUnitId) {
+      guardWrongReviewExit(() => performSwitchUnitOrPart(nextPart, nextUnitId));
       return;
     }
     performSwitchUnitOrPart(nextPart, nextUnitId);
@@ -2407,6 +2532,11 @@ export function PracticeWorkspace({
       return;
     }
 
+    if (studyMode === "wrong") {
+      guardWrongReviewExit(() => performModeChange(nextMode));
+      return;
+    }
+
     performModeChange(nextMode);
   };
 
@@ -2415,40 +2545,53 @@ export function PracticeWorkspace({
       paper.parts.listening?.units[0]?.id ?? activeUnitId;
     if (!firstListeningUnitId) return;
 
-    if (examSessionActive) {
-      resetExamContinuousSession();
-    }
-    setModeMenuOpen(false);
-    setSelectedWord(null);
-    setFocusedQuestionId(null);
-    setActivePart("listening");
-    setActiveUnitId(firstListeningUnitId);
-    if (studyMode === "exam" || studyMode === "wrong") {
-      setStudyMode("study");
-      setSkippedParts([]);
-      if (studyMode === "wrong" && suppressedReviewSnapshotRef.current) {
-        const suppressed = suppressedReviewSnapshotRef.current;
-        suppressedReviewSnapshotRef.current = null;
-        if (!submissionSnapshotRef.current) {
-          applySnapshot(suppressed);
+    const executeReadTranscript = () => {
+      if (examSessionActive) {
+        resetExamContinuousSession();
+      }
+      setModeMenuOpen(false);
+      setSelectedWord(null);
+      setFocusedQuestionId(null);
+      setActivePart("listening");
+      setActiveUnitId(firstListeningUnitId);
+      if (studyMode === "exam" || studyMode === "wrong") {
+        if (studyMode === "wrong") {
+          resetWrongReviewGate();
+        }
+        setStudyMode("study");
+        setSkippedParts([]);
+        if (studyMode === "wrong" && suppressedReviewSnapshotRef.current) {
+          const suppressed = suppressedReviewSnapshotRef.current;
+          suppressedReviewSnapshotRef.current = null;
+          if (!submissionSnapshotRef.current) {
+            applySnapshot(suppressed);
+          }
+        }
+        try {
+          localStorage.setItem(
+            getUnitModeStorageKey(paper.id, firstListeningUnitId),
+            "study"
+          );
+        } catch {
+          // ignore storage errors
         }
       }
-      try {
-        localStorage.setItem(
-          getUnitModeStorageKey(paper.id, firstListeningUnitId),
-          "study"
-        );
-      } catch {
-        // ignore storage errors
-      }
+      syncUrlLocation("listening", firstListeningUnitId);
+    };
+
+    if (studyMode === "wrong") {
+      guardWrongReviewExit(executeReadTranscript);
+      return;
     }
-    syncUrlLocation("listening", firstListeningUnitId);
+    executeReadTranscript();
   }, [
     paper.parts.listening?.units,
     paper.id,
     activeUnitId,
     examSessionActive,
     resetExamContinuousSession,
+    resetWrongReviewGate,
+    guardWrongReviewExit,
     studyMode,
     applySnapshot,
     syncUrlLocation,
@@ -2530,6 +2673,10 @@ export function PracticeWorkspace({
       });
       return;
     }
+    if (q.unitId !== activeUnitId) {
+      guardWrongReviewExit(() => performJumpToQuestion(q));
+      return;
+    }
     performJumpToQuestion(q);
   };
 
@@ -2576,6 +2723,60 @@ export function PracticeWorkspace({
       ).length,
     [wrongQuestionsForUnit, wrongModeAnswers]
   );
+
+  const inWrongRetest = isWrongRetestState(
+    studyMode,
+    Boolean(wrongSubmittedUnits[activeUnitId])
+  );
+  const rewrongQuestionIds = useMemo(() => {
+    if (!inWrongRetest) return [];
+    return collectRewrongQuestionIds(wrongQuestionsForUnit, wrongModeAnswers);
+  }, [inWrongRetest, wrongQuestionsForUnit, wrongModeAnswers]);
+
+  const wrongReviewGateResult = useMemo(
+    () =>
+      inWrongRetest
+        ? resolveWrongReviewGate({
+            rewrongIds: rewrongQuestionIds,
+            viewedIds: viewedWrongReviewIds,
+            dismissed: wrongReviewGateDismissed,
+          })
+        : { allow: true, unviewedIds: [], firstUnviewedId: null },
+    [
+      inWrongRetest,
+      rewrongQuestionIds,
+      viewedWrongReviewIds,
+      wrongReviewGateDismissed,
+    ]
+  );
+
+  wrongReviewGateStateRef.current = {
+    active: inWrongRetest,
+    rewrongIds: rewrongQuestionIds,
+    viewedIds: viewedWrongReviewIds,
+    dismissed: wrongReviewGateDismissed,
+  };
+
+  const handleGoToUnviewedWrongReview = useCallback(() => {
+    const firstId = wrongReviewGateResult.firstUnviewedId;
+    setWrongReviewGateHintOpen(false);
+    pendingWrongGateActionRef.current = null;
+    if (!firstId) return;
+    setFocusedQuestionId(firstId);
+    setScrollToReviewRequest({ questionId: firstId, nonce: Date.now() });
+  }, [wrongReviewGateResult.firstUnviewedId]);
+
+  const handleDismissWrongReviewGate = useCallback(() => {
+    setWrongReviewGateDismissed(true);
+    setWrongReviewGateHintOpen(false);
+    const pending = pendingWrongGateActionRef.current;
+    pendingWrongGateActionRef.current = null;
+    wrongReviewGateStateRef.current = {
+      ...wrongReviewGateStateRef.current,
+      dismissed: true,
+    };
+    pending?.();
+  }, []);
 
   const answeredCount = allObjectiveQuestions.filter((q) =>
     Boolean(answers[q.id])
@@ -3086,6 +3287,8 @@ export function PracticeWorkspace({
       ).length;
 
       suppressedReviewSnapshotRef.current = null;
+      resetWrongReviewGate();
+      setWrongSubmitNonce((n) => n + 1);
       setWrongSessionIds((prev) => ({
         ...prev,
         [activeUnitId]: snapshotIds,
@@ -3142,13 +3345,16 @@ export function PracticeWorkspace({
   };
 
   const handleRetryRemainingWrongs = () => {
-    cleanupSubmittedWrongSession(activeUnitId);
-    setScoreReport(null);
-    setLastSubmitMeta(null);
+    guardWrongReviewExit(() => {
+      cleanupSubmittedWrongSession(activeUnitId);
+      setScoreReport(null);
+      setLastSubmitMeta(null);
+    });
   };
 
   const performReset = () => {
     suppressedReviewSnapshotRef.current = null;
+    resetWrongReviewGate();
     hasUserEditedSinceMountRef.current = true;
     setAnswers({});
     setEliminated({});
@@ -3610,7 +3816,11 @@ export function PracticeWorkspace({
   return (
     <div
       className={`mx-auto max-w-7xl px-4 pt-4 sm:px-6 ${
-        hideBottomBar ? "pb-12" : "pb-28"
+        hideBottomBar
+          ? "pb-12"
+          : wrongReviewGateHintOpen && !wrongReviewGateResult.allow
+            ? "pb-44"
+            : "pb-28"
       }`}
       onClick={() => {
         if (selectedWord) setSelectedWord(null);
@@ -4351,6 +4561,11 @@ export function PracticeWorkspace({
           )}
           readingHighlights={readingHighlights}
           vocabStatusMap={vocabStatusMap}
+          rewrongQuestionIds={rewrongQuestionIds}
+          wrongSubmitNonce={wrongSubmitNonce}
+          scrollToReviewRequest={scrollToReviewRequest}
+          onMarkRewrongViewed={handleMarkWrongReviewViewed}
+          onBeforeReviewNavigate={handleBeforeWrongReviewNavigate}
           onSelectAnswer={
             studyMode === "wrong"
               ? handleSelectWrongAnswer
@@ -4393,6 +4608,11 @@ export function PracticeWorkspace({
           examSessionActive={examSessionActive}
           examAudioFinished={examAudioFinished}
           examManualBrowsing={examManualBrowsing}
+          rewrongQuestionIds={rewrongQuestionIds}
+          wrongSubmitNonce={wrongSubmitNonce}
+          scrollToReviewRequest={scrollToReviewRequest}
+          onMarkRewrongViewed={handleMarkWrongReviewViewed}
+          onBeforeReviewNavigate={handleBeforeWrongReviewNavigate}
           onExamSessionStart={handleExamSessionStart}
           onExamTrackTimeUpdate={handleExamTrackTimeUpdate}
           onExamUnitEnded={handleExamUnitEnded}
@@ -4606,6 +4826,41 @@ export function PracticeWorkspace({
           onClick={(e) => e.stopPropagation()}
           className="fixed inset-x-0 bottom-0 z-30 w-full max-w-full overflow-x-hidden border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/95 shadow-lg backdrop-blur"
         >
+          {wrongReviewGateHintOpen &&
+            inWrongRetest &&
+            !wrongReviewGateResult.allow && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="border-b border-amber-300 bg-amber-50/95 text-amber-950"
+              >
+                <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6">
+                  <div className="flex min-w-0 items-center gap-2 text-xs font-semibold">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" />
+                    <span>
+                      还有 {wrongReviewGateResult.unviewedIds.length}{" "}
+                      题这次又错了，先看一眼解析再走也不迟
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleGoToUnviewedWrongReview}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700 sm:min-h-0"
+                    >
+                      去看解析
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDismissWrongReviewGate}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-amber-300 bg-[var(--paper-surface)] px-3 py-1.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-100 sm:min-h-0"
+                    >
+                      知道了，继续
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           {studyMode === "wrong" ? (
             <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 overflow-x-hidden px-3 py-2 sm:gap-3 sm:px-6">
               <div className="flex min-w-0 items-center gap-2.5">

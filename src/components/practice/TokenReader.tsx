@@ -43,6 +43,10 @@ import type {
   ReadingUnit,
   Sentence,
 } from "@/lib/schema/paper";
+import {
+  isWrongRetestState,
+  mergeAutoOpenRewrongIds,
+} from "@/lib/practice/wrong-review-gate";
 import { AnswerReviewPanel } from "./AnswerReviewPanel";
 import { PassageVocabDrawer } from "./PassageVocabDrawer";
 import { TokenizedText } from "./TokenizedText";
@@ -64,6 +68,16 @@ interface TokenReaderProps {
   unitWrongs?: ReadingWrongRecord[];
   readingHighlights?: Record<string, string[]>;
   vocabStatusMap?: Map<string, "learning" | "mastered">;
+  rewrongQuestionIds?: string[];
+  wrongSubmitNonce?: number;
+  scrollToReviewRequest?: { questionId: string; nonce: number } | null;
+  onMarkRewrongViewed?: (questionId: string) => void;
+  onBeforeReviewNavigate?: (
+    fromQuestionId: string,
+    toQuestionId: string,
+    orderedQuestionIds: string[],
+    proceed: () => void
+  ) => void;
   onSelectAnswer: (questionId: string, key: string) => void;
   onToggleEliminate: (questionId: string, key: string) => void;
   onToggleFlag?: (questionId: string) => void;
@@ -110,6 +124,11 @@ export function TokenReader({
   unitWrongs = [],
   readingHighlights,
   vocabStatusMap,
+  rewrongQuestionIds = [],
+  wrongSubmitNonce = 0,
+  scrollToReviewRequest = null,
+  onMarkRewrongViewed,
+  onBeforeReviewNavigate,
   onSelectAnswer,
   onToggleEliminate,
   onToggleFlag,
@@ -163,10 +182,19 @@ export function TokenReader({
   const sentenceRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const paragraphRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const reviewPanelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const lastHandledScrollNonceRef = useRef<number | null>(null);
+  const onMarkRewrongViewedRef = useRef(onMarkRewrongViewed);
+  onMarkRewrongViewedRef.current = onMarkRewrongViewed;
 
   const questionsToRender = useMemo(
     () => visibleQuestions ?? unit.questions,
     [visibleQuestions, unit.questions]
+  );
+  const wrongRetestActive = isWrongRetestState(studyMode, unitSubmitted);
+  const rewrongIdSet = useMemo(
+    () => new Set(wrongRetestActive ? rewrongQuestionIds : []),
+    [wrongRetestActive, rewrongQuestionIds]
   );
   const flaggedSet = useMemo(
     () => new Set(flaggedQuestionIds),
@@ -271,9 +299,25 @@ export function TokenReader({
     }
   }, [answers]);
 
-  // Auto-open AnswerReviewPanel for active question after unit submission
+  // Auto-open all re-wrong review panels on wrong-mode submit / re-submit (independent of focusedQuestionId)
   useEffect(() => {
-    if (!unitSubmitted || questionsToRender.length === 0) return;
+    if (!wrongRetestActive || rewrongQuestionIds.length === 0) return;
+    setOpenReviewQuestionIds((prev) => {
+      const merged = mergeAutoOpenRewrongIds([...prev], rewrongQuestionIds);
+      if (merged.length === prev.size) return prev;
+      return new Set(merged);
+    });
+  }, [wrongRetestActive, rewrongQuestionIds, wrongSubmitNonce]);
+
+  // Auto-open AnswerReviewPanel for active question after unit submission (non-wrong-retest fallback)
+  useEffect(() => {
+    if (
+      !unitSubmitted ||
+      questionsToRender.length === 0 ||
+      (wrongRetestActive && rewrongQuestionIds.length > 0)
+    ) {
+      return;
+    }
     setOpenReviewQuestionIds((prev) => {
       if (prev.size > 0) return prev;
       const target =
@@ -281,7 +325,105 @@ export function TokenReader({
         questionsToRender[0];
       return target ? new Set([target.id]) : prev;
     });
-  }, [unitSubmitted, focusedQuestionId, questionsToRender]);
+  }, [
+    unitSubmitted,
+    focusedQuestionId,
+    questionsToRender,
+    wrongRetestActive,
+    rewrongQuestionIds.length,
+  ]);
+
+  // Track viewed re-wrong review panels via IntersectionObserver (>= 600ms visible)
+  useEffect(() => {
+    if (!wrongRetestActive || rewrongQuestionIds.length === 0) return;
+    if (typeof IntersectionObserver === "undefined") {
+      for (const id of rewrongQuestionIds) {
+        if (openReviewQuestionIds.has(id)) {
+          onMarkRewrongViewedRef.current?.(id);
+        }
+      }
+      return;
+    }
+
+    const timers = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const qId = (entry.target as HTMLElement).dataset.rewrongQid;
+          if (!qId) continue;
+          const viewportH =
+            entry.rootBounds?.height ??
+            (typeof window !== "undefined" ? window.innerHeight : 800);
+          const visibleEnough =
+            entry.isIntersecting &&
+            (entry.intersectionRatio >= 0.35 ||
+              entry.intersectionRect.height >=
+                Math.min(entry.boundingClientRect.height, viewportH * 0.35));
+          if (visibleEnough) {
+            if (!timers.has(qId)) {
+              const timerId = window.setTimeout(() => {
+                timers.delete(qId);
+                onMarkRewrongViewedRef.current?.(qId);
+              }, 600);
+              timers.set(qId, timerId);
+            }
+          } else {
+            const existing = timers.get(qId);
+            if (existing !== undefined) {
+              window.clearTimeout(existing);
+              timers.delete(qId);
+            }
+          }
+        }
+      },
+      { threshold: [0, 0.15, 0.35] }
+    );
+
+    for (const id of rewrongQuestionIds) {
+      if (!openReviewQuestionIds.has(id)) continue;
+      const el = reviewPanelRefs.current[id];
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      observer.disconnect();
+      for (const timerId of timers.values()) {
+        window.clearTimeout(timerId);
+      }
+      timers.clear();
+    };
+  }, [
+    wrongRetestActive,
+    rewrongQuestionIds,
+    openReviewQuestionIds,
+    wrongSubmitNonce,
+  ]);
+
+  // Scroll to and open a specific review panel when requested by the soft gate hint bar
+  useEffect(() => {
+    if (
+      !scrollToReviewRequest ||
+      !wrongRetestActive ||
+      lastHandledScrollNonceRef.current === scrollToReviewRequest.nonce
+    ) {
+      return;
+    }
+    const { questionId, nonce } = scrollToReviewRequest;
+    if (!questionsToRender.some((q) => q.id === questionId)) return;
+    lastHandledScrollNonceRef.current = nonce;
+    setOpenReviewQuestionIds((prev) => {
+      if (prev.has(questionId)) return prev;
+      const next = new Set(prev);
+      next.add(questionId);
+      return next;
+    });
+    const raf = window.requestAnimationFrame(() => {
+      const target =
+        reviewPanelRefs.current[questionId] ?? questionRefs.current[questionId];
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [scrollToReviewRequest, wrongRetestActive, questionsToRender]);
 
   const effectiveHighlightedSentenceIds = useMemo(() => {
     if (!externalHighlightSentenceIds?.length) return highlightedSentenceIds;
@@ -305,8 +447,12 @@ export function TokenReader({
       setOpenStemZh({});
       setOpenOptionZh({});
       setOpenHintIds(new Set());
+      if (studyMode === "wrong") {
+        setCheckedQuestionIds(new Set());
+        setOpenReviewQuestionIds(new Set());
+      }
     }
-  }, [isStrictBlindExam]);
+  }, [isStrictBlindExam, studyMode]);
 
   // Close inline Banked Cloze picker on Escape or when answering is disabled
   useEffect(() => {
@@ -1510,6 +1656,7 @@ export function TokenReader({
                   [];
                 const wrongRec = wrongByQuestionId.get(q.id);
                 const activeErrorTags = wrongRec?.errorTags ?? [];
+                const isRewrong = wrongRetestActive && rewrongIdSet.has(q.id);
 
                 return (
                   <div
@@ -1518,10 +1665,14 @@ export function TokenReader({
                       questionRefs.current[q.id] = el;
                     }}
                     onClick={() => onFocusQuestion(q.id)}
-                    className={`rounded-2xl border bg-[var(--paper-surface)] p-4 shadow-xs transition ${
-                      isFocused
-                        ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/15"
-                        : "border-[var(--paper-border)]"
+                    className={`rounded-2xl border p-4 shadow-xs transition ${
+                      isRewrong
+                        ? isFocused
+                          ? "border-amber-400 bg-amber-50/35 ring-2 ring-amber-300/60"
+                          : "border-amber-300 bg-amber-50/25 ring-1 ring-amber-200/70"
+                        : isFocused
+                          ? "border-[var(--accent)] bg-[var(--paper-surface)] ring-2 ring-[var(--accent)]/15"
+                          : "border-[var(--paper-border)] bg-[var(--paper-surface)]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -1638,6 +1789,9 @@ export function TokenReader({
                                     e.stopPropagation();
                                     onFocusQuestion(q.id);
                                     locateEvidence(evIds);
+                                    if (isRewrong) {
+                                      onMarkRewrongViewed?.(q.id);
+                                    }
                                   }}
                                   className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 sm:min-h-0 sm:px-2"
                                   title="在左侧原文高亮定位句"
@@ -2194,6 +2348,10 @@ export function TokenReader({
                     {/* Post-check Inline AnswerReviewPanel (replaces CoachReviewCard) */}
                     {isQuestionChecked && (
                       <div
+                        ref={(el) => {
+                          reviewPanelRefs.current[q.id] = el;
+                        }}
+                        data-rewrong-qid={isRewrong ? q.id : undefined}
                         onClick={(e) => e.stopPropagation()}
                         className="mt-3"
                       >
@@ -2215,17 +2373,34 @@ export function TokenReader({
                               qIdx > 0
                                 ? () => {
                                     const prevQ = questionsToRender[qIdx - 1];
-                                    setCheckedQuestionIds((prev) => {
-                                      const next = new Set(prev);
-                                      next.add(prevQ.id);
-                                      return next;
-                                    });
-                                    setOpenReviewQuestionIds((prev) => {
-                                      const next = new Set(prev);
-                                      next.add(prevQ.id);
-                                      return next;
-                                    });
-                                    onFocusQuestion(prevQ.id);
+                                    const proceed = () => {
+                                      setCheckedQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(prevQ.id);
+                                        return next;
+                                      });
+                                      setOpenReviewQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(prevQ.id);
+                                        return next;
+                                      });
+                                      onFocusQuestion(prevQ.id);
+                                    };
+                                    if (
+                                      wrongRetestActive &&
+                                      onBeforeReviewNavigate
+                                    ) {
+                                      onBeforeReviewNavigate(
+                                        q.id,
+                                        prevQ.id,
+                                        questionsToRender.map(
+                                          (item) => item.id
+                                        ),
+                                        proceed
+                                      );
+                                      return;
+                                    }
+                                    proceed();
                                   }
                                 : undefined
                             }
@@ -2233,23 +2408,43 @@ export function TokenReader({
                               qIdx < questionsToRender.length - 1
                                 ? () => {
                                     const nextQ = questionsToRender[qIdx + 1];
-                                    setCheckedQuestionIds((prev) => {
-                                      const next = new Set(prev);
-                                      next.add(nextQ.id);
-                                      return next;
-                                    });
-                                    setOpenReviewQuestionIds((prev) => {
-                                      const next = new Set(prev);
-                                      next.add(nextQ.id);
-                                      return next;
-                                    });
-                                    onFocusQuestion(nextQ.id);
+                                    const proceed = () => {
+                                      setCheckedQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(nextQ.id);
+                                        return next;
+                                      });
+                                      setOpenReviewQuestionIds((prev) => {
+                                        const next = new Set(prev);
+                                        next.add(nextQ.id);
+                                        return next;
+                                      });
+                                      onFocusQuestion(nextQ.id);
+                                    };
+                                    if (
+                                      wrongRetestActive &&
+                                      onBeforeReviewNavigate
+                                    ) {
+                                      onBeforeReviewNavigate(
+                                        q.id,
+                                        nextQ.id,
+                                        questionsToRender.map(
+                                          (item) => item.id
+                                        ),
+                                        proceed
+                                      );
+                                      return;
+                                    }
+                                    proceed();
                                   }
                                 : undefined
                             }
                             onHighlightEvidence={handleLocateAndDissect}
                             onResultLoaded={handleAnswerCheckResult}
                             onToggleWrongErrorTag={onToggleWrongErrorTag}
+                            wrongRetest={isRewrong}
+                            autoHighlightEvidence={studyMode !== "wrong"}
+                            onReviewAction={onMarkRewrongViewed}
                             compact
                           />
                         ) : (

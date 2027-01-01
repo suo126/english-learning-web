@@ -34,18 +34,25 @@ import {
   READING_ERROR_TAGS,
   parseErrorTags,
 } from "@/lib/knowledge/reading-error-tags";
+import {
+  injectOneLineReasonsIntoMarkdown,
+  readWrongReason,
+} from "@/lib/practice/wrong-reason";
 import { isVocabDue } from "@/lib/vocab/sm2";
+import { WrongReasonPicker } from "@/components/practice/WrongReasonPicker";
 import { StatsDashboard } from "./StatsDashboard";
 import { VocabStudyPanel, type VocabStudyMode } from "./VocabStudyPanel";
 import { WrongStudyPanel } from "./WrongStudyPanel";
 
 interface ReviewClientProps {
+  userId?: string | null;
   initialWrongs: WrongQuestionRow[];
   initialVocab: VocabEntryRow[];
   initialStats: StudyStatsSummary;
 }
 
 export function ReviewClient({
+  userId = null,
   initialWrongs,
   initialVocab,
   initialStats,
@@ -583,6 +590,60 @@ export function ReviewClient({
   const studyQueue = dueVocabs.length > 0 ? dueVocabs : vocabs;
   const hasExportableContent = wrongs.length > 0 || vocabs.length > 0;
 
+  const [oneLineReasons, setOneLineReasons] = useState<Record<string, string>>(
+    {}
+  );
+
+  useEffect(() => {
+    const next: Record<string, string> = {};
+    for (const w of wrongs) {
+      const stored = readWrongReason(userId, w.paperId, w.questionId);
+      if (stored?.text) {
+        next[`${w.paperId}::${w.questionId}`] = stored.text;
+      }
+    }
+    setOneLineReasons(next);
+  }, [userId, wrongs]);
+
+  const handleExportMarkdown = useCallback(async () => {
+    try {
+      const res = await fetch("/api/export/markdown", { cache: "no-store" });
+      if (!res.ok) {
+        window.location.assign("/api/export/markdown");
+        return;
+      }
+      const rawMarkdown = await res.text();
+      const reasonItems = wrongs
+        .map((w) => ({
+          paperId: w.paperId,
+          questionNumber: w.questionNumber,
+          reason:
+            oneLineReasons[`${w.paperId}::${w.questionId}`] ??
+            readWrongReason(userId, w.paperId, w.questionId)?.text ??
+            "",
+        }))
+        .filter((item) => item.reason.length > 0);
+      const enriched = injectOneLineReasonsIntoMarkdown(
+        rawMarkdown,
+        reasonItems
+      );
+      const blob = new Blob([enriched], {
+        type: "text/markdown;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `cet4-review-${dateStr}.md`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      window.location.assign("/api/export/markdown");
+    }
+  }, [wrongs, oneLineReasons, userId]);
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Header + One-Click Markdown Export */}
@@ -620,14 +681,16 @@ export function ReviewClient({
             href="/api/export/markdown"
             download
             onClick={(e) => {
+              e.preventDefault();
               if (!hasExportableContent) {
-                e.preventDefault();
                 showToast({
                   kind: "info",
                   message:
                     "还没有可导出的内容：先做一套真题并交卷，错题与生词会自动收录到这里。",
                 });
+                return;
               }
+              void handleExportMarkdown();
             }}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--accent)] sm:min-h-0"
           >
@@ -997,6 +1060,8 @@ export function ReviewClient({
             <>
               {visibleWrongs.map((item) => {
                 const itemTags = parseErrorTags(item.errorTags);
+                const reasonKey = `${item.paperId}::${item.questionId}`;
+                const oneLineReason = oneLineReasons[reasonKey] ?? "";
                 return (
                 <article
                   key={item.id}
@@ -1036,6 +1101,11 @@ export function ReviewClient({
                         <span className="text-[var(--ink-muted)]">
                           累计错 {item.wrongCount} 次
                         </span>
+                        {oneLineReason && (
+                          <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-950">
+                            一句话错因：{oneLineReason}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -1116,6 +1186,28 @@ export function ReviewClient({
                       })}
                     </div>
                   )}
+
+                  {/* One-Line Wrong Reason (local-only, reading & listening) */}
+                  <div className="mt-3 border-t border-[var(--paper-border)] pt-3">
+                    <WrongReasonPicker
+                      userId={userId}
+                      paperId={item.paperId}
+                      questionId={item.questionId}
+                      compact
+                      value={oneLineReason}
+                      onChange={(nextText) =>
+                        setOneLineReasons((prev) => {
+                          const next = { ...prev };
+                          if (nextText) {
+                            next[reasonKey] = nextText;
+                          } else {
+                            delete next[reasonKey];
+                          }
+                          return next;
+                        })
+                      }
+                    />
+                  </div>
 
                   {/* Personal Note Editor */}
                   <div className="mt-3 flex flex-col gap-2 border-t border-[var(--paper-border)] pt-3 sm:flex-row">
